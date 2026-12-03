@@ -1,18 +1,94 @@
-:root {
-  --paper: #f6f1e6;
-  --paper2: #efe7d6;
+:root,
+[data-theme="light"] {
+  --paper: #faf8f4;
+  --paper2: #f7f4ee;
   --card: #fffdf8;
-  --ink: #1d1a16;
-  --ink2: #4a443b;
-  --mute: #6f6558;
-  --rule: #dfd4bf;
+  --ink: #1a1916;
+  --ink2: #625e55;
+  --mute: #625e55;
+  --rule: #e6e0d5;
   --green: #1f4a3d;
-  --green2: #2e6a57;
-  --gold: #a8741a;
-  --goldbg: #fbf3e2;
+  --green2: #1f4a3d;
+  --gold: #8a6420;
+  --gold-line: #a87c28;
+  --goldbg: #fbf6ea;
+  --mast: rgba(250, 248, 244, 0.94);
+  --grain: rgba(120, 100, 60, 0.05);
+  --selection: #f3e2b8;
+  --chip: #e7f0ea;
+  --focus: rgba(31, 74, 61, 0.16);
+  --fade: rgba(250, 248, 244, 0);
+  --common-bg: #f3efe7;
+  --quote-border: #ead9b4;
+  --quote-dash: #e3cfa4;
+  --pb-border: #dfe3c6;
+  --sharp-bg: #1f1b17;
+  --sharp-ink: #f2ebde;
+  --sharp-muted: #cfc5b4;
+  --sharp-border: #1f1b17;
+  --sharp-no: #e0796e;
+  --btn-ink: #fff;
+  --teal: #1d6670;
+  --tealbg: #e9f3f2;
+  --red: #b3362b;
+  --indigo: #33467a;
+  --indigobg: #eef0f7;
+  --olive: #5b6a24;
+  --olivebg: #f1f3e4;
+  --speaker-0: #1a1916;
+  --speaker-1: #7a4e12;
+  --speaker-2: #1d5c62;
+  --speaker-3: #33467a;
+  --speaker-4: #3f4d22;
+  --speaker-5: #8a3e32;
   --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
   --sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Source Han Sans SC", system-ui, sans-serif;
   color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #111214;
+  --paper2: #1a1c20;
+  --card: #1e2025;
+  --ink: #eae6dc;
+  --ink2: #c4bfb4;
+  --mute: #9e9a90;
+  --rule: #2a2d34;
+  --green: #9ed4c4;
+  --green2: #9ed4c4;
+  --gold: #dfba6d;
+  --gold-line: #d6b062;
+  --goldbg: #2a2418;
+  --mast: rgba(17, 18, 20, 0.94);
+  --grain: rgba(234, 230, 220, 0.035);
+  --selection: #3a3424;
+  --chip: #24302c;
+  --focus: rgba(223, 186, 109, 0.28);
+  --fade: rgba(17, 18, 20, 0);
+  --common-bg: #1a1c20;
+  --quote-border: #4a3e28;
+  --quote-dash: #4a3e28;
+  --pb-border: #3a4030;
+  --sharp-bg: #1e2025;
+  --sharp-ink: #eae6dc;
+  --sharp-muted: #c4bfb4;
+  --sharp-border: #3a3428;
+  --sharp-no: #e7a090;
+  --btn-ink: #111214;
+  --teal: #8fd0cb;
+  --tealbg: #1a2a2c;
+  --red: #e08a80;
+  --indigo: #b7c2ea;
+  --indigobg: #1c2030;
+  --olive: #c5d09a;
+  --olivebg: #222418;
+  --speaker-0: #eae6dc;
+  --speaker-1: #e2b45a;
+  --speaker-2: #7dccc6;
+  --speaker-3: #b7c4f0;
+  --speaker-4: #c9d4a4;
+  --speaker-5: #f0b0a4;
+  color-scheme: dark;
 }
 
 *,
@@ -31,7 +107,7 @@ body {
   overflow-x: hidden;
   overflow-wrap: break-word;
   background: var(--paper);
-  background-image: radial-gradient(rgba(120, 100, 60, 0.05) 1px, transparent 1px);
+  background-image: radial-gradient(var(--grain) 1px, transparent 1px);
   background-size: 4px 4px;
   color: var(--ink);
   font-family: var(--sans);
@@ -40,7 +116,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-::selection { background: #f3e2b8; color: var(--ink); }
+::selection { background: var(--selection); color: var(--ink); }
 
 button,
 input,
@@ -56,7 +132,7 @@ p { text-wrap: pretty; }
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(246, 241, 230, 0.94);
+  background: var(--mast);
   border-bottom: 1px solid var(--rule);
   padding-top: env(safe-area-inset-top);
 }
@@ -79,12 +155,19 @@ p { text-wrap: pretty; }
   font-family: var(--serif);
   font-weight: 700;
   font-size: 1.35rem;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   color: var(--green);
   text-decoration: none;
-  border-bottom: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold-line);
   line-height: 1.2;
   padding-bottom: 2px;
+}
+
+.mast-sub {
+  margin: 4px 0 0;
+  color: var(--mute);
+  font-size: 12.5px;
+  line-height: 1.4;
 }
 
 .mast-tools {
@@ -104,6 +187,19 @@ p { text-wrap: pretty; }
   cursor: pointer;
 }
 .lang-toggle button[aria-pressed="true"] { color: var(--green); font-weight: 650; }
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink2);
+  cursor: pointer;
+}
+.theme-toggle svg { display: block; }
 
 .mast-nav {
   display: flex;
@@ -123,7 +219,7 @@ p { text-wrap: pretty; }
 
 .mast-nav a[aria-current="page"] {
   color: var(--green);
-  box-shadow: inset 0 -2px 0 var(--gold);
+  box-shadow: inset 0 -2px 0 var(--gold-line);
 }
 
 .mast-find {

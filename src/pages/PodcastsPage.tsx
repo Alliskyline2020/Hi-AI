@@ -14,7 +14,7 @@ export function PodcastsPage() {
   const query = params.get("q") ?? "";
   const topic = params.get("k") ?? "";
   const view = params.get("view") === "list" ? "list" : "board";
-  useTitle(`${copy.podcastsTitle} · ${lang === "en" ? "Hi AI" : "AI 碎碎念"}`);
+  useTitle(`${copy.podcastsTitle} · ${copy.brand}`);
 
   if (query.trim()) return <SearchResults query={query} />;
   if (catalog.status === "error") return <p className="notice">{catalog.error}</p>;

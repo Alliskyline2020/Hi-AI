@@ -8,7 +8,7 @@ import { formatDay, formatWeekday, hasCjk } from "../text";
 import type { EpisodeIndex, IssueRecord, NewsItem, ShowRecord } from "../types";
 
 export function HomePage() {
-  const { copy, lang } = useI18n();
+  const { copy } = useI18n();
   const catalog = useCatalog();
   const [params] = useSearchParams();
   const query = params.get("q") ?? "";
@@ -25,7 +25,7 @@ export function HomePage() {
 
   return (
     <div className="journal">
-      <h1>{lang === "en" ? "Hi AI" : "AI 碎碎念"}</h1>
+      <h1>{copy.brand}</h1>
       <p className="deck">{copy.homeDeck}</p>
       {latest ? <LatestIssue issue={latest} news={catalog.news} /> : <p className="notice">{copy.empty}</p>}
       <Featured episodes={featured} />

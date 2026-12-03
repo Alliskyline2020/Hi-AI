@@ -34,11 +34,11 @@ type StatsPayload = {
 };
 
 export function AdminPage() {
-  const { copy, lang } = useI18n();
+  const { copy } = useI18n();
   const [password, setPassword] = useState(() => sessionStorage.getItem(SESSION_KEY) ?? "");
   const [draft, setDraft] = useState("");
   const [error, setError] = useState("");
-  useTitle(`${copy.adminTitle} · ${lang === "en" ? "Hi AI" : "AI 碎碎念"}`);
+  useTitle(`${copy.adminTitle} · ${copy.brand}`);
 
   if (!password) {
     return (
@@ -237,8 +237,8 @@ function Trend({ series }: { series: { date: string; pageviews: number; visitors
   return (
     <figure className="admin-chart">
       <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={copy.chartLabel}>
-        <polyline points={line("pageviews")} fill="none" stroke="#1f4a3d" strokeWidth="2.5" />
-        <polyline points={line("visitors")} fill="none" stroke="#a8741a" strokeWidth="2.5" />
+        <polyline points={line("pageviews")} fill="none" stroke="var(--green)" strokeWidth="2.5" />
+        <polyline points={line("visitors")} fill="none" stroke="var(--gold)" strokeWidth="2.5" />
       </svg>
       <figcaption><span className="swatch pv" />{copy.views} <span className="swatch uv" />{copy.visitors}</figcaption>
     </figure>

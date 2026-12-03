@@ -91,12 +91,10 @@ export function splitParagraphs(text: string): string[] {
   return pieces.length ? pieces : [text];
 }
 
-const SPEAKER_COLORS = ["#1d1a16", "#7a4e12", "#1d5c62", "#33467a", "#3f4d22", "#8a3e32"];
-
 export function speakerColor(name: string): string {
   let hash = 0;
   for (const char of name) hash = (hash * 33 + char.codePointAt(0)!) >>> 0;
-  return SPEAKER_COLORS[hash % SPEAKER_COLORS.length] ?? SPEAKER_COLORS[0];
+  return `var(--speaker-${hash % 6})`;
 }
 
 function splitBlock(text: string): string[] {

@@ -1,6 +1,6 @@
 # Product
 
-AI 碎碎念 is a personal reading library: 295 deduplicated news items and 71 deep-interview podcasts. There is no account and no backend. Pages are a static export.
+Al's Blog is a personal reading library: 295 deduplicated news items and 71 deep-interview podcasts. There is no account and no backend. Pages are a static export.
 
 ## Surfaces
 

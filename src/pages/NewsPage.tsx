@@ -15,7 +15,7 @@ export function NewsPage() {
   const query = params.get("q") ?? "";
   const focus = params.get("k") ?? "";
   const view = params.get("view") === "board" ? "board" : "archive";
-  useTitle(`${copy.newsTitle} · ${lang === "en" ? "Hi AI" : "AI 碎碎念"}`);
+  useTitle(`${copy.newsTitle} · ${copy.brand}`);
 
   if (query.trim()) return <SearchResults query={query} />;
   if (catalog.status === "error") return <p className="notice">{catalog.error}</p>;

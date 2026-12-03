@@ -4,7 +4,10 @@ export type Vertical = { id: "AI" | "科技" | "金融" | "军事"; label: strin
 
 export type Copy = {
   brand: string;
+  subtitle: string;
   siteTitle: string;
+  themeToDark: string;
+  themeToLight: string;
   navHome: string;
   navNews: string;
   navPodcasts: string;

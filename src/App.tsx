@@ -4,6 +4,7 @@ import { Link, NavLink, Route, Routes, useLocation, useNavigate, useSearchParams
 import { showOf } from "./catalog";
 import { loadNews, loadPodcasts, loadShows } from "./data";
 import { useI18n, verticalLabel } from "./i18n/context";
+import { useTheme } from "./theme";
 import { episodeHaystack, newsHaystack } from "./i18n/overlays";
 import { useCatalog } from "./i18n/useCatalog";
 import { HomePage } from "./pages/HomePage";
@@ -54,6 +55,23 @@ function shownEpisodeTitle(item: EpisodeIndex, catalog: ReturnType<typeof useCat
   return catalog.podcasts.find((row) => row.slug === item.slug)?.displayTitle ?? item.displayTitle;
 }
 
+function SunIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+      <circle cx="9" cy="9" r="3.2" fill="none" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M9 1.6v1.8M9 14.6v1.8M1.6 9h1.8M14.6 9h1.8M3.4 3.4l1.3 1.3M13.3 13.3l1.3 1.3M14.6 3.4l-1.3 1.3M4.7 13.3l-1.3 1.3" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+      <path d="M10.2 1.8a6.6 6.6 0 1 0 6 9.2 5.4 5.4 0 0 1-6-9.2Z" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 function Footer() {
   const { copy } = useI18n();
   return <>{copy.footer}</>;
@@ -61,6 +79,7 @@ function Footer() {
 
 function Shell() {
   const { copy, lang, setLang } = useI18n();
+  const { theme, toggleTheme } = useTheme();
   const [params, setParams] = useSearchParams();
   const location = useLocation();
   const navigate = useNavigate();
@@ -128,9 +147,11 @@ function Shell() {
     <header className="mast">
       <div className="mast-inner">
         <div className="mast-row">
-          <Link className="mast-mark" to={hrefFor("/")}>
-            {copy.brand}
-          </Link>
+          <div className="mast-brand">
+            <Link className="mast-mark" to={hrefFor("/")}>
+              {copy.brand}
+            </Link>
+          </div>
           <div className="mast-tools">
             <nav className="mast-nav" aria-label={copy.navHome}>
               <NavLink to={hrefFor("/")} end>
@@ -148,8 +169,17 @@ function Shell() {
               <span aria-hidden="true">/</span>
               <button type="button" aria-pressed={lang === "en"} onClick={() => setLang("en")}>EN</button>
             </div>
+            <button
+              type="button"
+              className="theme-toggle"
+              aria-label={theme === "dark" ? copy.themeToLight : copy.themeToDark}
+              onClick={toggleTheme}
+            >
+              {theme === "dark" ? <SunIcon /> : <MoonIcon />}
+            </button>
           </div>
         </div>
+        <p className="mast-sub">{copy.subtitle}</p>
         {onAdmin ? null : <form
           className="mast-find"
           role="search"

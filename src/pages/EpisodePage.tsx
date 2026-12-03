@@ -36,7 +36,7 @@ export function EpisodePage() {
   const query = params.get("q") ?? "";
   const state = useLoad(() => loadEpisode(slug), slug);
   const english = useLoad(() => (lang === "en" ? loadEpisodeEn(slug) : Promise.resolve(null)), `${slug}:${lang}`);
-  useTitle(state.status === "ready" ? `${state.data.displayTitle} · ${lang === "en" ? "Hi AI" : "AI 碎碎念"}` : copy.podcastsTitle);
+  useTitle(state.status === "ready" ? `${state.data.displayTitle} · ${copy.brand}` : copy.podcastsTitle);
 
   if (state.status === "loading" || english.status === "loading") return <p className="notice journal">{copy.openingEpisode}</p>;
   if (state.status === "error") return <p className="notice journal">{state.error}</p>;
@@ -57,7 +57,7 @@ function Reader({ episode, backQuery }: { episode: Episode; backQuery: string })
   const [speakerFilter, setSpeakerFilter] = useState("");
   const { copy, lang } = useI18n();
   const back = backQuery ? `/podcasts?lang=${lang}&q=${encodeURIComponent(backQuery)}` : `/podcasts?lang=${lang}`;
-  useTitle(`${title} · ${lang === "en" ? "Hi AI" : "AI 碎碎念"}`);
+  useTitle(`${title} · ${copy.brand}`);
   const hasOriginal = episode.transcript.some((segment) => segment.original);
   const speakers = useMemo(() => {
     const names: string[] = [];
