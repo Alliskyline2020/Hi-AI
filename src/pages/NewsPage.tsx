@@ -48,18 +48,17 @@ export function NewsPage() {
   }
 
   return (
-    <>
-      <p className="kicker">每日新闻</p>
-      <h1 className="display">今天值得留下的</h1>
+    <div className="journal">
+      <h1>今天值得留下的</h1>
       <p className="deck">AI、科技、金融、军事。同一件事只留一条，点开来源会在新标签打开。</p>
-      <div className="pills" role="toolbar" aria-label="新闻分类">
+      <div className="index" role="toolbar" aria-label="新闻分类">
         {categories.map((item) => (
-          <button key={item} className="pill" type="button" aria-pressed={category === item} onClick={() => setParam("cat", item, "全部")}>
+          <button key={item} type="button" aria-pressed={category === item} onClick={() => setParam("cat", item, "全部")}>
             {item}
           </button>
         ))}
       </div>
-      <div className="tool-row">
+      <div className="tools">
         <select className="select" aria-label="按日期" value={date} onChange={(event) => setParam("date", event.target.value, "")}>
           <option value="">全部日期</option>
           {dates.map((item) => (
@@ -86,7 +85,7 @@ export function NewsPage() {
           {filtered.length === 0 ? <p className="notice">没有相符的新闻。换个词，或把筛选清掉。</p> : <NewsGroups items={filtered} />}
         </>
       ) : null}
-    </>
+    </div>
   );
 }
 
@@ -101,7 +100,7 @@ function NewsGroups({ items }: { items: NewsItem[] }) {
     <>
       {groups.map((group) => (
         <section key={group.date}>
-          <h2 className="day-label">{formatDay(group.date)}</h2>
+          <h2 className="day">{formatDay(group.date)}</h2>
           {group.items.map((item) => (
             <NewsCard key={item.id} item={item} />
           ))}
@@ -115,8 +114,8 @@ function NewsCard({ item }: { item: NewsItem }) {
   const [open, setOpen] = useState(false);
   const long = item.summary.length > 180;
   return (
-    <article className="item">
-      <p className="item-meta">
+    <article className="entry">
+      <p className="meta">
         <span className={`cat ${tone(item.category)}`}>{item.category}</span>
         {item.source ? (
           <span className="dot">
@@ -139,7 +138,7 @@ function NewsCard({ item }: { item: NewsItem }) {
           item.title
         )}
       </h3>
-      {item.summary ? <p className={long && !open ? "summary clamped" : "summary"}>{item.summary}</p> : null}
+      {item.summary ? <p className={long && !open ? "sum clamp" : "sum"}>{item.summary}</p> : null}
       {long ? (
         <button className="more" type="button" onClick={() => setOpen((value) => !value)}>
           {open ? "收起" : "展开摘要"}

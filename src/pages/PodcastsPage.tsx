@@ -53,18 +53,17 @@ export function PodcastsPage() {
   }
 
   return (
-    <>
-      <p className="kicker">深度播客</p>
-      <h1 className="display">把一场长谈读完</h1>
+    <div className="journal">
+      <h1>把一场长谈读完</h1>
       <p className="deck">先读摘要和判断，章节可以跳回原片。全文逐字稿折在文末，需要时再打开。</p>
-      <div className="pills" role="toolbar" aria-label="播客分类">
+      <div className="index" role="toolbar" aria-label="播客分类">
         {categories.map((item) => (
-          <button key={item} className="pill" type="button" aria-pressed={category === item} onClick={() => setParam("cat", item, "全部")}>
+          <button key={item} type="button" aria-pressed={category === item} onClick={() => setParam("cat", item, "全部")}>
             {item}
           </button>
         ))}
       </div>
-      <div className="tool-row">
+      <div className="tools">
         <select className="select" aria-label="按节目" value={show} onChange={(event) => setParam("show", event.target.value, "")}>
           <option value="">全部节目</option>
           {shows.map((item) => (
@@ -90,8 +89,8 @@ export function PodcastsPage() {
           </p>
           {filtered.length === 0 ? <p className="notice">没有相符的播客。换个词，或把筛选清掉。</p> : null}
           {filtered.map((item) => (
-            <article className="item" key={item.slug}>
-              <p className="item-meta">
+            <article className="entry" key={item.slug}>
+              <p className="meta">
                 <span className={`cat ${tone(item.category)}`}>{item.category}</span>
                 {item.show ? <span className="dot">{item.show}</span> : null}
                 {item.guest ? <span className="dot">{item.guest}</span> : null}
@@ -101,11 +100,11 @@ export function PodcastsPage() {
                 <Link to={`/podcasts/${item.slug}${query ? `?q=${encodeURIComponent(query)}` : ""}`}>{item.displayTitle}</Link>
               </h3>
               {item.englishTitle && item.englishTitle !== item.displayTitle ? <p className="english-title">{item.englishTitle}</p> : null}
-              {item.summary ? <p className="summary clamped">{item.summary}</p> : null}
+              {item.summary ? <p className="sum clamp">{item.summary}</p> : null}
             </article>
           ))}
         </>
       ) : null}
-    </>
+    </div>
   );
 }

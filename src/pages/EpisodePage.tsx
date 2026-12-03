@@ -2,8 +2,28 @@ import { useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { loadEpisode } from "../data";
 import { useLoad, useTitle } from "../useLibrary";
-import { formatClock, formatDay, hasCjk, highlight, isAsrDisclaimer, matchesQuery, timestampHref, tone, visibleText } from "../text";
+import { formatClock, formatDay, highlight, isAsrDisclaimer, matchesQuery, timestampHref, visibleText } from "../text";
 import type { Episode, InsightItem, InsightSection, TranscriptSegment } from "../types";
+
+const SECTION_EN: Record<string, string> = {
+  summary: "Overview",
+  quotes: "Pull Quotes",
+  contrarian: "Contrarian",
+  hotTakes: "Sharp Takes",
+  stories: "Stories",
+  heuristics: "Playbook",
+  chapters: "Chapters",
+  viewpoints: "Points",
+  takeaways: "Takeaways",
+};
+
+const STATS: Array<[InsightSection["kind"], string, string]> = [
+  ["quotes", "金句", "k-q"],
+  ["contrarian", "非共识", "k-c"],
+  ["hotTakes", "暴论", "k-s"],
+  ["stories", "故事", "k-st"],
+  ["heuristics", "经验", "k-pb"],
+];
 
 export function EpisodePage() {
   const { slug = "" } = useParams();
@@ -12,8 +32,8 @@ export function EpisodePage() {
   const state = useLoad(() => loadEpisode(slug), slug);
   useTitle(state.status === "ready" ? `${state.data.displayTitle} · AI 碎碎念` : "播客 · AI 碎碎念");
 
-  if (state.status === "loading") return <p className="notice">正在展开这一篇。</p>;
-  if (state.status === "error") return <p className="notice">{state.error}</p>;
+  if (state.status === "loading") return <p className="notice journal">正在展开这一篇。</p>;
+  if (state.status === "error") return <p className="notice journal">{state.error}</p>;
   return <Reader episode={cleanEpisode(state.data)} backQuery={query} />;
 }
 
@@ -21,187 +41,283 @@ function Reader({ episode, backQuery }: { episode: Episode; backQuery: string })
   const [open, setOpen] = useState(false);
   const [transcriptQuery, setTranscriptQuery] = useState("");
   const [showOriginal, setShowOriginal] = useState(false);
-  const [openedOriginal, setOpenedOriginal] = useState<Record<number, boolean>>({});
   const back = backQuery ? `/podcasts?q=${encodeURIComponent(backQuery)}` : "/podcasts";
   const hasOriginal = episode.transcript.some((segment) => segment.original);
-  const visibleTranscript = useMemo(
-    () =>
-      episode.transcript.filter((segment) =>
-        matchesQuery(transcriptQuery, [segment.text, segment.original, segment.speaker]),
-      ),
-    [episode.transcript, transcriptQuery],
-  );
+  const visibleTranscript = useMemo(() => {
+    const needle = transcriptQuery.trim();
+    return episode.transcript.filter((segment) => matchesQuery(needle, [segment.text, segment.original, segment.speaker]));
+  }, [episode.transcript, transcriptQuery]);
+  const stats = STATS.flatMap(([kind, label, className]) => {
+    const count = episode.sections.find((item) => item.kind === kind)?.items?.length ?? 0;
+    return count > 0 ? [{ kind, label, className, count }] : [];
+  });
+
+  let sectionIndex = 0;
 
   return (
-    <article>
-      <Link className="back" to={back}>
-        ← 播客
-      </Link>
-      <h1 className={hasCjk(episode.displayTitle) ? "reader-title" : "reader-title latin"}>{episode.displayTitle}</h1>
-      <p className="reader-meta">
-        {episode.show ? <span>{episode.show}</span> : null}
-        {episode.guest ? <span className="dot">{episode.guest}</span> : null}
-        {episode.date ? <span className="dot">{formatDay(episode.date)}</span> : null}
-        {episode.category ? <span className={`dot cat ${tone(episode.category)}`}>{episode.category}</span> : null}
-        {episode.sourceUrl ? (
-          <span className="dot">
-            <a href={episode.sourceUrl} target="_blank" rel="noopener noreferrer">
-              {episode.sourceLabel || "原片"}
-            </a>
-          </span>
-        ) : null}
-      </p>
-      {episode.englishTitle && episode.englishTitle !== episode.displayTitle ? (
-        <p className="english-title">{episode.englishTitle}</p>
-      ) : null}
+    <article className="lecture">
+      <div className="wrap">
+        <Link className="back" to={back}>← 播客</Link>
+        <header className="hero">
+          <p className="kicker">{episode.category}</p>
+          <h1>{episode.displayTitle}</h1>
+          {episode.englishTitle && episode.englishTitle !== episode.displayTitle ? <p className="subtitle">{episode.englishTitle}</p> : null}
+          <p className="byline">
+            {episode.guest ? <b>{episode.guest}</b> : null}
+            {episode.guest && episode.show ? " · " : null}
+            {episode.show}
+          </p>
+          <div className="meta-grid">
+            {episode.date ? <div><span>日期</span>{formatDay(episode.date)}</div> : null}
+            {episode.category ? <div><span>分类</span>{episode.category}</div> : null}
+            {episode.show ? <div><span>节目</span>{episode.show}</div> : null}
+            {episode.sourceUrl ? (
+              <div>
+                <span>原片</span>
+                <a href={episode.sourceUrl} target="_blank" rel="noopener noreferrer">{episode.sourceLabel || "打开"}</a>
+              </div>
+            ) : null}
+          </div>
+          {episode.transcript.length > 0 ? <div className="badges"><span className="badge">全文 {episode.transcript.length} 段</span></div> : null}
+          {stats.length >= 3 ? (
+            <div className="stats">
+              {stats.map((stat) => (
+                <a key={stat.kind} className={stat.className} href={`#${stat.kind}`}>
+                  <b>{stat.count}</b>
+                  <span>{stat.label}</span>
+                </a>
+              ))}
+            </div>
+          ) : null}
+        </header>
 
-      {episode.sections.map((section) => (
-        <SectionBlock key={section.id} section={section} episode={episode} />
-      ))}
+        {episode.sections.map((section) => {
+          sectionIndex += 1;
+          return <SectionBlock key={section.id} section={section} episode={episode} index={sectionIndex} />;
+        })}
 
-      {episode.transcript.length > 0 ? (
-        <section>
-          <button className="transcript-toggle" type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
-            <strong>全文逐字稿</strong>
-            <span>{episode.transcript.length} 段</span>
-            <span className="grow">{open ? "收起" : "展开"}</span>
-          </button>
-          {open ? (
-            <div className="transcript-panel">
-              <div className="transcript-tools">
+        {episode.transcript.length > 0 ? (
+          <section id="transcript">
+            <div className="sec-h">
+              <span className="num">{String(sectionIndex + 1).padStart(2, "0")}</span>
+              <h2>完整逐字稿</h2>
+              <span className="en">Full Transcript</span>
+            </div>
+            <p className="lead">点击时间码可跳到原片。全文默认收起，需要时再展开。</p>
+            <div className="tx-tools">
+              <div className="search">
                 <input
-                  className="search"
                   value={transcriptQuery}
                   placeholder="在逐字稿里找"
                   aria-label="在逐字稿里搜索"
                   onChange={(event) => setTranscriptQuery(event.target.value)}
                 />
-                {hasOriginal ? (
-                  <button className="pill" type="button" aria-pressed={showOriginal} onClick={() => setShowOriginal((value) => !value)}>
-                    {showOriginal ? "收起原文" : "展开原文"}
-                  </button>
-                ) : null}
               </div>
-              <p className="count-line">{transcriptQuery.trim() ? `${visibleTranscript.length} 段相符` : "默认只显示整理后的正文"}</p>
+              <span className="hits">{transcriptQuery.trim() ? `${visibleTranscript.length} 段` : `${episode.transcript.length} 段`}</span>
+              {hasOriginal ? (
+                <button className="btn ghost" type="button" aria-pressed={showOriginal} onClick={() => setShowOriginal((value) => !value)}>
+                  {showOriginal ? "收起原文" : "对照原文"}
+                </button>
+              ) : null}
+              <button className="btn" type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+                {open ? "收起全文" : "展开全文"}
+              </button>
+            </div>
+            <div className={open ? "tx open" : "tx"}>
               {visibleTranscript.map((segment, index) => (
-                <Segment
-                  key={`${segment.timestamp ?? "t"}-${index}`}
-                  segment={segment}
-                  query={transcriptQuery}
-                  showOriginal={showOriginal || Boolean(openedOriginal[index])}
-                  onToggleOriginal={
-                    segment.original && !showOriginal
-                      ? () => setOpenedOriginal((current) => ({ ...current, [index]: !current[index] }))
-                      : undefined
-                  }
-                />
+                <Segment key={`${segment.timestamp ?? "t"}-${index}`} segment={segment} episode={episode} query={transcriptQuery} showOriginal={showOriginal} />
               ))}
             </div>
-          ) : null}
-        </section>
-      ) : null}
+          </section>
+        ) : null}
+      </div>
     </article>
   );
 }
 
-function SectionBlock({ section, episode }: { section: InsightSection; episode: Episode }) {
-  const paragraphs = (section.paragraphs ?? []).map(visibleText).filter(Boolean);
-  const items = (section.items ?? []).filter((item) => !isAsrDisclaimer(item.text) && visibleText(item.text));
+function SectionBlock({ section, episode, index }: { section: InsightSection; episode: Episode; index: number }) {
+  const paragraphs = (section.paragraphs ?? []).filter(Boolean);
+  const items = (section.items ?? []).filter((item) => item.text);
   if (paragraphs.length === 0 && items.length === 0) return null;
+  const heading = (
+    <div className="sec-h">
+      <span className="num">{String(index).padStart(2, "0")}</span>
+      <h2>{section.title}</h2>
+      {SECTION_EN[section.kind] ? <span className="en">{SECTION_EN[section.kind]}</span> : null}
+    </div>
+  );
 
-  if (section.kind === "summary" || (paragraphs.length > 0 && items.length === 0)) {
+  if (section.kind === "summary") {
     return (
-      <section>
-        <h2 className="block-label">{section.title}</h2>
-        <div className="prose">
-          {paragraphs.map((paragraph, index) => (
-            <p key={`${section.id}-p-${index}`}>{paragraph}</p>
-          ))}
-          {items.map((item, index) => (
-            <p key={`${section.id}-i-${index}`}>{item.text}</p>
-          ))}
-        </div>
+      <section id="summary">
+        {heading}
+        <div className="ov"><div className="sum">{paragraphs.map((paragraph, i) => <p key={i}>{paragraph}</p>)}</div></div>
       </section>
     );
   }
 
   if (section.kind === "chapters") {
     return (
-      <section>
-        <h2 className="block-label">{section.title}</h2>
-        {items.map((item, index) => (
-          <ChapterRow key={`${item.timestamp ?? index}-${item.text.slice(0, 16)}`} item={item} episode={episode} />
-        ))}
+      <section id="chapters">
+        {heading}
+        <ol className="chapters">
+          {items.map((item, i) => <Chapter key={i} item={item} episode={episode} />)}
+        </ol>
       </section>
     );
   }
 
   if (section.kind === "quotes") {
     return (
-      <section>
-        <h2 className="block-label">{section.title}</h2>
-        {items.map((item, index) => (
-          <blockquote className="quote" key={`${index}-${item.text.slice(0, 16)}`}>
-            <p>「{trimQuotes(item.text)}」</p>
-            {item.detail ? <p className="quote-detail">{item.detail}</p> : null}
-            <Stamp item={item} episode={episode} />
-          </blockquote>
-        ))}
+      <section id="quotes">
+        {heading}
+        <p className="lead">点击时间码即可跳转原片对应位置。</p>
+        <div className="quotes">
+          {items.map((item, i) => <Quote key={i} item={item} episode={episode} />)}
+        </div>
       </section>
     );
   }
 
-  if (section.kind === "viewpoints" || section.kind === "takeaways" || section.kind === "heuristics") {
+  if (section.kind === "contrarian") {
     return (
-      <section>
-        <h2 className="block-label">{section.title}</h2>
-        <ol className="point-list">
-          {items.map((item, index) => (
-            <li key={`${index}-${item.text.slice(0, 16)}`}>
-              <span className="num">{String(index + 1).padStart(2, "0")}</span>
-              <div>
-                <p className="point">{item.text}</p>
-                {item.detail ? <p className="detail">{item.detail}</p> : null}
-                <Stamp item={item} episode={episode} />
-              </div>
-            </li>
-          ))}
-        </ol>
+      <section id="contrarian">
+        {heading}
+        <p className="lead">先列出讲者所反驳的常见看法，再给出其判断。</p>
+        {items.map((item, i) => <Contra key={i} item={item} episode={episode} />)}
+      </section>
+    );
+  }
+
+  if (section.kind === "hotTakes") {
+    return (
+      <section id="sharp">
+        {heading}
+        <div className="sharps">
+          {items.map((item, i) => <Sharp key={i} item={item} episode={episode} index={i} />)}
+        </div>
+      </section>
+    );
+  }
+
+  if (section.kind === "stories") {
+    return (
+      <section id="stories">
+        {heading}
+        <div className="stories">
+          {items.map((item, i) => <Story key={i} item={item} episode={episode} />)}
+        </div>
+      </section>
+    );
+  }
+
+  if (section.kind === "heuristics") {
+    return (
+      <section id="heuristics">
+        {heading}
+        <div className="pbs">
+          {items.map((item, i) => <Play key={i} item={item} episode={episode} index={i} />)}
+        </div>
       </section>
     );
   }
 
   return (
-    <section>
-      <h2 className="block-label">{section.title}</h2>
-      {items.map((item, index) => (
-        <div className="note-item" key={`${index}-${item.text.slice(0, 16)}`}>
-          <p className="point">{item.text}</p>
-          {item.detail ? <p className="detail">{item.detail}</p> : null}
-          <Stamp item={item} episode={episode} />
-        </div>
-      ))}
+    <section id={section.kind}>
+      {heading}
+      <ol className="points">
+        {items.map((item, i) => (
+          <li key={i}>
+            <span className="n">{String(i + 1).padStart(2, "0")}</span>
+            <div>
+              <p>{item.text}</p>
+              {item.detail ? <p>{item.detail}</p> : null}
+              <Stamp item={item} episode={episode} />
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
 
-function ChapterRow({ item, episode }: { item: InsightItem; episode: Episode }) {
-  const href = timestampHref(episode.sourceUrl, episode.bvid, item.timestamp);
-  const label = item.timestampLabel || formatClock(item.timestamp);
+function Chapter({ item, episode }: { item: InsightItem; episode: Episode }) {
+  const kind = item.detail || "";
+  const tone = /问答|圆桌/.test(kind) ? "ch ch-qa" : /对谈|panel/i.test(kind) ? "ch ch-panel" : "ch ch-talk";
   return (
-    <div className="chapter">
-      <div>
-        <p className="title">{item.text}</p>
-        {item.detail ? <span className="detail">{item.detail}</span> : null}
+    <li className={tone}>
+      <span className="ch-dot" />
+      <Stamp item={item} episode={episode} />
+      {kind ? <span className="ch-kind">{kind}</span> : <span />}
+      <span className="ch-name">{item.text}</span>
+    </li>
+  );
+}
+
+function Quote({ item, episode }: { item: InsightItem; episode: Episode }) {
+  return (
+    <figure className="quote">
+      <span className="qmark" aria-hidden="true">“</span>
+      <blockquote>{item.text}</blockquote>
+      <figcaption>
+        <span>{item.detail}</span>
+        <Stamp item={item} episode={episode} />
+      </figcaption>
+    </figure>
+  );
+}
+
+function Contra({ item, episode }: { item: InsightItem; episode: Episode }) {
+  const common = (item.detail || "").replace(/^常见看法：/, "");
+  return (
+    <article className="contra">
+      <div className="c-side c-common">
+        <span className="lbl">常见共识 / 误区</span>
+        <p>{common}</p>
       </div>
-      {label && href ? (
-        <a className="ts" href={href} target="_blank" rel="noopener noreferrer">
-          {label}
-        </a>
-      ) : label ? (
-        <span className="ts">{label}</span>
-      ) : null}
-    </div>
+      <div className="c-arrow" aria-hidden="true">→</div>
+      <div className="c-side c-his">
+        <span className="lbl">判断</span>
+        <p>{item.text}</p>
+        <Stamp item={item} episode={episode} />
+      </div>
+    </article>
+  );
+}
+
+function Sharp({ item, episode, index }: { item: InsightItem; episode: Episode; index: number }) {
+  return (
+    <article className="sharp">
+      <span className="no">{String(index + 1).padStart(2, "0")}</span>
+      <h3>{item.text}</h3>
+      {item.detail ? <p>{item.detail}</p> : null}
+      <div className="meta"><Stamp item={item} episode={episode} /></div>
+    </article>
+  );
+}
+
+function Story({ item, episode }: { item: InsightItem; episode: Episode }) {
+  const [body, lesson] = (item.detail || "").split("\n启示：");
+  return (
+    <article className="story">
+      <header>
+        <Stamp item={item} episode={episode} />
+      </header>
+      <h3>{item.text}</h3>
+      {body ? <div className="s-body"><span className="lbl">背景 / 经过</span><p>{body}</p></div> : null}
+      {lesson ? <div className="s-lesson"><span className="lbl">核心启示</span><p>{lesson}</p></div> : null}
+    </article>
+  );
+}
+
+function Play({ item, episode, index }: { item: InsightItem; episode: Episode; index: number }) {
+  return (
+    <article className="pb">
+      <div className="pb-head"><span className="pb-n">{String(index + 1).padStart(2, "0")}</span></div>
+      <h3>{item.text}</h3>
+      {item.detail ? <p>{item.detail}</p> : null}
+      <Stamp item={item} episode={episode} />
+    </article>
   );
 }
 
@@ -209,41 +325,27 @@ function Stamp({ item, episode }: { item: InsightItem; episode: Episode }) {
   const label = item.timestampLabel || formatClock(item.timestamp);
   if (!label) return null;
   const href = timestampHref(episode.sourceUrl, episode.bvid, item.timestamp);
-  if (!href) return <span className="ts">{label}</span>;
+  if (!href) return <span className="ts">▶ {label}</span>;
   return (
     <a className="ts" href={href} target="_blank" rel="noopener noreferrer">
-      {label}
+      ▶ {label}
     </a>
   );
 }
 
-function Segment({
-  segment,
-  query,
-  showOriginal,
-  onToggleOriginal,
-}: {
-  segment: TranscriptSegment;
-  query: string;
-  showOriginal: boolean;
-  onToggleOriginal?: () => void;
-}) {
+function Segment({ segment, episode, query, showOriginal }: { segment: TranscriptSegment; episode: Episode; query: string; showOriginal: boolean }) {
+  const label = formatClock(segment.timestamp);
+  const href = timestampHref(episode.sourceUrl, episode.bvid, segment.timestamp);
   return (
-    <div className="seg">
-      {segment.speaker ? <div className="speaker">{segment.speaker}</div> : null}
-      <p>{highlight(segment.text, query)}</p>
-      {segment.original && onToggleOriginal ? (
-        <button className="original-toggle" type="button" aria-expanded={showOriginal} onClick={onToggleOriginal}>
-          {showOriginal ? "收起原文" : "原文"}
-        </button>
-      ) : null}
-      {segment.original && showOriginal ? <p className="original">{highlight(segment.original, query)}</p> : null}
+    <div className="tp">
+      {label && href ? <a className="ts tts" href={href} target="_blank" rel="noopener noreferrer">▶ {label}</a> : <span />}
+      <div>
+        {segment.speaker ? <span className="who">{segment.speaker}</span> : null}
+        <p>{highlight(segment.text, query)}</p>
+        {showOriginal && segment.original ? <p className="orig">{highlight(segment.original, query)}</p> : null}
+      </div>
     </div>
   );
-}
-
-function trimQuotes(text: string): string {
-  return text.replace(/^[「“"']+|[」”"']+$/g, "").trim();
 }
 
 function cleanEpisode(episode: Episode): Episode {

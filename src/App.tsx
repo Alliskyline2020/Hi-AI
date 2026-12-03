@@ -18,7 +18,7 @@ export function App() {
   return (
     <div className="page">
       <Shell />
-      <main className="main">
+      <main>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/news" element={<NewsPage />} />
@@ -27,7 +27,7 @@ export function App() {
           <Route path="*" element={<HomePage />} />
         </Routes>
       </main>
-      <footer className="footer">AI 碎碎念 · 一份放在自己身边的阅读稿</footer>
+      <footer className="site-foot">AI 碎碎念 · 一份放在自己身边的阅读稿</footer>
     </div>
   );
 }
@@ -64,14 +64,16 @@ function Shell() {
   }
 
   return (
-    <header className="top">
-      <div className="top-inner">
-        <div className="brand-row">
-          <Link className="wordmark" to={hrefFor("/")}>
-            <span className="seal" aria-hidden="true">念</span>
+    <header className="mast">
+      <div className="mast-inner">
+        <div className="mast-row">
+          <Link className="mast-mark" to={hrefFor("/")}>
             碎碎念
           </Link>
-          <nav className="nav" aria-label="栏目">
+          <nav className="mast-nav" aria-label="栏目">
+            <NavLink to={hrefFor("/")} end>
+              首页
+            </NavLink>
             <NavLink to={hrefFor("/news")} end>
               新闻
             </NavLink>
@@ -81,7 +83,7 @@ function Shell() {
           </nav>
         </div>
         <form
-          className="search-wrap"
+          className="mast-find"
           role="search"
           onSubmit={(event) => {
             event.preventDefault();
