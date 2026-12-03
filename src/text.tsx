@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 const WEEKS = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+const WEEK_FULL = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
 
 export function hasCjk(value: string): boolean {
   return /[\u4e00-\u9fff]/.test(value);
@@ -11,6 +12,13 @@ export function formatDay(iso: string): string {
   if (!match) return iso;
   const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
   return `${Number(match[2])}月${Number(match[3])}日 ${WEEKS[date.getUTCDay()]}`;
+}
+
+export function formatWeekday(iso: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!match) return "";
+  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+  return WEEK_FULL[date.getUTCDay()] ?? "";
 }
 
 export function formatDayLong(iso: string): string {

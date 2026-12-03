@@ -1,7 +1,9 @@
-import type { Episode, EpisodeIndex, NewsItem } from "./types";
+import type { Episode, EpisodeIndex, IssueRecord, NewsItem, ShowRecord } from "./types";
 
 let newsPromise: Promise<NewsItem[]> | null = null;
 let podcastPromise: Promise<EpisodeIndex[]> | null = null;
+let showPromise: Promise<ShowRecord[]> | null = null;
+let issuePromise: Promise<IssueRecord[]> | null = null;
 const episodeCache = new Map<string, Promise<Episode>>();
 
 async function readJson<T>(url: string, label: string): Promise<T> {
@@ -26,6 +28,22 @@ export function loadPodcasts(): Promise<EpisodeIndex[]> {
   return podcastPromise;
 }
 
+export function loadShows(): Promise<ShowRecord[]> {
+  showPromise ??= readJson<ShowRecord[]>("/data/podcasts/shows.json", "栏目目录").then((rows) => {
+    if (!Array.isArray(rows)) throw new Error("栏目目录格式不对");
+    return rows;
+  });
+  return showPromise;
+}
+
+export function loadIssues(): Promise<IssueRecord[]> {
+  issuePromise ??= readJson<IssueRecord[]>("/data/issues.json", "早报目录").then((rows) => {
+    if (!Array.isArray(rows)) throw new Error("早报目录格式不对");
+    return [...rows].sort((a, b) => b.date.localeCompare(a.date));
+  });
+  return issuePromise;
+}
+
 export function loadEpisode(slug: string): Promise<Episode> {
   const cached = episodeCache.get(slug);
   if (cached) return cached;
@@ -40,6 +58,8 @@ export function loadEpisode(slug: string): Promise<Episode> {
 export function resetLoads(): void {
   newsPromise = null;
   podcastPromise = null;
+  showPromise = null;
+  issuePromise = null;
   episodeCache.clear();
 }
 

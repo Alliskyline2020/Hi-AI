@@ -53,6 +53,34 @@ export type EpisodeIndex = {
   sourceUrl: string;
   sourceLabel: string;
   bvid?: string;
+  showId?: string;
+  showName?: string;
+  host?: string;
+  publisher?: string;
+  series?: string;
+  shelf?: string;
+  showRaw?: string;
+};
+
+export type ShowRecord = {
+  showId: string;
+  name: string;
+  host: string;
+  publisher: string;
+  shelf: string;
+  blurb: string;
+  episodeCount: number;
+  latestDate: string;
+  relatedShowIds: string[];
+  series?: string[];
+};
+
+export type IssueRecord = {
+  date: string;
+  issueNo: number;
+  incomplete: boolean;
+  counts: Record<string, number>;
+  itemIds: string[];
 };
 
 export type Episode = EpisodeIndex & {

@@ -4,9 +4,9 @@ AI 碎碎念 is a personal reading library: 295 deduplicated news items and 71 d
 
 ## Surfaces
 
-- Home: the latest day's news and the newest episodes.
-- News: filter by category and date, search title, summary, and source. Source links open in a new tab.
-- Podcasts: filter by category and show, search title, guest, and summary.
+- Home: the latest daily issue, two or three featured episodes, a show rail, and recent issue dates.
+- News: 24 daily issues. `/news/:date` is one issue, ordered AI, technology, finance, then military, with a title-only default.
+- Podcasts: 32 shows on five shelves. `/podcasts/shows/:showId` lists that show. A timeline is the alternate view.
 - Episode: a lecture-style reader. Rich episodes show 核心摘要, 金句, 非共识, 暴论, 实战故事, 经验法则, and 章节脉络 with timestamps. Every episode keeps the full transcript collapsed, with in-transcript search and a bilingual original when the source has one.
 
 ## Constraints

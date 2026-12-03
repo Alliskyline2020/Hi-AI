@@ -1,14 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Analytics } from "@vercel/analytics/react";
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { loadNews, loadPodcasts } from "./data";
+import { showOf, verticalLong } from "./catalog";
+import { loadNews, loadPodcasts, loadShows } from "./data";
 import { HomePage } from "./pages/HomePage";
 import { NewsPage } from "./pages/NewsPage";
+import { IssuePage } from "./pages/IssuePage";
 import { EpisodePage } from "./pages/EpisodePage";
 import { PodcastsPage } from "./pages/PodcastsPage";
+import { ShowPage } from "./pages/ShowPage";
 import { AdminPage } from "./pages/AdminPage";
 import { hasCjk, matchesQuery, tone } from "./text";
-import type { EpisodeIndex, NewsItem } from "./types";
+import type { EpisodeIndex, NewsItem, ShowRecord } from "./types";
 
 export function App() {
   const location = useLocation();
@@ -24,7 +27,9 @@ export function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/news" element={<NewsPage />} />
+          <Route path="/news/:date" element={<IssuePage />} />
           <Route path="/podcasts" element={<PodcastsPage />} />
+          <Route path="/podcasts/shows/:showId" element={<ShowPage />} />
           <Route path="/podcasts/:slug" element={<EpisodePage />} />
           <Route path="/admin" element={<AdminPage />} />
           <Route path="*" element={<HomePage />} />
@@ -46,7 +51,7 @@ function Shell() {
   const paramsRef = useRef(params);
   const composingRef = useRef(false);
   const timerRef = useRef<number | null>(null);
-  const onEpisode = /^\/podcasts\/.+/.test(location.pathname);
+  const onEpisode = /^\/podcasts\/(?!shows(?:\/|$))[^/]+$/.test(location.pathname);
   const onAdmin = location.pathname === "/admin";
   paramsRef.current = params;
 
@@ -108,11 +113,11 @@ function Shell() {
             <NavLink to={hrefFor("/")} end>
               首页
             </NavLink>
-            <NavLink to={hrefFor("/news")} end>
-              新闻
+            <NavLink to={hrefFor("/news")}>
+              每日资讯
             </NavLink>
             <NavLink to={hrefFor("/podcasts")}>
-              播客
+              深度播客
             </NavLink>
           </nav>
         </div>
@@ -180,45 +185,58 @@ function Shell() {
 function SearchPopover({ query }: { query: string }) {
   const [news, setNews] = useState<NewsItem[]>([]);
   const [podcasts, setPodcasts] = useState<EpisodeIndex[]>([]);
+  const [shows, setShows] = useState<ShowRecord[]>([]);
 
   useEffect(() => {
     let live = true;
-    Promise.all([loadNews(), loadPodcasts()]).then(([newsRows, podcastRows]) => {
+    Promise.all([loadNews(), loadPodcasts(), loadShows()]).then(([newsRows, podcastRows, showRows]) => {
       if (!live) return;
       setNews(newsRows);
       setPodcasts(podcastRows);
+      setShows(showRows);
     }).catch(() => {
       if (!live) return;
       setNews([]);
       setPodcasts([]);
+      setShows([]);
     });
     return () => {
       live = false;
     };
   }, []);
 
+  const showHits = useMemo(
+    () => shows.filter((item) => matchesQuery(query, [item.name, item.host, item.publisher])).slice(0, 3),
+    [shows, query],
+  );
   const newsHits = useMemo(
-    () => news.filter((item) => matchesQuery(query, [item.title, item.summary, item.source, item.category])).slice(0, 5),
+    () => news.filter((item) => matchesQuery(query, [item.title, item.summary, item.source, item.category, verticalLong(item.category)])).slice(0, 4),
     [news, query],
   );
   const podcastHits = useMemo(
     () =>
       podcasts
-        .filter((item) => matchesQuery(query, [item.displayTitle, item.title, item.summary, item.show, item.guest, item.category]))
-        .slice(0, 5),
+        .filter((item) => matchesQuery(query, [item.displayTitle, item.title, item.summary, showOf(item), item.guest, item.category]))
+        .slice(0, 4),
     [podcasts, query],
   );
 
-  if (newsHits.length === 0 && podcastHits.length === 0) {
+  if (newsHits.length === 0 && podcastHits.length === 0 && showHits.length === 0) {
     return <div className="popover"><p className="hit">没有相符的条目</p></div>;
   }
 
   return (
     <div className="popover">
+      {showHits.map((item) => (
+        <Link key={item.showId} to={`/podcasts/shows/${item.showId}`}>
+          <span className="hit-kicker">栏目</span>
+          <strong className={hasCjk(item.name) ? undefined : "latin"}>{item.name}</strong>
+        </Link>
+      ))}
       {newsHits.map((item) => {
         const body = (
           <>
-            <span className={`hit-kicker ${tone(item.category)}`}>新闻 · {item.category}</span>
+            <span className={`hit-kicker ${tone(item.category)}`}>资讯 · {verticalLong(item.category)}</span>
             <strong className={hasCjk(item.title) ? undefined : "latin"}>{item.title}</strong>
           </>
         );
@@ -234,7 +252,7 @@ function SearchPopover({ query }: { query: string }) {
       })}
       {podcastHits.map((item) => (
         <Link key={item.slug} to={`/podcasts/${item.slug}`}>
-          <span className={`hit-kicker ${tone(item.category)}`}>播客 · {item.category}</span>
+          <span className={`hit-kicker ${tone(item.category)}`}>单集 · {showOf(item)}</span>
           <strong className={hasCjk(item.displayTitle) ? undefined : "latin"}>{item.displayTitle}</strong>
         </Link>
       ))}

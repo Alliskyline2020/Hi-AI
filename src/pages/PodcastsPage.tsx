@@ -1,110 +1,126 @@
-import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { loadNews, loadPodcasts } from "../data";
+import { episodeTitle, SHELVES, showOf, VERTICALS, verticalLong, verticalOf } from "../catalog";
+import { loadPodcasts, loadShows } from "../data";
+import { SearchResults } from "../SearchResults";
 import { useLoad, useTitle } from "../useLibrary";
-import { formatDay, hasCjk, matchesQuery, tone } from "../text";
-import { PODCAST_CATEGORIES } from "../types";
+import { formatDay, hasCjk } from "../text";
+import type { EpisodeIndex, ShowRecord } from "../types";
 
 export function PodcastsPage() {
-  const state = useLoad(loadPodcasts, "podcasts");
-  const news = useLoad(loadNews, "news");
+  const podcasts = useLoad(loadPodcasts, "podcasts");
+  const shows = useLoad(loadShows, "shows");
   const [params, setParams] = useSearchParams();
   const query = params.get("q") ?? "";
-  const category = params.get("cat") ?? "全部";
-  const show = params.get("show") ?? "";
+  const topic = params.get("k") ?? "";
+  const view = params.get("view") === "list" ? "list" : "board";
   useTitle("深度播客 · AI 碎碎念");
 
-  const categories = useMemo(() => {
-    const extras = state.status === "ready" ? state.data.map((item) => item.category) : [];
-    const seen = new Set<string>(PODCAST_CATEGORIES);
-    const out: string[] = [...PODCAST_CATEGORIES];
-    for (const item of extras) {
-      if (!item || seen.has(item)) continue;
-      seen.add(item);
-      out.push(item);
-    }
-    return out;
-  }, [state]);
+  if (query.trim()) return <SearchResults query={query} />;
+  if (podcasts.status === "error" || shows.status === "error") return <p className="notice">{podcasts.error || shows.error}</p>;
 
-  const shows = useMemo(() => {
-    if (state.status !== "ready") return [];
-    return [...new Set(state.data.map((item) => item.show).filter(Boolean))].sort((a, b) => a.localeCompare(b, "zh"));
-  }, [state]);
-
-  const filtered = useMemo(() => {
-    if (state.status !== "ready") return [];
-    return state.data.filter((item) => {
-      if (category !== "全部" && item.category !== category) return false;
-      if (show && item.show !== show) return false;
-      return matchesQuery(query, [item.displayTitle, item.title, item.englishTitle, item.summary, item.show, item.guest, item.category]);
-    });
-  }, [state, category, show, query]);
-
-  const newsHits =
-    news.status === "ready" && query.trim()
-      ? news.data.filter((item) => matchesQuery(query, [item.title, item.summary, item.source])).length
-      : 0;
-
-  function setParam(key: string, value: string, empty: string) {
+  function choose(key: string, value: string) {
     const next = new URLSearchParams(params);
-    if (!value || value === empty) next.delete(key);
+    if (!value) next.delete(key);
     else next.set(key, value);
     setParams(next, { replace: true });
   }
 
+  const episodes = podcasts.status === "ready" ? podcasts.data.filter((item) => !topic || verticalOf(item.category)?.id === topic) : [];
+  const visibleShows = shows.status === "ready"
+    ? shows.data
+        .map((show) => ({ show, episodes: episodes.filter((item) => item.showId === show.showId) }))
+        .filter((row) => row.episodes.length > 0)
+        .sort((a, b) => b.episodes.length - a.episodes.length || b.show.latestDate.localeCompare(a.show.latestDate))
+    : [];
+
   return (
-    <div className="journal">
-      <h1>把一场长谈读完</h1>
-      <p className="deck">先读摘要和判断，章节可以跳回原片。全文逐字稿折在文末，需要时再打开。</p>
-      <div className="index" role="toolbar" aria-label="播客分类">
-        {categories.map((item) => (
-          <button key={item} type="button" aria-pressed={category === item} onClick={() => setParam("cat", item, "全部")}>
-            {item}
+    <div className={view === "list" ? "journal wide" : "journal"}>
+      <h1>深度播客</h1>
+      <p className="deck">先按栏目和主持浏览。主题只是再筛一层，不拆开同一个栏目。</p>
+      <div className="index" role="toolbar" aria-label="播客视图">
+        <button type="button" aria-pressed={view === "board"} onClick={() => choose("view", "")}>栏目看板</button>
+        <button type="button" aria-pressed={view === "list"} onClick={() => choose("view", "list")}>时间线列表</button>
+      </div>
+      <div className="index" role="toolbar" aria-label="主题">
+        <button type="button" aria-pressed={!topic} onClick={() => choose("k", "")}>全部</button>
+        {VERTICALS.map((vertical) => (
+          <button key={vertical.id} type="button" aria-pressed={topic === vertical.id} onClick={() => choose("k", vertical.id)}>
+            {vertical.long}
           </button>
         ))}
       </div>
-      <div className="tools">
-        <select className="select" aria-label="按节目" value={show} onChange={(event) => setParam("show", event.target.value, "")}>
-          <option value="">全部节目</option>
-          {shows.map((item) => (
-            <option key={item} value={item}>
-              {item}
-            </option>
-          ))}
-        </select>
-      </div>
-      {state.status === "loading" ? <p className="notice">正在展开播客。</p> : null}
-      {state.status === "error" ? <p className="notice">{state.error}</p> : null}
-      {state.status === "ready" ? (
-        <>
-          <p className="count-line">
-            {filtered.length} 篇
-            {state.data.length !== filtered.length ? ` / 共 ${state.data.length} 篇` : ""}
-            {newsHits > 0 ? (
-              <>
-                {" "}
-                · <Link to={`/news?q=${encodeURIComponent(query)}`}>新闻里还有 {newsHits} 条</Link>
-              </>
-            ) : null}
-          </p>
-          {filtered.length === 0 ? <p className="notice">没有相符的播客。换个词，或把筛选清掉。</p> : null}
-          {filtered.map((item) => (
-            <article className="entry" key={item.slug}>
-              <p className="meta">
-                <span className={`cat ${tone(item.category)}`}>{item.category}</span>
-                {item.show ? <span className="dot">{item.show}</span> : null}
-                {item.guest ? <span className="dot">{item.guest}</span> : null}
-                {item.date ? <span className="dot">{formatDay(item.date)}</span> : null}
-              </p>
-              <h3 className={hasCjk(item.displayTitle) ? undefined : "latin"}>
-                <Link to={`/podcasts/${item.slug}${query ? `?q=${encodeURIComponent(query)}` : ""}`}>{item.displayTitle}</Link>
-              </h3>
-              {item.englishTitle && item.englishTitle !== item.displayTitle ? <p className="english-title">{item.englishTitle}</p> : null}
-              {item.summary ? <p className="sum clamp">{item.summary}</p> : null}
-            </article>
-          ))}
-        </>
+      {podcasts.status !== "ready" || shows.status !== "ready" ? <p className="notice">正在展开栏目。</p> : null}
+      {podcasts.status === "ready" && shows.status === "ready" && view === "board" ? (
+        <ShowBoard rows={visibleShows} topic={topic} />
       ) : null}
+      {podcasts.status === "ready" && view === "list" ? <Timeline episodes={episodes} /> : null}
+    </div>
+  );
+}
+
+function ShowBoard({ rows, topic }: { rows: Array<{ show: ShowRecord; episodes: EpisodeIndex[] }>; topic: string }) {
+  return (
+    <>
+      {SHELVES.map((shelf) => {
+        const group = rows.filter((row) => row.show.shelf === shelf);
+        if (group.length === 0) return null;
+        return (
+          <section key={shelf}>
+            <h2 className="shelf-name">{shelf}</h2>
+            <div className="show-grid">
+              {group.map(({ show, episodes }) => {
+                const latest = [...episodes].sort((a, b) => b.date.localeCompare(a.date))[0];
+                return (
+                  <Link className="show-line" key={show.showId} to={`/podcasts/shows/${show.showId}${topic ? `?k=${encodeURIComponent(topic)}` : ""}`}>
+                    <strong className={hasCjk(show.name) ? undefined : "latin"}>{show.name}</strong>
+                    <span>{[show.host, show.publisher].filter(Boolean).join(" · ")}</span>
+                    <em>
+                      {topic ? `${episodes.length} 期在此主题` : `${show.episodeCount} 期`}
+                      {latest ? ` · ${formatDay(latest.date)}` : ""}
+                      {latest ? ` · ${episodeTitle(latest)}` : ""}
+                    </em>
+                    {show.series?.length ? <i>{show.series.join(" · ")}</i> : null}
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })}
+    </>
+  );
+}
+
+function Timeline({ episodes }: { episodes: EpisodeIndex[] }) {
+  const rows = [...episodes].sort((a, b) => b.date.localeCompare(a.date) || a.displayTitle.localeCompare(b.displayTitle, "zh"));
+  return (
+    <div className="timeline-wrap">
+      <p className="count-line">{rows.length} 期</p>
+      <table className="timeline">
+        <thead>
+          <tr>
+            <th>日期</th>
+            <th>栏目</th>
+            <th>标题</th>
+            <th>嘉宾</th>
+            <th>主题</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((item) => (
+            <tr key={item.slug}>
+              <td>{item.date.slice(5)}</td>
+              <td>{item.showId ? <Link to={`/podcasts/shows/${item.showId}`}>{showOf(item)}</Link> : showOf(item)}</td>
+              <td className={hasCjk(episodeTitle(item)) ? undefined : "latin"}>
+                <Link to={`/podcasts/${item.slug}`}>{episodeTitle(item)}</Link>
+                {item.series ? <i className="series-tag">{item.series}</i> : null}
+              </td>
+              <td>{item.guest}</td>
+              <td>{verticalLong(item.category)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }

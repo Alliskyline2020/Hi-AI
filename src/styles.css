@@ -434,8 +434,151 @@ p { text-wrap: pretty; }
 }
 .admin-days b { font-weight: 500; color: var(--ink2); }
 
+.journal.wide { width: min(72rem, calc(100% - 32px)); }
+.index a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-right: 14px;
+  color: var(--ink2);
+  text-decoration: none;
+}
+.back-row { margin: 0; }
+.back-row a { color: var(--green2); text-decoration: none; }
+.home-vert { margin-top: 14px; }
+.home-vert h3 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 4px;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+.home-vert h3 span, .board summary span { color: var(--mute); font-family: var(--sans); font-weight: 500; }
+.home-line { margin: 0; line-height: 1.55; }
+.home-line a { color: var(--ink); text-decoration: none; }
+.home-line a:hover { color: var(--green2); }
+.more-links { margin: 16px 0 0; }
+.more-links a { text-decoration: none; }
+.show-rail {
+  display: flex;
+  gap: 16px;
+  max-width: 100%;
+  margin: 8px 0 4px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+.show-card {
+  flex: 0 0 11.5rem;
+  min-height: 7.5rem;
+  padding-top: 8px;
+  border-top: 1px solid var(--ink);
+  color: inherit;
+  text-decoration: none;
+}
+.show-card strong, .show-line strong { display: block; font-family: var(--serif); font-size: 1.15rem; font-weight: 650; line-height: 1.35; }
+.show-card span, .show-line span, .show-card em, .show-line em, .issue-row span, .issue-row em {
+  display: block;
+  color: var(--ink2);
+  font-style: normal;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.show-line em, .issue-row em {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.show-line i, .series-tag {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--gold);
+  font-style: normal;
+  font-size: 12px;
+}
+.shelf-name {
+  margin: 28px 0 0;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 650;
+}
+.show-grid { display: grid; }
+.show-line {
+  display: block;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  color: inherit;
+  text-decoration: none;
+}
+.issue-row {
+  display: block;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  color: inherit;
+  text-decoration: none;
+}
+.issue-row strong { display: block; font-family: var(--serif); font-size: 1.08rem; font-weight: 650; }
+.issue-chips { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 8px; }
+.issue-chips a {
+  min-width: 4.5rem;
+  color: inherit;
+  text-decoration: none;
+  border-top: 1px solid var(--rule);
+  padding-top: 6px;
+}
+.issue-chips b { display: block; font-family: var(--serif); font-weight: 650; }
+.issue-chips span { color: var(--mute); font-size: 13px; }
+.issue-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; }
+.issue-nav a { text-decoration: none; }
+.entry.tight { padding: 10px 0; }
+.entry.tight h3 { margin: 0; font-size: 1.05rem; }
+.board { display: block; }
+.board details { border-bottom: 1px solid var(--rule); }
+.board summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+.board summary::-webkit-details-marker { display: none; }
+.timeline-wrap { max-width: 100%; overflow-x: auto; }
+.timeline { width: 100%; border-collapse: collapse; font-size: 14px; }
+.timeline th, .timeline td {
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+.timeline th { color: var(--mute); font-weight: 500; font-size: 12px; }
+.timeline td:nth-child(4) { max-width: 16rem; }
+.timeline a { color: inherit; }
+.lecture .back a { color: inherit; text-decoration: none; }
+.lecture .back span { margin: 0 4px; color: var(--mute); }
+
+@media (max-width: 520px) {
+  .mast-mark { letter-spacing: 0.04em; font-size: 1.15rem; }
+  .mast-nav a { padding: 0 6px; font-size: 14px; }
+}
+
+@media (min-width: 720px) {
+  .show-grid { grid-template-columns: 1fr 1fr; column-gap: 28px; }
+}
+
 @media (min-width: 880px) {
   .journal { padding-top: 40px; }
   .entry h3 { font-size: 1.35rem; }
+  .entry.tight h3 { font-size: 1.12rem; }
   .admin-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .board {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px 22px;
+    align-items: start;
+  }
+  .board details { border-bottom: 0; }
+  .board summary { pointer-events: none; }
 }

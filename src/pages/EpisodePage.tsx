@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { loadEpisode } from "../data";
+import { episodeTitle, verticalLong } from "../catalog";
+import { loadEpisode, loadPodcasts } from "../data";
 import { useLoad, useTitle } from "../useLibrary";
 import { formatClock, formatDay, highlight, isAsrDisclaimer, matchesQuery, timestampHref, visibleText } from "../text";
 import type { Episode, InsightItem, InsightSection, TranscriptSegment } from "../types";
@@ -30,7 +31,7 @@ export function EpisodePage() {
   const [params] = useSearchParams();
   const query = params.get("q") ?? "";
   const state = useLoad(() => loadEpisode(slug), slug);
-  useTitle(state.status === "ready" ? `${state.data.displayTitle} · AI 碎碎念` : "播客 · AI 碎碎念");
+  useTitle(state.status === "ready" ? `${state.data.displayTitle} · AI 碎碎念` : "深度播客 · AI 碎碎念");
 
   if (state.status === "loading") return <p className="notice journal">正在展开这一篇。</p>;
   if (state.status === "error") return <p className="notice journal">{state.error}</p>;
@@ -38,10 +39,17 @@ export function EpisodePage() {
 }
 
 function Reader({ episode, backQuery }: { episode: Episode; backQuery: string }) {
+  const catalog = useLoad(loadPodcasts, "podcasts");
+  const indexed = catalog.status === "ready" ? catalog.data.find((item) => item.slug === episode.slug) : undefined;
+  const showName = indexed?.showName || episode.show;
+  const showId = indexed?.showId;
+  const host = indexed?.host;
+  const title = episodeTitle({ ...episode, showName, showRaw: indexed?.showRaw || episode.show });
   const [open, setOpen] = useState(false);
   const [transcriptQuery, setTranscriptQuery] = useState("");
   const [showOriginal, setShowOriginal] = useState(false);
   const back = backQuery ? `/podcasts?q=${encodeURIComponent(backQuery)}` : "/podcasts";
+  useTitle(`${title} · AI 碎碎念`);
   const hasOriginal = episode.transcript.some((segment) => segment.original);
   const visibleTranscript = useMemo(() => {
     const needle = transcriptQuery.trim();
@@ -57,20 +65,28 @@ function Reader({ episode, backQuery }: { episode: Episode; backQuery: string })
   return (
     <article className="lecture">
       <div className="wrap">
-        <Link className="back" to={back}>← 播客</Link>
+        <p className="back">
+          <Link to={back}>深度播客</Link>
+          {showId ? (
+            <>
+              <span> / </span>
+              <Link to={`/podcasts/shows/${showId}`}>{showName}</Link>
+            </>
+          ) : null}
+        </p>
         <header className="hero">
-          <p className="kicker">{episode.category}</p>
-          <h1>{episode.displayTitle}</h1>
-          {episode.englishTitle && episode.englishTitle !== episode.displayTitle ? <p className="subtitle">{episode.englishTitle}</p> : null}
+          <p className="kicker">{showName || verticalLong(episode.category)}</p>
+          <h1>{title}</h1>
+          {episode.englishTitle && episode.englishTitle !== title ? <p className="subtitle">{episode.englishTitle}</p> : null}
           <p className="byline">
-            {episode.guest ? <b>{episode.guest}</b> : null}
-            {episode.guest && episode.show ? " · " : null}
-            {episode.show}
+            {host ? <b>{host}</b> : null}
+            {host && episode.guest ? " · " : null}
+            {episode.guest ? <span>{episode.guest}</span> : null}
           </p>
           <div className="meta-grid">
             {episode.date ? <div><span>日期</span>{formatDay(episode.date)}</div> : null}
-            {episode.category ? <div><span>分类</span>{episode.category}</div> : null}
-            {episode.show ? <div><span>节目</span>{episode.show}</div> : null}
+            {episode.category ? <div><span>主题</span>{verticalLong(episode.category)}</div> : null}
+            {showName ? <div><span>栏目</span>{showId ? <Link to={`/podcasts/shows/${showId}`}>{showName}</Link> : showName}</div> : null}
             {episode.sourceUrl ? (
               <div>
                 <span>原片</span>

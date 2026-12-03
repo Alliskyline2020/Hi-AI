@@ -1,169 +1,145 @@
 import { Link, useSearchParams } from "react-router-dom";
-import { loadNews, loadPodcasts } from "../data";
+import { episodeTitle, issueItems, pickFeatured, showOf, topShows, VERTICALS, verticalLong } from "../catalog";
+import { loadIssues, loadNews, loadPodcasts, loadShows } from "../data";
+import { SearchResults } from "../SearchResults";
 import { useLoad, useTitle } from "../useLibrary";
-import { formatDay, formatRange, hasCjk, matchesQuery, tone } from "../text";
+import { formatDay, formatWeekday, hasCjk } from "../text";
+import type { EpisodeIndex, IssueRecord, NewsItem, ShowRecord } from "../types";
 
 export function HomePage() {
   const news = useLoad(loadNews, "news");
   const podcasts = useLoad(loadPodcasts, "podcasts");
+  const shows = useLoad(loadShows, "shows");
+  const issues = useLoad(loadIssues, "issues");
   const [params] = useSearchParams();
   const query = params.get("q") ?? "";
   useTitle(query ? `搜索「${query}」 · AI 碎碎念` : "AI 碎碎念 · 每日资讯与深度播客");
 
-  if (news.status === "error" || podcasts.status === "error") {
-    return <p className="notice">{news.error || podcasts.error}</p>;
+  if (query.trim()) return <SearchResults query={query} />;
+  if (news.status === "error" || podcasts.status === "error" || shows.status === "error" || issues.status === "error") {
+    return <p className="notice">{news.error || podcasts.error || shows.error || issues.error}</p>;
   }
-  if (news.status !== "ready" || podcasts.status !== "ready") {
+  if (news.status !== "ready" || podcasts.status !== "ready" || shows.status !== "ready" || issues.status !== "ready") {
     return <p className="notice">正在展开目录。</p>;
   }
 
-  const newsRows = news.data;
-  const podcastRows = podcasts.data;
-  const dates = newsRows.map((item) => item.date);
+  const latest = issues.data[0];
+  const featured = pickFeatured(podcasts.data, 3);
+  const shelf = topShows(shows.data, 8);
+  const recent = issues.data.slice(0, 12);
 
-  if (query.trim()) {
-    const newsHits = newsRows.filter((item) => matchesQuery(query, [item.title, item.summary, item.source, item.category]));
-    const podcastHits = podcastRows.filter((item) =>
-      matchesQuery(query, [item.displayTitle, item.title, item.summary, item.show, item.guest, item.category]),
-    );
-    return (
-      <div className="journal">
-        <h1>「{query.trim()}」</h1>
-        <p className="count-line">
-          新闻 {newsHits.length} 条 · 播客 {podcastHits.length} 篇
-        </p>
-        <div className="rule-head">
-          <h2>每日新闻</h2>
-          <Link to={`/news?q=${encodeURIComponent(query)}`}>看全部</Link>
-        </div>
-        {newsHits.length === 0 ? <p className="notice">新闻里没有这一条。</p> : null}
-        {newsHits.slice(0, 8).map((item) => (
-          <article className="entry" key={item.id}>
-            <p className="meta">
-              <span className={`cat ${tone(item.category)}`}>{item.category}</span>
-              <span className="dot">{formatDay(item.date)}</span>
-              {item.source ? (
-                <span className="dot">
-                  {item.url ? (
-                    <a href={item.url} target="_blank" rel="noopener noreferrer">
-                      {item.source}
-                    </a>
-                  ) : (
-                    item.source
-                  )}
-                </span>
-              ) : null}
-            </p>
-            <h3 className={hasCjk(item.title) ? undefined : "latin"}>
-              {item.url ? (
-                <a href={item.url} target="_blank" rel="noopener noreferrer">
-                  {item.title}
-                </a>
-              ) : (
-                item.title
-              )}
-            </h3>
-            {item.summary ? <p className="sum">{item.summary}</p> : null}
-          </article>
-        ))}
-        <div className="rule-head">
-          <h2>深度播客</h2>
-          <Link to={`/podcasts?q=${encodeURIComponent(query)}`}>看全部</Link>
-        </div>
-        {podcastHits.length === 0 ? <p className="notice">播客里没有这一篇。</p> : null}
-        {podcastHits.slice(0, 8).map((item) => (
-          <article className="entry" key={item.slug}>
-            <p className="meta">
-              <span className={`cat ${tone(item.category)}`}>{item.category}</span>
-              {item.show ? <span className="dot">{item.show}</span> : null}
-              {item.date ? <span className="dot">{formatDay(item.date)}</span> : null}
-            </p>
-            <h3 className={hasCjk(item.displayTitle) ? undefined : "latin"}>
-              <Link to={`/podcasts/${item.slug}`}>{item.displayTitle}</Link>
-            </h3>
-            {item.summary ? <p className="sum clamp">{item.summary}</p> : null}
-          </article>
-        ))}
-      </div>
-    );
-  }
-
-  const latestDate = dates[0];
-  const latestNews = latestDate ? newsRows.filter((item) => item.date === latestDate).slice(0, 4) : [];
-  const latestPodcasts = podcastRows.slice(0, 4);
-
-    return (
+  return (
     <div className="journal">
       <h1>AI 碎碎念</h1>
-      <p className="deck">每日资讯与深度播客。把一天里值得留下的消息，和聊透一件事的长访谈，收成可以慢慢读的一栏。</p>
-      <p className="byline">
-        {newsRows.length || podcastRows.length
-          ? `新闻 ${newsRows.length} 条 · 播客 ${podcastRows.length} 篇${dates.length ? ` · ${formatRange(dates)}` : ""}`
-          : "目录还空着"}
-      </p>
+      <p className="deck">一份按日整理的早报，和按栏目收好的长访谈。</p>
+      {latest ? <LatestIssue issue={latest} news={news.data} /> : <p className="notice">早报还没有放进来。</p>}
+      <Featured episodes={featured} />
+      <ShowRail shows={shelf} />
+      <RecentIssues issues={recent} />
+    </div>
+  );
+}
 
+function LatestIssue({ issue, news }: { issue: IssueRecord; news: NewsItem[] }) {
+  const items = issueItems(issue, news);
+  return (
+    <section>
       <div className="rule-head">
-        <h2>每日新闻</h2>
-        <Link to="/news">全部 {newsRows.length || ""}</Link>
+        <h2>最新一期</h2>
+        <Link to={`/news/${issue.date}`}>阅读本期</Link>
       </div>
-      {latestNews.length === 0 ? (
-        <p className="notice">这一栏还空着。新的一天放进来之后，会从最近的日期开始。</p>
-      ) : (
-        <>
-          <p className="day">{formatDay(latestDate ?? "")}</p>
-          {latestNews.map((item) => (
-            <article className="entry" key={item.id}>
-              <p className="meta">
-                <span className={`cat ${tone(item.category)}`}>{item.category}</span>
-                {item.source ? (
-                  <span className="dot">
-                    {item.url ? (
-                      <a href={item.url} target="_blank" rel="noopener noreferrer">
-                        {item.source}
-                      </a>
-                    ) : (
-                      item.source
-                    )}
-                  </span>
-                ) : null}
-              </p>
-              <h3 className={hasCjk(item.title) ? undefined : "latin"}>
+      <p className="byline">
+        {issue.date} · {formatWeekday(issue.date)} · 第 {issue.issueNo} 期 · 共 {issue.itemIds.length} 条
+        {issue.incomplete ? " · 试刊" : ""}
+      </p>
+      {VERTICALS.map((vertical) => {
+        const rows = items.filter((item) => item.category === vertical.id);
+        return (
+          <div key={vertical.id} className="home-vert">
+            <h3>
+              {vertical.long}
+              <span>{rows.length}</span>
+            </h3>
+            {rows.slice(0, 2).map((item) => (
+              <p key={item.id} className={hasCjk(item.title) ? "home-line" : "home-line latin"}>
                 {item.url ? (
-                  <a href={item.url} target="_blank" rel="noopener noreferrer">
-                    {item.title}
-                  </a>
+                  <a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a>
                 ) : (
                   item.title
                 )}
-              </h3>
-              {item.summary ? <p className="sum">{item.summary}</p> : null}
-            </article>
-          ))}
-        </>
-      )}
+              </p>
+            ))}
+          </div>
+        );
+      })}
+      <p className="more-links">
+        <Link to="/news">往期目录</Link>
+      </p>
+    </section>
+  );
+}
 
+function Featured({ episodes }: { episodes: EpisodeIndex[] }) {
+  return (
+    <section>
       <div className="rule-head">
-        <h2>深度播客</h2>
-        <Link to="/podcasts">全部 {podcastRows.length || ""}</Link>
+        <h2>播客精选</h2>
+        <Link to="/podcasts">全部播客</Link>
       </div>
-      {latestPodcasts.length === 0 ? (
-        <p className="notice">长访谈还没有放进来。放进来之后，从摘要读到章节，全文留在文末。</p>
-      ) : (
-        latestPodcasts.map((item) => (
-          <article className="entry" key={item.slug}>
-            <p className="meta">
-              <span className={`cat ${tone(item.category)}`}>{item.category}</span>
-              {item.show ? <span className="dot">{item.show}</span> : null}
-              {item.guest ? <span className="dot">{item.guest}</span> : null}
-              {item.date ? <span className="dot">{formatDay(item.date)}</span> : null}
-            </p>
-            <h3 className={hasCjk(item.displayTitle) ? undefined : "latin"}>
-              <Link to={`/podcasts/${item.slug}`}>{item.displayTitle}</Link>
-            </h3>
-            {item.summary ? <p className="sum clamp">{item.summary}</p> : null}
-          </article>
-        ))
-      )}
-    </div>
+      {episodes.length === 0 ? <p className="notice">最近两周还没有新的一集。</p> : null}
+      {episodes.map((item) => (
+        <article className="entry" key={item.slug}>
+          <p className="meta">
+            <Link to={item.showId ? `/podcasts/shows/${item.showId}` : "/podcasts"}>{showOf(item)}</Link>
+            {item.host ? <span className="dot">{item.host}</span> : null}
+            <span className="dot">{verticalLong(item.category)}</span>
+            {item.date ? <span className="dot">{formatDay(item.date)}</span> : null}
+          </p>
+          <h3 className={hasCjk(episodeTitle(item)) ? undefined : "latin"}>
+            <Link to={`/podcasts/${item.slug}`}>{episodeTitle(item)}</Link>
+          </h3>
+          {item.guest ? <p className="sum clamp">{item.guest}</p> : null}
+        </article>
+      ))}
+    </section>
+  );
+}
+
+function ShowRail({ shows }: { shows: ShowRecord[] }) {
+  return (
+    <section>
+      <div className="rule-head">
+        <h2>栏目</h2>
+        <Link to="/podcasts">查看全部栏目</Link>
+      </div>
+      <div className="show-rail">
+        {shows.map((show) => (
+          <Link className="show-card" key={show.showId} to={`/podcasts/shows/${show.showId}`}>
+            <strong className={hasCjk(show.name) ? undefined : "latin"}>{show.name}</strong>
+            <span>{show.host || show.publisher}</span>
+            <em>{show.episodeCount} 期 · {formatDay(show.latestDate)}</em>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function RecentIssues({ issues }: { issues: IssueRecord[] }) {
+  return (
+    <section>
+      <div className="rule-head">
+        <h2>往期早报</h2>
+        <Link to="/news">全部期数</Link>
+      </div>
+      <div className="issue-chips">
+        {issues.map((issue) => (
+          <Link key={issue.date} to={`/news/${issue.date}`}>
+            <b>{issue.date.slice(5)}</b>
+            <span>{issue.itemIds.length} 条</span>
+          </Link>
+        ))}
+      </div>
+    </section>
   );
 }

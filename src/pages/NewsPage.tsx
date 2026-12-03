@@ -1,108 +1,82 @@
-import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { loadNews, loadPodcasts } from "../data";
+import { issueItems, monthLabel, VERTICALS, verticalLong } from "../catalog";
+import { loadIssues, loadNews } from "../data";
+import { IssueBody } from "./IssuePage";
+import { SearchResults } from "../SearchResults";
 import { useLoad, useTitle } from "../useLibrary";
-import { formatDay, hasCjk, matchesQuery, tone } from "../text";
-import { NEWS_CATEGORIES, type NewsItem } from "../types";
+import { formatWeekday } from "../text";
+import type { IssueRecord, NewsItem } from "../types";
 
 export function NewsPage() {
-  const state = useLoad(loadNews, "news");
-  const podcasts = useLoad(loadPodcasts, "podcasts");
+  const news = useLoad(loadNews, "news");
+  const issues = useLoad(loadIssues, "issues");
   const [params, setParams] = useSearchParams();
   const query = params.get("q") ?? "";
-  const category = params.get("cat") ?? "全部";
-  const date = params.get("date") ?? "";
-  useTitle("每日新闻 · AI 碎碎念");
+  const focus = params.get("k") ?? "";
+  const view = params.get("view") === "board" ? "board" : "archive";
+  useTitle("每日资讯 · AI 碎碎念");
 
-  const categories = useMemo(() => {
-    const extras = state.status === "ready" ? state.data.map((item) => item.category) : [];
-    return uniqueCats(NEWS_CATEGORIES, extras);
-  }, [state]);
+  if (query.trim()) return <SearchResults query={query} />;
+  if (news.status === "error" || issues.status === "error") return <p className="notice">{news.error || issues.error}</p>;
 
-  const dates = useMemo(() => {
-    if (state.status !== "ready") return [];
-    return [...new Set(state.data.map((item) => item.date))].sort((a, b) => b.localeCompare(a));
-  }, [state]);
-
-  const filtered = useMemo(() => {
-    if (state.status !== "ready") return [];
-    return state.data.filter((item) => {
-      if (category !== "全部" && item.category !== category) return false;
-      if (date && item.date !== date) return false;
-      return matchesQuery(query, [item.title, item.summary, item.source, item.category]);
-    });
-  }, [state, category, date, query]);
-
-  const podcastHits =
-    podcasts.status === "ready" && query.trim()
-      ? podcasts.data.filter((item) =>
-          matchesQuery(query, [item.displayTitle, item.title, item.summary, item.show, item.guest]),
-        ).length
-      : 0;
-
-  function setParam(key: string, value: string, empty: string) {
+  function choose(key: string, value: string) {
     const next = new URLSearchParams(params);
-    if (!value || value === empty) next.delete(key);
+    if (!value) next.delete(key);
     else next.set(key, value);
     setParams(next, { replace: true });
   }
 
+  const latest = issues.status === "ready" ? issues.data[0] : undefined;
+
   return (
-    <div className="journal">
-      <h1>今天值得留下的</h1>
-      <p className="deck">AI、科技、金融、军事。同一件事只留一条，点开来源会在新标签打开。</p>
-      <div className="index" role="toolbar" aria-label="新闻分类">
-        {categories.map((item) => (
-          <button key={item} type="button" aria-pressed={category === item} onClick={() => setParam("cat", item, "全部")}>
-            {item}
+    <div className={view === "board" ? "journal wide" : "journal"}>
+      <h1>每日资讯</h1>
+      <p className="deck">按期归档。每天是同一份早报，四个板块的顺序不变。</p>
+      <div className="index" role="toolbar" aria-label="目录视图">
+        <button type="button" aria-pressed={view === "archive"} onClick={() => choose("view", "")}>期次目录</button>
+        <button type="button" aria-pressed={view === "board"} onClick={() => choose("view", "board")}>四列看板</button>
+      </div>
+      <div className="index" role="toolbar" aria-label="垂类">
+        <button type="button" aria-pressed={!focus} onClick={() => choose("k", "")}>全部</button>
+        {VERTICALS.map((vertical) => (
+          <button key={vertical.id} type="button" aria-pressed={focus === vertical.id} onClick={() => choose("k", vertical.id)}>
+            {vertical.long}
           </button>
         ))}
       </div>
-      <div className="tools">
-        <select className="select" aria-label="按日期" value={date} onChange={(event) => setParam("date", event.target.value, "")}>
-          <option value="">全部日期</option>
-          {dates.map((item) => (
-            <option key={item} value={item}>
-              {formatDay(item)}
-            </option>
-          ))}
-        </select>
-      </div>
-      {state.status === "loading" ? <p className="notice">正在展开新闻。</p> : null}
-      {state.status === "error" ? <p className="notice">{state.error}</p> : null}
-      {state.status === "ready" ? (
+      {news.status !== "ready" || issues.status !== "ready" ? <p className="notice">正在展开早报。</p> : null}
+      {news.status === "ready" && issues.status === "ready" && view === "archive" ? (
+        <IssueDirectory issues={issues.data} news={news.data} focus={focus} />
+      ) : null}
+      {news.status === "ready" && latest && view === "board" ? (
         <>
-          <p className="count-line">
-            {filtered.length} 条
-            {state.data.length !== filtered.length ? ` / 共 ${state.data.length} 条` : ""}
-            {podcastHits > 0 ? (
-              <>
-                {" "}
-                · <Link to={`/podcasts?q=${encodeURIComponent(query)}`}>播客里还有 {podcastHits} 篇</Link>
-              </>
-            ) : null}
+          <p className="byline">
+            看板上是最新一期 · <Link to={`/news/${latest.date}`}>第 {latest.issueNo} 期 {latest.date}</Link>
           </p>
-          {filtered.length === 0 ? <p className="notice">没有相符的新闻。换个词，或把筛选清掉。</p> : <NewsGroups items={filtered} />}
+          <IssueBody issue={latest} news={news.data} density="compact" view="board" focus={focus} />
         </>
       ) : null}
     </div>
   );
 }
 
-function NewsGroups({ items }: { items: NewsItem[] }) {
-  const groups: Array<{ date: string; items: NewsItem[] }> = [];
-  for (const item of items) {
-    const last = groups[groups.length - 1];
-    if (!last || last.date !== item.date) groups.push({ date: item.date, items: [item] });
-    else last.items.push(item);
+function IssueDirectory({ issues, news, focus }: { issues: IssueRecord[]; news: NewsItem[]; focus: string }) {
+  const visible = issues.filter((issue) => !focus || (issue.counts[focus] ?? 0) > 0);
+  const months: Array<{ label: string; issues: IssueRecord[] }> = [];
+  for (const issue of visible) {
+    const label = monthLabel(issue.date);
+    const last = months[months.length - 1];
+    if (!last || last.label !== label) months.push({ label, issues: [issue] });
+    else last.issues.push(issue);
   }
   return (
     <>
-      {groups.map((group) => (
-        <section key={group.date}>
-          <h2 className="day">{formatDay(group.date)}</h2>
-          {group.items.map((item) => (
-            <NewsCard key={item.id} item={item} />
+      <p className="count-line">{visible.length} 期{focus ? ` · 只看${verticalLong(focus)}` : ""}</p>
+      {months.map((month) => (
+        <section key={month.label}>
+          <h2 className="day">{month.label}</h2>
+          {month.issues.map((issue) => (
+            <IssueRow key={issue.date} issue={issue} news={news} focus={focus} />
           ))}
         </section>
       ))}
@@ -110,51 +84,20 @@ function NewsGroups({ items }: { items: NewsItem[] }) {
   );
 }
 
-function NewsCard({ item }: { item: NewsItem }) {
-  const [open, setOpen] = useState(false);
-  const long = item.summary.length > 180;
+function IssueRow({ issue, news, focus }: { issue: IssueRecord; news: NewsItem[]; focus: string }) {
+  const items = issueItems(issue, news);
+  const leads = (focus ? items.filter((item) => item.category === focus) : items).slice(0, 1);
+  const counts = focus
+    ? `${verticalLong(focus)} ${issue.counts[focus] ?? 0}`
+    : VERTICALS.map((vertical) => `${vertical.long} ${issue.counts[vertical.id] ?? 0}`).join(" · ");
   return (
-    <article className="entry">
-      <p className="meta">
-        <span className={`cat ${tone(item.category)}`}>{item.category}</span>
-        {item.source ? (
-          <span className="dot">
-            {item.url ? (
-              <a href={item.url} target="_blank" rel="noopener noreferrer">
-                {item.source}
-              </a>
-            ) : (
-              item.source
-            )}
-          </span>
-        ) : null}
-      </p>
-      <h3 className={hasCjk(item.title) ? undefined : "latin"}>
-        {item.url ? (
-          <a href={item.url} target="_blank" rel="noopener noreferrer">
-            {item.title}
-          </a>
-        ) : (
-          item.title
-        )}
-      </h3>
-      {item.summary ? <p className={long && !open ? "sum clamp" : "sum"}>{item.summary}</p> : null}
-      {long ? (
-        <button className="more" type="button" onClick={() => setOpen((value) => !value)}>
-          {open ? "收起" : "展开摘要"}
-        </button>
-      ) : null}
-    </article>
+    <Link className="issue-row" to={focus ? `/news/${issue.date}?k=${encodeURIComponent(focus)}` : `/news/${issue.date}`}>
+      <strong>
+        {issue.date} · {formatWeekday(issue.date)} · 第 {issue.issueNo} 期
+        {issue.incomplete ? " · 试刊" : ""}
+      </strong>
+      <span>{counts}</span>
+      {leads[0] ? <em>{leads.map((item) => item.title).join(" / ")}</em> : null}
+    </Link>
   );
-}
-
-function uniqueCats(base: readonly string[], extras: string[]): string[] {
-  const seen = new Set(base);
-  const out = [...base];
-  for (const item of extras) {
-    if (!item || seen.has(item)) continue;
-    seen.add(item);
-    out.push(item);
-  }
-  return out;
 }

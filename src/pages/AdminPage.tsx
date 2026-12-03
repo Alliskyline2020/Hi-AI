@@ -258,8 +258,9 @@ function Bars({ rows, labelOf }: { rows: Bucket[]; labelOf?: (key: string) => st
 
 function pageName(path: string, titles: Map<string, string>) {
   if (path === "/" || path === "") return "首页";
-  if (path === "/news") return "每日资讯";
+  if (path === "/news" || path.startsWith("/news/")) return "每日资讯";
   if (path === "/podcasts") return "深度播客";
+  if (path.startsWith("/podcasts/shows/")) return "栏目";
   const match = /^\/podcasts\/([^/?#]+)/.exec(path);
   if (match) return titles.get(decodeURIComponent(match[1])) || "播客";
   return path;

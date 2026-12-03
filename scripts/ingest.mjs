@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
+import { applyTaxonomy } from "./taxonomy.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dataDir = path.join(root, "data");
@@ -984,6 +985,10 @@ function writeLibrary({ news, episodes }) {
   writeFileSync(path.join(dataDir, "podcasts", "index.json"), `${JSON.stringify(index, null, 2)}\n`);
   for (const episode of episodes) {
     writeFileSync(path.join(dataDir, "podcasts", `${episode.slug}.json`), `${JSON.stringify(episode, null, 2)}\n`);
+  }
+  const taxonomy = applyTaxonomy(dataDir);
+  if (taxonomy.applied) {
+    console.log(`栏目 ${taxonomy.shows} 个，早报 ${taxonomy.issues} 期，Odd Lots ${taxonomy.oddLots} 期。`);
   }
 }
 
