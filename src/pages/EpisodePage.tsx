@@ -3,7 +3,7 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import { episodeTitle, verticalLong } from "../catalog";
 import { loadEpisode, loadPodcasts } from "../data";
 import { useLoad, useTitle } from "../useLibrary";
-import { formatClock, formatDay, highlight, isAsrDisclaimer, matchesQuery, timestampHref, visibleText } from "../text";
+import { formatClock, formatDay, highlight, isAsrDisclaimer, matchesQuery, speakerColor, splitParagraphs, timestampHref, visibleText } from "../text";
 import type { Episode, InsightItem, InsightSection, TranscriptSegment } from "../types";
 
 const SECTION_EN: Record<string, string> = {
@@ -48,13 +48,25 @@ function Reader({ episode, backQuery }: { episode: Episode; backQuery: string })
   const [open, setOpen] = useState(false);
   const [transcriptQuery, setTranscriptQuery] = useState("");
   const [showOriginal, setShowOriginal] = useState(false);
+  const [speakerFilter, setSpeakerFilter] = useState("");
   const back = backQuery ? `/podcasts?q=${encodeURIComponent(backQuery)}` : "/podcasts";
   useTitle(`${title} · AI 碎碎念`);
   const hasOriginal = episode.transcript.some((segment) => segment.original);
+  const speakers = useMemo(() => {
+    const names: string[] = [];
+    for (const segment of episode.transcript) {
+      if (segment.speaker && !names.includes(segment.speaker)) names.push(segment.speaker);
+    }
+    return names;
+  }, [episode.transcript]);
   const visibleTranscript = useMemo(() => {
     const needle = transcriptQuery.trim();
-    return episode.transcript.filter((segment) => matchesQuery(needle, [segment.text, segment.original, segment.speaker]));
-  }, [episode.transcript, transcriptQuery]);
+    return episode.transcript.filter((segment) => {
+      if (speakerFilter && segment.speaker !== speakerFilter) return false;
+      return matchesQuery(needle, [segment.text, segment.original, segment.speaker]);
+    });
+  }, [episode.transcript, transcriptQuery, speakerFilter]);
+  const hasVideo = Boolean(timestampHref(episode, 0));
   const stats = STATS.flatMap(([kind, label, className]) => {
     const count = episode.sections.find((item) => item.kind === kind)?.items?.length ?? 0;
     return count > 0 ? [{ kind, label, className, count }] : [];
@@ -119,7 +131,18 @@ function Reader({ episode, backQuery }: { episode: Episode; backQuery: string })
               <h2>完整逐字稿</h2>
               <span className="en">Full Transcript</span>
             </div>
-            <p className="lead">点击时间码可跳到原片。全文默认收起，需要时再展开。</p>
+            <p className="lead">{hasVideo ? "有视频的时间码可以跳到原片。全文默认收起，需要时再展开。" : "这篇没有可跳转的视频，时间码只作标记。全文默认收起。"}</p>
+            {speakers.length >= 2 ? (
+              <div className="cast" role="toolbar" aria-label="角色">
+                <button type="button" aria-pressed={speakerFilter === ""} onClick={() => setSpeakerFilter("")}>全部角色</button>
+                {speakers.map((name) => (
+                  <button key={name} type="button" aria-pressed={speakerFilter === name} onClick={() => setSpeakerFilter(name)}>
+                    <i style={{ background: speakerColor(name) }} />
+                    {name}
+                  </button>
+                ))}
+              </div>
+            ) : null}
             <div className="tx-tools">
               <div className="search">
                 <input
@@ -187,7 +210,7 @@ function SectionBlock({ section, episode, index }: { section: InsightSection; ep
     return (
       <section id="quotes">
         {heading}
-        <p className="lead">点击时间码即可跳转原片对应位置。</p>
+        <p className="lead">{timestampHref(episode, 0) ? "有视频的时间码可以跳到原片对应位置。" : "时间码标出谈话里的位置。"}</p>
         <div className="quotes">
           {items.map((item, i) => <Quote key={i} item={item} episode={episode} />)}
         </div>
@@ -264,8 +287,11 @@ function Chapter({ item, episode }: { item: InsightItem; episode: Episode }) {
     <li className={tone}>
       <span className="ch-dot" />
       <Stamp item={item} episode={episode} />
-      {kind ? <span className="ch-kind">{kind}</span> : <span />}
-      <span className="ch-name">{item.text}</span>
+      {kind && kind.length <= 16 ? <span className="ch-kind">{kind}</span> : <span />}
+      <span className="ch-name">
+        {item.text}
+        {kind.length > 16 ? <span className="ch-note">{kind}</span> : null}
+      </span>
     </li>
   );
 }
@@ -340,7 +366,7 @@ function Play({ item, episode, index }: { item: InsightItem; episode: Episode; i
 function Stamp({ item, episode }: { item: InsightItem; episode: Episode }) {
   const label = item.timestampLabel || formatClock(item.timestamp);
   if (!label) return null;
-  const href = timestampHref(episode.sourceUrl, episode.bvid, item.timestamp);
+  const href = timestampHref(episode, item.timestamp);
   if (!href) return <span className="ts">▶ {label}</span>;
   return (
     <a className="ts" href={href} target="_blank" rel="noopener noreferrer">
@@ -351,16 +377,35 @@ function Stamp({ item, episode }: { item: InsightItem; episode: Episode }) {
 
 function Segment({ segment, episode, query, showOriginal }: { segment: TranscriptSegment; episode: Episode; query: string; showOriginal: boolean }) {
   const label = formatClock(segment.timestamp);
-  const href = timestampHref(episode.sourceUrl, episode.bvid, segment.timestamp);
+  const href = timestampHref(episode, segment.timestamp);
+  const color = segment.speaker ? speakerColor(segment.speaker) : undefined;
+  const paragraphs = splitParagraphs(segment.text);
+  const original = segment.original ? splitParagraphs(segment.original) : [];
   return (
-    <div className="tp">
-      {label && href ? <a className="ts tts" href={href} target="_blank" rel="noopener noreferrer">▶ {label}</a> : <span />}
-      <div>
-        {segment.speaker ? <span className="who">{segment.speaker}</span> : null}
-        <p>{highlight(segment.text, query)}</p>
-        {showOriginal && segment.original ? <p className="orig">{highlight(segment.original, query)}</p> : null}
+    <article className="turn" style={color ? { borderLeftColor: color, ["--speaker" as string]: color } : undefined}>
+      <header className={segment.speaker ? "turn-head" : "turn-head solo"}>
+        {segment.speaker ? (
+          <span className="who"><i />{segment.speaker}</span>
+        ) : (
+          <span />
+        )}
+        {label ? (
+          href ? (
+            <a className="ts" href={href} target="_blank" rel="noopener noreferrer">▶ {label}</a>
+          ) : (
+            <span className="ts plain">{label}</span>
+          )
+        ) : null}
+      </header>
+      <div className="turn-body">
+        {paragraphs.map((paragraph, index) => <p key={index}>{highlight(paragraph, query)}</p>)}
+        {showOriginal && original.length ? (
+          <div className="orig">
+            {original.map((paragraph, index) => <p key={index}>{highlight(paragraph, query)}</p>)}
+          </div>
+        ) : null}
       </div>
-    </div>
+    </article>
   );
 }
 

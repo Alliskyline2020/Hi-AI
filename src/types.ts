@@ -53,6 +53,8 @@ export type EpisodeIndex = {
   sourceUrl: string;
   sourceLabel: string;
   bvid?: string;
+  youtubeUrl?: string;
+  bilibiliUrl?: string;
   showId?: string;
   showName?: string;
   host?: string;

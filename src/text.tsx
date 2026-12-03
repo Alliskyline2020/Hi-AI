@@ -45,25 +45,86 @@ export function formatClock(seconds?: number): string {
   const remain = total % 60;
   const pad = (value: number) => String(value).padStart(2, "0");
   if (hours > 0) return `${hours}:${pad(minutes)}:${pad(remain)}`;
-  return `${minutes}:${pad(remain)}`;
+  return `${pad(minutes)}:${pad(remain)}`;
 }
 
-export function timestampHref(url: string, bvid: string | undefined, seconds?: number): string | undefined {
-  if (!url && !bvid) return undefined;
-  if (seconds == null) return url || undefined;
+type VideoTarget = {
+  youtubeUrl?: string;
+  bilibiliUrl?: string;
+  bvid?: string;
+};
+
+export function timestampHref(episode: VideoTarget, seconds?: number): string | undefined {
+  if (seconds == null || !Number.isFinite(seconds)) return undefined;
   const stamp = Math.floor(seconds);
+  const youtube = youtubeWatch(episode.youtubeUrl);
+  if (youtube) return `${youtube}${youtube.includes("?") ? "&" : "?"}t=${stamp}s`;
+  const bvid = episode.bvid || bvidFrom(episode.bilibiliUrl);
   if (bvid) return `https://www.bilibili.com/video/${bvid}/?t=${stamp}`;
+  return undefined;
+}
+
+export function splitParagraphs(text: string): string[] {
+  const blocks = text.replace(/\r\n/g, "\n").split(/\n+/).filter((block) => block.length > 0);
+  const pieces = blocks.flatMap((block) => splitBlock(block));
+  if (pieces.join("") !== blocks.join("")) return blocks.length ? blocks : [text];
+  return pieces.length ? pieces : [text];
+}
+
+const SPEAKER_COLORS = ["#1d1a16", "#7a4e12", "#1d5c62", "#33467a", "#3f4d22", "#8a3e32"];
+
+export function speakerColor(name: string): string {
+  let hash = 0;
+  for (const char of name) hash = (hash * 33 + char.codePointAt(0)!) >>> 0;
+  return SPEAKER_COLORS[hash % SPEAKER_COLORS.length] ?? SPEAKER_COLORS[0];
+}
+
+function splitBlock(text: string): string[] {
+  const cjk = text.match(/[\u4e00-\u9fff]/g)?.length ?? 0;
+  const limit = cjk * 2 >= text.length ? 240 : 450;
+  if (text.length <= limit) return [text];
+  const sentences = text.split(/(?<=[。？！])|(?<=[.!?] )/u).filter((part) => part.length > 0);
+  if (sentences.length < 2 || sentences.join("") !== text) return [text];
+  const groups: string[] = [];
+  let buffer: string[] = [];
+  let length = 0;
+  const flush = () => {
+    if (!buffer.length) return;
+    groups.push(buffer.join(""));
+    buffer = [];
+    length = 0;
+  };
+  for (const sentence of sentences) {
+    const nextLength = length + sentence.length;
+    if (buffer.length >= 4 || (buffer.length >= 2 && nextLength > limit)) flush();
+    buffer.push(sentence);
+    length += sentence.length;
+  }
+  flush();
+  return groups.join("") === text ? groups : [text];
+}
+
+function youtubeWatch(url?: string): string {
+  if (!url) return "";
   try {
     const parsed = new URL(url);
-    if (parsed.hostname.includes("youtube.com") || parsed.hostname.includes("youtu.be")) {
-      parsed.searchParams.set("t", `${stamp}s`);
-    } else {
-      parsed.searchParams.set("t", String(stamp));
+    if (parsed.hostname === "youtu.be") {
+      const id = parsed.pathname.replace(/^\//, "");
+      return id ? `https://www.youtube.com/watch?v=${id}` : "";
     }
-    return parsed.toString();
+    if (parsed.hostname.endsWith("youtube.com")) {
+      parsed.searchParams.delete("t");
+      return parsed.toString();
+    }
   } catch {
-    return url || undefined;
+    return "";
   }
+  return "";
+}
+
+function bvidFrom(url?: string): string {
+  if (!url) return "";
+  return /\/video\/(BV[\w]+)/.exec(url)?.[1] ?? "";
 }
 
 export function matchesQuery(query: string, parts: Array<string | undefined>): boolean {
