@@ -102,10 +102,9 @@ export function HomePage() {
       <h1 className="display">AI 碎碎念</h1>
       <p className="deck">每日资讯与深度播客。把一天里值得留下的消息，和聊透一件事的长访谈，收成可以慢慢读的一栏。</p>
       <p className="byline">
-        黎信华
         {newsRows.length || podcastRows.length
-          ? ` · 新闻 ${newsRows.length} 条 · 播客 ${podcastRows.length} 篇${dates.length ? ` · ${formatRange(dates)}` : ""}`
-          : " · 目录还空着"}
+          ? `新闻 ${newsRows.length} 条 · 播客 ${podcastRows.length} 篇${dates.length ? ` · ${formatRange(dates)}` : ""}`
+          : "目录还空着"}
       </p>
 
       <div className="section-head">

@@ -27,7 +27,7 @@ export function App() {
           <Route path="*" element={<HomePage />} />
         </Routes>
       </main>
-      <footer className="footer">黎信华 · AI 碎碎念 · 一份放在自己身边的阅读稿</footer>
+      <footer className="footer">AI 碎碎念 · 一份放在自己身边的阅读稿</footer>
     </div>
   );
 }
