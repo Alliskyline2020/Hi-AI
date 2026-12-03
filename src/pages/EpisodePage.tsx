@@ -143,6 +143,7 @@ function SectionBlock({ section, episode }: { section: InsightSection; episode: 
         {items.map((item, index) => (
           <blockquote className="quote" key={`${index}-${item.text.slice(0, 16)}`}>
             <p>「{trimQuotes(item.text)}」</p>
+            {item.detail ? <p className="quote-detail">{item.detail}</p> : null}
             <Stamp item={item} episode={episode} />
           </blockquote>
         ))}

@@ -33,8 +33,8 @@ const DEFAULT_ARCHIVES = [
 export function isDisclaimer(text) {
   const value = String(text ?? "").trim();
   if (!value) return false;
-  if (/声纹分离|声纹识别|说话人分离|diariz|AI\s*字幕|字幕误差|识别误差|转写误差|勘误表|\berrata\b/i.test(value)) return true;
-  return /whisper/i.test(value) && /(转写|转录|字幕|误差|asr|识别|免责|仅供|自动生成)/i.test(value);
+  if (/声纹|diariz|pyannote|faster-whisper|whisperx|字幕误差|转写误差|识别误差|勘误表|\berrata\b|说话人分离|机器转写|转写说明|逐字稿来源/i.test(value)) return true;
+  return /whisper/i.test(value) && /(转写|转录|字幕|误差|asr|识别|对齐|免责|仅供|自动生成)/i.test(value);
 }
 
 export function scrub(text) {
@@ -46,38 +46,57 @@ export function scrub(text) {
     .trim();
 }
 
-export function compileGlossary(json) {
-  const pairs = [];
-  const absorb = (value) => {
-    if (!value) return;
-    if (Array.isArray(value)) {
-      for (const item of value) {
-        if (Array.isArray(item) && item.length >= 2) pairs.push([String(item[0]), String(item[1])]);
+function ruleList(value, mode = "literal") {
+  const rules = [];
+  const add = (from, to, itemMode, flags) => {
+    const source = String(from ?? "");
+    const target = to == null ? "" : String(to);
+    if (!source || source === target || source.length < 2) return;
+    rules.push({ from: source, to: target, mode: itemMode || mode, flags: flags || "" });
+  };
+  const absorb = (entry) => {
+    if (!entry) return;
+    if (Array.isArray(entry)) {
+      for (const item of entry) {
+        if (Array.isArray(item) && item.length >= 2) add(item[0], item[1], "literal", "");
         else if (item && typeof item === "object") {
-          const from = item.from ?? item.source ?? item.pattern ?? item.wrong ?? item.find ?? item.src ?? item.key;
+          const froms = item.from ?? item.source ?? item.pattern ?? item.wrong ?? item.find ?? item.src;
           const to = item.to ?? item.target ?? item.replacement ?? item.right ?? item.replace ?? item.dst ?? item.value;
-          if (from && to != null) pairs.push([String(from), String(to)]);
+          for (const from of Array.isArray(froms) ? froms : froms ? [froms] : []) add(from, to, item.mode, item.flags || "");
         }
       }
       return;
     }
-    if (typeof value === "object") {
-      for (const [key, child] of Object.entries(value)) {
-        if (typeof child === "string") pairs.push([key, child]);
-        else absorb(child);
+    if (typeof entry === "object") {
+      for (const [key, child] of Object.entries(entry)) {
+        if (typeof child === "string") add(key, child, "literal", "");
       }
     }
   };
-  absorb(json);
-  const skip = new Set(["rules", "corrections", "glossary", "terms", "replacements", "items", "entries"]);
-  return pairs
-    .filter(([from, to]) => from && from !== to && !skip.has(from) && from.length > 1)
-    .sort((a, b) => b[0].length - a[0].length);
+  absorb(value);
+  return rules.sort((a, b) => b.from.length - a.from.length);
 }
 
-export function applyGlossary(text, pairs) {
+export function compileGlossary(json) {
+  if (!json || typeof json !== "object" || Array.isArray(json)) return { global: ruleList(json), byEpisode: {} };
+  const global = ruleList(json.rules || json.corrections || json.replacements || json.glossary || json.terms || json);
+  const byEpisode = {};
+  for (const [key, value] of Object.entries(json.episode_rules || {})) byEpisode[key] = ruleList(value);
+  return { global, byEpisode };
+}
+
+function glossaryRules(glossary, bvid) {
+  if (Array.isArray(glossary)) return glossary.map(([from, to]) => ({ from, to, mode: "literal", flags: "" }));
+  return [...(glossary?.global || []), ...((bvid && glossary?.byEpisode?.[bvid]) || [])];
+}
+
+export function applyGlossary(text, glossary, bvid = "") {
   let out = String(text ?? "");
-  for (const [from, to] of pairs) out = out.split(from).join(to);
+  for (const rule of glossaryRules(glossary, bvid)) {
+    const escaped = rule.from.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const pattern = rule.mode === "words" ? `(?<![A-Za-z0-9])${escaped}(?![A-Za-z0-9])` : escaped;
+    out = out.replace(new RegExp(pattern, rule.flags?.includes("i") ? "gi" : "g"), rule.to);
+  }
   return out;
 }
 
@@ -210,17 +229,17 @@ function podcastCategory(raw) {
 
 function kindFromHeading(title) {
   const compact = title.replace(/\s/g, "");
-  if (/勘误|errata|免责声明/i.test(compact)) return "drop";
-  if (/核心摘要|^摘要$|内容摘要|summary/i.test(compact)) return "summary";
+  if (/勘误|errata|免责声明|名词对照/i.test(compact)) return "drop";
+  if (/逐字稿|转录稿|全文稿|transcript/i.test(compact)) return "transcript";
+  if (/核心摘要|^摘要$|内容摘要|内容概览|summary/i.test(compact)) return "summary";
   if (/核心观点|主要观点|^观点$/.test(compact)) return "viewpoints";
-  if (/金句/.test(compact)) return "quotes";
+  if (/原话|金句/.test(compact)) return "quotes";
   if (/非共识/.test(compact)) return "contrarian";
   if (/暴论/.test(compact)) return "hotTakes";
-  if (/故事|实战/.test(compact)) return "stories";
-  if (/经验法则|法则|启发/.test(compact)) return "heuristics";
-  if (/章节|脉络|时间轴|章节目录/.test(compact)) return "chapters";
+  if (/经验|方法论|playbook/i.test(compact)) return "heuristics";
+  if (/故事/.test(compact)) return "stories";
+  if (/章节|脉络|时间轴/.test(compact)) return "chapters";
   if (/要点|收获|takeaway|关键结论/i.test(compact)) return "takeaways";
-  if (/逐字稿|转录稿|全文稿|transcript/i.test(compact)) return "transcript";
   return "notes";
 }
 
@@ -356,7 +375,111 @@ function metaFromPreamble(text) {
   };
 }
 
+function textOf(html) {
+  return cleanText(html).replace(/\s*\n\s*/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function stamp(card) {
+  const value = Number((card.match(/data-t="(\d+)"/) || card.match(/[?&]t=(\d+)/) || [])[1]);
+  return Number.isFinite(value) ? { timestamp: value, timestampLabel: formatClock(value) } : {};
+}
+
+function episodeFromRichHtml(html, file = "") {
+  const h1 = textOf((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || "");
+  const byline = (html.match(/<div class="byline">([\s\S]*?)<\/div>/i) || [])[1] || "";
+  const guest = textOf((byline.match(/<b>([\s\S]*?)<\/b>/) || [])[1] || "") || "张涛";
+  const date = (html.match(/发布日期<\/span>\s*([0-9]{4}-[0-9]{2}-[0-9]{2})/) || [])[1] || "";
+  const bvid = findBvid(html) || findBvid(file);
+  const sumHtml = (html.match(/<div class="sum">([\s\S]*?)<\/div>/i) || [])[1] || "";
+  const paragraphs = [...sumHtml.matchAll(/<p>([\s\S]*?)<\/p>/gi)].map((match) => textOf(match[1])).filter(Boolean);
+  const sections = [];
+  if (paragraphs.length) sections.push({ id: "summary", title: "核心摘要", kind: "summary", paragraphs });
+
+  const quotes = [...html.matchAll(/<figure class="quote card"[\s\S]*?<\/figure>/gi)].map((match) => {
+    const card = match[0];
+    return {
+      text: textOf((card.match(/<blockquote>([\s\S]*?)<\/blockquote>/) || [])[1] || ""),
+      detail: textOf((card.match(/<span class="ctx">([\s\S]*?)<\/span>/) || [])[1] || "") || undefined,
+      ...stamp(card),
+    };
+  }).filter((item) => item.text);
+  if (quotes.length) sections.push({ id: "quotes", title: "金句", kind: "quotes", items: quotes });
+
+  const contrarian = [...html.matchAll(/<article class="contra card">[\s\S]*?<\/article>/gi)].map((match) => {
+    const card = match[0];
+    const views = [...card.matchAll(/<p>([\s\S]*?)<\/p>/gi)].map((item) => textOf(item[1]));
+    return {
+      text: views[1] || views[0] || "",
+      detail: views[1] ? `常见看法：${views[0]}` : undefined,
+      ...stamp(card),
+    };
+  }).filter((item) => item.text);
+  if (contrarian.length) sections.push({ id: "contrarian", title: "非共识", kind: "contrarian", items: contrarian });
+
+  const hotTakes = [...html.matchAll(/<article class="sharp card">[\s\S]*?<\/article>/gi)].map((match) => {
+    const card = match[0];
+    return {
+      text: textOf((card.match(/<h3[^>]*>([\s\S]*?)<\/h3>/i) || [])[1] || ""),
+      detail: textOf((card.match(/<p>([\s\S]*?)<\/p>/i) || [])[1] || "") || undefined,
+      ...stamp(card),
+    };
+  }).filter((item) => item.text);
+  if (hotTakes.length) sections.push({ id: "hotTakes", title: "暴论", kind: "hotTakes", items: hotTakes });
+
+  const stories = [...html.matchAll(/<article class="story card"[\s\S]*?<\/article>/gi)].map((match) => {
+    const card = match[0];
+    const body = textOf((card.match(/<div class="s-body">[\s\S]*?<p>([\s\S]*?)<\/p>/i) || [])[1] || "");
+    const lesson = textOf((card.match(/<div class="s-lesson">[\s\S]*?<p>([\s\S]*?)<\/p>/i) || [])[1] || "");
+    return {
+      text: textOf((card.match(/<h3[^>]*>([\s\S]*?)<\/h3>/i) || [])[1] || ""),
+      detail: [body, lesson ? `启示：${lesson}` : ""].filter(Boolean).join("\n"),
+      ...stamp(card),
+    };
+  }).filter((item) => item.text);
+  if (stories.length) sections.push({ id: "stories", title: "实战故事", kind: "stories", items: stories });
+
+  const heuristics = [...html.matchAll(/<article class="pb card"[\s\S]*?<\/article>/gi)].map((match) => {
+    const card = match[0];
+    return {
+      text: textOf((card.match(/<h3[^>]*>([\s\S]*?)<\/h3>/i) || [])[1] || ""),
+      detail: textOf((card.match(/<p>([\s\S]*?)<\/p>/i) || [])[1] || "") || undefined,
+      ...stamp(card),
+    };
+  }).filter((item) => item.text);
+  if (heuristics.length) sections.push({ id: "heuristics", title: "经验法则", kind: "heuristics", items: heuristics });
+
+  const chapters = [...html.matchAll(/<li class="ch[^"]*"[\s\S]*?<\/li>/gi)].map((match) => {
+    const card = match[0];
+    return {
+      text: textOf((card.match(/<span class="ch-name">([\s\S]*?)<\/span>/) || [])[1] || ""),
+      detail: textOf((card.match(/<span class="ch-kind">([\s\S]*?)<\/span>/) || [])[1] || "") || undefined,
+      ...stamp(card),
+    };
+  }).filter((item) => item.text);
+  if (chapters.length) sections.push({ id: "chapters", title: "章节脉络", kind: "chapters", items: chapters });
+
+  const transcript = [...html.matchAll(/<div class="tp"[^>]*>[\s\S]*?<\/div>/gi)].map((match) => {
+    const card = match[0];
+    const text = textOf((card.match(/<p>([\s\S]*?)<\/p>/i) || [])[1] || "");
+    return { text, ...stamp(card) };
+  }).filter((segment) => segment.text && !isDisclaimer(segment.text));
+
+  return finishEpisode({
+    title: h1,
+    displayTitle: h1,
+    guest,
+    date,
+    bvid,
+    sourceUrl: bvid ? `https://www.bilibili.com/video/${bvid}/` : "",
+    summary: paragraphs.join("\n\n"),
+    sections,
+    transcript,
+    file,
+  });
+}
+
 export function episodeFromHtml(html, file = "") {
+  if (/class="quote card"|class="tx"/.test(html)) return episodeFromRichHtml(html, file);
   const blocks = htmlSections(html);
   const h1 = blocks.find((block) => /<h1\b/i.test(html) && block.heading && blocks.indexOf(block) === blocks.findIndex((item) => item.heading));
   const titleTag = html.match(/<title>([\s\S]*?)<\/title>/i);
@@ -390,6 +513,168 @@ export function episodeFromHtml(html, file = "") {
   return finishEpisode({ ...record, summary, sections, transcript, file });
 }
 
+function plainInline(text) {
+  return String(text ?? "")
+    .replace(/\*\*/g, "")
+    .replace(/`([^`]*)`/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function clockToSeconds(value) {
+  const parts = String(value).split(":").map((part) => Number(part));
+  if (parts.some((part) => Number.isNaN(part))) return undefined;
+  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  if (parts.length === 2) return parts[0] * 60 + parts[1];
+  return undefined;
+}
+
+function cleanGuest(value) {
+  return String(value ?? "")
+    .replace(/（[^）]*(字幕|未核实|声纹|Whisper|whisper)[^）]*）/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/[、；;]\s*$/, "");
+}
+
+function bulletMeta(text) {
+  const pick = (label) => {
+    const match = text.match(new RegExp(`^\\s*[-*]\\s*${label}\\s*[:：]\\s*(.+)$`, "m"));
+    return match ? match[1].trim() : "";
+  };
+  const dateLine = pick("日期");
+  const episodeDate = dateLine.match(/节目日期\s*(\d{4}[-/.年]\d{1,2}[-/.月]\d{1,2})/);
+  const links = [...text.matchAll(/\((https?:\/\/[^)\s]+)\)/g)].map((match) => match[1]);
+  const notedGuest = text.match(/嘉宾为\s*([^，。；\n]+)/);
+  return {
+    show: pick("节目"),
+    guest: cleanGuest(pick("嘉宾") || notedGuest?.[1] || ""),
+    date: parseDate(episodeDate?.[1] || dateLine),
+    category: pick("分类"),
+    sourceUrl: links.find((link) => /bilibili\.com|youtube\.com|youtu\.be|xiaoyuzhoufm\.com|podcasts\.apple\.com/i.test(link)) || links[0] || "",
+  };
+}
+
+function headingMeta(heading) {
+  const time = heading.match(/(\d{1,2}:\d{2}:\d{2}|\d{1,2}:\d{2})/);
+  const timestamp = time ? clockToSeconds(time[1]) : undefined;
+  const speaker = heading
+    .replace(/\d{1,2}:\d{2}(?::\d{2})?(?:\s*[–—-]\s*\d{1,2}:\d{2}(?::\d{2})?)?/g, " ")
+    .replace(/[·•|]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return { timestamp, speaker: speaker || undefined };
+}
+
+function parseLooseTranscript(body) {
+  const segments = [];
+  for (const block of body.split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean)) {
+    if (isDisclaimer(block)) continue;
+    const zh = [];
+    const en = [];
+    for (const line of block.split("\n")) {
+      if (/^\s*>/.test(line)) en.push(line.replace(/^\s*>\s?/, ""));
+      else zh.push(line);
+    }
+    const text = scrub(zh.join("\n"));
+    const original = scrub(en.join("\n"));
+    if (!text || isDisclaimer(text)) continue;
+    const speakerMatch = text.match(/^([^：:\n]{1,16})[：:]\s*([\s\S]+)$/);
+    const named = speakerMatch && !/^https?/.test(speakerMatch[1]);
+    segments.push({
+      speaker: named ? speakerMatch[1].trim() : undefined,
+      text: named ? speakerMatch[2].trim() : text,
+      original: original || undefined,
+    });
+  }
+  return segments;
+}
+
+function parseTranscriptMarkdown(body) {
+  const chunks = String(body).split(/\n(?=###\s+)/);
+  const segments = [];
+  for (const chunk of chunks) {
+    if (!chunk.startsWith("###")) continue;
+    const match = chunk.match(/^###\s+(?:\d+\s*[·.]\s*)?([^\n]*)\n([\s\S]*)$/);
+    const rest = match?.[2] ?? "";
+    if (isDisclaimer(rest) && rest.trim().length < 500) continue;
+    const { timestamp, speaker } = headingMeta(match?.[1] || "");
+    const zh = [];
+    const en = [];
+    let quoting = false;
+    for (const line of rest.split("\n")) {
+      if (/^\s*>/.test(line)) {
+        quoting = true;
+        en.push(line.replace(/^\s*>\s?/, ""));
+      } else if (!line.trim()) {
+        (quoting ? en : zh).push("");
+      } else {
+        quoting = false;
+        zh.push(line);
+      }
+    }
+    const text = scrub(zh.join("\n"));
+    const original = scrub(en.join("\n"));
+    if (!text || isDisclaimer(text)) continue;
+    segments.push({
+      speaker,
+      text,
+      original: original && !isDisclaimer(original) ? original : undefined,
+      timestamp,
+    });
+  }
+  return segments.length ? segments : parseLooseTranscript(body);
+}
+
+function bulletItems(body) {
+  const items = [];
+  for (const line of String(body).split("\n")) {
+    if (!/^\s*[-*]\s+/.test(line)) continue;
+    const raw = line.replace(/^\s*[-*]\s+/, "").trim();
+    if (!raw || isDisclaimer(raw)) continue;
+    const labeled = raw.match(/^\*\*([^*]+)\*\*\s*[：:]\s*(.+)$/);
+    items.push(labeled
+      ? { text: plainInline(labeled[1]), detail: plainInline(labeled[2]) }
+      : { text: plainInline(raw) });
+  }
+  return items.filter((item) => item.text);
+}
+
+function paragraphList(body) {
+  return String(body)
+    .split(/\n\s*\n/)
+    .map((part) => plainInline(part.replace(/\n/g, " ")))
+    .filter((part) => part && !isDisclaimer(part) && !part.startsWith("#"));
+}
+
+function splitH3(body) {
+  const parts = String(body).split(/\n(?=###\s+)/);
+  return {
+    main: parts[0] || "",
+    subs: parts.slice(1).map((part) => {
+      const match = part.match(/^###\s+([^\n]+)\n([\s\S]*)$/);
+      return { heading: match?.[1]?.trim() || "", body: match?.[2] || "" };
+    }),
+  };
+}
+
+function parseAttributedQuotes(body) {
+  const items = [];
+  for (const chunk of String(body).split(/\n\s*\n/)) {
+    const lines = chunk.split("\n").map((line) => line.trim()).filter(Boolean);
+    const quoted = lines.filter((line) => line.startsWith(">")).map((line) => line.replace(/^>\s?/, ""));
+    if (!quoted.length) continue;
+    const zh = quoted.filter((line) => /[\u4e00-\u9fff]/.test(line)).join("");
+    const en = quoted.filter((line) => !/[\u4e00-\u9fff]/.test(line)).join(" ");
+    const attr = lines.find((line) => /^[—–]/.test(line));
+    const text = plainInline(zh || quoted[0]);
+    if (!text || isDisclaimer(text)) continue;
+    const detail = [en, attr?.replace(/^[—–]\s*/, "")].filter(Boolean).join(" · ");
+    items.push({ text, detail: detail || undefined });
+  }
+  return items;
+}
+
 function markdownSections(markdown) {
   const lines = String(markdown).replace(/^\uFEFF/, "").split(/\r?\n/);
   let front = "";
@@ -402,9 +687,14 @@ function markdownSections(markdown) {
     }
   }
   const sections = [{ heading: "", lines: [] }];
+  let h1 = "";
   for (const line of body) {
-    const heading = /^(#{1,3})\s+(.+)$/.exec(line);
-    if (heading) sections.push({ heading: heading[2].trim(), lines: [] });
+    if (/^#\s+/.test(line) && !/^##/.test(line)) {
+      h1 = line.replace(/^#\s+/, "").trim();
+      continue;
+    }
+    const heading = /^##\s+(.+)$/.exec(line);
+    if (heading) sections.push({ heading: heading[1].trim(), lines: [] });
     else sections[sections.length - 1].lines.push(line);
   }
   const meta = {};
@@ -412,66 +702,98 @@ function markdownSections(markdown) {
     const match = /^([A-Za-z0-9_\u4e00-\u9fff]+)\s*:\s*(.*)$/.exec(line.trim());
     if (match) meta[match[1]] = match[2].trim().replace(/^["']|["']$/g, "");
   }
-  return { meta, sections };
+  return { meta, sections, h1 };
+}
+
+function inferShow(title) {
+  const match = String(title).match(/^([^：:]{2,48})[：:]/);
+  return match ? match[1].trim() : "";
+}
+
+function inferGuest(title, preamble) {
+  const noted = preamble.match(/嘉宾为\s*([^，。；\n]+)/);
+  if (noted) return noted[1].trim();
+  const founder = title.match(/创始人\s+([A-Z][\w'.-]+(?:\s+[A-Z][\w'.-]+){0,2})/);
+  if (founder) return founder[1].trim();
+  const named = title.match(/的\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)+)/);
+  return named ? named[1].trim() : "";
 }
 
 export function episodeFromMarkdown(markdown, file = "") {
-  const { meta, sections } = markdownSections(markdown);
+  const { meta, sections, h1 } = markdownSections(markdown);
+  const preamble = sections.find((section) => !section.heading)?.lines.join("\n") || "";
+  const inline = { ...metaFromPreamble(preamble), ...Object.fromEntries(Object.entries(bulletMeta(preamble)).filter(([, value]) => value)) };
   const built = [];
   let transcript = [];
-  const preamble = sections.find((section) => !section.heading)?.lines.join("\n") || "";
-  const inline = metaFromPreamble(preamble);
   for (const section of sections) {
     if (!section.heading) continue;
     const kind = kindFromHeading(section.heading);
     const text = section.lines.join("\n");
     if (kind === "drop") continue;
     if (kind === "transcript") {
-      transcript = parseTranscriptHtml(text.split(/\n/).map((line) => `<p>${line}</p>`).join(""));
-      if (!transcript.length) {
-        transcript = text
-          .split(/\n{2,}/)
-          .map((part) => scrub(part))
-          .filter((part) => part && !isDisclaimer(part))
-          .map((part) => ({ text: part }));
+      transcript = parseTranscriptMarkdown(text);
+      continue;
+    }
+    if (kind === "summary") {
+      const paragraphs = paragraphList(text);
+      if (paragraphs.length) built.push({ id: "summary", title: SECTION_TITLES.summary, kind, paragraphs });
+      continue;
+    }
+    if (kind === "viewpoints") {
+      const { main, subs } = splitH3(text);
+      const views = bulletItems(main);
+      if (views.length) built.push({ id: "viewpoints", title: SECTION_TITLES.viewpoints, kind, items: views });
+      else {
+        const paragraphs = paragraphList(main);
+        if (paragraphs.length) built.push({ id: "viewpoints", title: SECTION_TITLES.viewpoints, kind, items: paragraphs.map((item) => ({ text: item })) });
+      }
+      for (const sub of subs) {
+        const subKind = kindFromHeading(sub.heading);
+        if (subKind === "takeaways") {
+          const items = bulletItems(sub.body);
+          if (items.length) built.push({ id: "takeaways", title: SECTION_TITLES.takeaways, kind: "takeaways", items });
+        } else if (subKind === "quotes") {
+          const items = parseAttributedQuotes(sub.body);
+          if (items.length) built.push({ id: "quotes", title: "原话", kind: "quotes", items });
+        }
       }
       continue;
     }
-    const items = text
-      .split(/\n/)
-      .map((line) => line.replace(/^\s*[-*]\s+/, "").replace(/^\s*\d+[.)]\s+/, "").trim())
-      .filter((line) => line && !line.startsWith("#") && !isDisclaimer(line))
-      .map((line) => {
-        const timestamp = findTimestamp(line);
-        return { text: stripTimePrefix(scrub(line)), timestamp, timestampLabel: timestamp != null ? formatClock(timestamp) : undefined };
-      })
-      .filter((item) => item.text);
-    if (!items.length) continue;
-    if (kind === "summary") built.push({ id: "summary", title: SECTION_TITLES.summary, kind, paragraphs: items.map((item) => item.text) });
-    else built.push({ id: kind, title: SECTION_TITLES[kind] || section.heading, kind, items });
+    if (kind === "quotes") {
+      const items = parseAttributedQuotes(text);
+      if (items.length) built.push({ id: "quotes", title: SECTION_TITLES.quotes, kind, items });
+      continue;
+    }
+    const items = bulletItems(text);
+    const fallback = items.length ? items : paragraphList(text).map((item) => ({ text: item }));
+    if (fallback.length) built.push({ id: kind, title: SECTION_TITLES[kind] || section.heading, kind, items: fallback });
   }
   built.sort((a, b) => SECTION_ORDER.indexOf(a.kind) - SECTION_ORDER.indexOf(b.kind));
-  const record = {
-    title: meta.title || meta["标题"] || sections.find((section) => section.heading)?.heading || path.basename(file, path.extname(file)),
-    show: meta.show || meta["节目"] || inline.show,
-    guest: meta.guest || meta["嘉宾"] || inline.guest,
+  const title = meta.title || meta["标题"] || h1 || path.basename(file, path.extname(file));
+  const summary = built.find((section) => section.kind === "summary")?.paragraphs?.join("\n\n")
+    || built.find((section) => section.kind === "viewpoints")?.items?.slice(0, 2).map((item) => item.text).join(" ")
+    || "";
+  return finishEpisode({
+    title,
+    show: meta.show || meta["节目"] || inline.show || inferShow(title),
+    guest: cleanGuest(meta.guest || meta["嘉宾"] || inline.guest || inferGuest(title, preamble)),
     date: parseDate(meta.date || meta["日期"] || inline.date),
-    category: meta.category || meta["分类"] || "",
+    category: meta.category || meta["分类"] || inline.category || "",
     sourceUrl: meta.url || meta.link || meta["链接"] || inline.sourceUrl,
-    bvid: findBvid(meta.bvid || meta.url || file),
-    summary: built.find((section) => section.kind === "summary")?.paragraphs?.join("\n") || "",
+    bvid: findBvid(meta.bvid || meta.url || inline.sourceUrl || file),
+    summary,
     sections: built,
     transcript,
     file,
-  };
-  return finishEpisode(record);
+  });
 }
 
 function finishEpisode(record) {
   const titles = titlesOf(record);
   const bvid = record.bvid || findBvid(record.sourceUrl) || findBvid(record.file) || findBvid(record.title);
   const sourceUrl = record.sourceUrl || (bvid ? `https://www.bilibili.com/video/${bvid}/` : "");
-  const slug = bvid || (record.id && /^[A-Za-z0-9_-]{4,80}$/.test(String(record.id)) ? String(record.id) : `p-${hashId(`${record.date}|${titles.title}`)}`);
+  const explicit = record.id && /^[A-Za-z0-9_-]{4,140}$/.test(String(record.id)) ? String(record.id) : "";
+  const slug = explicit || bvid || `p-${hashId(`${record.date}|${titles.title}`)}`;
   const summary = scrub(record.summary || record.sections?.find((section) => section.kind === "summary")?.paragraphs?.join("\n") || "");
   return {
     slug,
@@ -479,7 +801,7 @@ function finishEpisode(record) {
     displayTitle: titles.displayTitle || titles.title,
     englishTitle: titles.englishTitle || "",
     show: record.show || "",
-    guest: record.guest || "",
+    guest: cleanGuest(record.guest || ""),
     date: parseDate(record.date) || "",
     category: podcastCategory(record.category || ""),
     summary,
@@ -495,12 +817,12 @@ function finishEpisode(record) {
 }
 
 function applyPairs(episode, pairs) {
-  const text = (value) => applyGlossary(scrub(value || ""), pairs);
+  const text = (value) => applyGlossary(scrub(value || ""), pairs, episode.bvid);
   return {
     ...episode,
     title: text(episode.title),
     displayTitle: text(episode.displayTitle),
-    englishTitle: episode.englishTitle ? applyGlossary(episode.englishTitle, pairs) : "",
+    englishTitle: episode.englishTitle ? applyGlossary(episode.englishTitle, pairs, episode.bvid) : "",
     show: text(episode.show),
     guest: text(episode.guest),
     summary: text(episode.summary),
@@ -515,7 +837,7 @@ function applyPairs(episode, pairs) {
         ...segment,
         speaker: segment.speaker ? text(segment.speaker) : undefined,
         text: text(segment.text),
-        original: segment.original && !isDisclaimer(segment.original) ? applyGlossary(segment.original, pairs) : undefined,
+        original: segment.original && !isDisclaimer(segment.original) ? applyGlossary(segment.original, pairs, episode.bvid) : undefined,
       }))
       .filter((segment) => segment.text && !isDisclaimer(segment.text)),
   };
@@ -531,7 +853,7 @@ function newsFromRecords(records, pairs) {
     const source = applyGlossary(field(record, ["source", "source_name", "publisher", "site", "media", "来源", "媒体"]), pairs);
     const url = field(record, ["url", "link", "href", "source_url", "原文链接", "链接"]);
     const date = parseDate(field(record, ["date", "day", "published_at", "publish_date", "published", "日期", "时间"]) || record.date);
-    const category = newsCategory(field(record, ["category", "cat", "type", "分类", "类别"]));
+    const category = newsCategory(field(record, ["domain", "category", "cat", "type", "分类", "类别"]));
     if (!title || isDisclaimer(title)) continue;
     const key = `${date}|${title}|${url}`;
     if (seen.has(key)) continue;
@@ -572,7 +894,7 @@ export function buildLibrary(directory) {
   if (manifestRows.length) {
     const base = path.dirname(manifestFile);
     for (const row of manifestRows) {
-      const hinted = field(row, ["file", "path", "doc", "markdown", "html", "source_file"]);
+      const hinted = field(row, ["md_path", "file", "path", "doc", "markdown", "html", "source_file"]);
       const resolved = hinted ? [path.resolve(base, hinted), path.resolve(directory, hinted)].find((candidate) => files.includes(candidate)) : "";
       if (resolved) {
         const text = readFileSync(resolved, "utf8");
@@ -580,16 +902,16 @@ export function buildLibrary(directory) {
         const titles = titlesOf({ ...parsed, ...row, title: field(row, ["title", "标题"]) || parsed.title });
         episodes.push(applyPairs(finishEpisode({
           ...parsed,
-          ...row,
-          title: titles.title,
-          displayTitle: titles.displayTitle,
+          id: path.basename(resolved, path.extname(resolved)),
+          title: titles.title || parsed.title,
+          displayTitle: parsed.displayTitle || titles.displayTitle,
           show: field(row, ["show", "podcast", "program", "节目"]) || parsed.show,
-          guest: field(row, ["guest", "speaker", "嘉宾"]) || parsed.guest,
-          date: parseDate(field(row, ["date", "日期"])) || parsed.date,
+          guest: cleanGuest(field(row, ["guest", "speaker", "嘉宾"]) || parsed.guest),
+          date: parseDate(row.ep_date) || parseDate(field(row, ["date", "日期"])) || parsed.date,
           category: field(row, ["category", "分类"]) || parsed.category,
           sourceUrl: field(row, ["url", "link", "audio_url", "video_url", "链接"]) || parsed.sourceUrl,
           bvid: findBvid(field(row, ["bvid", "bv", "url"])) || parsed.bvid,
-          summary: field(row, ["summary", "摘要"]) || parsed.summary,
+          summary: parsed.summary || field(row, ["summary", "摘要"]),
           sections: parsed.sections,
           transcript: parsed.transcript,
           file: resolved,
@@ -624,11 +946,15 @@ export function buildLibrary(directory) {
       episodes[index] = {
         ...previous,
         ...rich,
-        show: rich.show || previous.show,
+        slug: previous.slug || rich.slug,
+        show: previous.show || rich.show,
         guest: rich.guest || previous.guest,
-        date: rich.date || previous.date,
+        date: previous.date || rich.date,
         category: previous.category || rich.category,
-        sourceUrl: rich.sourceUrl || previous.sourceUrl,
+        sourceUrl: previous.sourceUrl || rich.sourceUrl,
+        displayTitle: rich.displayTitle || previous.displayTitle,
+        title: rich.title || previous.title,
+        bvid: rich.bvid || previous.bvid,
         sections: rich.sections.length ? rich.sections : previous.sections,
         transcript: rich.transcript.length ? rich.transcript : previous.transcript,
         summary: rich.summary || previous.summary,
@@ -640,14 +966,14 @@ export function buildLibrary(directory) {
   const deduped = [];
   for (const episode of episodes) {
     if (!episode.displayTitle || isDisclaimer(episode.displayTitle)) continue;
-    const key = episode.bvid || episode.sourceUrl || `${episode.date}|${episode.displayTitle}`;
+    const key = episode.slug || episode.bvid || episode.sourceUrl || `${episode.date}|${episode.displayTitle}`;
     if (seen.has(key) || seen.has(episode.slug)) continue;
     seen.add(key);
     seen.add(episode.slug);
     deduped.push(episode);
   }
   deduped.sort((a, b) => (b.date || "").localeCompare(a.date || "") || a.displayTitle.localeCompare(b.displayTitle, "zh"));
-  return { news, episodes: deduped, glossaryRules: pairs.length };
+  return { news, episodes: deduped, glossaryRules: Array.isArray(pairs) ? pairs.length : (pairs.global?.length || 0) };
 }
 
 function writeLibrary({ news, episodes }) {
