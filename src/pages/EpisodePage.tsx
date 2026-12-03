@@ -9,6 +9,7 @@ import { useLoad, useTitle } from "../useLibrary";
 import { ExportImage } from "../share/ExportImage";
 import { shareFilename, shareUrl } from "../share/capture";
 import { EpisodeDigest } from "../share/bodies";
+import { extractAtomicSpeakers, speakerChips } from "../speakers";
 import { formatClock, formatDay, highlight, isAsrDisclaimer, matchesQuery, speakerColor, splitParagraphs, timestampHref, visibleText } from "../text";
 import type { Episode, InsightItem, InsightSection, TranscriptSegment } from "../types";
 
@@ -62,17 +63,11 @@ function Reader({ episode, backQuery }: { episode: Episode; backQuery: string })
   const back = backQuery ? `/podcasts?lang=${lang}&q=${encodeURIComponent(backQuery)}` : `/podcasts?lang=${lang}`;
   useTitle(`${title} · ${copy.brand}`);
   const hasOriginal = episode.transcript.some((segment) => segment.original);
-  const speakers = useMemo(() => {
-    const names: string[] = [];
-    for (const segment of episode.transcript) {
-      if (segment.speaker && !names.includes(segment.speaker)) names.push(segment.speaker);
-    }
-    return names;
-  }, [episode.transcript]);
+  const speakers = useMemo(() => speakerChips(episode.transcript.map((segment) => segment.speaker)), [episode.transcript]);
   const visibleTranscript = useMemo(() => {
     const needle = transcriptQuery.trim();
     return episode.transcript.filter((segment) => {
-      if (speakerFilter && segment.speaker !== speakerFilter) return false;
+      if (speakerFilter && !extractAtomicSpeakers(segment.speaker ?? "").includes(speakerFilter)) return false;
       return matchesQuery(needle, [segment.text, segment.original, segment.speaker]);
     });
   }, [episode.transcript, transcriptQuery, speakerFilter]);
@@ -403,7 +398,8 @@ function Stamp({ item, episode }: { item: InsightItem; episode: Episode }) {
 function Segment({ segment, episode, query, showOriginal, englishFirst }: { segment: TranscriptSegment; episode: Episode; query: string; showOriginal: boolean; englishFirst: boolean }) {
   const label = formatClock(segment.timestamp);
   const href = timestampHref(episode, segment.timestamp);
-  const color = segment.speaker ? speakerColor(segment.speaker) : undefined;
+  const primarySpeaker = extractAtomicSpeakers(segment.speaker ?? "")[0];
+  const color = primarySpeaker ? speakerColor(primarySpeaker) : undefined;
   const primary = englishFirst ? segment.original || segment.text : segment.text;
   const secondary = showOriginal ? (englishFirst ? segment.text : segment.original) : "";
   const paragraphs = splitParagraphs(primary);
