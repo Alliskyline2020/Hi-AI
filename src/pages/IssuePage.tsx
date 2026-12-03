@@ -5,6 +5,9 @@ import { loadPodcasts } from "../data";
 import { useI18n, verticalLabel } from "../i18n/context";
 import { useCatalog } from "../i18n/useCatalog";
 import { SearchResults } from "../SearchResults";
+import { ExportImage } from "../share/ExportImage";
+import { shareFilename, shareUrl } from "../share/capture";
+import { NewsDigest } from "../share/bodies";
 import { useLoad, useTitle } from "../useLibrary";
 import { formatDay, formatWeekday, hasCjk } from "../text";
 import type { IssueRecord, NewsItem } from "../types";
@@ -67,6 +70,15 @@ export function IssuePage() {
         {issue.incomplete ? ` · ${copy.trialNote}` : ""}
       </p>
       <p className="deck">{copy.deduped}</p>
+      <ExportImage
+        filename={shareFilename(issue.date)}
+        url={shareUrl(`/news/${issue.date}?lang=${lang}`)}
+        kicker={`${copy.newsTitle} · ${issue.date}`}
+        title={copy.issueHeading(issue.issueNo)}
+        subtitle={copy.issueLine(issue.date, formatWeekday(issue.date, lang), issue.issueNo, issue.itemIds.length, issue.incomplete)}
+      >
+        <NewsDigest news={issueItems(issue, catalog.news)} copy={copy} />
+      </ExportImage>
       <div className="index" role="toolbar" aria-label={copy.colTopic}>
         {copy.verticals.map((vertical) => (
           <a key={vertical.id} href={`#v-${vertical.id}`}>{vertical.label} {issue.counts[vertical.id] ?? 0}</a>

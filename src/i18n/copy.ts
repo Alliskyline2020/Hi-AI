@@ -146,5 +146,14 @@ export type Copy = {
   newsCount: string;
   podcastCount: string;
   dayActivity: (news: number, podcasts: number) => string;
+  exportImage: string;
+  exporting: string;
+  downloadPng: string;
+  copyImage: string;
+  copied: string;
+  longPressHint: string;
+  close: string;
+  transcriptOnWeb: string;
+  exportFailed: string;
 };
 

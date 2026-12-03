@@ -6,6 +6,9 @@ import { useI18n, verticalLabel } from "../i18n/context";
 import { MANUS_SLUG, localizeEpisode } from "../i18n/overlays";
 import { useCatalog } from "../i18n/useCatalog";
 import { useLoad, useTitle } from "../useLibrary";
+import { ExportImage } from "../share/ExportImage";
+import { shareFilename, shareUrl } from "../share/capture";
+import { EpisodeDigest } from "../share/bodies";
 import { formatClock, formatDay, highlight, isAsrDisclaimer, matchesQuery, speakerColor, splitParagraphs, timestampHref, visibleText } from "../text";
 import type { Episode, InsightItem, InsightSection, TranscriptSegment } from "../types";
 
@@ -114,6 +117,16 @@ function Reader({ episode, backQuery }: { episode: Episode; backQuery: string })
               </div>
             ) : null}
           </div>
+          <ExportImage
+            filename={shareFilename(episode.slug)}
+            url={shareUrl(`/podcasts/${episode.slug}?lang=${lang}`)}
+            kicker={[showName, episode.date ? formatDay(episode.date, lang) : ""].filter(Boolean).join(" · ")}
+            title={title}
+            subtitle={[host, episode.guest].filter(Boolean).join(" · ")}
+            note={episode.transcript.length > 0 ? copy.transcriptOnWeb : undefined}
+          >
+            <EpisodeDigest episode={episode} copy={copy} />
+          </ExportImage>
           {episode.transcript.length > 0 ? <div className="badges"><span className="badge">{copy.segmentCount(episode.transcript.length)}</span></div> : null}
           {stats.length >= 3 ? (
             <div className="stats">

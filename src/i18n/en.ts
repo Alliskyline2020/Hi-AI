@@ -149,4 +149,13 @@ export const EN: Copy = {
   newsCount: "News",
   podcastCount: "Podcasts",
   dayActivity: (news, podcasts) => `${news} news · ${podcasts} podcasts`,
+  exportImage: "Export Image",
+  exporting: "Generating…",
+  downloadPng: "Download PNG",
+  copyImage: "Copy Image",
+  copied: "Copied",
+  longPressHint: "Long-press the image on mobile to save or share",
+  close: "Close",
+  transcriptOnWeb: "Read full transcript on the web",
+  exportFailed: "Could not create the image.",
 };

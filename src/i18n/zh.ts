@@ -149,5 +149,14 @@ export const ZH: Copy = {
   newsCount: "新闻",
   podcastCount: "播客",
   dayActivity: (news, podcasts) => `${news} 条新闻 · ${podcasts} 篇播客`,
+  exportImage: "导出长图",
+  exporting: "生成中…",
+  downloadPng: "下载 PNG",
+  copyImage: "复制图片",
+  copied: "已复制",
+  longPressHint: "手机端可长按图片直接保存或转发",
+  close: "关闭",
+  transcriptOnWeb: "完整逐字稿请访问原页",
+  exportFailed: "这张图没有生成。",
 };
 
