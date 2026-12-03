@@ -11,4 +11,4 @@ AI 碎碎念 is a personal reading library: 295 deduplicated news items and 71 d
 
 ## Constraints
 
-The personal name is not shown. ASR pipeline notes (Whisper, 声纹分离, diarization, 字幕误差, errata) are not shown. The site is `noindex, nofollow`. Client routes rewrite to `index.html` on Vercel; `/assets` and `/data` stay static files.
+The personal name is not shown. ASR pipeline notes (Whisper, 声纹分离, diarization, 字幕误差, errata) are not shown. The site is `noindex, nofollow`. Client routes rewrite to `index.html` on Vercel; `/api`, `/assets`, and `/data` stay outside that rewrite. `/admin` is a password gate reached by URL only, not from the public navigation.

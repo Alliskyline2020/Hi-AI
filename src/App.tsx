@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { loadNews, loadPodcasts } from "./data";
 import { HomePage } from "./pages/HomePage";
 import { NewsPage } from "./pages/NewsPage";
 import { EpisodePage } from "./pages/EpisodePage";
 import { PodcastsPage } from "./pages/PodcastsPage";
+import { AdminPage } from "./pages/AdminPage";
 import { hasCjk, matchesQuery, tone } from "./text";
 import type { EpisodeIndex, NewsItem } from "./types";
 
@@ -24,10 +26,12 @@ export function App() {
           <Route path="/news" element={<NewsPage />} />
           <Route path="/podcasts" element={<PodcastsPage />} />
           <Route path="/podcasts/:slug" element={<EpisodePage />} />
+          <Route path="/admin" element={<AdminPage />} />
           <Route path="*" element={<HomePage />} />
         </Routes>
       </main>
       <footer className="site-foot">AI 碎碎念 · 一份放在自己身边的阅读稿</footer>
+      <Analytics />
     </div>
   );
 }
@@ -43,6 +47,7 @@ function Shell() {
   const composingRef = useRef(false);
   const timerRef = useRef<number | null>(null);
   const onEpisode = /^\/podcasts\/.+/.test(location.pathname);
+  const onAdmin = location.pathname === "/admin";
   paramsRef.current = params;
 
   useEffect(() => {
@@ -111,7 +116,7 @@ function Shell() {
             </NavLink>
           </nav>
         </div>
-        <form
+        {onAdmin ? null : <form
           className="mast-find"
           role="search"
           onSubmit={(event) => {
@@ -166,7 +171,7 @@ function Shell() {
             </button>
           ) : null}
           {onEpisode && focused && draft.trim() ? <SearchPopover query={draft} /> : null}
-        </form>
+        </form>}
       </div>
     </header>
   );
