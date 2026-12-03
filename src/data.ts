@@ -1,9 +1,14 @@
+import type { EpisodeEn, IndexEn, NewsEn, ShowEn } from "./i18n/overlays";
 import type { Episode, EpisodeIndex, IssueRecord, NewsItem, ShowRecord } from "./types";
 
 let newsPromise: Promise<NewsItem[]> | null = null;
 let podcastPromise: Promise<EpisodeIndex[]> | null = null;
 let showPromise: Promise<ShowRecord[]> | null = null;
 let issuePromise: Promise<IssueRecord[]> | null = null;
+let newsEnPromise: Promise<Record<string, NewsEn>> | null = null;
+let indexEnPromise: Promise<Record<string, IndexEn>> | null = null;
+let showsEnPromise: Promise<Record<string, ShowEn>> | null = null;
+const episodeEnCache = new Map<string, Promise<EpisodeEn | null>>();
 const episodeCache = new Map<string, Promise<Episode>>();
 
 async function readJson<T>(url: string, label: string): Promise<T> {
@@ -44,6 +49,29 @@ export function loadIssues(): Promise<IssueRecord[]> {
   return issuePromise;
 }
 
+export function loadNewsEn(): Promise<Record<string, NewsEn>> {
+  newsEnPromise ??= readJson<Record<string, NewsEn>>("/data/news.en.json", "English news");
+  return newsEnPromise;
+}
+
+export function loadIndexEn(): Promise<Record<string, IndexEn>> {
+  indexEnPromise ??= readJson<Record<string, IndexEn>>("/data/podcasts/index.en.json", "English podcast index");
+  return indexEnPromise;
+}
+
+export function loadShowsEn(): Promise<Record<string, ShowEn>> {
+  showsEnPromise ??= readJson<Record<string, ShowEn>>("/data/podcasts/shows.en.json", "English shows");
+  return showsEnPromise;
+}
+
+export function loadEpisodeEn(slug: string): Promise<EpisodeEn | null> {
+  const cached = episodeEnCache.get(slug);
+  if (cached) return cached;
+  const pending = readJson<EpisodeEn>(`/data/podcasts/en/${encodeURIComponent(slug)}.json`, "English episode").catch(() => null);
+  episodeEnCache.set(slug, pending);
+  return pending;
+}
+
 export function loadEpisode(slug: string): Promise<Episode> {
   const cached = episodeCache.get(slug);
   if (cached) return cached;
@@ -60,7 +88,11 @@ export function resetLoads(): void {
   podcastPromise = null;
   showPromise = null;
   issuePromise = null;
+  newsEnPromise = null;
+  indexEnPromise = null;
+  showsEnPromise = null;
   episodeCache.clear();
+  episodeEnCache.clear();
 }
 
 function dedupeNews(items: NewsItem[]): NewsItem[] {

@@ -2,29 +2,49 @@ import type { ReactNode } from "react";
 
 const WEEKS = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
 const WEEK_FULL = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+const WEEK_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const WEEK_EN_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const MONTH_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MONTH_EN_LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+export type DayLang = "zh" | "en";
+
+function parts(iso: string) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!match) return null;
+  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+  return { year: match[1], month: Number(match[2]), day: Number(match[3]), dow: date.getUTCDay() };
+}
 
 export function hasCjk(value: string): boolean {
   return /[\u4e00-\u9fff]/.test(value);
 }
 
-export function formatDay(iso: string): string {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
-  if (!match) return iso;
-  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
-  return `${Number(match[2])}月${Number(match[3])}日 ${WEEKS[date.getUTCDay()]}`;
+export function formatDay(iso: string, lang: DayLang = "zh"): string {
+  const date = parts(iso);
+  if (!date) return iso;
+  if (lang === "en") return `${MONTH_EN[date.month - 1]} ${date.day} · ${WEEK_EN_SHORT[date.dow]}`;
+  return `${date.month}月${date.day}日 ${WEEKS[date.dow]}`;
 }
 
-export function formatWeekday(iso: string): string {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
-  if (!match) return "";
-  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
-  return WEEK_FULL[date.getUTCDay()] ?? "";
+export function formatWeekday(iso: string, lang: DayLang = "zh"): string {
+  const date = parts(iso);
+  if (!date) return "";
+  return lang === "en" ? WEEK_EN[date.dow] ?? "" : WEEK_FULL[date.dow] ?? "";
 }
 
-export function formatDayLong(iso: string): string {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
-  if (!match) return iso;
-  return `${match[1]}年${Number(match[2])}月${Number(match[3])}日`;
+export function formatDayLong(iso: string, lang: DayLang = "zh"): string {
+  const date = parts(iso);
+  if (!date) return iso;
+  if (lang === "en") return `${MONTH_EN_LONG[date.month - 1]} ${date.day}, ${date.year}`;
+  return `${date.year}年${date.month}月${date.day}日`;
+}
+
+export function formatMonth(iso: string, lang: DayLang = "zh"): string {
+  const date = parts(`${iso.slice(0, 7)}-01`);
+  if (!date) return iso;
+  if (lang === "en") return `${MONTH_EN_LONG[date.month - 1]} ${date.year}`;
+  return `${date.year}年${date.month}月`;
 }
 
 export function formatRange(dates: string[]): string {
@@ -149,9 +169,10 @@ export function highlight(text: string, query: string): ReactNode {
 
 export function tone(category: string): string {
   if (category.startsWith("AI")) return "tone-ai";
-  if (category.includes("金融")) return "tone-finance";
-  if (category.includes("军事") || category.includes("地缘")) return "tone-mil";
-  if (category.includes("科技")) return "tone-tech";
+  const value = category.toLowerCase();
+  if (category.includes("金融") || value.includes("finance")) return "tone-finance";
+  if (category.includes("军事") || category.includes("地缘") || value.includes("defense") || value.includes("geo")) return "tone-mil";
+  if (category.includes("科技") || value.includes("tech")) return "tone-tech";
   return "tone-ink";
 }
 

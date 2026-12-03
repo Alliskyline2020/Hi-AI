@@ -1,7 +1,10 @@
 import { useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { episodeTitle, verticalLong } from "../catalog";
-import { loadEpisode, loadPodcasts } from "../data";
+import { episodeTitle } from "../catalog";
+import { loadEpisode, loadEpisodeEn } from "../data";
+import { useI18n, verticalLabel } from "../i18n/context";
+import { MANUS_SLUG, localizeEpisode } from "../i18n/overlays";
+import { useCatalog } from "../i18n/useCatalog";
 import { useLoad, useTitle } from "../useLibrary";
 import { formatClock, formatDay, highlight, isAsrDisclaimer, matchesQuery, speakerColor, splitParagraphs, timestampHref, visibleText } from "../text";
 import type { Episode, InsightItem, InsightSection, TranscriptSegment } from "../types";
@@ -18,29 +21,32 @@ const SECTION_EN: Record<string, string> = {
   takeaways: "Takeaways",
 };
 
-const STATS: Array<[InsightSection["kind"], string, string]> = [
-  ["quotes", "金句", "k-q"],
-  ["contrarian", "非共识", "k-c"],
-  ["hotTakes", "暴论", "k-s"],
-  ["stories", "故事", "k-st"],
-  ["heuristics", "经验", "k-pb"],
+const STATS: Array<[InsightSection["kind"], string]> = [
+  ["quotes", "k-q"],
+  ["contrarian", "k-c"],
+  ["hotTakes", "k-s"],
+  ["stories", "k-st"],
+  ["heuristics", "k-pb"],
 ];
 
 export function EpisodePage() {
   const { slug = "" } = useParams();
+  const { copy, lang } = useI18n();
   const [params] = useSearchParams();
   const query = params.get("q") ?? "";
   const state = useLoad(() => loadEpisode(slug), slug);
-  useTitle(state.status === "ready" ? `${state.data.displayTitle} · AI 碎碎念` : "深度播客 · AI 碎碎念");
+  const english = useLoad(() => (lang === "en" ? loadEpisodeEn(slug) : Promise.resolve(null)), `${slug}:${lang}`);
+  useTitle(state.status === "ready" ? `${state.data.displayTitle} · ${lang === "en" ? "Hi AI" : "AI 碎碎念"}` : copy.podcastsTitle);
 
-  if (state.status === "loading") return <p className="notice journal">正在展开这一篇。</p>;
+  if (state.status === "loading" || english.status === "loading") return <p className="notice journal">{copy.openingEpisode}</p>;
   if (state.status === "error") return <p className="notice journal">{state.error}</p>;
-  return <Reader episode={cleanEpisode(state.data)} backQuery={query} />;
+  const episode = localizeEpisode(cleanEpisode(state.data), english.status === "ready" ? english.data : null, lang);
+  return <Reader episode={episode} backQuery={query} />;
 }
 
 function Reader({ episode, backQuery }: { episode: Episode; backQuery: string }) {
-  const catalog = useLoad(loadPodcasts, "podcasts");
-  const indexed = catalog.status === "ready" ? catalog.data.find((item) => item.slug === episode.slug) : undefined;
+  const catalog = useCatalog();
+  const indexed = catalog.status === "ready" ? catalog.podcasts.find((item) => item.slug === episode.slug) : undefined;
   const showName = indexed?.showName || episode.show;
   const showId = indexed?.showId;
   const host = indexed?.host;
@@ -49,8 +55,9 @@ function Reader({ episode, backQuery }: { episode: Episode; backQuery: string })
   const [transcriptQuery, setTranscriptQuery] = useState("");
   const [showOriginal, setShowOriginal] = useState(false);
   const [speakerFilter, setSpeakerFilter] = useState("");
-  const back = backQuery ? `/podcasts?q=${encodeURIComponent(backQuery)}` : "/podcasts";
-  useTitle(`${title} · AI 碎碎念`);
+  const { copy, lang } = useI18n();
+  const back = backQuery ? `/podcasts?lang=${lang}&q=${encodeURIComponent(backQuery)}` : `/podcasts?lang=${lang}`;
+  useTitle(`${title} · ${lang === "en" ? "Hi AI" : "AI 碎碎念"}`);
   const hasOriginal = episode.transcript.some((segment) => segment.original);
   const speakers = useMemo(() => {
     const names: string[] = [];
@@ -67,9 +74,10 @@ function Reader({ episode, backQuery }: { episode: Episode; backQuery: string })
     });
   }, [episode.transcript, transcriptQuery, speakerFilter]);
   const hasVideo = Boolean(timestampHref(episode, 0));
-  const stats = STATS.flatMap(([kind, label, className]) => {
+  const chineseSource = episode.slug === MANUS_SLUG || !episode.transcript.some((segment) => segment.original);
+  const stats = STATS.flatMap(([kind, className]) => {
     const count = episode.sections.find((item) => item.kind === kind)?.items?.length ?? 0;
-    return count > 0 ? [{ kind, label, className, count }] : [];
+    return count > 0 ? [{ kind, label: copy.stats[kind] ?? kind, className, count }] : [];
   });
 
   let sectionIndex = 0;
@@ -78,16 +86,16 @@ function Reader({ episode, backQuery }: { episode: Episode; backQuery: string })
     <article className="lecture">
       <div className="wrap">
         <p className="back">
-          <Link to={back}>深度播客</Link>
+          <Link to={back}>{copy.backPodcasts}</Link>
           {showId ? (
             <>
               <span> / </span>
-              <Link to={`/podcasts/shows/${showId}`}>{showName}</Link>
+              <Link to={`/podcasts/shows/${showId}?lang=${lang}`}>{showName}</Link>
             </>
           ) : null}
         </p>
         <header className="hero">
-          <p className="kicker">{showName || verticalLong(episode.category)}</p>
+          <p className="kicker">{showName || verticalLabel(copy, episode.category)}</p>
           <h1>{title}</h1>
           {episode.englishTitle && episode.englishTitle !== title ? <p className="subtitle">{episode.englishTitle}</p> : null}
           <p className="byline">
@@ -96,17 +104,17 @@ function Reader({ episode, backQuery }: { episode: Episode; backQuery: string })
             {episode.guest ? <span>{episode.guest}</span> : null}
           </p>
           <div className="meta-grid">
-            {episode.date ? <div><span>日期</span>{formatDay(episode.date)}</div> : null}
-            {episode.category ? <div><span>主题</span>{verticalLong(episode.category)}</div> : null}
-            {showName ? <div><span>栏目</span>{showId ? <Link to={`/podcasts/shows/${showId}`}>{showName}</Link> : showName}</div> : null}
+            {episode.date ? <div><span>{copy.dateLabel}</span>{formatDay(episode.date, lang)}</div> : null}
+            {episode.category ? <div><span>{copy.topicLabel}</span>{verticalLabel(copy, episode.category)}</div> : null}
+            {showName ? <div><span>{copy.showLabel}</span>{showId ? <Link to={`/podcasts/shows/${showId}?lang=${lang}`}>{showName}</Link> : showName}</div> : null}
             {episode.sourceUrl ? (
               <div>
-                <span>原片</span>
-                <a href={episode.sourceUrl} target="_blank" rel="noopener noreferrer">{episode.sourceLabel || "打开"}</a>
+                <span>{copy.sourceLabel}</span>
+                <a href={episode.sourceUrl} target="_blank" rel="noopener noreferrer">{episode.sourceLabel || copy.openSource}</a>
               </div>
             ) : null}
           </div>
-          {episode.transcript.length > 0 ? <div className="badges"><span className="badge">全文 {episode.transcript.length} 段</span></div> : null}
+          {episode.transcript.length > 0 ? <div className="badges"><span className="badge">{copy.segmentCount(episode.transcript.length)}</span></div> : null}
           {stats.length >= 3 ? (
             <div className="stats">
               {stats.map((stat) => (
@@ -128,13 +136,14 @@ function Reader({ episode, backQuery }: { episode: Episode; backQuery: string })
           <section id="transcript">
             <div className="sec-h">
               <span className="num">{String(sectionIndex + 1).padStart(2, "0")}</span>
-              <h2>完整逐字稿</h2>
+              <h2>{copy.transcript}</h2>
               <span className="en">Full Transcript</span>
             </div>
-            <p className="lead">{hasVideo ? "有视频的时间码可以跳到原片。全文默认收起，需要时再展开。" : "这篇没有可跳转的视频，时间码只作标记。全文默认收起。"}</p>
+            <p className="lead">{hasVideo ? copy.transcriptLeadVideo : copy.transcriptLeadAudio}</p>
+            {lang === "en" && chineseSource ? <p className="lead">{copy.chineseOriginalNote}</p> : null}
             {speakers.length >= 2 ? (
-              <div className="cast" role="toolbar" aria-label="角色">
-                <button type="button" aria-pressed={speakerFilter === ""} onClick={() => setSpeakerFilter("")}>全部角色</button>
+              <div className="cast" role="toolbar" aria-label={copy.speakersLabel}>
+                <button type="button" aria-pressed={speakerFilter === ""} onClick={() => setSpeakerFilter("")}>{copy.allSpeakers}</button>
                 {speakers.map((name) => (
                   <button key={name} type="button" aria-pressed={speakerFilter === name} onClick={() => setSpeakerFilter(name)}>
                     <i style={{ background: speakerColor(name) }} />
@@ -147,24 +156,24 @@ function Reader({ episode, backQuery }: { episode: Episode; backQuery: string })
               <div className="search">
                 <input
                   value={transcriptQuery}
-                  placeholder="在逐字稿里找"
-                  aria-label="在逐字稿里搜索"
+                  placeholder={copy.transcriptSearch}
+                  aria-label={copy.transcriptSearchLabel}
                   onChange={(event) => setTranscriptQuery(event.target.value)}
                 />
               </div>
-              <span className="hits">{transcriptQuery.trim() ? `${visibleTranscript.length} 段` : `${episode.transcript.length} 段`}</span>
-              {hasOriginal ? (
+              <span className="hits">{transcriptQuery.trim() ? copy.segmentCount(visibleTranscript.length) : copy.segmentCount(episode.transcript.length)}</span>
+              {hasOriginal && !(lang === "en" && chineseSource) ? (
                 <button className="btn ghost" type="button" aria-pressed={showOriginal} onClick={() => setShowOriginal((value) => !value)}>
-                  {showOriginal ? "收起原文" : "对照原文"}
+                  {showOriginal ? copy.compareOff : copy.compareOn}
                 </button>
               ) : null}
               <button className="btn" type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
-                {open ? "收起全文" : "展开全文"}
+                {open ? copy.collapse : copy.expand}
               </button>
             </div>
             <div className={open ? "tx open" : "tx"}>
               {visibleTranscript.map((segment, index) => (
-                <Segment key={`${segment.timestamp ?? "t"}-${index}`} segment={segment} episode={episode} query={transcriptQuery} showOriginal={showOriginal} />
+                <Segment key={`${segment.timestamp ?? "t"}-${index}`} segment={segment} episode={episode} query={transcriptQuery} showOriginal={showOriginal} englishFirst={lang === "en" && !chineseSource} />
               ))}
             </div>
           </section>
@@ -175,6 +184,7 @@ function Reader({ episode, backQuery }: { episode: Episode; backQuery: string })
 }
 
 function SectionBlock({ section, episode, index }: { section: InsightSection; episode: Episode; index: number }) {
+  const { copy, lang } = useI18n();
   const paragraphs = (section.paragraphs ?? []).filter(Boolean);
   const items = (section.items ?? []).filter((item) => item.text);
   if (paragraphs.length === 0 && items.length === 0) return null;
@@ -182,7 +192,7 @@ function SectionBlock({ section, episode, index }: { section: InsightSection; ep
     <div className="sec-h">
       <span className="num">{String(index).padStart(2, "0")}</span>
       <h2>{section.title}</h2>
-      {SECTION_EN[section.kind] ? <span className="en">{SECTION_EN[section.kind]}</span> : null}
+        {lang === "zh" && SECTION_EN[section.kind] ? <span className="en">{SECTION_EN[section.kind]}</span> : null}
     </div>
   );
 
@@ -210,7 +220,7 @@ function SectionBlock({ section, episode, index }: { section: InsightSection; ep
     return (
       <section id="quotes">
         {heading}
-        <p className="lead">{timestampHref(episode, 0) ? "有视频的时间码可以跳到原片对应位置。" : "时间码标出谈话里的位置。"}</p>
+        <p className="lead">{timestampHref(episode, 0) ? copy.quotesLeadVideo : copy.quotesLeadPlain}</p>
         <div className="quotes">
           {items.map((item, i) => <Quote key={i} item={item} episode={episode} />)}
         </div>
@@ -222,7 +232,7 @@ function SectionBlock({ section, episode, index }: { section: InsightSection; ep
     return (
       <section id="contrarian">
         {heading}
-        <p className="lead">先列出讲者所反驳的常见看法，再给出其判断。</p>
+        <p className="lead">{copy.contrarianLead}</p>
         {items.map((item, i) => <Contra key={i} item={item} episode={episode} />)}
       </section>
     );
@@ -310,16 +320,17 @@ function Quote({ item, episode }: { item: InsightItem; episode: Episode }) {
 }
 
 function Contra({ item, episode }: { item: InsightItem; episode: Episode }) {
-  const common = (item.detail || "").replace(/^常见看法：/, "");
+  const { copy, lang } = useI18n();
+  const common = (item.detail || "").replace(lang === "en" ? /^Consensus:\s*/ : /^常见看法：/, "");
   return (
     <article className="contra">
       <div className="c-side c-common">
-        <span className="lbl">常见共识 / 误区</span>
+        <span className="lbl">{copy.consensus}</span>
         <p>{common}</p>
       </div>
       <div className="c-arrow" aria-hidden="true">→</div>
       <div className="c-side c-his">
-        <span className="lbl">判断</span>
+        <span className="lbl">{copy.contrarianTake}</span>
         <p>{item.text}</p>
         <Stamp item={item} episode={episode} />
       </div>
@@ -339,15 +350,16 @@ function Sharp({ item, episode, index }: { item: InsightItem; episode: Episode; 
 }
 
 function Story({ item, episode }: { item: InsightItem; episode: Episode }) {
-  const [body, lesson] = (item.detail || "").split("\n启示：");
+  const { copy } = useI18n();
+  const [body, lesson] = (item.detail || "").split(/\n(?:启示：|Lesson: )/);
   return (
     <article className="story">
       <header>
         <Stamp item={item} episode={episode} />
       </header>
       <h3>{item.text}</h3>
-      {body ? <div className="s-body"><span className="lbl">背景 / 经过</span><p>{body}</p></div> : null}
-      {lesson ? <div className="s-lesson"><span className="lbl">核心启示</span><p>{lesson}</p></div> : null}
+      {body ? <div className="s-body"><span className="lbl">{copy.storyBody}</span><p>{body}</p></div> : null}
+      {lesson ? <div className="s-lesson"><span className="lbl">{copy.storyLesson}</span><p>{lesson}</p></div> : null}
     </article>
   );
 }
@@ -375,12 +387,14 @@ function Stamp({ item, episode }: { item: InsightItem; episode: Episode }) {
   );
 }
 
-function Segment({ segment, episode, query, showOriginal }: { segment: TranscriptSegment; episode: Episode; query: string; showOriginal: boolean }) {
+function Segment({ segment, episode, query, showOriginal, englishFirst }: { segment: TranscriptSegment; episode: Episode; query: string; showOriginal: boolean; englishFirst: boolean }) {
   const label = formatClock(segment.timestamp);
   const href = timestampHref(episode, segment.timestamp);
   const color = segment.speaker ? speakerColor(segment.speaker) : undefined;
-  const paragraphs = splitParagraphs(segment.text);
-  const original = segment.original ? splitParagraphs(segment.original) : [];
+  const primary = englishFirst ? segment.original || segment.text : segment.text;
+  const secondary = showOriginal ? (englishFirst ? segment.text : segment.original) : "";
+  const paragraphs = splitParagraphs(primary);
+  const original = secondary ? splitParagraphs(secondary) : [];
   return (
     <article className="turn" style={color ? { borderLeftColor: color, ["--speaker" as string]: color } : undefined}>
       <header className={segment.speaker ? "turn-head" : "turn-head solo"}>

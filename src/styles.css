@@ -87,9 +87,29 @@ p { text-wrap: pretty; }
   padding-bottom: 2px;
 }
 
+.mast-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.lang-toggle { display: inline-flex; align-items: center; gap: 2px; color: var(--mute); }
+.lang-toggle button {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--mute);
+  cursor: pointer;
+}
+.lang-toggle button[aria-pressed="true"] { color: var(--green); font-weight: 650; }
+
 .mast-nav {
   display: flex;
   gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 .mast-nav a {
@@ -559,9 +579,11 @@ p { text-wrap: pretty; }
 .lecture .back a { color: inherit; text-decoration: none; }
 .lecture .back span { margin: 0 4px; color: var(--mute); }
 
-@media (max-width: 520px) {
-  .mast-mark { letter-spacing: 0.04em; font-size: 1.15rem; }
+@media (max-width: 720px) {
+  .mast-row { flex-wrap: wrap; align-items: center; }
+  .mast-mark { white-space: nowrap; letter-spacing: 0.04em; font-size: 1.15rem; }
   .mast-nav a { padding: 0 6px; font-size: 14px; }
+  .mast-tools { width: 100%; justify-content: space-between; }
 }
 
 @media (min-width: 720px) {

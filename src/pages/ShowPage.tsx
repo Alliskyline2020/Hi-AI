@@ -1,66 +1,61 @@
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { episodeTitle, verticalLong, verticalOf } from "../catalog";
-import { loadPodcasts, loadShows } from "../data";
+import { episodeTitle, verticalOf } from "../catalog";
+import { useI18n, verticalLabel } from "../i18n/context";
+import { useCatalog } from "../i18n/useCatalog";
 import { SearchResults } from "../SearchResults";
-import { useLoad, useTitle } from "../useLibrary";
+import { useTitle } from "../useLibrary";
 import { formatDay, hasCjk } from "../text";
 
 export function ShowPage() {
   const { showId = "" } = useParams();
-  const podcasts = useLoad(loadPodcasts, "podcasts");
-  const shows = useLoad(loadShows, "shows");
+  const { copy, lang } = useI18n();
+  const catalog = useCatalog();
   const [params] = useSearchParams();
   const query = params.get("q") ?? "";
   const topic = params.get("k") ?? "";
-
-  const show = shows.status === "ready" ? shows.data.find((item) => item.showId === showId) : undefined;
-  useTitle(show ? `${show.name} · 深度播客` : "栏目 · 深度播客");
+  const show = catalog.status === "ready" ? catalog.shows.find((item) => item.showId === showId) : undefined;
+  useTitle(show ? `${show.name} · ${copy.podcastsTitle}` : copy.podcastsTitle);
 
   if (query.trim()) return <SearchResults query={query} />;
-  if (podcasts.status === "error" || shows.status === "error") return <p className="notice">{podcasts.error || shows.error}</p>;
-  if (podcasts.status !== "ready" || shows.status !== "ready") return <p className="notice">正在展开这个栏目。</p>;
-  if (!show) return <p className="notice journal">没有这个栏目。回到 <Link to="/podcasts">深度播客</Link>。</p>;
+  if (catalog.status === "error") return <p className="notice">{catalog.error}</p>;
+  if (catalog.status !== "ready") return <p className="notice">{copy.openingShows}</p>;
+  if (!show) return <p className="notice journal">{copy.showMissing} <Link to={`/podcasts?lang=${lang}`}>{copy.backPodcasts}</Link></p>;
 
   const related = show.relatedShowIds.flatMap((id) => {
-    const match = shows.data.find((item) => item.showId === id);
+    const match = catalog.shows.find((item) => item.showId === id);
     return match ? [match] : [];
   });
-  const episodes = podcasts.data
+  const episodes = catalog.podcasts
     .filter((item) => item.showId === show.showId && (!topic || verticalOf(item.category)?.id === topic))
     .sort((a, b) => b.date.localeCompare(a.date));
 
   return (
     <div className="journal">
-      <p className="back-row">
-        <Link to="/podcasts">深度播客</Link>
-      </p>
+      <p className="back-row"><Link to={`/podcasts?lang=${lang}`}>{copy.backPodcasts}</Link></p>
       <h1 className={hasCjk(show.name) ? undefined : "latin"}>{show.name}</h1>
       <p className="byline">
         {show.host ? `${show.host} · ` : ""}
-        {show.publisher} · {show.episodeCount} 期
+        {show.publisher} · {copy.countEpisodes(show.episodeCount)}
       </p>
       {show.blurb ? <p className="deck">{show.blurb}</p> : null}
       {related.length ? (
         <p className="count-line">
-          同属一处
-          {related.map((item, index) => (
-            <span key={item.showId}>
-              {index ? " · " : " · "}
-              <Link to={`/podcasts/shows/${item.showId}`}>{item.name}</Link>
-            </span>
+          {copy.sameNetwork}
+          {related.map((item) => (
+            <span key={item.showId}> · <Link to={`/podcasts/shows/${item.showId}?lang=${lang}`}>{item.name}</Link></span>
           ))}
         </p>
       ) : null}
-      <p className="count-line">{topic ? `${verticalLong(topic)} ${episodes.length} 期` : `全部 ${episodes.length} 期`}</p>
+      <p className="count-line">{topic ? copy.topicCount(verticalLabel(copy, topic), episodes.length) : copy.allOfShow(episodes.length)}</p>
       {episodes.map((item) => (
         <article className="entry tight" key={item.slug}>
           <p className="meta">
-            <span>{formatDay(item.date)}</span>
-            <span className="dot">{verticalLong(item.category)}</span>
+            <span>{formatDay(item.date, lang)}</span>
+            <span className="dot">{verticalLabel(copy, item.category)}</span>
             {item.series ? <span className="dot">{item.series}</span> : null}
           </p>
           <h3 className={hasCjk(episodeTitle(item)) ? undefined : "latin"}>
-            <Link to={`/podcasts/${item.slug}`}>{episodeTitle(item)}</Link>
+            <Link to={`/podcasts/${item.slug}?lang=${lang}`}>{episodeTitle(item)}</Link>
           </h3>
           {item.guest ? <p className="sum clamp">{item.guest}</p> : null}
         </article>

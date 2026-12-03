@@ -1,0 +1,124 @@
+{
+  "title": "Is AI Breaking Cryptography? Anthropic's Lattice Results, Theoretical Threats, and Crypto-Agility",
+  "summary": "This is an a16z Frontier episode brought over in the a16z Show's \"recommended listening\" series. Host Robert Hackett talks with former senior White House cybersecurity official Anne Neuberger, complexity theorist Justin Thaler, and cryptographer Ian Miers about whether Anthropic's recent lattice-cryptography analysis means modern cryptography has already been broken by AI. Anne's briefing line is that this is a theoretical attack that would require a quantum computer that does not yet exist, and key sizes far larger than anything now deployed — people can exhale; but it also shows that cryptographic upgrades are not agile enough to handle unexpected progress ahead.\nIan likens one-way functions to a smoothie blender: easy in one direction, hard in reverse. He stresses that cryptography is not secure \"because there is a piece of math we don't know how to do.\" Citing cryptographers who have gone through the paper, he says decrypting a single email with the smallest deployed ML-KEM parameters would take on the order of 2^1000 operations — far beyond the number of atoms in the known universe and the physical limits on computation set out by Seth Lloyd. Justin starts from P versus NP and one-way functions to show that cryptography rests on a stack of assumptions; until those problems are actually proved hard, the results we see will often be \"better attacks.\" Ian counters that even if P equals NP, cryptography may still be possible so long as an attacker cannot actually run those algorithms — and Anthropic's result, with its \"galactic constants,\" is an example.\nAnne puts the post-quantum transition back in the big picture: the common view is that a cryptographically relevant quantum computer arrives in the early 2030s; the move from SHA-1 to SHA-2 took about a decade, and the work of migrating from today's cryptography to NIST's post-quantum standards should not stop on that account. She also notes that military cryptography is even less agile: it is deployed on aircraft, submarines, and satellites, the slowest ally sets the pace, and the United States has already been pushing the post-quantum transition because of \"harvest now, decrypt later.\" Justin and Ian point to an information vacuum — only frontier labs can press the \"try to break it\" button, and rumors lose critical details in a game of telephone — and argue that hardware wallets, HSMs, satellites, and PKI are the real bottlenecks to agility.\nThe closing advice is concrete: start with a cryptographic-asset inventory; for systems with a large blast radius, use ECDSA, ML-DSA, and hash-based signatures together, adding RSA if needed; take the upgrade playbook off the page and run it as a cross-agency tabletop exercise; and journalists should check with actual cryptographers rather than quoting vague social-media posts. The guests keep coming back to the same point: don't panic on rumors alone — but start preparing the break-glass plan now.",
+  "guest": "Anne Neuberger (former senior White House cybersecurity official); Justin Thaler (a16z research partner and complexity theorist); Ian Miers (cryptographer)",
+  "sections": [
+    {
+      "id": "summary-0",
+      "kind": "summary",
+      "title": "Summary",
+      "paragraphs": [
+        "This is an a16z Frontier episode brought over in the a16z Show's \"recommended listening\" series. Host Robert Hackett talks with former senior White House cybersecurity official Anne Neuberger, complexity theorist Justin Thaler, and cryptographer Ian Miers about whether Anthropic's recent lattice-cryptography analysis means modern cryptography has already been broken by AI. Anne's briefing line is that this is a theoretical attack that would require a quantum computer that does not yet exist, and key sizes far larger than anything now deployed — people can exhale; but it also shows that cryptographic upgrades are not agile enough to handle unexpected progress ahead.",
+        "Ian likens one-way functions to a smoothie blender: easy in one direction, hard in reverse. He stresses that cryptography is not secure \"because there is a piece of math we don't know how to do.\" Citing cryptographers who have gone through the paper, he says decrypting a single email with the smallest deployed ML-KEM parameters would take on the order of 2^1000 operations — far beyond the number of atoms in the known universe and the physical limits on computation set out by Seth Lloyd. Justin starts from P versus NP and one-way functions to show that cryptography rests on a stack of assumptions; until those problems are actually proved hard, the results we see will often be \"better attacks.\" Ian counters that even if P equals NP, cryptography may still be possible so long as an attacker cannot actually run those algorithms — and Anthropic's result, with its \"galactic constants,\" is an example.",
+        "Anne puts the post-quantum transition back in the big picture: the common view is that a cryptographically relevant quantum computer arrives in the early 2030s; the move from SHA-1 to SHA-2 took about a decade, and the work of migrating from today's cryptography to NIST's post-quantum standards should not stop on that account. She also notes that military cryptography is even less agile: it is deployed on aircraft, submarines, and satellites, the slowest ally sets the pace, and the United States has already been pushing the post-quantum transition because of \"harvest now, decrypt later.\" Justin and Ian point to an information vacuum — only frontier labs can press the \"try to break it\" button, and rumors lose critical details in a game of telephone — and argue that hardware wallets, HSMs, satellites, and PKI are the real bottlenecks to agility.",
+        "The closing advice is concrete: start with a cryptographic-asset inventory; for systems with a large blast radius, use ECDSA, ML-DSA, and hash-based signatures together, adding RSA if needed; take the upgrade playbook off the page and run it as a cross-agency tabletop exercise; and journalists should check with actual cryptographers rather than quoting vague social-media posts. The guests keep coming back to the same point: don't panic on rumors alone — but start preparing the break-glass plan now."
+      ]
+    },
+    {
+      "id": "contrarian-2",
+      "kind": "contrarian",
+      "title": "Contrarian Takes",
+      "items": [
+        {
+          "text": "Anthropic's lattice-cryptanalysis result is a theoretical attack: it needs a quantum computer that does not yet exist, and key sizes far larger than those deployed on the live network. Breaking one email with the smallest deployed ML-KEM would take about 2^1000 operations, far beyond the number of atoms in the known universe and the physical upper bound on computation.",
+          "detail": "Consensus: AI has already started breaking modern cryptography, and existing encryption systems face an imminent collapse."
+        },
+        {
+          "text": "What you should actually be nervous about is not this paper itself, but that cryptography updates are not agile enough: hardware wallets, HSMs, satellites, PKI, and cross-institution coordination are often harder to change than the algorithm. SHA-1 to SHA-2 took about a decade; the post-quantum transition should not stop because of this.",
+          "detail": "Consensus: Since this attack still cannot be run, the post-quantum migration can be put off a bit longer; it is not too late to change algorithms when a scarier result appears."
+        },
+        {
+          "text": "Don't panic on rumors alone — only frontier labs can press the \"try to break it\" button, and details get lost in a game of telephone. Even if P equals NP, as long as an attacker cannot run those algorithms, you may still be able to do cryptography; this result, with its \"galactic constants,\" is an example.",
+          "detail": "Consensus: P equaling NP, or a lab paper once it gets out, is the same as a death sentence for cryptography. The first wave of readings on social media is usually the conclusion."
+        }
+      ]
+    },
+    {
+      "id": "viewpoints-1",
+      "kind": "viewpoints",
+      "title": "Key Viewpoints",
+      "items": [
+        {
+          "text": "Anne Neuberger: this is a theoretical attack; it needs a quantum computer that does not yet exist, and the required key sizes are far larger than those already deployed."
+        },
+        {
+          "text": "Ian Miers: cryptography is not \"we will not do this piece of mathematics, therefore it is secure\"; the hope is that because of the structure of the universe, it is inherently hard."
+        },
+        {
+          "text": "Ian Miers: breaking one email with the smallest deployed, standardized ML-KEM would take about 2 to the 1000 operations."
+        },
+        {
+          "text": "Justin Thaler: until we have mathematically proved that these problems are hard, the results we see will only be better attacks, and they will only go in that scary direction."
+        },
+        {
+          "text": "Anne Neuberger: going from SHA-1 to SHA-2 took about a decade. The post-quantum transition should not be questioned because of this; it needs to continue."
+        },
+        {
+          "text": "Ian Miers: don't panic on rumors alone, because rumors spread in a game of telephone, and it is precisely the details that matter that get lost."
+        }
+      ]
+    },
+    {
+      "id": "quotes-2",
+      "kind": "quotes",
+      "title": "Notable Quotes",
+      "items": [
+        {
+          "text": "Many people breathed a sigh of relief, because this is a theoretical attack: it needs a quantum computer that does not yet exist, and the required key sizes are far larger than those already deployed.",
+          "detail": "Many people took a sigh of relief because it is a theoretical attack that requires a quantum computer that doesn't yet exist and at key sizes that are much larger than what's in place."
+        },
+        {
+          "text": "To break one encrypted email with these lattice schemes, at the smallest deployed standardized ML-KEM parameters, would take 2 to the 1000 operations.",
+          "detail": "To break a single email encrypted with one of these lattice schemes in the smallest deployed standardized parameters for ML-KEM would take two to the 1,000 operations."
+        },
+        {
+          "text": "Until then, we will live in a period in which the results we see will only be better attacks. They will only go in that scary direction.",
+          "detail": "Until then, we're going to live in this period where the only results we see are better attacks. They're only going to go in that scary direction."
+        },
+        {
+          "text": "Don't panic on rumors alone, because rumors are spread in a game of telephone, and it is precisely the details that really matter that get lost.",
+          "detail": "Don't panic based off the rumors alone, because they're being played by a game of telephone where precisely the details that matter are getting lost."
+        }
+      ]
+    },
+    {
+      "id": "takeaways-3",
+      "kind": "takeaways",
+      "title": "Key Takeaways",
+      "items": [
+        {
+          "text": "A theoretical attack, not an imminent collapse",
+          "detail": "Anthropic's lattice-analysis result needs a quantum computer that does not yet exist, and key sizes far larger than those deployed on the live network."
+        },
+        {
+          "text": "The computational cost is \"galactic\"",
+          "detail": "Breaking one email at the smallest ML-KEM is said to take about 2^1000 operations, more than the number of atoms in the universe and the known physical upper bound on computation."
+        },
+        {
+          "text": "Assumptions come in layers",
+          "detail": "The existence of one-way functions is one thing; SHA-256 itself being one-way is a stronger assumption. P versus NP is still unsettled."
+        },
+        {
+          "text": "The post-quantum transition cannot stop",
+          "detail": "A relevant quantum computer may appear in the early 2030s, and SHA-1 to SHA-2 once took about a decade."
+        },
+        {
+          "text": "The real priority is agility",
+          "detail": "Hardware, PKI, and cross-institution coordination are often harder to change than the algorithm itself."
+        },
+        {
+          "text": "Start with a cryptographic-asset inventory",
+          "detail": "Many institutions have not inventoried in decades, and still have leftover Fortran. Without an inventory, there is no agility to speak of."
+        },
+        {
+          "text": "High-risk systems can use all three",
+          "detail": "Stack ECDSA, post-quantum ML-DSA, and hash-based signatures, and by default you can leave them unopened first."
+        },
+        {
+          "text": "Don't be led by rumors",
+          "detail": "Labs will keep producing results, and details will be lost in the telephone game. Check with cryptographers first."
+        }
+      ]
+    }
+  ]
+}

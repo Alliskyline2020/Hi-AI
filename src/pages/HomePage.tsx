@@ -1,38 +1,33 @@
 import { Link, useSearchParams } from "react-router-dom";
-import { episodeTitle, issueItems, pickFeatured, showOf, topShows, VERTICALS, verticalLong } from "../catalog";
-import { loadIssues, loadNews, loadPodcasts, loadShows } from "../data";
+import { episodeTitle, issueItems, pickFeatured, showOf, topShows } from "../catalog";
+import { useI18n, verticalLabel } from "../i18n/context";
+import { useCatalog } from "../i18n/useCatalog";
 import { SearchResults } from "../SearchResults";
-import { useLoad, useTitle } from "../useLibrary";
+import { useTitle } from "../useLibrary";
 import { formatDay, formatWeekday, hasCjk } from "../text";
 import type { EpisodeIndex, IssueRecord, NewsItem, ShowRecord } from "../types";
 
 export function HomePage() {
-  const news = useLoad(loadNews, "news");
-  const podcasts = useLoad(loadPodcasts, "podcasts");
-  const shows = useLoad(loadShows, "shows");
-  const issues = useLoad(loadIssues, "issues");
+  const { copy, lang } = useI18n();
+  const catalog = useCatalog();
   const [params] = useSearchParams();
   const query = params.get("q") ?? "";
-  useTitle(query ? `搜索「${query}」 · AI 碎碎念` : "AI 碎碎念 · 每日资讯与深度播客");
+  useTitle(query ? copy.searchTitle(query.trim()) : copy.siteTitle);
 
   if (query.trim()) return <SearchResults query={query} />;
-  if (news.status === "error" || podcasts.status === "error" || shows.status === "error" || issues.status === "error") {
-    return <p className="notice">{news.error || podcasts.error || shows.error || issues.error}</p>;
-  }
-  if (news.status !== "ready" || podcasts.status !== "ready" || shows.status !== "ready" || issues.status !== "ready") {
-    return <p className="notice">正在展开目录。</p>;
-  }
+  if (catalog.status === "error") return <p className="notice">{catalog.error}</p>;
+  if (catalog.status !== "ready") return <p className="notice">{copy.loading}</p>;
 
-  const latest = issues.data[0];
-  const featured = pickFeatured(podcasts.data, 3);
-  const shelf = topShows(shows.data, 8);
-  const recent = issues.data.slice(0, 12);
+  const latest = catalog.issues[0];
+  const featured = pickFeatured(catalog.podcasts, 3);
+  const shelf = topShows(catalog.shows, 8);
+  const recent = catalog.issues.slice(0, 12);
 
   return (
     <div className="journal">
-      <h1>AI 碎碎念</h1>
-      <p className="deck">一份按日整理的早报，和按栏目收好的长访谈。</p>
-      {latest ? <LatestIssue issue={latest} news={news.data} /> : <p className="notice">早报还没有放进来。</p>}
+      <h1>{lang === "en" ? "Hi AI" : "AI 碎碎念"}</h1>
+      <p className="deck">{copy.homeDeck}</p>
+      {latest ? <LatestIssue issue={latest} news={catalog.news} /> : <p className="notice">{copy.empty}</p>}
       <Featured episodes={featured} />
       <ShowRail shows={shelf} />
       <RecentIssues issues={recent} />
@@ -41,62 +36,55 @@ export function HomePage() {
 }
 
 function LatestIssue({ issue, news }: { issue: IssueRecord; news: NewsItem[] }) {
+  const { copy, lang } = useI18n();
   const items = issueItems(issue, news);
   return (
     <section>
       <div className="rule-head">
-        <h2>最新一期</h2>
-        <Link to={`/news/${issue.date}`}>阅读本期</Link>
+        <h2>{copy.latestIssue}</h2>
+        <Link to={withLang(`/news/${issue.date}`, lang)}>{copy.readIssue}</Link>
       </div>
-      <p className="byline">
-        {issue.date} · {formatWeekday(issue.date)} · 第 {issue.issueNo} 期 · 共 {issue.itemIds.length} 条
-        {issue.incomplete ? " · 试刊" : ""}
-      </p>
-      {VERTICALS.map((vertical) => {
+      <p className="byline">{copy.issueLine(issue.date, formatWeekday(issue.date, lang), issue.issueNo, issue.itemIds.length, issue.incomplete)}</p>
+      {copy.verticals.map((vertical) => {
         const rows = items.filter((item) => item.category === vertical.id);
         return (
           <div key={vertical.id} className="home-vert">
             <h3>
-              {vertical.long}
+              {vertical.label}
               <span>{rows.length}</span>
             </h3>
             {rows.slice(0, 2).map((item) => (
               <p key={item.id} className={hasCjk(item.title) ? "home-line" : "home-line latin"}>
-                {item.url ? (
-                  <a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a>
-                ) : (
-                  item.title
-                )}
+                {item.url ? <a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a> : item.title}
               </p>
             ))}
           </div>
         );
       })}
-      <p className="more-links">
-        <Link to="/news">往期目录</Link>
-      </p>
+      <p className="more-links"><Link to={withLang("/news", lang)}>{copy.archive}</Link></p>
     </section>
   );
 }
 
 function Featured({ episodes }: { episodes: EpisodeIndex[] }) {
+  const { copy, lang } = useI18n();
   return (
     <section>
       <div className="rule-head">
-        <h2>播客精选</h2>
-        <Link to="/podcasts">全部播客</Link>
+        <h2>{copy.featured}</h2>
+        <Link to={withLang("/podcasts", lang)}>{copy.allPodcasts}</Link>
       </div>
-      {episodes.length === 0 ? <p className="notice">最近两周还没有新的一集。</p> : null}
+      {episodes.length === 0 ? <p className="notice">{copy.noRecentEpisodes}</p> : null}
       {episodes.map((item) => (
         <article className="entry" key={item.slug}>
           <p className="meta">
-            <Link to={item.showId ? `/podcasts/shows/${item.showId}` : "/podcasts"}>{showOf(item)}</Link>
+            <Link to={withLang(item.showId ? `/podcasts/shows/${item.showId}` : "/podcasts", lang)}>{showOf(item)}</Link>
             {item.host ? <span className="dot">{item.host}</span> : null}
-            <span className="dot">{verticalLong(item.category)}</span>
-            {item.date ? <span className="dot">{formatDay(item.date)}</span> : null}
+            <span className="dot">{verticalLabel(copy, item.category)}</span>
+            {item.date ? <span className="dot">{formatDay(item.date, lang)}</span> : null}
           </p>
           <h3 className={hasCjk(episodeTitle(item)) ? undefined : "latin"}>
-            <Link to={`/podcasts/${item.slug}`}>{episodeTitle(item)}</Link>
+            <Link to={withLang(`/podcasts/${item.slug}`, lang)}>{episodeTitle(item)}</Link>
           </h3>
           {item.guest ? <p className="sum clamp">{item.guest}</p> : null}
         </article>
@@ -106,18 +94,19 @@ function Featured({ episodes }: { episodes: EpisodeIndex[] }) {
 }
 
 function ShowRail({ shows }: { shows: ShowRecord[] }) {
+  const { copy, lang } = useI18n();
   return (
     <section>
       <div className="rule-head">
-        <h2>栏目</h2>
-        <Link to="/podcasts">查看全部栏目</Link>
+        <h2>{copy.showsHeading}</h2>
+        <Link to={withLang("/podcasts", lang)}>{copy.allShows}</Link>
       </div>
       <div className="show-rail">
         {shows.map((show) => (
-          <Link className="show-card" key={show.showId} to={`/podcasts/shows/${show.showId}`}>
+          <Link className="show-card" key={show.showId} to={withLang(`/podcasts/shows/${show.showId}`, lang)}>
             <strong className={hasCjk(show.name) ? undefined : "latin"}>{show.name}</strong>
             <span>{show.host || show.publisher}</span>
-            <em>{show.episodeCount} 期 · {formatDay(show.latestDate)}</em>
+            <em>{copy.countEpisodes(show.episodeCount)} · {formatDay(show.latestDate, lang)}</em>
           </Link>
         ))}
       </div>
@@ -126,20 +115,25 @@ function ShowRail({ shows }: { shows: ShowRecord[] }) {
 }
 
 function RecentIssues({ issues }: { issues: IssueRecord[] }) {
+  const { copy, lang } = useI18n();
   return (
     <section>
       <div className="rule-head">
-        <h2>往期早报</h2>
-        <Link to="/news">全部期数</Link>
+        <h2>{copy.recentIssues}</h2>
+        <Link to={withLang("/news", lang)}>{copy.allIssues}</Link>
       </div>
       <div className="issue-chips">
         {issues.map((issue) => (
-          <Link key={issue.date} to={`/news/${issue.date}`}>
+          <Link key={issue.date} to={withLang(`/news/${issue.date}`, lang)}>
             <b>{issue.date.slice(5)}</b>
-            <span>{issue.itemIds.length} 条</span>
+            <span>{copy.countItems(issue.itemIds.length)}</span>
           </Link>
         ))}
       </div>
     </section>
   );
+}
+
+function withLang(path: string, lang: string) {
+  return `${path}?lang=${lang}`;
 }

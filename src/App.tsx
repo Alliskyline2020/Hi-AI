@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Analytics } from "@vercel/analytics/react";
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { showOf, verticalLong } from "./catalog";
+import { showOf } from "./catalog";
 import { loadNews, loadPodcasts, loadShows } from "./data";
+import { useI18n, verticalLabel } from "./i18n/context";
+import { episodeHaystack, newsHaystack } from "./i18n/overlays";
+import { useCatalog } from "./i18n/useCatalog";
 import { HomePage } from "./pages/HomePage";
 import { NewsPage } from "./pages/NewsPage";
 import { IssuePage } from "./pages/IssuePage";
@@ -35,13 +38,29 @@ export function App() {
           <Route path="*" element={<HomePage />} />
         </Routes>
       </main>
-      <footer className="site-foot">AI 碎碎念 · 一份放在自己身边的阅读稿</footer>
+      <footer className="site-foot"><Footer /></footer>
       <Analytics />
     </div>
   );
 }
 
+function shownNewsTitle(item: NewsItem, catalog: ReturnType<typeof useCatalog>) {
+  if (catalog.status !== "ready") return item.title;
+  return catalog.news.find((row) => row.id === item.id)?.title ?? item.title;
+}
+
+function shownEpisodeTitle(item: EpisodeIndex, catalog: ReturnType<typeof useCatalog>) {
+  if (catalog.status !== "ready") return item.displayTitle;
+  return catalog.podcasts.find((row) => row.slug === item.slug)?.displayTitle ?? item.displayTitle;
+}
+
+function Footer() {
+  const { copy } = useI18n();
+  return <>{copy.footer}</>;
+}
+
 function Shell() {
+  const { copy, lang, setLang } = useI18n();
   const [params, setParams] = useSearchParams();
   const location = useLocation();
   const navigate = useNavigate();
@@ -99,7 +118,10 @@ function Shell() {
   }
 
   function hrefFor(path: string) {
-    return draft ? `${path}?q=${encodeURIComponent(draft)}` : path;
+    const next = new URLSearchParams();
+    next.set("lang", lang);
+    if (draft) next.set("q", draft);
+    return `${path}?${next.toString()}`;
   }
 
   return (
@@ -107,19 +129,26 @@ function Shell() {
       <div className="mast-inner">
         <div className="mast-row">
           <Link className="mast-mark" to={hrefFor("/")}>
-            碎碎念
+            {copy.brand}
           </Link>
-          <nav className="mast-nav" aria-label="栏目">
-            <NavLink to={hrefFor("/")} end>
-              首页
-            </NavLink>
-            <NavLink to={hrefFor("/news")}>
-              每日资讯
-            </NavLink>
-            <NavLink to={hrefFor("/podcasts")}>
-              深度播客
-            </NavLink>
-          </nav>
+          <div className="mast-tools">
+            <nav className="mast-nav" aria-label={copy.navHome}>
+              <NavLink to={hrefFor("/")} end>
+                {copy.navHome}
+              </NavLink>
+              <NavLink to={hrefFor("/news")}>
+                {copy.navNews}
+              </NavLink>
+              <NavLink to={hrefFor("/podcasts")}>
+                {copy.navPodcasts}
+              </NavLink>
+            </nav>
+            <div className="lang-toggle" role="group" aria-label="Language">
+              <button type="button" aria-pressed={lang === "zh"} onClick={() => setLang("zh")}>中文</button>
+              <span aria-hidden="true">/</span>
+              <button type="button" aria-pressed={lang === "en"} onClick={() => setLang("en")}>EN</button>
+            </div>
+          </div>
         </div>
         {onAdmin ? null : <form
           className="mast-find"
@@ -135,8 +164,8 @@ function Shell() {
             id="site-search"
             className="search"
             value={draft}
-            placeholder="搜索标题、摘要、来源、嘉宾"
-            aria-label="搜索新闻和播客"
+            placeholder={copy.searchPlaceholder}
+            aria-label={copy.searchLabel}
             enterKeyHint="search"
             autoComplete="off"
             autoCorrect="off"
@@ -172,7 +201,7 @@ function Shell() {
                 document.getElementById("site-search")?.focus();
               }}
             >
-              清除
+              {copy.searchClear}
             </button>
           ) : null}
           {onEpisode && focused && draft.trim() ? <SearchPopover query={draft} /> : null}
@@ -183,6 +212,8 @@ function Shell() {
 }
 
 function SearchPopover({ query }: { query: string }) {
+  const { copy, lang } = useI18n();
+  const catalog = useCatalog();
   const [news, setNews] = useState<NewsItem[]>([]);
   const [podcasts, setPodcasts] = useState<EpisodeIndex[]>([]);
   const [shows, setShows] = useState<ShowRecord[]>([]);
@@ -205,39 +236,47 @@ function SearchPopover({ query }: { query: string }) {
     };
   }, []);
 
-  const showHits = useMemo(
-    () => shows.filter((item) => matchesQuery(query, [item.name, item.host, item.publisher])).slice(0, 3),
-    [shows, query],
-  );
+  const showHits = useMemo(() => {
+    const rows = lang === "en" && catalog.status === "ready" ? catalog.shows : shows;
+    return rows.filter((item) => matchesQuery(query, [item.name, item.host, item.publisher, item.blurb])).slice(0, 3);
+  }, [shows, query, lang, catalog]);
   const newsHits = useMemo(
-    () => news.filter((item) => matchesQuery(query, [item.title, item.summary, item.source, item.category, verticalLong(item.category)])).slice(0, 4),
-    [news, query],
+    () =>
+      news
+        .filter((item) => matchesQuery(query, newsHaystack(item, catalog.status === "ready" ? catalog.newsEn?.[item.id] : undefined).concat(verticalLabel(copy, item.category))))
+        .slice(0, 4),
+    [news, query, catalog, copy],
   );
   const podcastHits = useMemo(
     () =>
       podcasts
-        .filter((item) => matchesQuery(query, [item.displayTitle, item.title, item.summary, showOf(item), item.guest, item.category]))
+        .filter((item) =>
+          matchesQuery(
+            query,
+            episodeHaystack(item, catalog.status === "ready" ? catalog.indexEn?.[item.slug] : undefined, item.showId && catalog.status === "ready" ? catalog.showsEn?.[item.showId] : undefined),
+          ),
+        )
         .slice(0, 4),
-    [podcasts, query],
+    [podcasts, query, catalog],
   );
 
   if (newsHits.length === 0 && podcastHits.length === 0 && showHits.length === 0) {
-    return <div className="popover"><p className="hit">没有相符的条目</p></div>;
+    return <div className="popover"><p className="hit">{copy.empty}</p></div>;
   }
 
   return (
     <div className="popover">
       {showHits.map((item) => (
         <Link key={item.showId} to={`/podcasts/shows/${item.showId}`}>
-          <span className="hit-kicker">栏目</span>
+          <span className="hit-kicker">{copy.groupShows}</span>
           <strong className={hasCjk(item.name) ? undefined : "latin"}>{item.name}</strong>
         </Link>
       ))}
       {newsHits.map((item) => {
         const body = (
           <>
-            <span className={`hit-kicker ${tone(item.category)}`}>资讯 · {verticalLong(item.category)}</span>
-            <strong className={hasCjk(item.title) ? undefined : "latin"}>{item.title}</strong>
+            <span className={`hit-kicker ${tone(item.category)}`}>{copy.groupNews} · {verticalLabel(copy, item.category)}</span>
+            <strong className={hasCjk(shownNewsTitle(item, catalog)) ? undefined : "latin"}>{shownNewsTitle(item, catalog)}</strong>
           </>
         );
         return item.url ? (
@@ -252,8 +291,8 @@ function SearchPopover({ query }: { query: string }) {
       })}
       {podcastHits.map((item) => (
         <Link key={item.slug} to={`/podcasts/${item.slug}`}>
-          <span className={`hit-kicker ${tone(item.category)}`}>单集 · {showOf(item)}</span>
-          <strong className={hasCjk(item.displayTitle) ? undefined : "latin"}>{item.displayTitle}</strong>
+          <span className={`hit-kicker ${tone(item.category)}`}>{copy.groupEpisodes} · {showOf(item)}</span>
+          <strong className={hasCjk(shownEpisodeTitle(item, catalog)) ? undefined : "latin"}>{shownEpisodeTitle(item, catalog)}</strong>
         </Link>
       ))}
     </div>

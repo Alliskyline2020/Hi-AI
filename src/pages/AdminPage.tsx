@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { loadNews, loadPodcasts } from "../data";
+import { useI18n, verticalLabel } from "../i18n/context";
+import type { Copy } from "../i18n/copy";
 import { useTitle } from "../useLibrary";
 import { formatDay } from "../text";
 import type { EpisodeIndex, NewsItem } from "../types";
@@ -32,30 +34,31 @@ type StatsPayload = {
 };
 
 export function AdminPage() {
+  const { copy, lang } = useI18n();
   const [password, setPassword] = useState(() => sessionStorage.getItem(SESSION_KEY) ?? "");
   const [draft, setDraft] = useState("");
   const [error, setError] = useState("");
-  useTitle("数据看板 · AI 碎碎念");
+  useTitle(`${copy.adminTitle} · ${lang === "en" ? "Hi AI" : "AI 碎碎念"}`);
 
   if (!password) {
     return (
       <div className="journal admin">
-        <h1>数据看板</h1>
-        <p className="deck">这一页不出现在导航里。输入访问密码后，才能看到流量和内容库。</p>
+        <h1>{copy.adminTitle}</h1>
+        <p className="deck">{copy.adminDeck}</p>
         <form
           className="admin-gate"
           onSubmit={(event) => {
             event.preventDefault();
             const next = draft.trim();
             if (!next) {
-              setError("请先输入密码。");
+              setError(copy.passwordEmpty);
               return;
             }
             setError("");
             setPassword(next);
           }}
         >
-          <label htmlFor="admin-password">访问密码</label>
+          <label htmlFor="admin-password">{copy.passwordLabel}</label>
           <input
             id="admin-password"
             type="password"
@@ -64,7 +67,7 @@ export function AdminPage() {
             onChange={(event) => setDraft(event.target.value)}
           />
           {error ? <p className="admin-error">{error}</p> : null}
-          <button type="submit">进入</button>
+          <button type="submit">{copy.enter}</button>
         </form>
       </div>
     );
@@ -98,6 +101,7 @@ function Dashboard({
   onReject: (message: string) => void;
   onLock: () => void;
 }) {
+  const { copy } = useI18n();
   const [range, setRange] = useState<RangeId>("7d");
   const [stats, setStats] = useState<StatsPayload | null>(null);
   const [message, setMessage] = useState("");
@@ -116,7 +120,7 @@ function Dashboard({
       setPodcasts(podcastRows);
     }).catch(() => {
       if (!live) return;
-      setMessage("内容库没有读到。");
+      setMessage(copy.libraryMissing);
     });
     return () => {
       live = false;
@@ -132,15 +136,15 @@ function Dashboard({
         const body = (await response.json().catch(() => null)) as StatsPayload | null;
         if (!live) return;
         if (response.status === 401) {
-          rejectRef.current("密码不正确。");
+          rejectRef.current(copy.wrongPassword);
           return;
         }
         if (response.status === 503 || body?.error === "admin_password_not_configured") {
-          rejectRef.current("服务端还没有配置访问密码。");
+          rejectRef.current(copy.passwordUnset);
           return;
         }
         if (!response.ok || !body?.ok) {
-          setMessage("统计暂时没有读到。内容库盘点仍然在下面。");
+          setMessage(copy.statsMissing);
           setStats(null);
           return;
         }
@@ -149,7 +153,7 @@ function Dashboard({
       })
       .catch(() => {
         if (!live) return;
-        setMessage("统计暂时没有读到。内容库盘点仍然在下面。");
+        setMessage(copy.statsMissing);
         setStats(null);
       })
       .finally(() => {
@@ -168,44 +172,44 @@ function Dashboard({
   return (
     <div className="journal admin">
       <div className="rule-head">
-        <h1>数据看板</h1>
-        <button type="button" className="admin-text" onClick={onLock}>退出登录</button>
+        <h1>{copy.adminTitle}</h1>
+        <button type="button" className="admin-text" onClick={onLock}>{copy.logout}</button>
       </div>
       <div className="admin-toolbar">
-        <div className="index" role="toolbar" aria-label="统计区间">
+        <div className="index" role="toolbar" aria-label={copy.rangeLabel}>
           {RANGES.map((item) => (
             <button key={item.id} type="button" aria-pressed={range === item.id} onClick={() => setRange(item.id)}>
-              {item.label}
+              {copy.ranges[item.id]}
             </button>
           ))}
         </div>
         <button type="button" className="admin-text" onClick={() => setTick((value) => value + 1)} disabled={busy}>
-          {busy ? "读取中" : "刷新"}
+          {busy ? copy.refreshing : copy.refresh}
         </button>
       </div>
 
-      <h2>流量概览</h2>
-      {stats && stats.analyticsConfigured === false ? <p className="admin-banner">还没有配置 Vercel Analytics 令牌。流量数字会在配置之后出现。</p> : null}
-      {stats && stats.analyticsConfigured && stats.analyticsEnabled === false ? <p className="admin-banner">项目里的 Web Analytics 还没有打开。打开之后，这里会显示浏览和访客。</p> : null}
+      <h2>{copy.traffic}</h2>
+      {stats && stats.analyticsConfigured === false ? <p className="admin-banner">{copy.tokenMissing}</p> : null}
+      {stats && stats.analyticsConfigured && stats.analyticsEnabled === false ? <p className="admin-banner">{copy.analyticsOff}</p> : null}
       {message ? <p className="admin-banner">{message}</p> : null}
       <div className="admin-kpis">
-        <Kpi label="总浏览量" value={pageviews} />
-        <Kpi label="独立访客" value={visitors} />
-        <Kpi label="日均浏览" value={Math.round(pageviews / days)} />
-        <Kpi label="统计区间" value={RANGES.find((item) => item.id === range)?.label ?? "7 天"} />
+        <Kpi label={copy.pv} value={pageviews} />
+        <Kpi label={copy.uv} value={visitors} />
+        <Kpi label={copy.dailyPv} value={Math.round(pageviews / days)} />
+        <Kpi label={copy.rangeKpi} value={copy.ranges[range]} />
       </div>
       <Trend series={stats?.series ?? []} />
 
-      <h2>热门页面</h2>
-      <Bars rows={stats?.topPages ?? []} labelOf={(key) => pageName(key, titles)} />
-      <h2>访问来源</h2>
+      <h2>{copy.topPages}</h2>
+      <Bars rows={stats?.topPages ?? []} labelOf={(key) => pageName(key, titles, copy)} />
+      <h2>{copy.referrers}</h2>
       <Bars rows={stats?.referrers ?? []} />
-      <h2>设备分布</h2>
+      <h2>{copy.devices}</h2>
       <Bars rows={stats?.devices ?? []} />
-      <h2>地区分布</h2>
+      <h2>{copy.countries}</h2>
       <Bars rows={stats?.countries ?? []} />
 
-      <h2>内容库盘点</h2>
+      <h2>{copy.library}</h2>
       <Inventory news={news} podcasts={podcasts} />
     </div>
   );
@@ -221,7 +225,8 @@ function Kpi({ label, value }: { label: string; value: number | string }) {
 }
 
 function Trend({ series }: { series: { date: string; pageviews: number; visitors: number }[] }) {
-  if (series.length === 0) return <p className="notice">这一段还没有按日的流量。</p>;
+  const { copy } = useI18n();
+  if (series.length === 0) return <p className="notice">{copy.noSeries}</p>;
   const width = 640;
   const height = 180;
   const pad = 16;
@@ -231,23 +236,24 @@ function Trend({ series }: { series: { date: string; pageviews: number; visitors
   const line = (key: "pageviews" | "visitors") => series.map((row, index) => `${x(index)},${y(row[key])}`).join(" ");
   return (
     <figure className="admin-chart">
-      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="每日浏览量和访客">
+      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={copy.chartLabel}>
         <polyline points={line("pageviews")} fill="none" stroke="#1f4a3d" strokeWidth="2.5" />
         <polyline points={line("visitors")} fill="none" stroke="#a8741a" strokeWidth="2.5" />
       </svg>
-      <figcaption><span className="swatch pv" />浏览 <span className="swatch uv" />访客</figcaption>
+      <figcaption><span className="swatch pv" />{copy.views} <span className="swatch uv" />{copy.visitors}</figcaption>
     </figure>
   );
 }
 
 function Bars({ rows, labelOf }: { rows: Bucket[]; labelOf?: (key: string) => string }) {
-  if (rows.length === 0) return <p className="notice">这一栏还没有数据。</p>;
+  const { copy } = useI18n();
+  if (rows.length === 0) return <p className="notice">{copy.noBars}</p>;
   const max = Math.max(1, ...rows.map((row) => row.pageviews));
   return (
     <ul className="admin-bars">
       {rows.map((row) => (
         <li key={row.key}>
-          <span>{labelOf ? labelOf(row.key) : row.key || "直接访问"}</span>
+          <span>{labelOf ? labelOf(row.key) : row.key || copy.direct}</span>
           <span className="track"><span style={{ width: `${Math.max(4, (row.pageviews / max) * 100)}%` }} /></span>
           <b>{row.pageviews.toLocaleString("zh-CN")}</b>
         </li>
@@ -256,17 +262,18 @@ function Bars({ rows, labelOf }: { rows: Bucket[]; labelOf?: (key: string) => st
   );
 }
 
-function pageName(path: string, titles: Map<string, string>) {
-  if (path === "/" || path === "") return "首页";
-  if (path === "/news" || path.startsWith("/news/")) return "每日资讯";
-  if (path === "/podcasts") return "深度播客";
-  if (path.startsWith("/podcasts/shows/")) return "栏目";
+function pageName(path: string, titles: Map<string, string>, copy: Copy) {
+  if (path === "/" || path === "") return copy.pageHome;
+  if (path === "/news" || path.startsWith("/news/")) return copy.pageNews;
+  if (path === "/podcasts") return copy.pagePodcasts;
+  if (path.startsWith("/podcasts/shows/")) return copy.pageShow;
   const match = /^\/podcasts\/([^/?#]+)/.exec(path);
-  if (match) return titles.get(decodeURIComponent(match[1])) || "播客";
+  if (match) return titles.get(decodeURIComponent(match[1])) || copy.pageEpisode;
   return path;
 }
 
 function Inventory({ news, podcasts }: { news: NewsItem[]; podcasts: EpisodeIndex[] }) {
+  const { copy, lang } = useI18n();
   const newsCats = countBy(news.map((item) => item.category));
   const podcastCats = countBy(podcasts.map((item) => item.category));
   const latest = [...news.map((item) => item.date), ...podcasts.map((item) => item.date)].sort().at(-1);
@@ -274,13 +281,13 @@ function Inventory({ news, podcasts }: { news: NewsItem[]; podcasts: EpisodeInde
   return (
     <>
       <div className="admin-kpis">
-        <Kpi label="新闻" value={news.length} />
-        <Kpi label="播客" value={podcasts.length} />
+        <Kpi label={copy.newsCount} value={news.length} />
+        <Kpi label={copy.podcastCount} value={podcasts.length} />
       </div>
       <ul className="admin-bars">
         {["AI", "科技", "金融", "军事"].map((name) => (
           <li key={name}>
-            <span>{name}</span>
+            <span>{verticalLabel(copy, name)}</span>
             <span className="track"><span style={{ width: `${news.length ? (newsCats.get(name) ?? 0) / news.length * 100 : 0}%` }} /></span>
             <b>{newsCats.get(name) ?? 0}</b>
           </li>
@@ -289,7 +296,7 @@ function Inventory({ news, podcasts }: { news: NewsItem[]; podcasts: EpisodeInde
       <ul className="admin-bars">
         {["AI 前沿", "科技与产品", "金融与宏观", "军事与地缘"].map((name) => (
           <li key={name}>
-            <span>{name}</span>
+            <span>{verticalLabel(copy, name)}</span>
             <span className="track"><span style={{ width: `${podcasts.length ? ((podcastCats.get(name) ?? 0) / podcasts.length) * 100 : 0}%` }} /></span>
             <b>{podcastCats.get(name) ?? 0}</b>
           </li>
@@ -301,8 +308,8 @@ function Inventory({ news, podcasts }: { news: NewsItem[]; podcasts: EpisodeInde
           const podcastCount = podcasts.filter((item) => item.date === day).length;
           return (
             <li key={day}>
-              <span>{formatDay(day)}</span>
-              <b>{newsCount} 条新闻 · {podcastCount} 篇播客</b>
+              <span>{formatDay(day, lang)}</span>
+              <b>{copy.dayActivity(newsCount, podcastCount)}</b>
             </li>
           );
         })}
