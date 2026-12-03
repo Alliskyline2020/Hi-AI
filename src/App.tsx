@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { loadNews, loadPodcasts } from "./data";
 import { HomePage } from "./pages/HomePage";
@@ -37,8 +37,24 @@ function Shell() {
   const location = useLocation();
   const navigate = useNavigate();
   const query = params.get("q") ?? "";
+  const [draft, setDraft] = useState(query);
   const [focused, setFocused] = useState(false);
+  const paramsRef = useRef(params);
+  const composingRef = useRef(false);
+  const timerRef = useRef<number | null>(null);
   const onEpisode = /^\/podcasts\/.+/.test(location.pathname);
+  paramsRef.current = params;
+
+  useEffect(() => {
+    if (composingRef.current || timerRef.current !== null) return;
+    setDraft((current) => (current === query ? current : query));
+  }, [query]);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
@@ -52,15 +68,28 @@ function Shell() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  function setQuery(next: string) {
-    const updated = new URLSearchParams(params);
+  function commitQuery(next: string) {
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    const updated = new URLSearchParams(paramsRef.current);
+    if ((updated.get("q") ?? "") === next) return;
     if (next) updated.set("q", next);
     else updated.delete("q");
     setParams(updated, { replace: true });
   }
 
+  function scheduleQuery(next: string) {
+    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => {
+      timerRef.current = null;
+      commitQuery(next);
+    }, 160);
+  }
+
   function hrefFor(path: string) {
-    return query ? `${path}?q=${encodeURIComponent(query)}` : path;
+    return draft ? `${path}?q=${encodeURIComponent(draft)}` : path;
   }
 
   return (
@@ -87,21 +116,56 @@ function Shell() {
           role="search"
           onSubmit={(event) => {
             event.preventDefault();
-            if (onEpisode) navigate(query ? `/?q=${encodeURIComponent(query)}` : "/");
+            commitQuery(draft);
+            if (onEpisode) navigate(draft ? `/?q=${encodeURIComponent(draft)}` : "/");
+            document.getElementById("site-search")?.focus();
           }}
         >
           <input
             id="site-search"
             className="search"
-            value={query}
+            value={draft}
             placeholder="搜索标题、摘要、来源、嘉宾"
             aria-label="搜索新闻和播客"
             enterKeyHint="search"
-            onChange={(event) => setQuery(event.target.value)}
+            autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
+            onCompositionStart={() => {
+              composingRef.current = true;
+            }}
+            onCompositionEnd={(event) => {
+              composingRef.current = false;
+              const next = event.currentTarget.value;
+              setDraft(next);
+              commitQuery(next);
+            }}
+            onChange={(event) => {
+              const next = event.target.value;
+              setDraft(next);
+              const native = event.nativeEvent;
+              if (composingRef.current || ("isComposing" in native && native.isComposing)) return;
+              scheduleQuery(next);
+            }}
             onFocus={() => setFocused(true)}
             onBlur={() => window.setTimeout(() => setFocused(false), 180)}
           />
-          {onEpisode && focused && query.trim() ? <SearchPopover query={query} /> : null}
+          {draft ? (
+            <button
+              className="mast-clear"
+              type="button"
+              aria-label="清空搜索"
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={() => {
+                setDraft("");
+                commitQuery("");
+                document.getElementById("site-search")?.focus();
+              }}
+            >
+              清除
+            </button>
+          ) : null}
+          {onEpisode && focused && draft.trim() ? <SearchPopover query={draft} /> : null}
         </form>
       </div>
     </header>
