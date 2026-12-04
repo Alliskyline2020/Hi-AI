@@ -2,6 +2,8 @@
 
 个人知识库。每日新闻和深度播客读成一栏纸感页面，手机上单列排开，不需要账号，也不需要后端。
 
+> 开发流程：本地修改 → `git push origin main` → GitHub Actions CI（typecheck + build）→ Vercel 自动部署上线（https://hi-ai-iota.vercel.app）。
+
 ## 本地看
 
 ```bash
