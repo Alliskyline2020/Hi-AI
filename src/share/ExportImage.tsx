@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import { createPortal } from "react-dom";
 import { useI18n } from "../i18n/context";
 import { captureCard } from "./capture";
+import { LogoMark } from "../LogoMark";
 
 export function ExportImage({
   filename,
@@ -96,7 +97,7 @@ export function ExportImage({
         <div className="share-stage" aria-hidden={phase !== "busy"}>
           <article className="share-card" ref={cardRef}>
             <header className="share-head">
-              <p className="share-brand">{copy.brand}</p>
+              <p className="share-brand"><LogoMark size={30} /><span>{copy.brand}</span></p>
               <p className="share-kicker">{kicker}</p>
               <h1>{title}</h1>
               {subtitle ? <p className="share-sub">{subtitle}</p> : null}

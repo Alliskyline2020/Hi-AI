@@ -5,6 +5,7 @@ import { showOf } from "./catalog";
 import { loadNews, loadPodcasts, loadShows } from "./data";
 import { useI18n, verticalLabel } from "./i18n/context";
 import { useTheme } from "./theme";
+import { LogoMark } from "./LogoMark";
 import { episodeHaystack, newsHaystack } from "./i18n/overlays";
 import { useCatalog } from "./i18n/useCatalog";
 import { HomePage } from "./pages/HomePage";
@@ -170,7 +171,8 @@ function Shell() {
         <div className="mast-row">
           <div className="mast-brand">
             <Link className="mast-mark" to={hrefFor("/")}>
-              {copy.brand}
+              <LogoMark size={28} />
+              <span className="mast-word">{copy.brand}</span>
             </Link>
           </div>
           <div className="mast-tools">
