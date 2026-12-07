@@ -298,6 +298,11 @@ function syncCover(item, dayDir, id, report) {
 
 function syncNews(day, glossary, existing, report) {
   const byId = new Map(existing.map((item) => [item.id, item]));
+  // Same story can already be stored under a different id (older ingests used other titles);
+  // never insert a second copy — match by normalised URL first.
+  const byUrl = new Map();
+  const normUrl = (u) => String(u || "").trim().replace(/^http:/, "https:").replace(/\/+$/, "");
+  for (const item of existing) if (item.url) byUrl.set(normUrl(item.url), item);
   let added = 0;
   let updated = 0;
   for (const raw of day.news) {
@@ -309,7 +314,9 @@ function syncNews(day, glossary, existing, report) {
       report.problems.push(`${raw.id || "?"}: missing title/url, skipped`);
       continue;
     }
-    const id = hashId(`${date}|${title}|${url}`);
+    let id = hashId(`${date}|${title}|${url}`);
+    const known = byUrl.get(normUrl(url));
+    if (known) id = known.id;
     const cover = syncCover(raw, day.dayDir, id, report);
     const current = byId.get(id);
     if (current) {
