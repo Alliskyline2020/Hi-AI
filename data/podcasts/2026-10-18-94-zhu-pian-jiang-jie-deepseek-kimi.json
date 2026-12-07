@@ -1,0 +1,1617 @@
+{
+ "slug": "2026-10-18-94-zhu-pian-jiang-jie-deepseek-kimi",
+ "title": "94. 逐篇讲解DeepSeek、Kimi、MiniMax注意力机制新论文——“硬件上的暴力美学”",
+ "displayTitle": "94. 逐篇讲解DeepSeek、Kimi、MiniMax注意力机制新论文——“硬件上的暴力美学”",
+ "show": "播客精读",
+ "guest": "",
+ "date": "2026-10-18",
+ "category": "科技",
+ "summary": "这期是张小珺论文系列的超长精读，MIT CSAIL 博士生杨松琳逐篇拆解 DeepSeek NSA、Kimi MoBA、MiniMax-01 三篇注意力机制论文。主线冲突是：DeepSeek 和 Kimi 同天发动态稀疏注意力，但哲学完全相反——DeepSeek 是「硬件暴力美学」，为了 kernel 效率强行让 GQA 组内所有 head 共享同一批 KV block，甚至不惜向上投影把 head 数从 64 拉到 192 来凑 tensor core 最小维度；Kimi 则是「极简优雅」，砍掉 compress 和 sliding window 两个分支，只用 mean pooling 选 block，但代价是 block size 被迫开到 512、top-3 粒度太粗，且 SFT 时梯度稀疏，得把最后三层切回 full attention 补救。",
+ "sourceUrl": "",
+ "sourceLabel": "",
+ "showId": "digester",
+ "showName": "播客精读 · Podcast Digester",
+ "host": "",
+ "publisher": "本地播客精读库",
+ "shelf": "AI 访谈与研究",
+ "showRaw": "播客精读",
+ "sections": [
+  {
+   "id": "summary-0",
+   "title": "核心摘要",
+   "kind": "summary",
+   "paragraphs": [
+    "这期是张小珺论文系列的超长精读，MIT CSAIL 博士生杨松琳逐篇拆解 DeepSeek NSA、Kimi MoBA、MiniMax-01 三篇注意力机制论文。主线冲突是：DeepSeek 和 Kimi 同天发动态稀疏注意力，但哲学完全相反——DeepSeek 是「硬件暴力美学」，为了 kernel 效率强行让 GQA 组内所有 head 共享同一批 KV block，甚至不惜向上投影把 head 数从 64 拉到 192 来凑 tensor core 最小维度；Kimi 则是「极简优雅」，砍掉 compress 和 sliding window 两个分支，只用 mean pooling 选 block，但代价是 block size 被迫开到 512、top-3 粒度太粗，且 SFT 时梯度稀疏，得把最后三层切回 full attention 补救。"
+   ]
+  },
+  {
+   "id": "viewpoints-2",
+   "title": "核心观点",
+   "kind": "viewpoints",
+   "items": [
+    {
+     "text": "NSA 的 Triton kernel 在 64K 长度下比 Triton 版 FlashAttention 快近 10 倍；而 MoBA 要到 128K 才显现加速优势，DeepSeek 在 16K 就有肉眼可见的加速。",
+     "detail": "这是两家硬件亲和性差距最硬的定量证据，直接决定预训练阶段能否实打实省钱。",
+     "timestamp": 3849
+    },
+    {
+     "text": "NSA 用 block size 64、选 top-16；MoBA 用 block size 512、选 top-3。两者总 token 数差不多，但 MoBA 粒度粗 8 倍、容错率低得多。",
+     "detail": "一组参数对比就解释了为什么 MoBA 的「极简」背后是精度妥协。",
+     "timestamp": 5208
+    },
+    {
+     "text": "在 Full Attention 基础上做推理期稀疏化（如 Quest）存在性能天花板——它只是对 Full Attention 的逼近，连 exact top-K 的上限都不高；唯一出路是从头预训练稀疏注意力，才可能反超 Full Attention。",
+     "detail": "这是 NSA 整篇论文的立论根基，也是「预训练稀疏注意力」这条新赛道的合法性来源。",
+     "timestamp": 3443
+    },
+    {
+     "text": "NSA 训练 loss 全程压在 Full Attention 之下，LongBench 长文本、needle-in-a-haystack 检索、甚至 reasoning 任务的 reward 都超过 Full Attention——是「全限压制」。",
+     "detail": "稀疏注意力不仅不掉点还反超，这是嘉宾说「被吸引住」的 aha moment。",
+     "timestamp": 3331
+    },
+    {
+     "text": "很多人看 NSA 架构图觉得是「缝合怪」——sliding window、block selection、compression 三个模块全是已有技术，没有概念创新；但嘉宾认为它的 significance 不在模块 novelty，而在把这些模块改造成硬件亲和、可原生预训练。",
+     "detail": "直接回应了社区对 NSA「没创新」的主流质疑，给出工程创新也是创新的判断框架。",
+     "timestamp": 4245
+    },
+    {
+     "text": "NSA 最核心的取舍：在 GQA 下强制同一 group 内所有 head 选相同的 KV block（对组内 attention score 求和），牺牲 head 间多样性换 KV cache 读取量下降，再用增大 head 数和辅助分支把精度补回来。",
+     "detail": "这是「硬件暴力美学」的技术心脏，也是 NSA 与 Quest/MoBA 的分水岭。",
+     "timestamp": 2044
+    },
+    {
+     "text": "NSA 把 head 维度 DQ 做到 192、总 head 存储约 12 万，而 hidden dimension 只有 2560——这是一次罕见的「向上投影」，只为把 head 数强行拉过 tensor core 要求的 16 下限。",
+     "detail": "一个具体到数字的架构决策，体现 DeepSeek 敢为硬件改模型形状。",
+     "timestamp": 3170
+    },
+    {
+     "text": "MoBA 砍掉 compress 分支后，SFT 阶段出现梯度稀疏问题：长 prompt 的 prefix 不计 loss，若 loss token 没覆盖到某些 block，那些 block 就完全拿不到梯度——所以 Kimi 把最后三层切回 full attention 来保证稠密梯度。",
+     "detail": "这是「极简」付出的隐藏代价，也是 NSA 保留 compress 分支的真正原因。",
+     "timestamp": 5517
+    },
+    {
+     "text": "Kimi 团队说「相信 SGD 的力量」，不需要额外 loss 也能选到好 block；但嘉宾指出这与 DeepSeek 的 ablation 结论有出入——NSA 的实验显示去掉 compress 分支、换成 heuristic 选 block 会明显掉点。",
+     "detail": "两家在「要不要给选择机制可微信号」上的正面分歧，是设计哲学冲突的实锤。",
+     "timestamp": 4983
+    },
+    {
+     "text": "MoBA 的 indexing/reindexing 开销不是免费的：block size 一旦设小（比如 64），overhead 会变成无法接受的瓶颈，所以 Kimi 被迫用 512 的大 block。",
+     "detail": "解释了「优雅」设计为何在工程上被反向约束，是很好的架构-实现权衡案例。",
+     "timestamp": 5152
+    }
+   ]
+  },
+  {
+   "id": "chapters-4",
+   "title": "章节脉络",
+   "kind": "chapters",
+   "items": [
+    {
+     "text": "开场与嘉宾介绍：注意力机制为何重要",
+     "detail": "00:00:03–00:03:57",
+     "timestamp": 3
+    },
+    {
+     "text": "三篇论文背景：动态稀疏注意力与混合模型",
+     "detail": "00:03:57–00:07:44",
+     "timestamp": 237
+    },
+    {
+     "text": "注意力机制基础与公司策略预测",
+     "detail": "00:07:45–00:15:27",
+     "timestamp": 465
+    },
+    {
+     "text": "NSA核心思想：硬件亲和的动态稀疏注意力",
+     "detail": "00:15:27–00:28:43",
+     "timestamp": 927
+    },
+    {
+     "text": "GQA与NSA的硬件优化设计",
+     "detail": "00:28:44–00:39:11",
+     "timestamp": 1724
+    },
+    {
+     "text": "FlashAttention回顾与NSA的kernel设计",
+     "detail": "00:39:12–00:55:30",
+     "timestamp": 2352
+    },
+    {
+     "text": "NSA实验结果：性能超越Full Attention",
+     "detail": "00:55:31–01:10:28",
+     "timestamp": 3331
+    },
+    {
+     "text": "NSA创新度讨论与硬件暴力美学",
+     "detail": "01:10:28–01:18:59",
+     "timestamp": 4228
+    },
+    {
+     "text": "Kimi MoBA：极简的稀疏注意力",
+     "detail": "01:19:00–01:39:34",
+     "timestamp": 4740
+    },
+    {
+     "text": "DeepSeek与Kimi的设计哲学对比",
+     "detail": "01:39:36–01:44:40",
+     "timestamp": 5976
+    },
+    {
+     "text": "MiniMax混合架构与线性注意力基础",
+     "detail": "01:44:41–01:58:09",
+     "timestamp": 6281
+    },
+    {
+     "text": "线性注意力的chunkwise训练与硬件高效",
+     "detail": "01:58:10–02:09:52",
+     "timestamp": 7090
+    },
+    {
+     "text": "混合架构的优势与MiniMax的工程优化",
+     "detail": "02:09:55–02:21:37",
+     "timestamp": 7795
+    },
+    {
+     "text": "三家技术路线对比与风险讨论",
+     "detail": "02:21:37–02:29:54",
+     "timestamp": 8497
+    },
+    {
+     "text": "开源竞争、个人排名与未来展望",
+     "detail": "02:29:56–02:36:03",
+     "timestamp": 8996
+    }
+   ]
+  },
+  {
+   "id": "quotes-3",
+   "title": "原话",
+   "kind": "quotes",
+   "items": [
+    {
+     "text": "就是它在比较短的一种长度上面，它就已经要比这个 global attention 也就是 full attention 要好了。然后当训练长度越长，它这个加速比就越多比方说在 64K 上面，他就来到了快 10 倍的一个加速。",
+     "timestamp": 3833,
+     "detail": "—— 主讲"
+    },
+    {
+     "text": "找一下，他们弄的是这个，就是说他每一个 block size 是 64，然后这边 Kimi 呢他是 512。然后 top k 呢，这边是选 top 16，这边呢是选 top 3，然后它整体的这个 token 加起来可能是差不多的，对。",
+     "timestamp": 5208,
+     "detail": "—— 主讲"
+    },
+    {
+     "text": "去贴近这个 full attention 他原本学出的那个 attention 的分布的。因为它是一个逼近的一个过程嘛，所以它肯定是会有损失的。",
+     "timestamp": 3443,
+     "detail": "—— 主讲"
+    }
+   ]
+  },
+  {
+   "id": "takeaways-8",
+   "title": "关键收获",
+   "kind": "takeaways",
+   "items": [
+    {
+     "text": "DeepSeek和Kimi同天发布论文，均聚焦改进注意力机制处理长文本。"
+    },
+    {
+     "text": "MiniMax采用混合模型方案，与动态稀疏注意力形成对比。"
+    },
+    {
+     "text": "嘉宾杨松琳是MIT CSAIL博士生，研究硬件高效的序列建模。"
+    },
+    {
+     "text": "节目形式为嘉宾主讲论文，主持人作为观众提问互动。"
+    },
+    {
+     "text": "目标是为非技术听众解读前沿AI研究，体验技术之美。"
+    },
+    {
+     "text": "长思维链推理开销大，需改进注意力机制。"
+    },
+    {
+     "text": "Kimi 和 DeepSeek 均采用动态稀疏注意力。"
+    },
+    {
+     "text": "动态稀疏性由 Query 决定，非预先设定。"
+    }
+   ]
+  }
+ ],
+ "transcript": [
+  {
+   "text": "Kimi 和 DeepSeek 他发的这两篇叫做动态稀疏注意力 dynamic sparse attention，他们这个就是可以用来解决这种长文本的开销的问题。",
+   "timestamp": 3,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后像 MiniMax 的话呢，他们就是采用了另外一种方案，一种叫做混合模型的一种方式。不太好说，但我确实被那个 latest sparse attention 它甚至比 full attention 要好这一点吸引住了，可能我最后也会做一些这种 dynamic sparse attention 方面的研究。",
+   "timestamp": 17,
+   "speaker": "主讲"
+  },
+  {
+   "text": "像 DeepSeek 可能它就是比较少见的就是非常坚持自己做架构创新的这一点，非常可贵嘛，因为很多公司我感觉都是排斥来做架构创新的。因为他们可能就觉得对 data 就行了嘛，我们为什么要冒险来做架构创新这件事啊？做架构创新它是一个风险与机遇并存的。",
+   "timestamp": 43,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Hello 大家好，欢迎收听张小珺商业访谈录，我是小珺。这是一档提供一手高密度信息的商业访谈节目。今天这期节目呢延续了我们的论文系列，我要请 MIT 计算机科学与人工智能实验室的再读博士生松琳来给大家解读上个星期 DeepSeek 和 Kimi 刚刚发布的全新的技术报告。",
+   "timestamp": 78,
+   "speaker": "主讲"
+  },
+  {
+   "text": "DeepSeek 和 Kimi 呢又一次在同一天技术对垒啊，同天发布论文，两篇论文都集中在改进注意力机制以处理长文本的任务上。而在更早的之前，春节之前 MiniMax 也发布了一篇注意力机制相关的论文。那松琳会带领大家阅读这三篇注意力机制相关的文章，解析不同的大模型公司的技术哲学与路线选择。",
+   "timestamp": 102,
+   "speaker": "主讲"
+  },
+  {
+   "text": "我们希望能让更多的人领略 AI 技术平权，体验技术之美。那 2025 我们和 AI 共同进步。那今天这期节目延续我们的论文系列啊，我邀请 MIT 的松琳来给大家解读 DeepSeek 和 Kimi 的最新论文。DeepSeek 和 Kimi 这一次又一次的撞车了，在同一天发布论文，这两篇论文都集中在改进注意力机制以处理长文本的任务上。两篇论文的署名呢分别包括了梁文锋和杨植麟。",
+   "timestamp": 129,
+   "speaker": "主讲"
+  },
+  {
+   "text": "松琳会带领大家来读最新的这两篇论文，同时也会对比对照讲解春节前另外一家大模型公司 MiniMax 发布的新型注意力的模型。那松琳先给大家打个招呼，并做一个简单的自我介绍，包括你的研究方向。",
+   "timestamp": 170,
+   "speaker": "主讲"
+  },
+  {
+   "text": "嗨大家好，我是杨松琳，然后我现在是 MIT CSAIL 博士二年级，然后我的导师是 Yoon Kim。现在我的研究方向是就是硬件高效的序列建模，主要是集中在高效的注意力方面。",
+   "timestamp": 185,
+   "speaker": "主讲"
+  },
+  {
+   "text": "主要是线性注意力。按照我们节目的传统节目形式，仍然是松琳来主讲 paper，中间遇到我不懂的地方，我会作为观众来提问，可能在中间也可能在最后。那我们的主要目的是希望能够帮助更多的人了解最前沿的 AI researcher 的世界到底在发生着什么，一起来共同学习，做你的赛博组会，也希望更多像我这样非技术背景的人能够感受到技术之美。那开始之前呢我想先简单的问松琳几个问题，帮大家做一个定位，接下来的时间就会交给他。",
+   "timestamp": 204,
+   "speaker": "主讲"
+  },
+  {
+   "text": "总体来说你觉得为什么 DeepSeek 和 Kimi 都选择在这个时间点发布有关于注意力机制的论文啊？注意力机制的改进在 AGI 路线图上有多么的重要？因为现在是 2025 年的开始，然后之前 DeepSeek 发了一篇 o1 的文章，然后还有 Kimi 1.5 也发了一篇。",
+   "timestamp": 237,
+   "speaker": "主讲"
+  },
+  {
+   "text": "他们的技术核心就是说这种长的思维链就是能够解锁很多 reasoning 推理方面的能力。但是长的思维链呢，它的这个推理的开销是比较大的，因为 Transformer 这种模型它采用了self attention的这种机制所以它有一个嗯平方的一个计算复杂度和一个嗯线性的那个KV cache的空间复杂度。然后他们这两篇工作的话就是Kimi和DeepSeek他发的这两篇叫做动态稀疏注意力dynamic sparse attention。他们这个就是可以用来解决这种长文本的这种开销的问题。然后像呃MiniMax的话呢，他们就是采用了另外一种方案。他们是用",
+   "timestamp": 258,
+   "speaker": "主讲"
+  },
+  {
+   "text": "一种叫做混合模型的一种方式。嗯混合模型的话呢就是线性和softmax注意力它们的一个结合。那这样的话呢嗯就是如果绝大多数的层都换成了线性注意力的话呢那么整体的这种开销尤其是推理上面。它解码上面的时间开销会缩短很多，这样的话可能更加对 test-time scaling 比较友好。DeepSeek、Kimi、MiniMax 这三家注意力机制的改进策略，他们是共性更大还是差异更大？我觉得 Kimi 和 DeepSeek 这两篇还是共性更多一点的。",
+   "timestamp": 313,
+   "speaker": "主讲"
+  },
+  {
+   "text": "他们的话都是动态稀疏注意力。然后动态的话呢就是说嗯他们的这个稀疏的这个性质呢他不是嗯事先预定好的像之前很多这种叫做静态稀疏注意力，static sparse attention，他们的这种稀疏模式就是事先给好的。比方说像谷歌之前有一篇工作叫做 BigBird，然后他们有一些就是固定的一些模式，比方说他们有一些比如像那种跳跃的 sparse attention，或者说一些其他事先给好的 pattern。在这边呢，就是动态的稀疏注意力，就是说",
+   "timestamp": 356,
+   "speaker": "主讲"
+  },
+  {
+   "text": "稀疏性是由这个 Query 来动态决定的，也就是说对于每个 token，他的 Query 不同的话，然后他所想要 attend 到的这个 Key 和 Value 他们就可能会不一样。这个就是动态稀疏注意力的核心思想。Kimi 和这个 DeepSeek 都想把这种动态稀疏注意力用在训练上面。所以他们是非常相似的，然后我们之后也会讲到像 MiniMax 就是另外一套思路了，就是用到的是线性注意力。线性注意力可以被写成 RNN 的形式，然后在推理的时候，它是常数的空间复杂度，然后也是",
+   "timestamp": 404,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后每一步也是一个常数的时间复杂度。这样子总体加起来就是线性的总共的推理复杂度。我理解我们今天的节目很大一部分都会围绕着注意力机制来展开。那能不能先在节目开始给大家介绍一下注意力机制是什么？为什么 attention 对于大语言模型这么重要？",
+   "timestamp": 454,
+   "speaker": "主讲"
+  },
+  {
+   "text": "注意力机制最早应该是，他们的这个起源有很多种说法。一般公认的话可能是之前有一篇 paper，就是在 LSTM 上面在 hidden state 上面做到一个 attention，然后把这个东西叫做注意力机制。",
+   "timestamp": 478,
+   "speaker": "主讲"
+  },
+  {
+   "text": "可能是 15 年的有一篇工作。然后之后注意力机制有谷歌把它发扬光大。然后就是那一篇非常知名的文章叫做 Attention is all you need。他们用这一个架构就是完全取代了之前非常风靡的 LSTM。",
+   "timestamp": 497,
+   "speaker": "主讲"
+  },
+  {
+   "text": "因为这个架构它训练起来它那个并行度很高，所以它在 GPU 上面就是非常非常的高效。这样的话，它就能够被它的那个 scalability，它就是很容易就是堆参数上去。这样就可以训得更大。就比方说后面的 BERT、GPT。",
+   "timestamp": 515,
+   "speaker": "主讲"
+  },
+  {
+   "text": "乃至到现在的那些大模型，他们都是基于 Transformer 这种架构。注意力机制简单来说，对于每两个 token 来说，他们有一个 score，就是这两个 token 他们交互的那个 score。",
+   "timestamp": 535,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后每一个 token，他就是要对所有另外的 token 都要有一个 score。这样子的话，我们就有每两个 token 之间，我们都会算出一个 score，然后这个 score 通常就会被叫成是注意力分数 attention score。",
+   "timestamp": 552,
+   "speaker": "主讲"
+  },
+  {
+   "text": "在自回归建模当中，我们一般会有一个 causal mask，就是来防止这些 token 去 attend 到后面的一些 token，然后来保证他只能 attend 到前面的 token。",
+   "timestamp": 569,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后具体这个注意力分数怎么算呢？它一般是每一个 token，它会有三个 vector，有一个叫做 Query、Key 和 Value。Query 就是查询，Key 就是键，然后 Value 就是值。",
+   "timestamp": 586,
+   "speaker": "主讲"
+  },
+  {
+   "text": "每个 token，就比方说在自回归里面，每个 token 他会用他的 Query 去跟之前的所有的 Key 做一个内积。然后我们会得到一个 scalar value 的一个 attention score。",
+   "timestamp": 601,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后再做一个 softmax 的一个操作，然后得到他一个就是归一化的一个 attention 分数。最后再由这个 attention 分数来对这个之前的这些位置他们的 Value 向量来做一个线性组合，最后再得到 output，这大概就是注意力机制的核心思想。可以怎么更简单理解 attention？更简单理解 attention 的话，就是我觉得 attention 的话就是每两个 token 之间我们要建模一个他们的这种交互。这样的话，这一个其实是我觉得都能叫 attention 吧，它就是一个 pairwise 的一个建模过程。",
+   "timestamp": 617,
+   "speaker": "主讲"
+  },
+  {
+   "text": "他可以去建模这个序列里面每两个位置的那种交互程度。你觉得我们今天讲的 DeepSeek、Kimi、MiniMax 他们的注意力机制的改进是在为后续的模型训练和产品做铺垫吗？比如说 DeepSeek 提出的这个 NSA 稀疏注意力机制是为了 DeepSeek V4 或者直接的上下文预训练做铺垫吗？就是能不能从他们的不同的注意力机制的改进目标上能看出这家公司后续的一些策略上的不同。我觉得 DeepSeek 这篇文章十有八成是会为之后的 V4 来服务的。",
+   "timestamp": 665,
+   "speaker": "主讲"
+  },
+  {
+   "text": "因为像大家都知道 DeepSeek 最近出了一个 o1 的工作，这个工作主要就是想有 test-time scaling。Test-time scaling 的话，他就是说我们在预训练的时候这个 scaling law 已经快要失效了。所以我们需要将更多的这种计算就是把它花费到这种 inference time 上面。然后在这个 inference time 的时候，然后我们就可能会采用一些比方说那种长的思维链 long thought 去把这个输出的长度整体把它拉到很长。所以这个就叫做 test-time scaling，就是这个叫做推理时间的这种扩展。",
+   "timestamp": 700,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后因为 Test-time scaling 的话，它主要是一个 decoding 的一个 process，所以这就对这个 decoding 的这个效率就是对这个模型架构它的 decoding 的效率就是有很高的要求。",
+   "timestamp": 744,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就像普通的 self attention 的话，大家都知道它 decoding 的时候它是一个比较慢的过程。所以这就是为什么我觉得 DeepSeek 会花精力来研究 sparse attention 的这种机制。",
+   "timestamp": 760,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后像 Kimi 的话，他其实他最近也有一篇工作叫做 Kimi 1.5。它里面也有一些 test-time scaling 的一些东西在里面，它这个思路是跟 DeepSeek 是比较像的。然后后面 OpenAI 也发布说他们的那个做 reasoning 的那个模型的思路也跟 DeepSeek 和 Kimi 两家是很像的。这是一方面，然后另外一方面呢，Kimi 它还有一个主打的一个功能。像之前 Kimi 就是以长文本建模为卖点，然后",
+   "timestamp": 777,
+   "speaker": "主讲"
+  },
+  {
+   "text": "他们会提供很多长文本，比方说你可以输入一个 document，然后 Kimi 会帮你处理这整个很长的 document。这个就涉及到一个类似于 prefilling 的一个问题。Prefilling 就是对已有的这些给定的 text 来进行建模。",
+   "timestamp": 814,
+   "speaker": "主讲"
+  },
+  {
+   "text": "嗯，这个就有点像嗯就是像训练的的一个forward前向的一个过程。这个过程呢因为attention的话它是平方复杂度的，因为我们要建模嗯pairwise的一个交互。所以嗯这个平方的复杂度在这个document的长度如果很长的时候呢它是吃不消的。这也是为什么 Kimi 想要研究这种 sparse attention 的原因，因为它可以把这个 prefilling 的这个时间缩短很多。接下来连续的五天，DeepSeek 春春要开源五个项目，能不能对新项目做一些预测？",
+   "timestamp": 837,
+   "speaker": "主讲"
+  },
+  {
+   "text": "我们节目可能会刚好在他们发项目的第一天或者第二天。我觉得他们应该会发一些 infra 的一些框架吧，我看他们都已经有一个 report 了，他们说是一个我记得是一个软硬件系统设计的一个框架，我觉得更多是一些 infra 的一些工作，比方说可能有 MOE 之类的。然后还有他们前几天发的那个Native Sparse Attention 的一些开源模型之类的工作。然后接体是什么呢？我也不太能预测出来。坚持算命哦，接下来的时间就交给你，交给松琳，由他来带领大家学习最新的三篇论文。",
+   "timestamp": 879,
+   "speaker": "主讲"
+  },
+  {
+   "text": "那论文讲解的时候有些专业名词我们可能尽量地解释一下，但是也请大家尽量，因为有些专业名词可能确实不好翻译成中文。那好，现在我们来带大家来看一下 Native Sparse Attention 这一篇文章。然后 Native Sparse Attention 的话，我觉得他从这个名字，Native 来说呢，这个 native 是什么意思呢？他就是说他要做在硬件上面能够进行原生训练的这么一种 sparse attention。它可以说是现在这些里面第一个来把这种动态稀疏注意力",
+   "timestamp": 927,
+   "speaker": "主讲"
+  },
+  {
+   "text": "来做预训练的一个模型。为什么之前的这些动态稀疏注意力它不能做预训练呢？我们后面会讲到，他训练的时候会遇到各种各样的困难，主要是他跟当前的这种硬件它是不是非常的 aligned？不是非常的对齐的。",
+   "timestamp": 968,
+   "speaker": "主讲"
+  },
+  {
+   "text": "所以当前的主要的这些 dynamic sparsity 的一些工作都是主要用来加速 inference，而不是从头开始预训练。DeepSeek 这一篇文章我觉得是开创性的，第一次来拿这种 dynamic sparsity 就是来做一个非常大规模的一个预训练。然后他用到的机制呢，它就是之后我们会提到，他应该是主要是基于，他跟 Quest 很像。",
+   "timestamp": 993,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Quest 的话是一篇 IML 2024 年的一篇文章。它是由韩松老师组，MIT 的韩松老师组出品的。Quest 他的核心思想就是说，对于每一个 token，他应该去动态地决定他要去注意到的这个 Key 和 Value 的 block 在什么地方。这个也很好理解，因为每个 token 嘛，他可能需要的这种信息它就不一样。",
+   "timestamp": 1025,
+   "speaker": "主讲"
+  },
+  {
+   "text": "那么 Quest 它具体是怎么做的呢？它就是为了跟硬件更加额大一点的话，它是有一种就是对于每一个 Query，它会去往前面找一个 key和 value的一个 block嗯，那个 block的话呢，它是一个连续的一个嗯嗯 continuous的一个 chunk。嗯，它里面有很多个 token他们是连续的这样的话呢，硬件的上面的话呢，他们就可以做一些连续的读取，然后来避免一些额外的开销。像 Kimi 和 DeepSeek 这两篇文章，其实都可以当成是 Quest 的一个 follow up，然后把 Quest 用来做预训练",
+   "timestamp": 1058,
+   "speaker": "主讲"
+  },
+  {
+   "text": "接下来接下来我们会看到这一篇文章的话呢，就是嗯针对这个 Quest的这一种呃 sparse attention的这种机制就是如何去进行一些 hardware level的一些 design也就是说就是如何就是在算法设计的层面上面呢就是让这个算法更加的去变得硬件亲和这样的话他就可能训得嗯就是能够更高效。然后这一片的卖点我觉得他们也是在想就是说嗯他们想把这个东西就是在 modern hardware上面就是能",
+   "timestamp": 1109,
+   "speaker": "主讲"
+  },
+  {
+   "text": "直接 end to end 地来训，这样训得很好。然后最后他们可能发现，这个东西他们从头开始预训练，能够比 full attention 甚至还要好最后达到一个就是既快又好的一个目的就他们野心非常的大，他们既要还要。",
+   "timestamp": 1149,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后我们可以简单地来看一下它的这个最后的效果。这留三个 benchmark，比方说长文本的一个 benchmark，还有这种 transformer reasoning，就像 o1 的这一种style 的一种 reasoning 的能力。这个就是一些其他能力了，然后我们可以看到这个 NSA，它几乎就是在这些 benchmark 上面都是要压这个 full attention一头的 full attention的话呢就是最嗯最传统的那种 attention的机制。",
+   "timestamp": 1177,
+   "speaker": "主讲"
+  },
+  {
+   "text": "它就是直接建模每两个 token 之间的这种交互，它需要平方的时间。大部分大模型都是用的这个 full attention 是吗？对的，基本上所有的大语言模型基本上都是基于 full attention 的比方说千问，比方说 Llama，他们都是用的是 full attention 的这些架构。但是值得一提的，他们用到的是一些 full attention 的变种他们接端用的是一种叫做 GQA 的一个架构。这个我们之后会稍微提一下。然后从右边的这个 speeder 的比较来看，我们可以发现",
+   "timestamp": 1217,
+   "speaker": "主讲"
+  },
+  {
+   "text": "这个 NSA 它不仅在 decoder 的时候要快，它在训练的这个前向和反向传播都是要比 full attention 要快很多的。然后这一篇就是他的主要思想，就是要把他们的算法去跟这个硬件做更多的 align。然后他这个 align 他要既考虑这个 inference 的 time，他又要考虑这个training 的友好程度。就是他既想在 pre-training 上面加速，又想在做推理 inference 的时候他也想加速。",
+   "timestamp": 1261,
+   "speaker": "主讲"
+  },
+  {
+   "text": "我们可以看到这个图，图号的话就是他们这个架构的核心思想。之前我们提到的话，就是他想要每一个 Query，就是每一个查询的 token，他想去 attend 到不同的Key 和 Value 的一个 block，这就是 Quest 这篇工作的一个思想。所以的话，我们首先会把这个 Key 和 Value 分成不同的这种连续的这种 block我们可以在这里看到它分成了四个 block，这里是打个比方。对于每一个 block，他会有一个 compression 的操作。也就是说，他想把这么一个 block 里面所有的 token 把它压缩到",
+   "timestamp": 1304,
+   "speaker": "主讲"
+  },
+  {
+   "text": "一个低维 dimensional 的一个表示里面去。之后，就是我们每一个 chunk 它都有一个表示。然后这个 Query 他就是能够跟这些chunk 的表示进行一个自注意力，然后得到一个 attention score。然后他这里他是先把 Key 他会压缩成一个表示，同理他会把 Value 也把它压缩成一个表示然后我们这里会得到一个 attention matrix，不对，attention score，就是对，就是给定一个 Query，他对每一个 chunk 的一个 attention score。然后我们在",
+   "timestamp": 1359,
+   "speaker": "主讲"
+  },
+  {
+   "text": "apply 这个 causal mask，然后我们在对这个每个 chunk 的 Value 进行一个线性组合，会得到一个 output。这个 output 呢，它会再过一个门控因为这里他说到有一个叫做 gated output，Gate output 的话，就是说他这里有三个分支，他每个分支都会选一个门控来决定他们对这个整体 output 的一个贡献程度然后这个门控呢，就是一个由模型自己学的一个过程，他一般的话，就是他会把这个 input 的一个 representation 过一个 projection，然后得到一个",
+   "timestamp": 1409,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Value，这个 Value 呢它是由模型这个 token 的表示来决定的，所以这个就是一个经典的门控的机制。然后这里我们就有第一个分支，第一个分支它就是有一个比较粗力度的，然后来对这个 Value 对每个 chunk 他会得到一个 chunk representation。他其实他就感觉就是做的是一个类似于chunk level 的一个 attention。然后这种粗力度的这种 attention 做完之后呢，他们就会再想做一些更加细粒度的 attention。但是如果就是所有的这种细粒度都要做的话呢，就要退化到了",
+   "timestamp": 1454,
+   "speaker": "主讲"
+  },
+  {
+   "text": "那种平方复杂度的那种 full attention。所以这里就是 sparsity 的这个来源，就是说我们不想对所有的这个都做 attention，我们只想把那个 TopN 来做一个attention，就比方说在这个里面呢，他这个 N 等于 2，然后我们会在这四个里面选出两个 attention 最高的这个 block 来做这个 attention。",
+   "timestamp": 1498,
+   "speaker": "主讲"
+  },
+  {
+   "text": "更加细粒度的 attention，像这里的话呢，我们选到第二个和第四个 block，然后我们会把这两个 block 它所谓的 token 能把它放到这里来。然后这个 Query 带在这些所谓的 token 来算到一些representation 算到一些，不对，算到一些 attention score，然后再对它们这些位置对应的 Value 来进行一个 V 的加权求和，然后得到第二个分支的 output。然后同样的，这个",
+   "timestamp": 1530,
+   "speaker": "主讲"
+  },
+  {
+   "text": "output 它也会有一个门控机制，然后来决定它对整体 output 的一个贡献。最后，我们有第三个分支，它是一个 sliding window attention，也就是一个滑窗注意力的分支。",
+   "timestamp": 1563,
+   "speaker": "主讲"
+  },
+  {
+   "text": "在这个分支里面，因为这个主要我觉得主要是考虑到 language modeling 的话，它有一个 inductiveness，就是说就是说那些邻近的头可能往往它会更加重要。就像如果你把一个训好的 Softmax注意力这种模型，然后你把它的 attention map 做一个可视化的话它往往很多这种注意力会集中在这种 sliding window 上面，以及最开始的几个 token。所以这个现象一般被叫做 attention sink。",
+   "timestamp": 1580,
+   "speaker": "主讲"
+  },
+  {
+   "text": "是在那个 streaming LLM 里面提出来的。这里的话就直接利用到了这个 inductiveness，然后直接默认就是去 attend 的 sliding window attention 的部分，然后我们会得到一个 output。",
+   "timestamp": 1623,
+   "speaker": "主讲"
+  },
+  {
+   "text": "同理，我们会针对这个 output 来做一个 gating，然后最后我们会对三个分支分别做 gating，然后把它相加得到最后的 output。这就是 NSA 它的整体思路。那在这张图里面它是如何平衡全局和局部信息的？比如说压缩、selected 和 sliding window，它这三个分支是怎么协同工作的？我觉得这个的话就是让模型自己来学出来的。因为模型它有一个门控机制，门控机制就是一个经典的自调节的机制。",
+   "timestamp": 1640,
+   "speaker": "主讲"
+  },
+  {
+   "text": "模型可以通过自己的一个 representation，就是每个 Query 那个位置它对应的那个表示，然后来自反馈地来学出我每一个这种分支应该去配多少的 attention。所以我觉得这个就是他把没有那些人为的那种 inductiveness，就是说因为很难定义我具体每一个分支要选多少嘛，所以我们不妨把这个选择直接交给模型。",
+   "timestamp": 1678,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就是模型它可以自己学出它需要 focus on 哪一个这种分支。然后这就是整体的一个核心架构。然后第二个分支的话，其实就第一个分支到这里，然后到第二个分支的话。它其实就是跟 Quest 的很像。因为 Quest 的话，它也是需要把每一个 chunk 把它得到一个 representation，然后再通过这个 Query 去跟这个 chunk 做 attention，然后来算这种 topK，然后来做这个 selection 的，就是来做这个 block selection 的一个",
+   "timestamp": 1711,
+   "speaker": "主讲"
+  },
+  {
+   "text": "方法。对，然后对，所以这篇工作其实它的 novelty 并不在于这一些机制。然后我后面应该会讲，因为这一篇它主要是集中于如何去解决它的这个效率的问题。这些其他的这些机制，比方说 sliding window attention，然后像这种粗粒度和细粒度的 attention，我觉得都是应该是在已有的这个 literature 里面应该都是有的。",
+   "timestamp": 1752,
+   "speaker": "主讲"
+  },
+  {
+   "text": "他们的主要贡献应该是更多地集中在如何让它变得更高效上。像这里，这项公司也提到了 Quest，但是 Quest 其实是有一个问题的，所以这篇工作把它叫做就是它不能够很好的跟这些更加呃嗯现代的这些 attention 机制来嗯兼容。这是为什么呢 ？因为在 Quest 里面就是我们之前前面讲到了每个 token 要去选嗯不同的 KV cache 嘛然后但是在 Quest 里面呢 ，他每一个 attention head 他都要去选到他自己的那个 KV cache 的一个自己。我们可以在这里先简单的回顾一下什么叫做",
+   "timestamp": 1786,
+   "speaker": "主讲"
+  },
+  {
+   "text": "GQA，他就说我可以简单地打开。我觉得这个图就比较好理解。像 MHA 的话，它是每一个 Query 它就每一个 head 他有自己的。 key value 和 query。像 multi-query attention 的话呢就是说我所有的对所有的 head 他们的这个 value 和 key 他们都是共享的所以我们只有一份这个 K 和V。这样的话，我们在 inference 的时候，我们这个整体的 KV cache 它的大小就是由原来的这么多，然后就缩小到只有一个 copy 了。这样的话它 KV cache 的大小会极大地缩小",
+   "timestamp": 1842,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后这就是为什么 MQA 它会在 inference 的时候高效很多。但是就是因为你这个东西其实就是缩减得有点太多了是吗？你就是把所有的 copy 都来 share，这同样的一个 Key 和 Value 的一个 representation。这样的话可能会带来一些最后结果 performance 上面的一些 degradation。",
+   "timestamp": 1901,
+   "speaker": "主讲"
+  },
+  {
+   "text": "那为了缓解这个问题，我们就可以来折中，就是我们不要做这么非常激进的这种 sharing，我们可以做一些稍微温和一点的 sharing。比方说 GQA 的话，我每两个头之间我去 share 一个这个Key 和 Value。这样的话，我们就把它叫做 group query，所以这叫做 GQA，缩写就是 GQA。然后回到这里，我们这里的话我们是在 Quest 里面的话，对于 MHA 的话，因为它每一个注意力头它的 Key 和 Value 它都不一样",
+   "timestamp": 1932,
+   "speaker": "主讲"
+  },
+  {
+   "text": "这样的话嗯 ，那我们对于每个 head 来说呢 ，他反正都要去读不同的这个 KV cache。那么的话呢 ，你每一个 head 他去选不同的这个 KV block。那样的话呢 ，他整体的这个读写是相同的。所以在 MHA 的情况下，就是你可以尽情地让不同的头去选不同的 KV block，因为这样整体的这个 KV cache 的这个读取量是肯定的对。然后你如果能让他这个不同的头去读不同的这种 KV block 的话，你这个 diversity 和这个灵活程度都是更强的，所以这样更有利于模型去学到一个",
+   "timestamp": 1979,
+   "speaker": "主讲"
+  },
+  {
+   "text": "更好的 model。但是这个只对 MHA 是成立的。因为 MHA 就像我们前面说的，它的每一个 head，它的这个 Key 和 Value 都是不一样的。",
+   "timestamp": 2028,
+   "speaker": "主讲"
+  },
+  {
+   "text": "但是我们回到 GQA，我们前面就说到了，它是在一个 group 里面，它是 share 这个 Key 和 Value 的。那也就是说，如果你这个 group 里面不同的头去 attend 不同的 KV block那你其实是因为你只有一份 Key 和 Value 的 copy 嘛，所以你就要如果他去 attend 不同的 KV block，那我就要读不同的 KV cache 进来。但是说如果你这个不同的头他去选择同样的",
+   "timestamp": 2044,
+   "speaker": "主讲"
+  },
+  {
+   "text": "KV block，那这样的话，他就需要读一份那个共享的 KV cache。这样的话就能带来一些 KV cache 读取上面的一些开销的缩减。也就是说在 GQA 的情况下如果他这个 group 下面他不同的 head 去选相同的 KV block，那他的那个读取量会少一点，也就是说这样子的话有可能会带来这种 inference 上面的这种加速。所以这个地方，就是我们之后会反复强调这个地方会成为这个NSA 和 Quest 和那个 Kimi 的 MoBA 它们的核心不同。像 Kimi 和这个 Quest，它都是有一个就是每一个 head 的每一个注意力头它都能去选",
+   "timestamp": 2079,
+   "speaker": "主讲"
+  },
+  {
+   "text": "不同的这个 KV subset。但是像 NSA，他为了去减少这个在 GQA 下面去就每一个头去 access 不同的 KV block 他带来的开销，所以就是在 Kimi 在这个里面他会去强行限制不同的注意力头他去注意到同样的这个 KV block。这就是为什么这个 NSA 他在 decoding 的时候他能带来额外的加速，这就是因为这个原因。然后我们来看到就是说为了保证他这个不同的头，他选择的是同样的 KV cache，然后我们这里会发现他这个就是来做这个 block selection 的时候",
+   "timestamp": 2136,
+   "speaker": "主讲"
+  },
+  {
+   "text": "他会有一个求和的一个操作。他会把这个 group 里面他所有的这个 attention 他的那个 score 之前我们提到了嘛，就是说他有一他会对不同的 block 来做一个 score。",
+   "timestamp": 2192,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后这个部分的话我就不细讲了，因为这个地方是处理一些 corner case，就比方说它的这个 selection 的 block size 和这个另外的一个。还有一个叫什么 block size，他有一个叫做 session 的 block size，另外还有一个 block size 他应该就是那个 compression 的一个 block size。",
+   "timestamp": 2209,
+   "speaker": "主讲"
+  },
+  {
+   "text": "对他这两个 block size 其实是可以灵活的，不一定要相同。然后这个地方呢就比较，如果当他们相同的时候，这个比较好来做，然后我们就直接就是通过之前我们说的那个对块之间的注意力我们就可以选出来了但是他当他不相同的时候呢，就可能比较麻烦，然后这个地方就是有一些处理的机制。这个地方就稍微有一点复杂，但是这个地方完全不影响核心内容的这个 high level idea，所以我就把这个地方先略过了。然后他这里。就是我们就是这个东西就是 Query 对于不同的 block 他的那个注意力分数，然后这里我们是",
+   "timestamp": 2232,
+   "speaker": "主讲"
+  },
+  {
+   "text": "我们做这个 block selection 的时候，我们对所有的 head 都会做一个求和。这样的话，然后我们每一个这个 group。我们就会得到一个就是得到一个唯一的这一个 selection 的一个 score，然后我们来做 topK 来保证这个 group 下面他所有的这个 head 他的这个行为的一致性因为前面提到这个 GQA 的话，它如果不同的 head 它读到的 KV cache 的 subset 是相同的话，它是有额外的这个好处的。",
+   "timestamp": 2282,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后 NSA 它就是为了在 GQA 的下面有这个好处，它就强迫这个 group 下面所有的这个head 去选相同的之前的这种 KV 的 block。然后这也是求和来保证不同 head 要选一样的东西。后面我们就可以来看到，就是前面我们讲到了这个东西是对 inference time 是有好处的然后后面我们这里来说这个东西它是对训练的时候它同样是有好处的。我觉得我们可以先来简单地，之后我会带大家来简单地回顾一下 FlashAttention 2 的一个 kernel",
+   "timestamp": 2324,
+   "speaker": "主讲"
+  },
+  {
+   "text": "他这里说，就是说这个地方他是我们把这里去掉，他这里说，就是说如果我们用 FlashAttention 2 的那种 strategy，就是把一个一个连续的 query block 把它落到 SRAM 里面那样的话我们就是非常的，这个 memory access 是不是很高效的。因为这个 query 它在同一个 block 里面，它可能会去注意到不同的这个 KV block。然后最后这个对于这个 query block 来说，它需要去从",
+   "timestamp": 2366,
+   "speaker": "主讲"
+  },
+  {
+   "text": "全局内存里面读进来的这个 KV block 可能就是所有 token 它的那个并集。然后我们可以想象在最坏的条件下，这个 query block 里面它所有的这个token 它想要去注意到这个 KV block 它都不相同。那这样的话，我们就是要把它整体的这个 union，就是它所有的那个并集都把它读进来，这样的话就是会造成这个Inefficient。然后我们可以简单再来回顾一下 FlashAttention 2，或者说 FlashAttention。它这里有一个类似的图，对，就是这个图",
+   "timestamp": 2406,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后后面我们可以看到 DFC 也画了一个类似的图像，这里的话，它就是每一个 query 它都是把它，它是以块状的形式把它读进来的Query 我会读一个 block。然后 Key 的话，它会从头开始，然后会有一个 loop，就是说对于每一个 query，就比方说这里是第四个，我这里这一个 block 第四个的话，我会把这个第一个 block、第二个 block、第三个 block、第四个 block 就是按顺序把它漏了进来",
+   "timestamp": 2451,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后，然后这样的话，然后我每次的话，我是有一个假设这个 block size 是 B 的话，我会漏的一个 B 乘以 D 的一个 sub 矩阵，就是一个小矩阵进来这里我假设 block size 方便起见，我说这个 KV 的 block size 和 Q 的 block size 是相同的，都为 B。这样的话我们都是 B 乘 D，这里也是 B 乘 D 进来。",
+   "timestamp": 2487,
+   "speaker": "主讲"
+  },
+  {
+   "text": "这样的话呢我们可以做一个矩阵乘法是一个 B乘以 D和一个 D乘以 B的一个矩阵乘法，然后我们这里会得到一个 B乘以 B的一个嗯嗯一个注意力的一个注意力矩阵 self-attention matrix里面的一个 subblock，它是一个 B B乘以 B的大小然后我们再把对应的这个 Value 这个 B 乘以 D 把它漏进来，这里先做一个 element-wise multiply，然后再做一个矩阵乘法，我们就可以得到一个 output。这就是 flash attention 它这个 blocking 的一个核心思想。",
+   "timestamp": 2520,
+   "speaker": "主讲"
+  },
+  {
+   "text": "为什么要 blocking 来做呢？因为这样我们可以去利用一些 tensor core 的加速，同时我们也可以去避免把这个 attention 过写回那个 HBM。",
+   "timestamp": 2557,
+   "speaker": "主讲"
+  },
+  {
+   "text": "HBM的话呢，就是那个嗯可以理解成那个全局的那个显存。然后 SRAM的话呢就是就是就是有一些嗯非常高效的一个嗯部分有点像那种 cache。它可以在这个里面做一些更加高效的一些运算。",
+   "timestamp": 2573,
+   "speaker": "主讲"
+  },
+  {
+   "text": "不对，也不能叫更加高效的运算，它那个 memory 的可能可以简单地讲一下 memory hierarchy。或者直接来到 flash attention paper。它这里有个 memory hierarchy，就是 SRAM 的话，它是那种共享内存。它的这种数量比较小，但是它的这个Bandwidth 这个带宽就比较大。然后这个 HBM 的话就是普通的 GPU 的显存，就比方说你有 A100 的话，你有 80GB 的显存，也就是这个 HBM 的这个大小。这个就可能是 A100 40GB 的版本",
+   "timestamp": 2598,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后它的带宽就是显著要比这个 SRAM 要低很多的。然后这些硬件高效的算法尽可能地想把这个计算保留在 SRAM 里面，然后减少这个 GPU 和 S 这个 SRAM 和 HBM他们之间的这种通信。",
+   "timestamp": 2641,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后我们前面大概介绍完了这个 flash attention，然后我们又回到这里，我们再 record 一下。如果我们用 flash attention 的那种 style 的话然后因为之前 flash attention 它是 for attention。所以对于每一个 query block 来说，它之前的 key 和 value block 它反正都要扫一遍，这样的话它不会有什么浪费但是对于这个 sparse attention 不同的 query，它所需要的这个 KV block 它是不相同的。然后这就导致如果我们还是这么连续地来读这个 query block 的话，那我就需要去 load 他那些",
+   "timestamp": 2667,
+   "speaker": "主讲"
+  },
+  {
+   "text": "每一个 query 他对应的那个 KV block 的那个地址。这样的话，他会带来一些 memory access 的一些inefficiency。",
+   "timestamp": 2710,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后这一片的话，它就是利用到了 GQA 的一个特性。像 GQA 的话，它在做 inference 的时候，像 MQA 或者 GQA 在 inference 的时候，它有一个技巧就是说它可以靠这个 number of head，靠注意力头的数量这一个维度来凑一个矩阵乘法的形式在推理的时候。这就有点像 batchify 了，只不过因为它有一个共享的Key 和 Value 嘛，所以就存在一个可以 batchify 的一个空间。",
+   "timestamp": 2726,
+   "speaker": "主讲"
+  },
+  {
+   "text": "这句话可能有点比较难理解。但我们下面就来讲这个东西是怎么 batchify 的。然后这里的话，就是我们之前是回到这个 flash attention，flash attention 它是有一个 block，就是一个 B 乘 D 的一个 block，然后算出来的也是一个 block 的一个 output，就是我们会算出这个 N 乘 D 里面的一个B 乘 D 的一个 subset。他每次他会一般 B 的话，他一般会来到 128，所以他会并行的来算 128 个位置的一个 output。",
+   "timestamp": 2767,
+   "speaker": "主讲"
+  },
+  {
+   "text": "但是回到这个 DeepSeek 的这个模型来说，它这里的话，它就是为了避免之前 Query block 它存在的问题，就是说我我们不想让每一个 token 他不想要一些读取的浪费。然后在这里的话，我们就干脆让每一个 token 他来独立的来算自己的 output。我们不把他们把它捆绑在一起来一起来算那个 output 了。像 flash attention 他之所以要捆绑是因为他这个地方要凑一个矩阵乘法，所以他需要这个 Query 他的这个 block size 这个维度来凑一个矩阵乘法的维度，要不然他就没法",
+   "timestamp": 2810,
+   "speaker": "主讲"
+  },
+  {
+   "text": "矩阵乘法来算了。然后在 GPU 里面，我们就非常喜欢这个矩阵乘法。因为矩阵乘法它可以调用就是半精度的矩阵乘法，它能调用 tensor coreTensor core 它非常的高效，它能非常它是一种 GPU 上面的一种特定的计算单元。它能够很高效的来计算这个半精度的矩阵乘法。打一个比方在 A100 上面如果是给定相同数量的一个 flops。然后我们用半精度的这种矩阵乘法来算这个相同的 flop 要比其他的那些计算单元比方说 ALU 来算这个 output 的话来说，它是要快大概 16 倍的",
+   "timestamp": 2863,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后在 H100 这些硬件上面的它这个 tensor core 就是越来越快。就以至于就是矩阵乘法太快了。然后这个 memory 的这个 loading 反而成为瓶颈了。这就是大家常提的一种现象叫做内存墙 memory wall。好像扯的有点远了，然后我们回到这里。就是我们之前讲了我们这里不想在这个 block 上面把它来凑到一起一起来读，因为这样会引入很多不必要的这种读取然后我们又想把它凑成一个矩阵乘法。那怎么办呢？前面我们又想到，因为这里我们前面提到 GQA 存在一个方式让它 batchify 嘛，那这里就来了。",
+   "timestamp": 2913,
+   "speaker": "主讲"
+  },
+  {
+   "text": "嗯，因为我们这个嗯对于啊我们不同的我们这里有不同的 head的嘛因为对于 query来说它是一个 multi-query就是说对于相同的 key和 value来说 key和 value开始来说它这个 Query 它是有多份的。然后这也是 H 份。然后我们又回想到我们之前强迫这 H 个head 他们去共享他们想要选择的那个 Key Value，那个 KV cache 的那个 subset。也就是这些 block 的话呢，他们都是共享的，所以我们就是把这个东西就干脆",
+   "timestamp": 2962,
+   "speaker": "主讲"
+  },
+  {
+   "text": "把它打包成一起。然后因为他们是共享他们那个选择出来的 KV block 嘛，所以我们就可以同时来计算他们，这里就是存在一个 batchify 的一个操作，我们这个也是可以想象成是一个 batch 的一个维度这样的话我们就又可以用矩阵乘法了，只不过我们这个地方另外一个矩阵乘法的维度它不是Query 的这个 block size，它是这个 Query number of head 的这个维度上面的。这样我们就可以凑一个矩阵乘法。",
+   "timestamp": 3009,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后另外值得一提的话呢，就是说在 tensor core 它不是所有矩阵乘法它都能优化的。它有一些限制，比方说它那个最小的那个尺寸是有要求的在这个 case 呢，比方说在 triton 里面，他要求 HDK 和 BK 他们都是至少要有 16。",
+   "timestamp": 3049,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后像 NSA 它是由 triton 写出来的，所以我们就会要求这个 H 它至少是 16。但是呢，他其实这个要求他是非常强的，因为我们又要保，因为我们平常我们这个每一个 Query group他这个下面他这个 number of head 它是不会有 16 个的。然后同时我们又想满足他最后他有四个 group。因为我们想要，因为我们现在我们这个就是每一个token，他想选择的这个 KV 开始的 subset 他其实是靠这个 number of group 来决定的嘛，因为我们每一个 group 他的这个行为我们已经绑定了。他们这个 group 下面不同的 head 的，他们会选相同的 KV block",
+   "timestamp": 3077,
+   "speaker": "主讲"
+  },
+  {
+   "text": "但我们又想保证一点，这种每一个 token 的我想让他不同 head 之间还是有一些差异度的，这个差异度呢就只能靠这个 number of group 来凑了。",
+   "timestamp": 3141,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后一般的话呢，GQA 它一般都会用到四个 Query block，比方说像 Llama 我记得是用了四个 Query group 的。然后这个的话呢，他也强行把它拉到四个但是我们前面有提到，他这里就是有一个限制，这个 H 它要有一定大，它能用 tensor core。所以这两个它都想保证，它就干脆把整体的 head 的数量增大了。",
+   "timestamp": 3157,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后我们可以看到它这里 DQ 它其实是 192，然后我们这里它有 64，那我们相乘的话，我们会发现它这个东西它其实存起来已经将近应该有 120,000 左右。然后我们这个 hidden dimension 我们其实只有 2560，那就说明我们这里其实这个有一个非常非常就是向上投影的一个过程。一般是不会这么干的，一般可能就是 2560 投影到 2560，然后用来分这个 head 的。然后像这里的话就是完全是因为我们想强行把这个 head 的数量打上去",
+   "timestamp": 3186,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后同时我们想要有更多的 group 数量，来保证有一些就是每一个 token 他不同 head 之间的那个选择 KV block 的一些diversity。像这个的话，我觉得这个做法就非常有 DeepSeek 的一个特色的，像 DeepSeek V3 里面 MLA 它也是一个类似的做法，它就是搞很多很多的这种attention head。然后也会有一个非常大的一个向上的一个投影的一个过程。",
+   "timestamp": 3229,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后 DeepSeek 可能他的考虑就是说，我反正我只要我反正是从头开始训练嘛。所以我只要最后他的 inference 和我训练的时候这个训练的 t他都是。硬件，就是这两个阶段，它都是硬件高效的话都是足够 efficient 的话能，那其实这个 uprojection 也无所谓嘛。因为反正 MOE 的这个阶段，它反正有很多很多那种参数嘛，所以也不会造成比方说 attention 的参数和 MIP 的参数不对，就是那个不成比例的一个问题。",
+   "timestamp": 3265,
+   "speaker": "主讲"
+  },
+  {
+   "text": "所以感觉在这个 MOE 的这个框架下面的话，DeepSeek 这么选择也还是挺合理的。然后 DeepSeek 这里他用到的 MOE 是他们之前的那个 MOE，就他们这个地方的话就我就跟这篇文章基本上没什么关系，所以我就不讲了。",
+   "timestamp": 3308,
+   "speaker": "主讲"
+  },
+  {
+   "text": "接下来我们看到这个训练的损失 loss，我们可以看到他跟这个 Full Attention 相比呢，基本上就是全程都比 Full Attention 要好一点。",
+   "timestamp": 3331,
+   "speaker": "主讲"
+  },
+  {
+   "text": "他俩挨着，对，但还是一直在它下面的。然后对于表一的话，我们有一些 benchmark 的一些结果然后在这些结果 NSA 它都甚至会比 Full Attention 要好。然后这就证明这个预训练的重要性，因为如果你只是在就是在 inference 的时候做一些，我们后面他们会有一个 ablation study，就是如果在 full attention 的基础上面，然后你做一下 sparse attention，比方说做 Quest 的话，它其实是会掉点的。",
+   "timestamp": 3346,
+   "speaker": "主讲"
+  },
+  {
+   "text": "但是你把这种 end-to-end 的这种机制直接来做预训练，然后你可能就会甚至能得到比 full attention 更好的一个结果。这就是我们刚刚提到的，像这些的话，就是他们用一些就是在 inference 阶段，他们先衬一个 full attention，然后再用 inference 阶段来用不同的这种sparse attention 的一些 tricks 来尽可能的增加这个效率。让我们可以发现这些模型因为它不是从头开始训练的，所以他们是需要去",
+   "timestamp": 3394,
+   "speaker": "主讲"
+  },
+  {
+   "text": "去贴近这个 full attention 他原本学出的那个 attention 的分布的。因为它是一个逼近的一个过程嘛，所以它肯定是会有损失的。",
+   "timestamp": 3443,
+   "speaker": "主讲"
+  },
+  {
+   "text": "比方说像 Quest 他跟这个 full attention 相比，他就是会更差。然后所以他甚至还有一个就是他做一个一个 exact topK，他就是直接把 attention score 那个矩阵算出来，然后他就直接求了一个 TopK。这个的话就是所有 TopK 的它一个上限嘛，我发现这个上限其实没有多高嘛。",
+   "timestamp": 3457,
+   "speaker": "主讲"
+  },
+  {
+   "text": "因为他始终是对这个 full attention 的一个逼近，所以再怎么逼近它还是有个大上限的，大上限就是这个 full attention 的这个效率。然后 Quest 的话，它跟这个 exact topK 相比，它肯定还是更局限的嘛。",
+   "timestamp": 3485,
+   "speaker": "主讲"
+  },
+  {
+   "text": "因为我们前面就提到了 Quest，它还是用一个。它还是要保证这个 KV 的这个选择，它是以 block 为单位的。这样的话，在 decoding 的时候就可以一个 block 一个 block 来漏的来尽可能的加快一些效率。但你得到了效率，然后你失去了一些灵活度，然后这个 Quest 它比这个 exact topK 它要来的效果更差，这个也是非常 make sense 的。",
+   "timestamp": 3502,
+   "speaker": "主讲"
+  },
+  {
+   "text": "对，然后如果我们想让我们的 sparse attention 甚至比 full attention 要好呢，那我们只有一个出路，那就是从头训练 sparse attention。我们可以看到就这个地方非常的惊喜，我觉得这是 DeepSeek 这一片就是给我们指的道路就是DeepSeek 就是想告诉大大家。哎呀，你们不要在这个 full attention 的基础上面再做 sparse attention 了。你们不如干脆来设计一些 sparse attention 这个机制，它在训练的时候呢，它又能表现的很好",
+   "timestamp": 3537,
+   "speaker": "主讲"
+  },
+  {
+   "text": "这样的话你就有可能就是直接跳过这个 full attention 的这个 performance 的一个上限，然后解锁一些新的一些能力或者就是比 full attention 要好。然后这一个 benchmark 可能是 long bench，就在长文本能力上面。",
+   "timestamp": 3575,
+   "speaker": "主讲"
+  },
+  {
+   "text": "这个 sparse attention 比 full attention 都要来的要要好。然后对于这个来说呢，就是有一些解释，首先呢像 Quest 或者说这种 NSA 他们是对这个，他们这这个是不丢 KV cache 的。",
+   "timestamp": 3602,
+   "speaker": "主讲"
+  },
+  {
+   "text": "有一些模型能像 H2O，它其实是会有一个丢 KV cache 的操作的。然后我觉得近一年有一些工作就说明了，只要这个机制他会丢 KV cache，那么它对 performance 的影响是会很大的。",
+   "timestamp": 3620,
+   "speaker": "主讲"
+  },
+  {
+   "text": "因为你指不定这个 KV cache 在之后的 Query 又会被用到的。这大概是一个 intuition，就是为什么不丢 KV cache，它的这个效果就比方说 Quest，它会比这种丢 KV cache 的这个效果会好一点。然后其次，他不丢 KV cache 之后，他还有一个 sparse attention 一个作用。觉得这个作用的话，他可能会更加帮助这个 attention 去集中它的注意力。",
+   "timestamp": 3638,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就是其实 full attention 它其实是一个非常冗余的一个机制嘛。因为 attention 他自己学出来它就是一个 highly sparse 的，就它有一个很强的 sparse的一个 pattern 在里面的。就是大家可以把讯号的 attention 模型取出他们的那个 attention map，就很容易发现它是有很多很多冗余的。",
+   "timestamp": 3670,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后直接用一个 flash attention 训的话，我一个直觉的理解就是说他就是在训练的时候他就已经去去除了一些冗余，就是能够帮助这个 attention 能够更加的 focus on 那个就是能够让这些 attention 更加能够集中注意力，这样的话就有可能效果会更好。他就不会被一些无关紧要的那些 token 被他 distract 到了。",
+   "timestamp": 3694,
+   "speaker": "主讲"
+  },
+  {
+   "text": "最后这里有一个 needle in a haystack，我们可以看到这个就是绿油油一片，说明它 retrieval 能力还是在线的。这个也很好理解，因为他 KV cache 他没有丢了嘛然后他模型靠模型他动态的来选就行了。",
+   "timestamp": 3729,
+   "speaker": "主讲"
+  },
+  {
+   "text": "最后这一点也很神奇，就是说他不仅能增强长文本的能力。他甚至还能在这种 Transformer reasoning 的上面，就是他提高，提高这一点也是非常有意思的然后 DeepSeek 他们就是用他们 DeepSeek 的这个 recipe，然后来做一些 SFT 在这些 SFT data 上面。然后这个结果，我们发现这个 NSA 它的这个 reward 无人他甚至要比这个 full attention 的这个 reward 真要好一些的。就说明这个 dynamic sparsity 它确实非常的有潜力。",
+   "timestamp": 3751,
+   "speaker": "主讲"
+  },
+  {
+   "text": "这里的这个图六，他们就是把这个 Triton base 的这个 little sparse attention kernel 跟 Triton base 的 flash attention kernel。因为他们想公平比较嘛，所以大家就 Triton 对 Triton他们可能也没有时间来写这个 CUDA 的 kernel。然后一般 CUDA kernel 他还是比 Triton 克要快一点的。然后我们在这里就是公平较量之后，我们发现那个 little sparse attention 它",
+   "timestamp": 3799,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就是它在比较短的一种长度上面，它就已经要比这个 global attention 也就是 full attention 要好了。然后当训练长度越长，它这个加速比就越多比方说在 64K 上面，他就来到了快 10 倍的一个加速。",
+   "timestamp": 3833,
+   "speaker": "主讲"
+  },
+  {
+   "text": "嗯，最最后这里的话呢就是他这个 decoding 的这个 expected speed up 他为什么测一个就是这个嗯期望值呢？是因为这个 decoding 的一个 process 它是一个 memory bound 的一个过程那么呢嗯它整体的这个效率基本上就跟你所需要读取的那个 KV cache 的那个量是相关的。然后前面我们提到了就是 NSA，它对这个 MQA 它是更有好处的因为它限制了每一个 group 下面它的 head 都要去 attend 到同样的那个 KV cache，就减少了很多的读取。所以它不但相较于 full attention 来比会快，",
+   "timestamp": 3856,
+   "speaker": "主讲"
+  },
+  {
+   "text": "它其实相较于 Quest 或者相较于 Kimi 的 MoBA 来说，它都是在 decoding 上面会有天然的优势的。这也是我非常喜欢 native sparse attention 的一点。",
+   "timestamp": 3910,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就是说他发现每一个 group 他这个 Query 小之后，他能带来的提升很多。虽然它会有一些局限性，但是他们进行了一些比较激进的修改，比方说增强很多 head 的数量来保证这个模型它的 performance 也是在线的。这样我们就可以达到 performance 不掉甚至更好，然后我们又同时在 inference time 就是非常非常高效这一点。我觉得这一点是非常非常难能可贵的。DeepSeek 他们就是真的就是嗯嗯就是很很敢去改架构就跟别的地方相比",
+   "timestamp": 3928,
+   "speaker": "主讲"
+  },
+  {
+   "text": "。最后我们可以看一下这个地方他是做了一个 ablation study，然后他来看就是说他的这个选 block 他的机制的一个 ablation study，然后像之前我们提到就是之前那个 block selection 的话，它有一个 compress 一个压缩的分支。",
+   "timestamp": 3977,
+   "speaker": "主讲"
+  },
+  {
+   "text": "它是那个压缩的分支它会算出一个 output，就是基于每一个窗口压缩过的那个 Key 和 Value 来算的。那个分支，它其实是有就在训练的时候，它是有梯度传回去的。",
+   "timestamp": 4010,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后这个模型就能通过这种安全的 training 来知道哪一些 block 它比较重要。这个其实就是还是蛮巧妙的，如果没有这一个压缩的这一个分支的话，那其实它其实是有一个不可导的过程的。因为如果没有那个，我们再回到那个图方便看一点。",
+   "timestamp": 4027,
+   "speaker": "主讲"
+  },
+  {
+   "text": "回到这个图的话 ，如果我们只有我们只只有这一步 ，我们没有这一个 compressed attention的话能。哦 ，我们没有这一步的话。那我们就是没有这种这种训练的信号传回来吗 ？",
+   "timestamp": 4058,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后我们这里做一个 top-k 的 selection，它又是一个不可导的过程，所以如果这里有梯度传回去的话，它整个的 block selection 的过程是更加的 informative 的。",
+   "timestamp": 4074,
+   "speaker": "主讲"
+  },
+  {
+   "text": "回到前面，然后他做的 ablation study，他是跟另外一些机制来做的，比方说又是我们的老朋友 Quest 了。然后 Quest 的话，他其实是一种就是 private for 的一种 importance score computation，他应该是。",
+   "timestamp": 4098,
+   "speaker": "主讲"
+  },
+  {
+   "text": "我记得是这里是 photo in the strategy of Quest，他们就是用这样一个机制来做的。这个具体它是什么机制呢，就欢迎大家去看 Quest 的原文。",
+   "timestamp": 4124,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后他还有一个机制就是加了一个。这一个就是 Quest 的机制，我们可以看到这个机制就是 loss 不是很好因为可能就是说他那个选那个 block 的机制太 heuristic 了，所以他可能选到了那个 block 不是很好。这也说明就是说这个 block selection 他还是蛮关键的。",
+   "timestamp": 4139,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后也证明了他们这个 compress 那个 attention 的那个 output，他的那个重要性。然后另外他还有一个辅助 loss 的一个 selection然后这个地方也不行，所以他们这篇工作他们就做了一个这个 ablation study，把市面上常见的一些替代方案全部拉来做了一遍，然后来证明他的这个方案是最优的，这样的话大家就能更加幸福。就是比方说为什么会有那个第一个分支，这个也更加 make sense 了。所以他们这个会强调他们是一个可",
+   "timestamp": 4168,
+   "speaker": "主讲"
+  },
+  {
+   "text": "回传就是可以反向传播的一个 selection 的一个机制，就是因为有那个压缩的那个分支在里面，它可以把那个梯度反传回去。好的，这就是这一篇 Native Sparse Attention 我觉得值得讲的部分，就带大家过来一遍。我来问你几个问题啊。好呀，他这篇工作是小创新度还是大创新度我觉得他这篇工作创新来说的话，其实大家就很有可能就是浮于表面，就比方说大家看到这个图就觉得哎这片工作它没有什么创新啊，因为我们每一个 module 都是已有的呀。比方说 sliding attention 用的非常非常的多嘛。然后像这个 block 来做 selection 在 Quest 里面已经有了嘛",
+   "timestamp": 4214,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后这个 compression 这个 branch 它也不是不常见吗？这三个东西它都没有 novelty 在里面，那这一篇不就是一个缝合怪吗？有什么了不起的？就是很多人可能会有这么一个观点。",
+   "timestamp": 4276,
+   "speaker": "主讲"
+  },
+  {
+   "text": "但是我觉得这一篇它的 significance 它不在于这些小 module，或者说它其实我觉得它那个更重要的一点就是说，它把这个 selective 的 attention 做了一些改进，能够让它变得硬件上面，就是无论是在推理的时候在 autoregressive decoding，还是在训练的时候，它都会更高效。我觉得这一点是非常非常重要的。",
+   "timestamp": 4293,
+   "speaker": "主讲"
+  },
+  {
+   "text": "这样的话它才能做预训练，然后在这种 decoding 的时候效率更高。这也是为什么这一篇 paper 它强调的并不是这三个分支的这种 novelty，它强调的是 natively trainable sparse attention，就是说它是第一个把这个data sparsity 这种 query aware 的这种 data sparsity 给它来做预训练的。然后我们前面也看到了这个机制，它确实在预训练阶段它确实速度很快，然后它比那个 full attention 来比，它那个表现甚至会更好",
+   "timestamp": 4323,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就达到了既快又好的一个效果，就不愧是 DeepSeek，就是非常非常惊艳的一个效果。所以它是能在硬件高效实现训练的同时能够降本增效是吧？降本的话，它其实就是硬件高效的一个体现嘛。",
+   "timestamp": 4372,
+   "speaker": "主讲"
+  },
+  {
+   "text": "哦 ，它是结果对对对 ，就是你只有硬件高效 ，你才能降本要要不然的话呢 ，他就是会训的比较艰难一点。像 Quest这种这种模型他也能做预训练像我们之后要提到 Kimi 的那个 MoBA，它其实就是跟 Quest 的思路差不多。然后它也是能够 scale up 的，也是能做一些预训练的。但是预训练它的那个 efficiency 可能就不如这个Native Sparse Attention 的那个效率好了。然后 Quest 和那个 MoBA 它们这个 inference 的这个 efficiency 也是会在 MQA 的这个 case 下面会有一些损失的。这个我们之前也是反复解释强调过的。它这个是算法架构创新",
+   "timestamp": 4391,
+   "speaker": "主讲"
+  },
+  {
+   "text": "还是工程化创新比较多？我觉得就是按工程创新的角度来看，我觉得 Native Sparse Attention 它可以属于这个类别。因为它没有提出非常非常新的概念，这些概念都是已有的。然后它只是把这些有的概念让它更加去适配那些 hardware，从而能够达到更快的这个训练和推理的那个速度。对，从这个层面来说可能就是工程创新要更多一点。实现硬件亲和Hardware friendly。对对对，这篇 paper 有你非常喜欢的部分吗？我觉得非常喜欢的部分就是那个 kernel 的设计，因为我本身自己也很喜欢写 kernel，然后看到这种 kernel 的写法就感觉非常有意思",
+   "timestamp": 4442,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就很多人可能觉得这个模型架构就是不是很优雅嘛，但是我觉得这个 kernel 是非常的优雅的，就是这几乎就是一个完美的一个就是 CUDA kernel sparse attention 一个玩法对，它就是基本上没有什么浪费，然后又能应用到该利用到的这种硬件上面的这种计算资源，比方说 tensor core，它就是靠这个 high 的 dimension 来凑一个 matrix multiplication。对，这也是我第一次见到有人这么在训练阶段来这么做的。之前已经有人在 inference 阶段这么玩了，但这个是我第一次在训练阶段这么做的。他的这些设计能体现出他的大胆。",
+   "timestamp": 4494,
+   "speaker": "主讲"
+  },
+  {
+   "text": "是吧，确实还是很大胆的，因为很多人可能会 concern 嘛，就是你这么多个 high 的来 share 那个选取的 KV Block，会不会掉点呀之类的。",
+   "timestamp": 4540,
+   "speaker": "主讲"
+  },
+  {
+   "text": "我觉得绝大多数人还是有这种 concern，然后 DeepSeek 就说那我不管，那我一定要 share，因为他这个东西就是硬件高效。那掉点好吧呀，那掉点的话呢，我干脆就是把 head 的数量给它加大，然后我再加一些额外的 branch。就是我们前面也提到它有三个分支嘛然后之后然后就是可能这两个分支可能可能会对这个嗯可能是要带来的负面影响嗯会稍微缓解一点对，然后我们可以看到最后的结果就是，他非常大胆地 share 了这个 group query 他那个 head，他选择的 KV block 之后，他还是能有很好的 performance。所以从这点来看呢，我觉得确实是一篇非常大胆的一个举动。你之前跟我说的时候说它是硬件上的暴力美学，这个你能展开讲讲？",
+   "timestamp": 4555,
+   "speaker": "主讲"
+  },
+  {
+   "text": "对啊，这就是非常硬件的暴力美学。我觉得他的这个首先他这里他对这个 GQA 这个推理的这个分析就分析得很有见解。然后他同时他这个通过强行是要那个不同的 query 能够注意到相同的这个 KV Block，然后再来设计这样一个这样一个 kernel 呢，我觉得都是层层相扣的，就是少一点都不行，然后就感觉到在这种硬件上面的限制下面，它能在刀刃就是它它能就是像刀尖舔血一样，就是能够同时还还能坚守他的大原则。因为这一片的大原则其实就是 Quest 嘛，就是我每个 query 他想要去选的这个 block 是不同的，这是一个大原则。",
+   "timestamp": 4610,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后 Native Sparse Attention 的处理方式我觉得是在 Quest 这个框架下面的一个最优解了，它能够非常非常高效地利用到这个硬件。然后它这个 kernel 的速度非常非常的快。",
+   "timestamp": 4675,
+   "speaker": "主讲"
+  },
+  {
+   "text": "对，所以它就是对可以称得上是一种硬件上的一种暴力美学了。我本来是怎么做这个工作的呀？因为他们不能叫 OpenAI 嘛，他们是 close AI 嘛，所以大家也不知道他具体用了什么东西。然后像之前 GPT3 的话，他在那个 technical report 里面他们说了他们用到了 sparse attention。但是可能用的不是这种动态的 sparsity，他们可能还是用的比方说像 BigBird 的那种",
+   "timestamp": 4689,
+   "speaker": "主讲"
+  },
+  {
+   "text": "静态的那种 attention sparsity。然后像现在的话呢，就是他们这个 technical report 他们提供的 technical detail 就越来越少了。这个大家也猜不出来他们到底用的是哪一种架构。",
+   "timestamp": 4723,
+   "speaker": "主讲"
+  },
+  {
+   "text": "这肯定江湖上面有很多传言，但这个就是没法考证了。好的，我们可以继续继续。然后这一篇 work 基本上就讲完了，然后我们可以来看到第二篇工作，这些工作就是由 KimiKimi最近也是嗯非常嗯在再往开源方画的方向来走像 MoBA她她是已经开源了。然后他们今天就是早些时候他们开源了一个基于 min 的一个新型优化器的一个嗯一个嗯方案，然后他们开源了 Coface 合为的就是非常非常的呃值得呃为他们称赞。然后他们最近就是他们经常是跟 DeepSeek 对狙嘛，就是大家会戏称这个是中门对狙",
+   "timestamp": 4740,
+   "speaker": "主讲"
+  },
+  {
+   "text": "这也其实也体现出了就是 Kimi 他们的一个技术实力嘛，因为大家都是非常认可。DeepSeek 的一个实力的。但其实我们可以发现 Kimi 他其实在研发方面他们也是很有实力的比方说这边工作我们可以看到熟悉的声音，比方有苏剑宁苏老师在里面作证。他们研发团的感觉水平还是挺在线的，所以可以给我们线上很多跟DeepSeek 中文对接的一些经典作品。这个 MoBA 的工作呢，他前面我们提到了他跟DeepSeek 的那篇工作非常像，他们都是跟在 Quest 的 framework，Quest 的就是 Query 的一个 speculation 在这个 framework 下面来做一些",
+   "timestamp": 4798,
+   "speaker": "主讲"
+  },
+  {
+   "text": "不仅仅是 inference 加速的一些工作，而且还有这种预训练的工作。然后 MoBA 的话呢，它非常简单，就是其实我们之前讲完了 Quest 和那个 Native Sparse Attention，然后 MoBA 的话呢就能在非常短的时间里面讲完首先在 Quest 这个框架下面呢，每一个 Key 的一个 block 的话呢，它是会有一个表示，它是需要算出一个表示的，然后这个 Query 会跟这个",
+   "timestamp": 4855,
+   "speaker": "主讲"
+  },
+  {
+   "text": "这个 block 的一个 Key 的一个表示来算出来 tanh score。然后在这里这个表示呢，他是直接用到了一个 mean pooling，他这个东西就非常非常的像之前的话DeepSeek 还用到了那个。用到了一个 MLP 来做一个 projection，所以的话就干脆用了一个 mean pooling，你这样就完全没有任何多余的引入的一个参数。",
+   "timestamp": 4900,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后另外的话呢，像之前 DeepSeek 它是有三个分支的嘛，我们可以看到它这里有三个分支然后 Kimi 的话呢，他就把这个 compress 的这个 attention 这个 op 的这个分支砍了。然后再把 sliding window attention 的这个 op 的分支给他砍了，然后只保留中间这个分支然后这样的话呢，整体的模型的这个简约性能是比那个 DeepSeek 那个是要更简单很多的。所以从这个方面来说呢，就很多人会觉得",
+   "timestamp": 4934,
+   "speaker": "主讲"
+  },
+  {
+   "text": "MoBA 是比那个 Native Sparse Attention 要更加优雅的。然后他们的团队就是说他们相信 SGD 的力量，就是他不需要这一些 loss。他也可以通过这个 SGD 就是能够选到一些很好的这个 token block，但我觉得这个可能是跟 DeepSeek 的那个 ablation study 是有出入的，所以具体哪一种好呢？我觉得还是有待进一步的研究的。这两篇工作都是很好的，就是打开了一个新世界的大门",
+   "timestamp": 4977,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就是说原来这种动态 sparse attention 是可以做预训练的。对我觉得之后可能会有嗯很多研究也来嗯更多的 focus on 这个 dynamic sparsity 的一个预训练的一个嗯上面。而不是仅仅仅仅在于这个inference 上面。然后这里整体的架构就是基本上没有什么可讲的嘛，因为它这个是非常简单的。然后它跟 Quest 一样每一个 head 它可以有自己的自由度去选择他们想要去 attend 到的那个 KV block。",
+   "timestamp": 5016,
+   "speaker": "主讲"
+  },
+  {
+   "text": "这样的话呢，他们其实他们的这个痛点就变到了这个 implementation。之前的话这个 NSA 的话可以利用到他们那个 shell 的那一点然后就是能够非常就是不会多读一些东西。就是他们每一步的读取都是不会浪费一点东西的。但是在这里的话呢，就是既然 Query 会选不同的这个 block那么这种浪费就是你要么会浪费东西。要么的话呢，你就是说对于每一个 block，像这里的错就是对于每一个 block，然后他会找到所有的这个 Query token。那他们可能是不连续的吗",
+   "timestamp": 5061,
+   "speaker": "主讲"
+  },
+  {
+   "text": "？然后因为是不连续的，如果你不 load 不 load 这么读的话呢，他就会读一些多余的东西。他们就干脆就是在事先就是把这个 Query block 就是不连续的这些 Query token 把它先提出来用一个连续的一个张量把它存起来。然后之后呢，他们就直接去调这个 flash attention 的这个 kernel 就是来做。",
+   "timestamp": 5109,
+   "speaker": "主讲"
+  },
+  {
+   "text": "所以他们主要就是有一个对每一个 KV block，他们需要把所有的选到他们这个 block 的对应的 Query token 要把它全部选出来所以看他们的 collaboration，他们其实就是主要做的就是各种眼花缭乱的一些 indexing 和 reindexing 的一些 operation。",
+   "timestamp": 5138,
+   "speaker": "主讲"
+  },
+  {
+   "text": "但是呢，这个地方呢其实是有 overhead 的，这东西不是 for free 的。如果当这个 KV block 的数量足够多的时候，这一步其实可能会成为一个 bottleneck 的这是为什么呢？就是这也是为什么这个 Kimi 他用到了一个 512 的一个 block size。然后我们可以返回来，我们看一下这个 DeepSeek 他用到的一些参数对我们就可以发现 DeepSeek 他用到的参数应该是。",
+   "timestamp": 5165,
+   "speaker": "主讲"
+  },
+  {
+   "text": "找一下，他们弄的是这个，就是说他每一个 block size 是 64，然后这边 Kimi 呢他是 512。然后 top k 呢，这边是选 top 16，这边呢是选 top 3，然后它整体的这个 token 加起来可能是差不多的，对。",
+   "timestamp": 5208,
+   "speaker": "主讲"
+  },
+  {
+   "text": "但是就是因为这一边他不能像 NSA 一样写出一个这样子的 kernel，所以他们必须要做一些对于每一个KV block 来说，他们要把他那些选到他们的那些 Query 把他全部提出来。这个操作的话，如果当 block size 比较小的话是非常，也不能就是会引入很多很多那种 overhead 的。这个 overhead 的可能就是当 block size 很小的时候，比方说在这个 case 把它设成 64 的话，那可能就是一个",
+   "timestamp": 5231,
+   "speaker": "主讲"
+  },
+  {
+   "text": "无法接受的一个局面。所以说就是大家虽然看到了就是那个 MoBA 它表面上的这种简约，但是也应该注意到一些隐藏的问题。就比方说这个第一个地方是这个 KV 的这个 block size，它就是没有办法开的特别小的。这个地方的话呢，其实也是一种局限性吧，我觉得。",
+   "timestamp": 5270,
+   "speaker": "主讲"
+  },
+  {
+   "text": "因为你能够选的这个 token 就这么多，然后你 block size 如果太大了，那这个就是可以说是粒度太粗了嘛。然后你只选 top 3，你稍微一不小心你就可能会把一些重要的东西把它漏掉，对吗？",
+   "timestamp": 5299,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后这边它这个粒度非常非常的小，它就是 64，就是他是 64 个那个。在哪儿？在上面。就是他 64，他 64 的一个 block size，然后他是 16 个 block，这样的话呢，它即使在选 block 的上面它是更加细粒度的。然后它的容错率也更加大嘛，因为它反正能选 16 个嘛。",
+   "timestamp": 5315,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就选三个容易错，但是选 16 个就那个错的概率就会小一点了。对，这是我觉得就是 Kimi 他简约的背后而付出的代价之一，就是这个 block size 他可能开不了太大，开就是开不了太小，他没法太细粒度的来选这个 KV block。然后其次呢，我们可以关注到它这个加速比。",
+   "timestamp": 5344,
+   "speaker": "主讲"
+  },
+  {
+   "text": "加速比我觉得这个也是值得来对比一下，我先来找一下它加速比的地方在哪里来着？我在这个地方我们可以看到它这个东西它在128K 的时候，它其实都没有什么优势。但是对于 DeepSeek 这个模型来说呢，它其实在很短的上面就比方说这里是在在 18K、16K 上面这个加速比就已经肉眼可见了。",
+   "timestamp": 5375,
+   "speaker": "主讲"
+  },
+  {
+   "text": "这也是 NSA 更加硬件亲和的一个结果。对。Kimi 的话，它对它对，然后我们可以再看到一个细节，就是说这个 training loss 的一个对比相对的话我们可以看到就是嗯随着训练的进行，它基本上都是稳压这个稳压这个 full attention 的。然后我们可以看到像 Kimi 的话，他要。我记得是这边的话，他是要训到一定的阶段，他才能把这个 gap 变小的。也就是说在前期的话，他还是会比这个 full attention 要差一点的，所以我不确定这个是不是这个 block size 太粗带来了一些负面作用。",
+   "timestamp": 5414,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后其次的话，Kimi 虽然把这个，因为虽然他们相信 SGD 的力量，他们把。DeepSeek 他们的这个 compress 的这个 oppot 的分之，把它砍掉了。但同样也带来了一个问题，就是在 SFT 的时候。",
+   "timestamp": 5477,
+   "speaker": "主讲"
+  },
+  {
+   "text": "他们会存在一个就是一个 sparse 的一个问题。这点 highlight 一下，就是说他们会说MoBA 他在 SFT 的时候他会有一些 suboptimal performance。这是为什么呢？是因为在 SFT 的时候，它有一个很长的 prompt就是他那个 prefix，它是不进入这个损失 loss 的一个计算的。他只考虑那些可能后面的一些那些 loss，那些 token 他的 loss然后他这又是一个 sparse attention。所以如果后面那少部分的那个 loss，那个 token 的 loss 如果没有覆盖到某一些 block，那对于那些 block 来说，它是没有任何梯度信息的。所以这就造成了一个这个训练",
+   "timestamp": 5503,
+   "speaker": "主讲"
+  },
+  {
+   "text": "信号的一个稀疏性。然后这里是他们就提到了，就是这个规定它是不是很好反传的。然后为了解释这个问题，他们搞了一个 hybrid 的一个 approach他们就是把最后三层把它 switch 到那个 full attention 了。",
+   "timestamp": 5564,
+   "speaker": "主讲"
+  },
+  {
+   "text": "这样的话，就是最上面的三层，它用 full attention，它其实是有一个非常稠密的一个梯度信息的，就是对每一个 token 他都是有梯度的。这样的话，他就保证了就是训练信号它不稀疏。然后这样的话，他这个 performance，SFT 的 performance 它是会增加很多的。",
+   "timestamp": 5589,
+   "speaker": "主讲"
+  },
+  {
+   "text": "他们在他们的知乎 blog 上面也很有意思，他们在知乎的 blog 上面把他们的 trial fault 都已经写出来了，就是这个 I 调他们是就是他们具体的心路历程，我记得他们好像写了很多个 episode，就在不同阶段他们遇到的各种难题，然后怎么去解决它，他们都写出来了，这可能是之后那种 training sort 的那种 data，很优质的 data。",
+   "timestamp": 5616,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就如果有人想训一个 AI 来做 research 的一个模型，那一定要把他们的那个博客来做是个训练 data。然后像这一边呢，像 NSA 它应该是没有这个问题的。因为我们这里有一个 compress attention 这一个分支它是直接参与这个 output 的一个计算的，对吧？然后我们 output 的话呢，他就会把这个梯度的把它反传给前面这是所有的 token，这样的话呢这个 NSA 它就不存在",
+   "timestamp": 5648,
+   "speaker": "主讲"
+  },
+  {
+   "text": "一个。这个梯度稀疏的一个问题，这是 Kimi 一个特有的问题，我觉得是因为他砍掉了这个compress attention，他们相信 SGD 能找到正确的 block，但 SGD 可能这个信号不是很足，在 SFT 的时候所以就没有办法找到正确的 block 了。",
+   "timestamp": 5693,
+   "speaker": "主讲"
+  },
+  {
+   "text": "对，但好在呢，他们这个东西就是非常的简约。他们没有引入其他的东西，就是一个非常极简的一个设计。这一点来说呢也是非常的优雅的这也给他们去解决这个第三个问题带来了一个可能性，他们是就是他们会提到他们有一个切换的问题，就是说他们可以把最后三层把它直接换成 global attention，这个是没有任何问题的吗？因为他们这个整体的这个 compress 就之前为什么没有这个之前他们用这个 mean pool 呢他是一个不需要参数的一个方法，所以说他这整个过程他就是非常非常的极简，没有引入任何参数。这也就是，所以说他们所有参数都是一样的，只是他们那个 loss 计算不一样",
+   "timestamp": 5722,
+   "speaker": "主讲"
+  },
+  {
+   "text": "那我完全可以就是自由的在这个 full attention 和这个 block 和这个 sparse attention 里面做一个自由的切换。然后他们是在 SFT 里面就是用到了这个自由切换的这个特性然后我相信他们好像是在另外一个阶段，他们也用到了，我记得他们在预训练的时候他们好像也用到了这个性质。就是说他们 90% 的 token 是用sparse attention 来训的，然后后面他们切换到 full attention 那来对剩下 10% 的训练 token 来做一个 global attention 的训练。这样呢就有可能让整体的 performance 会变得",
+   "timestamp": 5781,
+   "speaker": "主讲"
+  },
+  {
+   "text": "。等一下，他这只是一个 ablation study，sorry，看走眼了。我看看他们的 ablation study。哦，他们发现这种，对，确实他们发现这种 hybrid 的这种信法能够提高这个 performance。我们这个绿线的话呢，是 MoBA 和 hybrid 的。",
+   "timestamp": 5831,
+   "speaker": "主讲"
+  },
+  {
+   "text": "对。然后说明这种自由切换，他们不但能在 SFT 上面带来好处，可能在预训练的时候也会带来一些好处。对，这就是他们极简，他们这个极简设计就是有利有弊吧。",
+   "timestamp": 5860,
+   "speaker": "主讲"
+  },
+  {
+   "text": "最后 evaluation 的话呢，他们就是做了一些很长文本的这个 evaluation，他们的测试的长度是要比 DeepSeek 是要更长一点的。",
+   "timestamp": 5888,
+   "speaker": "主讲"
+  },
+  {
+   "text": "比方说他们捞针是测到 1000,000 这个级别，DeepSeek 好像只测到了 64K对。然后后面的这些长文本的这些结果都是。就是都是蛮好的，然后据他们所称这个 MoBA 也是实际投入了这个 Kimi 他们的这个产品的这个落地的，所以可见这个 MoBA 的这个有效性他们用脚投票了，就是自己都在自己的产品里面用这个模型。",
+   "timestamp": 5901,
+   "speaker": "主讲"
+  },
+  {
+   "text": "这大概就是 Kimi 的一个值得提的一些部分，就因为我们在。因为我们在第。因为我们在第一篇已经讲了很多这种 preliminary 的一些知识了，所以反过来再看 Kimi 的话就非常非常容易理解他们在干嘛。",
+   "timestamp": 5952,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Kimi 和 DeepSeek 的工作，你得他们有互相能够借鉴的地方吗？我觉得可能他们是有两种设计哲学吧，就是DeepSeek 更加硬件暴力美学一点，这一点也可以从他们之前的工作看出来，比方说 MLA。然后 Kimi 这边感觉可能更加极简一点，他们就是想做一个就是把不必要的地方都把它砍掉。我觉得可能就是这种具体的技术选择路线不同吧。然后技术选择路线的不同也会带来就比方说具体实现的效率对。如果想要硬件更高效的话，好像只能走那种 NSA 的那条道路。",
+   "timestamp": 5976,
+   "speaker": "主讲"
+  },
+  {
+   "text": "虽然 Quest 和 MoBA 也能做预训练，但是那个提速比好像没有像 NSA 那么夸张。也就是说可能他们这个可以在很长的 prefilling 上面有提速。但是一般预训练的时候，其实我们这个文本长度不会很长，一般可能就 8K 吧。然后在这种上面的话呢。",
+   "timestamp": 6031,
+   "speaker": "主讲"
+  },
+  {
+   "text": "这个 MoBA 相当于 full attention，它的那个训练是没有好处的。但是像这边它其实在 8K 长度它就有一些实打实的加速了。这也是跟他们的设计哲学是有关系的，因为他们就是非常强调这种软硬件的协同的设计。",
+   "timestamp": 6057,
+   "speaker": "主讲"
+  },
+  {
+   "text": "对。它硬件有硬件的限制吗？它就需要特定型号的硬件吗？就很多人觉得算法不应该去 overfit 这个硬件。但是我觉得还是有很多这种相同的 principle 的，就是无论你什么硬件有一些原则是共用的。比方说就像矩阵乘法，那这个东西就是天生的快，就是你不论在。",
+   "timestamp": 6084,
+   "speaker": "主讲"
+  },
+  {
+   "text": "任何的这种类 GPU 的这种硬件上面它都会很快。然后像这种就是连续的这种 Data 读取，这个也是在基本上所有的这种。硬件上面都是一样的。所以我们要保证就是我们这些有很多这种运算能够写成矩阵乘法，然后我们在读取的时候，我们尽可能这种 block by block 这么连续的来读。",
+   "timestamp": 6114,
+   "speaker": "主讲"
+  },
+  {
+   "text": "这都是一些非常常用的一些 principle，然后我觉得短期之内或者甚至长期之内这个 principle 也不会有任何改变的。所以这也告诉我们就是如果在设计算法的时候，我们提前。",
+   "timestamp": 6143,
+   "speaker": "主讲"
+  },
+  {
+   "text": "考虑到了这个算法它对于这种 memory 的这种 access，它能不能 block by block 这么读，然后它能不能写成矩阵乘法，就是我们在设计算法之前。",
+   "timestamp": 6162,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就可能就是需要对这一方面有更加深入的一些考量。但是我觉得这一点呢就可能会被很多的算法从业者给忽略。就比方说大家看到 NSA 这个图就觉得丑了，就很多算法设计工作者可能有一些。",
+   "timestamp": 6178,
+   "speaker": "主讲"
+  },
+  {
+   "text": "模型架构的洁癖吧。就觉得这个就是在拼凑在一起。但是我觉得从硬件暴力美学来看呢，这个我觉得也无可厚非吧，只要它够快，速度够快。Performance 够好，那我觉得它就是美的。OK，所以这个是一个是硬件的暴力美学，另外一个是极简的优雅算法，他们两个的一个就是他们两个这次在这次工作上体现的不同。对对对。除了这个。",
+   "timestamp": 6204,
+   "speaker": "主讲"
+  },
+  {
+   "text": "技术哲学，他们在优化目标上是一致的吗？我觉得他们的优化目标都是一致的，他们都想，我觉得他们应该都想，就是没有人不想。一个算法在 prefilling 的阶段又在 decoding 的阶段，他们都高效吧。大家肯定都想，就是在不同的阶段，就是越越快越好吧。这 part 我结束了。好呀，那我们就是简单地带大家过完了本周新出的两个这种动态稀疏注意力的一个工作。",
+   "timestamp": 6236,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后接下来我们可能来聚焦一些这种 hybrid 的一个架构。Hybrid 的架构呢，比方说 MiniMax-01，它就是最近一个很大的。把它下载下来吧。",
+   "timestamp": 6281,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就它是一个第一次就是能这个。一个非常大的一个这种模型，然后他们说是有这种GPT-4o 的这种 performance 的。那什么是 Hybrid 架构呢？Hybrid 架构就是让我们填到下面，这是 MiniMax 的一个架构图。",
+   "timestamp": 6304,
+   "speaker": "主讲"
+  },
+  {
+   "text": "它这里有一个，注意到我们这里有一个 M 乘以，就说明它是会有多层的这个线性注意力的这个 layer。有在这个 case 呢，他们用的是线性注意力。",
+   "timestamp": 6335,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后这个 M 呢，他们取的这个值是 7，也就是说他们首先他们会有七层的这个线性注意力，然后再会有一层的这个Softmax注意力，这样加起来就八层了嘛，然后他们总共有 80 层。那这样的话呢，就是他们会把这个整体的这个他们会把这个这个 M 曲把它重复 10 遍。对，就是先七层线性注意力再一层 Softmax注意力再七层线性注意力，就这么依次重复下去。",
+   "timestamp": 6353,
+   "speaker": "主讲"
+  },
+  {
+   "text": "他这个注意力机制首先跟我们前面讲的那两个都是完全不一样的，这个是你的专业对吧？对，因为这个东西我因为我比较，我主要就是在做一些线性注意力的一个东西。",
+   "timestamp": 6395,
+   "speaker": "主讲"
+  },
+  {
+   "text": "前面的话就是客串来讲一下，是 sparse attention，就之前我也也是跟大家一样，就是从零开始学习这种 sparse attention。然后精读了一下，就是给大家分享一下我的体会。",
+   "timestamp": 6410,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后这边的话就应该是我的主场范围了。对，线性注意力这边还是特别熟的。线性注意力的话它我觉得可能把我的 slides 放出来，因为会更加容易讲，因为这边的这个 notation 有一点点混乱，所以我觉得可能换成我的 slide 讲，就是我之前这里这个主页这里有一个 open 的 slides，然后大家可以看。",
+   "timestamp": 6428,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后什么是线性注意力呢？之前我们这个都管 attention 叫 Softmax注意力，因为就是这个地方它有一个 softmax 操作。线性注意力的话呢，就是把这个Softmax 的这个操作把它去掉，非常非常的简单。然后我们可以看到这个 iterative 的这个 inference，我们把它提过来，这是 iterative inference。",
+   "timestamp": 6462,
+   "speaker": "主讲"
+  },
+  {
+   "text": "这个 tan 是 attention 的 score，它是一个标量，然后我们把标量移到后面，然后再把这两个顺序调一下，因为这两个调一下它这个结果是相同的最后我们发现这些都是一些线性的操作，然后我们用这个线性操作的一个结合率把它结合成这个样子。",
+   "timestamp": 6494,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后我们发现这个地方呢，它其实是一个就是他们之间外积的一个累加，然后它是一个恒定大小的一个矩阵，它是一个低维以低的一个矩阵。如果我们把这个矩阵看成一个 RNN 的一个 hidden state，那么这个 linear attention 它这个整体的过程呢，它就是一个一个 linear recurrence 的一个过程。然后它这个 linear recurrence 其实就是一个累加的一个过程。他每次把这个当前时刻他的这个",
+   "timestamp": 6522,
+   "speaker": "主讲"
+  },
+  {
+   "text": "KV 他的这个 outer product 把它加到这个 key memory 里面来。然后他这个地方是有一个我们经常会提到在 linear attention 里面经常会提到一个词叫做 massive state，因为 this hidden state 它的这个它是它的大小是一个 D×D 的一个矩阵，所以我们管它教授它就是成一个massive 的一个 hidden state。这个东西呢是用来区别于那些传统的 RNN，比方说像 SSM 他用到的东西呢就是一个像量的一个 hidden state",
+   "timestamp": 6568,
+   "speaker": "主讲"
+  },
+  {
+   "text": "他们一般他们那个 hidden state 就是一个一维的向量，它那个容量就大概是低维的这个样子。然后在 linear attention 上的话呢，它实际上是实现了一个增维的一个过程。就从那个低维变成了一个 D×D 低维我可以看说这个 hidden state size 是非常非常。大的，就是跟之前的这种传统的 RNN 来说是非常非常大的。",
+   "timestamp": 6611,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后它大完之后呢，它有一个好处就是说 linear attention 呢它是完全依赖于就像不只是 linear attention，更多的是那些所有的这种 RNN 的话呢，他是只依赖于这一个 hidden state 来将所有的历史信息来做一个 encoding 的。",
+   "timestamp": 6642,
+   "speaker": "主讲"
+  },
+  {
+   "text": "那也就是说这个 hidden state 它的大小就是直接跟这个 RNN 它这个模型它的记忆的容量是成相关的。那也就难怪这种线性注意力它会比之前那种传统的 RNN 它的表现要好，因为它有一个 static expansion 的一个过程。Static expansion 它其实也是Mamba 这个大家熟能详的工作他反复强调的一个东西。",
+   "timestamp": 6667,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后我在这里想强调一下，线性注意力它有着最硬件高效的一个 static expansion 扩充容量的一个操作，因为这里是一个 outer product，它是最硬件高效的。我们前面在第一个 part，我们讲到了硬件高效的 NSA，然后在线性注意力里面我们又一次讲到了硬件高效这足以证明就是其实在这个年代呢就是设计算法就是最好还是能让他嗯怎么硬件高效怎么来。",
+   "timestamp": 6704,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后像 Mamba2 的话，他为了解决 Mamba1 他硬件不高效的一个问题，他就把它进行了一些改写。然后我们后面可以看到他这个改写就把它改的非常像那个线性注意力，我们大概稍微马上就会讲到。",
+   "timestamp": 6747,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后这个地方，我们讲一下这个它为什么就是很难训练。不就是线性注意力上的训练的一些困难性在哪里？像这个地方，就是如果我们做这种自注意力这种类似的这种训练的话，我们可以看到它还是跟整体长度成平方关系的。那么我们在很长的吸管子下面，这个价格是没有什么训练上面是没有什么好处的。",
+   "timestamp": 6773,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后在循环的上面，我们可以看到，如果我们用循环来做的话，这个首先它第一步它是循环算的话，它就是没有那种并行度，它就会很慢，就像传统的 SSM 一样第二个一点的话，就是说这个操作里面它是没有任何矩阵乘法的这个操作在里面的。我们这里是一个外积，然后这个地方是一个矩阵向量的一个乘法来做一个 memory readout。",
+   "timestamp": 6806,
+   "speaker": "主讲"
+  },
+  {
+   "text": "这也是前面我们在线性注意力也讲到了，讲到他是用一些很暴力的方式来凑一些矩阵乘法，然后这些原则都是相通的。然后在线性推理的话呢，我们也想凑矩阵乘法。但是在循环形式呢，我们测不出来怎么办呢？那我们就想办法，我们把一个 chunk 来进行一个打包。",
+   "timestamp": 6847,
+   "speaker": "主讲"
+  },
+  {
+   "text": "把 chunk size 设一个 dimension，就凑成他的那个矩阵乘法的一部分，就是一部分的一个 dimension。就是这些操作就大家可能听起来有点耳熟了，就像之前的线性注意力，他就是强行把害的那个维度把他拉进来凑了一个矩阵乘法。就大家如果关心，就是设计算法的时候关心硬件的话呢，就是很多时候大家都在想怎么去凑这个矩阵乘法。",
+   "timestamp": 6878,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就比方说有一篇工作叫做 FlashFFT，它这个工作呢它就是 FFT，快速傅里叶变换是一个非常经典的一个算法，但是呢它在当前的哈德威道上面它不是非常非常的快，因为它没有这种矩阵乘法的这种效果，没有矩阵乘法的这个 operation。这一点呢就跟那个线性注意力它的这个循环形式很像。",
+   "timestamp": 6910,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后在这篇文章里面呢，他就是为了在硬件上面进行加速，他就是抵制，就是 design 了一个算法。他就是能把这个 FFT 写成一个等价的一个矩阵乘法的一个表达的形式，从而能够利用 Tensor Core 来进行一个加速。我们可以看到这种加速就是非常非常大的在硬件上面。然后感觉在短期上面来看呢，就是我们还是要尽可能把像我之前提到，就是尽可能把一些算法写成矩阵乘法。",
+   "timestamp": 6943,
+   "speaker": "主讲"
+  },
+  {
+   "text": "这样的话你呢你就能直接看到这个效果，就是立竿见影，你可以直接在当前的硬件下面进行优化。你就不需要等到比方说未来某些架构，未来比方说未来有些什么量子计算机啊，不 labla 的一些硬件。",
+   "timestamp": 6982,
+   "speaker": "主讲"
+  },
+  {
+   "text": "那个的话就我不知道要等到什么时候。那为什么不直接把它去 adapt 一下当前的这些价格呢硬件呢？然后我前面也提到就是因为很多这种 principle 它都是对于不同的硬件，它都是相通的。比方说写成矩阵乘法，比方说那些就是把它做一些 block-wise 的一些操作。",
+   "timestamp": 6999,
+   "speaker": "主讲"
+  },
+  {
+   "text": "这些都是很相通的。然后回到我们这里。然后像 Netning，像前面。找一下。刚刚那个文章在哪里来着在这里。像这个的话呢，他也是提到了一个这个 chunkwise 的一个算法用来做这种高效的训练对他们应该是有一个 chunkwise 算法的。这种 chunkwise 算法其实就是我不去算整体的，就是我不是像循环一样每一个 token 这么来算这个 output 的。我是直接就是把这个序列先分成若干个 chunk。就有点像线性注意力或者 Quest，他们也是把序列等分",
+   "timestamp": 7030,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后我们就是对这个每一个 chunk，它只算一个 hidden state。算 output 的时候，我们就可以结合这两种算法再算就是历史的这种 context 的贡献度的时候，我们可以用循环模式。然后对于 local 的这个 chunk 里面的那些贡献度来说，我们就可以用到这个并行模式。",
+   "timestamp": 7103,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后需要强调一点，就是说这个 window 是 form，它可以把它，就是当你这个 window 子设成一些其他值的时候它可以还原出这个有客的风和这个。自注意力那个变形模式的那个 form。然后上外 form 它是一种数学上等价的一种变换，它不是一种 approximation然后这里简单讲一下这个 window 加格论，我在其他平台应该也是有介绍过的，但是这里我们再来回顾一下。在 window 的话，就是我们这里有两个灰色的这个",
+   "timestamp": 7137,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Hidden state，它就代表它这个地方直接被跳过了，我们不算中间的，我们直接跳到这个最后一个 hidden state，然后我们就是把这三个 token，就把这个窗口里面的 token 打包来一次性散出这个中间的这个 hidden state update因为我们前面说到这个 output，它的这个相加是可以写成一个矩阵乘法的形式的。所以我们这里可以写成一个矩阵乘法。",
+   "timestamp": 7185,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后在 output computation 之前，我们要用这个 Query 去 attend 的这个 hidden state 来算 sharp put。然后对于整个 chunk 来说，我们发现他所有的 Query 他都要去 attend 同一个memory。这的话有点又有点像那种 batify 的一个操作了嘛，因为这个就有点像那个 weight matrices，然后就是三个训练一个 sample。就有点像 butrify 的一个操作",
+   "timestamp": 7216,
+   "speaker": "主讲"
+  },
+  {
+   "text": "这也也是正因为此，这个 C 这个维度 chunk dimension 维度就有点像那个 batch dimension，然后在这里我们就可以凑一个矩阵乘法出来。",
+   "timestamp": 7249,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后我们就可以来算出这种历史 context 对整体的一个贡献度。因为我们再回顾一下这个 Hidden state，它其实是已经 encode 他在这个位置之前所有的历史信息，所以我们就可以用这个循环缝直接把这个整体的历史都考虑进去这也是为什么这个 window 的缝它是一个一 xxa 的风，就是因为有这个东西来把整体的心理都考虑进去了。其次，我们有一个这个 local chunk 的一个风。",
+   "timestamp": 7261,
+   "speaker": "主讲"
+  },
+  {
+   "text": "我们就是类似于一个 local chunk 的一个 attention，然后我们把这个 output 直接算出来。这样的话，我们也是一些矩阵乘法的一些操作在里面。",
+   "timestamp": 7302,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后它整体的复杂度，它是一个这样子，第一是害蛮生 L 是 for sequence。然后 C 的话是 chunk size。一般这个 chunk size 我们就是受到比较中间的一个量，这样的话它不随着这个 L 增大而增大。所以结果就是说我们整体的训练复杂度是subquadratic 的，它不是平方关系的，这也就是有可能我们可以把力量单身用在非常非常长的一个于训练上面。比方说比方说一个很好的一个应用场景就是，比方说像 video generation，它可以被 frame 成一个序列建模的一个问题。然后他但是然后他比方说你几分钟的一个 video",
+   "timestamp": 7320,
+   "speaker": "主讲"
+  },
+  {
+   "text": "他的那个序列长度其实非常非常大的，可以很轻松的来到一个百万级别。所以用这种三口专业 model 来做这种 video modeling 的话人可能就会有一些先天的优势在里面。",
+   "timestamp": 7377,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后这然后这个 chunkwise 的算法他其实是非常 general 的，他可以它可以跟就是这种 linear attention with decay 或者甚至说 linear attention with delta rule，迪塔路的话就是也是一个很有意思的东西它跟最近非常火的比方说 Test time training，然后和那个谷歌新出的那个叫做 Titans 也是有很多很多关联的。",
+   "timestamp": 7393,
+   "speaker": "主讲"
+  },
+  {
+   "text": "最近这一些线性助力的这种现代的性注意力模型，比方说 Mamba two Gated Delta，然后这个 linear attention 其实也是 MiniMax 用到的那个模型然后包括 MLTM，这个就是 LSTM 那个 LSTM 的那个作者团队。他们有一篇工作叫做 xLSTM，然后在这个工作里面，这这个作者就是那个。",
+   "timestamp": 7423,
+   "speaker": "主讲"
+  },
+  {
+   "text": "LSTM 的那一个一座，然后就是他们就是 LSTM 那个一座就是打造出来一个现代的一个可以变形的一个版本。然后他那个 xLSTM 面可以看成一个线性注注意力。然后有了 chunkwise form 之后，我们其实还要做一些 IO 的优化嘛，就有点像 flash attention，但这里我们就不提了。我们有一个开源库啊 flash linear attention。",
+   "timestamp": 7454,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就在这库里面，我们就写了很多很多这种硬件高效的一些 linear attention 的实现。然后我们这里就支持了非常非常多的 model。",
+   "timestamp": 7487,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后大家如果对，这就简单做一个广告，大家如果想信这些现代的 linear attention 的话，就欢迎来用我们的库，我们提供客服服务，遇到问题就尽管尽管问，我们包解决一切问题。然后后面的话可以在 GitHub 艺术区 ，然后对我们我们我们一般都回的比较快。然后像之前的话，linear attention 其实有个问题，就是它的 performance，就是 language modeling performance 太差了。然后导致大家都有一个印象，就是 linear attention 它不 work",
+   "timestamp": 7504,
+   "speaker": "主讲"
+  },
+  {
+   "text": "但是实际上，它从前两年开始到现在，那个进展是非常非常快的。大家对线性注意力的印象可能还停留在比方说四五年前那个时候它选拿的那个 performance 确实差，但现在大家这个 performance 就已经上来了。对，大家可能要 update 一下自己的一些 prior 的一些 knowledge 了。",
+   "timestamp": 7555,
+   "speaker": "主讲"
+  },
+  {
+   "text": "它主要的一些提示，就是假很简单，就是加 DK，像 RetNet 这也是一个非常比较经典的一个work，它也是出自于 MSRA 他们做出来的一篇工作，在当时也是挺火的然后像 Native Attention，就是前面我们也讲到了，像 MiniMax-01 他们用到的就是这一个模型。",
+   "timestamp": 7582,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后这个地方，就是这个遗忘率，它每个位置都是相同的。这样会有一个问题，就是它没有各个位置的那种可选择性。像 Mamba 它里面也强调了那个 selectivity，像 LSTM 里面其实也强调了 selectivity在我看来，那个 Mamba 那个 selectivity，其实就是 LSTM 那个 gating mechanism 的一个新胡装舅舅，他们本质 ideal 是一样的。只不过在这个新时代又",
+   "timestamp": 7616,
+   "speaker": "主讲"
+  },
+  {
+   "text": "重新被挖出来发光发热了。像 Mamba 它其实就是可以写成这样的一个形式，然后它跟之前的这个 Linear 相比，就是把这个 Gamma 变成了一个Data dependent 的一个 DK，每个位置它可以能自己算自己的这个 DK。",
+   "timestamp": 7653,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后之前我们提到了有三种呃线性注意力的一个呃形式然后这个同样呢也可以对这个 linear attention 也可以把它 apply。嗯，这里简一个简单的例子就是说嗯这里我们有一个 Gamma 然后之前我们这个地方是一个 causal mask，但是在这个地方我们需要去 encode。在这两个位置之间，他们的 communication 到他们这个 decay，他们的垒程这两者的等价性，其实在 Mamba 这篇 paper 里面他们管这个叫做 state space duality。他们是从另外的一些，比方说矩阵分解的角度 motivate 的",
+   "timestamp": 7677,
+   "speaker": "主讲"
+  },
+  {
+   "text": "他们有一种叫做 Semi separable 的矩阵，然后他们是从那个矩阵的角度出发的。但其实他们这两个是等价的，这里想对大家说，可能会看 Mamba，可能他们那个数学太多了会比较难理解。但是从这种 linear attention 角度出发的话，其实这些东西都是我觉得是更加好理解的。然后他们这个也有一些创外风，对，然后这个创 use 风，它其实就跟 Mamba 的那个他们的一个 block decomposition 的一个窗外的一个训练的方法其实也是等价的。所以从这些角度来我们来看，Mamba 她完全可以说是一个 linear attention 个 model，只不过她要一个 data dependent 的一个 DK",
+   "timestamp": 7731,
+   "speaker": "主讲"
+  },
+  {
+   "text": "对。然后我们回来回到嗯回到回到哪里来了回到这一篇，就是他也有一个创怪子的一个缝 one。然后有一个创外 SIO 高校的一个训法。然后后面他们有一个 scanning 了，他们发现这种 hybrid 的架构，他这个 scanning 的一个 behavior 是要比 Softmax注意力要好的。",
+   "timestamp": 7783,
+   "speaker": "主讲"
+  },
+  {
+   "text": "我觉得这也是挺容易想到的，因为很多时候大家都可以看到有一些attention 和结合，然后能够利用他们各自的好处。所以他们我觉得 attention 和你觉得 Softmax注意力 和那种 RNN 的那个好处是比较 complementary 的。像 RNN 的话它有一个 fix 的 hidden state size这样的话就强迫这个模型去学出一些可以压缩的一些 pattern。因为它只有 fix amount of 这个 hidden state size 嘛，所以他必须要学会这个压缩的过程",
+   "timestamp": 7826,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后学习压缩的过程可能就会跟压缩及智能这个 concept 会有一些联系。反观 Softmax注意力 的话，它其实它是没有那种压缩的概念，因为它会把所有的 KV cache 都把它保存下来。但是保存下来之后，它能够起到一个非常好的一个就是来做检索的一个地方像 RNN，她经常被诟病的一点就是她不能够很好地来做检索类的 task。比方说做 retrieval，因为这个也很容易理解，就是 RNN 他只有一个固定大小的 state，那他总不可能来",
+   "timestamp": 7871,
+   "speaker": "主讲"
+  },
+  {
+   "text": "记住所有的历史信息吧，要不然物理学就不成立了。然后然后 attention 的话呢就非常有利于来嗯做这种于虚伪的 task，因为他反正就自己就有那种所有历史信息的 KV cache 嘛。",
+   "timestamp": 7917,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后经常会有一些比较形象的比喻，就比方说 attention 它有点像翻书。然后 RNN 呢他有点像那种人的大脑，因为人的大脑那个脑容量也是固定的嘛。对，然后人在需要的时候会去翻书。但是一般的时候呢，其实就是靠着这个 fix sizes 的这些脑容量，其实已经够用了。",
+   "timestamp": 7937,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后下面的话呢都是一些 performance 的对比，然后我们可以看到嗯就是力量纯线性 attention 呢在这一些就是比方说 retrieval 比较强的一些 task，比方说这个是 needle in a haystack，对他这个就是非常考验一个模型的一个retrieval 的一个能力，这种 task 可能就是 linear attention 的短板了，但是如果把这个 attention 和 RNN 结合起来，那它可能反而会更好。因为值得一提的是这些 hybrid 架构呢，它一般 RNN 的话，它可以用来提供一个 position 的一个 encoding 的一个作用",
+   "timestamp": 7967,
+   "speaker": "主讲"
+  },
+  {
+   "text": "所以在最近 hybrid 架构呢很多，它都不使用 position encoding 的。他就干脆就是用一个 RNN 来，因为 RNN 他自带一个位置信息嘛，他是一个可学的一个位置信息。所以 RNN 他可以用来充当这个 position encoding，然后但话呢就不存在RoPE 他会遇到的一些比方说外推的问题了。对。所以可能在外推到之外来做这种减少问题的时候这种 hybrid 架构可能会有一些优势。",
+   "timestamp": 8021,
+   "speaker": "主讲"
+  },
+  {
+   "text": "像这个 speed 的话呢，我们可以看到这个售卖者 attention 就在 8K 下面之后就这个它会越来越慢。然后像 Hybrid 的话呢，它虽然也会变慢，因为它还是有一些 attention 层嘛但是因为它的 attention 层比较少，像 MiniMax-01 呢它是每七层 linear attention 它才会有一层 Softmax注意力。那这样的话，其实它是就是它 linear attention 他就是做了很多那种工作了，然后 Softmax注意力的话他就只有很少的，就是跟原来相比的话，它的那个计算量会减少很多。",
+   "timestamp": 8056,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后这篇 model 就是在各种各样的 benchmark 上面来证明这种 hybrid 架构的有效性。对，然后他也是嗯，我觉得这片工作他他就是他非常惊艳的一点就是说他是第一次嗯把这个那辆 hybrid 的价格把它 scale up 到这个尺寸的，然后能让他有 GPT-4o 这个 level 的 performance，所以大家还是挺惊艳的。",
+   "timestamp": 8105,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后嗯他嗯他能 scaling up 到这么大，他当然也离不开这种嗯硬件上面的这种优化就比方说像之前我提到了那个创坏式的算法。就如果这个时间搁在三四年前没有这个算法的时候，大家想 scale up 这个线性注意力也不行。之前大家对线性注意力的印象就是说。",
+   "timestamp": 8141,
+   "speaker": "主讲"
+  },
+  {
+   "text": "他只是理论上看起来快，但实际上跑起来很慢。对，然后我想纠正一下大家的印象，因为线性注意力这两年确实发展得很快，无论是 performance 还是 efficiency 上面。然后我们看到 MiniMax 这篇文章，它其实做了非常非常多的这个工程优化。他们应该有一个很扎实的 infra 团队。这里的话就是有一些并行的策略，比方说 MOE 里面非常常见的这个专家并行然后这些就是一些 pipeline 的一些流水线并行的一个东西。然后至于 linear attention 的部分呢，他们应该是做了一些分布式的一些",
+   "timestamp": 8169,
+   "speaker": "主讲"
+  },
+  {
+   "text": "嗯，窗户外型理了 attention 的一些扩展比方说他这里就是有一些呃 linear attention super parallelism 就是由 linear attention 那个团队他们做出来的那种工程优化。然后可以看出来其实这些工程优化的低调还是挺多的，也可以看出来他们这个工程优化非常扎实。这也是为什么他们能够把这种Hybrid model scale up到嗯这么大这个跟工程优化是呃密切相关的嗯 ，这所以也告诉也说明就是说如果一个算法它如果它硬件不高效",
+   "timestamp": 8219,
+   "speaker": "主讲"
+  },
+  {
+   "text": "它其实是很难 scale up 到这么大一个尺寸的，然后如果 scale 不到这么大的尺寸是很难引起别人的关心的。对。因为现在大家都是 the bitter lesson 的信徒嘛，就是说如果一个东西他不 scale，他不是 scalable 呢那么大家对他的兴趣可能就会大减。然后像 Linear Attention 就是我们最近就做了很多工作，就是说他这个东西就是能够硬件高效地来训的。",
+   "timestamp": 8264,
+   "speaker": "主讲"
+  },
+  {
+   "text": "对，这就是一点。然后另外的话，我觉得就是像这种 hybrid 架构它并不是空穴来风它不是就是 MiniMax 就是单独发现这种 hybrid 架构能 work，我觉得还是需要去提到一些其他工作的，比方说像这个工作就是 NVIDIA 去年发的一个工作嘛，我们可以看到，就 Qwen 和 Airboard 妈妈的作者也在这个 author list 上面。",
+   "timestamp": 8300,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后他们应该是做到了一些，但他们没有做到像 MiniMax 这么大。所以可能他们掀起来的水花就没有 MiniMax 这么大。这也说明，这年代就是想让这个工作吸引到足够多的注意力，那还是要 scale 到一个非常大的 scale，然后用这个最后的结果来说话。",
+   "timestamp": 8335,
+   "speaker": "主讲"
+  },
+  {
+   "text": "当然在这种芭比的 scale 下面呢，就是在学术界看来是一个非常大的 scale 了，但可能在业界看来就是一个小模型。在这种小模型上面呢嗯 ，其实嗯这篇也说明这个 Hybrid的架构它是不输呃其他架构的。然后尤其是他们 ，我记得他们还有一些 ablations study就是来看这个 attention层它到底需要多少比例然后这边也大概是得出一个大概是 10%到 20%嗯 ，这个比例范围是比较正常的。这个也跟 MiniMax那个零1是不谋而合的。因为 MiniMax它的这个 attention的这个嗯配比",
+   "timestamp": 8363,
+   "speaker": "主讲"
+  },
+  {
+   "text": "大概也是在这个区间的。所以社区还有别的工作，比方说 Vida，还有一个叫做Humbar 的工作，他们就是有各种各样的这种 hybrid 的一些思路在里面的对，就各种各样的 hybrid 的这种模型。这种 sliding window attention 这个也是经常经常能够在 hybrid model 里面见到的。",
+   "timestamp": 8413,
+   "speaker": "主讲"
+  },
+  {
+   "text": "对，这个应该是在一个 3B 的一个模型上面做的，然后对，所以之前的这种混合架构。其实我觉得大家都知道这个架构是有效的，只不过缺少一个团队来把它就是把它 scale 到一个非常大的 scale，比方说像 MiniMax 这个对对对放大对就是，对有些接触出圈的话还是需要就是把它scale 到非常大能 work 才能引起足够多的关注。所以我们做线性注意力还要感谢 MiniMax 的力，因为它就是说明了这种 Hybrid 架构的这种有效性",
+   "timestamp": 8449,
+   "speaker": "主讲"
+  },
+  {
+   "text": "所以我们做线性注意力的话就是关注度会感觉最近会比之前会高一点。为什么 MiniMax 没有选择像 Kimi、DeepSeek 的那个稀疏注意力的机制我觉得应可能是 Sparse Attention 更容易一点吧。因为 Sparse Attention 它的技术路线其实没有那么高风险。比方说 Sparse Attention 的话呢，它还是把所有的 KV cache都保留了。然后像 attention他学出的分布是一个 sparse的大家都知道嗯。然后大家就可以很直觉的想到那我如果去训练一个 Sparse Attention，同时我又保证一些",
+   "timestamp": 8497,
+   "speaker": "主讲"
+  },
+  {
+   "text": "特性，比方说我不丢了个 cache，那这样的话我觉得这个模型的下限是有保证的。所以这个风险我感觉也是一个比较小的一个上面。因为在长文本上面的话，你量三选确实还是有非常多的质疑的。",
+   "timestamp": 8544,
+   "speaker": "主讲"
+  },
+  {
+   "text": "包括像对对任何这种像 RNN的模型 ，大家都是感觉他在长文本上面是不放心的。对 ，所以就不敢去不太敢去做这这方面的研究然后像 Hybrid 架构，其实就是线性注意力对于这种质疑的一种 compromise 吧，也算一种妥协。",
+   "timestamp": 8562,
+   "speaker": "主讲"
+  },
+  {
+   "text": "因为有一些线性注意力研究者，比方说 RWKV，他们就不向这些方面去妥协。他们就很有自信，相信 RNN 就是。就是这条路是只需要 RNN 就够了。但是其他的一些更实际一点的，如果更 scale 这些长文本的这些东西的话呢，还是会。",
+   "timestamp": 8589,
+   "speaker": "主讲"
+  },
+  {
+   "text": "做一些妥协的比方说加一些 attention层进来。我们说 DeepSeek它在改架构上动刀子非常激进这么说的话 MiniMax是不是更激进我觉得 MiniMax 它有它激进的部分，就比方说用一个这个方案。但是这个方案又从某一种程度上，就比方说属于这个领域的人都觉得。",
+   "timestamp": 8616,
+   "speaker": "主讲"
+  },
+  {
+   "text": "这个方案是非常 safe 的。因为它已经在主要是美国的工业界，它已经大概验证了一年。就从去年年初的有一个工作，比方说装吧。有一个工作叫庄吧，它其实也是一个 hybrid 架构，它去年年初就已经放出来了。然后它。",
+   "timestamp": 8642,
+   "speaker": "主讲"
+  },
+  {
+   "text": "后面就是有 NVIDIA 的那两个模型，然后还有比方说邦吧，这好像是 IBM 的作品，它也是一个久逼的一个模型。对，就是他们这些东西就是已经被我感觉是已经被反复验证了能 work 的，然后还有一个比方说桑把，就各种把。",
+   "timestamp": 8669,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就三把的话，它也是一个 hybrid 的架构，就是满把加上一个 sliding window attention，对这个是。微软他们做的。然后还有很多很多的混合架构，所以我觉得如果大家相信这些 7B 的这些结果能够 transfer 到更大的 scale 的话来的话呢。",
+   "timestamp": 8694,
+   "speaker": "主讲"
+  },
+  {
+   "text": "那从这个观点上面来说呢，那 MiniMax 它其实也是没有 take 很多 risk 的。所以他们三个谁的 risk take 的最大？那我觉得可能还是 MiniMax 吧。OK。",
+   "timestamp": 8724,
+   "speaker": "主讲"
+  },
+  {
+   "text": "因为客观来讲，Sparse Attention，尤其是有一些是 dilated Sparse Attention，因为它只省计算，它不省显存。大家看到，OK，你这个方法把 KV cache 全部保存下来了。",
+   "timestamp": 8745,
+   "speaker": "主讲"
+  },
+  {
+   "text": "心里就可能有个底了，就说你这东西首先大海捞针肯定能做，然后大家都发现那个都全绿了。然后各种长文本看起来也没什么问题，那就可以大胆地上了。那 MiniMax 的优化目标和前两个是一样的吗？",
+   "timestamp": 8764,
+   "speaker": "主讲"
+  },
+  {
+   "text": "我觉得都是一样的，就是这些 efficient 这种 attention，像这种高效注意力，它主要就是两个分支，一种就是 Sparse Attention，一种就是 Linear Attention。它们的目标都是一样的，就是一方面呢是长文本的训练。",
+   "timestamp": 8782,
+   "speaker": "主讲"
+  },
+  {
+   "text": "另外一方面呢就是做 inference 的时候它们的那个复杂度。理解从结果来看谁的结果最好呢？如果目标一致。我相现在大模型就比较难比吧，我觉得除非它是在同一个环境下面训出来的。",
+   "timestamp": 8801,
+   "speaker": "主讲"
+  },
+  {
+   "text": "要不然它这个 data 不一样啊，七七八八不一样，大家也不知道是架构带来的原因还是模型的问题。所以这个就是一个很难说的问题了，就需要。感觉还是需要业界投入更多的资源来验证一下，就更广泛验证一下这些东西。现在 Scaling Law 就是数据遇到了瓶颈，所以他们其实不约而同都在改架构，都在试图通过架构的优化。",
+   "timestamp": 8821,
+   "speaker": "主讲"
+  },
+  {
+   "text": "带来更好的结果。对，我觉得就是大家可能就是比方说。对，去年 Ilya 的 talk 大家都知道，就是要发表一个演讲，就是说这个 training time 一个 scaling 可能到头了。",
+   "timestamp": 8851,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后我们会发现最近 Test time scaling 这个概念很火。然后用这些高效的助力的这些架构呢，它一方面它是可以提高这个 test time scaling 的。因为它确实。",
+   "timestamp": 8869,
+   "speaker": "主讲"
+  },
+  {
+   "text": "更 efficient 嘛。然后如果它的 performance 能够跟之前的这个 attention 持平的话，那么你多出来的这个 inference 的这个。",
+   "timestamp": 8886,
+   "speaker": "主讲"
+  },
+  {
+   "text": "高效就能够直接转换成这个 test time scaling 的那个好处的在里面的。对，然后另外一方面呢，那确实就是说你在 training 这个 scaling law 上面。",
+   "timestamp": 8900,
+   "speaker": "主讲"
+  },
+  {
+   "text": "你 data 这个靠对 data 这条路可能走不通了。那确实我们是需要一些更加底层的一些架构的创新的。像 DeepSeek 可能它就是比较少见的就是非常坚持。",
+   "timestamp": 8916,
+   "speaker": "主讲"
+  },
+  {
+   "text": "自己来做架构创新的，我们这一点非常非常可贵嘛，因为很多公司我感觉都是排斥来做架构创新的。因为他们可能就觉得堆 data 就行了嘛，我们为什么要冒险来做架构创新这件事啊？那我觉得做架构创新它是一个风险与机遇并存的。",
+   "timestamp": 8932,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就比方说 MLA 的成功，还有可以肉眼可以预见到的这个 latent attention 的成功，因为他们这边在 Paper 面也看到了，但甚至可能比 Full Attention 更好。",
+   "timestamp": 8960,
+   "speaker": "主讲"
+  },
+  {
+   "text": "所以我觉得就是大家在 Test time scaling 走完之后可能会花更多的精力来研究这个架构了。因为你堆不了 data 了，那可能就想来。",
+   "timestamp": 8976,
+   "speaker": "主讲"
+  },
+  {
+   "text": "提升架构来提高整体的 performance 了。后面我这边分享应该是没有什么内容了，我们也分享了 160 分钟了。我最后问几个小问题。你看现在发论文变成了各个大模型公司竞争的新维度，你觉得这是什么原因呢？我觉得是天下苦闭源公司久矣。如果你开源发 paper 的话，你能给你这个公司带来更大的技术影响力。",
+   "timestamp": 8990,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后可能也会，说实在的话，就是给公司的股价带来一些支持。我们可以看到最近阿里就长得很疯嘛，就因为千问这一系列模型它的开源就做得非常非常好，让投资者有信心，对吗？",
+   "timestamp": 9029,
+   "speaker": "主讲"
+  },
+  {
+   "text": "先要展示技术秀肌肉。对的，然后就是对于后来者、追赶者来说，开源肯定是一种最好的方式的。因为你是追赶者嘛，所以你闭源的话，你是没有那种技术领先的那种带来优势的，反而你会因为闭源会受到一些或者会带来一些不利的因素。所以我觉得追赶者他们经常选择的那种方式都是开源嘛，因为就像 Meta 一样，他们那个 Llama 他们就选择开源。",
+   "timestamp": 9047,
+   "speaker": "主讲"
+  },
+  {
+   "text": "我们现在讲了 DeepSeek、Kimi、MiniMax 这三篇工作嘛，你相对来说最喜欢谁的工作？给他们三个做一个排名吧。我觉得我可能排 NSA 第一吧，因为这确实是最近最令我眼前一亮的NSA 高效训练的一个手段。第二亮眼的话可能是 Kimi 吧。因为我是做线性注意力的，所以我对这个 hybrid model 他能 scale up，毫不意外，所以就只能无奈 MiniMax 排最后了，因为他这个东西它确实不太意外，我觉得就是 Hybrid 架构确实还是值得更多这种资源来",
+   "timestamp": 9087,
+   "speaker": "主讲"
+  },
+  {
+   "text": "因为它有效，我觉得还是有很大把握的。对 DeepSeek 四个工作里面或者 Kimi 的工作里面或者 MiniMax 工作里面，有没有你有没有所谓的 aha moment 在你心里？不太好说，但我确实被那个 NSA 它甚至比 Full Attention 要好这一点吸引住了。可能我最后也会做一些这种 NSA 方面的研究。Kimi 的报告里面是没有提供出它的架构改进比 Full Attention 更好的这种结论，对吧？",
+   "timestamp": 9131,
+   "speaker": "主讲"
+  },
+  {
+   "text": "像这个上面的话可能就是各有千秋吧。在这些 benchmark 上面我们可以看到就是没有一个很明确的对 Full Attention 的一个优势在里面嘛。但是根据 DeepSeek 报的那个 NSA 是全限压制的，就无论是预训练的那个Loss 还是下游的 evaluation，甚至在 reasoning 里面他也是更高效的、更好的，这个就让我非常的感觉很有意思。这个全限压制可能是今天整个我们讲的这个最亮眼的地方。对啊，因为它就是真的就是既要还要，它既要 efficiency 又要 performance，这个太厉害了。你觉得架构在接下来有什么优化的可能性和优化的方向？",
+   "timestamp": 9161,
+   "speaker": "主讲"
+  },
+  {
+   "text": "我觉得可能有很多方向吧，就是架构的话，比方说我觉得像 position coding 现在都是用 rope 吗？那我觉得这个 rope 是不是也可以动两刀啊？能不能换成一些比方说contextual position coding，或者说干脆就是拿一个 RNN。之前我们提到有些 hybrid 工作，他就干脆拿一个 RNN 来做 position coding。那这种是不是可以直接来 scale up 啊之类的？",
+   "timestamp": 9213,
+   "speaker": "主讲"
+  },
+  {
+   "text": "嗯 scale up啊之类的。然后嗯像注意力的话基本上就是只有 sparse和 linear attention两条路走。然后之前还有一个嗯比较火的东西叫做长卷积像那种比方说 Hyena 这些模型会用到。但是我也不知道这些模型好像后面就大家没怎么关心了。所以有可能长卷积也有可能卷土重来，who knows，就像 Mamba 和 Sparse Attention 卷土重来了一样。",
+   "timestamp": 9242,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就感觉研究它就是一阵一阵的，就是一个东西它研究它可能就是陷入一段时间的低谷，它又会卷土重来。对这个就像 AI 的研究嘛，就是大家都知道有几次低谷。今年春节以来 DeepSeek 不是很火吗？你觉得有没有改变比如说在美国的中国留学生对于国内大模型的一些看法呀？他会改变你们的职业走向吗？毕业之后的。",
+   "timestamp": 9276,
+   "speaker": "主讲"
+  },
+  {
+   "text": "人才都是会往那种人才密度高的地方走的嘛。像之前就是国内落后了太多嘛，那大家都愿意去比方说去硅谷的这些公司去学习更加先进的那套东西 model 嘛。然后如果国内这方面现在我觉得其实很容易人看出来，国内现在就是追赶，追赶甚至已经超越了这种技术，所以我觉得国内的吸引力对于海外留学生来说会。",
+   "timestamp": 9304,
+   "speaker": "主讲"
+  },
+  {
+   "text": "增加很多的。好啦，这期节目就是这样。如果你喜欢我的节目，欢迎前往小宇宙、苹果 podcast、腾讯新闻、喜马拉雅、QQ 音乐订阅张小珺商业访谈录。如果你有其他想邀请的嘉宾、想听的内容，或者你有任何想探讨的话题。",
+   "timestamp": 9332,
+   "speaker": "主讲"
+  },
+  {
+   "text": "都欢迎各位听众朋友们在评论区里留言。那我们下集再见，拜拜。",
+   "timestamp": 9357,
+   "speaker": "主讲"
+  }
+ ]
+}

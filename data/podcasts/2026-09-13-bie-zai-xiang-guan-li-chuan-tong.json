@@ -1,0 +1,1257 @@
+{
+ "slug": "2026-09-13-bie-zai-xiang-guan-li-chuan-tong",
+ "title": "别再像管理传统软件那样管理AI项目",
+ "displayTitle": "别再像管理传统软件那样管理AI项目",
+ "show": "播客精读",
+ "guest": "",
+ "date": "2026-09-13",
+ "category": "AI",
+ "summary": "这是一场关于「AI 路线图为什么不能照搬传统软件路线图」的演讲，主讲人是 Theory Adventures AI 负责人、前 Hex AI 负责人 Brian，对谈嘉宾是 Hamel。核心冲突是：传统路线图把功能交付时间当作可交易的账本，用于营销、招聘和资源分配，但 AI 开发本质是探索地图上不存在的新领域，你无法为尚未发现的东西制定路线图。Brian 用「学校 syllabus 提前写明要考拉格朗日乘子」来讽刺在没做任何实验和客户对话前就承诺 9 月 21 日发布新 AI 功能。",
+ "sourceUrl": "",
+ "sourceLabel": "",
+ "showId": "digester",
+ "showName": "播客精读 · Podcast Digester",
+ "host": "",
+ "publisher": "本地播客精读库",
+ "shelf": "AI 访谈与研究",
+ "showRaw": "播客精读",
+ "sections": [
+  {
+   "id": "summary-0",
+   "title": "核心摘要",
+   "kind": "summary",
+   "paragraphs": [
+    "这是一场关于「AI 路线图为什么不能照搬传统软件路线图」的演讲，主讲人是 Theory Adventures AI 负责人、前 Hex AI 负责人 Brian，对谈嘉宾是 Hamel。核心冲突是：传统路线图把功能交付时间当作可交易的账本，用于营销、招聘和资源分配，但 AI 开发本质是探索地图上不存在的新领域，你无法为尚未发现的东西制定路线图。Brian 用「学校 syllabus 提前写明要考拉格朗日乘子」来讽刺在没做任何实验和客户对话前就承诺 9 月 21 日发布新 AI 功能。"
+   ]
+  },
+  {
+   "id": "viewpoints-2",
+   "title": "核心观点",
+   "kind": "viewpoints",
+   "items": [
+    {
+     "text": "「这些想法进入我大脑才 9 秒钟，我们就准备承诺 9 月 21 日的发布日期了。」——Brian 讽刺管理层在没做一次实验、没和客户聊过之前就定死 AI 功能上线日。",
+     "detail": "一句话把「先定死线再创新」的荒谬感讲透，是整场演讲最容易被截图转发的金句。",
+     "timestamp": 556
+    },
+    {
+     "text": "路线图上的项目不是可互换的——它们价值不等价，甚至不能用传统意义上的价值来交换。但现实中人们把它当成账本，用来交易营销发布、规划招聘和人员配置。",
+     "detail": "点破了「路线图=工单列表」这个默认假设的漏洞，是理解后续所有论证的起点。",
+     "timestamp": 213
+    },
+    {
+     "text": "假设不是猜测，假设就是问题。实验始于问题：「我们能否通过行值找到自然语言转 SQL 的相关表？」「数据提取在 OCR 之前还是之后更好？」「RAG 结果该重排还是交错？」——这些问题本身就可以成为路线图的基础部分。",
+     "detail": "把「假设」从统计学黑话重新定义为「你真正好奇的问题」，是整场方法论的地基。",
+     "timestamp": 817
+    },
+    {
+     "text": "效应量估算的具体示例：查询中正确检索到正确表格的概率是 73%；目前正确提取 40% 的属性，认为可提升 10% 准确率；对话假阴性率 7%，认为可降低整整一个百分点；在 RAG 成功但相关文档未排首位时生成失败率高出 15%，认为重排序可在 60% 的情况下把正确文档排第一。",
+     "detail": "这是「实验前的实验」最可复用的模板——用现有指标和小微实验得出可操作的效应量，而不是拍脑袋。",
+     "timestamp": 1182
+    },
+    {
+     "text": "「人们真的会跟供应商开 7 次会议讨论他们的重排器有多好。」Hamel 补刀：「供应商当然没有任何激励想卖给你任何东西。」",
+     "detail": "用反讽点出「依赖销售客观性」的荒谬，是采购技术方案时最容易踩的坑。",
+     "timestamp": 936
+    },
+    {
+     "text": "好的评估不回答「我的 AI 能力是否有效」——那是幼儿园水平。好的评估展示你哪些假设是错误的。能力漏斗的最后一层才是「AI 是否完成了用户雇佣它做的工作」，在此之前必须一路战斗穿过许多层地狱。",
+     "detail": "重新定义了 evals 的目的：不是验证成功，而是证伪假设，这是评估驱动开发的核心哲学。",
+     "timestamp": 1631
+    },
+    {
+     "text": "端到端评估没有价值——「你什么都做不了」。应该始终单独评估系统的每个组件。如果只有时间为两个步骤或整个系统建评估，永远选那两个步骤。",
+     "detail": "直接挑战「先做端到端看整体」的常见做法，给出可行动的替代方案。",
+     "timestamp": 1960
+    },
+    {
+     "text": "自然语言转 SQL 的失败漏斗有 9 个可理解的步骤：是否检索到正确表、是否幻觉出表、是否选对表、是否编造列、是否正确创建筛选条件……漏斗中早期失败的数字权重更大，因为早期失败会阻断后续所有步骤。修复漏斗顶部的失败可能揭示底部的新失败。",
+     "detail": "给出了一个可直接套用到自己系统的失败漏斗模板，并解释了为什么「尽早修复漏水的桶」ROI 最高。",
+     "timestamp": 2444
+    },
+    {
+     "text": "Stitch Fix 的人在回路：真人造型师收到一堆服装推荐后挑选要寄给用户的衣服。如果造型师没能给用户任何想买的东西，那不是造型师的错，而是算法的错——造型师是最后一公里，真正要评估的是「给造型师的一切是否足够好」。",
+     "detail": "用一个具体公司案例讲清「人在回路」中评估对象应该是算法而非人，避免归因错误。",
+     "timestamp": 2711
+    },
+    {
+     "text": "即使 Agent 工作流像意大利面一样杂乱，也可以把它拉伸成线性路径。如果你找不到任何一条「从这里开始、到这里结束、中间走这些步骤」的路径，那可能意味着你根本不知道自己想实现什么。",
+     "detail": "给复杂 Agent 评估提供了一个可操作的简化启发式，同时把「路径找不到」变成目标不清的诊断信号。",
+     "timestamp": 2576
+    }
+   ]
+  },
+  {
+   "id": "chapters-4",
+   "title": "章节脉络",
+   "kind": "chapters",
+   "items": [
+    {
+     "text": "开场：AI 路线图为何需要探索者",
+     "detail": "00:00:00–00:03:17",
+     "timestamp": 0
+    },
+    {
+     "text": "传统产品路线图的局限与 AI 的冲突",
+     "detail": "00:03:17–00:06:41",
+     "timestamp": 197
+    },
+    {
+     "text": "AI 开发是探索未知领域",
+     "detail": "00:06:44–00:08:35",
+     "timestamp": 404
+    },
+    {
+     "text": "僵化路线图的危害与拉格朗日乘子笑话",
+     "detail": "00:08:35–00:11:05",
+     "timestamp": 515
+    },
+    {
+     "text": "路线图僵化是普遍现象",
+     "detail": "00:11:05–00:13:27",
+     "timestamp": 665
+    },
+    {
+     "text": "用实验和假设驱动路线图",
+     "detail": "00:13:29–00:16:47",
+     "timestamp": 809
+    },
+    {
+     "text": "为假设添加可量化指标",
+     "detail": "00:16:50–00:19:02",
+     "timestamp": 1010
+    },
+    {
+     "text": "估算效应量：从直觉到可操作",
+     "detail": "00:19:05–00:21:15",
+     "timestamp": 1145
+    },
+    {
+     "text": "ROI 与努力矩阵：优先级排序",
+     "detail": "00:21:15–00:22:44",
+     "timestamp": 1275
+    },
+    {
+     "text": "防御性姿态 vs 敏捷姿态",
+     "detail": "00:22:47–00:25:22",
+     "timestamp": 1367
+    },
+    {
+     "text": "评估驱动开发：能力漏斗",
+     "detail": "00:25:23–00:28:23",
+     "timestamp": 1523
+    },
+    {
+     "text": "自然语言转 SQL 的评估层次",
+     "detail": "00:28:26–00:32:26",
+     "timestamp": 1706
+    },
+    {
+     "text": "从组件评估开始，而非端到端",
+     "detail": "00:32:26–00:34:53",
+     "timestamp": 1946
+    },
+    {
+     "text": "分解系统组件以构建评估",
+     "detail": "00:34:57–00:37:38",
+     "timestamp": 2097
+    },
+    {
+     "text": "失败漏斗驱动实验与路线图",
+     "detail": "00:37:42–00:39:22",
+     "timestamp": 2262
+    },
+    {
+     "text": "分析评估结果：寻找数据故事",
+     "detail": "00:39:28–00:42:37",
+     "timestamp": 2368
+    },
+    {
+     "text": "处理复杂代理工作流的评估",
+     "detail": "00:42:37–00:44:45",
+     "timestamp": 2557
+    },
+    {
+     "text": "人在回路中的评估与标注",
+     "detail": "00:44:45–00:47:04",
+     "timestamp": 2685
+    },
+    {
+     "text": "失败漏斗命名与数据科学角色",
+     "detail": "00:47:04–00:50:04",
+     "timestamp": 2824
+    },
+    {
+     "text": "用转移矩阵比较实验效果",
+     "detail": "00:50:05–00:51:15",
+     "timestamp": 3005
+    },
+    {
+     "text": "多重比较与假设预先承诺",
+     "detail": "00:51:21–00:52:36",
+     "timestamp": 3081
+    },
+    {
+     "text": "如何从传统路线图过渡到评估驱动",
+     "detail": "00:52:36–00:55:22",
+     "timestamp": 3156
+    },
+    {
+     "text": "Data Council 宣传与结束语",
+     "detail": "00:55:23–00:56:12",
+     "timestamp": 3323
+    }
+   ]
+  },
+  {
+   "id": "quotes-3",
+   "title": "原话",
+   "kind": "quotes",
+   "items": [
+    {
+     "text": "but really, they are questions. What? Do you wonder? If you don't wonder anything. What are you hypothesizing about?",
+     "timestamp": 836,
+     "detail": "—— 主讲"
+    },
+    {
+     "text": "We currently extract 40% of the attributes correctly. We think that this could add 10% accuracy across our data set. We currently have a false negative rate at 7% for conversations. We think this could lower it by a whole percent.",
+     "timestamp": 1193,
+     "detail": "—— 主讲"
+    },
+    {
+     "text": "Versus 7 meetings with vendors about their reranker and how good it is. So. People actually do that. People are having 7 meetings with vendors about RAG technologies. That's the way they're going about it.",
+     "timestamp": 936,
+     "detail": "—— 主讲"
+    }
+   ]
+  },
+  {
+   "id": "takeaways-8",
+   "title": "关键收获",
+   "kind": "takeaways",
+   "items": [
+    {
+     "text": "演讲者背景：Theory Adventures AI 负责人，前 Hex AI 负责人"
+    },
+    {
+     "text": "评估的操作化是核心，尤其用于路线图规划与沟通"
+    },
+    {
+     "text": "现有讨论缺乏评估与规划、运营交叉点的研究"
+    },
+    {
+     "text": "演讲主题：AI 路线图需要探索者，突破传统产品工程流程"
+    },
+    {
+     "text": "内容涵盖：路线图失败、实验、评估驱动开发、评估分析"
+    },
+    {
+     "text": "传统路线图聚焦功能交付时间估算"
+    },
+    {
+     "text": "路线图常被当作可交易的账本或工单列表"
+    },
+    {
+     "text": "路线图项不可互换，价值不等同"
+    }
+   ]
+  }
+ ],
+ "transcript": [
+  {
+   "text": "So, I've been talking about Hamel for the past couple months, and I'm right. I work at Theory Adventures, in the head of AI. I previously was the head of AI at Hex, and before that, I was the head of data, with some biases, and so on and so forth, and other companies and logos and blah, blah, blah.",
+   "timestamp": 0,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Um, okay. So, I've been talking to Hamel for quite a while about evals. It's like all we talk about. Yeah. Yeah, one of the things that we really sort of like, agree on. I mean, besides the obvious, you should have them, they're valuable, you should dig into them and stuff like that.",
+   "timestamp": 21,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It's kind of like how to operationalize them. I, I sometimes worry that amidst the sort of, like, drum banging that, like, we need evals and evals are important, and evals are all you need, that we actually kind of lose some of the message on, like, what do you do with them?",
+   "timestamp": 45,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And like, kind of like, how do you, how do you do it? And one of the ways that you can operationalize evals from my perspective is in roadmapping and communication. In particular, in sort of like determining what, how, and sort of when you're going to build things.",
+   "timestamp": 65,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So, In talking to Hamel, especially over the past couple months, one topic that kept coming up is sort of like roadmaps. And I thought that was a worthwhile investment to spend some time talking about and how it intersects with evals.",
+   "timestamp": 85,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I did some deep research, uh, and I couldn't find anything that kind of talked about the intersection between like evals and planning, evals and sort of, like, you know, operations. And so that's what I want to talk about today.",
+   "timestamp": 104,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Now my talk is called Burner Roadmap, and why AI needs Explorers. And the reason for that is because I want to try to push you outside of the traditional product engineering, operations flow. I think roadmapping and traditional product development has a lot of really effective mechanisms and frameworks.",
+   "timestamp": 123,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But today I'm gonna try to communicate why some of those are a little bit tricky for AI. So, we'll get started. I want to talk about why product roadmap fail?",
+   "timestamp": 152,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I want to talk about experimentation. We're gonna talk about evals driven development. And finally, we're gonna talk about how to analyze evals. I think all of these should feel pretty natural. And, you know, see, we'll see which ones make sense to you initially and which ones you feel uncomfortable with.",
+   "timestamp": 167,
+   "speaker": "主讲"
+  },
+  {
+   "text": "As I mentioned earlier, you should feel encouraged to shit post in the chat. I'm really interested to see your reactions and hear what you think. So, let's talk about my product right now, fail. Traditional software roadmapping is really focused on time estimates for when specific features are ready and in users' hands.",
+   "timestamp": 189,
+   "speaker": "主讲"
+  },
+  {
+   "text": "This is great. It's really valuable. Um, Sometimes, you'll hear things like the roadmap is like a, like a ledger. It's something that you can kind of transact against. It's something that you think of as sort of like a list of tickets that you can kind of bank on.",
+   "timestamp": 211,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And roadmaps actually aren't fungible. And items on roadmaps aren't fungible. And just as a reminder, uh, this means that they're not all equivalent, and they're not equivalent in value, and they're not even really sort of like, You can't really exchange them for value in that more traditional sense. What's the way that people tend to do this?",
+   "timestamp": 229,
+   "speaker": "主讲"
+  },
+  {
+   "text": "They often think of this as a sort of like, we're going to use this roadmap to sort of transact when we can do a marketing launch. We're gonna use this roadmap to plan some other releases. We're gonna use this roadmap to Manage sort of hiring and staffing.",
+   "timestamp": 255,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And I think that is really great. It's really effective. It's really powerful. It's really important. Um, However, it does sort of run into some big challenges in AI. And so like, before I move on, I just want you to pause for a 2nd.",
+   "timestamp": 275,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And I want you to think about roadmaps done well. You're gonna ship your new features. You're gonna talk about which engineer is in which swim lane. And how many, you know, sort of tickets we're assigning to each engineer, this sprint.",
+   "timestamp": 294,
+   "speaker": "主讲"
+  },
+  {
+   "text": "We're gonna use that information. Because we're gonna check in at least twice a week to make sure we're on track. If we're not on track after a sprint or two. We're gonna take a step back and reassess and sort of ask the question.",
+   "timestamp": 318,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Should we cut scope? Are there things that we should abandon? Maybe we were overly ambitious. Maybe we weren't ambitious enough. And importantly, we've got some marketing dollars that we're gonna go to waste if we aren't careful.",
+   "timestamp": 339,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And so you can, you know, you can think, you can put yourself in these situations. Maybe you've been in these situations many, many times. I know I have. Um, and I think you can probably agree that like there's value in that.",
+   "timestamp": 360,
+   "speaker": "主讲"
+  },
+  {
+   "text": "There's a lot of power in that. But I think, There's some nature. Because when you're doing AI, And I'm going to use the term doing AI. Your goal is to discover new territory. Why would you expect the routes on your map",
+   "timestamp": 372,
+   "speaker": "主讲"
+  },
+  {
+   "text": "To get you there? Remember, we're living in the age of intelligence. This is, this is all new. If you're building yet another, then maybe this is fine. If you are simply implementing the Graph RAG paper, cool.",
+   "timestamp": 399,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Then, you know, maybe you could put some, some road map around. If you are sort of very aligned, that's sort of like, uh, the agentic flow that you read about is going to map to your problem pretty directly, and you're gonna, you know, set this up as a very simple react agent, and you kind of just need to fill in the prompts, then actually you're probably fine.",
+   "timestamp": 422,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You could probably roadmap that normally. But I have a hunch. That a lot of you are trying to do things that are new. And you are trying to do things that are not on the map. I know I have been. Now don't get me wrong.",
+   "timestamp": 450,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I've been doing my fair share of good old-fashioned product engineering. With some sparkling API calls under the hood. And that's great. Like that's valuable and that's really amazing. But I do want to point out that some of the most exciting work that I've done lately, and some of my colleagues and peers and friends have done lately, have been pretty damn far off the map.",
+   "timestamp": 471,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So. And by the sparkling API calls, you're talking about the little sparkly icon, right?",
+   "timestamp": 502,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Oh, exactly. Yeah, exactly. Exactly. If you don't have that, that's something. So roadmaps are just very rigid. Almost intentionally so. They're rigid to kind of incentivize engineers and sort of benchmark engineers.",
+   "timestamp": 510,
+   "speaker": "主讲"
+  },
+  {
+   "text": "They're rigid to keep people aligned and in lockstep. If you've ever heard sort of like, I want to make sure this team is delivering. Like, What does that mean, like delivering?",
+   "timestamp": 526,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It'd be like kind of like delivering on like a cadence that everyone's really excited about so that they can build other things around it, build structure around it. And so here you go. Here is your red.",
+   "timestamp": 541,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You're gonna deliver this amazing novel AI feature. It's due on September 21st. And the reason is because I want us to commit to this launch deadline for these new features that I just came up with. It's been 9 seconds since they came into my brain and we are ready to commit.",
+   "timestamp": 553,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Maybe you've had the experience of being told when they're gonna launch, before you've had a single experiment or a customer conversation. And it reminds me of going to school. It reminds me of seeing that we're doing Lagrange multipliers on test 3.",
+   "timestamp": 571,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It's in the syllabus. I don't know what Lagrange multipliers are, but I guess I'll be learning that this quarter. Who in Chat knows what Lagrange multipliers are?",
+   "timestamp": 591,
+   "speaker": "主讲"
+  },
+  {
+   "text": "This is this is your bonus quiz. Let's see who can win, who can win points for knowing the Lagrange multipliers. And yes, you can win points in this lecture. Nobody?",
+   "timestamp": 603,
+   "speaker": "主讲"
+  },
+  {
+   "text": "This feels like a real situation, Brian. It's very. I don't know, it just feels real. Yeah, yeah. You know, it's that's when you speak from the heart, as they say. Chris, you have a math piece. You don't remember the Lagrange multipliers?",
+   "timestamp": 622,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Come on, come on. If you've ever taken a qual, you know what it is? Okay, okay. And we use AI? No. Not open book. What if I told you that Lagrange multipliers are very similar to gradient descent. Get it?",
+   "timestamp": 639,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It's a joke. Um, So you may say, right now you're feeling, no, no, no, these are just bad product roadmaps. This is not what great product managers think like. You may say, are the great product managers in the room with you right now.",
+   "timestamp": 662,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Um, I'm very fortunate. I actually do live with a great product manager, so I do get to say that they do exist with confidence. But despite that, and despite your rejoinder, that I'm fixated on bad product roadmaps.",
+   "timestamp": 681,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I actually think this is more common, this way of thinking, and this approach is more common than you think. There's a popular O'Reilly book on how to product manage. You may know it. Called Product Management in Practice.",
+   "timestamp": 700,
+   "speaker": "主讲"
+  },
+  {
+   "text": "What does it have to say? You will likely have more success trying to make those Gantt charts better. Then you will trying to convince people to abandon them. And this is a really, This is a really popular and honestly, kind of beloved book on product.",
+   "timestamp": 718,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And so, it's a pretty endemic perspective. I would say, that like these product road maps that are strict and rigid and hard, that they're very important. And it is definitely difficult to pry them out of people's hands,",
+   "timestamp": 740,
+   "speaker": "主讲"
+  },
+  {
+   "text": "no matter how many engineers push back on them. I'm not sure I've experienced that, Lewis. My experience is that in product-led orgs, um, sort of the roadmap is still quite rigid, but, you know, I think in theory, I kind of agree with you and in practice, maybe not as true as I'd like.",
+   "timestamp": 761,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And again, the problem is you can't roadmap what hasn't yet been discovered. That is the point. And so if you believe that we're doing normal things, if you believe that we are sort of going off into the, like the proverbial, like, horizon, then you should be anxious.",
+   "timestamp": 788,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So what do we do? We experiment. And experiments start with a question. Great experiments are driven by hypotheses, and hypotheses are questions. Hypotheses you might have convinced yourself are guesses,",
+   "timestamp": 809,
+   "speaker": "主讲"
+  },
+  {
+   "text": "but really, they are questions. What? Do you wonder? If you don't wonder anything. What are you hypothesizing about?",
+   "timestamp": 836,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So. Let's do some examples. Can we find relevant tables for natural language to SQL?",
+   "timestamp": 853,
+   "speaker": "主讲"
+  },
+  {
+   "text": "By the row values inside them? Compare that to Feature: build keyword index of row values. Okay. I could go build a keyword index, robots. But really, at the heart of this is, I want to know. The answer to, can I find the relevant tables?",
+   "timestamp": 864,
+   "speaker": "主讲"
+  },
+  {
+   "text": "With this kind of search? Does data extraction work better before OCR transcription?",
+   "timestamp": 892,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Or after? You want to get some structured data out of your PDF? Meat. Well, that's simply infra: new transcription node and extraction pipeline. Huh. Okay. Okay. Does important. Oh, sorry. Not for some reason they're bound.",
+   "timestamp": 900,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Does important judge work better on summaries? That's that epic summarize conversations. And finally, should we rerank or interleave our RAG results?",
+   "timestamp": 924,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Versus 7 meetings with vendors about their reranker and how good it is. So. People actually do that. People are having 7 meetings with vendors about RAG technologies. That's the way they're going about it.",
+   "timestamp": 936,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I know. I know. Hamel, can you, just out of curiosity, Hamel, would there be any incentivized reason why vendors would potentially want to tell you a particular approach to solving your recommendation problem?",
+   "timestamp": 955,
+   "speaker": "主讲"
+  },
+  {
+   "text": "No, no, because they're, you know, their charities, and they don't have any incentives to sell you anything. So, of course, like, yeah, I can't figure out why. That's good. That's good. Yeah, I would never, I would never want to rely on the objectivity of the sales.",
+   "timestamp": 974,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Um. So all of these are questions. All these can be foundational pieces. in your road map. So I have a question about this. Is this sort of directives that you have to reframe as questions, or does it deeper than that?",
+   "timestamp": 995,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I think it's the other way. I almost think it's, you have to ask questions. You have to have genuine curiosity. You can't be too obsessed with like, make AI done. Finish AI feature. You have to ask yourself, what are you actually curious about?",
+   "timestamp": 1019,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Sued in the chat says define better. Suits onto the next page already. Because the next page is, actually, we can do this even better. Just providing the questions is not enough. And it will open you up to the most obvious objection.",
+   "timestamp": 1037,
+   "speaker": "主讲"
+  },
+  {
+   "text": "How will we know if it's working? And so next, you also have to add your metrics. What is our table recall?",
+   "timestamp": 1054,
+   "speaker": "主讲"
+  },
+  {
+   "text": "For those of you that haven't spent time with this, recall means the percentage of queries where relevant results are included in retrieval. How do the accuracies change for each extracted attribute?",
+   "timestamp": 1066,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Accuracy usually means the percentage of the time that the correct value or an equivalent value is in, is, yeah, is in that keyword. Is the binary accuracy on this classification task higher?",
+   "timestamp": 1083,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Asking a yes or no question is the gold standard. And finally, does the rank of the necessary resource have a non-trivial effect on the generation?",
+   "timestamp": 1102,
+   "speaker": "主讲"
+  },
+  {
+   "text": "RAG systems return results in order? Does that matter? And so you see, we started out with some questions. But the questions are sort of like an aperitif. This is where you're starting to get to like the main course.",
+   "timestamp": 1115,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You're asking, what is the sort of explanatory power of those questions?",
+   "timestamp": 1132,
+   "speaker": "主讲"
+  },
+  {
+   "text": "How do you turn those questions into something operational? But actually, we're still not done. Because you need to estimate those metrics. And this is the thing that we're all very afraid of. Now you start talking to data scientists, and every data scientist is like squirming in their chair.",
+   "timestamp": 1138,
+   "speaker": "主讲"
+  },
+  {
+   "text": "No, please don't ask me the effect size. I don't I don't know. Do we have a baseline?",
+   "timestamp": 1165,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Do we have any other experiments that we ran? I don't know. And that's fine. It's really freaking hard. But you gotta try. Sorry. We correctly retrieve the right table 73% of the time on queries. We think this approach can have a single digit percent improvement.",
+   "timestamp": 1171,
+   "speaker": "主讲"
+  },
+  {
+   "text": "We currently extract 40% of the attributes correctly. We think that this could add 10% accuracy across our data set. We currently have a false negative rate at 7% for conversations. We think this could lower it by a whole percent.",
+   "timestamp": 1193,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Where RAG succeeded, generations fail 15% higher when the relevant doc is central in the retrieval. We think reranking can put them 1st 60% of the time. And so now you're starting to have things that feel a lot more actionable.",
+   "timestamp": 1214,
+   "speaker": "主讲"
+  },
+  {
+   "text": "These are not like just random guesses. These are, you can get these intuitions by doing some data analysis. The 60% of the time, it's not just, oh, I feel like, no, you can do some small experiments to get that into it.",
+   "timestamp": 1236,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Exactly. Exactly. And these are like pre-experiment experiments. These are before you go and really do the experiment in full. You have some small, like kind of like micro experiment to test. Okay, here are the cases where it's failing 15% of the time.",
+   "timestamp": 1250,
+   "speaker": "主讲"
+  },
+  {
+   "text": "How many times does it put the right thing at the top? So these are, these are sort of like free work. Before you commit to this work. You know, keep in mind. One powerful thing is this matrix that people like to draw.",
+   "timestamp": 1266,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Where they're sort of like, ROI. An effort. And when you have ROI versus effort. You need to be able to put the points on here. So you do need to be able to say how difficult is to try this new table method, how difficult is it to try this different sort of like structure for the pipeline?",
+   "timestamp": 1280,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And that's going to give you this Y axis here. But this other axis, this ROI axis, you need that too. And these are giving you that axis. This allows you to put points. On this plot. And then answer the question.",
+   "timestamp": 1313,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Well, if this is really high ROI, but super high effort, maybe not right now. But look at this. This thing's huge ROI and not very much effort. Get to work. And so this can really help you with your prioritization.",
+   "timestamp": 1331,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And if there's one thing that PMs do love, it's having really honest conversations about priorities. Having the technical team come back and say, this is how we think prioritization should happen, and here's why.",
+   "timestamp": 1349,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Okay. So, Rohit's asking a question about, okay, saying, does having a pipeline of data or a certain table constructed to have rework, populate help, or is it just posturing?",
+   "timestamp": 1367,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I think it was asking is, way of interpreting this is, do you need to have it eval harness in place or eval system in place?",
+   "timestamp": 1378,
+   "speaker": "主讲"
+  },
+  {
+   "text": "like when do you when do you do that? Like how important? Yeah. I'm gonna talk a little bit about analyzing and setting that up, but I don't think there's 2 ways I can interpret the word posturing. One way of saying the word posturing is defensive.",
+   "timestamp": 1390,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I'm in a defensive posture. I want to do things so that when people criticize me, they're the wrong one. Another way is to sort of posture for, I would say, like, agility. And so if things change, you're rapidly able to shift your weight to where it needs to be.",
+   "timestamp": 1404,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Those are both types of posturing. The defensive posturing, unfortunately, we do need to do that sometimes in the workplace. It's a bummer. But I'm not gonna bullshit you and say like, no, you should always be, like, everyone's always has best intentions.",
+   "timestamp": 1425,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Unfortunately, people have different priorities, like internal motivations and internal goals. And so I can't tell you that you never need a defensive posture, but a lot of this, from my perspective, It enables you to have an agile posture, where you can rapidly pivot and feel confident in those changes.",
+   "timestamp": 1441,
+   "speaker": "主讲"
+  },
+  {
+   "text": "One of the things that's really, really popular and experiment driven roadmapping and things like traditional, I would say like R&D is that like plans change. And you are pretty okay with that, and you should be pretty okay with that.",
+   "timestamp": 1461,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It is stressful. I'm not gonna should talk or bullshit you and say, it'll let the plans change every day. No big deal. It's super annoying. But the one thing that I can say that makes it feel less annoying is having stuff like this.",
+   "timestamp": 1478,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Having lots of experiments, populating your experiment database with lots and lots of questions. And ways that you can measure those questions, sorry, questions and ways that you can measure those questions.",
+   "timestamp": 1493,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And then also, how much effect do you think they're gonna have? So, in my opinion, that can help you feel more agile. Okay. Great. I assume you know how to productionize this all, and that's that's that's enough, right?",
+   "timestamp": 1510,
+   "speaker": "主讲"
+  },
+  {
+   "text": "We're good? Howl? Any any comments, considerations? I have a strong feeling this is not the last line. Oh, why, why?",
+   "timestamp": 1532,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Why do you say that? I don't know. Don't know. I feel like you're kind of a you kind of have this humor about you. That is, uh, that's funny. Hmm, interesting. Is there anything that maybe I didn't talk about?",
+   "timestamp": 1542,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I don't know, it feels absent. Yeah, how do you set yourself up for success in doing this question, asking, answering exercise?",
+   "timestamp": 1553,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Hmm, interesting, interesting. Yeah. Okay, okay. All right. So, yeah. Sadly, we've got some more work to do. It's great that we have questions, and it's great that we've got those metrics, and it's really nice that we would like to say how big ROI they have.",
+   "timestamp": 1568,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Um, But Hamel kind of already exposed me a little here. How the fuck am I gonna estimate the effect size if I don't have any emails?",
+   "timestamp": 1591,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Sheet. All right. Let's get into it. We need to be doing evals driven development. Now, I don't necessarily love this terminology. I think there's some some hobgoblins in this, but it's it's good for him.",
+   "timestamp": 1602,
+   "speaker": "主讲"
+  },
+  {
+   "text": "That's good for now. So, before we go any further, I want to talk philosophy: what do great evals do? Trend on Twitter. Um, but besides that, besides that, great evals, Do not answer the question, does my AI capability work?",
+   "timestamp": 1621,
+   "speaker": "主讲"
+  },
+  {
+   "text": "That's like kid shit. That's kindergarten. Okay? Create evals, show you which of your assumptions are false. I want you to think about the capability funnel. When you are trying to build a successful AI capability, something that is at the application layer that is feeding users, you need to overcome a series of steps, or assumptions, however you might call it. And the final stage, the very last one is, did the AI succeed, in the job, the user hired it to do?",
+   "timestamp": 1641,
+   "speaker": "主讲"
+  },
+  {
+   "text": "The job to be done. That is the very last stage, though. That is at the bottom. Before that, we have several stages that we have to work through. We have to fight our way through many levels of hell. And that is what I call the capability funnel.",
+   "timestamp": 1684,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Let me give you an explicit example. I would simply build a natural language to SQL bot. Okay, me. I think the 1st day that LangChain came out, it had a natural language to SQL capability, bolted onto it.",
+   "timestamp": 1706,
+   "speaker": "主讲"
+  },
+  {
+   "text": "This is about the most obvious thing that everyone wants to build. So how do you measure it?",
+   "timestamp": 1724,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Well, you could measure: I typed in question, I got back 7, answer 9. You could do that. But what do you do with that?",
+   "timestamp": 1729,
+   "speaker": "主讲"
+  },
+  {
+   "text": "What do you do with that information? It gives you nowhere to go. It gives you nowhere to look. It doesn't edify you at all, other than it failed on this task. But here are some questions. And it generates syntactically valid queries.",
+   "timestamp": 1742,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Can it generate queries that execute without errors? Can it execute, can it generate queries that return relevant results?",
+   "timestamp": 1765,
+   "speaker": "主讲"
+  },
+  {
+   "text": "What about results that match the user's intent? What about ones that solve the problem?",
+   "timestamp": 1775,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So if I ask you, what is our ARR? Well, if it returns SQL that's syntactically valid, meet. But does it actually err when you run that query?",
+   "timestamp": 1786,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Maybe the join doesn't work. Okay, cool. The join does work. Are the results relevant?",
+   "timestamp": 1801,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Maybe it returns the ARR for all the individual contracts. Or maybe they're from last year. So the results may be irrelevant. Or not my intent. But most importantly, what is the problem this is solving?",
+   "timestamp": 1810,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Because if I ask you, what is our ARR? And you come back to me and you work at a hot new AI startup, and so clearly the ARR is $100,000,000 over the past week. And so you come back and you say it's $100 million.",
+   "timestamp": 1832,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Well, that's great. I'm really happy that you answered the question, right?",
+   "timestamp": 1847,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But does that solve my problem? Why did I ask the question? What is our ARR?",
+   "timestamp": 1853,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It's very unlikely that I just want to know. $100 million. I probably want to know it over time. I probably want to know it broken down by segment. I probably want to know it in a way that I can actually make use of it.",
+   "timestamp": 1859,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Users often fail to provide the problem they're trying to solve. One of the most amazing things about OpenAI's deep research products is it fires back almost immediately, giving more information. Here are some things I think you failed to specify.",
+   "timestamp": 1874,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Now, I'm not gonna lie to you. Sometimes it's like, I think you failed to specify these, and I'm like, I don't want to specify, leave me alone. Just answer my damn question, but I'd say 9 out of 10 times, I love those follow-ups.",
+   "timestamp": 1892,
+   "speaker": "主讲"
+  },
+  {
+   "text": "They're super valuable and interesting, and I'm almost immediately like, oh, actually, that's a great point. Shit. I didn't even think about that. I recently asked this question that was mostly about industry movement and stuff like that, and it comes back, it's like a particular industry and it grows over time and it comes back and it's like,",
+   "timestamp": 1905,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Do you care about the cultural implications? I'm like, yeah, I do now. So you can really get a lot of power out of trying to solve the user's problem beyond what they specify, what they communicate. So.",
+   "timestamp": 1921,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Sometimes, you know, even that's not enough, but, you know, this is mostly pretty. This is mostly pretty. Way. Where do you start the evals?",
+   "timestamp": 1938,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You're building an agent system with all kinds of different pieces for which evals should probably be created, routing RAG, et cetera. So you start with evals for the specific bits or do you start with evals for the final results?",
+   "timestamp": 1948,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Well, Where's the value? There's no value in the final result evals. You can't do shit. What am I gonna do with it?",
+   "timestamp": 1958,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Like these ones work and these ones don't. Okay, moving on. Like, you don't know, you have no chance. You gotta start with the pieces. You should always be assessing every component of your system individually.",
+   "timestamp": 1971,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And then when you ensemble them together, which is a fancy word for putting them in the same bucket. When you put them in order is where things start to unravel, where you start to see this picture emerge of where things are broken.",
+   "timestamp": 1982,
+   "speaker": "主讲"
+  },
+  {
+   "text": "If you told me, Brian, I only have time to build evals for 2 of my steps or the whole system. I'll take the 2 steps every. I always, always, always want to know things that I can action on, and I can take some sort of next steps towards.",
+   "timestamp": 1995,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Yeah, I take an interesting approach to that. I always do an end to end to get a sense of where to zone in and then I zone in. Interesting. It's a little bit of a, Yeah, it's maybe it's like advanced.",
+   "timestamp": 2018,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I don't know. Oh, Sudara is drawing on my screen. Okay. Well, let's see. Lewis asks. Do, do, do, do, do, do, do. Yeah, I think. I mean, Lewis, I won't. I won't claim that it's easy to get people on board, but I think there is a—I guess the question is this.",
+   "timestamp": 2034,
+   "speaker": "主讲"
+  },
+  {
+   "text": "What are you trying to sell them? Are you trying to sell them the product that's going to work?",
+   "timestamp": 2072,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Because that's a lot of risk. You're taking on a really intense risk profile there. I'd rather try to sell them. We are going to make progress on improving the parts that are most impactful. And you're gonna see how I do that in a second.",
+   "timestamp": 2078,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Duh, duh, duh, duh, dum, Ben. Skill issue. You gotta try harder. You gotta think about how to break it down into individual pieces. Unless you are literally taking the user's query. putting a system prompt on top of it,",
+   "timestamp": 2097,
+   "speaker": "主讲"
+  },
+  {
+   "text": "and sending it to the model, there is decomposition to be had. Are you routing to different kinds of prompts?",
+   "timestamp": 2119,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Are you using any tools? What kind of context are you providing? Where does the context come from?",
+   "timestamp": 2128,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Is the context dynamic? Are there any other agents that look at the context?",
+   "timestamp": 2134,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Is there a RAG system? Is there a reranking step? Is there a gen- is there an agent that looks at the RAG results and maybe does a reaction?",
+   "timestamp": 2139,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Is there a follow-up? Do you have a reflection after you show the user something?",
+   "timestamp": 2150,
+   "speaker": "主讲"
+  },
+  {
+   "text": "These all sound like components to me. Yeah, I mean, one way you can, one way you can zone in on components is with error analysis. Um, like, you know, if you're doing error analysis and when you do data analysis of the errors, you can often see patterns and that will help you identify like, hey, XYZ component is broken.",
+   "timestamp": 2154,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Let's write an email for that. So that's what I was talking about before, is, okay, a lot of times I'll do the look at the big picture and then I'll zone in. And that's through error analysis. We are definitely gonna talk about error analysis here in a minute.",
+   "timestamp": 2175,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It's important to notice that these steps are dependent and that failing one fails all the ones downstream. This is why I care so much about this funnel perspective, because someone says, if you're doing PDF parsing, can you get away with just one email, well, I don't know, maybe, what kind of PDF parsing are you doing?",
+   "timestamp": 2189,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I'm doing PDF parsing for one of my side projects. I like take a photo of a piece of paper and I like need to extract certain things and add certain tags and sort of like, you know, uh, I would say like classify it and also create an event.",
+   "timestamp": 2210,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Hmm. I have one PDF. That PDF has text on it. So the 1st eval is like, does the text that I extract reflect the text in the PDF?",
+   "timestamp": 2224,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Okay. Well, what about like where? On the 1st page, on the last page? All the pages?",
+   "timestamp": 2235,
+   "speaker": "主讲"
+  },
+  {
+   "text": "What about the tables? What about the images? What does it do in the captions?",
+   "timestamp": 2243,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And that's just on the extraction. What about the events that I want to create automatically?",
+   "timestamp": 2251,
+   "speaker": "主讲"
+  },
+  {
+   "text": "What about the tags? So, how do we tie this back to our experiments? Because your funnel of failures is going to point to more questions. And those questions suggest your hypotheses, and those hypotheses are what creates the experiment.",
+   "timestamp": 2256,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And so, this failure funnel, is actually sort of the breeding pool for your experiments, looking at your funnel. is where you get inspiration on what populates that roadmap. People say things like, you should be measured by the number of experiments that you run.",
+   "timestamp": 2280,
+   "speaker": "主讲"
+  },
+  {
+   "text": "That's cool. Are they good experiments? Are they grounded in anything?",
+   "timestamp": 2304,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Are the things you read on Twitter? I don't know. But this is how you can ground them. This is how you can be confident with those ROI estimates. The granularity of this evaluation means that these are lower variance metrics.",
+   "timestamp": 2308,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And thus you have higher confidence in the value. If you come to me and say, \"I have 50 experiments, Brian.\" That's cool. But I wanna know: Are they the right experiments?",
+   "timestamp": 2327,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Are they relevant experiments? And I don't know how else to engage that, other than trying to estimate their effect size. And I don't know how to estimate their effect size without measurements. I don't know how to measure without actual realistic impact analysis.",
+   "timestamp": 2343,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And that brings us to analyzing. And this is data science. When you're analyzing eval results, you should be hunting down data stories. Just because the number is improving is not enough information. The failure funnel.",
+   "timestamp": 2368,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Gives you direction. But now, now we get to say the line. So everybody say it with me. What do you do with your failure funnel?",
+   "timestamp": 2392,
+   "speaker": "主讲"
+  },
+  {
+   "text": "What do you do with the results of your evals? Put it in the chat. I know you know the line. That knows it. Everybody should know at this point. Tammy knows it. This is where we have to look at. Let's take an",
+   "timestamp": 2402,
+   "speaker": "主讲"
+  },
+  {
+   "text": "This is a failure funnel. Now. I have 9 steps. This is. Simple to nuanced, but everyone can understand every single one of these steps. Did we retrieve the right table?",
+   "timestamp": 2437,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Did we hallucinate any tables? Did we pick the right tables once we got them?",
+   "timestamp": 2463,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Did we make up columns? Do we create the filters correctly? People talk a lot about natural language and SQL. But are they looking at where their natural language to SQL pipeline fails?",
+   "timestamp": 2467,
+   "speaker": "主讲"
+  },
+  {
+   "text": "All these red bars. Our value. I get excited when I see these red bars. Now for those of you that haven't spent a lot of time looking at funnels, I do want to remind you, numbers here are worth more. The numbers over here.",
+   "timestamp": 2484,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Because if they fail early. They have no chance of moving on. So this 41 here is actually quite significant. That's failing pretty early on. There's a lot of steps to fill us to get through. There's this concept of uncovering new failures when you fix failures.",
+   "timestamp": 2507,
+   "speaker": "主讲"
+  },
+  {
+   "text": "At the top of your funnel. You may discover more failures at the bottom of your funnel. So when you're thinking about ROI, think about these as having big magnitude effect, and these as having smaller magnitude effect, okay?",
+   "timestamp": 2531,
+   "speaker": "主讲"
+  },
+  {
+   "text": "That's just sort of a little nuance of evaluating funnels. Yes, fixing the leaky bucket early on can have outsized impacts. What if you have just someone's gonna ask this question, so I might as well ask it.",
+   "timestamp": 2547,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Um, what if you have like agentic workflows where all the steps are like, so variable and all over the place that isn't like, doesn't feel linear anymore?",
+   "timestamp": 2563,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It's like just the spaghetti of steps. Yeah, it's totally okay to ask the questions, sort of like, there are multiple paths, 1st of all. And 2nd of all, like, it's okay to take something that, like, feels not, let's say, does it look like a DAG?",
+   "timestamp": 2573,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It's okay to say take something that doesn't look like a DAG and stretch it out. Make it linear. Take out paths and say, these are the paths that I want to walk down. The point is, if you can't find any paths where you feel like, start here and end here and take these steps in between.",
+   "timestamp": 2591,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It's like not clear to me that you actually know what you're trying to achieve. I know what I'm trying to achieve. I'm trying to answer like a damn question for the user. And so I need to get there. I need to get there through the series of steps.",
+   "timestamp": 2609,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You can see here, a couple of these steps are related to RAG. A couple of these steps here related to like structured output, a couple of these steps here related to sort of like query understanding. There's sort of the standard ingredients.",
+   "timestamp": 2626,
+   "speaker": "主讲"
+  },
+  {
+   "text": "We just have to ask yourself, what depends on what? There are cases where things aren't completely dependent. It's technically a poset, if you want to be very fancy, but you can always get close enough to a linear ordering and move on with your life.",
+   "timestamp": 2637,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It's really interesting to see this in error analysis. I have a heuristic to help simplify things. People get paralyzed sometimes in error analysis. They're like, what error, where do I look?",
+   "timestamp": 2654,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And I say, look, just take note of the most upstream error and just write that and just move on. Exactly. So this is very cool. It's like some parallel confirmation. I've never seen it. By the way, I've not seen this presentation before.",
+   "timestamp": 2665,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I'm getting this fresh just like everyone else. So I'm just as entertained. Yeah. How do you take into account human in the loop for when we might not have all the data?",
+   "timestamp": 2679,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Well, it depends what you mean. If you mean human in the loop, as in the thing that you're trying to do for the user, the job to be done is to provide them with recommendations and they're going to take the final answer.",
+   "timestamp": 2690,
+   "speaker": "主讲"
+  },
+  {
+   "text": "There is sort of, did you provide the right information to the user to be able to actually like succeed?",
+   "timestamp": 2705,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I'll give you an example from Stitch Fix. Stitch Fix was very human in the loop. We had humans that were given a bunch of recommendations for clothes, and then they would pick the clothes to send to the user.",
+   "timestamp": 2711,
+   "speaker": "主讲"
+  },
+  {
+   "text": "The human was the person doing that final step. If we didn't give them good enough recommendations to send to the user, then they had no chance of success. And so we needed to evaluate whether the candidates were good enough.",
+   "timestamp": 2720,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Ultimately, if the stylist — that's what the human was called in that case — if the stylist failed to give them anything that they wanted to buy, it wasn't on the stylist, it was on the algorithm. The stylist is kind of that last mile, but really you want to be evaluating: is everything I give to the stylist good enough?",
+   "timestamp": 2736,
+   "speaker": "主讲"
+  },
+  {
+   "text": "If you mean instead, human in the loop to sort of do evaluation. That's fine, but you need to start building towards a reproducible process, building up a labeled set of data where you can build your funnel.",
+   "timestamp": 2758,
+   "speaker": "主讲"
+  },
+  {
+   "text": "What I can tell you is this was human labeled. This funnel that you're looking at required humans. To write the answer to the question. And in us, as engineers, to back propagate all the way through and say, okay, at this step, this is what must have been there.",
+   "timestamp": 2774,
+   "speaker": "主讲"
+  },
+  {
+   "text": "At this step, this is what was required. Remember, the funnel is assumptions. We assume that the table, that is correct, is included when we send it to the model. If we don't include the right table from RAG when we send it to the model, good luck, it's gonna pick the right one.",
+   "timestamp": 2791,
+   "speaker": "主讲"
+  },
+  {
+   "text": "If you ask me a question about your PDF and I don't send that PDF to the agent, oops. So, you do have to take some human labeling, you know, calories or spend some. And is there that last slide, is there a name for that analysis that you like to use?",
+   "timestamp": 2809,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I like I like it a lot. Failure funnel. Okay. I'm gonna I'm gonna cite this. And... And I'm gonna talk about this Data Council even more. So if you're coming to Data Council, which I'll mention later, you're gonna hear an in-depth explanation of the failure funnel.",
+   "timestamp": 2829,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And you might say, is this data science? And the answer is yes, it is. Um, I'm sorry. You might have been like, you know, celebrating with death. Uh, as they say, the sort of like the uh, rumors of my death have been grossly exaggerated.",
+   "timestamp": 2844,
+   "speaker": "主讲"
+  },
+  {
+   "text": "The rumors of data science's death have been grossly exaggerated. What's this on the right, you might say?",
+   "timestamp": 2858,
+   "speaker": "主讲"
+  },
+  {
+   "text": "What what's going on here? Because this is an example sort of like trying to understand this very nuanced picture of like why a system at one stage is failing. This is a retrieval system. This is asking the question for a particular retrieval system.",
+   "timestamp": 2865,
+   "speaker": "主讲"
+  },
+  {
+   "text": "How do we find balance of showing the user a whole shitload of stuff versus showing them only a couple of things?",
+   "timestamp": 2882,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Turns out there's a parameter that controls that. And that threshold, or you call it a threshold, that threshold has different effects. Ooh, look, interesting. There's different metrics plotted here simultaneously.",
+   "timestamp": 2889,
+   "speaker": "主讲"
+  },
+  {
+   "text": "We can sort of trade things off. I don't know what idiot put F1 score on here, but I certainly wouldn't have. The one thing that I will say here is it's important to have these things interpretable, because this is the kind of thing that you're gonna work with your product manager on, to understand the effect of these experiments, to understand the ramifications of what experiments you want to do next.",
+   "timestamp": 2902,
+   "speaker": "主讲"
+  },
+  {
+   "text": "This is the appetizer. This is the warm-up. Later on, we're gonna go deeper. You're gonna go deeper in your experimentation. So you gotta train them. You gotta get them excited. Now that you have a funnel, you want to improve it with your experiments.",
+   "timestamp": 2924,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So, like, can we linger on that for a second? Like, so do you need a data scientist?",
+   "timestamp": 2942,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Do you need a data scientist? I don't think you necessarily need a data scientist with capital D and capital S in some master's degree from Georgia Tech. I don't think you need that. What I do think you need is, I do think you need people with some data acumen, people who have been analysts, people who have spent time working with data, pulling out narratives, and most importantly, I cannot stress this enough.",
+   "timestamp": 2945,
+   "speaker": "主讲"
+  },
+  {
+   "text": "People who are truth-seeking. People who care about what the data is telling them. Yes, there are many narratives. Yes, there are many ways to look at the same data, come to different conclusions. But remember, you were trying to hunt down the signal in this noise, because as you find that signal, you have something to do, and that's what I'm talking about now: you're going to go and improve.",
+   "timestamp": 2969,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You're going to improve it with your experiments. You're gonna build experiments that can actually improve that damn funnel. And that looks like this. Here, two experiments. You can use the funnel as states, and you can think of them as transition matrices.",
+   "timestamp": 2995,
+   "speaker": "主讲"
+  },
+  {
+   "text": "On the left is what things looked like before. On the right is what they look like after. And you're asking, I did some treatment. That's a fancy word for I change shit. I change things, and now it's different.",
+   "timestamp": 3013,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Is it better, or is it worse? A transition matrix is an easy way to just visualize that. But actually, you can do two. You can have 2 experiments, and you can compare them. You can say, which of these is better?",
+   "timestamp": 3027,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Is this experiment better, or is this experiment better? Hamel says the word rank fusion, and I want to kill myself. But he wants to do rank fusion. I wanna do interleaving. Okay. Great. We'll do both.",
+   "timestamp": 3042,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Now we know. One of them improves the funnel at this stage, a little bit, and at this stage, a lot of bit. The other one proves a funnel, at that stage, a lot of it. Which do we care about more?",
+   "timestamp": 3055,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I don't know, but you will when you look at your funnel. That's all I got for you today. I was asking a very data science question: how do you think about controlling for multiple comparisons when running these multiple experiments?",
+   "timestamp": 3067,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So, I don't think that you have to worry about it as much because you have established the metrics that you care about. You can do a really fancy thing if we want to be very smart people and pretend like we have PhDs.",
+   "timestamp": 3090,
+   "speaker": "主讲"
+  },
+  {
+   "text": "We can do something where we collapse these into an individual score, and you can say there is one score, which is an aggregate measure of the deltas. That can get you a little bit around it, but multiple comparisons is less of a concern here because you are going to make a hypothesis and a statement.",
+   "timestamp": 3106,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You're gonna say, I want to improve stage two. Did experiment one? What about experiment two?",
+   "timestamp": 3125,
+   "speaker": "主讲"
+  },
+  {
+   "text": "That's what you're trying to measure. And so you can be a little bit defensive against multiple comparisons, but I claim that it's a little bit less of a danger here because you're not. It's not the standard.",
+   "timestamp": 3132,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I've got 80 different metrics for this, like user engagement, and I'm going to pick the one that works. You really should commit ahead of time with your hypotheses. Luckily, we did. So one question I got for you real quick is: most people have a traditional roadmap for their AI.",
+   "timestamp": 3146,
+   "speaker": "主讲"
+  },
+  {
+   "text": "That's why this talk is so exciting. When I walk into most companies, they have like, hey, we have our kanban and our sprints and our whatever, all the stuff that is of our nightmares. So how do you unwind that to this?",
+   "timestamp": 3163,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Like, what's the right way to get, you know, just to the right thing. I've got a new capability that I want to start developing. Start small, like take one bite of the elephant first. And I think the bite of the elephant that you need to take first is okey dokey.",
+   "timestamp": 3178,
+   "speaker": "主讲"
+  },
+  {
+   "text": "We have a new capability that we want to develop. The 1st thing that you need to do is you need to spell out the assumptions that you need to kind of like clear. What are the hurdles that you have to clear to get to something useful?",
+   "timestamp": 3195,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Once you spell that out, you come to the product manager and say, here experiments, that we're going to improve the individual steps in this funnel. And so I think on a new capability, that is like Greenfield is the easiest way to like start inundating your team on this.",
+   "timestamp": 3208,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But believe it or not, I actually think another way to really effectively do this is take your most important capability, where you have emails, and go and build the eval, or the failure funnel for that. Because I'll tell you what opens people's eyes, especially like leaders.",
+   "timestamp": 3231,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Looking and saying, oh, this thing that I know isn't as good as I want it to be. Now I know where. Now I know why. It's not 60% of our evals pass. No, it's, fuck. 12% of our emails fail before the 1st step.",
+   "timestamp": 3249,
+   "speaker": "主讲"
+  },
+  {
+   "text": "7% fail to step after. That is something that we talk about transacting against early on. Now that. Is something you could transact against. Because it's, it's prescriptive. And that's ultimately what we always wished roadmap would be.",
+   "timestamp": 3267,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It's prescriptive. Roadmaps, people want to be dates to prescribe how engineers spend their time. And this is failures that prescribe how engineers should spend their time. That's homework. Homework for everyone.",
+   "timestamp": 3287,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Yes, it has these kind of roadmaps is to take one bit of the problem and reframe it, and also think about the experiments you can run and do what Brian is saying. Common Data Council?",
+   "timestamp": 3309,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I have a discount code here. It's Brian 20 for Data Council. You should come. I'm not only giving a talk, that'll go even deeper on the funnel. But I'm also hosting a talk track. And Hamel is speaking on the top track.",
+   "timestamp": 3325,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And I promise you, it is going to be lit. That is the only way that I can describe it, because one, there's literally going to be a debate at the beginning of the track, and two, I am a pain in the ass MC, and I'm going to heckle every single one of them.",
+   "timestamp": 3338,
+   "speaker": "主讲"
+  },
+  {
+   "text": "The speakers are from Moody's, Hamel, we've got speakers from OpenAI, from Gemini. We've got a speaker from Meta and from Runway. So you should come. But there's still a secret for everybody here.",
+   "timestamp": 3354,
+   "speaker": "主讲"
+  }
+ ]
+}

@@ -1,0 +1,1249 @@
+{
+ "slug": "2026-10-18-119-kimi-linear-minimax-m2-he-yang",
+ "title": "119. Kimi Linear、Minimax M2？和杨松琳考古算法变种史，并预演未来架构改进方案",
+ "displayTitle": "119. Kimi Linear、Minimax M2？和杨松琳考古算法变种史，并预演未来架构改进方案",
+ "show": "播客精读",
+ "guest": "",
+ "date": "2026-10-18",
+ "category": "AI",
+ "summary": "这期节目是张小珺对MIT在读博士杨松琳的深度访谈，核心主线是：在数据撞墙、算力受限的2025年，中国AI公司被迫从堆数据转向“雕架构”，而注意力机制成为继MoE之后下一个主战场。杨松琳以Kimi Linear论文作者和flash-linear-attention库作者的双重身份，拆解了Kimi、DeepSeek、MiniMax三条技术路线的分叉：Kimi用KDA（细粒度衰减的线性注意力）做3:1混合注意力，DeepSeek坚持稀疏注意力不省KV cache但降单token成本，MiniMax则从M1的7:1混合线性注意力退回M2的Full Attention。",
+ "sourceUrl": "",
+ "sourceLabel": "",
+ "showId": "digester",
+ "showName": "播客精读 · Podcast Digester",
+ "host": "",
+ "publisher": "本地播客精读库",
+ "shelf": "AI 访谈与研究",
+ "showRaw": "播客精读",
+ "sections": [
+  {
+   "id": "summary-0",
+   "title": "核心摘要",
+   "kind": "summary",
+   "paragraphs": [
+    "这期节目是张小珺对MIT在读博士杨松琳的深度访谈，核心主线是：在数据撞墙、算力受限的2025年，中国AI公司被迫从堆数据转向“雕架构”，而注意力机制成为继MoE之后下一个主战场。杨松琳以Kimi Linear论文作者和flash-linear-attention库作者的双重身份，拆解了Kimi、DeepSeek、MiniMax三条技术路线的分叉：Kimi用KDA（细粒度衰减的线性注意力）做3:1混合注意力，DeepSeek坚持稀疏注意力不省KV cache但降单token成本，MiniMax则从M1的7:1混合线性注意力退回M2的Full Attention。",
+    "节目最有信息量的部分是对“为什么退回”和“为什么不能直接比”的追问。MiniMax M2回归Full Attention的直接原因是评估pipeline没测多跳推理，而Agentic和Coding场景恰恰最吃这个能力；Kimi Linear只和Full Attention做了苹果对苹果比较，没和DeepSeek Sparse Attention比，杨松琳直言“可能还是资源有限，没那么多卡同时跑多条路线”。她还给出3:1混合比例已成行业共识（字节论文、Qwen3-Next、Kimi都验证）、Kimi用NoPE而Qwen3-Next用25% RoPE等具体技术参数。",
+    "杨松琳的研究哲学贯穿后半程：从硬件亲和力出发在历史文献里“考古”，找数学上make sense且能并行化的算法。她认为Transformer是这一代硬件的“天选架构”，因为矩阵乘法天然亲和GPU，而RNN理论复杂度更低却输在硬件效率。她对Delta Rule被埋没多年感到惋惜，主张做好代码开源让技术传承。争议点在于她明确说MiniMax M2方案“在开倒车”，以及认为国内算法创新强于硅谷是因为“卡少逼出来的”。"
+   ]
+  },
+  {
+   "id": "viewpoints-2",
+   "title": "核心观点",
+   "kind": "viewpoints",
+   "items": [
+    {
+     "text": "Kimi Linear的混合比例是每3层KDA插1层全注意力，这个3:1已成行业共识：字节发论文做pretrain from scratch实验验证3:1最优，Qwen3-Next也用3:1换Gated DeltaNet，而MiniMax早期用7:1因全注意力层不够导致长文本性能欠佳。",
+     "detail": "3:1是当前混合注意力架构最具体的工程参数，直接可引用。",
+     "timestamp": 2429
+    },
+    {
+     "text": "KDA相比Gated DeltaNet的核心改动：Gated DeltaNet每个attention head下所有维度共享一个标量衰减率（类似Mamba的scalar gating），KDA让每个维度有独立的衰减率，使RNN隐藏状态各维度有独立更新频率，更充分利用有限hidden state。",
+     "detail": "细粒度衰减是Kimi Linear性能提升的关键技术点，一句话讲清区别。",
+     "timestamp": 952
+    },
+    {
+     "text": "MiniMax M2退回Full Attention的真正原因不是线性注意力效率不够，而是评估pipeline没测多跳推理：第一版监控指标（MMLU等）都很好，但没检测multi-hop reasoning，而转向Agentic和Coding后多跳推理变得关键，Linear Attention掉点严重。",
+     "detail": "揭示了“评估指标决定架构选择”的隐性机制，对做模型评估的人极有启发。",
+     "timestamp": 1444
+    },
+    {
+     "text": "杨松琳直言MiniMax M2退回Full Attention“在开倒车”，并说如果自己参与了MiniMax“可能会反对该方案”。她认为M1用的lightning attention像两年前retention版本的技术，而这两年线性注意力已有门控、delta rule等实质进展。",
+     "detail": "嘉宾对同行方案的直接负面判断，罕见且具体。",
+     "timestamp": 1496
+    },
+    {
+     "text": "Kimi Linear和DeepSeek Sparse Attention无法苹果对苹果比较：训练架构、data recipe、优化方案完全不同。Kimi报告只和Full Attention做了公平比较，没和Sparse Attention比，杨松琳推测“可能还是资源有限，没那么多卡同时跑多条路线”。",
+     "detail": "点破了行业里“效果对比”的普遍不可比性，也解释了为什么论文只选一个baseline。",
+     "timestamp": 4146
+    },
+    {
+     "text": "杨松琳心中理想的高效架构是：用Sparse Attention取代混合注意力里的全局注意力层，这样既去掉全局注意力的复杂度，又用线性层把剩余KV cache打下来。但工业界目前没人同时结合两者，学界有探索；Sparse Attention的核心瓶颈是token选不准，DeepSeek DSA用蒸馏来提升indexer选token的准确性。",
+     "detail": "给出了线性+稀疏融合的具体架构蓝图和当前瓶颈，是前瞻性判断。",
+     "timestamp": 2970
+    },
+    {
+     "text": "位置编码在混合注意力里出现分化：Kimi Linear完全不用RoPE（NoPE），Qwen3-Next用25% RoPE + 75% NoPE，业界普遍在砍RoPE比例但砍多少没共识。杨松琳认为RoPE在hybrid架构里可能阻碍长度外推。",
+     "detail": "NoPE vs RoPE是Kimi Linear论文里容易被忽略但很具体的工程选择。",
+     "timestamp": 4259
+    },
+    {
+     "text": "混合注意力唯一明显缺陷是多跳推理：Hybrid滑窗注意力在其他任务上基本不逊于全softmax，但多跳推理非常吃token间关系，对全局softmax层数敏感。Kimi用细粒度decay后在multi-hop reasoning、coding、math上有可观提升，说明改进线性模块能缩小甚至反超这个gap。",
+     "detail": "精确划定了混合注意力的能力边界和补救路径。",
+     "timestamp": 2637
+    },
+    {
+     "text": "线性注意力发展史两个关键改进：一是衰减从输入无关（RWKV固定遗忘率0.99，每token乘0.99忘掉1%）变成输入相关（Gated Attention门控、Mamba2动态衰减，decay可设为1不遗忘或0完全遗忘）；二是Delta Net用Delta Rule取代Hebbian rule，引入可学习系数beta做新旧value线性组合，并用减法有目标地删除旧记忆。",
+     "detail": "把线性注意力十年演进压缩成两个可复述的技术节点。",
+     "timestamp": 1729
+    },
+    {
+     "text": "线性注意力每次回归都是因为撞上“context wall”：2020年因平方复杂度显存溢出而兴起，FlashAttention打破这堵墙后研究降温，如今长思维链和Agentic AI需要吐几万token，解码成本再次成为瓶颈，线性注意力重新被审视。",
+     "detail": "用“context wall”框架解释了技术浪潮的周期性，比单纯讲历史更有洞察。",
+     "timestamp": 2062
+    }
+   ]
+  },
+  {
+   "id": "chapters-4",
+   "title": "章节脉络",
+   "kind": "chapters",
+   "items": [
+    {
+     "text": "开场与嘉宾介绍：线性注意力机制",
+     "detail": "00:00:03–00:03:50",
+     "timestamp": 3
+    },
+    {
+     "text": "杨松琳的研究主线：从Retention到线性注意力",
+     "detail": "00:03:56–00:07:04",
+     "timestamp": 236
+    },
+    {
+     "text": "线性注意力机制通俗讲解",
+     "detail": "00:07:04–00:11:02",
+     "timestamp": 424
+    },
+    {
+     "text": "Kimi Linear工作背景与核心目标",
+     "detail": "00:11:02–00:14:45",
+     "timestamp": 662
+    },
+    {
+     "text": "KDA模块设计：从Gated DeltaNet到细粒度衰减",
+     "detail": "00:14:46–00:20:14",
+     "timestamp": 886
+    },
+    {
+     "text": "Kimi Linear与DeepSeek Sparse Attention对比",
+     "detail": "00:20:15–00:23:48",
+     "timestamp": 1215
+    },
+    {
+     "text": "MiniMax M2回归Full Attention的原因",
+     "detail": "00:23:48–00:26:56",
+     "timestamp": 1428
+    },
+    {
+     "text": "硅谷公司的混合注意力探索",
+     "detail": "00:26:56–00:28:11",
+     "timestamp": 1616
+    },
+    {
+     "text": "线性注意力发展史：从RWKV到Delta Rule",
+     "detail": "00:28:12–00:34:21",
+     "timestamp": 1692
+    },
+    {
+     "text": "线性注意力的动机与context wall",
+     "detail": "00:34:22–00:38:16",
+     "timestamp": 2062
+    },
+    {
+     "text": "线性注意力现状：混合注意力成为共识",
+     "detail": "00:38:16–00:40:28",
+     "timestamp": 2296
+    },
+    {
+     "text": "混合比例3:1的确定与权衡",
+     "detail": "00:40:29–00:43:56",
+     "timestamp": 2429
+    },
+    {
+     "text": "混合注意力的局限：多跳推理",
+     "detail": "00:43:57–00:46:24",
+     "timestamp": 2637
+    },
+    {
+     "text": "杨松琳在Kimi Linear中的算法贡献",
+     "detail": "00:46:25–00:47:49",
+     "timestamp": 2785
+    },
+    {
+     "text": "注意力设计的未来：混合线性与稀疏的融合",
+     "detail": "00:47:49–00:53:52",
+     "timestamp": 2869
+    },
+    {
+     "text": "Kimi Linear相比MiniMax M1的进步",
+     "detail": "00:53:53–00:55:33",
+     "timestamp": 3233
+    },
+    {
+     "text": "线性注意力与滑动窗口注意力的公平比较",
+     "detail": "00:55:33–00:56:58",
+     "timestamp": 3333
+    },
+    {
+     "text": "算法优化的终极目标与架构共识",
+     "detail": "00:56:59–01:00:06",
+     "timestamp": 3419
+    },
+    {
+     "text": "MoE与Attention在大脑中的类比",
+     "detail": "01:00:06–01:01:23",
+     "timestamp": 3606
+    },
+    {
+     "text": "数据瓶颈下算法创新的重要性",
+     "detail": "01:01:23–01:02:45",
+     "timestamp": 3683
+    },
+    {
+     "text": "Transformer架构的天花板与未来方向",
+     "detail": "01:02:46–01:04:26",
+     "timestamp": 3766
+    },
+    {
+     "text": "如何将线性注意力Transformer继续scale up",
+     "detail": "01:04:27–01:07:36",
+     "timestamp": 3867
+    },
+    {
+     "text": "中国与硅谷的算法创新对比",
+     "detail": "01:07:37–01:09:05",
+     "timestamp": 4057
+    },
+    {
+     "text": "Kimi Linear与DeepSeek Sparse Attention效果对比的困难",
+     "detail": "01:09:06–01:10:58",
+     "timestamp": 4146
+    },
+    {
+     "text": "Kimi Linear论文其他亮点：RoPE与NoPE",
+     "detail": "01:10:59–01:12:06",
+     "timestamp": 4259
+    },
+    {
+     "text": "题外话：DeepSeek OCR与千问工作参与",
+     "detail": "01:12:07–01:13:32",
+     "timestamp": 4327
+    },
+    {
+     "text": "研究员文化：雕架构与数据scaling",
+     "detail": "01:13:33–01:15:14",
+     "timestamp": 4413
+    },
+    {
+     "text": "杨松琳的AI研究心路与挫折",
+     "detail": "01:15:14–01:20:30",
+     "timestamp": 4514
+    },
+    {
+     "text": "考古算法史：从Transformer到线性注意力",
+     "detail": "01:20:30–01:29:47",
+     "timestamp": 4830
+    },
+    {
+     "text": "Delta Rule的灵感与硬件亲和的研究哲学",
+     "detail": "01:29:47–01:35:38",
+     "timestamp": 5387
+    },
+    {
+     "text": "Kimi Linear的硬件优化与下一代算法演进",
+     "detail": "01:35:39–01:42:15",
+     "timestamp": 5739
+    },
+    {
+     "text": "给年轻研究者的建议与节目收尾",
+     "detail": "01:42:16–01:43:18",
+     "timestamp": 6136
+    }
+   ]
+  },
+  {
+   "id": "quotes-3",
+   "title": "原话",
+   "kind": "quotes",
+   "items": [
+    {
+     "text": "我们在 Kimi Linear 这个论文里面，你们提出的是每三层的 KDA 也就是 Kimi Delta Attention 增量注意力机制插入一层全注意力机制 Full Attention，这个比例是怎么确定的呀？这个比例重要吗？我觉得三比一现在也快变成一个共识了吧。",
+     "timestamp": 2429,
+     "detail": "—— 主讲"
+    },
+    {
+     "text": "scalar value 的一个 gating，这个的话呢，他就是说它的这个门控，它的这个值就是对于一个 attention head 来说，它下面的所有的这个维度，它全部会要共享一个decay 的一个衰减率。这样的话呢，它是可以在计算上面会带来一些简化。所以当时的考虑就是说我先在 Mamba 2 的基础上面加上 Delta Rule，然后能让它的这个效率有保证对嗯，所以就会所以当时就是只用到了他们那一种比较呃力度比较粗的一个门控的一个机制。",
+     "timestamp": 952,
+     "detail": "—— 主讲"
+    },
+    {
+     "text": "这是为什么呀？我觉得是，我觉得他们他们的这个负责团队他们非常的 open，然后他们分享了很多这种经验，然后我觉得这个经验都是很宝贵的。就是比方说我记得他们说就他们第一版的，他们第一版的话，他们监控的一些指标就是发现他们用到的那个 Linear Attention 那个模块在这些指标上面表现得都很好。然后这个 Linear Attention 它又效率更高一点，所以他们最后就上这个 Linear Attention 了。对。",
+     "timestamp": 1428,
+     "detail": "—— 主讲"
+    }
+   ]
+  },
+  {
+   "id": "takeaways-8",
+   "title": "关键收获",
+   "kind": "takeaways",
+   "items": [
+    {
+     "text": "嘉宾杨松琳是MIT博士，研究线性注意力机制"
+    },
+    {
+     "text": "Kimi Linear等新模型推动注意力机制创新"
+    },
+    {
+     "text": "数据撞墙和算力限制促使中国公司专注算法创新"
+    },
+    {
+     "text": "各公司在注意力机制上选择不同技术路线"
+    },
+    {
+     "text": "节目将讲解Kimi Linear并回顾算法发展史"
+    },
+    {
+     "text": "杨松琳是MIT CCL在读博士，研究高效注意力机制"
+    },
+    {
+     "text": "受Hazy Research博客影响，对序列建模产生兴趣"
+    },
+    {
+     "text": "早期工作围绕Retention的效率与性能优化"
+    }
+   ]
+  }
+ ],
+ "transcript": [
+  {
+   "text": "我觉得国内算法创新肯定是更强的。对，先新注意的模块，他们最后选到的是一个叫做 KDA 的模块，Kimi Delta Attention。这个名字感觉也挺有梗的。",
+   "timestamp": 3,
+   "speaker": "主讲"
+  },
+  {
+   "text": "他们应该是想对标 DeepSeek Attention，然后就特意取了一个 Kimi 开头的名字，然后非常的对照。我觉得每一次大家关心 Linear Attention，那肯定是因为大家碰到了一些 context wall。",
+   "timestamp": 20,
+   "speaker": "主讲"
+  },
+  {
+   "text": "我觉得我还是挺喜欢看最早的那些 paper，我觉得那些 paper 写的都挺好的。我管这个叫做考古。先看看能不能就是把全局这个注意力把它干掉吧。对这第一点，就是因为它确实它是阻止这个 context window 继续 scale 上去的一个主要的瓶颈嘛。",
+   "timestamp": 39,
+   "speaker": "主讲"
+  },
+  {
+   "text": "我觉得这好结的话，就是把混合注意力它里面的全局的注意力把它换成 Sparse Attention。对，我觉得理论上只要 Sparse Attention 它能选得准的话呢，是完全可以取代 Full Attention 这个层的。对。",
+   "timestamp": 67,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Hello 大家好，欢迎收听张小珺商业访谈录，我是小珺。这是一档由语言及世界工作室出品的深度访谈节目，我们希望和你一起从这里探索新世界。今天这期节目呢，我们将讨论一个在当下非常关键的话题，那就是人工智能的算法与架构创新。",
+   "timestamp": 90,
+   "speaker": "主讲"
+  },
+  {
+   "text": "嘉宾是我们的往期嘉宾返场，她是 MIT 的在读博士杨松琳，研究方向是线性注意力机制。我们将从最近刚发布的几个新模型 Kimi Linear、Minimax M2、Qwen3-Next 切入。松琳参与了这其中 Kimi 和 Qwen3-Next 的部分工作，她是 Kimi Linear 论文的作者之一。",
+   "timestamp": 111,
+   "speaker": "主讲"
+  },
+  {
+   "text": "算法创新为什么在 2025 年变得尤为重要呢？它背后的成因是数据、算力和算法是驱动人工智能的三架马车。那在数据撞墙的无奈前提之下呢，各个模型公司都不得不重新开始雕模型架构，以期 Scaling Law 的魔法继续。",
+   "timestamp": 133,
+   "speaker": "主讲"
+  },
+  {
+   "text": "而由于中国的算力相对美国有限，这反而让中国的 AI 算法创新走在了世界的前沿。这期节目你将听到，近几年架构最大的突破是 DeepSeek 的 MOE 混合专家模型，它让 MOE 成为了全球共识。而下一个突破的重要方向可能是 attention 注意力机制。",
+   "timestamp": 152,
+   "speaker": "主讲"
+  },
+  {
+   "text": "中国公司已经在 attention 上展开了不同的技术押注。截至目前已经发布的这些模型中，DeepSeek 正在探索的是 Sparse Attention 稀疏注意力机制，Kimi 正在探索的是 Linear Attention 线性注意力机制，Minimax 在年初的 M1 版本中探索的是 Linear Attention，而在刚发布的 M2 版本中又重新回到了 Full Attention，也就是全局注意力机制。",
+   "timestamp": 172,
+   "speaker": "主讲"
+  },
+  {
+   "text": "在节目中，松琳将讲解她参与的这篇 Kimi Linear 的工作，并分析以上这些公司在 attention 上的不同抉择。与此同时，她也将带领大家考古人工智能的算法变种史，并预演未来算法与架构的改进方案。本集呢比较的硬核，会有一些些的专业难度，大家可以根据自己的实际需要收听。也因为嘉宾的工作环境的原因，所以会出现一些中英文的夹杂，还是希望大家能够多多的理解和支持。",
+   "timestamp": 197,
+   "speaker": "主讲"
+  },
+  {
+   "text": "那我们开始吧。Hello 松琳，先给听众朋友们打个招呼吧，并且做一个简单的自我介绍。hello 大家好，我叫杨松琳，我现在是 MITCCL的一个PHD在读。我的主要研究方向就是Transformer的一些架构，然后主要是比较高效的注意力机制之类的研究。",
+   "timestamp": 229,
+   "speaker": "主讲"
+  },
+  {
+   "text": "更具体来说，主要是在研究这一类注意力模型，叫做线性注意力。你们能给大家讲讲你的整个研究的主线是怎么递进的呀？你是怎么走向Linear Attention的研究的呀？像Linear Attention的话，最开始的时候应该是当时看了很多斯坦福一个research的一个group叫做Hazy Research，就是Christopher Ré他们在斯坦福的那个lab，然后当时看了很多他们写的博客，然后觉得",
+   "timestamp": 262,
+   "speaker": "主讲"
+  },
+  {
+   "text": "序列建模是一个非常有意思的问题，然后当时就决定来做一些序列建模的一些问题。然后刚刚那个时候最开始读博的时候，就是微软亚研院的话，他有一篇工作叫做Retention，那个时候最开始的时候就想办法来提高这个Retention它的效率，然后和它的performance。然后之后的话就发现提高效率的这一套硬件优化的这种算法可以扩展到很多这种其他的这种类似的架构里面然后嗯同时就之后的一些工作就是主要是去想办法进一步的就是在能够硬件高效训练同时能够提高这种嗯线性注意力它价格的那个 performance的一些改进",
+   "timestamp": 302,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就比方说从门控机制，然后到那个有一个叫做Delta Rule的一个机制，然后后面的话就是把这两个东西combine在一起，就是让它合成一个统一的一个rule，然后把它变成一个安的一个更新规则。同时的话又可以就是有一些可以硬件高效的算法来进行训练。哎，我看了上次我们节目发了以后很多人说你是Linear Attention之母，这是为什么呀？啊，可能是在这个领域做了很多工作吧，然后尤其是还有一个那个开源库叫做flash-linear-attention。这个库的话感觉这个领域的人里面很多就是会用这个库",
+   "timestamp": 357,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后包括业界也有很多就是用这个库来进行一些你疗探险的一些探索的，对，然后我那几篇工作应该还是比较有影响力的，所以可能大家会这么来教我。能怎么更通俗地去理解一下理念跟通俗的理解Linear的话就是说。它中文是线性对吧，线性注意力的机制。线性的话，它主要的意思就是线性复杂度，对，线性复杂度，它对应的话就是说是平方复杂度。也就是说我们平常的softmax attention它是平方复杂度然后就是我们大家都知道softmax attention的话，它有三个矩阵嘛，它有QKV就是Query Key Value。然后一般的话它就是Q和K先求一个矩阵相乘",
+   "timestamp": 407,
+   "speaker": "主讲"
+  },
+  {
+   "text": "得到一个LBL的一个矩阵，L的话是序列长度。然后的话就是对这个LBL的矩阵做一个masking，因为它基本上都是自回归的一个语言建模嘛，所以我们要把未来的消息把它mask掉。这样的话我们得到一个下三角的一个LL的一个矩阵，然后我们再加一个softmax，然后这样我们就得到一个注意力的一个分数的一个矩阵。然后最后再用这个注意力分数矩阵和那个V的矩阵做一个相乘得到一个output，这就是softmax attention他的这种自回归建模里面的一个比较一个粗略的介绍，对，然后因为它会有一个LL的一个矩阵嘛，所以它的复杂度是平方的",
+   "timestamp": 461,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后线性注意力的话呢 ，它嗯一般就是把那个 softmax softmax把它去掉。然后这样子的话呢 ，我们就会得到就把这个非线性的这个 softmax attention的这个 softmax去掉掉了。然后我们可以通过一些那个等式的变化 ，嗯 ，可以把它写成一个类似于 RNN的一个推理的一个形式。这样的话呢 ，它每一个 step它的 cost就是 O(1)。然后处理这个 L它这个长度的序列的一个嗯话呢 ，它的整体的复杂度就是",
+   "timestamp": 516,
+   "speaker": "主讲"
+  },
+  {
+   "text": "O(L)，所以它跟长度的大小成线性复杂度的关系，所以大家会把它叫做线性注意力。如果把现在的大语言模型的算法做一个框架，让大家有一个背景的话，Linear Attention 该放在哪个地方呀？我觉得现在都在 Transformer 这个基础架构里面再进行一些模改吧，对像大语言模型，它的技术栈可能分成 pretraining、post-training 之类的。这些架构的研究肯定是在 pretrain 这个里面的，然后 pretrain 它还有很多其他类别的研究嘛，比方说像优化器",
+   "timestamp": 550,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后像这种基础架构。然后还有一些 pretrain data 之类的东西，线性注意力应该就算在这个基础架构的研究。现在基础架构基本上，它整体的这个框架还是 Transformer 这种，它会有一个注意力机制和一个前馈网络，就 feedforward network，它会在这两个模块里面然后反复地叠加很多次，就得到我们那个最经典的 Transformer 的 architecture 嘛，对。一般大家就是会在这个框架下面来进行一些修改吧。像最近几年，大家会把",
+   "timestamp": 593,
+   "speaker": "主讲"
+  },
+  {
+   "text": "传统的 MLP 或者说 feedforward network 换成混合专家的一些模块，mixture of expert MOE 的一些模块。线性注意力就是把传统的 softmax attention 换成一些线性复杂的一些 attention当然现在最近更火的是一类叫做 Hybrid 的架构，就是有一些层它还是 softmax 的 attention，然后另外大部分的层就把它换成线性注意力的这种层，对。我们来聊聊你最近参与的一个新工作吧，就是 Kimi Linear，你是怎么参与到 Kimi Linear 的工作中",
+   "timestamp": 643,
+   "speaker": "主讲"
+  },
+  {
+   "text": "这个工作应该是 10 月底刚发布。这个工作他们应该是年初就想开始做嘛，然后当时就是 flash-linear-attention 这个库的另外一个主要的作者，他叫张宇他就是今年从博士毕业嘛，他在国外读博，然后博士毕业，然后他当时正好就是在 Kimi，然后 Kimi 就正好想做这个混合注意力。然后张宇就是在做这个项目，对然后因为我和他，因为他就是 FLA 的那个开源库的一个 collaborator 嘛，就很熟。然后我会帮他们看一下就是有一些",
+   "timestamp": 684,
+   "speaker": "主讲"
+  },
+  {
+   "text": "线性注意力的一些变种，它的那些变形的算法该怎么设计之类的。当时他们团队遇到的核心问题是什么呀？为什么开始决定要重新设计一下注意力机制，就是年初的时候呢？我觉得就是大背景的话，就是嗯像 DeepSeek V3和 Kimi 1.5那个时候刚刚发嘛然后它的核心的那个嗯他会做一些 RL，然后会有一些会得到一些非常长的一些思维链就是 chain of thought。然后嗯他会用这个这个非常长的这个思维链来做这种",
+   "timestamp": 731,
+   "speaker": "主讲"
+  },
+  {
+   "text": "test time scaling，对，然后来解一些比较复杂的问题。这个思维链的长度往往就是能够到几万个 token 这个长度Kimi 就觉得，如果我们用每一层都是平方注意力的这一个架构的话，它在 decoding 的时候就太贵了。因为首先每一层它要存一个大量的 KV cache。",
+   "timestamp": 767,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后另外的话它每一步它是线性的这个时间复杂度嘛所以 decode如果 decode L个token的话呢它的时间复杂度也是一个平方的对嗯 ，所以就是在这种长的这种思维链的生成的背景下面Kimi 觉得需要投入资源来探索一下这种混合的注意力。因为它能够把这个 inference 的 cost 打得很低，这一点在这种长思维链 non transfer 这个背景下面，以及今年这个整体的这个agentic AI 的这个背景下面的话，它是非常有用的。大概背景就是这样子的。你们魔改当时核心目标是什么呀？需要完成的核心目标，当时的核心目标可能主要是张宇在那边做吧，他们的目标应该就是",
+   "timestamp": 800,
+   "speaker": "主讲"
+  },
+  {
+   "text": "跟之前的那种 Full Attention 相比的话，performance 要不掉点，同时它的这个 inference 速度会快很多倍。如果用 Full Attention 的话，它的缺陷是什么呀？如果用 Full Attention 的话，就是这种做查文本的这个 decoding 的时候，它就是非常的昂贵。能不能从你的视角给大家讲点这篇论文稍微划一下重点。像这篇文章的话，他们的这个这个线性注意力的模块，他们最后选到的是一个叫做 KDA 的模块，Kimi Delta Attention。这个名字感觉也挺有梗的。他们应该是想对标 DeepSeek Attention，然后就特意取了一个 Kimi 开头的名字，然后非常的对照。",
+   "timestamp": 855,
+   "speaker": "主讲"
+  },
+  {
+   "text": "对。然后这个线性注意的模块呢，它基本上就是基于我去年的有一个工作叫做 Gated DeltaNet，然后在这个基础上面进行了一些改善。最后形成了一个叫做 KDA 的一个模块。总来说的话就是，首先我们有一个叫做 Delta Rule 的一个东西。这个可能可以之后再稍微再具体讲，然后像 Gated DeltaNet 的时候呢，这个工作就当时受限于这个 efficiency。然后当时我就用到了一个像 Mamba 一样的一个",
+   "timestamp": 908,
+   "speaker": "主讲"
+  },
+  {
+   "text": "scalar value 的一个 gating，这个的话呢，他就是说它的这个门控，它的这个值就是对于一个 attention head 来说，它下面的所有的这个维度，它全部会要共享一个decay 的一个衰减率。这样的话呢，它是可以在计算上面会带来一些简化。所以当时的考虑就是说我先在 Mamba 2 的基础上面加上 Delta Rule，然后能让它的这个效率有保证对嗯，所以就会所以当时就是只用到了他们那一种比较呃力度比较粗的一个门控的一个机制。",
+   "timestamp": 952,
+   "speaker": "主讲"
+  },
+  {
+   "text": "对，所以这就是 Gated DeltaNet。然后像张宇做的这个 KDA，他就是把这个力度比较粗的一个衰减率，把它换成了一个力度比较细的一个衰减率。就之前的话呢，就是一个 attention head 下面它不同的维度，它要共享同一个衰减率。现在的话呢，它不同的维度，它每个维度它有一个自己的这个衰减率。这样的话呢，就是每一个维度，它对应的那个 RNN 的那个记忆的那个隐藏状态的话呢，他就是有自己独独立的一套类更新的那个频率。嗯，这样的话呢，就是嗯从直接上来看他就是能够更更好的利用这个安有限的 hidden state才能够提高这个 performance。你们的设计逻辑和灵感来源于什么？我感觉这个设计的话其实我觉得像 KDA的话呢，它其实就是我前两个",
+   "timestamp": 1000,
+   "speaker": "主讲"
+  },
+  {
+   "text": "工作的一个，就把之前有两个工作的那种 idea 合并在了一起。像我之前还有一个工作叫做 Gated DeltaNet Attention，它就是有一个力度比较细的衰减率然后后面到 Gated DeltaNet 的时候，当时之所以没有用到这种力度比较细的衰减率，是因为当时算法本身和 kernel 优化它当时都没有优化到一个比较好的状态嗯，所以当时就是考虑到这个效率的问题就是嗯被迫就是只能用那个 Mamba 2那种嗯力度更粗的一个呃衰减率对然后后面的话呢就是",
+   "timestamp": 1063,
+   "speaker": "主讲"
+  },
+  {
+   "text": "算法层面和 kernel 优化层面都是有很多进步的。然后到今年年初的这个时间点，大家就觉得是不是可以重新来研究一下，能不能把这个 fine-grained decay 把它把这个力度比较细的衰减率引回到这个 Gated DeltaNet 里面。你们设计完最初的效果怎么样？最初的效果，我记得张宇应该是之前是在他在他他应该是先试了一大堆这种呃混合之类的这种混法，然后他最开始是发现嗯 Gated DeltaNet比混其他的要好",
+   "timestamp": 1109,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后后面他就是因为他们 Kimi内部他是有一个嗯叫做嗯 scaling ladder的一个东西就是说嗯你在一个规模下面你的表现好的话呢，那你就要到下面一个规模去继续 scale对就就有点像通关一样，他有很多很多个关卡然后你过了一关之后，他可能要到下一关就继续去跟 Full Attention 去比。然后最开始的话可能就发现那种 Hybrid 的 Gated DeltaNet，他可能就是在有一些地方还是不如",
+   "timestamp": 1157,
+   "speaker": "主讲"
+  },
+  {
+   "text": "嗯那种嗯 Full的那种嗯 softmax attention嗯。对，然后后面的话呢，他就开始玩了一下就是那种把那个嗯 decay把它换成这种。更加细列的这个 decay，然后他发现就是在他的一些实验下面，他就发现这个他的提升还挺大的。Kimi Linear Attention 和 DeepSeek Sparse Attention 你自己觉得他们的表现哪个更好呀？他们分别可能适合什么样的人物像？这两个 attention 的话，他们其实是",
+   "timestamp": 1195,
+   "speaker": "主讲"
+  },
+  {
+   "text": "想解决问题是一个问题嘛，就是在这种长文本 decoding 下面如何解决效率的问题。然后像 Kimi 他走的是这种混合主义的路线，其实 Qwen 他也走的是这一条，现在主要是在投入这种混合助力的这种路线。",
+   "timestamp": 1231,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后像 DeepSeek 的话，他们主要就喜欢走这个稀疏注意的这个路线嘛，他们那个 Kimi Sparse Attention，然后包括他们之前发的那个 latest sparse attention，都是这种走稀疏的路线。然后他们觉得可能稀疏是一种更好的方式来降低这种 decoding 的 cost 吧。像 DeepSeek Sparse Attention 的话，它应该是没有 Full Attention 的，所以它应该是每一层都是 DeepSeek Sparse Attention 对",
+   "timestamp": 1251,
+   "speaker": "主讲"
+  },
+  {
+   "text": "但是它每一层的话，它都要把所有的 KV Cache 把它全部存下来。然后他只能就是从一个 checkpoint，然后来经过一些针灸，然后得到他的那个叫做 indexer 的一个东西来选那些 topK 的一个 token，这就是 DeepSeek Attention。然后像混合注意力的这一条路线的话，它还是有一些全局注意力的。",
+   "timestamp": 1287,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后它的那些比较快速的那些层是一些线性注意力层。然后这个好处的话，就是它可以省很多的 KV cache。对。然后混合注意的话，它就是不仅它能减少那个 KV cache。",
+   "timestamp": 1317,
+   "speaker": "主讲"
+  },
+  {
+   "text": "它能减少很多 KV cache，因为它绝大多数层都是这种类似于 RNN 的这种层嘛。然后它同时也能提高这个 decoding 的效率。然后因为它减少了 KV cache 的 size，所以它做 Decoding 的时候可能就可以去用一些。",
+   "timestamp": 1334,
+   "speaker": "主讲"
+  },
+  {
+   "text": "更大的这个 batch size。因为之前可能放不下嘛，然后现在 KV cache 被减少了很多，然后这个时候可能就是可以加大这个 batch 的这个 size。像 DeepSeek Sparse Attention 的话，它。",
+   "timestamp": 1351,
+   "speaker": "主讲"
+  },
+  {
+   "text": "是没有那个减少 KV Cache 的那个作用的。对。但是它可以通过这个 sparse 的这个激活来减少每一个 token 生成的那个花费。对。还有一家 MiniMax 他们最新也做了一个算法的选择，对吧？",
+   "timestamp": 1366,
+   "speaker": "主讲"
+  },
+  {
+   "text": "对，像 MiniMax 的话，它上一版是个 Linear Attention。对它应该算是这种混合，这种混合线性和平方助力的一个。先驱，因为它年初发的那个 M1 的那个版本的话，是一个非常大规模的一个混合助力的一个实践了。对。然后他们前几天发了一个叫做 M2 的一个模型，然后这个模型它现在就变成了一个。",
+   "timestamp": 1384,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Full Attention。对它既不是这种混合注意力，它也不用这个 sparse attention，它就干脆把它退回了那个 Full Attention。对。",
+   "timestamp": 1416,
+   "speaker": "主讲"
+  },
+  {
+   "text": "这是为什么呀？我觉得是，我觉得他们他们的这个负责团队他们非常的 open，然后他们分享了很多这种经验，然后我觉得这个经验都是很宝贵的。就是比方说我记得他们说就他们第一版的，他们第一版的话，他们监控的一些指标就是发现他们用到的那个 Linear Attention 那个模块在这些指标上面表现得都很好。然后这个 Linear Attention 它又效率更高一点，所以他们最后就上这个 Linear Attention 了。对。",
+   "timestamp": 1428,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后后面他们发现就是，如果他们在一些比方说那种叫做 multi-hop reasoning 就是多跳的这个 reasoning 上面这种 task 的话，他发现这个掉点会非常的大。对。",
+   "timestamp": 1465,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后这个的话就当初当初用那个方案的话，就是因为他们最开始没有去检测这种多跳推理的这个能力。然后他们主要只看那些比方说 MMLU 啊，然后之类的这种。",
+   "timestamp": 1481,
+   "speaker": "主讲"
+  },
+  {
+   "text": "能力。然后他们就选了一个非常就就我来说的话，我觉得那个 Linear Attention 的话，它其实是一个比较弱的一个线性注意力。因为它那个机制就感觉。",
+   "timestamp": 1496,
+   "speaker": "主讲"
+  },
+  {
+   "text": "最近两年线性注意力这个领域发展了很多嘛，然后他用到了那个 Linear Attention 就给人的感觉就像是两年前的一个 Linear Attention，就那个技术的那个还停留在两年前。对。嗯，可能就是很有可能就是因为他们。",
+   "timestamp": 1511,
+   "speaker": "主讲"
+  },
+  {
+   "text": "第一版他们的那个做评价的那个 pipeline 不够详尽吧。然后他们就选了这么一套比较比较。略显难一步的一个方案。最近他们可能是想做这种 Agentic task，想做这种 coding 吧。像 multi-hop reasoning 这一个能力的话，就会在这种场景下面变得非常重要。",
+   "timestamp": 1529,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后他们就发现 Linear Attention 可能跟 Full Attention 之间的 performance 差距还挺大的，然后他们就暂时退回了全部都是 softmax attention 的 Full Attention 这个架构。",
+   "timestamp": 1560,
+   "speaker": "主讲"
+  },
+  {
+   "text": "对，但他们说他们还在继续探索这种混合注意力的架构。说不定他们下一版 M3 又变成混合注意力架构。你怎么看待大家在这种算法上的不同的选择，或者是反复？像历史的话就会螺旋上升嘛，就是一套技术方案肯定是要经过很多验证。",
+   "timestamp": 1577,
+   "speaker": "主讲"
+  },
+  {
+   "text": "验证才能最后定下来的嘛。对，像 M1 可能当时就是没有验证比较充分嘛，所以当时就比较草率地上了，然后后面发现它在 multi-hop reasoning 上面效果不好，然后就暂时退回来，这个也是。",
+   "timestamp": 1600,
+   "speaker": "主讲"
+  },
+  {
+   "text": "很正常的嘛。对，硅谷的公司现在对于混合注意力机制他们的探索方向是什么样的呀？各家公司什么不一样。这个我感觉我不能讲了呀。OpenAI 什么的可以讲了。OpenAI 的话我只能讲有一些有 paper 的一些方案，就是没有 paper 的方案，我是不会讲的。OpenAI 的话它是，比方说像 GPT3 的话。",
+   "timestamp": 1616,
+   "speaker": "主讲"
+  },
+  {
+   "text": "它在那个 technical Report 里面就讲了。它会用到一个混合的一个全局的一个注意力和一个 local 的一个 sliding window attention 这么一个混合的一个方案。对，像这个的话它是在。",
+   "timestamp": 1647,
+   "speaker": "主讲"
+  },
+  {
+   "text": "GPT3 的那个报告里面就已经明确地写出来了，所以这个是可以讲的。对。然后像他们最近的那个 OSS 的那个发出来的那一个开源模型嘛，他们也是用到了这种滑动注意力的这一套方案。对。",
+   "timestamp": 1662,
+   "speaker": "主讲"
+  },
+  {
+   "text": "所以他们应该就是一直在用这一套滑动注意力的方案吧。对。我待会儿就讲一下，因为你刚才说 Linear Attention 这两年吧发展也有很多，你能给大家讲一下它的这个发展线索。好呀。",
+   "timestamp": 1678,
+   "speaker": "主讲"
+  },
+  {
+   "text": "像 Linear Attention 的话，它最开始的话，我觉得就是非常的不 work。对，它就算在短文本下面它也不 work。然后因为它那个最早的 Linear Attention 是 2020 年发明的嘛。然后我觉得它可能这中间的这几年。",
+   "timestamp": 1692,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就是在 language modeling 语言建模上面它都没有效果，没有跑到很好。然后后面一个比较有代表性的工作就是 RWKV 吧，然后它就是通过加一个遗忘衰减的一个机制。然后就发现 Linear Attention 它。",
+   "timestamp": 1711,
+   "speaker": "主讲"
+  },
+  {
+   "text": "scale 上去它在语言建模上面还是可以取得一个比较好的一个效果的。对。然后 RWKV 的话呢，它就是往它加的一个就是输入无关的一个 decay 嘛。",
+   "timestamp": 1729,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就是输入无关的 decay 的话就是说它那个遗忘率它是跟输入没有关系的。比方说它的遗忘率是 0.99 那样子的话，它每过一个 token 的话呢，它前面的那个 hidden state 它就要乘上 0.99。",
+   "timestamp": 1745,
+   "speaker": "主讲"
+  },
+  {
+   "text": "这样的话呢，它就遗忘掉它 1% 的这个东西了。然后它再把新的这个东西把它写进去，这就是一个叫做输入无关的一个衰减。这就是 RWKV 它用到的一个基础。",
+   "timestamp": 1763,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后这种输入无关的这种遗忘的话呢，它在之后应该是被逐渐替换成了那种输入相关的一个衰减。就比方说像我之前的一个叫 Gated Attention 前面也提到了。",
+   "timestamp": 1775,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就是加了一个门控的机制。然后像 Mamba 和 Mamba 2 的话，他们其实也是跟线性注意力很有很多联系的。尤其是 Mamba 2，Mamba 2 的话，它基本上就可以看成是线性注意力，然后它加了一个衰减。但是这个衰减跟 RWKV 非常像，然后它跟 RWKV 的区别就是说那个衰减是由输入来决定的，就是每一个 token 它的衰减率就可能不一样对，就比方说它遇到有一些 token，它觉得这些前面的内容没有必要忘，它就可以把那个衰减率设为一，这样子的话前面就根本不去做这种衰减",
+   "timestamp": 1793,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后如果它遇到一些 token，让它觉得前面这些信息已经没有用了。那这样子的话，它可以在那个位置上用一个比方说让它能衰减就等于那个的 decay 等于零，这样的话，前面的那个 state 就是被完全的把它忘掉了。对，因为它成了一个零上去嘛，所以它前面的 state 就完全没有了对，像这种输入相关的这种 decay，它就是比较灵活。能够通过这个数据来动态的学什么时候该去遗忘。然后什么时候该去记这前面这个 state，对",
+   "timestamp": 1839,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后就是第一个比较大的改进，就是把这个衰减从输入无关变成输入相关。然后第二个改进的话，就是 Delta Net 这一种路线就是把它的更新的那个公式从最开始那个简单的那个线性 attention，它用到的其实应该叫做一个叫做 Hebbian rule，对。这个 rule 的话，它就是简单的把 key 和 value 他们的外积把它加到那个 hidden state 上面，对，它这个就是一个 Hebbian 的一个 rule",
+   "timestamp": 1876,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后像 Delta Net 这一套模型，它用到的是一个叫做 Delta Rule 的一个东西。Delta Rule 的东西的话就是说每一步的时候，它先用这个 key 去取出那个memory 里面会返回一个值。这就是这个 key 它在在这个 memory 里面它本来对应的这个 value，我们管它叫做 old value。然后这个 key 它又会有一个输入的一个 value，我们把它叫做 input value，对",
+   "timestamp": 1912,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后因为它是一个有一个关联记忆网络的一个视角嘛，然后每一个 key 我们想让它只对应一个 value。然后模型也不知道它应该是对应前面的 value 还是输入的 value。这样的话，我们又有一个可以学习的一个 tune 叫做 betabeta 我们可以看成它是一个值在 0 到一之间的一个系数，用来决定我们要用多少的前面的这个 old value，然后要用多少这个输入的 value，对，我们会做一个线性组合，通过这个系数我们会来做一个线性组合",
+   "timestamp": 1944,
+   "speaker": "主讲"
+  },
+  {
+   "text": "对，然后得到它最后的那个新的 value，然后把这个旧的 value 和 key 它的外积把它从 memory 里面减出去。然后把这个新的 value 和 key 它的外积把它加到这个关联网络里面，对，这就是 Delta Net 它那个更新公式的一个high level 的一个 idea。然后相比于 Linear Attention 的话，它其实是有一个减法的一个操作在里面的，对，它不但可以，就加法的话可以把它想象成是",
+   "timestamp": 1983,
+   "speaker": "主讲"
+  },
+  {
+   "text": "往这个记忆网络里面去把它去记东西。那么减法的话，就可以把它理解成从这个记忆网络里面把它删除一些东西，对像这个的话就会比较更加有针对性的来删东西嘛，像之前那个 decay 的话，可能就是很多维度一起在做 decay 嘛。像现在的话就是只取某一个分量，然后它有一些。",
+   "timestamp": 2018,
+   "speaker": "主讲"
+  },
+  {
+   "text": "非常有目标性的这种删东西的操作在里面。对，所以 Delta Rule 代表的第二个改进，就应该是 Linear Attention 这个领域里面最近的第二个改进了。",
+   "timestamp": 2044,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就包括像 Delta Net、Gated Delta Net、像 RWKV-7，他们都用到了这个 Delta Rule。为什么 Linear Attention 从一开始效果不好到慢慢的一步改进，大家就是相信它还是 promising。我觉得每一次大家关心 Linear Attention，那肯定是因为大家碰到了一些 context wall。",
+   "timestamp": 2062,
+   "speaker": "主讲"
+  },
+  {
+   "text": "像大家最开始的时候去研究 Linear Attention，就是比方说在 2020 年左右的时候，大家去研究 Linear Attention，是因为那个时候大家遇到的第一个 context wall，就是遇到一个 context 这种墙。",
+   "timestamp": 2084,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后他就是撞到这个墙了，就是他如果想继续提高 context，那就只能找一些复杂度小于 softmax、小于平方的一些东西来了。因为当时像 Bert 在那个年代，他的那个训练其实就是 512 嘛。",
+   "timestamp": 2101,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后当时可能觉得 2048，当时在当时的那个视角，可能 8192 就是一个算一个长文本了。因为那个地方就非常的慢嘛。然后后面就随着 flash attention 这个技术的诞生。",
+   "timestamp": 2120,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后就打破了这一堵墙。然后现在看来，就是 8192 就是一个非常短的一个文本了嘛。就在这上面做训练是没有一点这个压力的。但是在之前呢，就之前的话他没有 flash attention 的时候，他是计算的话，他需要把这个。",
+   "timestamp": 2136,
+   "speaker": "主讲"
+  },
+  {
+   "text": "平方的这个 attention 矩阵要把它先把它就是要把它实例化在那个 global memory 上面，然后要把它从 global memory 里面把它搬回那个。",
+   "timestamp": 2153,
+   "speaker": "主讲"
+  },
+  {
+   "text": "flash memory 里面，这样的话他那个 memory 的那个读写，它整体的那个开销是非常的大的，然后同时因为这个 attention 矩阵会被实例化在那个 global memory，它可能就是会带来一个 out of memory 的一个问题。",
+   "timestamp": 2169,
+   "speaker": "主讲"
+  },
+  {
+   "text": "这就是最开始大家研究 Linear Attention 这个 motivation。然后随着 flash attention 的话，大家就发现这一堵墙就其实已经破了嘛，就是既然我们能用这种 exact 的方式来直接算这个 attention，那我们就没必要找一些 Linear Attention 去逼近他嘛。",
+   "timestamp": 2186,
+   "speaker": "主讲"
+  },
+  {
+   "text": "对，所以大家就 Linear Attention 的研究就开始没有那么受关注了。然后直到最近吧，就比方说像这种长文本的 decoding 又重新成了一个。",
+   "timestamp": 2208,
+   "speaker": "主讲"
+  },
+  {
+   "text": "需求量非常大的一个东西。然后就是这种 2.0 model 他要吐很多很多的 token，然后要做这种 decoding，然后这个花销的话就是就会让人们又不由自主的又重新来审视这一套的技术。然后这一套技术它本身在学界就能又有了这么久的发展嘛，尤其是在 flash attention 之后就学界其实也意识到就是说。",
+   "timestamp": 2223,
+   "speaker": "主讲"
+  },
+  {
+   "text": "如果像 Linear Attention 这一套模型，如果想让大家被大家接受的话，那它硬件上面的效率是非常关键的。对，这也就是为什么我最开始的时候就是搞了一个叫做 flash-linear-attention 一个 project。就是致力于就是把这些。",
+   "timestamp": 2250,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Linear Attention 的这一些变种，然后用 Triton 把它在就写了一个库，然后写了很多 kernel，让它能够在当代的硬件上面主要是 GPU 上面能够来快速运行。对，所以它核心是效率更高，价格更低。",
+   "timestamp": 2267,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就是每当 softmax 它的这个它的效率变成一个瓶颈的时候，大家就会回来看 Linear Attention，大家就是这样子的一个历史。Linear Attention 现在是共识了吗？",
+   "timestamp": 2284,
+   "speaker": "主讲"
+  },
+  {
+   "text": "我觉得 Linear Attention，我觉得现在共识的是就是说纯 Linear Attention 是不 work 的，就他在这种长文本下面它是有一些比较 fundamental 的一些缺陷的，然后。",
+   "timestamp": 2296,
+   "speaker": "主讲"
+  },
+  {
+   "text": "现在大家一般都不会去尝试这种纯线性的这种对嗯嗯这种模型的呃，然后像一些呃比较折中的一些方案像这种混合注意的话呢，他就是还是有很多很多的线性注意力层，但是他还是有一定数目的这种全局注意力层。这样子的话，他这个模型它的下限是有保证的，它处理长文本它也是有一定的保证的。",
+   "timestamp": 2312,
+   "speaker": "主讲"
+  },
+  {
+   "text": "因为它终归它还是有很多这种全局注意力层嘛。像全线性的这个网络的话，他可能从理论上面他就没有办法做那种长文本的 task，因为它的那个 RNN 的那个状态数目是恒定的嘛，然后随着那个 context 它那个长度增加的话，那它早晚会存不下嘛，那早晚会损失很多那种精度在里面吗？然后但是像混合注意力的话，它有很多那个全局注意力在里面，所以还是可以通过这些全局注意力来完成这些长文本的 task 的。然后像比方说像 Kimi Linear 这个 paper，然后像之前千问三那个 Qwen3-Next，他就是",
+   "timestamp": 2344,
+   "speaker": "主讲"
+  },
+  {
+   "text": "他们那个长文本比如说像 Ruler，比方说像其他 task 那个表现没有掉点，所以他在长文本上面还是有一定的能力的。然后混合注意力就会受到很多地方的关注吧。",
+   "timestamp": 2399,
+   "speaker": "主讲"
+  },
+  {
+   "text": "但是我也不知道他算不算共识，因为不同的地方还是在尝试不同的方案嘛。比方说现在比方说像 DeepSeek 他就在尝试这种 Sparse Attention 的这种方案。",
+   "timestamp": 2416,
+   "speaker": "主讲"
+  },
+  {
+   "text": "我们在 Kimi Linear 这个论文里面，你们提出的是每三层的 KDA 也就是 Kimi Delta Attention 增量注意力机制插入一层全注意力机制 Full Attention，这个比例是怎么确定的呀？这个比例重要吗？我觉得三比一现在也快变成一个共识了吧。",
+   "timestamp": 2429,
+   "speaker": "主讲"
+  },
+  {
+   "text": "像 Minimax 它之前是一个七比一的一个比例，然后 7 比一的话，可能 softmax attention 那个层数不够，然后长文本的那个保证可能没有那么好。",
+   "timestamp": 2447,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后我记得之前就是字节他也发了一个 paper，就是来研究这个 hybrid 架构，他需要百分之多少的这个 softmax attention。然后他们的结论也是说，就他们做了很多 pretrain from scratch 的一些实验然后他们就是通过改那个不同的这个 Linear Attention 的这个 moe，然后他也改那个混合的比例。然后他们的结论大概就是说三比一的这个比例是最好的。然后给起加纳带这个模块就是比其他的那些",
+   "timestamp": 2460,
+   "speaker": "主讲"
+  },
+  {
+   "text": "KDA 的要好。所以三比一，然后后面千问三 next 的话，他也是用到三比一，然后换 Gated Delta Net 这个方案。然后这个方案应该是不同的厂商，他们探索出来都是觉得这个比例是更好的吧。",
+   "timestamp": 2501,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后这个可能是最开始 Minimax 没有验证充分嘛，就之前也说他们可能最开始的评测还是有一些不足嘛，所以他们用到了一个更加 aggressive 的一个方案就是七比一。然后现在的话基本上就是都回到了三比一这个上面来了，然后我觉得三比一应该就是一个在这个不共识的这个 hybrid attention 里面的一个共识了，就是大家用三比一的一个比例来混这个模型。是不是你们在架构设计的时候始终要平衡表达能力和计算效率啊？这两者是它的核心，比如说北极星指标嘛，确实吧，我觉得还是有一些 trade-off 的。",
+   "timestamp": 2518,
+   "speaker": "主讲"
+  },
+  {
+   "text": "像 Full Attention 的话，它如果太少的话，我感觉就比方说像这种 reasoning task，然后像长文本 task，它肯定会受影响比较大。它可能一些受 context 的一些 task 没有什么影响，比方说 MMLU但是那些长文本和推理的 task，它应该是能看到的那个限量会比较大的。对。但是从另外一方面来说吧，也不是说 attention 层越多越好嘛因为像大家如果训完之后会发现绝大多数的 attention 层它可能就是没有用的嘛，对，然后它只有一些关键的层的 attention 它是有用的，对，它不是每一层的 attention 都有用的。然后这个网络它本身自己它就是有一个冗余都在里面的。这样子呢，他就给我们带来一些机会嘛，就比方说我们可以把一些层把它换成一些线性层嘛，对",
+   "timestamp": 2563,
+   "speaker": "主讲"
+  },
+  {
+   "text": "所以混合的架构就不一定，我觉得它不一定代表就是它比那个 global 要差啊。然后它有很有可能就是说它可能是一个全面更好的一个替代方案吧然后像 Minimax 他之前他们也发他说他承认了一点，我觉得非常的好，就是说他们发现 Hybrid Attention 或者 Hybrid 这种滑窗注意力在那个长文本的那个 multi-hop 多跳推理上面会有缺陷对，像这个的话呢，就是我觉得这个是应该是现在 Hybrid 他唯一的一个问题吧。对，因为他就是就我所知的话呢，我觉得我就知道他在其他 task 上面基本上是不会比全部都是 softmax attention 要差的",
+   "timestamp": 2621,
+   "speaker": "主讲"
+  },
+  {
+   "text": "他只会在这个就是这个也比较好理解嘛，就像这种多跳推理的话呢，他就是比较吃这种 token 和 token 之间的关系。所以他可能就比较吃他这个 softmax attention 他的这个层数，对这个就是，我觉得就是非常吃这个全局注意力的层数的这个任务不是很多吧，可能就只有这种多跳推理啊，然后这种长文本做 reasoning 这种会稍微吃一点。然后其他很多 task 基本上不吃的话呢，那他是完全不会受影响的。然后像这种多跳推理这个 task 的话呢，我觉得就是",
+   "timestamp": 2674,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就是如果我们去开发一些硬件高效，但是它表达能力更好的一些 RNN 的话呢，它这个 gap 它是有可能被直接被缩小甚至甚至会反超这个 gap 的，对，就是比方说像 Kimi 他最近这个 Linear 就张宇之前玩就发现啊，就是把这个力度粗的 decay 换成力度细的 decay 之后呢，他在这些multi-hop reasoning coding 和 math 这些 task 上面它那个提升还是比较可观的，对。然后就说这些 task 就是 Hybrid 可以做得更好，然后现在我觉得混合线性注意力只是",
+   "timestamp": 2720,
+   "speaker": "主讲"
+  },
+  {
+   "text": "一个开始吧，对，然后我觉得整体的还是很有可能做出就是更好的这种混合注意力机制的，就是可以去雕一下那个线性注意力的那个模块。你在过程中有给 Kimi 什么算法建议啊？对，我就是就是张宇想玩那个 fine-grained decay 嘛，然后我就帮他想了一个那个就是 chunk 那个并行的那个算法，对，感觉这个应该可能就是我对这个工作的唯一的贡献了吧。对，因为他这个都是基本上都是张宇在 Kimi做了很多很多 ablation study，基本上都是他做的。对，所以 credit 基本上都在他那里，不在我这里。然后像这样算法的话，我觉得其实也是",
+   "timestamp": 2771,
+   "speaker": "主讲"
+  },
+  {
+   "text": "之前就是有一篇文章叫做 combo，然后他就是设计到一个新的算法，能够把那个 gated delta 在他那个求力的那个算法把它减少一次，对。",
+   "timestamp": 2826,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后我看完那个算法之后，我就发现，哎，那我就可以把那个 GDN，叫 gated delta net，他那个求力把它减少一次。然后我又紧接着我又推了一个能够适用于 KDA 的这个算法，然后我就把这个算法告诉张宇了，然后张宇他就去写 code 去实现这个算法。然后就发现这个算法还是他的这个 scalability 来说，还是比之前的那个算法要好一点的，对。问一个很 general 的问题啊，是一个研究员想问你的，attention 到底应该怎么设计？这个问题的话，我觉得现在可能就只有两条路线，两条比较主流的路线吧。",
+   "timestamp": 2841,
+   "speaker": "主讲"
+  },
+  {
+   "text": "一种就是 hybrid 线性嘛，然后一种就是 sparse 嘛，对。然后我觉得这两种它其实都是非常的 promising 的。然后另外可能有一些比较非主流的一些 attention 设计嘛，就比方说我上次看 Meta 还放了一个论文，就是搞一个三次方的 attention，就是嫌平方复杂度它还不够，他还要搞一个三次方的。",
+   "timestamp": 2886,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后像有些地方它有一些比较有意思的一些平方复杂度的一些 attention 的变种嘛，比方说 Baidu 他之前有一叫做 Deltaformer 的，就相当于就是把 Delta 入伍的思想把它引入到 softmax attention，能够让他表达能力更强。然后像这个工作我觉得也非常有意思，对。然后改进注意力的话，他要么就是把 softmax 让他做得更好嘛，要不然的话就是做一些更加高效的一些 variant，比方说 sparse attention 或者这种",
+   "timestamp": 2916,
+   "speaker": "主讲"
+  },
+  {
+   "text": "混合线性的这种 attention 嘛。然后这两种我觉得它也是可以结合的嘛，对，他们有各自的优点和各自的缺点嘛。像 Sparse attention 的话，他还是做 retrieval 肯定要更强一点嘛。但他的缺点就是说他 KV cache 他不能省。",
+   "timestamp": 2954,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后像线性的话，他可以省很多 KV cache。所以我之前写了一个知乎的回答，我就说，这两种方案为什么我们不能把它结合到一起呢？就比方说我们可以让 sparse attention 去取代这种混合注意力里面的那个全局的那个注意力层。",
+   "timestamp": 2970,
+   "speaker": "主讲"
+  },
+  {
+   "text": "这样的话，我们就不需要有一个全局注意力的那个复杂度在了，但我们还是要存那个 KV cache。但剩下很多层的 KV cache 就可以通过这个线性注意力把那 KV cache 的 size 把它打下来。这样子的话，我觉得可能就是我目前心中比较理想的一个高效的一个架构了，对，就是因为他们什么高效不掉点而言的话，是这样子的，对。所以 Linear attention、sparse attention 的未来的关系可能是融合到一个统一的框架里面对吧？",
+   "timestamp": 2990,
+   "speaker": "主讲"
+  },
+  {
+   "text": "对，因为我觉得线性 attention、sparse attention 其实没有什么竞争关系吧。我觉得线性 attention 的这个竞争对手可能更多的是 sliding window attention 嘛，对。像比方说像 GPT-3 他那个论文里面提到的那个全局混 sliding window那 Sliding window 的话，它如果让这个线性去取代这个 sliding window，能够让它更好的话，那那和未尝不可能对吧。所以你觉得怎么把 attention、sparse attention 能做更好的结合？现在有人在探索这件事吗？",
+   "timestamp": 3022,
+   "speaker": "主讲"
+  },
+  {
+   "text": "工业界的话，我觉得，就我所知，我应该没有看到有人在同时去结合 Sparse Attention 和线性的 attention。但学界有一些工作，还是有一些这方面的探索的，就是有些曾用 sparse，有些曾用Linear Attention。所以 DeepSeek 选了 Sparse Attention，Kimi 选了 Linear Attention，这其实可能也是阶段性的，他可能未来会探索一条新的路，就是把两者都结合，现在也不是 face 级别的关系",
+   "timestamp": 3059,
+   "speaker": "主讲"
+  },
+  {
+   "text": "嗯，对，我觉得混合注意力的话，它 decoding 长度上去之后他的问题就是说他还是会被这个全局注意力他的这个效率把它 bound 住。对，然后后面那个瓶颈就主要在这个全局注意到这个效率上面了这是，对，然后像全部都用那种 Sparse Attention 的话，它平均可能是在 KV cache 的管理上面对。因为它还是不省 KV cache 嘛，所以等长度上去了就可能要做很多各种各样的 KV cache 压缩这类的工作",
+   "timestamp": 3097,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后两者还是有各自的问题的。它的结合是比如说可能是不同的层用不同的 attention 吗？我觉得这后金的话就是把混合注意力它里面的全局的注意力把它换成 Sparse Attention，我觉得理论上只要 Sparse Attention 它能选得准的话它是完全可以取代 Full Attention 这个层的。但它现在问题可能是选不准，这是一个很大的问题。然后这也是为什么可能是为什么就是 DeepSeek 他",
+   "timestamp": 3135,
+   "speaker": "主讲"
+  },
+  {
+   "text": "最近放的那个 DSA，他要用蒸馏的方式来尽可能的让他那个 indicator 就是来选 token 选得准一点，这也可能是一个原因。OK，选得准选不准的核心的瓶颈在哪儿啊？我觉得就是学习难度吧，像 Sparse Attention 的话，如果你从头开始训练它可能那个梯度不太准呀，然后。他可能学着学着他就选不准那个 block 了，他他学会选 block 还是挺难的。他有各种那种稀疏梯度的问题吧。对像 Sparse 的话，他经常就会有这种问题嘛",
+   "timestamp": 3176,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后像蒸馏的方式的话，它其实就是已经让一个训好的一个就是全部都是 softmax attention 的一个 teacher model 来蒸馏一个它那个 token 的选法，那这个已经那就可以就是选得非常的好嘛，这个从学上面来说也是 make sense 的。你觉得 Kimi 这个工作它相比年初的 Minimax M2 的工作它的进步在哪里啊？它主要就是在于线性注意力它那个模块它它还是会好很多的。就像我之前说嘛，就是 lightning attention 给人的感觉就像一个两年前的工作。就还停留在 retention 的那个版本",
+   "timestamp": 3216,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后像这两年的话，我觉得线性注意力还是有很多发展的。然后这些发展我觉得都是 work 的，就是已经有，就比方说千问和 Kimi 都发现就是这两年有一些进步。比方说那个门控比方说那个 delta rule 都是有用的嘛，所以把这些最新的进展把它融合进来肯定是更好的嘛，然后像 Kimi 甚至在之前的工作的基础上面还把它新开发了一个 KDA 嘛，然后让它的那个模型的能力会更强嘛。然后另外的话可能他还有其他不同吧，就比方说 MOE 的话，像 Kimi，他应该用的是 fine-grained MOE 嘛，然后 M1",
+   "timestamp": 3265,
+   "speaker": "主讲"
+  },
+  {
+   "text": "M1 我记得他那个 MOE 好像还比较粗吧，他还没有用到这么 fine-grained 的这个 MOE 嘛。对，所以就是有很多种可能性。如何做一个公平的比较，比较一下 Linear Attention 和 Sliding Window Attention？Sliding Window 和 Linear Attention 做公平的比较的话，我觉得可以有两种嘛，一种的话就比方说控制它的这个 state size，就是 Sliding Window 的话，它有 KV cache 嘛。它有 KV cache 的话，这个 KV cache 它是因为它是滑窗，所以它那个 KV cache 的上限是被 bound 住的。",
+   "timestamp": 3320,
+   "speaker": "主讲"
+  },
+  {
+   "text": "这样的话呢，我们就可以把他这个 KV cache 的上限，他的这个 size 当成 Sliding Window Attention 的他一个 state size，然后 Linear 的话呢，他有 Linear 的那个 state size 嘛，对他有那个状态数。",
+   "timestamp": 3364,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后如果这两个东西大概在一个 level 的话呢，我觉得就是一个公平的比较吧。对，因为像 decoding 的时候呢，它 Sliding Window 和 Linear Attention 因为 decoding 的话他基本上都是一个 memory bound 的一个过程嘛。",
+   "timestamp": 3384,
+   "speaker": "主讲"
+  },
+  {
+   "text": "所以只要他的这个 state size 差不多，那他 decoding 的效率就不会差太多了。对，因为 memory bound 的话呢，他主要就是看他读多少 state 嘛。然后只要他们这个 state 差不多大，那他们这个 decoding 的效率基本上就会差不多大。",
+   "timestamp": 3400,
+   "speaker": "主讲"
+  },
+  {
+   "text": "因为 decoding 还是主要是 memory bound 的。对，说到算法的就是眼睛啊，它最早从 Transformer 到 MOE，然后到现在大家探索 Linear Attention 或者 Sparse Attention，它的这种渐进式的创新，你觉得它优化的最终的目标可能是什么？然后最终可能形成的一个算法的共识会是什么样的？我觉得这些优化基本上都是体现在给定你相同的 FLOPs，你怎么去更好地利用这些 FLOPs，然后取得更低的损失函数嘛。对。",
+   "timestamp": 3419,
+   "speaker": "主讲"
+  },
+  {
+   "text": "像 MOE 这个技术就是前两年可能比方说 2023 年的时候都在传 GPT-4 是 MOE 嘛，但也有很多地方不太敢跟的嘛。然后像现在的话 MOE 基本上都是已经变成一个显学了嘛，就是每一家都会做这种混合的 MOE 嘛。对，像 MOE 的话，它其实也是一种，它可以想象成就是更加高效的一个 FFN 的一个替代品。对，就是它可以更好地去扩大那个 FFN 的这个参数量。",
+   "timestamp": 3455,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后同时呢他又保证它那个 FLOPs 普遍，这样子的话呢，他付出相同的 FLOPs，他能在一训练里面取得的那个训练的 loss 就会越低，对吗？这就是一个点。",
+   "timestamp": 3489,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后我觉得 MOE 它可能是近几年就是突破最大的一个在架构方面就是突破最大的一个方案嘛。对，然后下一个突破点可能就是在 Attention 嘛，因为Transformer 就两个模块嘛，一个 M 一个 FFN 一个 Attention，现在 FFN 基本上已经雕成了这种混合的 MOE 的这种形状嘛。对，然后 Attention 我觉得大家也是可以来雕一下的。对，就是 why not对，这样的话呢，他比方说在长文本啊下面的话呢，他付出相同的 FLOPs，他可能取得那个 loss 也会更低嘛。对。",
+   "timestamp": 3503,
+   "speaker": "主讲"
+  },
+  {
+   "text": "我觉得这两套思路都是要的，减少 FLOPs，然后能够让它像 FFN 的话，它减少 FLOPs，它就可以去用更大的参数量、更大规模的一个模型。",
+   "timestamp": 3544,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就比方说你总参数量就可以堆高了，因为你这个 FFN 分的算力减少了。大家都知道，在大规模训练下面，FFN 的计算是主导的。把它换成这种混合 MOE 的话，它其实是能降低很多很多这种 cost。",
+   "timestamp": 3557,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后 Attention 它 scale 的主要不是参数量，它 scale 的就是那个 context 的 window size。然后如果这个 Attention 它的 FLOPs 在长文本下面能够能够把它打下来的话，那我们就是做那种长文本的生成。然后比方说你有很多 agent，让他去处理很多很多 workflow，然后为很多很多 context 给他做。这样的话他也会benefit 放这个更大的 context window 的。如果把模型的架构比作比如说大脑的结构，你觉得 MOE 和 Attention 它们分别代表的是大脑的什么组件？能这样去形象化地去理解吗？像 Attention 的话，它应该就相当于 working memory，就是那种工作记忆，它就是",
+   "timestamp": 3575,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后像 FFN 的话，就有点像那种我忘记人的大脑存那种消息的那种。对，可能就是海马体，就是来存、就是存储这种信息的，就是过去信息的。像 FFN 它基本上会被看成是一个电子对的关联网络，它可以记下很多很多这种 knowledge，就像这种 world knowledge 都会被他寄到这个 FFN 分里面这就是一些 world knowledge 会存下来。然后 Attention 的话，就是比方说你在一个新的场景，然后你遇到新的这种喜来油，然后你会读到新的 context，然后他会在这个 context window 里面就动态地来来做这个处理这些信息。那就有点很像我们人大的那个工作记忆那个 working memory。它更偏及时性一些",
+   "timestamp": 3630,
+   "speaker": "主讲"
+  },
+  {
+   "text": "对对对。当现在数据遇到数据强数据的瓶颈比较明显的时候，是不是算法的创新变得更重要了？我觉得是的，就是因为你要算是数据里面去压缩更多的智能对，我觉得之前的话，就比方说你数据一智能 scale 的话，你谈这个 data efficiency 就是没有什么特别大的那个用途，因为就是大家变眼睛加这个数据就行了，就让它模型继续 scale up，然后继续加数据。所以大家都不需要去动算法了，然后大家就只需要买卡就行了。然后现在如果有这种数据墙，然后还有这种",
+   "timestamp": 3683,
+   "speaker": "主讲"
+  },
+  {
+   "text": "算力墙的话，那可能最终还是要回到这个算法这种本质的东西上面来的。我觉得这些东西都是缺一不可的，就比方说像 Data、像这种算法、像这种算力，就是三、就三有点像三匹马车，就是来驱动整个人工智能的发展。然后我记得之前像 OpenAI 的 CTO 他也说，就可能在这个节点上面算法的这个研究的重要性可能会被重新抬高。如果你记得那个采访的话，他应该是这么说过的。",
+   "timestamp": 3729,
+   "speaker": "主讲"
+  },
+  {
+   "text": "你觉得现在的架构 Transformer 架构它的天花板是什么呀？它的天花板啊，我觉得还是先把efficiency 的问题解决掉吧，因为现在还没有解决掉 efficiency 的问题。然后他处理一个很长的一个 context window 还是有一些局限性，所以大家会做很多上下文工程，做一些 RAG 呀来来通过一些其他的方式来做这些问题嘛？但如果你把 context 的问题解决掉的话，那 RAG 这一套技术都不需要了嘛？你直接把它放到 context 里面做 in context RAG 就行了。",
+   "timestamp": 3766,
+   "speaker": "主讲"
+  },
+  {
+   "text": "对，然后我觉得天花板的话就先看看能不能就是把全局这个注意力把它干掉吧，对这第一点就是因为它确实它是阻止这个context window 继续 scale up 上去的一个主要瓶颈嘛，所以这个瓶颈我觉得是早晚都要把它弄掉的，这是第一点。然后第二点的话，可能就是Continual Learning 嘛，对，然后像现在这种 Transformer 架构还是没法做 continual learning 的嘛，对，然后之后 continual learning，让 AI 自己学习这种，甚至。",
+   "timestamp": 3810,
+   "speaker": "主讲"
+  },
+  {
+   "text": "甚至大家不都想把 pretraining 这个地方变成直接从 RL 开始，让这个模型直接从零开始学吧，不给它做这种 pretraining 嘛，对，像这种新的方式可能就是之后的这种探索嘛，对。",
+   "timestamp": 3851,
+   "speaker": "主讲"
+  },
+  {
+   "text": "一个研究员问你，如何把 Linear Attention 的 Transformer 继续 scale up。我觉得 scale，我觉得 scale up 应该是没有什么特别大的问题吧，对，然后我觉得可能还有一点的话就是说。",
+   "timestamp": 3867,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就像说那些配套的这种基础设施还是需要继续搭的，对。像 flash-linear-attention 只是提供了一些 Triton 的一些 kernel，基本上就是可以凑合用，但是它的那个效率肯定不是最优的，因为它是 Triton 写的嘛，对。",
+   "timestamp": 3883,
+   "speaker": "主讲"
+  },
+  {
+   "text": "所以如果有志向投入这个领域的，比方说一些公司，或许可以花一些精力去优化这些 kernel，对这个是对继续 scale up 上去有好处嘛。然后像 Inference 那边的那种，我觉得现在像 Inference 那边的支持已经在逐渐变多了。就比方说像半年前我参加MiniMax 它有一个那个圆桌讨论一样的东西嘛，然后当时主持人是金贤老师、俊贤老师，问我这个领域它主要的瓶颈是什么，我当时说是英法的那个配套没有跟上，对。",
+   "timestamp": 3906,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后当时军前老师还觉得挺意外的，以为我会回答一些别的东西，对，然后其实事情上就是这样子嘛，我觉得算法层面可以，就是比方说像今年的这个发展就已经可以去大规模地来试了嘛，比方说 Qwen3-Next 和 Kimi Linear，这些都是可以大规模这些试的了。然后后面 deploy 的这种瓶颈的话，可能就是更多就是在这种配套设施像因为这两家发这两个模型嘛，那开源社区就是支持力度也挺大的嘛。像之前比方说 SGLang 它都不支持这种 hybrid model 做 inference 嘛，然后现在就是趁着这个机会就可以把",
+   "timestamp": 3950,
+   "speaker": "主讲"
+  },
+  {
+   "text": "千万三 next 啊，然后像 MiniMax M1 这些模型就是加一些这种推理引擎的这种 support 嘛，对，我觉得是一个正相的一个流动，就是正相的一个领域，正相发展的一个过程嘛，就像这些做机模的厂商他们去做一些比较 promising 的结果，然后把它发开源，把这些开源位的把它发出来。",
+   "timestamp": 3997,
+   "speaker": "主讲"
+  },
+  {
+   "text": "那些做推理引擎的人就会有很多动力来想办法支持这些东西。当这些英法的配套更好的时候，比方说别的公司可能就是嗯觉得像 Linear Attention 他的英法的那个生态太太差了。就是可能就算做出来这个生态不好可能他他实际上 deploy 它的成本也很高嘛。对，但现在如果只要这个生态做起来了，然后就会有一个正相循环的作用，我觉得。你觉得现在中国的算法创新相对于硅谷来说是差不多更强还是落后的？",
+   "timestamp": 4024,
+   "speaker": "主讲"
+  },
+  {
+   "text": "我觉得国内算法创新肯定是更强的。主要是 inference 架构的话，那肯定是国内更强的，我觉得这也是有一些有一些生态地位不同。比方说国内没有那么多卡，他们其实对 efficiency 的要求是更高的。所以他们更有动力来尝试这一些更高效的 Linear Attention 这样的变种然后像硅谷有些公司基本上就是卡太多了，他们就懒得搞对。嗯，反正三驾马车你总得有一有一辆跑得快一点。对对对他他们有那个算力，那也能凑合跑吗对",
+   "timestamp": 4069,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就是脑子长得不怎么样无所谓，反正我先算了一堆上去。然后我觉得硅谷这边感觉美国的公司会更注重优化一点，就像 optimization。就比方说优化器，像国内公司也感觉在逐渐在用。比方说像 Kimi，他也是最早吃 min 这个螃蟹的一个地方。然后给我的感觉就是美国他们对优化器的投入明显是比国内对优化器的投入要大一些的。",
+   "timestamp": 4111,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Kimi 的 Linear Attention 的效果跟去年 DeepSeek Sparse Attention 的效果比哪个更强呀？我觉得就是效果对比的话，需要有个地方来做一个 Apple to Apple 的一个比较，因为这个东西就是非常的tricky，就是不太好比。然后我觉得不同的地方训出来不同的，它可能就是完全不能比了，因为它那个训练架构啊。",
+   "timestamp": 4146,
+   "speaker": "主讲"
+  },
+  {
+   "text": "那个 data recipe 啊、那个优化方案呀完全都不一样的，他就没有一个 apple to apple 的一个比较。像 Kimi 他最近这个 report，他还有一点就是说他有一个 apple to apple 的一个跟full attention 的一个比较。他是有个 apple to apple 的比较的，但他没有 apple to apple to sparse attention 一个比较。要是有一个地方能做慈善来 apple to apple 来比一下，让大家能更好的指导就更好了。",
+   "timestamp": 4172,
+   "speaker": "主讲"
+  },
+  {
+   "text": "但现在因为没有人做一个 apple to apple 的比较，所以这个问题我也不知道哪个会更好。这个很有意思啊，为什么 Kimi 不做这个比较，他比较的是 full attention？他在开头就写了说他们是第一个验证了性能超越 full attention 的混合 Linear Attention 架构。可能还是资源有限吧，就如果就有那么多卡的话，那可能先投入一个路线去验证。然后如果验证出来了再去投入另外一个路线，看看有没有可能比方说把全局注意力再把它替换掉。感觉就是没有这么多卡来同时来跑一些",
+   "timestamp": 4202,
+   "speaker": "主讲"
+  },
+  {
+   "text": "不同的方案的对比。然后像硅谷的话有很多东西都闭源，所以你也不知道他们有没有跑一个 apple to apple 的比较。你看那个 Kimi Linear 的论文，你觉得还有哪些是值得大家关注的呀？",
+   "timestamp": 4242,
+   "speaker": "主讲"
+  },
+  {
+   "text": "前面说就是这个线性注意力的模块嘛，然后还有可能就全局注意力它的那个用 RoPE 还是用 NoPE 的一个比较吧，对。像 Kimi 他选的是用 NoPE，然后像千万 3-Next 的话，他是选的是一个 partial RoPE，对他就是 25% 是 RoPE，75% 是 NoPE，对。我觉得在这种混合注意里面，大家都在砍 RoPE 吧。但是看大家砍多少嘛，像千万三辆砍了 75%，然后像 Kimi 砍了百分之百，对",
+   "timestamp": 4259,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后像这种长度外推啊，这种就感觉现在看起来的话就是 RoPE 在这种 hybrid 架构里面可能会不会比较阻碍这种长度外推，对然后这个地方其实也没有共识嘛，就是大家也不知道是用有些还是用 RoPE，有些还是用 NoPE，我觉得这个地方还是没有共识的。然后有些地方还用 partial RoPE，对提一个就是题外话，你有关注最近 DeepSeek 它的那个新的工作。就是 DeepSeek 他发了一个 OCR 的 paper，就知道大家就是说",
+   "timestamp": 4298,
+   "speaker": "主讲"
+  },
+  {
+   "text": "其实数据撞墙的时候还是有很多那种就书籍啊 PDF 里面有大量的数据的，所以他们做这个 OCR 可以帮他们更好的洗一些 data 出来，然后来做 pretrain，然后另外的话呢，他们说是用 OCR 来做这种 context compression，这一点的话呢我觉得是一个有意思的一个劳动，对但我不确定这个方案怎么样，对。千万的工作你有参与没有，就千万 3-Next 的话啊，我就基本上类似吧，就是我会他们要是碰到什么问题啊，我就可以帮忙打一下，对",
+   "timestamp": 4339,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就是不参与他们去模型什么的就是如果他们有一些学术上的讨论的话，我是会跟他们讨论的，对，我跟千万 3-Next 那个训练的那几个同学都还挺熟的，对那个 MiniMax 参与没有，没有。OK 所以你参与如果参与了他们应该不会用这个方案。我会觉得这个方案在开倒车OK 我觉得你用词很好玩啊，你总是在用就是把这个架构玩一下或者雕一下这种词哎，这个是一种研究员之间的文化吗？",
+   "timestamp": 4387,
+   "speaker": "主讲"
+  },
+  {
+   "text": "我觉得雕这个字好像还挺常见的吧，就是。有种雕花的那种自嘲的那种说法嘛？哦哦，就是杨松琳接说比较时尚雕花是吧，现在没办法算力不够数据也有限了，所以只能雕但是对但是我觉得雕架构还是挺有用的嘛，像像 DeepSeek MoE 那个标出来之后大家都已经成为一个共识了嘛，基本上等于一个共识了。就很多地方会用那个 DeepSeek 的那个 MoE 的方案嘛，对如果在他之前然后他他在做那个那可能大家也会说可能在 DeepSeek MoE 嘛，对。然后感觉雕已经变成一个常见的形容词了形容，我觉得它不是一个贬义词了，我觉得它是一个就是把一个模块把它",
+   "timestamp": 4427,
+   "speaker": "主讲"
+  },
+  {
+   "text": "打磨到更好，对。对，如果数据的 scaling 能够非常突出的话，其实没有必要雕，就堆数据就好了，当数据还很少的时候。像比如说机器人领域现在就是数据就没什么数据啊，那只要加数据它就能够显著的效果提升，那就没有必要去做模型新算法的创新。对，这是一点吧。所以 robotics 最应该做的应该还是先把数据这个问题搞定吧。对，然后数据搞定之后再回来看这种 efficiency 的问题也不迟嘛，对。",
+   "timestamp": 4477,
+   "speaker": "主讲"
+  },
+  {
+   "text": "你做 AI 的 research 心理的是什么？你是怎么进入 AI 这个行业的呀？AI 的行业的话就是本科的时候就对新的 deep learning 挺有兴趣的。然后当时 Master 在上科大念 NLP 嘛，那个时候就已经进入 AI 了。然后 23 年、22 年就是 ChatGPT 这一波就是 large language model 风靡开来嘛，那做 NLP 的人那就基本上都来做 language model 了嘛，对。然后做 AI，我觉得现在更有意思一点，就是比之前会更有意思一点",
+   "timestamp": 4514,
+   "speaker": "主讲"
+  },
+  {
+   "text": "因为之前可能大家还是在分 task 来做嘛，然后现在可能都比较 unified，然后可能就是会比较 focus 更加通用的一些问题来了，对。就不需要去操心某些特定的 task 嘛，因为你只要穿一个很好的机模然后你对不同的 task 都可以用嘛，你无非是 post train 的时候你要注意的地方不一样嘛？然后现在的话就是感觉自己做的东西的话可能就是能看到更多的影响力嘛，然后这一点感觉还是挺，就是看到自己开发的东西被大家用还是挺开心的嘛。你过程中有遇到过什么样的挫折没有？我感觉我读 PhD 好像这些工作都还挺顺的",
+   "timestamp": 4559,
+   "speaker": "主讲"
+  },
+  {
+   "text": "没啥是吧。对，然后感觉就这些工作都还挺连贯的吧，对，然后挺顺的。我觉得还是因为可能是读 PhD 之前就是花了半年的时间来调研这些东西，然后可能对这个领域的理解会深很多，然后就生根这个领域来做呢，其实问题也不是很多吧，因为在这个领域非常熟，然后碰到什么问题大概也知道怎么去解，对读 PhD 前花半年去调研，这个是做的是你什么样的工作是入学之前的半年是吧？就之前申请完半年嘛，就申请完之后有半年可以自由的时光，然后",
+   "timestamp": 4611,
+   "speaker": "主讲"
+  },
+  {
+   "text": "当时就基本上就是在调研这种架构的这种 paper 嘛，然后当时读了很多比较老的 paper 嘛，就比方说像 Delta Net，它最早是 2021 年就是那个 A S T M 支付的那个 paper，然后当时我就对这个工作有印象嘛，然后后面的话就。后面就那年年底嘛，就做完那个 gating innovation 然后发现这个领域的话，大家会对那个 in-contextrecord 就是从那个前面的文章里面去做一个 retrieve 这个 task 会感兴趣。然后这个就让我一下子联想到了那个 2021 年那一片工作了，对，因为之前的这个整个领域它把握的非常的",
+   "timestamp": 4657,
+   "speaker": "主讲"
+  },
+  {
+   "text": "通彻嘛，所以我知道就是如果领域大家其他其他人关心这个问题的话，我应该从什么角度去切入，然后我也知道他前面工作有什么问题嘛，比方说 2021 年 Delta Net 的话，他是没有 hard hardware efficiency 的一个保证嘛。对，然后我就觉得，然后我后面就觉得就交业这个工作之后做 Delta Net 的话我就知道 Delta Net 是一个很好的一个模型，然后它的缺点就是现在大家还不能大规模用起来。如果我能开发出一个算法，能把它 scale up，那就是一个非常有意义的工作。对，我大概就是这套逻辑念嘛。",
+   "timestamp": 4707,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就可能也是运气好吧，就 3号正好能推出一个能够把它 scale up 的一个算法，对，然后后面的话就是后面的话就可能就是像 Gated Delta Net 的话呢，就是沿着这个工作做。因为当时发现等他那还是在很多 task 上面是打不过这个 Mamba 的。对。我当时就觉得打不过就加入嘛，那我就把 Mamba 的他那个 gating 拿过来，把 Delta 再加回来。对，这样子的话就把它A 加 B 变成一个 Gated Delta Net。对。我感觉我做的东西就是会看这个领域它需要什么样的工作嘛，然后哪些做什么样的东西会带来更多的这种领域的影响力嘛，还有业界的影响力嘛。对",
+   "timestamp": 4753,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后就是如果当你很清楚你要做什么的时候，你其实是不会遇到什么挫折的。对。就是接触 technical 的那种 challenge，我觉得都是有办法把它搞定的。对，我就更大的 challenge 就是你不知道你要做什么东西，你不知道做什么东西是有用的，我觉得这个才是最大的 challenge。那你核心是从历史中学习了很多。对吧，我觉得我还是挺喜欢看最早的那些 paper，我觉得那些 paper 写的都挺好的。然后我管这个叫做考古。对，因为我就喜欢考那些古代的 paper。就古代的话可能 2021年也算古代嘛，因为",
+   "timestamp": 4803,
+   "speaker": "主讲"
+  },
+  {
+   "text": "可能现在一年前的 paper 叫老 paper，那五年前的 paper 那肯定叫做古代的 paper 了。对。那半年你读的最老的 paper 是到什么时候？",
+   "timestamp": 4845,
+   "speaker": "主讲"
+  },
+  {
+   "text": "最近半年吗？就是你调研的那半年。哦，那半年啊，可能就是读到比方说 201几年的文章吧。读了多少？因为我觉得我可以说这个里面的文章我基本上都读过一遍。对。这个做到的人很少是吧。对，我觉得不同的人有不同的 research philosophy 吧，我觉得就一定要把这个领域里面值得看的文章全部都看一遍。对。你为什么在 AI 的众多领域分支里面你喜欢的是架构？因为我比较喜欢做算法嘛，然后当时觉得那些 model，然后就可以看出哪些东西是值得做的嘛。对。然后就想做一些比较通用的，然后整体都是对这种 large language model 有用的一些 work 嘛，然后请问一下自己的兴趣，然后发现",
+   "timestamp": 4856,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后还正如最开始说到嘛，就是像黑 Z research 他们有很多博客，然后主要还自己喜欢做算法嘛，然后就发现这个领域很顺合我来做。对。你数学是不是很好？应该还挺好的。对哎，为什么因为这篇论文里面这么多公式？我觉得这些数学都不是很难啊，都是一些矩阵的一些矩阵的一些乘法啊这类的东西。然后像像线性注意它有 R 的形式的话，它会有一些 recurrence 嘛会有一些线性转移方程那些公式嘛。然后变行的话呢可能就是",
+   "timestamp": 4913,
+   "speaker": "主讲"
+  },
+  {
+   "text": "并行确实数学会比较多一点，对，那个东西比较 tricky。对，他这个论文里面显著比其他论文的数据公式是要更多的。因为我觉得线性注意力它主要就是一个玩矩阵变换的东西嘛，它可以把一个平方的东西变成一个线性的。",
+   "timestamp": 4956,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后他就是玩这种矩阵变换，对，然后他从 recurrent 把它变成 chunk，他们都等价的嘛，但他们都涉及到很多这种矩阵变换嘛，对，所以他数学多一点，我觉得也很正常吧。你刚才提到你读博士前半年做了很多算法的考古，能给大家讲讲就是算法是怎么一步步引进到今天的，这段算法历史。",
+   "timestamp": 4974,
+   "speaker": "主讲"
+  },
+  {
+   "text": "那我从 Transformer 开始讲吧，就 Transformer 的话，它感觉可能就三个模块吧，它一个就是注意力机制，然后另外一个是位置编码，然后最后就是 FFN。然后最开始那几年我感觉可能加个 research 非常多吧。然后有一些架构的改进也确实被用到了今天，比方说比方说像相对位置编码嘛，比方说像 RoPE，它最开始的话 Transformer 的话它是绝对位置编码。然后像今天基本上都改成这种相对位置编码了嘛。",
+   "timestamp": 5000,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后像 MOE 的话，我觉得可能也是从 2021 年左右就开始发展了，然后可能中间有一段时间大家可能就不怎么信 MOE 嘛，然后后面就发现，比方说像 DeepSeek 一个把 MOE 做通了，然后大家又回来重新做 MOE，然后现在 MOE 应该就是他都会用的东西嘛。",
+   "timestamp": 5045,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后像 Attention 的话呢，Attention 的这种变种可能就更多了。像前面也说到像 2020 年前后可能和 Attention 的变种就非常非常的多。其实也主要就是两种变种嘛，第一种就是线性注意力然后第二的话就是稀疏注意力。他们线性注意力的话，他们就会搞很多那种 Kernel method 去 approximate softmax attention，然后在今天来看，我觉得这是一个非常",
+   "timestamp": 5072,
+   "speaker": "主讲"
+  },
+  {
+   "text": "错误的方向吧，我觉得就不应该去用 kernel method 去估计这一些 softmax attention 了。然后有一些好工作的话可能就会因为没有 follow up，然后被埋没在文献海里面呢。比方说像 Delta 这个工作啊，我前面也说他 2021 年就有了嘛。然后 Delta rule 那个东西可能后面几年就根本没有人 take it seriously，就是没有什么 follow up work。然后从时间线上来说呢，演化来说呢，可能有一些技术比方说像这种",
+   "timestamp": 5106,
+   "speaker": "主讲"
+  },
+  {
+   "text": "稀疏度的这种遗忘可能很多年前就有了。比方说像这个稀疏度的这种 DK。至少 ICLR 2022 年它可能就有一篇工作了然后最早的话我可以考古到 2016 年，然后但后面的话比方说 RetNet 2023 年他反而用的是一个遗忘速率更粗粒度的 DK所以我觉得可能就是之前的技术不能更好的传承下来吧。然后我又比较喜欢把所有之前所有的技术全部重新审视一遍，然后选一些我觉得最 make sense 的技术来做，然后可能",
+   "timestamp": 5149,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就比方说像 Delta rule 这个技术又可以重现光芒吧，对。但如果没有我来 follow 的话，可能就不好说了，可能这一套技术路线可能就会掩藏在文献海里面了，对。",
+   "timestamp": 5194,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后像 Sparse Attention 的话，他们最早可能就做一些 static 的 sparse attention，像 nonformer 呀那种 big bird 呀，他们会有各种各样的sparse attention，然后好像后面就逐渐收敛到用 sliding window 了。然后可能近几年的话他会有一些不一样的东西出来。就就是早几年比较少，但是最近又比较多的，比方说像动态稀疏，像 Kimi 的 MoBA，然后 DeepSeek 的这种 Sparse Attention 都属于动态稀疏，对，然后总的来说呢就是",
+   "timestamp": 5212,
+   "speaker": "主讲"
+  },
+  {
+   "text": "我感觉整体还是在不断演进嘛，然后可能它整个发展就是需要有一些技术可能需要 re-think 几次，对，然后很多多少少的话感觉这个发展还是会有一些有点螺旋上升的味道在里面吧，对。其实历史中已经有很多的工具，但是今天我们需要拿哪些工具来运用推动今天的算法演进，其实是一个很关键的事儿。对的对，我觉得其实很多历史的算法它其实很先进的，但是可能当时的同行没有意识到这个工作的价值，对，然后可能那个工作就被埋没了。然后也有可能就是那个工作它的配套，比方说那些代码开源代码做的太烂了，然后其他人想 follow 也没法 follow 嘛",
+   "timestamp": 5255,
+   "speaker": "主讲"
+  },
+  {
+   "text": "对，所以对，所以总的来说就是。我觉得如果今天做工作的话，可能的话就是比方像我我就会把这种代码把它做的好，让大家好用，所以这一套技术肯定能把它让它流传下去对。然后别人的工作之前的话我就会找一些我觉得 make sense 的一些工作嘛，然后让他尽可能的看看他这个潜力有多大吧，对然后又说回这比方说像架构里面的算法的话。因为它算法的这种 variant 也太多了，然后试架构的话那肯定还是需要很多算力来试的",
+   "timestamp": 5311,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后有很多算法可能只在小规模下面有 work，然后可能到大规模就不 work 了，这个是非常常见的，对，然后可能对，可能比方说像今年国内公司又对开源重新有兴趣了，那可能今年可能会大家见到价格的这种开源工作会更多一点，然后变化可能会相较去年来说，可能大家会觉得价格的变化比去年会多很多吧。",
+   "timestamp": 5357,
+   "speaker": "主讲"
+  },
+  {
+   "text": "你的 Delta rule 是什么给你带来的灵感啊？就是 2021 年嘛，那个工作，就那工作是他们提出来的嘛，对。然后我就想了一个并行算法嘛，然后其实就挺类似于flash attention 之于 softmax attention，对，其实就是一个算法能够让它硬件搞小才来实现的，对。就是如果没有 flash attention，那 Softmax attention 也走不到今天嘛。然后像没有那个变形算法的话，那 Delta 那肯定也不能走到今天的，就大概是一个这样子的关系，对",
+   "timestamp": 5387,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后我觉得我做 research 可能就是比较喜欢从实际上的这种硬件的这种亲和力来研究的，就是看因为我看一个算法有没有潜力，我会来分析这个算法它的这个并行潜力有多大，它的 scalability 会有多大？然后我会在历史的文献海里面找出一些。",
+   "timestamp": 5425,
+   "speaker": "主讲"
+  },
+  {
+   "text": "accuracy 上面 make sense，然后同时我又能想办法把它并行的一些算法来玩，这是我的做 research 的思路。我觉得总的来说就是还是就是某些的心理上面 make sense，然后他这个算法。它又可以有变形的算法，就是这样的算法才能才能被嗯在嗯在这个年代被用到吧。因为 you know 就在那是 scaling 的年代就 scalability 左右 need，你肯定需要有一些能够 scalable 的算法。然后如果一个算法它就更 make sense，比方说像 Delta rule 这个算法，我觉得他们这个算法就非常的 make sense，然后同时又能给了别人提就比较好的话。那",
+   "timestamp": 5453,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就完全有可能就是在今天这个时代上面是会有，带来一些不一样的一些架构吧，就比方说像 Qwen3-Next 和 Kimi Linear 就已经让我们带来了一些新气象，就是这个新架构领域。",
+   "timestamp": 5499,
+   "speaker": "主讲"
+  },
+  {
+   "text": "我前几天做了一个论文的博客，就提到 Transformer 是这一代硬件的天选架构。对啊，Transformer 它肯定是天选嘛，比方说他当时他设计 Transformer 了就是为了让他硬件快设计出来的嘛？像 FFN 那肯定不用说了，都是大矩阵的乘法，那肯定快嘛。然后像 Attention，它其实就是之前 attention 之前大家是用 RNN 之中他们这种不能并行的模块来做的。然后像 RNN，它肯定硬件加速就更难搞嘛。然后像 attention，它就算它是平方的复杂度，它复杂度比 RNN 高了一个级别",
+   "timestamp": 5516,
+   "speaker": "主讲"
+  },
+  {
+   "text": "但是它就是可以通过矩阵乘法呀，然后来算到那个 output 嘛，所以它的硬件亲和是比 RNN 要好很多的。所以大家会宁愿去用理论复杂度更高的这个 Transformer，也不会来用这个理论复杂度更低的这个 RNN 嘛，因为他们这个硬件亲和表现完全不一样嘛。对，然后我觉得算法整体发展就是要找到这一些硬件亲和，然后又更好的一些算法吧，因为 Transformer 了不但那个 attention 不但是硬件跟亲和嘛，他确实也解决了一些长程依赖的关系的问题嘛。对，所以他才会",
+   "timestamp": 5565,
+   "speaker": "主讲"
+  },
+  {
+   "text": "流行的这么开嘛。像今天的话 Linear Transformer 又重新登上舞台，那肯定也离不开这一系列的发展嘛，就比方说像那些就是把它分成 chunk 的那些变形的算法呀。然后他更强的那些设计啊，能让他从某性能 and performance 这个角度来更加 make sense 啊这些这这些才是能推动它发展的原动力嘛。所以我还是非常主张就是来做一些就是一些非常 principled，就是就是从某新架构的 perspective 来说他是很 principled 很有，就是他会",
+   "timestamp": 5609,
+   "speaker": "主讲"
+  },
+  {
+   "text": "mathematically grounded，然后就会有就从数学上他是 make sense 的嘛，就比方说 Delta rule 他从数学说 make sense。然后同时 hardware 的一些模型对，因为我觉得做模型还是肯定要结合当前硬件的。就会有些人说呀，那我设计一个算法它足够好，那硬件公司来帮我优化呀。那怎么可能呢？那你这算法你是金子做的还是银子做的，能让硬件公司来天天帮你优化啊？那是不可能的嘛，那你肯定你要首先你要让你的算法嘛先去",
+   "timestamp": 5655,
+   "speaker": "主讲"
+  },
+  {
+   "text": "满足一些非常通用的原则，像 Hardware 它有一些 principle，像 memory hierarchy 这种东西，然后像矩阵乘法更优，像这种东西的话就是你不论看不同类型的 Hardware，他基本上都是会遵从这种原则的，就有一些 universal 的一些 principle。对，你说计算法你可能没必要去专门比方说针对 H100 的去优化但我觉得做算法至少要去满足这些硬件比较通用的这种 principle，要不然我觉得做的算法就是在当今这个 scalability 左右你的这个场景下面基本上就是",
+   "timestamp": 5693,
+   "speaker": "主讲"
+  },
+  {
+   "text": "没有什么实际价值的，就纯自娱自乐吧。对。Kimi Linear 这个为硬件有做什么样的优化没有？Kimi Linear 我觉得它的那个算法还是硬件亲和的吧然后 kernel 的话，它现在应该还是章鱼写的那个 Triton 的算法嘛，对，就凑好用嘛，对，我相信大家都没有那么多。",
+   "timestamp": 5739,
+   "speaker": "主讲"
+  },
+  {
+   "text": "就是可能优化它是一个非常耗时的一个工种，对，它就非常的需要时间，对，要慢慢磨，就要老师傅可乐优化慢慢来打磨，对我觉得就是AI等迭代的时候，大家用AI用 theory 写一下最后用就行了嘛。然后如果它验出来有用的话，那后面来补一些扩大可乐也是可以的嘛，对就所知他们现在应该还在用 Triton 课再训吧，对，我不知道他们后面会不会找人来写扩大科呢。从硬件亲和的角度，你觉得下一代的算法会怎么演进啊？",
+   "timestamp": 5768,
+   "speaker": "主讲"
+  },
+  {
+   "text": "现在我觉得硬件演进的话，它跟 transformer它是有一点。协同演进，就是硬件会变成 transformer更喜欢的模样。对，所以其实对于一些 alternative来说是有一些不好的那种因素在里面的嘛，因为现在要架构件硬件大家会发现它就是为了去优化矩阵乘嘛，然后让它矩阵乘越快越好嘛。因为 Transformer里面有大量的矩阵乘嘛，他就想他就想硬件就想搞一些快速的矩阵乘的东西嘛，就比方说像 tensor core，然后像这种 TMA这种东西，然后像最近的 blackwell上面它有一些专门针对这种矩阵乘，它有一些",
+   "timestamp": 5810,
+   "speaker": "主讲"
+  },
+  {
+   "text": "单独的那种内存上面单独的那种 memory嘛，这都是来优化矩阵乘的嘛。对，所以可能大家会看到 flash attention会越来越快，FA4嘛，它会在 blackwell上面会越来越快对，然后我觉得既然这个硬件是这么一 wow的嘛，那从设计算法的角度来看，那你就必须要设计一些能有矩阵乘法的算法要不然你这个硬件效率肯定是跟不上的，对。像 Linear Attention他创个算法有个好处就是他基本上都是一些矩阵乘。当然他还会有一些其他的 overhead的。对，那这个的话那可能就是",
+   "timestamp": 5860,
+   "speaker": "主讲"
+  },
+  {
+   "text": "得克服一下，对他可能比方说在 training的时候可能还是不如 flash attention四这种在 blackwell上面搞笑但其实也无所谓，很多地方也不 care 训练效率，他只 care 那种 inference 效率，所以我觉得只要训练的时候能以 reasonable 的速度来训。",
+   "timestamp": 5908,
+   "speaker": "主讲"
+  },
+  {
+   "text": "然后 reasonable 的速度来 prefill，然后 decoding 快的话，这种架构其实也是有市场的。然后另外的话就比方说像翻过 MOE 啦，然后 Sparse Attention 这种降 flop，然后又能用矩阵乘法，对他们都是属于这种类型嘛。他们肯定还是要用矩阵乘法的嘛，然后就是想办法把 flops 打下去嘛，然后通过一些算法的创新来把 flops 打下去。对，然后同时保证，然后这里面有大量的矩阵乘。这一旦用算法里面基本上都是矩阵乘，那基本上这个算法也 hardware 也挺相对而言还是挺好优化的嘛，对，因为",
+   "timestamp": 5934,
+   "speaker": "主讲"
+  },
+  {
+   "text": "因为我觉得这个硬件就是奔着往矩阵乘法越来越快的方向在走了。就甚至说像 FA 就是矩阵乘太快了，导致他那个 softmax 那个 exponential 的那个模块都变成一个瓶颈了。对，然后他们就用一些 FS 的话，他就用一些 approximate 方法来做那个 EXP，对，那这个也挺好笑的，就是矩阵乘太快了，然让我们现在还是要去尽量去利用矩阵乘快速的这个性质吧，然后去 design 一些算法。",
+   "timestamp": 5981,
+   "speaker": "主讲"
+  },
+  {
+   "text": "我觉得像 DeepSeek Sparse Attention 它那个就已经用到了这种性质。我觉得 DeepSeek 它是一个非常非常注重这种硬件和算法协同设计的一个公司。像 DeepSeek Sparse Attention 的话，它会有一个那个叫 Indexer 嘛，它就是 FP8来做这个算这个 tensor core 吗？因为它不需要 softmax 嘛，他只需要算那个 logit 嘛，然后来做 Topk 来选 score 嘛。所以首先他就是 FP8，然后他又可以把那个昂贵的那个 exponential 的那个操作把它去掉",
+   "timestamp": 6024,
+   "speaker": "主讲"
+  },
+  {
+   "text": "这样的话呢，它就基本上就是一大堆矩阵乘，然后他们所以说他那个 indexer 的话就会非常的快。这样的话就有可能就是能被用到他们的下一代的架构吗？我也不知道下一代架构是什么。但这些性质在那里就有可能可以作为一个下一代架构的一个 candidate 嘛，对相对来说 DeepSeek 和 Kimi 哪个在硬件亲和上做的更好？听起来是 DeepSeek absolutely OK，Kimi 没有把这个作为一个重要的优好目标对吧？",
+   "timestamp": 6066,
+   "speaker": "主讲"
+  },
+  {
+   "text": "不太确定哎，我觉得 Kimi 肯定还是 scale up 这种硬件上面的东西嘛，但是没有 DeepSeek 那么追求吧。对。DeepSeek 我觉得他们非常追求这种。比方说这个自算法能不能在 IP 上面 FP8 上面跑呀这种之类的我觉得他们 In法应该在他们算法迭代的过程中应该话语权会比较高一点。对，我觉得这个都是因公司而异的吧，就有些公司他英法的话语权会高一些，有些公司他算法的话语权会高一些感觉算法就经常会搞一些让英法不爽的东西出来，对。你觉得如果年轻的研究者想要进入注意力机制或者架构算法这些领域的话，你对他们有什么建议啊？他们应该是从哪些地方开始入手？现在的话",
+   "timestamp": 6101,
+   "speaker": "主讲"
+  },
+  {
+   "text": "现在的话嗯找个公司去实习。 OK就是跟上因为我觉得因为我觉得做架构必须要算力没有算力就没法做架构对所以我觉得还是先找个 lab 去实习吧。好了，今天的节目就是这样。这里是商业访谈录，是一档由语言及世界工作室出品的深度访谈节目。你可以到公众号关注我们的工作室获取更多的信息。",
+   "timestamp": 6152,
+   "speaker": "主讲"
+  },
+  {
+   "text": "我们的公众号是语言及世界 languagesworld，我们希望和你一起从这里探索新的世界。",
+   "timestamp": 6189,
+   "speaker": "主讲"
+  }
+ ]
+}

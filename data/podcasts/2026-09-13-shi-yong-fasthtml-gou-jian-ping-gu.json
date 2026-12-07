@@ -1,0 +1,952 @@
+{
+ "slug": "2026-09-13-shi-yong-fasthtml-gou-jian-ping-gu",
+ "title": "使用 FastHTML 构建评估工具",
+ "displayTitle": "使用 FastHTML 构建评估工具",
+ "show": "播客精读",
+ "guest": "",
+ "date": "2026-09-13",
+ "category": "AI",
+ "summary": "这场分享的核心是：在 AI 时代，构建自己的数据标注应用是最高杠杆的事情之一，但 Python 生态缺乏像 JS/TS 那样高保真的工具。Isaac 以真实商业案例 AkiHub（医学 Anki 闪卡检索）为例，展示了用 FastHTML + Monster UI + FastLite 如何快速搭建一个支持键盘导航、双人标注、分歧讨论的定制化标注工具。他现场走读了一个约 70-80 行的最小可运行版本，演示了 FastHTML 如何用 Python 函数名自动生成路由、用 HTMX 实现局部更新、用 Python 抽象 UI 组件而无需模板语言。",
+ "sourceUrl": "",
+ "sourceLabel": "",
+ "showId": "digester",
+ "showName": "播客精读 · Podcast Digester",
+ "host": "",
+ "publisher": "本地播客精读库",
+ "shelf": "AI 访谈与研究",
+ "showRaw": "播客精读",
+ "sections": [
+  {
+   "id": "summary-0",
+   "title": "核心摘要",
+   "kind": "summary",
+   "paragraphs": [
+    "这场分享的核心是：在 AI 时代，构建自己的数据标注应用是最高杠杆的事情之一，但 Python 生态缺乏像 JS/TS 那样高保真的工具。Isaac 以真实商业案例 AkiHub（医学 Anki 闪卡检索）为例，展示了用 FastHTML + Monster UI + FastLite 如何快速搭建一个支持键盘导航、双人标注、分歧讨论的定制化标注工具。他现场走读了一个约 70-80 行的最小可运行版本，演示了 FastHTML 如何用 Python 函数名自动生成路由、用 HTMX 实现局部更新、用 Python 抽象 UI 组件而无需模板语言。"
+   ]
+  },
+  {
+   "id": "viewpoints-2",
+   "title": "核心观点",
+   "kind": "viewpoints",
+   "items": [
+    {
+     "text": "AkiHub 的标注场景中，单个查询（如 Coenzyme Q）可能返回 400 个闪卡结果，而查询本身可能长达 50 页 PDF——查询长、结果短，与传统检索完全相反。",
+     "detail": "这个数字直观展示了领域特定检索的极端形态，也解释了为什么通用标注工具无法直接套用。",
+     "timestamp": 247
+    },
+    {
+     "text": "Isaac 估计，一个功能完整的标注应用（含数据库逻辑、平局决胜等）集中精力约 5 小时就能完成，分散在 3 天内。",
+     "detail": "这个时间投入产出比极具冲击力，直接反驳了“自建工具太贵”的常见借口。",
+     "timestamp": 2348
+    },
+    {
+     "text": "不要一开始就定义太多最终流程（按钮外观、字段位置、快捷键），因为标注员实际使用时会暴露你从未考虑过的需求——比如“应该先对查询进行开放编码”或“应该评估查询是否合理”。",
+     "detail": "这是对“前期过度设计”的精准反叛，强调迭代式构建和持续看数据的重要性。",
+     "timestamp": 2385
+    },
+    {
+     "text": "现成的标注工具只处理分歧（“你们自己解决吧”），但 AkiHub 团队仍在制定标注标准，所以他们需要的是促进讨论的工作流，而不是简单的一致性测量。",
+     "detail": "点明了自定义工具的核心价值：把领域特定的协作逻辑嵌入工具，而非迁就通用工具的假设。",
+     "timestamp": 791
+    },
+    {
+     "text": "FastHTML 的 TableFromDict 看似是高层抽象，但底层直接映射 HTML 元素（tr、th），只是去掉了尖括号换成 Python 圆括号——这比 Gradio/Streamlit 灵活得多。",
+     "detail": "澄清了 FastHTML 的抽象哲学：不是隐藏 HTML，而是用 Python 语法直接表达 HTML，保留完全控制权。",
+     "timestamp": 1316
+    },
+    {
+     "text": "FastHTML 应用代码量约 70-80 行，而 AI 对 FastHTML 的了解不如 Next.js，因此 Isaac 在仓库中提供了 cursor rules 文件来给模型补充上下文。",
+     "detail": "具体数字和工具名（cursor rules）给出了可操作的解决方案，而非空谈“AI 辅助”。",
+     "timestamp": 2140
+    },
+    {
+     "text": "Isaac 喜欢 FastAPI 的完整 JSON API，便于在 notebook 中测试后端并解耦前端；FastHTML 虽然 Pythonic 简洁，但两者各有优势，选择取决于需求。",
+     "detail": "在 FastHTML 主题分享中公开肯定 FastAPI 的独特优势，避免了技术布道式的偏颇。",
+     "timestamp": 2297
+    },
+    {
+     "text": "AkiHub 的标注员是真正的医学生，他们与产品经理一起工作。Isaac 说：“软件工程师或 AI 工程师认为好的医学结果，并不是你想要的。”",
+     "detail": "一句话点明了领域专家参与标注的必要性，场景感强，适合转述。",
+     "timestamp": 561
+    },
+    {
+     "text": "“每个产品，如果可以直接即插即用，它就不会是那么有价值的产品。”",
+     "detail": "对“通用工具万能论”的犀利反驳，解释了为什么定制化是产品价值的来源。",
+     "timestamp": 394
+    },
+    {
+     "text": "评估页面只收集两项反馈：结果是否相关，以及查询本身是否合理（例如“heart”太宽泛，可能返回 6000 张闪卡）。",
+     "detail": "极简的反馈设计降低了标注摩擦，同时捕获了查询质量这一常被忽略的维度。",
+     "timestamp": 648
+    }
+   ]
+  },
+  {
+   "id": "chapters-4",
+   "title": "章节脉络",
+   "kind": "chapters",
+   "items": [
+    {
+     "text": "介绍与背景：数据标注应用与FastHTML",
+     "detail": "00:00:00–00:01:39",
+     "timestamp": 0
+    },
+    {
+     "text": "演讲概述与配套资源",
+     "detail": "00:01:40–00:03:36",
+     "timestamp": 100
+    },
+    {
+     "text": "真实商业案例：AkiHub医学闪卡检索",
+     "detail": "00:03:38–00:06:51",
+     "timestamp": 218
+    },
+    {
+     "text": "应用界面：登录、仪表盘与标注流程",
+     "detail": "00:06:52–00:09:54",
+     "timestamp": 412
+    },
+    {
+     "text": "评估页面：键盘导航与查询质量反馈",
+     "detail": "00:09:55–00:12:22",
+     "timestamp": 595
+    },
+    {
+     "text": "最终裁定步骤与自定义标注工具的必要性",
+     "detail": "00:12:23–00:14:05",
+     "timestamp": 743
+    },
+    {
+     "text": "与Phoenix集成及后续讲座预告",
+     "detail": "00:14:09–00:16:07",
+     "timestamp": 849
+    },
+    {
+     "text": "FastHTML简介与适用场景",
+     "detail": "00:16:07–00:17:33",
+     "timestamp": 967
+    },
+    {
+     "text": "最小FastHTML应用与数据库设置",
+     "detail": "00:17:33–00:19:32",
+     "timestamp": 1053
+    },
+    {
+     "text": "主页路由与表格生成",
+     "detail": "00:19:33–00:23:11",
+     "timestamp": 1173
+    },
+    {
+     "text": "评估页面路由与HTMX交互",
+     "detail": "00:23:11–00:27:02",
+     "timestamp": 1391
+    },
+    {
+     "text": "更新笔记与评估按钮的实现",
+     "detail": "00:27:02–00:32:53",
+     "timestamp": 1622
+    },
+    {
+     "text": "部署选项与配套仓库",
+     "detail": "00:32:53–00:34:05",
+     "timestamp": 1973
+    },
+    {
+     "text": "问答：AI辅助开发与FastHTML的权衡",
+     "detail": "00:34:05–00:38:58",
+     "timestamp": 2045
+    },
+    {
+     "text": "问答：开发时间与迭代式构建建议",
+     "detail": "00:38:58–00:40:51",
+     "timestamp": 2338
+    },
+    {
+     "text": "结束语与后续安排",
+     "detail": "00:40:51–00:41:31",
+     "timestamp": 2451
+    }
+   ]
+  },
+  {
+   "id": "quotes-3",
+   "title": "原话",
+   "kind": "quotes",
+   "items": [
+    {
+     "text": "Just for this one coenzyme query, there's 400 possible results. Um, And they can put whatever they want. They can say, here this Von Willebrand is about clotting, whereas Coenzyme Q is about cell energy.",
+     "timestamp": 1423,
+     "detail": "—— 主讲"
+    },
+    {
+     "text": "Yeah, so uh, the Yankee one, I think, came together over the course of uh, I think it was like start to finish, it was like 3 days, but they weren't like full days, so I don't know, um, Not a ton of time.",
+     "timestamp": 2348,
+     "detail": "—— 主讲"
+    },
+    {
+     "text": "They're trying to work on that rubric. So that's why there's this workflow. Whereas, you know, if you take like a most annotation tools out of the box, like, yeah, they'll just be like, okay, well, here it is.",
+     "timestamp": 806,
+     "detail": "—— 主讲"
+    }
+   ]
+  },
+  {
+   "id": "takeaways-8",
+   "title": "关键收获",
+   "kind": "takeaways",
+   "items": [
+    {
+     "text": "Isaac 是 fastai、nbdev 等开源项目的核心贡献者"
+    },
+    {
+     "text": "构建数据标注应用是最高杠杆的事情之一"
+    },
+    {
+     "text": "Python 生态在标注应用工具上不如 JS/TS 丰富"
+    },
+    {
+     "text": "FastHTML 是 Python 框架，可构建高保真标注应用"
+    },
+    {
+     "text": "其原则和思维方式适用于任何技术栈"
+    },
+    {
+     "text": "配套资源在 Discord 和代码库中提供"
+    },
+    {
+     "text": "代码库包含简化版应用和对比版本"
+    },
+    {
+     "text": "演讲聚焦真实世界的标注应用案例"
+    }
+   ]
+  }
+ ],
+ "transcript": [
+  {
+   "text": "Okay, so just for a quick introduction on Isaac. So Isaac is one of the most brilliant people that I've worked with over the years. I've worked with them a lot in open source. Um, you know, working on things like fastai and nbdev and all kinds of other stuff.",
+   "timestamp": 0,
+   "speaker": "主讲"
+  },
+  {
+   "text": "One of the things that Trey and I always talk about as the highest leverage things you can do is to build your own data annotation apps. You know, it's like, especially with AI, because AI is really good at building like data annotation apps.",
+   "timestamp": 16,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And so one question that always comes up is like, okay, what tools do I use to write these data annotation apps and how do I do it?",
+   "timestamp": 33,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You know, like, there's a lot of different choices. Um, one, you know, I'm a Python developer myself. And so, uh, there's not, you know, great tools per se with Python relative to like, you know, the JavaScript ecosystem TypeScript.",
+   "timestamp": 41,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Um, And so that kind of, you know, can hinder data scientists, even like, you know, if you don't want to use things like Streamlit or something, how can you use something like like a more full fidelity?",
+   "timestamp": 59,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Um, and so Isaac has is an expert with FastHTML. And he's also been building a lot of annotation apps. FastHTML is a Python framework that he'll get into. But really, he's going to show you this framework.",
+   "timestamp": 71,
+   "speaker": "主讲"
+  },
+  {
+   "text": "A lot of the principles in mindset will apply, regardless of the stack that you're using. But the reason I wanted to bring Isaac on here is he's been building a lot of data annotation apps. So I'll hand it over to Isaac.",
+   "timestamp": 88,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Awesome, thanks. So I guess I'll jump into it. I'll be talking about the annotation apps. There's, uh, I put in the Discord for, um, this talk under guest speakers. You can find it under my name. The companion repo as well as a link to the slides, which is also in the companion repos with Quarto.",
+   "timestamp": 100,
+   "speaker": "主讲"
+  },
+  {
+   "text": "That repo is going to have what we talked about today, but a whole lot more. It has the cursor rules files I used when I was making these example apps. It has a simpler version of the app. We're going to walk through some code today of a simplified version of a real commercial use case.",
+   "timestamp": 120,
+   "speaker": "主讲"
+  },
+  {
+   "text": "There's an even simpler version. There's also a FastAPI and React version of the app, so you can kind of compare FastHTML with potentially another approach. Wade helped me with that. So I really appreciate that.",
+   "timestamp": 139,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And if you have a good, easy time running everything. That's probably also Wade. He did a lot of work on the readmes and things. There's resources and links to learn FastHTML and Monster UI. There's links to you know, where you might deploy it now.",
+   "timestamp": 154,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So there's a lot of stuff in there. I don't have enough time to go over it all, but I wanted to share it, so I wanted to put it somewhere anyway. So we'll jump into it. Building annotation apps with FastHTML.",
+   "timestamp": 170,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So today, what did I draw on my screen? Okay. Um, today, we'll, uh, we're gonna go over real world use case. This is not purely academic. Where I'll show you some screenshots of the actual application that's used by the client, show you what FastHTML is super briefly, and then we're actually going to walk through code of a minimal version that works and runs, and again, all that code's in the companion repo, so you can run it yourself.",
+   "timestamp": 182,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Uh, and then, uh, we'll do talk about some of these resources and Q and A if we have time. So the actual commercial use case, this is for a company called AkiHub. They work with Anki Flashcards, um, and they use it, you know, they they use AI powered tools for it.",
+   "timestamp": 211,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So this particular use case is for, um, you know, the medical domain. So a medical student may want to type in purine, and get a list of flashcards that they should study related to that topic. Now, where this gets a little bit tricky.",
+   "timestamp": 231,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Is because there's a lot of things they might query on, everything from a keyword to uploading a 50-page document. We'll talk about that more in a minute. So this app, I created it in collaboration with Lab Codes, which is a consulting company as well.",
+   "timestamp": 247,
+   "speaker": "主讲"
+  },
+  {
+   "text": "They're a Brazilian software studio that designs and develops high-quality web applications. I've got their link there. So if that's something you need help with, check out their website. And then me, I, past FastHTML contributor, I've created Monster UI, which is a UI framework for it, and I do independent consulting for products and companies that use AI.",
+   "timestamp": 265,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So, let's get into the stuff that's more interesting. So, these use case I mentioned, this is a real-world use case. You can go to AnkiHub.net and look at their site and look what they do. But the idea is that medical students want to find flashcards for their exam.",
+   "timestamp": 285,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So it is a retrieval task. Um, and the real challenges, the queries are very, very variable. They might type in a couple of words. They might upload a chapter of their book. They might upload a PowerPoint presentation in PDF.",
+   "timestamp": 303,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And so really the inputs are really all over the place. Um, typical, um, retrieval tasks. The user enters a query, something like a Google search query, and they return documents that are very long or a chunk of a document.",
+   "timestamp": 323,
+   "speaker": "主讲"
+  },
+  {
+   "text": "This is a little bit different than all the use, the real ones. And so, as with most cases, a standard out of the box tool, there's some reason why it's not just plug and play with something. And in this case, it's because this is complete opposite.",
+   "timestamp": 340,
+   "speaker": "主讲"
+  },
+  {
+   "text": "We might have queries that are pages and pages long. And results are a sentence or 2 because they're flashcards designed for one specific fact. And so, um, and then the last thing is this is a technical domain, you know, um, very specific technical terms have very specific meanings.",
+   "timestamp": 356,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And so you need to match someone asks for a specific technical term. Uh, that, that's very important. We don't need some kind of similar in the same domain. We have a very specific targeted meaning for that word.",
+   "timestamp": 377,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And so all these combined mean, um, it's very difficult to just plug your data into a, you know, any of these tools and run it because, you know, like with every product, if you could just plug and play it, it wouldn't, uh, wouldn't be that valuable product.",
+   "timestamp": 394,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So. Um, cool. So this is the application. We've got a little bit of a login page. In this case, it's a very simple one where annotators can log in with a password and that's stored. Um, these Anki flashcards, uh, none of this is sensitive, and they're, you know, the data for their annotation set is in, uh, the GitHub repo, they've kindly allowed that to be public.",
+   "timestamp": 411,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And yeah, you can also set up OAuth anything else that you need. The main page is a dashboard, and this allows any annotator or really anybody that goes into this app to see like, okay, here's what query we're talking about, as you can see.",
+   "timestamp": 436,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Some of them are PDFs that they can link to, some of them are text queries, and there's others that aren't on the screen, we can look at later that are just very one word queries. Each annotator. Um, this was kind of built progressively.",
+   "timestamp": 453,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Each annotator can see what's the progress on that. And so you'll see down here the ideas that they want 2 annotators for each one, and they want them to be complete. It's a multi-step process. So 2 annotators should review.",
+   "timestamp": 471,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You can see that this 1st one, we had a little bit of confusion with more annotators annotating it, some of them not finishing it. That kind of thing, and that led us to create the status screen. And I think that's a big part of these annotation tools is get something quick and easy out there.",
+   "timestamp": 486,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And fix the things that cause confusion rather than trying to spend a week creating or 3 weeks creating a really perfect solution. And uh, so we added these. Once 2 annotators do them, it goes into a finalized step, and where that is, is we don't need another step if both annotators agreed.",
+   "timestamp": 504,
+   "speaker": "主讲"
+  },
+  {
+   "text": "If the annotators flagged and rated things differently, then they each need to go in and do a final rating and put in a note for why, and put in a note for why they feel, What their final rating is. It might be like, oh, I misread that.",
+   "timestamp": 526,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It really should be, or I misclicked that, or I don't know why. Or it could be a more detailed technical explanation, like this is why I don't think this is relevant. This is why I do think it should be reserved.",
+   "timestamp": 547,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And then you can, um, you know, figure out what the tie breakers are. These annotators are actual medical students, so they are actually the domain, and they do work constantly with the product manager.",
+   "timestamp": 557,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So again, that kind of gets back into what they were saying. is like you need domain experts to look at this. I would love to go in and document medical, medical flashcards. However, a product of what a software engineer or an AI engineer thinks is good medical results is not what you want.",
+   "timestamp": 570,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You want those domain experts. And so this allows them to do that. This evaluation page, each query, which you might notice here, is you have a fairly short query. And there's 400 documents, relevant results that are coming back, because they're all very short documents.",
+   "timestamp": 591,
+   "speaker": "主讲"
+  },
+  {
+   "text": "They all flashcards. And so, for this case, these, and this is a nice addition from lab codes, is, all these keyboard navigations really reduce the friction and make it easy to go through 400 or more of these results for a query.",
+   "timestamp": 611,
+   "speaker": "主讲"
+  },
+  {
+   "text": "If you're doing a annotation where, you know, reviewing a very long conversation, each one takes 2 or 3 minutes, the keyboard shortcuts might be less important. Um, if you're want to have, you know, 400 very tiny results and you want to go through them quickly, it starts to, it starts to make a big difference.",
+   "timestamp": 627,
+   "speaker": "主讲"
+  },
+  {
+   "text": "We found that there were only 2 things we want feedback on. First was, is this relevant or not?",
+   "timestamp": 648,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And of course, there's a tie break, that tie break system later, but then second is the query actually good?",
+   "timestamp": 653,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So, for example, if someone types in heart, and that's their query. Do we really want to return a card for everything in the medical domain that involves the heart in some way, shape or form?",
+   "timestamp": 658,
+   "speaker": "主讲"
+  },
+  {
+   "text": "That's a lot of cards. And so, they can also give feedback on the query, like this is too general, or I don't know how to interpret this. Should I be, should I really be rating this for, you know, potentially returning 6000 flashcards?",
+   "timestamp": 675,
+   "speaker": "主讲"
+  },
+  {
+   "text": "They can't study all those at once anyway. And that's maybe we need to be able to have a system for asking for user intent or follow-up system. And so in this case, we're rating not just the results, but also the query.",
+   "timestamp": 692,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And these queries came from actual production traces that users entered. So we know these are actual queries that they're interested in because that's what they'd searched for. We have the simple, good, bad, clear.",
+   "timestamp": 706,
+   "speaker": "主讲"
+  },
+  {
+   "text": "This is nice, just having them lined up. You know, it looks kind of janky because it's like, you know, it'd be nice to have, um, you know, a prettier thing. But what we found is just labeling it this way allows them to scan 400 results very quickly and see what they are.",
+   "timestamp": 721,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Is it good, bad, or clear? And so, um, kind of prioritizing that functionality. This is what that finalized step looks like. And so you can see here. When they go in, it's like, okay, there's 4 of these that aren't rated yet, that the annotators disagreed, that can see what the other people put, put their feedback and put a final rating.",
+   "timestamp": 738,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Um, if they agree at the end, then, um, you know, we'll be reviewing it. Um, And so these these comments here are what goes there. So it should be... It should be noted that like, okay, already we could see in this application, there's like a lot of applications, or domain specific stuff, like, you know, annotating the specific query.",
+   "timestamp": 760,
+   "speaker": "主讲"
+  },
+  {
+   "text": "In this case, I happen to know some inside baseball. And so here, we're trying, they're still working on the rubric for the annotation. So they're not just measuring the annotator agreement. They actually want to have a discussion if there is a disagreement, because they're trying to at this point in their journey.",
+   "timestamp": 788,
+   "speaker": "主讲"
+  },
+  {
+   "text": "They're trying to work on that rubric. So that's why there's this workflow. Whereas, you know, if you take like a most annotation tools out of the box, like, yeah, they'll just be like, okay, well, here it is.",
+   "timestamp": 806,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Like, deal with the disagreement. And we'll talk about that more later in the book and also in the course. But you can also already start to see, this is why we advocate for building your own, because there's a lot of domain specific stuff in product specific stuff they might want to bake into the annotation tool specifically.",
+   "timestamp": 819,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Yeah, absolutely. Thank you. The last piece of this app before we start talking about the code to build our own and the actual FastHTML stuff here is this push to Phoenix. Phoenix is somewhere where you can store traces, annotations, data sets, experiments, prompts, versioning.",
+   "timestamp": 843,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It's a lot of stuff. One way to think of it is it's kind of like a database for your AI experimentation. I don't know, maybe Hamel can explain it better. But, um, that's that's what we're using it for in this case.",
+   "timestamp": 868,
+   "speaker": "主讲"
+  },
+  {
+   "text": "For each of these queries, once it's done, we can push them to Phoenix, we can delete them from the current thing. We can bring things in. And this really makes it very easy to adapt, adjust and annotate new queries without constantly trying to add it in one place and then upload it into a database in another and go back and forth.",
+   "timestamp": 879,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And so building a little bit of this simple admin dashboard was helpful. So there's a, yeah, just a little note about Phoenix. The guest lecture right after this one. So at 12 PM, Pacific time, will be about Phoenix from the lead developer of Phoenix.",
+   "timestamp": 905,
+   "speaker": "主讲"
+  },
+  {
+   "text": "There's a lot of evaluation tools out there. The market is exploding with different tools. Those tools allow you to have observability, kind of like a database, like Isaac said. They also offer prompt playgrounds. Yes, last time we saw Braintrust, for example, Phoenix is open source, so you can play with it freely.",
+   "timestamp": 922,
+   "speaker": "主讲"
+  },
+  {
+   "text": "That's why we have it in this course. And we'll be talking more about that. And Isaac will be showing that as well, hands on. Oh, yeah, definitely check out that next lecture. It's going to be very relevant.",
+   "timestamp": 944,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Okay, so that's what was built. That's the actual use case. It's an actual commercial product that's actually making money. So that's the premise for this talk. Um, What is FastHTML?",
+   "timestamp": 958,
+   "speaker": "主讲"
+  },
+  {
+   "text": "We've got a couple of slides on this and we'll move on quickly. Basically, it's a web development framework for Python. And the goal is minimal boilerplate, very simple developer productivity and very little language switching.",
+   "timestamp": 972,
+   "speaker": "主讲"
+  },
+  {
+   "text": "When you make web apps, you're often switching between Python, CSS, HTML, JavaScript or some combination. You don't avoid that completely. The web is an HTML, JavaScript thing, but this is designed to really keep you within Python.",
+   "timestamp": 987,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And for this application, um, is very little or no, you know, custom CSS or anything. in there at all. Um, So should you learn it?",
+   "timestamp": 1004,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Tools are not what's important. FastAPI, Streamlit, Shiny, they're all good options. Um, um, I like FastHTML. It keeps me in Python. I can work very quickly with it. If you want to be able to build web apps like this super quickly and you can't and you don't know where to start.",
+   "timestamp": 1015,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I would say start here. If you can already do that, you know, no need, but maybe you'll find it interesting. But yeah, it's not like you can't build an annotation app in others. And actually in the repo, there is a FastAPI version.",
+   "timestamp": 1031,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Um, as well. You can check out because there's lots of tools you can do this in. FastHTML is just the one I like. All right. This is the most minimal version of a FastHTML app. This is a fully running app.",
+   "timestamp": 1044,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You could put this in a Python file, hit Python, main.py or whatever you named this file, and it will run in the browser. You can go to localhost 5001. You can deploy this to Railway. There's no extra config files.",
+   "timestamp": 1060,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So that's, that's kind of the, the theme here is that, um, there's no HTML files. There's no CSS files. This is using FastHTML with Monster UI. I'm not going to cover a lot of FastHTML in a ton of detail.",
+   "timestamp": 1073,
+   "speaker": "主讲"
+  },
+  {
+   "text": "There's more resources in the GitHub repo. My goal is to give you a little bit of an overview of what's possible. Uh, this is. The same thing. Sorry about that. All right. For this example, we're gonna be using a database.",
+   "timestamp": 1086,
+   "speaker": "主讲"
+  },
+  {
+   "text": "This is using a database connection thing called FastLite. Not the point of today's talk, but you can see there is a single table defined in Python, where you have IDs for both your input, with the user input, and the document that's being returned, and you have a field for the query, content, the document content, annotator notes, whether it's good or bad.",
+   "timestamp": 1105,
+   "speaker": "主讲"
+  },
+  {
+   "text": "This is a simplified version of the commercial one so we can cover it. We create a database and we create a table. So FastLite is another tool created by Answer AI that kind of does the same thing FastHTML does for databases, kind of lets you do a lot in Python.",
+   "timestamp": 1133,
+   "speaker": "主讲"
+  },
+  {
+   "text": "This is the main page of the simplified app. You can see it's it's kind of similar. We don't have the finalized step. We don't have all the, um, uh, all the tracking of which annotator is doing what and at what stage.",
+   "timestamp": 1151,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But we have the query, and we have a button to evaluate. So that's the core kind of MVP we're doing today. This is the code for that route. There's a few things to keep in mind with FastHTML. Um, this at RT.",
+   "timestamp": 1163,
+   "speaker": "主讲"
+  },
+  {
+   "text": "This defines a route. If you've used FastAPI or other things, you might often have a decorator that has a string that says, this route is the slash string. FastHTML does that kind of automatically for you by default.",
+   "timestamp": 1180,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You can still define it if you'd like. And it does that by looking at the function name. Function, a route named index, knows is the root route. If you have a route named hello, it will be slash hello, et cetera.",
+   "timestamp": 1198,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And so uh, this creates this route. And we get all of our unique inputs. This is using going into our annotations table. We're just, we just have the one table, and it's grabbing the distinct input ID and input.",
+   "timestamp": 1210,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So this will give us all of our distinct queries. Though the things the user actually enters for the search. We go through these. And we're gonna create a dictionary; the dictionary has our user query.",
+   "timestamp": 1227,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And a link. A link. We styled it as a button. That's all this is doing. This is saying make it look like a button instead of a link, but kind of same thing. This is a link to the evaluate route. And we can see this link goes to this evaluates.",
+   "timestamp": 1244,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So there's a few things you might notice, is that this HRF is actually just linking to another Python function. We haven't seen it yet. We'll show that in the next slide. Um, And it's passing parameters to that particular route.",
+   "timestamp": 1264,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So in this case it says, okay, if I click on this evaluate button, I'm going to go to the evaluate Python function slash route thing, and pass it the input ID that it clicked on. Now there's a function called Table from Dict that builds this.",
+   "timestamp": 1280,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So one key thing I wanted to talk about here is there's a few things you can notice here. You can see this route is very pythonic, lots of stuff in Python that you don't see a whole lot of HTML. However, you are writing a lot closer to HTML than you might think at first.",
+   "timestamp": 1301,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So when we look at this table from dicts. This feels a lot like large abstracted functions that don't give you a lot of flexibility. However, when we look at what the table from Dict's function does in the source code, all of these are HTML elements.",
+   "timestamp": 1316,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So for example, we can say like, oh, what is the, um, What is the TR element here?",
+   "timestamp": 1335,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You can actually go to the HTML spec. And it's here. You can see there's tables, there's table rows, there's table heads. These are using them directly. So we're not doing big transformation, a button.",
+   "timestamp": 1345,
+   "speaker": "主讲"
+  },
+  {
+   "text": "In fast HTML? Is in an HTML sense, a button. The transformation is we're taking away the pointy brackets, and we're using parentheses to match Python rather than a big, abstracted different thing. So that's one thing to keep in mind.",
+   "timestamp": 1358,
+   "speaker": "主讲"
+  },
+  {
+   "text": "That means you get a lot of flexibility. Um, more flexibility than than like a, um, uh, a gradio or um, or a streamlit. Um, Yeah, so that's there. So when you click this evaluate button, it calls this evaluate route.",
+   "timestamp": 1379,
+   "speaker": "主讲"
+  },
+  {
+   "text": "That sends you to this page, this evaluate page. Shows the user query at the top. So in this case, this is the user typed in Coenzyme Q. And it shows a list of all the different things that might be relevant to the query, and the annotators need to mark whether it's good or bad, and if there's a comment, that comment is.",
+   "timestamp": 1399,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Just for this one coenzyme query, there's 400 possible results. Um, And they can put whatever they want. They can say, here this Von Willebrand is about clotting, whereas Coenzyme Q is about cell energy.",
+   "timestamp": 1423,
+   "speaker": "主讲"
+  },
+  {
+   "text": "They can say, I think no, these comments are made up comments. These aren't the real comments. These written by me, so they're not great comments, but the ideas they need to go through and make a selection and make comments on the ones that are relevant to 400 just for this one particular user query.",
+   "timestamp": 1440,
+   "speaker": "主讲"
+  },
+  {
+   "text": "This is what that page looks like. This is the evaluation page code. You can see the same pattern. There's a route, this creates the route, and we have the evaluate function, so we know that this route is going to be at slash evaluate.",
+   "timestamp": 1455,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So if you go to my annotation app slash evaluate. That's going to be this page. It just pulls it from the Python function name. And there's one parameter it takes, the input ID. If you're familiar with web apps in general, what this is doing is it's actually going into the request object and it's automatically, it's looking for an input ID in the request that would be typecast and make sense to typecast to a string, in which case does most everything, and it's automatically pulling that out.",
+   "timestamp": 1476,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You could put in a request here. And use that and pull it out yourself. This is just a convenience thing that goes into the Starlette request for you, so you don't have to do that yourself. In this case, instead of listing all the unique queries, we're grabbing all the rows or a particular input ID.",
+   "timestamp": 1512,
+   "speaker": "主讲"
+  },
+  {
+   "text": "We go through every single one of those documents. And again, we're going to use this table from dictionaries. And so we do this. So we say, okay, we're going to grab that document and first we want it to look good.",
+   "timestamp": 1538,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So we're going to render it with markdown. There's a component in Monster UI that's render MD, uses mistletoe behind the scenes to convert to HTML, and then it just inserts tailwind classes into that.",
+   "timestamp": 1552,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Um, so it styles it, um, uh, with the usual HTML approach to styling. And we have this notes. So let's look, output notes and evaluation. So the output is the actual content of the card being retrieved. The notes is this text field where they can put in comments, and the evaluation is a good and a bad button. Or relevant and not relevant, really didn't fit on the page very well.",
+   "timestamp": 1565,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So good and bad. This input will grab the note from the database, if it's there, if it's not there, it'll be none, it'll just be empty. Um, you know, we used, I used tailwind here to change the style a little bit.",
+   "timestamp": 1593,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I felt like the input was a little bit too small, so it was hard to type in. We can just go ahead and use tailwind when the library doesn't do what we want. And we make a POST request to a route. We'll talk about that in a second.",
+   "timestamp": 1609,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And this is where we start talking about what HTMX is a little bit. HTMX is a paradigm where this POST request is going to call a route. In this case, we're defining it as a Python function, but it's going to call a route, and that route is going to return HTML.",
+   "timestamp": 1622,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But instead of returning an entire page, it's just gonna return a small piece of the page. And that small piece of the page can be put wherever we want. By default, it's going to replace itself. That's the default, so that's what we're going to do here.",
+   "timestamp": 1644,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So it's going to go to this update notes route. It's going to pass in a couple of arguments, the input ID in the document. So what is this particular document?",
+   "timestamp": 1660,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It's going to get whatever is returned, in this case HTML. And then it's going to replace itself, because that's the default. We could tell it to replace something else, in this case, replace it itself if there's something back.",
+   "timestamp": 1669,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I think in this case we don't return anything because we don't need it to change. And then we can define, well, when do we want this post request to go?",
+   "timestamp": 1685,
+   "speaker": "主讲"
+  },
+  {
+   "text": "When do we want to request that information? And in this case, we want to request it anytime we change it. If they type in stuff to the, it's not how they type, but they type in stuff to the input box.",
+   "timestamp": 1692,
+   "speaker": "主讲"
+  },
+  {
+   "text": "We want that stored in our database. We don't necessarily need them to type and then hit a button. So every time they change, it's gonna update that. And then the last thing we have is we have our evaluation buttons.",
+   "timestamp": 1704,
+   "speaker": "主讲"
+  },
+  {
+   "text": "This is another nice thing. I like about FastHTML is that all of this UI stuff can be refactored with Python, so I can use normal Python abstractions. I don't need to learn a templating language. I don't need to do any of that.",
+   "timestamp": 1718,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I can just keep using Python for however I want to abstract it. Um, lots of ways to do that, but um, um, but you can just use it the regular way. This isn't a route. This is just calling a Python function, which is going to create that component.",
+   "timestamp": 1730,
+   "speaker": "主讲"
+  },
+  {
+   "text": "We'll look at that in a minute as well. Um, and what you'll see here is we, um, We render our document input. We could process it with some Python to make it look, you know, get rid of some some styling we didn't want.",
+   "timestamp": 1743,
+   "speaker": "主讲"
+  },
+  {
+   "text": "We can, um, Okay, I will get to these questions in a minute. And then we render this table. And so that creates this route here. Okay, so we looked at this and we said we're gonna call this update notes, which is gonna, every time we trigger a change.",
+   "timestamp": 1759,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Let's see what this does. This update notes route is very small. It takes in all the arguments we passed, which is the input ID and the document ID and the notes. And it's gonna create this annotation record.",
+   "timestamp": 1780,
+   "speaker": "主讲"
+  },
+  {
+   "text": "If we go all the way back to where we defined our database, sorry for this, we see we actually created a class and that class defined the schema. Well, this class can be reused to actually update our database.",
+   "timestamp": 1796,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And so we create this annotation object, and we say, update the database with this record. Because we're not returning anything in this update notes route, there's nothing to update on the front end. So in this case, that's all it's doing every time we type in a change and it changes.",
+   "timestamp": 1808,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It calls this route, which updates the database with our new changes. The evaluate buttons. Are the, one of the last things we can talk about here. We can create IDs, and this is getting a little bit trickier, but as you can see, we're using a button.",
+   "timestamp": 1826,
+   "speaker": "主讲"
+  },
+  {
+   "text": "We have that same pattern. We're gonna do a post request where we're gonna evaluate it. Evaluate the document, which is gonna update the database. In this case, we're doing this HTMX target. This target is saying, okay, I'm gonna call that route.",
+   "timestamp": 1845,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Instead of replacing myself, I want to replace something different. And so I'm telling it where to target. The default is to replace itself, in this case, the buttons. In this case, I'm going to tell it what to target.",
+   "timestamp": 1861,
+   "speaker": "主讲"
+  },
+  {
+   "text": "The reason I'm doing that is I want to replace both buttons. And what we'll see here is we're going to make this button a primary color that really sticks out. Um, You know, if it matches the label or a secondary, if not.",
+   "timestamp": 1874,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And so we're going to have a good button and a bad button. And so if, in the database, we've stored good, it's going to be this blue color, it's primary color, and if we've said bad, it's going to be that gray color.",
+   "timestamp": 1893,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And we see that here. If it's, if this record has bad stored for the evaluation, the bad is the primary color. If the sanitation here is marked as good in the database, then blue shows up, just giving a little bit of a visual thing.",
+   "timestamp": 1908,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And so what this does is once I hit this good or bad, it's going to replace just the buttons, not the whole page, just the 2 buttons, the container that has those 2 buttons, and update the colors. And as we see here, when we evaluate the doc, we create our little annotation object to update it, we update the database, and we return the evaluation buttons, and these are the new ones after the database update has happened, and so we get that color change.",
+   "timestamp": 1927,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Okay, so that's the app. I know I covered that super quickly. I don't expect everyone to like, I've understood all of that. But I hope it helps understand a little bit of how things work and where you might start and what you might be able to do with it.",
+   "timestamp": 1959,
+   "speaker": "主讲"
+  },
+  {
+   "text": "If you want to deploy stuff, Railway is great. I do that a lot. FastHTML, Answer AI has a hosting service. It's currently in beta. So if you're looking for the most stable thing, maybe wait until it's released, but that's available.",
+   "timestamp": 1973,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Any Starlette compatible hosting. In the repo, there is a link to where you can find other deployment options, including Modal. So if you've got Modal credits, that might be a good place. And yeah, here's a companion repo with all the stuff I talked about.",
+   "timestamp": 1986,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I mentioned Wade helped a lot with the FastAPI React version of the app that's there. Here's his website. So, um, uh, Yeah, so definitely check him out as well. That was very helpful. So, I really appreciate that.",
+   "timestamp": 2003,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It was great. So I guess I'm gonna just try going through and answering questions in the Discord. If you have a burning question that wasn't answered. Feel free to re-ask, but I will do my best to answer them, unless anybody, or Hamill and Trey, if you've got specific questions that you saw on Discord that you think would be good.",
+   "timestamp": 2021,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Feel free to jump in as well. Yeah, I have some questions that I always ask you privately, but let's just, because they're probably interesting, so I'm just gonna service them publicly. Like, okay, so is it a good idea to be developing things with FastHTML, like, you know, AI seems like it's really good with kind of the mainstream stuff.",
+   "timestamp": 2044,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Like Next.js, so on and so forth. Like, are you swimming upstream? If you're trying to use FastHTML, what's your perspective on that?",
+   "timestamp": 2066,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Um, yeah, so, um, there's kind of 2 kind of extremes that I think of. There's like you can code completely without AI, and I don't think that's a very good idea. Um, AI is very helpful. The other extreme is you can vibe code without looking at the code at all and just rely 100% on AI.",
+   "timestamp": 2076,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I don't think that's very good either. Um, I do, vibe coding for like a lot of brainstorming and stuff, but I find, um, even when I'm using, you know, um, a vibe coding with like Next.js and React, I find I often get to a point where, um, I find some bug and I'm having trouble getting the AI to fix it and then, um, um, I end up needing to dive in and then there's tools and frameworks.",
+   "timestamp": 2097,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I don't really understand and it's just, I don't know, maybe I could dive in, but it's painful experience personally. I know people that are really successful doing this, but I find it best to hit a little bit of a middle ground where I'm heavily using AI, but I'm also doing a lot of refactoring and knowing roughly what's going on as I go.",
+   "timestamp": 2121,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So with that in mind, this entire app is about 80 lines of code or 70 lines of code that I looked at. And so, that's really nice for from a, can I understand the code perspective?",
+   "timestamp": 2140,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Of course, AI doesn't know FastHTML as much as a more popular framework or an older established framework. And so, it does, it is a little bit harder for that. Now, one thing that I have in the repo that I found helpful.",
+   "timestamp": 2158,
+   "speaker": "主讲"
+  },
+  {
+   "text": "is, I use, oops, this is not that repo. I use a lot of these cursor rules, to help with this. And so you can see here. This is a cursor rule for FastHTML, where it goes in and it gives lots of examples, that can be used of how to use it.",
+   "timestamp": 2173,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I find that, um, If you give the right context to the model. I mean, same thing as with anything, really. If you give the model the right context, it does a lot better than if you just don't say anything and do that. It already has a lot of context on Next.js. That means there's a little bit more work going into doing it.",
+   "timestamp": 2195,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Um, I've explored a lot with the difference between like FastHTML and using like FastAPI with uh, Next.js front end, and then using Next.js. I find the Next.js stuff to be really appealing. I'd really like to use it, but so far I haven't found a way that I enjoy it, and it always ends up being more complicated than I like, but.",
+   "timestamp": 2217,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Yeah, I mean, I gathered from talking to you like, okay, um, you know, the sweet spot is like, use what you know. And then if you're using something slightly outside the mainstream, if you supply good enough cursor rules, then it seems to work.",
+   "timestamp": 2242,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And that's my experience too, cursor rules really help a lot. What's your, what's your opinion between like, okay, so there's this like FastHTML. This is like basically Python, like completely, and then there's a FastAPI, which is like Python on the back end and whatever you want elsewhere, like you can like mix.",
+   "timestamp": 2256,
+   "speaker": "主讲"
+  },
+  {
+   "text": "What's your, what's the trade-off theory? Yeah. I really like like them both. So, what I like about FastHTML is super Pythonic, it's short. Um, I I can do everything in Python. Um, but I do like, one thing I really like about, like, uh, and Wade helped with this, uh, FastHTML version.",
+   "timestamp": 2278,
+   "speaker": "主讲"
+  },
+  {
+   "text": "One thing I quite really like about the FastAPI stuff. It is really, really, really nice to have a full JSON, like API that you can call and you get dictionaries back. You can use those in notebooks very naturally.",
+   "timestamp": 2297,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You can test that back in and have the front end decoupled. Like, you can do that in FastHTML. It's not like there's a hard limitation, but, um, you know, creating that JSON API as, um, um, for that core functionality and having that decoupled from the front end, there's there's a lot of really, really nice things about that.",
+   "timestamp": 2313,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So, that doesn't really answer the question, but basically I like both. How long does this, how long did this annotation app?",
+   "timestamp": 2334,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Like, if you're gonna create it? What was the level of effort, essentially, of this that you show the Yankee one?",
+   "timestamp": 2341,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Yeah, so uh, the Yankee one, I think, came together over the course of uh, I think it was like start to finish, it was like 3 days, but they weren't like full days, so I don't know, um, Not a ton of time.",
+   "timestamp": 2348,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Maybe I, I probably could have sat down and done it in 5 straight dedicated hours, including all the finalized steps in the, you know, the logic of the, of the database and the, the tie breaking and all that.",
+   "timestamp": 2365,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Um, So it comes together fairly quick. But I think it's, um, It's also important to say, like, I wouldn't necessarily, I wouldn't recommend sitting down and trying to define too much of the finalized flow and like, what the buttons should look like exactly and like where all the fields should be and how the stuff should be rendered and what keyboard shortcuts you could should have.",
+   "timestamp": 2378,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Like, I wouldn't try and define that and then just like sit down and do the whole thing because you're probably going to build a bunch of stuff wrong anyway. Um, when the annotators start annotating, they're, you're gonna find stuff like, we didn't build.",
+   "timestamp": 2404,
+   "speaker": "主讲"
+  },
+  {
+   "text": "We didn't, we hadn't even considered that we should basically do open coding on the queries before. Like, we didn't consider that, like, we should be evaluating if the query even makes sense. Um, and there's going to always be something like that that seems so obvious in hindsight that you should have it.",
+   "timestamp": 2416,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Um, but you just won't think of until you actually look at the data, just why you have to look at it a lot. So, um, yeah, get something simple, that's fast, rather than, Defining a lot up front in my opinion.",
+   "timestamp": 2434,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Sounds good. Um, You know, we can take questions, but we can also give people a break. Um, there is the next sessions at 12, so why don't we retire, uh, give everyone a, you know, almost 15 minute break?",
+   "timestamp": 2451,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Uh, and there's another gas session on Phoenix, uh, which we'll be using in this course. Feel free to keep asking on Discord. I'll I'll go. Haven't read any of them yet, but I will go through and read them and answer to them.",
+   "timestamp": 2467,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So feel free to keep asking there. All right, sounds good. Thank you for coming on, Isaac. Yeah, thank you. This was fun. Bye. See you.",
+   "timestamp": 2480,
+   "speaker": "主讲"
+  }
+ ]
+}

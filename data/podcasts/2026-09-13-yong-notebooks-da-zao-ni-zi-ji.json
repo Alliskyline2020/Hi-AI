@@ -1,0 +1,1944 @@
+{
+ "slug": "2026-09-13-yong-notebooks-da-zao-ni-zi-ji",
+ "title": "用 Notebooks 打造你自己的评估工具！",
+ "displayTitle": "用 Notebooks 打造你自己的评估工具！",
+ "show": "播客精读",
+ "guest": "",
+ "date": "2026-09-13",
+ "category": "AI",
+ "summary": "这集是 Marimo 团队成员 Vincent 的一次深度演示，核心主线是「响应式 notebook 如何改变数据探索与标注的工作方式」。开场用一个经典教学案例 ChickWeight 数据集切入：大多数人看到按饮食分组的平均体重曲线就得出「饮食 3 最佳」，但 Vincent 指出这只是「盯着数据看」而非「看数据」——真正花 5 分钟交互式缩放后会发现有些鸡体重在下降，进一步追查发现约 5 只鸡提前死亡，被排除在均值之外，导致那条平均曲线其实毫无意义。他把这个教训延伸到 LLM 时代：做出花哨演示很容易，但批判性思维和辅助工具更重要。",
+ "sourceUrl": "",
+ "sourceLabel": "",
+ "showId": "digester",
+ "showName": "播客精读 · Podcast Digester",
+ "host": "",
+ "publisher": "本地播客精读库",
+ "shelf": "AI 访谈与研究",
+ "showRaw": "播客精读",
+ "sections": [
+  {
+   "id": "summary-0",
+   "title": "核心摘要",
+   "kind": "summary",
+   "paragraphs": [
+    "这集是 Marimo 团队成员 Vincent 的一次深度演示，核心主线是「响应式 notebook 如何改变数据探索与标注的工作方式」。开场用一个经典教学案例 ChickWeight 数据集切入：大多数人看到按饮食分组的平均体重曲线就得出「饮食 3 最佳」，但 Vincent 指出这只是「盯着数据看」而非「看数据」——真正花 5 分钟交互式缩放后会发现有些鸡体重在下降，进一步追查发现约 5 只鸡提前死亡，被排除在均值之外，导致那条平均曲线其实毫无意义。他把这个教训延伸到 LLM 时代：做出花哨演示很容易，但批判性思维和辅助工具更重要。",
+    "中段是干货密集区。Vincent 演示了 UMAP 降维 + Altair 散点图 + Marimo 响应式的组合：输入查询词改变点的颜色、框选数据点实时更新数据框，从而发现「配送投诉远多于会员卡投诉」这类基本向量查找给不出的结论。他反复强调 Marimo 的 DAG 静态分析机制——运行前就遍历所有代码确定执行顺序，只重跑受影响的单元格，因此「我不必担心那个，它会自动运行」。他还介绍了 anywidget 标准（跨 Jupyter/Colab/Marimo，由 Trevor 维护，Altair 底层就在用）、自己做的标注组件（是/否/跳过 + 键盘快捷键 + 游戏手柄 + Chrome 语音笔记），以及「10 分钟就能搭好标注流程，一小时 500 个样本」的效率主张。",
+    "后半段是产品哲学与商业信息：Marimo 存储为纯 Python 文件（Git 友好、UV 依赖、可当脚本跑、可嵌 Click/Typer 进 CI），不存储输出；编辑模式 vs 应用模式（marimo edit / marimo run）是 Marimo 独有区分；团队每周发 3 个版本（含 widget 是 4 个），Vincent 每月发约 2 个 widget；公司已走 VC 路线、处于种子轮，由 Anthony（Cagall）和 McKinney 等老派 CTO 领投，开源部分 MIT 许可不会变卦。Vincent 的核心口号是「我们不是在升级 notebook，我们是在升级你的想象力」。"
+   ]
+  },
+  {
+   "id": "viewpoints-2",
+   "title": "核心观点",
+   "kind": "viewpoints",
+   "items": [
+    {
+     "text": "Vincent 区分了「盯着数据看」和「看数据」：看到 ChickWeight 按饮食分组的平均体重曲线就得出「饮食 3 最佳」是常见错误，因为交互式缩放后会发现有些鸡体重在下降——追查下去是约 5 只鸡提前死亡，被排除在均值之外，那条平均曲线其实毫无意义。",
+     "detail": "把「看数据」这个被说烂的口号拆成了可操作的动作：强迫自己盯 5 分钟 + 用交互工具找异常。",
+     "timestamp": 114
+    },
+    {
+     "text": "ChickWeight 是 R 语言自带数据集，约 5 只鸡在最终日期前提前死亡，这些个体被排除在均值计算之外，导致「饮食 3 最佳」的结论建立在一条失去代表性的曲线上。",
+     "detail": "一个可复述的具体案例，用来反驳「看汇总统计就够了」的惯性。",
+     "timestamp": 29
+    },
+    {
+     "text": "Vincent 用 UMAP 做文本嵌入可视化时强调：PCA 擅长保留全局结构但难找聚类，UMAP 让高维空间中的聚类在低维持续存在，但聚类之间的距离不再有意义——这个权衡决定了你该怎么读这张图。",
+     "detail": "一句话讲清了 PCA vs UMAP 的本质差异，是很多做嵌入可视化的人会踩的坑。",
+     "timestamp": 1734
+    },
+    {
+     "text": "Marimo 能把 Altair 散点图直接变成选择器 widget：框选数据点后 widget.value 返回被选中的数据框子集，下游单元格自动更新。Vincent 用这个发现「配送投诉远多于会员卡投诉」，而基本向量查找给不出这种规模对比。",
+     "detail": "一个具体的交互式数据探索工作流，展示了响应式 notebook 相对静态图表的实际增量。",
+     "timestamp": 1825
+    },
+    {
+     "text": "Marimo 的 DAG 是在运行所有代码之前静态分析构建的，不是运行时才确定。所以改一个单元格时，系统知道只需重跑受影响的子级，其余不动——Vincent 说「我不必担心那个，它会自动运行，这就是 Marimo 的全部意义」。",
+     "detail": "点出了 Marimo 与 Jupyter 最根本的机制差异，也是它省算力、免手动执行的来源。",
+     "timestamp": 440
+    },
+    {
+     "text": "anywidget 是一个跨 Jupyter、Colab、Marimo 的自定义组件标准，由 Trevor Mans 维护，接口面积很小。Altair 底层就在用它，但它是「为包开发者设计的库」，在普通用户中并不广为人知。",
+     "detail": "一个容易被忽略但影响面很大的生态事实，解释了为什么自定义 widget 能跨环境复用。",
+     "timestamp": 2240
+    },
+    {
+     "text": "Vincent 在前雇主做直播时，因为删除了一个还留在内存里的变量而触发 bug——单元格里的变量已不代表内存实际情况。他说这种情况在 Marimo 里永远不会发生，会立刻弹出红色错误，「Marimo 实际上在直播中纠正了我」。",
+     "detail": "一个具体的翻车现场，把「内存与代码表示必须一致」这个抽象约束变成了有画面的故事。",
+     "timestamp": 1575
+    },
+    {
+     "text": "Vincent 认为单独看 AI 功能、包管理或 UI 元素，都不足以让人长期使用 Marimo——这些只是「吸引你进来」的理由，真正让人留下来的是它们整合成一个整体后带来的整体生产力跃升。",
+     "detail": "反主流的功能罗列式卖点叙事，强调「整体大于部分之和」的产品判断。",
+     "timestamp": 1552
+    },
+    {
+     "text": "Marimo 团队目前处于种子轮融资阶段，由 Anthony（Cagall）和 McKinney 等「老派 CTO」领投；此前是两人拿资助全职做了一年半。开源部分为 MIT 许可，Vincent 明确表示「不会对现在开源的东西搞突然变卦」。",
+     "detail": "给开发者工具投资人/选型者提供了具体的融资阶段与开源承诺信息。",
+     "timestamp": 3901
+    },
+    {
+     "text": "「我们不是在升级一个 notebook，我们也在尝试升级你的想象力。」Vincent 用这句话收尾，并引用 Bret Victor 的演讲，呼吁人们放下在 notebook 中工作的旧方式。",
+     "detail": "一句有传播力的产品宣言，概括了 Marimo 团队的野心叙事。",
+     "timestamp": 3819
+    }
+   ]
+  },
+  {
+   "id": "chapters-4",
+   "title": "章节脉络",
+   "kind": "chapters",
+   "items": [
+    {
+     "text": "从ChickWeight数据集看数据探索的陷阱",
+     "detail": "00:00:00–00:04:53",
+     "timestamp": 0
+    },
+    {
+     "text": "Marimo的响应式与DAG执行机制",
+     "detail": "00:04:53–00:08:00",
+     "timestamp": 293
+    },
+    {
+     "text": "手动运行与自动运行的权衡",
+     "detail": "00:08:00–00:09:14",
+     "timestamp": 480
+    },
+    {
+     "text": "UI元素与响应式更新演示",
+     "detail": "00:09:14–00:10:45",
+     "timestamp": 554
+    },
+    {
+     "text": "全局变量限制与一致性保障",
+     "detail": "00:10:48–00:12:47",
+     "timestamp": 648
+    },
+    {
+     "text": "AI辅助编码与自定义规则",
+     "detail": "00:12:47–00:15:29",
+     "timestamp": 767
+    },
+    {
+     "text": "Marimo笔记本的存储格式与导出",
+     "detail": "00:15:29–00:19:44",
+     "timestamp": 929
+    },
+    {
+     "text": "导入导出与自动快照设置",
+     "detail": "00:19:44–00:23:37",
+     "timestamp": 1184
+    },
+    {
+     "text": "与Jupyter的差异及快捷键适应",
+     "detail": "00:23:40–00:25:31",
+     "timestamp": 1420
+    },
+    {
+     "text": "Marimo的核心吸引力与个人体验",
+     "detail": "00:25:31–00:27:15",
+     "timestamp": 1531
+    },
+    {
+     "text": "UMAP可视化与交互式数据探索",
+     "detail": "00:27:15–00:36:13",
+     "timestamp": 1635
+    },
+    {
+     "text": "Anywidget标准与自定义组件",
+     "detail": "00:36:14–00:57:58",
+     "timestamp": 2174
+    },
+    {
+     "text": "在浏览器中实现交互式 HTML 展示",
+     "detail": "00:57:58–00:59:43",
+     "timestamp": 3478
+    },
+    {
+     "text": "Marimo 特有的编辑模式与应用模式",
+     "detail": "00:59:43–01:06:05",
+     "timestamp": 3583
+    },
+    {
+     "text": "项目资源与插件生态",
+     "detail": "01:06:05–01:07:18",
+     "timestamp": 3965
+    },
+    {
+     "text": "个人项目与 Calmcode 学习平台",
+     "detail": "01:07:18–01:08:03",
+     "timestamp": 4038
+    },
+    {
+     "text": "人体工学键盘与健康建议",
+     "detail": "01:08:03–01:08:51",
+     "timestamp": 4083
+    },
+    {
+     "text": "Dear Me Email 与人性化软件",
+     "detail": "01:08:52–01:11:22",
+     "timestamp": 4132
+    },
+    {
+     "text": "开发者闪卡与后续合作",
+     "detail": "01:11:22–01:12:03",
+     "timestamp": 4282
+    },
+    {
+     "text": "个人网站、Substack 与公开学习",
+     "detail": "01:12:03–01:13:00",
+     "timestamp": 4323
+    },
+    {
+     "text": "告别与节目收尾",
+     "detail": "01:13:01–01:13:42",
+     "timestamp": 4381
+    }
+   ]
+  },
+  {
+   "id": "quotes-3",
+   "title": "原话",
+   "kind": "quotes",
+   "items": [
+    {
+     "text": "What I've just done is staring at your data. Because the number one thing that people always forgot to do, whenever they were looking at a chart, is that you shouldn't just look at it and then move on.",
+     "timestamp": 130,
+     "detail": "—— 主讲"
+    },
+    {
+     "text": "What does this line actually represent? I mean, yeah, you're gonna calculate the mean of all the chickens over here. But you're gonna not count the 5 chickens that die prematurely. Therefore, this line doesn't matter.",
+     "timestamp": 238,
+     "detail": "—— 主讲"
+    },
+    {
+     "text": "It's kind of hard to find clusters when you do PCA. But then what UMAP does is it basically says, oh, but all the clusters that were there in the high-dimensional space, they persist in a low-dimensional space.",
+     "timestamp": 1753,
+     "detail": "—— 主讲"
+    }
+   ]
+  },
+  {
+   "id": "takeaways-8",
+   "title": "关键收获",
+   "kind": "takeaways",
+   "items": [
+    {
+     "text": "ChickWeight 数据集展示饮食对鸡体重的影响"
+    },
+    {
+     "text": "直接看平均曲线得出饮食 3 最佳是常见错误"
+    },
+    {
+     "text": "交互式图表能帮助发现体重下降等异常"
+    },
+    {
+     "text": "部分鸡提前死亡导致均值曲线失去代表性"
+    },
+    {
+     "text": "数据探索需主动花时间观察而非被动浏览"
+    },
+    {
+     "text": "LLM 时代更需批判性思维和辅助工具"
+    },
+    {
+     "text": "图表位置可配置，支持多列布局"
+    },
+    {
+     "text": "单元格顺序无关，依赖关系决定执行"
+    }
+   ]
+  }
+ ],
+ "transcript": [
+  {
+   "text": "I started in data science, I don't know, 10, 15 years ago, maybe. It's been a while. And nowadays when people talk about evals, people say, look at your data, look at your data, look at your data. It's a good, like, lesson.",
+   "timestamp": 0,
+   "speaker": "主讲"
+  },
+  {
+   "text": "People should definitely do it. But the thing that always struck me that's interesting about it is that I had been doing that for ages, 15 years ago, it was also a problem. And the best way to explain the problem in my mind is to also talk about this one data set that I tended to use for teaching.",
+   "timestamp": 12,
+   "speaker": "主讲"
+  },
+  {
+   "text": "This is the chick weight data set. For those of you that remember, this came with the R language. It's one of those data sets that R came packaged with. And the data set has weight. It has time, it has a specific chicken, so different chickens are eating a specific diet over time, so to say, right?",
+   "timestamp": 27,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So this chicken had this diet, and as time moved forward, this chicken started gaining some weight. Like, that's basically the story. And there's lots and lots of these chickens, right?",
+   "timestamp": 44,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So as I scroll over here, you can see lots of these chickens, basically. A note, by the way: what we're looking at here is a Marimo notebook. Whenever you output a data frame, we get a nice interactive widget with lots of bells and whistles. There's a button over here; we just added it.",
+   "timestamp": 53,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So what I could do is I could explore, let's say, the diet column. There's all sorts of descriptive statistics. There's pretty charts and stuff, especially if you've got a time series. This is very nice.",
+   "timestamp": 67,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But of course, we're not gonna stare at a data frame like this, which you typically would do; you would make a chart. So if you wanted to maybe summarize the data a bit, you would do something that looks a little bit like this.",
+   "timestamp": 76,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You would basically say, look, every chicken over time, we've got this little dot, so we've got time on the X axis over here. We've got weight on the Y axis. And then for all of these different diets, we can also make an average line.",
+   "timestamp": 89,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So you can see that there's this diet 3 over here. That seems to be doing quite well, compared to some of these other diets. And this is just doing summary statistics. You could also apply TensorFlow or scikit-learn if you want to do something fancy and predictive.",
+   "timestamp": 101,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But what a lot of people would do in data science, they would look at this and go, okay, diet 3 is best, business case closed. We have a chart here that shows us that that's accurate. And I would argue that this is a common practice, but what I've just done is not looking at your data.",
+   "timestamp": 114,
+   "speaker": "主讲"
+  },
+  {
+   "text": "What I've just done is staring at your data. Because the number one thing that people always forgot to do, whenever they were looking at a chart, is that you shouldn't just look at it and then move on.",
+   "timestamp": 130,
+   "speaker": "主讲"
+  },
+  {
+   "text": "What you should do is you should actually force yourself to look at the damn thing for 5 minutes. Because 9 times out of 10, something weird is happening, but you have to look for it. And in this case, because we're using Altair, we can actually do a cool thing.",
+   "timestamp": 138,
+   "speaker": "主讲"
+  },
+  {
+   "text": "We can add interactive on the chart object itself, and when we do that, we actually get a chart that we can move around and we get a chart that we can zoom into. And when you do that, suddenly something interesting happens because it seems like there are some chickens over here that are actually losing weight.",
+   "timestamp": 152,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And, you know, presumably, this is like a data set with chickens from like a feed lot. So that shouldn't really be happening. And if you squint your eyes, you can actually see another instance of that here.",
+   "timestamp": 171,
+   "speaker": "主讲"
+  },
+  {
+   "text": "There's a, I don't know exactly, you can't see right now if this chicken eventually lost weight or if it was a different one, but you do see that there's a point over here that's lower than anything that happened before.",
+   "timestamp": 183,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So there are also chickens that are losing weight. And again, that's just kind of weird. That should maybe not happen. Like that's kind of a smell there, right?",
+   "timestamp": 194,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And whenever you smell something, you should chase it. But one lesson here is you can only chase a smell if you take the time to sniff. And if you took this effort, like if you notice this one phenomenon, you could make a different chart, which is this one, and then you could outline all these different chickens, and then you would definitely notice that some chickens actually died prematurely.",
+   "timestamp": 203,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So, there's one chicken over here that died prematurely. There's another one here, another one here, and like 5 chickens out of this entire group actually died before, let's say, the final date. Given that,",
+   "timestamp": 224,
+   "speaker": "主讲"
+  },
+  {
+   "text": "What does this line actually represent? I mean, yeah, you're gonna calculate the mean of all the chickens over here. But you're gonna not count the 5 chickens that die prematurely. Therefore, this line doesn't matter.",
+   "timestamp": 238,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And the only way you've got, and I want to stress this. The only way you've gotten that conclusion right is if you actually looked at the data and you didn't stare at it. And that's a lesson, I think, that we should remind ourselves of also in this day and age of LLMs.",
+   "timestamp": 250,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It's very easy to come up with a flashy demo, but you got to be very critical, and maybe what we got to do is come up with tools that help us. So back in the day, when I was teaching this for the first time, we had static charts.",
+   "timestamp": 266,
+   "speaker": "主讲"
+  },
+  {
+   "text": "One thing that's really cool about Altair is nowadays, we've got these more interactive charts, right?",
+   "timestamp": 276,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So I can actually pan and zoom in and stuff. But interactivity is only part of the story. And what I want to showcase today is how reactivity is actually this cherry on top that you might want as well.",
+   "timestamp": 281,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Before moving on to that, though, I just want to make sure, Hamel, any questions about this?",
+   "timestamp": 293,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Yeah, I mean, I could, just out of curiosity, like, um, is there any intuition behind the design decision to put the plot above the code?",
+   "timestamp": 298,
+   "speaker": "主讲"
+  },
+  {
+   "text": "That's interesting, right? Oh, right. I mean, that's a setting. So to be clear, that's a setting, you can figure this. Well, one thing that's kind of unique about Marimo, and let me explain that first.",
+   "timestamp": 309,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So we're not going to go to parts 2 because that's the bit where I can maybe explain that. So these are 3 cells. If you were doing stuff inside of Jupyter, let's say, right?",
+   "timestamp": 319,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Like you would run this cell, you would run the next one, you would run the next one, like shift enter, you know, that shortcut. And you could then also maybe do something like, I don't know, A minus B, plus C.",
+   "timestamp": 328,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Could have a cell like this. But the thing in Marimo is we can say, well, the order of the cells don't really matter. Can I stop you for a second because you did something that is on my mind, you have these notebooks in a continuous canvas or something?",
+   "timestamp": 339,
+   "speaker": "主讲"
+  },
+  {
+   "text": "What's going on? Oh, I've got columns. Oh, you have columns. Yes. Okay, so you can do that. Is that a, so that's like a Marimo thing?",
+   "timestamp": 354,
+   "speaker": "主讲"
+  },
+  {
+   "text": "That's like a unique kind of thing. One of the many Marimo things, but yes, that's the setting. So, I don't want to press the button now because the whole screen will move. But you can have very wide cells or very thin cells. Some people like the linear thing.",
+   "timestamp": 364,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I really like to have columns because then one column is typically like boilerplate setup, and then the next column is like slightly more interesting stuff, and then, you know, you can have levels of abstraction kind of logically.",
+   "timestamp": 377,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Right? But this also falls into the category of, well, the order of cells doesn't necessarily matter. I could move this into another column and the code would still run. And the reason why is because we do a little trick.",
+   "timestamp": 388,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So imagine that you're the notebook. And you have a cell over here that says, I want to calculate A minus B plus C. Then I know that I need these variables. And that means I got to start looking for cells that have those variables.",
+   "timestamp": 403,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And I'm just gonna attach some names here. So this is cell one, this is cell two, Roman numerals. This is cell three, right?",
+   "timestamp": 418,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Four. What I could do is I could say, this is kind of like a DAG. I have cell 4. And in order for that to run, I need this cell to be around. I need this other cell to be around, and I need this other cell to be around.",
+   "timestamp": 426,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And before anything runs inside of Marimo, there's this pass over all the code where we try to figure out in what order the cells have to run. Because if we note it up front, then we can also do some clever things, we can say things like, oh, let's say the DAG was a bit more complex, let's say there's a node over here as well, maybe another one over here.",
+   "timestamp": 440,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And we could do things like, hey, if I make a change to this one cell over here, then these cells over here don't have to run again. We can kind of be a bit picky about that, and we can save some compute.",
+   "timestamp": 457,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And one interesting consequence of this is that it's also fully reactive. So I can change this one cell over here. And then the rest can just automatically update without me manually having to run the cells.",
+   "timestamp": 468,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Now to be clear, you don't always want that. Because if we're dealing with a big compute thing, like giant PyTorch loop or big data frame operation, then you actually want to have manual control. So what you can do is at the bottom over here.",
+   "timestamp": 480,
+   "speaker": "主讲"
+  },
+  {
+   "text": "We have this on cell change auto run, you can change that to become lazy. And then if you were to make a change to a cell and maybe run that, then you can see the color of the cell changes to indicate that this cell needs to be manually fired off because it's dependent on a cell that just changed.",
+   "timestamp": 492,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And this way you can manually change all the cells if you want to. What does the on module change mean?",
+   "timestamp": 511,
+   "speaker": "主讲"
+  },
+  {
+   "text": "On module change? Yeah. Oh, uh, if I have like a python file locally, that's like, uh, uh, you know, a module that I'm building or like a package that I'm working on and I'm importing that inside of this notebook?",
+   "timestamp": 517,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Okay, watches the import? Got it. And then sometimes you want that. Sometimes you don't. We basically give you control here. And the whole, like the main use case, I gotta say for this, really, is the whole, oh, I have like a, this one cell.",
+   "timestamp": 530,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It's like a big heavy compute thing. I don't want that to automatically trigger all the time, and maybe for some workloads, it's actually a lot better to just do that stuff manually. That's mainly what the setting is for.",
+   "timestamp": 545,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Um, But one cheeky thing. That's kind of interesting at this point. Like, if we understand that we do this forward pass over all the cells, and we try to figure out what order things have to run. There is this other thing that we could do.",
+   "timestamp": 554,
+   "speaker": "主讲"
+  },
+  {
+   "text": "We could also introduce some UI elements. So I could say something like, oh, there's a slider here. So it's like starting value, and steps of one, something like that, right?",
+   "timestamp": 568,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I can introduce a slider. So that thing can slide around. And I can now say, oh, the value B over there. That's equal to the value of that slider. And now, as I move the slider around, we can also see that this value over here updates.",
+   "timestamp": 578,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And if you squint your eyes, you'll notice something over here change. When I hover over, you can see how long each cell took to run. But as I move the slider around, you can also kind of see the order of things.",
+   "timestamp": 592,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So when I trigger this cell, This cell will update afterwards; this cell will update. So this whole reactive thing is basically happening on your behalf. And this is kind of special, right?",
+   "timestamp": 603,
+   "speaker": "主讲"
+  },
+  {
+   "text": "The fact that these cells can run automatically. That is definitely not something that I was used to from the Jupyter way of thinking about notebooks. But this is, if you think about what makes Marimo special.",
+   "timestamp": 615,
+   "speaker": "主讲"
+  },
+  {
+   "text": "A lot of it really does boil down to this. The fact that we do this forward pass, that we figure out the DAG. There's a, it's kind of a nifty UI, here's like explore the dependencies. And like there's lots of cells in this notebook, so it's kind of big, right?",
+   "timestamp": 625,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But you actually have a map of all the cells and what stuff depends on the cells and where we do the import. So you could also explore that if you wanted to. I see. I have a lot of questions, but I don't want to.",
+   "timestamp": 638,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Well, this might actually, so this might be a good time to ask them, actually, because I'm gonna go into an example after. Okay. Because I did tell you tweet this one time that there's a consequence if you're not allowed to do this.",
+   "timestamp": 652,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So if some library, no HTML, you can't do this. I remember you tweeting about it. Yeah, yeah, that one, you know, one caught me. Yeah, but I think that's an okay compromise. I mean, you know, um, well, there's a, there's a reason for it, namely that, um, this, A, is a global, and that makes it easy for us to figure out, like, oh, everything's kind of global.",
+   "timestamp": 661,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It's explicitly defined, and therefore we can define the order of the cells. But there's also another thing that trips people. You also can't do this. Hmm. Because what's the value of A in the cell?",
+   "timestamp": 682,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Do we have to assume that all of these updates happened? Or is this meant to be running after?",
+   "timestamp": 697,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So in place variable, um, updates is something that we actually uh, prefer you not do, because it makes us, makes it very hard for us to figure out the order of the cells are. There is a benefit to this, though.",
+   "timestamp": 705,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And this is something that definitely bit me a few times inside of Jupyter. What would happen if I were to remove this A variable, the declaration, right?",
+   "timestamp": 717,
+   "speaker": "主讲"
+  },
+  {
+   "text": "If I were not to run the cell, An error is going to happen immediately. Because the representation of the cell has to also be equal to the representation in memory. And that's the thing with Jupyter that can catch a lot of people by surprise.",
+   "timestamp": 726,
+   "speaker": "主讲"
+  },
+  {
+   "text": "If you accidentally delete a cell, it doesn't mean that the variable has been removed from memory. If that makes sense. So this is also an enforcement mechanism for consistency, if that makes sense. I kind of interrupted you because usually these 2 facts are the one thing that sort of, uh, confuse people the most, but like, now that I've, now that I'm done talking, uh, let a rip, what are your questions?",
+   "timestamp": 741,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Yeah, tell me more about the AI coding feature. Can it see all the cells, can it see the markdown cells, can it see everything?",
+   "timestamp": 767,
+   "speaker": "主讲"
+  },
+  {
+   "text": "What does it see? Does it see only the cells before it? Does he after it?",
+   "timestamp": 775,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Can you tell us like more? Yeah, so we have all the variables, right? So these are the find. So these are like variables. We have them in sight. We also have these data sources. I've only gotten data frames here, but you can hook up Postgres or Iceberg or Redshift, that one's new.",
+   "timestamp": 779,
+   "speaker": "主讲"
+  },
+  {
+   "text": "That one was added last week. But data's, so we've got variables, but then data frames or tables are kind of like special citizens. And one thing you can do is you can also chat with AI. So I could do something like, hey, what are the columns?",
+   "timestamp": 795,
+   "speaker": "主讲"
+  },
+  {
+   "text": "In, I think I called it chick data frame. Yeah. So it's an in-memory data frame, it can just detect that. And this gives us a way to say, oh, there's a data frame there. There's a schema attached to it.",
+   "timestamp": 809,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Let's add that to the prompt. And this is using Claude for it. And, you know, it can see. Like it's able to inspect some of that schema information, basically. And on our end, what we do is we basically make the prompt a bit bigger.",
+   "timestamp": 821,
+   "speaker": "主讲"
+  },
+  {
+   "text": "We were able to inject some knowledge that might be useful. That's something that we can do here. Um, like a couple of output things happen here. You can add that to the notebook where you can copy it.",
+   "timestamp": 833,
+   "speaker": "主讲"
+  },
+  {
+   "text": "There is also a copilot feature you can turn on if you wanted to. And another thing that's also good to know, if you go to, there's an AI section over here where you can add your keys and all that. But one thing you can also do is add custom rules.",
+   "timestamp": 842,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And basically, I prefer polars over pandas these days. And whenever I make charts, I really like to do that with Altair. And this is just going to be appended to every prompt that you send out to an LLM.",
+   "timestamp": 855,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And does the copilot in the notebook see all the cells in the markdown?",
+   "timestamp": 864,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Like if you wanted to just stay in the notebook and not go to chat, let's say. I would have to do a little bit of a rain check. Yeah, okay, I don't feel like doing this right now. So I think the tab completion thing that we've got, that only looks in the current, I don't know for sure, actually.",
+   "timestamp": 869,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I don't know if the, so we have 2 settings there. So one thing I could do is shift command. E, there is this generate with AI element that we've got here, and this one definitely works only on this one's cell, I think, but I could be wrong on that.",
+   "timestamp": 890,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I would have to check, I need to check the code for that, to be honest. I do know for sure that this one actually looks at the entire notebook and you're able to explicitly pass on schemas. I don't know for sure about the, like, this is like get up copilot tab completion stuff that you can get within a cell.",
+   "timestamp": 903,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I just don't know for sure if we, how much we look outside of the cell. That's something I prefer to be right than wrong, so I'm not going to answer that question. No worries, no worries. I understand.",
+   "timestamp": 921,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Can you tell me more about the storage format of the Marimo notebook? Like how is it stored and then... It's a Python file. Okay. So, uh, one benefit of having a Python file is the git story is just kind of a bit nicer.",
+   "timestamp": 929,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It's a Python file, so you don't have to worry about the JSON stuff. Another thing is that you've got the cool UV benefits. So any benefit that happens to normal Python files, we also get. So you can add this, um, I think it's like some, it's a pep, so Pip can also deal with this, but you can add this basically to, uh, the start of your file.",
+   "timestamp": 945,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You can say what version of Python it needs and what dependencies we want. And this makes the notebook pretty much self-contained. You can run us in a sandbox command, you do Marimo run, sandbox, or maybe add a sandbox, and it can just install the dependencies right on the fly.",
+   "timestamp": 962,
+   "speaker": "主讲"
+  },
+  {
+   "text": "The thing that's interesting, if you look at the cells, You can actually see that this is a cell that needs a couple of variables, and you can also see sometimes that a cell returns a variable. And this is the basically the the reactive, uh, graph thing in action as well.",
+   "timestamp": 974,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So whenever you make an edit and we save it, We have a decorated function where, oh, this cell needs polars around. Oh, and this cell emits a chicken data frame. And every time we decorate one of these functions, we check what's the input signature, what's the output signature, and that way we can also construct the order in which all these functions have to run.",
+   "timestamp": 992,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Another benefit of having it in a Python file like this is it's kind of like a FastAPI app, right?",
+   "timestamp": 1010,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So we decorate everything and there's like, we've also got SQL cells, by the way, markdown cells, and we've got a lot of stuff. But at the end, you aren't able to do, if name equals Dunder Maine, App Run.",
+   "timestamp": 1016,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So you could also choose to run this notebook by saying, look, just Python name of notebook file, and it'll just run as a Python script. So what you could theoretically do, is you could like, I don't know if you like, I prefer Typer, but you can also define a click app in here.",
+   "timestamp": 1030,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And then your notebook can also have a self-contained command line application that is still in the Python file. So you can also use Marimo inside a CI, if you really wanted to. Um, What happens to the outputs?",
+   "timestamp": 1044,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Like, let's say visualization, something like that, let's say you work on it. So we don't store them. That's the short story. We don't store them, but what you can, of course, do is we do have, you can download, um, you can download this stuff as Markdown or as HTML.",
+   "timestamp": 1059,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So if you have static outputs, that can definitely be nicely stored. Another thing you could also do is we have Pyodide nowadays. So what you could theoretically do is, the outputs are still in that store, but you could also say, well, assuming you don't have any weird rust dependencies in here that Pyodide can't handle, you can also export this notebook to a static HTML file, which you can then host on GitHub Pages.",
+   "timestamp": 1072,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So for lots of my new packages. I basically host this notebook on GitHub Pages, and that can also be like an export target if you want. If you uh, if you export a Marimo notebook to like, let's say, let's say you have a report that you made, all kinds of visualizations and whatever, you investigated some data, you send, you want to send it to your colleagues, um, you know, just gonna open up a, uh, an example.",
+   "timestamp": 1095,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Do you have to export to HTML? Is there any way to send them the notebook with everything in it without them having to rerun it to get the same visualizations?",
+   "timestamp": 1118,
+   "speaker": "主讲"
+  },
+  {
+   "text": "We, I, if I'm not mistaken. Yeah, that is from the, we need to run that from the command line. Like, we have an export command. I think you could also, let's just grow... Uh, terminal. Yeah, uh, Marimo export.",
+   "timestamp": 1127,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Let's just grab the help. Yeah, so you can run it like HTML. What kind of be the safe bet?",
+   "timestamp": 1146,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It just, um, depend. If you want to export, I'll tear a chart, for example, that'll be fine because you get everything that's just a static HTML file with some job script and it's self-contained. But if you need to run some Python code in order to also update the chart because you're connecting to some sort of API or whatever, then you can hook it up to this Wasm back end, but that's because you need some live Python to also run.",
+   "timestamp": 1153,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You could also choose to export it to a Jupyter file if you really wanted to. We also support the IPython notebook, and then you can render that as you would normally too, if you really wanted to do that.",
+   "timestamp": 1175,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Okay. And can you go in the reverse direction? Like, you can import no, like, can you import HTML into this, like, HTML notebook into Marimo or IPYNB? Well, so this is it? How do you, how do you do the interchange?",
+   "timestamp": 1184,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I would have to double check. So we, like the main thing with Jupyter that you have to be a little bit careful with, right?",
+   "timestamp": 1196,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It could theoretically be that you have A equals in like multiple cells and that's something we don't technically support. So you will always have that, right?",
+   "timestamp": 1203,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So that's something to be kind of aware of. But in general, the main idea behind this format is we don't store the actual outputs. You can do that by doing some sort of an export, but the main benefit of doing it this way is just the whole git story is just so much nicer.",
+   "timestamp": 1212,
+   "speaker": "主讲"
+  },
+  {
+   "text": "That's the, I think the main reason why Akshay, the creator, went with this style. I could be wrong on the history details there, but I think actually it's actually in the YouTube maybe as well. So he can give details.",
+   "timestamp": 1228,
+   "speaker": "主讲"
+  },
+  {
+   "text": "He's not in the Zoom, but yeah, maybe he's in the YouTube. Oh, yeah, Marimo. There you go. There's also a setting to automatically snapshot the notebook as IPython HTML as it runs, actually. He's in the YouTube.",
+   "timestamp": 1241,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Sorry, what did he say? There's options to. There's also a setting to automatically snapshot the notebook as you run. So let's see if I can find that. So there might be like a setting here, like a user setting.",
+   "timestamp": 1259,
+   "speaker": "主讲"
+  },
+  {
+   "text": "When enabled remote, here you go. When enabled, Marimo will periodically save this notebook in your selected format, HTML, IPython notebook, to a folder, underscore Marimo, next to your notebook file.",
+   "timestamp": 1276,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So if I select this and then hit save, and if I then go, Uh, here then... Yeah, we see the bulk HTML appear. So this, and this is the HTML that contains everything. So there is a setting that allows you to, as you are working.",
+   "timestamp": 1288,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Oh, right, and then this is also an interesting thing. I need to install this dependency in order to also store the IPython Notebook. Let's just have that install. There's a packages tab. That's also kind of like good to mention.",
+   "timestamp": 1308,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So you don't have to do the annoying exclamation point pip install package name thing. We've got a dedicated sidebar that allows you to install packages. And also, if I'm not mistaken, if I were to do something like import scikit-learn.",
+   "timestamp": 1322,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Or, um, I don't know, some other like torch, if I were to do that, right?",
+   "timestamp": 1334,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Is that also around? Okay, a flask? Yeah. Whenever we see an import that isn't in the virtual environment, we can automatically detect that and we can immediately add it to the virtual environment. So that's actually something that just happened.",
+   "timestamp": 1340,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Let's just save now, double check. The user settings. Okay, it should now save this as an IPython notebook. The dependencies are now installed, and if I were to now check here, We see that bulk.ipynb got saved.",
+   "timestamp": 1352,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Uh, Yeah, and I no renderer could be found for this mime type. I think that's a VS code thing, but the charts, I do think, would appear here if you were to add this to GitHub, if I'm not mistaken. Could be wrong.",
+   "timestamp": 1364,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But I would imagine that anything that you do get the Marimo Slider stuff that won't render, of course, right?",
+   "timestamp": 1377,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But I think if you were to add static matplotlib stuff here, it would be attached to the notebook. I think we can open this. Open with, and then we can say as a text. Yeah, so the outputs are stored here, right?",
+   "timestamp": 1383,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So that's something you can see. So if you really, if you really did want to store your, um, like visual artifacts, you could, um, but Marimo chooses to just kind of forgo that and have a clean Python file instead.",
+   "timestamp": 1400,
+   "speaker": "主讲"
+  },
+  {
+   "text": "That's the main vibe, at least that I would describe it. Okay, great. Yeah, it was really helpful to get that. Uh, it is different. So the main thing is, it is different than Jupyter, but for me, at least the main thing that took me by surprise is the fact that they're like, oh, it's the reactive nature, and things can automatically run, and that has consequences.",
+   "timestamp": 1414,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But the moment that you grok that, you can infer how everything else is supposed to run, but it is very much unlike Jupyter. And if I were to, from my experience, the main thing that I missed from Jupyter, that I did think was kind of neat, is you know how you could be inside of a cell and outside of it?",
+   "timestamp": 1435,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Those shortcuts just work differently because there's not really a notion of being inside of a cell or outside of it. A good consequence of that is that I do get these columns. But because we don't necessarily have a first cell and the last cell, because it's all a DAG, that's also why a lot of these keyboard shortcuts that you're used to are also going to be just fairly different.",
+   "timestamp": 1449,
+   "speaker": "主讲"
+  },
+  {
+   "text": "That's the main thing, that's the first half hour. Oh, my fingers don't find the right shortcuts anymore. That's the main pain point I experienced when I tried it the first time. What do you mean?",
+   "timestamp": 1467,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I'm not sure I track the inside. I mean, I understand your inside a cell and outside a cell, but I'm not sure. It seems like you're inside a cell right now or you're inside that person. Oh, yeah, yeah, but usually if this were Jupyter, right?",
+   "timestamp": 1478,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I could hit escape, then I'd be outside of a cell, and then you would be able to go through all the different cells. Let me put it this way. That was a shortcut that I used all over the place back when I used Jupyter.",
+   "timestamp": 1491,
+   "speaker": "主讲"
+  },
+  {
+   "text": "For like quick navigation, basically. One thing, we also have a command palette. So one thing you could do is you could go for show the keyboard shortcuts, and then all these shortcuts are things that you can also manually change, but these shortcuts are pretty different from Jupyter, because the way that cells interact is also very different from Jupyter.",
+   "timestamp": 1505,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So this is this is the main sort of productivity hump to get over, I might say. Okay. So, okay. Having said all of this, like I've explo-... Wait, is your main, like, the, the reason that you personally like Marimo?",
+   "timestamp": 1523,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Is there a certain feature that kind of, you know, takes up most of your, I mean, is there certain, like, flagship feature?",
+   "timestamp": 1540,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Is it the reactivity or is it just a whole bunch of them together? It is definitely the, so you've got these reasons that pull you in and then there's the holistic picture that makes you stay. That's kind of the way I would experience it.",
+   "timestamp": 1548,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So for me, the AI thing on its own would not be a reason for me to start using Marimo, the way it does package management on its own would also not be the reason for me to use Marimo. The UI elements also for me, they're interesting reasons for me to try them, but it's not for me to stick around.",
+   "timestamp": 1561,
+   "speaker": "主讲"
+  },
+  {
+   "text": "However, when you add all of them together, and when it becomes a holistic ball, then suddenly I become super duper productive. And I think the main moment for me, my previous employer, I was doing a live stream, and I hit a bug during the live stream that was caused by I deleted a variable that was kept in memory.",
+   "timestamp": 1575,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I had a cell that still had that variable around, but it wasn't representative of what was in memory, something along those lines. That will just never happen to Marimo. There will be a big red error in my face whenever a moment like that would occur.",
+   "timestamp": 1595,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So there was this one time when Marimo actually corrected me live. And that was a moment for me where I did start to think, okay, this is nice. I like tools that correct me while I'm in the flow of it, and not 5 minutes after when I'm trying to debug something.",
+   "timestamp": 1606,
+   "speaker": "主讲"
+  },
+  {
+   "text": "That makes sense. I can see already for teaching is kind of interesting. I already really, I mean, the column thing is really good. Yes. for this, like, what you're doing right now, which is like teaching us.",
+   "timestamp": 1622,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And let me give you another thing that's great for teaching then. It seems like happy, but before getting there, I'm going to have to explain a little bit of theory. Because I'm about to show you a pretty complex visualization with a couple of steps in it.",
+   "timestamp": 1635,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It's a trick that I've used over and over again in the past, but let's say you've got a big data set. This is a picture of a database. And we have lots of texts in there. And that's for keeping things simple.",
+   "timestamp": 1648,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Let's say that this is a customer support data. Right? It could be that we are interested in a very specific phenomenon. Maybe we're interested in things like, oh, customers might be complaining about deliveries or something like that, right?",
+   "timestamp": 1660,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And one thing I could do is I could type the word delivery. And I could do like a basic text search, and that wouldn't be a bad idea. But there's a lot of these delivery adjacent words and things, right?",
+   "timestamp": 1675,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So instead, what you might want to do is maybe do something with vectors instead. So one thing you could do is you could build the very standard vector lookup thing: you take every single text, turn it into an n-dimensional vector, and then you could do the lookup.",
+   "timestamp": 1688,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But the thing that I usually really like to do instead is I like to turn that high-dimensional array into a low-dimensional array, preferably two-dimensional. And then I like to turn that into like one of these big scatter charts with UMAP, basically.",
+   "timestamp": 1702,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It's a trick I think people have seen before, right? If you take lots of these texts that have clusters in them. If you pass them through UMAP after doing some sort of an embedding, then you tend to get this 2D chart where there's just lots and lots of different clusters.",
+   "timestamp": 1715,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And if I'm done, like, one thing that can happen. Just to clarify, UMAP is a clustering algorithm. It's a dimensionality reduction technique. Oh, dimensionality reduction. Okay. It's been a while. Yeah, so the main thing to think about, the main way that I'd like to think about it is PCA is really good at keeping the global structure intact, but that does come at the cost of local structure.",
+   "timestamp": 1729,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It's kind of hard to find clusters when you do PCA. But then what UMAP does is it basically says, oh, but all the clusters that were there in the high-dimensional space, they persist in a low-dimensional space.",
+   "timestamp": 1753,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It's just that distance between clusters no longer means anything. That's kind of the balance, if I were to put it into words. But the thing that I'm about to show you is, I'm about to show you a system where I can type a query, and that is going to determine the colors that appear in this chart.",
+   "timestamp": 1763,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And I'm going to show you how that will just help me find data points that I'm interested in maybe annotating. And this is also a perfect example of something that will be super hard to do if we didn't have something that was properly reactive.",
+   "timestamp": 1779,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So, like, one thing I could do is, like, this is the, the Altair chart that's decorated. Now this looks so familiar now. I feel like you've been working on this derivative of this specific thing for a while, even before Marimo.",
+   "timestamp": 1792,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I've seen you hack around in this area. I actually, so I spent years building like standalone web apps and, um, like Jupyter plug-ins even to get this workflow to work nicely for me because it's a very powerful workflow.",
+   "timestamp": 1804,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You solve a lot of problems if you do it this way. But if you have reactivity, it's just done. So what Marimo can do is it can, if I just show the code, it's kind of a cool trick. So you can give it a scatter chart from Altair, and Marimo can turn that into a selector widget.",
+   "timestamp": 1816,
+   "speaker": "主讲"
+  },
+  {
+   "text": "What does that mean? Well, what I'm able to do is I'm able to make like a selection here, like I'm able to select these data points. And then this widget has a value property. And I can just look at what I just selected, basically, and maybe I should zoom out to really show that.",
+   "timestamp": 1830,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I can select a different region here. And then the data frame down below here updates. So what I'm actually able to do is like kind of look around this embedded space. Uh, something over here. What's this?",
+   "timestamp": 1844,
+   "speaker": "主讲"
+  },
+  {
+   "text": "This is all about online grocery items. Stuff I see over here is about club cards. So there's like clusters over here, right?",
+   "timestamp": 1858,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And the fact that I'm able to make a selection and get an impression of what the cluster is about, that's definitely nice and useful. But what I can also do is say something like, oh, I'm interested in, I don't know, club card.",
+   "timestamp": 1866,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And when this cell updates, this cell can update, which means I can now make a selection, and lo and behold, this cell can also update. But there's something about that interactivity where, I mean, is this stacking that filter kind of like, like you have that, uh, query?",
+   "timestamp": 1876,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So this is just to change the color of the dots. Oh, the color of this does. But the reason why I do that, there's a good reason for it, is sometimes 2 clusters light up at the same time. And that's interesting.",
+   "timestamp": 1895,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Again, I don't want to stare at my data. I want to interact with it. I want to actually look at it. I wanna understand what clusters exist. And there's an interesting thing, like, you've club cards, but if I were to go to, like, a delivery.",
+   "timestamp": 1907,
+   "speaker": "主讲"
+  },
+  {
+   "text": "That's also a common theme. Oh, that's a lot bigger, for example. Just like being able to spot that and see that. Oh, there's actually way more complaints about like deliveries than about like club cards.",
+   "timestamp": 1919,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Just doing a basic vector lookup and then looking at some of those results wouldn't give you this extra information, right?",
+   "timestamp": 1929,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And it's super easy for me to just whip this together inside of a Marimo notebook. So there's a ton of these visual packages that I've made, that I'm just not going to be maintaining going forward because they'll just become a widget inside of a Marimo notebook and we don't need the complex web app around that anymore.",
+   "timestamp": 1937,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And again, why does that work while we have reactivity? So that's like that feeling, it's not necessarily upgrading the notebook. I'm kind of more upgrading my imagination. That's the thing that's making me stick.",
+   "timestamp": 1951,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Like, I kind of know that I can get quite creative with the stuff that I want to do. And again, it's just nice and reactive, and it's just super nice. Any questions about this?",
+   "timestamp": 1964,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Can you can you scroll down a little bit? I just want to remind myself how you, okay, so you have the plot. So you have an Altair plot?",
+   "timestamp": 1978,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Yeah, so going through the steps, step one is query goes in, then I've gone, Altair chart over here, the color's update. Then I can make a selection over here. And whenever I make a selection, This data, the widget that I declare here that has a value property, that's a data frame and there's a text column, that's what you see over here.",
+   "timestamp": 1985,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So the only so the step is change the color, make a selection. I can also pan around, by the way. I can make different selections, but every time I make a selection over here. Basically this other cell will update as a reaction.",
+   "timestamp": 2002,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Can you show that part where you link the Altair chart to the? You know. So it's it's really this. So this is the Altair chart?",
+   "timestamp": 2015,
+   "speaker": "主讲"
+  },
+  {
+   "text": "There is this little magic thing that we have around that. So there are a couple of libraries. Uh, Altair's one. We also do the same thing for Plotly. You give it an Altair chart, and Altair has this selector element, but it never really had a way to give that back to Python.",
+   "timestamp": 2024,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So what Marimo is able to do is it is able to say, look, this is still an Altair chart, but you're also able to make selections. And when you do, we have a widget over here. That widget has a property called value.",
+   "timestamp": 2038,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So widget.value. And that is just this one data frame. And that's basically just selecting the data. This is just a subset of the, the subset of the entire data frame, that's what's being selected, and that's something I have over here as a value.",
+   "timestamp": 2049,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But this cell knows if I want to display this, this widget is a thing that I need. So then this cell goes, ah, I have declared widget. But then this cell says, but if I want to be able to declare widget, I need to have this variable plotter, and then I think I've got to cell somewhere, I don't know where, maybe Dumble over here.",
+   "timestamp": 2064,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Yeah, plotter. And if I want to have plotter, what do I need? Well, you are going to want to have this transformed X thing, and eventually it says, oh, I need this query over here. No, that's interesting.",
+   "timestamp": 2081,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Did you run that cell? That was all the way down there, or does that matter?",
+   "timestamp": 2094,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Like what? It runs automatically. So I don't have to worry about that. That's the whole point of Marimo. Marimo looks at the variables in the cells, and just by looking at that, it can kind of, it doesn't do it as at runtime.",
+   "timestamp": 2097,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It does it before running all the code. But the whole point really is, oh, I know what variables this cell needs. Let's look for the parent. Let's keep on looking for the parents. Okay, we've mapped everything.",
+   "timestamp": 2110,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Okay, now we can run everything once. Oh, a cell over here changes. Okay, what children do I gotta update?",
+   "timestamp": 2121,
+   "speaker": "主讲"
+  },
+  {
+   "text": "That is all handled for you. Okay, because in a Jupyter notebook, you would, yeah, you definitely would have to. You would have to scroll up and down, run a few cells. I've been told there is actually a plug-in nowadays that can do some of that stuff.",
+   "timestamp": 2127,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And if you build your own widgets with the IPython widget library. There's actually, there's a couple of party tricks you can definitely do. But this is just so much more intuitive. Like this is a, I don't have to think about it kind of a feeling.",
+   "timestamp": 2143,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And I see you've nerd sniped a lot of people already with this fast HTML. I'm not gonna spoil it, but I see that you are teasing it in the next column. Oh, oh, people have spotted that, have they?",
+   "timestamp": 2155,
+   "speaker": "主讲"
+  },
+  {
+   "text": "We'll get to that. Okay. I'm talking to you. I'm assuming the Fast HTML crowd's going to show up. I better come prepared, right?",
+   "timestamp": 2169,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Like, to do the homework. Um, but anyway, like, This on its own is kind of a cool demo, like already I like to think. Like, okay, this is pretty useful. This is also good for qualitatively understanding what this data set is about, basically, right?",
+   "timestamp": 2179,
+   "speaker": "主讲"
+  },
+  {
+   "text": "That's cool. But why stop here? Like, if I were to now think, like, what's actually useful to do, like, let's say, okay, we we know that we are interested in getting some complaints about deliveries. If I make the selection, sure, some of them are going to be about deliveries, but some of them won't be.",
+   "timestamp": 2195,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But these examples over here are quite proximate to examples that are about deliveries maybe, right?",
+   "timestamp": 2211,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Kind of feels like we got to do some annotation here. If you want to turn this into a classification problem or something like that, right?",
+   "timestamp": 2218,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Then maybe a good next step will be just labeling. Hmm. That's where this little guy's gonna come in immediately. Because there is a standard nowadays. And it's a really cool project. It's called anywidget.",
+   "timestamp": 2225,
+   "speaker": "主讲"
+  },
+  {
+   "text": "anywidget solves the problem of building a widget that will work in Jupyter and in Colab and in Marimo, and all those different notebook environments, and anywidget is just the standard that everyone else can wrap around.",
+   "timestamp": 2241,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And this is a thing that allows you to make a widget, basically. So Jupyter also has a widget library, and the way that Jupyter handles it was always a little bit different than Colab, which is always a bit different than VS Code.",
+   "timestamp": 2253,
+   "speaker": "主讲"
+  },
+  {
+   "text": "The whole point of this library is that there's one standard that everyone can just adhere to. It has a small surface area. But what it does allow you to do is build custom widgets for yourself inside of your notebook.",
+   "timestamp": 2265,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And who maintains, is this a Marimo project or is it a 3rd party or what's the background of it?",
+   "timestamp": 2275,
+   "speaker": "主讲"
+  },
+  {
+   "text": "There's this guy called Trevor. If you, I used to host a podcast for my previous employer. Trevor was the 1st guest. Trevor Mance. He did a PhD, kind of evolving around wages like this, a bit more in the biomedical space, if I recall correctly.",
+   "timestamp": 2281,
+   "speaker": "主讲"
+  },
+  {
+   "text": "He has a direct colleague of mine, but it deserves to be stressed. Anywidget is like all notebooks, and that's not going to change. So, yes, Trevor's working with me and my colleagues, and we're definitely eager to invest in anywidget, but anyway, to the self will never be Marimo specific.",
+   "timestamp": 2295,
+   "speaker": "主讲"
+  },
+  {
+   "text": "This is across all the notebooks, basically. So if you build on anywidget for Marimo, It should also work in Jupyter. That's the way to think about it. However, the one thing I do want to mention is that the reactive nature of Marimo really lends itself well for anywidgets.",
+   "timestamp": 2311,
+   "speaker": "主讲"
+  },
+  {
+   "text": "As you might be able to imagine, because what these widgets are able to do, is you're actually able to change something on the JavaScript side of things and then see that reflected in your notebook. And maybe the best example of that.",
+   "timestamp": 2325,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I'm just gonna maybe do something down below over here, this wasn't part of the original demo, but I might as well show it. I made this anywidget library called Draw Data. So from DrawData, I'm going to import a scatter widget.",
+   "timestamp": 2338,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Let's just zoom in a smidge. Yeah, and then draw data needs to be installed, so let's install that. It's installed, good, and now I should be able to do scatter. Widget, wrap that with the Marimo anywidget wrapper, and then this is a scatter thing.",
+   "timestamp": 2350,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And then I should be able to just show you what the scatter, which it looks like. So this is a tool that allows you to literally draw a data set, and this is amazing for teaching, because you can literally draw a data set as you see fit.",
+   "timestamp": 2369,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And the cool thing with that scatter widget is you can actually, data as pandas, if I recall correctly. Yeah, so it can come out as a pandas data frame. And every time I draw, more rows are being added to the data frame.",
+   "timestamp": 2382,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So that's super neat. But what you're seeing here is I'm doing something in JavaScript land and somehow that finds its way back into Python. So did you define this widget with Python or JavaScript?",
+   "timestamp": 2396,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Both. Okay. So if you look at the anywidget example on the main docs, I think it does a really good, it does a good job of explaining it, but let me just, can I zoom in?",
+   "timestamp": 2408,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Yeah, this. Zoom in and change the color. Notice, by the way, that I'm doing the doodling thing again, everyone, buy the drawing tablet. It is amazing. So this is how you would define an anywidget. You have to import these two libraries.",
+   "timestamp": 2418,
+   "speaker": "主讲"
+  },
+  {
+   "text": "One of them is called anywidget. The other one is called traitlets. Traitlets can be seen as a library that is able to bind variables such that JavaScript and Python can communicate. And then there's this one value that I attach to this object, and then this is the ESM JavaScript string that has this one function called render.",
+   "timestamp": 2435,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It needs to accept a model. The model represents all the variables that you declare from Python and that are shared between the JavaScript side of things and Python. And this element is basically the DOM element that it needs to attach onto.",
+   "timestamp": 2456,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So in order to write these, you are going to benefit a lot from being able to do a bit of JavaScript. But what you can also do is have someone like Vincent, who actually doesn't mind writing JavaScript, and I will build these widgets for you.",
+   "timestamp": 2467,
+   "speaker": "主讲"
+  },
+  {
+   "text": "such that you can just use Python inside of a notebook that you like, and you can still benefit from, um, like having this interactivity as part of your workflow, basically. But the way it works, it's not it's actually not that intimidating.",
+   "timestamp": 2480,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So if I just go over like all the things that I that are listed here, right?",
+   "timestamp": 2494,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So, okay, what's the first thing that happens inside of the JavaScript thing, while we declare a function where we're able to get the value, which is this traitlet that we have to find inside a Python.",
+   "timestamp": 2496,
+   "speaker": "主讲"
+  },
+  {
+   "text": "After that, we're going to create a button element. We're gonna say, hey, there's a count attached there. We're going to add an event afterwards. Whenever we do something in JavaScript, that's what this event here does.",
+   "timestamp": 2505,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But we also have something clever here where we say, oh, if ever the value changes from the Python side, this is how the JavaScript should respond, and that's about it. So it's basically what should happen if JavaScript makes a change to Python, what should happen if Python makes a change for JavaScript, and then you've got a button that has state, and that's the way it works.",
+   "timestamp": 2517,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Cool. Any widget is the bee's knees, again, just like the drawing tablet. I don't understand why I'm the only guy making these widgets. There's a small crowd of people actually building these widgets.",
+   "timestamp": 2540,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It's a cool discord, by the way. Like, do definitely join. And does it only work?",
+   "timestamp": 2550,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Is it only appropriate for, you know, notebooks or can it, can you put it in your web app in just the same way?",
+   "timestamp": 2554,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It's no, so, um, I mean, Trevor would know the fine details there, but it's a different inter-op, basically. Um, because Jupyter has like a certain way that it expects variables to just kind of be there and uh, it's, uh, I've not tried getting it to work inside of a proper web app.",
+   "timestamp": 2560,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I'm 99% certain it's going to be a painful journey, and it's going to be way easier to just use something like fast HTML instead, if you want to have this kind of interactivity on a normal website. But the goal here really is to give you features for your notebook experience also.",
+   "timestamp": 2578,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So it's kind of, um, um, it's not the target, I think, for the project. Again, if Trevor is watching, he can confirm. But my impression is that this is really just meant as a tool for you to build tools inside of your notebook.",
+   "timestamp": 2594,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Fun fact, though? There are actually a couple of very popular libraries that actually use this under the hood now. And if you go to the community tab, Altair actually uses this under the hood. Which is like a thing that not everyone knows about.",
+   "timestamp": 2606,
+   "speaker": "主讲"
+  },
+  {
+   "text": "There are also these other libraries, um, more to do with like mosaic, um, there's also some like physics things in here, by the way. Um, but there are like, by Opsplot is also like a really cool plotting library, by the way.",
+   "timestamp": 2622,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But there's like a small community and there's definitely like very cool widgets, for sure. But it's kind of one of these libraries that are meant for package makers. So it's not that widely known amongst the user group, if that makes sense.",
+   "timestamp": 2634,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Yeah. But it is a super cool project. And if you're interested in learning JavaScript, this is probably the most fun you'll get, like building your own widgets. If people are interested in talking to me afterwards, I am doing a bit of prompt engineering right now to see if we can get these widgets automatically generated on the fly.",
+   "timestamp": 2646,
+   "speaker": "主讲"
+  },
+  {
+   "text": "The dream that I've got is that in a couple of months, you'll be able to go into Marimo, right?",
+   "timestamp": 2663,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And you'll be able to start typing here, something like, hey, build me this widget, because I want to do this kind of research, and the widget will just be generated for you inside of the notebook. So what's the DevX of that widget building experience, since you are writing JavaScript inside a string?",
+   "timestamp": 2668,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Oh, you can also have it, you can also have it in a file, and then you can have, and you can just say, like, hey, there's a static folder here, Python Path library, open that file, put the string in here that you can also do.",
+   "timestamp": 2686,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Is it nice way to debug in, let's say, kind of play with it, like really quickly when you're writing the JavaScript?",
+   "timestamp": 2698,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You know? The main thing, to me, it all became easier when I learned of this one shortcut. Shift command C. Because what you're able to do is you're able to click an element. Click, and then Dev Tools will immediately bring you to that one element that you're interested in debugging.",
+   "timestamp": 2706,
+   "speaker": "主讲"
+  },
+  {
+   "text": "The annoying thing was figuring out how do I select that one element inside of a Jupyter notebook, and I don't want to click around here forever?",
+   "timestamp": 2723,
+   "speaker": "主讲"
+  },
+  {
+   "text": "That used to be the painful bit, but then once I got that figured out, it was pretty good. I will say you can also get quite far with vibe coding those kinds of things. It's just that if you wanted to bug it, it does help if you've done D3 before, let's say.",
+   "timestamp": 2730,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Oh my goodness, D3. Okay. Yeah, I like that one is a steep learning curve, yes. It is, but at the same time, it was also the reason that I started to learn programming. Without that library, I probably would never picked it up.",
+   "timestamp": 2742,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Yeah, it is super cool, no doubt. Yeah. So, um, but, like, one observation I do want to maybe make here is like, hey, this is kind of interesting. Like, when we're talking about interactivity, Marimo comes with widgets, but nothing is stopping you from making your own.",
+   "timestamp": 2755,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And the way that I've set up this notebook is what I can do is I can actually maybe make a selection over here. This is something I might want to annotate. And then, uh, here we are to the widget that I sort of, uh, when I really highlight here.",
+   "timestamp": 2771,
+   "speaker": "主讲"
+  },
+  {
+   "text": "This is an annotation widget. There are lots of ways to annotate data. Sometimes you want to make selections in an image. Sometimes you want to make selections for spans and texts. Like there's lots of different ways to do it.",
+   "timestamp": 2785,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But 9 times out of 10. You can boil it down to yes, no, and skip. It's kind of a binary situation that you can often boil it down to because sometimes it's a classification. Can I apply this label?",
+   "timestamp": 2797,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Yes, no. Sometimes it's, oh, there's these two variations, which ones do I like best?",
+   "timestamp": 2811,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Sometimes it's, oh, I'm doing retrieval? Is this example a good thing that fits this query?",
+   "timestamp": 2815,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So the way that this thing is set up is basically you have to generate a card here in the middle, and then you can say yes, no, or skip, and you can also go back if you wanted to. The way that you generate this is up to you.",
+   "timestamp": 2820,
+   "speaker": "主讲"
+  },
+  {
+   "text": "The only thing you got to do is give me a string that really looks like it's HTML that I can render in here. So if you want to use fast HTML for that, totally be my guest. But the thing you gotta do is you gotta give it a list of examples and a function that knows how to render each example in here.",
+   "timestamp": 2834,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Then I can render that in the middle. And the widget around it will from there provide you keyboard shortcuts, which will also be displayed. And I've also built it in such a way that the GamePad API is also supported.",
+   "timestamp": 2850,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And the thing that I'm then able to do is I'm able to sort of click around and say like, yes, no, yes, no. I'm able to go back as well. But the really cool thing is sometimes you also want to add context.",
+   "timestamp": 2865,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And if you're using Chrome, Chrome has a web API for speech detection, and it's free. So what I'm also able to do is hit this button, and then I can start talking, and then, oh, this is now a note that will be attached to this one annotation, and I'm done talking now and I can go to maybe next.",
+   "timestamp": 2875,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And if I were to go previous, I can see the note again and I can sort of, there's lots of these examples. I can imagine, especially in LLM land where, oh, the bot made a mistake here. But for downstream tasks, I got to explain why this is a specific kind of mistake, right?",
+   "timestamp": 2892,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So for that use case, I also make it easy for you to just add a note. If you look at the annotations at the bottom here. I'm gonna ask you a question about this annotation interface. What part of this annotation widget, this card, I guess, with the buttons, is that all defined in FastHTML or what?",
+   "timestamp": 2906,
+   "speaker": "主讲"
+  },
+  {
+   "text": "In this demo? What was... the render function. So this render function is FastHTML. So I wrote kind of my own thing called No HTML. It does a few things that I like. But anything, like, you can also use Ginger.",
+   "timestamp": 2928,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I don't really care. I will say FastHTML does lend itself very nicely for this, though. But, um, you have an example that goes in, um, and what I want to render is some sort of span on top, uh, that tells the user what the label is, what the task is, basically.",
+   "timestamp": 2942,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And then at the bottom, I have this example text that I just want to show, and there are a couple of Tailwind classes that I attach. But the way that you render this, it has to be a function, and it's up to you to choose what you like, but FastHTML does lend itself very nicely for this.",
+   "timestamp": 2958,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Especially because I think Isaac is in here. He made Monster UI; there are a couple of these packages that come with nice UI elements. Those can just be dunked in here and they just work. You screw up again.",
+   "timestamp": 2972,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I'm trying to just locate where this label appropriate thing is and the other text in the UI. Yeah, so let's first start here. So we've got those examples, right?",
+   "timestamp": 2982,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And let me let me maybe start there. And again, let's just look at the first two. Oh, I see it now. As part of that. Okay, I see it's underlined and it has the... But okay, that text part is basically, that's the renderer.",
+   "timestamp": 2993,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And then all the buttons and stuff are your widget that you already made that we plug into. Yeah, so the thing I, well, the thing that I've built around it is, oops. The thing I built around it is this progress bar, these buttons, the notes thing at the bottom, and it's up to you to populate this with something meaningful.",
+   "timestamp": 3009,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I see. And how do we do that? Well, you supply a function that can do it. And as far as I'm concerned, FastHTML lends itself quite well for that. No, I really like this. This is like a really good trade-off or this is like a kind of a good design pattern.",
+   "timestamp": 3027,
+   "speaker": "主讲"
+  },
+  {
+   "text": "This is, I think you would have to be really annotating a lot of data to know, but I think this is real annotation software before, so it's not my first foray into editing. But the main thing that I, all the things that you just said are true, but there's this one extra thing I want to add here.",
+   "timestamp": 3041,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You can still do Python around it. So if you want to do deduplication up front, send it to a specific database, do user stuff. You're in a notebook. And you're free to do whatever. That's the thing that I really like about this approach mostly.",
+   "timestamp": 3058,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Like sure, the UI is kind of like nice and all that. And the game pad is awesome. But the main thing that's really nice is it doesn't get in the way. You just add a widget to your notebook, and, oh, it's pretty fun to just get started annotating, and you can be done in 10 minutes, and in an hour you have 500 examples.",
+   "timestamp": 3072,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I know how fast people like to annotate, but it doesn't break your flow. That's the main thing I like about this thing. You don't have to start up a new app. You can just sort of add a widget and your notebook can I also annotate data.",
+   "timestamp": 3087,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And again, what I really want to get at here is I'm trying to get people to stop staring at their data and to start really looking at it. And the best way for me to do that is to make it fun and easy.",
+   "timestamp": 3097,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And I like to think that this is indeed a very nice balance. Um, the thing I made earlier, by the way, like, this is, this is, I think, a widget that combines a few elements. The speech, the text thing.",
+   "timestamp": 3107,
+   "speaker": "主讲"
+  },
+  {
+   "text": "There's also a library called Motalk that just has a widget that only just speaks the text. There's this other widget called mopad that is doing the game pad stuff. Like, there's also widgets just for that.",
+   "timestamp": 3118,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But don't sleep on these widgets in general. Other things that you could do, I don't know if people played around with the Gemini API, but the Gemini API actually allows for drawings and images and stuff.",
+   "timestamp": 3128,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So I made this paint widget. But this paint widget is actually pretty dang neat. If you want a demo that I've done that you can do yourself as well, especially if you have a drawing tablet like this. Uh, you can actually draw, uh, a dag like this and then tell Gemini, like, hey, what's the JSON for this?",
+   "timestamp": 3141,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And we'll just go ahead and give it to you. I'm building another tool like this, built on TL draw, which has proper vector images, and you can draw proper diagrams in that, and then hand it off to Gemini, and they can actually do mechanical engineering tasks for you.",
+   "timestamp": 3159,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And Again, like, why stop there? We can paint, but what we can also do, if you're into pie charts and stuff, I can also come up with widgets for charts that live update. So, I can have a cell over here that has a chart and I can have another cell that updates that chart in line because I can change the state of the widget.",
+   "timestamp": 3171,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And that's something you can now totally also have in your notebook. You can have these cells that asynchronously update while some training is happening. And on top of that, and that's kind of, I think, a nice place to maybe end as well.",
+   "timestamp": 3192,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Hey, one question. Those annotations? How do you save them? Do you like, do you do that?",
+   "timestamp": 3207,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Yeah, like where do you figure that? It's up to you. So like one thing, as I annotate, right?",
+   "timestamp": 3215,
+   "speaker": "主讲"
+  },
+  {
+   "text": "The cell over here updates and there's a list of items. You can write some logic here that says every time, I don't know, I get like, um, I have like 10 annotations or maybe 20 and then 30, et cetera.",
+   "timestamp": 3223,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Then I'm going to send the request to some background distorted in the server. You can also write a little bit of SQLAlchemy here if you really wanted to. That's kind of up to you. You can sort it into a file as well.",
+   "timestamp": 3233,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It depends on the, that sort of stuff usually depends on what you like to do as a team, but you can write Python around that to take care of it. Okay, this label widget, get annotations. When, what is the event that triggers that to run?",
+   "timestamp": 3242,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So this thing triggers every time you make an annotation. So you could store every single thing that goes in, you can also choose to batch this. Okay, and you can, yeah, so you can do something like, if length of this thing mod 10, right, then the cell will still run every single time, but it's not going to cause an event to happen downstream.",
+   "timestamp": 3258,
+   "speaker": "主讲"
+  },
+  {
+   "text": "If you were to like add a mod here. Like you can do stuff like this. But again, like this is like, um, I remember working at this company and then the community would ask us things like, oh, could you add support for MongoDB?",
+   "timestamp": 3283,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And oh, could you add support for Postgres? And oh, could you add support for Unicorn DB?",
+   "timestamp": 3300,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Like, we kind of get, like, all these crazy requests of things you would like to add. So the main thing that I would recommend people do here is just write Python. You can figure it out. So is there something like get annotation, but singular, like get and like, you know, just gives you the...",
+   "timestamp": 3303,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Just the most recent one, you mean. Yeah, you would just do it like this?",
+   "timestamp": 3319,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Okay. I mean, um, I made this thing like 2 days ago, so it's pretty fresh. You can definitely use it for a bit and then tell Vincent to maybe consider a feature, right?",
+   "timestamp": 3323,
+   "speaker": "主讲"
+  },
+  {
+   "text": "That's also something that can happen. The main thing I want to do here is, this is also me presenting this for the 1st time to the outside world. I'm also here eager to get feedback, right?",
+   "timestamp": 3333,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So like if, um, there's a preference to maybe, uh, only have the latest thing or like something like that, we can always add that to the library. That's definitely reasonable. Got it. Okay, I mean, this is like, isn't that like, okay, this is not you saying, this is our annotations or like our widgets library that we've, you know, thought about for an extremely long time.",
+   "timestamp": 3340,
+   "speaker": "主讲"
+  },
+  {
+   "text": "This is like, hey, you can build whatever you want in Marimo and kind of look, look what I built. You built this thing. for annotations and you can build something too, if you want. Yeah, I mean, it's kind of like Legos.",
+   "timestamp": 3363,
+   "speaker": "主讲"
+  },
+  {
+   "text": "That's the best explanation I would maybe put here. Like, um, Marimo defines how things can click together. And what I really like to do is come up with fancy new Lego bricks that you can maybe use, right?",
+   "timestamp": 3372,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And a lot of it is because, oh, there's a new Gemini API. Oh, it does stuff with images. Oh, I need an image input. Oh, it doesn't exist yet. Okay, let's build one. Um, so a lot of the stuff that I do, like, I'm, uh, I'm technically the 1st hire over at Marimo.",
+   "timestamp": 3383,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So I am technically like a developer, although a lot of stuff that I do is a bit more based around growth. And the way that I like to maybe do that is I also do the YouTube thing, of course, but a lot of it is also just come up with widgets to see if this can actually serve a community.",
+   "timestamp": 3397,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So right now I'm very much into the, you know, data quality. It's definitely like my background. I want to make sure we got good wages for that. Depending on what we got to focus on this summer. I don't know, maybe we do some stuff for maps, right?",
+   "timestamp": 3411,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Like I can definitely see that kind of becoming a nice little thing to maybe work on. Um, so we'll see like what has priority. We're a small team, but we ship 3 releases a week. 4 if you include these widgets.",
+   "timestamp": 3423,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But the thing that I'm trying to do is have more widgets out there in the ecosystem. That's definitely kind of like the thing I really try to do over at Marimo, which is also like every month I tend to release 2 of these widgets.",
+   "timestamp": 3435,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Okay. There's been a lot of comments on the Zoom that you have a YouTube channel where you keep sharing different ways of using Marimo and it's highly recommended. So it gets compliments online and we are not, we try to get, we try to, if we make a video, we try to not be too hypy about it and make it worth your time.",
+   "timestamp": 3447,
+   "speaker": "主讲"
+  },
+  {
+   "text": "We only try to show stuff that's actually kind of useful. That's definitely a goal that we have in mind. But yes, definitely check us out. We also have a really good discord, by the way. Feel free to check that out as well.",
+   "timestamp": 3468,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Um, I do want to end on like a final thing. Because that's something that people sometimes forget. A thing that you can also do, just as a programmer, right?",
+   "timestamp": 3478,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Uh, let's make a class, like, I don't know, um, Fubar, I don't know. And we're gonna initialize it, just like you would normally, right?",
+   "timestamp": 3491,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And, um, I don't know, it would do like self.that thing equals thing. Let's maybe add a thing in here. Fine. And then if I were to do something like Fubar. This is what the representation looks like. And this comes from the era where we are doing things inside of a terminal.",
+   "timestamp": 3501,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And it's fine. But for Pete's sakes, we're in a browser. We can do super awesome things in here. One thing you could do is maybe consider doing some interactive HTML bears. A trick that you can do that's Marimo specific is you can add this display method.",
+   "timestamp": 3521,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Right? And then I made this one library called Mo HTML. One thing that's kind of cool about it is you're able to do, I can add some text in here. Hello, I could do like a class, uh, font bold, if I'm not mistaken, right?",
+   "timestamp": 3537,
+   "speaker": "主讲"
+  },
+  {
+   "text": "If I were not to run this. Oh, I can display a rich HTML thing in here that kind of belongs nicely to this class. And the best example... So there's also the dunder... Yeah, it's like HTML thing and, you know...",
+   "timestamp": 3551,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So there's this rapper HTML, is also something that exists. This will work across Jupyter and Marimo. The only thing, the reason I bring the display up is because this is Marimo specific, but Jupyter does not look for this one, but we do.",
+   "timestamp": 3566,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So if you want to make something as Marimo specific, this is the way to do it. This is also definitely something that you could do, though. So if I were to. What would you want to make something Marimo most specific?",
+   "timestamp": 3578,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Like, give us an example. So, one thing that we've got, so, MO, app, meta and then mode. Right. So this is something, so right now, I have code that I can write that the text that right now this app is running an edit mode, right?",
+   "timestamp": 3587,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But I can also run an app mode. Like I can drag, I need to zoom out here, but I can drag the outputs of cells into a dashboard if that makes sense. And this, in doing this, this is like the widget editor that Marimo gives you, so you can make these boxes smaller or bigger, but now you're running in app mode.",
+   "timestamp": 3607,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Oh, maybe the way that you display something needs to be different if you're running it from edit mode or app mode. Let's say. Okay, that distinction is like a very Marimo specific thing, right?",
+   "timestamp": 3625,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And there will always be things that are just really Marimo specific. So for that, we have our own little verb, but it should be stressed. Um, like 9 times out of 10. I would already be super happy if more people would just do this.",
+   "timestamp": 3637,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Yeah, yeah. Makes sense. You had a browser. Do it. Do something cool with it. Because if you do that, they can, I don't know, maybe make a dice library where, oh, I have a dice with 8 sides and it just looks like a chart with all the probability values that are in there.",
+   "timestamp": 3650,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And what's kind of cute then is if you were to maybe add, you can add 2 dice together, hook up a slider to it, and this is just your Python code just becomes so much more visual, right?",
+   "timestamp": 3664,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And it kind of feels like more people should maybe get that as well. Like, this is also like something I would love to see more libraries do more of. Like, think more in terms of like, hey, we're building tools for a notebook, like,",
+   "timestamp": 3679,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Can you tell us a little bit more about app mode? Like, oh, sure. Is that, can you, how far can you go with that?",
+   "timestamp": 3693,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Like, in the sense, can you deploy basically web applications this way?",
+   "timestamp": 3700,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Do you see people putting auth in front of it and stuff? You know, how does it, what does it mean?",
+   "timestamp": 3706,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So we don't. Well, there is a demo on our GitHub where there's a FastAPI app in front of this, and then FastAPI handles the auth for you. Um, the, because, um, Marimo was built on top of Starlette. So if you really want to do a proper integration, it helps if you're building something that's Starlette compatible.",
+   "timestamp": 3711,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I will say there's like a few ways to deploy things in Santa Marimo. So one way you could do it is you could say, oh, the point is to Wasm. Right?",
+   "timestamp": 3730,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And then you can put auth in front of that. Another thing that you could also do is say, no, let's deploy on a proper Python backend because we need GPU support or what have you, right?",
+   "timestamp": 3737,
+   "speaker": "主讲"
+  },
+  {
+   "text": "If you want to take a notebook and run it in edit mode, you would call from the command line, Marimo, edit notebook file. If you wanted to do something like, oh, actually, run it as a web app, you would do Marimo Run instead.",
+   "timestamp": 3745,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So that's the, that's the main, like from the developer experience, that's the main distinction. Okay. Yeah, looks really cool. I need to give it another go. This is a really targeted way to snipe me into Marimo that you have.",
+   "timestamp": 3761,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Trust me when I say it wasn't just you that got Nerd Sniped by the game pad, by the way. Um, but, um, like, I'm also just still kind of scratching the surface of what you can do with Marimo, uh, like, we honestly, we are really good at making releases to the extent that, like, a lot of our team members don't always know about all the features, just because we ship so much stuff.",
+   "timestamp": 3777,
+   "speaker": "主讲"
+  },
+  {
+   "text": "That's actually, we had a small little meeting about that the other day. Definitely expect us to keep on adding features. You can also definitely expect us to build something cool over the summer and that we're probably hopefully gonna announce in September.",
+   "timestamp": 3799,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So that's also something to look forward to. But the main thing that I really hope to get across here. These are all tools, right?",
+   "timestamp": 3812,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But please, like, expand, like, we're not upgrading a notebook here. We're trying to upgrade your imagination as well. So if you take anything away from this, it's really not so much use Marimo, use Marimo.",
+   "timestamp": 3819,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It's really cool. Like use it. But I want people to dream a little bit more. Like that's that's more kind of the point. Especially because pretty soon we might be able to generate these widgets by talking to an LLM, right?",
+   "timestamp": 3833,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And that might become a really big part of the future of how you work in a notebook. But in order to get there, I do need people to let the idea of what the old way of working in the notebook was, I need to have people let that go a little bit.",
+   "timestamp": 3846,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Because what Brett is precisely what Brett Victor said in that great talk. We don't really know what the future's going to be yet, so we're going to try a whole bunch of stuff. And we can be really creative, but only if we allow ourselves to be.",
+   "timestamp": 3860,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Right? So that's the main sort of... Yeah, no, that's great. That's end on Bret Victor. Can't go wrong. Can you tell me a little bit before we go, how does Marimo make money?",
+   "timestamp": 3876,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Like, can we, you know, is there a paid aspect, uh, some kind of hosted version, something?",
+   "timestamp": 3890,
+   "speaker": "主讲"
+  },
+  {
+   "text": "How does it, how does it go? So there's nothing I can, let me put it this way. I can't announce anything on that front just yet, but one thing I can say is historically there was a, it was 2 people before, and they got a grant, which allowed them to work for like, I think a good year and a half on Marimo.",
+   "timestamp": 3896,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Then at some point the choice was made to go with a VC route. So this is a seed funding that we're at. It was around led by some pretty big chiefs. Anthony from Cagall. It was in there, I think it was McKinney in there, like big group of old school CTOs that wanted to do a seed round, so we're in that. The focus right now within the group is definitely like, let's just make open source really, really good. And let's see if we can get like a good community around it.",
+   "timestamp": 3913,
+   "speaker": "主讲"
+  },
+  {
+   "text": "That's the, like, I would argue primary goal. You can definitely imagine there's going to be at some point a version of Marimo. That does some enterprisy stuff as well. And that's something that will definitely be explored, but what you're seeing right here and right now.",
+   "timestamp": 3940,
+   "speaker": "主讲"
+  },
+  {
+   "text": "This is, I believe, MIT licensed. on GitHub. This is not going to go away anytime soon. Like we're not gonna do a rug pull on something that's open source right now. That's not gonna happen. All right, sounds great.",
+   "timestamp": 3953,
+   "speaker": "主讲"
+  },
+  {
+   "text": "This is really great. I will, Vincent, if you don't mind sharing the notebook or GitHub, wherever it is located. If you um, if you go to the... Yeah, so if you go to koaning.io slash molabel, yeah, so you can actually play with this thing on GitHub pages because it is WASM compatible.",
+   "timestamp": 3965,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But the notebook that I'm using right now, bulk that pie is on the GitHub repo itself. The data sets that you need are also self-contained in there. Okay, Molabel. All the plug-ins that I make on behalf that are kind of like, Marimo related, they all start with Mo.",
+   "timestamp": 3986,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So there's MoHTML, there's Mopad, Motalk, Mopaint, Molabel. Nice. All right, well, thank you so much for coming. I will post notes with all these links, including the drawing pad and all everyone wants to know what everyone just wants the link.",
+   "timestamp": 4001,
+   "speaker": "主讲"
+  },
+  {
+   "text": "There's one to buy it. So I will figure it out and I will... No paint. You can go to the, you can also go here and immediately play it with no paint. It's going to load. It's gonna work from GitHub Action.",
+   "timestamp": 4028,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Oh, no, what I mean is the drawing, the your your hardware. Oh, that thing. Yeah, okay. There's a Calmcode. Okay. So if you go to calmcode.io, you scroll all the way to the bottom, and then there's this meta category, and there's content that is a small course that I made.",
+   "timestamp": 4038,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Five years ago, all of it is pretty relevant still, just a different drawing tablet. Oh, that's your uh, um, that's your website, calmcode?",
+   "timestamp": 4052,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It's one of them. I have a few at this point, but Calmcode is a learning thing I made over COVID. It is probably the cheapest data alternative you will ever see. It has 106 courses about all sorts of Python and data topics.",
+   "timestamp": 4061,
+   "speaker": "主讲"
+  },
+  {
+   "text": "If people want to know more about like stuff that I do like day to day. I also have a blog as well as a Substack if people are interested. Um, And I guess like the final, like there's 2 things. Yeah, a couple of personal plugs, actually.",
+   "timestamp": 4076,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I have a personal YouTube channel where I tend to review these ergonomic keyboards. The one thing I want to say to that is the ergonomic keyboard doesn't fix everything. But I've met a couple of people that really ruined their wrists in their career, and I'm super happy that I'm not one of them.",
+   "timestamp": 4090,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I was early enough, do take that stuff seriously. And if you want to have honest reviews, definitely go here, but if you ever feel like wrist pain, take that seriously. Do exercises, talk to a physiotherapist, don't ignore it.",
+   "timestamp": 4106,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It could risk a career. That is a thing I do want to maybe mention explicitly. Yeah, I know people like that for sure. Yeah, and you just want to prevent it. There's a couple of really good boards that help you do that.",
+   "timestamp": 4117,
+   "speaker": "主讲"
+  },
+  {
+   "text": "This is one of them, but full reviews can be found over here. And then the final thing. In this age of LLMs and stuff, I'm also interested in writing software that's just a little bit more human. And this is more like personal project territory, and this is more like, I'm sure some people find this interesting.",
+   "timestamp": 4129,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Well, one thing I made a while ago is this service called Dear Me Email. The way it works is you can send yourself an email and you get it back in 30 days and that's it. It's kind of like a way to reflect, if that makes sense.",
+   "timestamp": 4145,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I made this a while ago. I mean, I gave it a little boost now, because I want to sort of get back into this human software a bit a bit more. I know of at least one guy that was dealing with alcoholism that ended up sending himself emails and it actually ended up helping a whole lot because it's really hard to be critical against yourself.",
+   "timestamp": 4157,
+   "speaker": "主讲"
+  },
+  {
+   "text": "If you yourself are reminding yourself of goals that you've set and you're failing, something about that is really impactful. So if that sounds interesting, definitely come talk to me about that as well.",
+   "timestamp": 4174,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And another thing I'm currently working on. I've noticed that it's very tempting to keep on asking ChatGPT for things, to the extent that I actually want to know things myself as well, like from the top of my mind.",
+   "timestamp": 4183,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So I'm also exploring, um, like a variation of Anki. Um, that's just, you know, live and it's free and it's out there. Next week, I'm also going to add GamePad support for this. But I'm definitely interested also like from the point of view from a developer.",
+   "timestamp": 4197,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It's really great that we have these LLMs at our disposal, but I would hate it if you become so dependent on it that at some point it becomes a learned helplessness kind of thing. So if people are interested in maybe exploring that with me as well,",
+   "timestamp": 4211,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Definitely reach out to me on socials too. These are like side products. Does this project potentially pull from your existing conversation history to find repeated things or something, or where are you?",
+   "timestamp": 4223,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I might go there. I might go there. For now, though, the thing I want to focus on now is just that, oh, if you're on the bus, the mobile experience is just nice. And, oh, if you want to use a game pad, that is just kind of nice.",
+   "timestamp": 4236,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Step 2 would be, how do you generate these flashcards to start with? But part of me is also wondering, maybe the act of building the flash cards yourself and being very conscious about that is also good for deliberate practice, if that makes sense.",
+   "timestamp": 4246,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So, I'm definitely eager to explore the LLM generates flashcard thing later, but for now I just want to iron out lots of other things. It's more like, hey, do other people also have this feeling of I'm becoming too dependent on these LLMs?",
+   "timestamp": 4260,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Would it be good to maybe invest in a few apps like this? If people are interested in that, then definitely also reach out to me. Because that's definitely territory that I'm personally exploring right now.",
+   "timestamp": 4273,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Okay, yeah, we should talk. You should also talk to Isaac. Isaac and I work with a company called... Read about that. Oh, okay. Yeah, I read about that. No, like, we will talk about that later. There's like one thing, there's like, one thing I'm wondering is if I want to make like a remember, like a car, flashcard thing that's specific for developers or if I want to keep it general.",
+   "timestamp": 4282,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Because I'm, I'm, uh, I'm having the impression that actually, it makes sense to maybe do something bespoke for developers because especially if you put like an LM in the mix. You can actually make something that's a bit more of a spoke.",
+   "timestamp": 4306,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But we'll talk about that later. Okay, great. There's so much. Do you have a site that has all your things on it?",
+   "timestamp": 4318,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Like, like in one, like, hey, I have doing this project, this other project, whatever. Once a month, I try to send an email of like, hey, here's stuff that I've been working on that seems pretty neat.",
+   "timestamp": 4326,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And also, people should blog more about prompts that they like, by the way. If, like, today I learned actually... Oh, I don't want to be on LinkedIn to get signals like this. I want to be like on the normal internet.",
+   "timestamp": 4337,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So yeah, I try to share prompts as well. Like, today I learned thing from Simon Willison. I just try to do as much as possible. Um, Okay, yeah. And I try to learn in public. That, kind of the person that I am.",
+   "timestamp": 4350,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So people are interested in that. I have a Substack. You can also—I'm also very active on Discords these days. So the Marimo one, the AnyWidget one. I'm also in the FastHTML one from time to time. But Discord is also where people can find me. And I'm on Twitter and places, but",
+   "timestamp": 4364,
+   "speaker": "主讲"
+  },
+  {
+   "text": "All right. Okay, I promise this is goodbye now. We can actually say goodbye. It was a good session. It was fun. Hang out again. Yeah, yeah, we should totally do that. That was really cool. I'm gonna try to hook up my note, my game pad after this, and I'm gonna check this out.",
+   "timestamp": 4381,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But you have successfully sniped me into Marimo. Sweet. Mission accomplished. I can now have a cake. Cool. Then everyone, thanks for listening. It's a pretty full crowd as well. That was also very nice to see.",
+   "timestamp": 4397,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Yeah, a lot of people will be getting the recording, so I'll be sending it to all the students. All right, well, thank you. Perfect. Have a good one. All right, thanks.",
+   "timestamp": 4411,
+   "speaker": "主讲"
+  }
+ ]
+}

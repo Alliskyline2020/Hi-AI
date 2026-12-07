@@ -1,0 +1,969 @@
+{
+ "slug": "2026-09-13-wu-cha-fen-xi-ru-men-chuang",
+ "title": "误差分析入门：创建自定义数据标注应用（4k 版本）",
+ "displayTitle": "误差分析入门：创建自定义数据标注应用（4k 版本）",
+ "show": "播客精读",
+ "guest": "",
+ "date": "2026-09-13",
+ "category": "AI",
+ "summary": "Hamel Husain（前 GitHub Copilot 前期研究负责人）和 UC Berkeley 博士生 Shreya 用一场 38 分钟的闪电课，完整演示了「错误分析」这一被他们称为 AI 产品 ROI 最高的活动。核心冲突是：大多数人一上来就选 RAG 数据库、Agent 框架，却从不看数据，结果陷入「修好一个、弄坏另一个」的打地鼠循环。他们用 AI 招聘邮件生成器做案例——用 Llama 3 70B 给 Kaggle 简历写邀约邮件，结果出现「虽然你的背景主要是……」这种拒信式表达、把收件人写成「亲爱的 HR 经理」、甚至把收件人和发件人角色互换。",
+ "sourceUrl": "",
+ "sourceLabel": "",
+ "showId": "digester",
+ "showName": "播客精读 · Podcast Digester",
+ "host": "",
+ "publisher": "本地播客精读库",
+ "shelf": "AI 访谈与研究",
+ "showRaw": "播客精读",
+ "sections": [
+  {
+   "id": "summary-0",
+   "title": "核心摘要",
+   "kind": "summary",
+   "paragraphs": [
+    "Hamel Husain（前 GitHub Copilot 前期研究负责人）和 UC Berkeley 博士生 Shreya 用一场 38 分钟的闪电课，完整演示了「错误分析」这一被他们称为 AI 产品 ROI 最高的活动。核心冲突是：大多数人一上来就选 RAG 数据库、Agent 框架，却从不看数据，结果陷入「修好一个、弄坏另一个」的打地鼠循环。他们用 AI 招聘邮件生成器做案例——用 Llama 3 70B 给 Kaggle 简历写邀约邮件，结果出现「虽然你的背景主要是……」这种拒信式表达、把收件人写成「亲爱的 HR 经理」、甚至把收件人和发件人角色互换。",
+    "最实操的部分是 Shreya 现场用 Claude 3.7 Sonnet 思考模式 vibe coding，5-10 分钟搭出一个 Flask+HTML 自定义标注界面：左边简历、中间邮件、右边自由反馈框、左右方向键导航、底部持久化反馈表。他们强调初期只写自由形式笔记、绝不分类、绝不找根因，直到「不再发现新失败模式」才停。最后把笔记丢进 ChatGPT 让它归类失败模式、做透视表计数，再据此制定具体评估指标。",
+    "争议点也很明确：Hamel 直接说「健康度分数、简洁度分数、毒性分数，所有这些玩意儿坦白说都是扯淡，大多数时候应用这些通用指标反而会害了你」；他还强烈反对一开始就让 LLM 做初步反馈，因为「你会被大语言模型说的话所束缚」。"
+   ]
+  },
+  {
+   "id": "viewpoints-2",
+   "title": "核心观点",
+   "kind": "viewpoints",
+   "items": [
+    {
+     "text": "人工检查数据是机器学习中价值与声望比最高的活动——我甚至会更进一步，这是机器学习中投资回报率最高的活动，没有之一，也是做任何 AI 产品 ROI 最高的活动。",
+     "detail": "Greg Brockman 原话被 Hamel 加码，一句话给「看数据」这件事定了性，可以直接截图发团队群。",
+     "timestamp": 122
+    },
+    {
+     "text": "Hamel 直接开炮：健康度分数、简洁度分数、毒性分数，所有这些通用指标坦白说都是扯淡，大多数时候你应用这些通用指标反而会害了你。",
+     "detail": "圈内默认「先上一套通用 eval 指标」是标准动作，Hamel 明确说这是有害的，反共识且点名具体指标。",
+     "timestamp": 2293
+    },
+    {
+     "text": "案例用 Llama 3 70B 给 Kaggle 简历生成招聘邀约邮件，失败模式包括：以「虽然你的背景主要是……」开头的拒信式表达、把收件人写成「亲爱的 HR 经理」、以及 LLM 把收件人和发件人角色互换。",
+     "detail": "三个具体可复现的失败模式，比任何抽象「模型会出错」都有说服力。",
+     "timestamp": 405
+    },
+    {
+     "text": "Shreya 现场用 Claude 3.7 Sonnet 思考模式 vibe coding，5-10 分钟搭出 Flask+HTML 标注界面：左简历、中邮件、右自由反馈框、左右方向键导航、底部持久化反馈表、保存和导出按钮。",
+     "detail": "把「自建标注工具」从「听起来很重」变成「5 分钟的事」，是整集最可执行的 takeaway。",
+     "timestamp": 796
+    },
+    {
+     "text": "为什么不用 Label Studio 或 Excel？因为当邮件是一个 Excel 单元格里的字符串时，你必须先在脑子里把它想象成一封邮件才能检查感觉；自定义界面能让邮件看起来像邮件，减少认知摩擦。",
+     "detail": "把「自建工具」的理由从「灵活」升级到「减少认知摩擦」，这是评估效率的隐藏变量。",
+     "timestamp": 1112
+    },
+    {
+     "text": "初期错误分析只写自由形式笔记，绝不分类、绝不找根因——「你现在不是要去找根本原因，你只是写下哪里错了」。过早分类会让你错过还没被命名的失败模式。",
+     "detail": "反直觉：大多数人一上手就想建 taxonomy，Hamel 说那太早了，这是错误分析最容易被做错的一步。",
+     "timestamp": 1416
+    },
+    {
+     "text": "停止标准不是「标 20 个」或「标 30 个」，而是当你又看了 5 个、10 个例子却没有发现任何之前没观察到的失败模式时，就可以叫停并迭代。",
+     "detail": "把「标多少条」这个最常被问的问题，从魔法数字换成了一个可操作的信号。",
+     "timestamp": 2381
+    },
+    {
+     "text": "Shreya 在标注时发现自己标准漂移：一开始她讨厌邮件提到不相关的东西，但后来觉得如果那句写成「附言，我也对打铁感兴趣」且措辞得当，她反而会喜欢这封邮件。",
+     "detail": "一个具体到能复现的「评判标准随时间漂移」案例，解释了为什么必须持续标注而不是一次定标准。",
+     "timestamp": 1946
+    },
+    {
+     "text": "把标注笔记复制进 ChatGPT，让它识别最常见的 3 种失败模式并生成类别列表，再让 LLM 拿这个列表回去给每条笔记归类，最后做透视表计数——哪些错误出现最多，就优先修哪个。",
+     "detail": "给出了从「一堆自由笔记」到「可执行优先级」的完整三步流水线，是错误分析后半段最缺的操作细节。",
+     "timestamp": 2122
+    },
+    {
+     "text": "任何以「虽然你的背景」开头的邮件，我会说，好吧，我刚被某件事拒绝了。",
+     "detail": "一句可以直接拿去当 prompt 负面示例的原话，画面感极强。",
+     "timestamp": 596
+    }
+   ]
+  },
+  {
+   "id": "chapters-4",
+   "title": "章节脉络",
+   "kind": "chapters",
+   "items": [
+    {
+     "text": "开场介绍与动机",
+     "detail": "00:00:00–00:02:48",
+     "timestamp": 0
+    },
+    {
+     "text": "错误分析概述与多阶段流程",
+     "detail": "00:02:48–00:06:11",
+     "timestamp": 168
+    },
+    {
+     "text": "案例研究：AI招聘邮件生成",
+     "detail": "00:06:12–00:08:03",
+     "timestamp": 372
+    },
+    {
+     "text": "数据集与初始问题",
+     "detail": "00:08:04–00:11:30",
+     "timestamp": 484
+    },
+    {
+     "text": "构建自定义标注界面",
+     "detail": "00:11:30–00:19:59",
+     "timestamp": 690
+    },
+    {
+     "text": "标注实践与自由形式反馈",
+     "detail": "00:19:59–00:30:10",
+     "timestamp": 1199
+    },
+    {
+     "text": "手动审计的重要性与常见问题",
+     "detail": "00:30:10–00:35:08",
+     "timestamp": 1810
+    },
+    {
+     "text": "从标注到评估标准",
+     "detail": "00:35:08–00:38:33",
+     "timestamp": 2108
+    },
+    {
+     "text": "总结与问答",
+     "detail": "00:38:33–00:41:34",
+     "timestamp": 2313
+    }
+   ]
+  },
+  {
+   "id": "quotes-3",
+   "title": "原话",
+   "kind": "quotes",
+   "items": [
+    {
+     "text": "And so this is conventional wisdom in machine learning circles. This is a tweet by Greg Brockman. Manual inspection of data is the highest value to prestige ratio of any activity in machine learning. I would go even further than that.",
+     "timestamp": 118,
+     "detail": "—— 主讲"
+    },
+    {
+     "text": "I don't know why it pulled a flight attendant, part of their resume, if at all, a supply attendant part. Um, says, you know, although your background is mostly in management and customer service. That's already, that feels like bad vibes.",
+     "timestamp": 578,
+     "detail": "—— 主讲"
+    },
+    {
+     "text": "Okay, so I want a custom data labeling interface. For me to annotate my outputs of this pipeline. I want there to be a view with a single input output. On the page. Maybe the resume on the left and the email in the center.",
+     "timestamp": 796,
+     "detail": "—— 主讲"
+    }
+   ]
+  },
+  {
+   "id": "takeaways-8",
+   "title": "关键收获",
+   "kind": "takeaways",
+   "items": [
+    {
+     "text": "Hamel 有 20 多年 ML/AI 经验，曾领导 GitHub Copilot 前期研究"
+    },
+    {
+     "text": "Shreya 是 UC Berkeley 博士生，关注 Gen AI 时代的评估方法"
+    },
+    {
+     "text": "人们常直接选框架工具，却很少查看数据"
+    },
+    {
+     "text": "不查看数据是 AI 产品开发卡住的主因"
+    },
+    {
+     "text": "人工检查数据是机器学习中 ROI 最高的活动"
+    },
+    {
+     "text": "错误分析是时间考验的结构化技术，指导AI投资与度量。"
+    },
+    {
+     "text": "多阶段流程：标注数据、分类笔记、构建透视表视图。"
+    },
+    {
+     "text": "分类笔记可借助LLM或聚类技术，尤其适合小规模场景。"
+    }
+   ]
+  }
+ ],
+ "transcript": [
+  {
+   "text": "And just a quick introduction. I'm Hamel Husain. I've been working on machine learning and AI for over 20 years. I worked at a lot of different startups, like Airbnb, GitHub. I've been working on LLMs for a really long time.",
+   "timestamp": 0,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I was really early at GitHub. Uh, you know, working on LLMs. I led research that led up to GitHub Copilot. So I've been working on AI products for a while. And I'm excited to be here with Shreya, talk about error analysis.",
+   "timestamp": 13,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Yeah, hi guys, I'm Shreya. I am a PhD student at UC Berkeley in the EECS department, but before that, I was an ML engineer. So I did a lot of MLOps work, a lot of evaluation and deployment and monitoring, of large scale time series, production.",
+   "timestamp": 30,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And now in the age of Gen AI, I am super interested from a research perspective of, how do we rethink how we do evals?",
+   "timestamp": 47,
+   "speaker": "主讲"
+  },
+  {
+   "text": "When we're not training models. We're using off-the-shelf foundation models. We have it explicitly encoded loss metrics, or have too much label data to go off of. So what does it mean to build confidence in how we evaluate our systems?",
+   "timestamp": 56,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So I'm very excited to be here with Hamel Husain today, to give you a preview of the curriculum we're building around this. Um, I will move to the next slide. Yeah, good. Um, so just the motivation of this is, okay, a lot of people, they, you know, they jump straight to frameworks, tools, like, you know, what RAG database should I use?",
+   "timestamp": 69,
+   "speaker": "主讲"
+  },
+  {
+   "text": "What agentic framework should I use, and so forth? And it's quite rare that people are looking at data. And this is what everyone is stuck on. And, you know, I'm currently an independent consultant who helps people with AI products, and I would say, yeah, the most, the people, the thing that people are stuck on is the reason they're stuck is they're not looking at data.",
+   "timestamp": 93,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And so this is conventional wisdom in machine learning circles. This is a tweet by Greg Brockman. Manual inspection of data is the highest value to prestige ratio of any activity in machine learning. I would go even further than that.",
+   "timestamp": 118,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I would say it's the highest ROI activity in machine learning, period. And it's probably, or it is, the highest ROI activity if you're building any AI product, period. It doesn't feel like it would be.",
+   "timestamp": 133,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It feels like, oh, looking at data is grunt work, but actually, when you look at data, you get a lot of value very fast. So, yeah, that's just the motivation. I think, you know, this is going to be time well spent.",
+   "timestamp": 148,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So yeah, let's get into it. So today's agenda, we're gonna learn a technique, a structured technique for looking at data. So like, what do we mean by looking at data?",
+   "timestamp": 165,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And like, how do you look at data? Well, there's a way to do that. It's called error analysis. It's not something we made up. It's been something that's been around for a really long time in machine learning.",
+   "timestamp": 178,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Um, you know, in machine learning, we've had to deal with systems that have stochastic errors, or uh, you know, stochastic outputs, and stochastic errors. Um, And, you know, we've had to deal with these kind of systems for a long time. And error analysis is kind of a time tested technique that you can use to quickly find, what, number one, what should you invest your time in?",
+   "timestamp": 190,
+   "speaker": "主讲"
+  },
+  {
+   "text": "There's so many different moving parts in AI. You know, there's so many different components of your AI. Like, should you tune your RAG system?",
+   "timestamp": 216,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Should you, um, you know, should you do prompt engineering? Should you invest in a framework?",
+   "timestamp": 224,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You know, people have these questions. But really, error analysis will guide you and help you know what to invest in and also what to measure. So like, what do you measure?",
+   "timestamp": 231,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You can measure any, everything is infinite. And so it'll, you know, it guides you and it almost, like, helps you create your roadmap. And I already talked about, okay, error analysis is not new. Not something we were making up.",
+   "timestamp": 240,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Is this something that a lot of people don't know about, especially if you don't have a data science background?",
+   "timestamp": 255,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Cool. So we're not going to be able to go through all of these steps of error analysis today. But we're gonna go through the 1st and the 2nd as much of the 3rd as we can. But we like to think about your analysis as multi-stage.",
+   "timestamp": 263,
+   "speaker": "主讲"
+  },
+  {
+   "text": "How do you go from zero to having some set of evals that are custom for your product?",
+   "timestamp": 276,
+   "speaker": "主讲"
+  },
+  {
+   "text": "First, you start with literally looking at your data and annotating it. What are example inputs your system might have?",
+   "timestamp": 281,
+   "speaker": "主讲"
+  },
+  {
+   "text": "What are example outputs? How do you, what are the vibes that you have?",
+   "timestamp": 289,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Can you write those vibes down on an output-by-output basis? Then the second step is to take all of your free-form notes and categorize them into groups. So you mean, you can use LLMs to do this. We found that that's somewhat effective, especially at a smaller scale.",
+   "timestamp": 294,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Maybe you can try really advanced clustering techniques if you would like. But some way to kind of group these notes together. Then what Hamel likes to call. turning your outputs into a pivot table. But in lay speak, that's which outputs correspond to which categories, and how many errors do you have per category?",
+   "timestamp": 311,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Given this kind of view over your data, it becomes much easier to figure out, okay, how do I ship improvements to my pipeline?",
+   "timestamp": 335,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Maybe I change my prompts? Maybe I fix other parts of my system. Maybe that in turn creates new metrics, and then finally I've got to iterate, go back to the beginning, keep looking at data. We find that people kind of do this entire process several times, even before kind of deploying their system.",
+   "timestamp": 344,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Um, and at some point, you become a lot more, your system becomes a lot more robust. It doesn't really change throughout cycles. You get newer, you get fewer newer metrics over time. So today's lesson, we're going to have a case study.",
+   "timestamp": 360,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Where it's put together an AI recruiter, a very basic AI recruiter that has a position that's trying to hire for. Scraped a bunch of candidate resumes. We actually got them off Kaggle. And is trying to write personalized emails for these candidates when applying, inviting these candidates to apply for positions.",
+   "timestamp": 376,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Um, and the problem that we have when we kind of wrote write this pipeline. We used Llama 3 70B to generate these emails. We just weren't really satisfied with the vibes. And I think this was really common in a lot of people's cases when they wanted to build evals. They built something, but they feel like the vibes are off and they don't know how to turn that into something actionable.",
+   "timestamp": 400,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And we did try a few rounds of prompt engineering, but it felt like we fixed one thing and we broke another. We didn't quite fix all the things we wanted to. We were just kind of ad hoc iterating on it.",
+   "timestamp": 422,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And Hamel Husain has this excellent meme here. Maybe I'll let him briefly mention it in the backstory. Yeah, so this is my friend Greg Saccarelli. And, you know, he's playing this game of whack-a-mole.",
+   "timestamp": 433,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And this is exactly what you are doing if you try to build an AI product without evals, or especially without looking at data. You know, like you see a problem, you're like, oh, let me fix it with prompt engineering.",
+   "timestamp": 445,
+   "speaker": "主讲"
+  },
+  {
+   "text": "See another problem? You're like, oh, let me fix that with like some, you know, tuning my RAG or whatever. And you just see your, you just keep hammering these different problems, but when you fix one thing, a lot of times you're breaking another thing.",
+   "timestamp": 460,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You don't really have a way of knowing if you're making any progress. And so you want to avoid this. You want to avoid this endless cycle that goes nowhere with whack-a-mole. Cool. All right, so back to our case study.",
+   "timestamp": 472,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So I mentioned I got a data set from Kaggle for this lesson, and I'll post these slides later on so you can look at it if you would like, but it's simply a collection of resumes. Each resume. Think of it as a blob, it's a text string.",
+   "timestamp": 488,
+   "speaker": "主讲"
+  },
+  {
+   "text": "The only field that we really care about here is this resume underscore strength. And we take a bunch of HR, HR category resumes. and try to write the customized emails to encourage these people to apply for university admin slash HR coordinator.",
+   "timestamp": 505,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So when we brought our pipeline. The prompt is very straightforward. It just kind of details the job description. And ask the AI to write a personalized email that references experience, that references the candidate's experience, to get some good examples like what's on the left, and when you get some bad examples like what's on the right.",
+   "timestamp": 530,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And I want to emphasize a point here that even this is subjective. People write email AI assistants all the time and they have their own criteria. Um, but you know, I'm a basic person. I just want to make sure it doesn't sound bad.",
+   "timestamp": 550,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But maybe what's on the left seems pretty good. Um, but what's on the right, like, doesn't have good vibes. I was reading it. Hamel Husain and I were reading it, and I was like, okay. Uh, maybe it 1st pulled the wrong.",
+   "timestamp": 565,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I don't know why it pulled a flight attendant, part of their resume, if at all, a supply attendant part. Um, says, you know, although your background is mostly in management and customer service. That's already, that feels like bad vibes.",
+   "timestamp": 578,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Hamel Husain said it felt like a rejection email already. Yeah, it's like, yeah. Yeah, definitely does. This, like, although your background. Any email starts although in your background. I'm like, okay, I just got rejected from something.",
+   "timestamp": 591,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It's actually pretty funny because, yeah. Oh, go for it. No, it's like, I feel like I get really bad emails from recruiters all the time that are just like maybe even worse than this. So this is very interesting. And sorry, can I just ask, is it supposed to be to the HR manager or from the HR manager as well?",
+   "timestamp": 605,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It's going to be, it's supposed to be to an applicant and another issue. It's probably that it shouldn't say dear HR manager. It should say, dear, that person's name. But a lot of these resumes are, they don't have the candidate's name in them.",
+   "timestamp": 624,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So I guess the LLM just fills out some role there. Honestly, I've noticed OpenAI is, it will switch recipient and sender quite a bit. Gemma 3. Sorry. Gemma 3 is a lot better on this, I found. Interesting.",
+   "timestamp": 641,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Well, that's a good failure mode to keep in mind, because when we look at the data, we're gonna see that, switching the roles. Um. Cool. All right, so hopefully this kind of illustrates the pipeline that we're building and illustrates that there can, in fact, be bad emails. And I don't have a great definition of that.",
+   "timestamp": 656,
+   "speaker": "主讲"
+  },
+  {
+   "text": "That's another thing you should keep in mind right now. So we know we trust ourselves to identify bad vibes. We cannot articulate what these vibes are at this moment. All right. So, let's jump into annotating some data.",
+   "timestamp": 678,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Um, oops, accidentally, the slide. And I think. One of the things that I want to do first, I think I have to pull it up. Maybe I can't. I'm only sharing a window, so let me share my bigger screen altogether, share.",
+   "timestamp": 694,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Murser. Sure. All right. So, I generated a bunch of data. And I could try to open this and open with, I don't know why it doesn't let me open it. Oh, I see. Zoom is on the way. Been with numbers. Does that not work?",
+   "timestamp": 715,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Yes, not. Okay, well, I wanted to show that just simply opening this in Excel spreadsheet. It's not the right way to go, which you can if you want. There's, it's fine to totally just create new columns to annotate your data in Excel.",
+   "timestamp": 744,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But, you know, a lot of this is just fake text blobs. So what I'm gonna try to do in this lesson is vibe code an interface for us to label this data. So I hope it works. I've never vibe coded live before.",
+   "timestamp": 762,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But part of this is also going to be me trying to come up with the right prompt. To give us a good labeling interface. I don't want to show you all of the code that I use to generate the outputs because I did generate outputs with some known books.",
+   "timestamp": 781,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Okay, so I want a custom data labeling interface. For me to annotate my outputs of this pipeline. I want there to be a view with a single input output. On the page. Maybe the resume on the left and the email in the center.",
+   "timestamp": 796,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And then an open ended text feedback box on the right where I can write any failure modes I find in the data. And then some other things that I find when I like to build custom interfaces are, I want there to be some shortcuts.",
+   "timestamp": 836,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So, I've left and right hot keys to quickly iterate through the rows. Another thing that I really like is have a table of feedbacks. Persistent. Maybe at the bottom, right?",
+   "timestamp": 860,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I typically find this helpful because sometimes when I've written failure modes for previous outputs, I just like to see a list of failure modes at all times that have generated so far. Um. Then what else do I want to have? Generate this app in Flask.",
+   "timestamp": 885,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And HTML. I just don't really want a whole React app generated at this moment, but you could do that if you want that. It's a static app. Can be pretty chill. Um, don't use. Uh, I do have an old version of this annotation app just to make sure that I could have vibe coded this correctly.",
+   "timestamp": 904,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Don't use any other, but use. Any files. Um, annotation. And that's pretty hacky, because you probably won't have an annotation at all. Oh, and the last thing that I want is to make sure that there should be a save button.",
+   "timestamp": 926,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It's important. They've an export button to save the feedbacks. Along with the rows. Do you have to tell it where you want to save it?",
+   "timestamp": 947,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Oh. Does he usually? I don't know, vibe coding. What do you what do you tell if?",
+   "timestamp": 960,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Yeah, I think like before you didn't have to. So maybe we. Yeah, I don't know. We'll see. I mean, so I think the key here, if you're gonna do this yourself, is to use, you know, Claude 3.7 or, you know, Sonnet 3.7 thinking mode in in cursor.",
+   "timestamp": 965,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Make sure you have that turned on. If you're gonna vibe code it this way. Well, I don't know if I've never tried it outside of... okay, so let's see. The interface will display one resume, email in the center, open-ended feedback box on the right, arrow, navigation key.",
+   "timestamp": 982,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Yeah, sounds great. Oh, and I do have a custom system prompt that parrots back what I said. I don't know how effective that is, but I just like the idea. No, I like it. Yeah, it's always good to have a plan.",
+   "timestamp": 1001,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So, yeah, make this. Why not? I'm not, and I'm not in the YOLO phase yet. My life where I can just add and execute arbitrary shell commands. I'm really excited. I mean, so the point of doing vibe coding might be one of like, why are we vibe coding it up?",
+   "timestamp": 1017,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It's the drive home, the point that, okay, the first step that you want to do is you want to have a data, your own custom data viewer. And we can talk about like why that is. But you're like, you know, nowadays it's so easy to create your own custom data viewer with AI assisted coding.",
+   "timestamp": 1043,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And like, probably more than half of you would already know that, but some people, they don't. They're like, oh, like, why do you, what do you mean?",
+   "timestamp": 1064,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Like, you know, create a custom data view or, well, um, yeah, it's just really straightforward. Like AI is really, really good at custom data annotation apps. And then you'll see like why. And then I'll show you some screenshots of actual data annotation apps that I've built for several other companies in a similar amount of time that Shreya is gonna do it.",
+   "timestamp": 1071,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So Shreya is doing this like in under, probably like round trip, should spend like significantly less than 10 minutes. Um, I mean, we'll see. Maybe I don't want to jinx it. But we have some questions.",
+   "timestamp": 1096,
+   "speaker": "主讲"
+  },
+  {
+   "text": "All right, so we see, why not use tools like Label Studio or, yeah, well, this is an excellent question. I used to try to use tools or even Excel or Google spreadsheets, but I found that I got to a point where it just felt like a little bit too much friction because when I see, say, an email string, in an Excel or in just thumb cell.",
+   "timestamp": 1112,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I have to do the mental work to view that like an email in my head before I check the vibes. And when you build your own annotation interface, you can do small things like, I have the email look like an email.",
+   "timestamp": 1138,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Um, you could, say it's not email, say it's, you know, code or you're generating plots with AI. You could literally just like render that, um, and then quickly look at it. So I think it is actually worth it to",
+   "timestamp": 1150,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Um, make your own custom interface, and it's just so easy right now with these AI tools. Why custom HTML, JS instead of radio?",
+   "timestamp": 1165,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I mean, you can use radio if you want. Yeah, use whatever you want. Use whatever you want. Doesn't matter. Whatever you're familiar with, whatever you want. It really doesn't matter. You know, it's helpful if you use what AI is familiar with.",
+   "timestamp": 1176,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So if you use some kind of established, you know, uh, design pattern or, you know, frameworks or whatever, it does help, go ahead. Okay, so it looks like you already have something. Something's running.",
+   "timestamp": 1190,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So let's see what it is, folks. So we are here with this custom email annotation interface. And so hopefully already you can see, oh, wow, if I just generate, looking at this like an email is better than looking at this in some kind of crub viewer.",
+   "timestamp": 1202,
+   "speaker": "主讲"
+  },
+  {
+   "text": "That is pretty generic. Um, Well, maybe we can start by coding the lives. Yeah?",
+   "timestamp": 1221,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Yeah. Uh, let me make sure that Okay, so we got there. Oh, we were, we didn't finish it. All right, so we're here. So let's start by looking at this. Okay, so already, um, Already Hugo mentioned a great point here.",
+   "timestamp": 1228,
+   "speaker": "主讲"
+  },
+  {
+   "text": "We don't even know who this role is, so maybe we should have instructed the LLM to fill in the recipient. Greeting is incorrect, for example. Reading is not correct. And I think at least I like to have somewhat more verbose feedbacks in the beginning because it helps me reason about what's going on.",
+   "timestamp": 1246,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But greeting is not correct. The recipient. Could be the name of the person, or blank, if the resume. Does not have. In another error is this salutation, I guess you call it, or is that the best regards your name, the placeholder, is there?",
+   "timestamp": 1268,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Ah, yeah. Um, yeah, we can say the, uh, is it called salutation? I don't know. I don't what it's called. What was saying?",
+   "timestamp": 1293,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Uh, best regards. That's a Pamel. Have to look that up. You just pulled that out of them. All right. And then actually reading the content. Let's take a moment to read it. Oh, no, I think salutation is the beginning, sorry.",
+   "timestamp": 1306,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But whatever it is, though. Yeah, the goodbye, the end. I think it's okay. Yeah, it seems... It could help us solve the challenge. Our team is supported. I'd love to discuss. Please let's schedule a call.",
+   "timestamp": 1326,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I do like the fact that it said please let's schedule a call. Sometimes I find that people also mention things that they like, because then you could go back and find common things you like and encode that back into the prompt, but.",
+   "timestamp": 1339,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Let's save this. And then the hot key worked, by the way. I just pressed my arrow, so that's exciting. That's huge. Hot keys are huge because you want to make it, it really reduces the pain if you're doing this like 1000s of times.",
+   "timestamp": 1351,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Totally. Um, this is great. That was exactly the issue that Hugo mentioned, right?",
+   "timestamp": 1364,
+   "speaker": "主讲"
+  },
+  {
+   "text": "The LLM just like understood the assignment wrong. It's not that the candidate is trying to apply for this role. It's that we are the recruiter trying to get the candidate to apply for this role. So, um, understood.",
+   "timestamp": 1370,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Which? This one is hilarious. This one is like... There's so many things going wrong. Oh, yeah, this really got the assignment wrong. I can't wait to get an email like this from a recruiter. The recruiter be amazing, and like reply with something,",
+   "timestamp": 1384,
+   "speaker": "主讲"
+  },
+  {
+   "text": "asking the candidate to apply, not the candidate asking to apply. And then um, irrelevant. background. So the thing that I want you to pay attention to here, notice that Shreya is adding notes, free form notes, okay?",
+   "timestamp": 1402,
+   "speaker": "主讲"
+  },
+  {
+   "text": "We don't know what the errors are yet. The most important thing is, like, we're going through different examples, and we're writing these notes in free form. We're not trying to, like, apply categories or know, like, late, we're not labeling yet.",
+   "timestamp": 1421,
+   "speaker": "主讲"
+  },
+  {
+   "text": "This too premature for that. So like we're doing error analysis correctly, especially in the beginning, you want to just observe what you see and just write notes. And then we're gonna talk about, okay, like, what do we do with those notes?",
+   "timestamp": 1437,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Yeah. This was horribly irrelevant. Everything was wrong with it. Quantum physics. I don't even need to mention that. Um, so note that we're also going slowly and that's like totally okay. We're gonna go slowly.",
+   "timestamp": 1450,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You should go slowly. Like people spend minutes per output on the 1st several outputs. Like, Think of this as like spending an hour going slowly. It's going to give you a huge payoff. Um. Okay. So with your extensive interest in data analysis and software development.",
+   "timestamp": 1463,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Mhm. Okay, so one of the things that I realized that I would like to have is the ability to search the resume for things that the AI actually said, analysis. Yeah, I don't think this person looks like an HR director.",
+   "timestamp": 1483,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So it kind of bungled the. Yeah, it could have been. Yeah. You've heard the wrong experience. Yeah, and so you have to think, okay, you're not trying to root cause it just yet. You're just writing down what's wrong.",
+   "timestamp": 1499,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Root causing can come later. Right now, we just... Yeah, you just like right now what's wrong. Okay, like why did this happen?",
+   "timestamp": 1515,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Why is it thinking that this person has data analysis, software development experience?",
+   "timestamp": 1523,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Maybe there's something wrong with prompt construction or RAG or something. We don't know. We don't know yet. We're just we're just recording what's wrong. At this point. Yeah. Oh, interesting. Web page develop.",
+   "timestamp": 1528,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Okay, sorry. I'm doing exactly what you said, which is not, don't try to triage why AI kind of infer the wrong thing. Just say what happened. Which is this?",
+   "timestamp": 1542,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Um, So we keep going. We decided to introduce you to this customer service. Okay, well, say we believe it. Okay. Clients and manage conflicts. I mean, it's kind of weird vibes, honestly, but. Establish apple with clients and manage conflicts.",
+   "timestamp": 1553,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I'll probably say at this point, I would change the data annotation. We're not going to do it now, but I would also add the job post in here, for sure. Yes, yes. That's a good point. So searching the right.",
+   "timestamp": 1581,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So this is very common when I generate an annotation interface, like finding out that there's new things that I wanted after I generated it, and then going back and edit it, which now we can vibe code, having search functionality in the resume, as well as the job posting here.",
+   "timestamp": 1595,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I'm not gonna put any feedback on this. I think it's fine-ish for now. We can keep going. Um, right, so. I was impressed. I was impressed with your background. I believe your skills are helpful. But I do feel like, since I've seen conflict resolution twice, maybe this is just a smell of the language model that I just don't like. Please don't infer skills from their resume that are not listed.",
+   "timestamp": 1613,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I mean, to be honest, I don't like any of these. But I didn't I wouldn't know that. I would, now I have a really distinct recommendation I would make, or I have a really good idea, like, okay, I don't like all this BS, like, introductions.",
+   "timestamp": 1648,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I was impressed with your experience. You would make a great, you know, make contribution to a role. When you see that, you just have PTSD from 1000s of recruiters, right?",
+   "timestamp": 1665,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You're crazy, you're hurt. Okay. So like, how do you make it good? Okay, like, I want something that, like, is something very specific to that person, you know?",
+   "timestamp": 1675,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So I would, based upon what I see right now, I would say, okay, that's not, maybe we don't want to have that feedback just yet, but that's something I would write down and say, okay, I need to rethink this whole application.",
+   "timestamp": 1684,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You know, I want these, like, recruiter emails to be, like, really good. So, hire Hamel Husain as your product engineer, but AI recruiters are writing emails like this. Yeah. You can you can have your own vibes.",
+   "timestamp": 1696,
+   "speaker": "主讲"
+  },
+  {
+   "text": "The point is you can encode your vibes into your annotation and back into your pipeline. I agree with that. Yeah. Again, this annotation is really important. Like, you know, writing notes. The writing notes part forces you to think about what is happening.",
+   "timestamp": 1711,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And I promise you that these notes are gonna turn into something extremely valuable. Yeah. Although your background is mostly in HR and administration. This is exactly what you said. Um, It's not good vibes.",
+   "timestamp": 1727,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Like you can't say basic things like it's not good vibes. Yeah, I mean, I would say it feels like a rejection. Came across your resume, impressed by experience, like, yeah, impressed by your experience.",
+   "timestamp": 1743,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Okay, and you don't like impressed by experience? I don't like it, yeah. It's just overused. Don't like. Tracing. Okay. Yeah. Again, I know we are being on a soapbox here, but you can write your own feedback here.",
+   "timestamp": 1758,
+   "speaker": "主讲"
+  },
+  {
+   "text": "This is not. Yeah, you can write whatever you like. This is how it looks. When people, you're like, okay, what is looking at your data?",
+   "timestamp": 1777,
+   "speaker": "主讲"
+  },
+  {
+   "text": "What does it mean? This is what it means? Like this is actually what it looks like. It's, it looks mundane, but if you, I promise you, if you do this, on your own data for your AI product, you're going to, in just half an hour or so, you will come away with really significant, you know, takeaways.",
+   "timestamp": 1786,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I guess it's fine. I don't have this high bar for you as you do. I know you don't like impressed by. Yeah, you could be, yeah. Another thing I would like to do is expand. One question is, why do we start with a manual audit instead of letting an LLM do an initial feedback and adjusting it as needed?",
+   "timestamp": 1810,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Don't do that. Do not use that. Very good question to do. Don't jump straight into tools. You need to put your own eyes on the data, because the LLM, this is gonna lead you astray, honestly, you're gonna be grounded in what that LLM is saying.",
+   "timestamp": 1844,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Um, and you need to kind of get an idea yourself. Yeah, I see this a lot. People ask the LLM to judge it without having read at least 10 outputs, and then they look at the LLM feedback, and they're like, yeah, I totally agree with it.",
+   "timestamp": 1862,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But if they were to do this independently of the LLM, as we are doing, the LLM is not coming up with, maybe it'll come up with this irrelevance thing. But it's not going to get our vibes down. And it's totally worth spending the hour annotating.",
+   "timestamp": 1877,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You're building a whole company, a whole product out of us. It's worth looking at your data, 100%. Now, after you do this, and we'll talk about this in our course later, of how you can use LLM as judge to scale up the vibes that you're coding.",
+   "timestamp": 1895,
+   "speaker": "主讲"
+  },
+  {
+   "text": "But when you start out, you gotta look at your data. I think this is just too verbose. Yep. It's very verbose. Am I reading that?",
+   "timestamp": 1909,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I don't even want to read it. I'm gonna move on. Definitely. It's kind of verbose. Yeah. And also, I don't like the fact that it says the budget twice. Yeah. And you don't have to nit, you don't have to nitpick it too much. Like in the feedback, if there's one thing that is just like the smoking gun of why it's wrong, like if it's too verbose, that's totally fine just to do that.",
+   "timestamp": 1918,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You don't have to like identify every single problem. Oh, okay. This one is super interesting to me because it shows literally one of the phenomena that I study as a researcher, which is how your criteria drifts over time.",
+   "timestamp": 1938,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You know, previously I said, I did not like the fact that it would mention irrelevant things. However, I feel like if that were phrased in the right way, Like a PS, I'm also interested in blacksmithing.",
+   "timestamp": 1956,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And say I was super into that. I would enjoy the email. I don't know. Maybe Hamel Husain, you have a really high bar for anything else, so you wouldn't. I think it's interesting. Yeah. The PS, I also enjoy one that's a little bit dangerous for any art, right?",
+   "timestamp": 1974,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Uh, but, uh, that's a that's a good. Yeah, it's like an interesting direction, honestly. Yeah, I mean, it could maybe pull that from like the profile of the recruiter or the hiring manager. But that's the kind of, yeah, that's the kind of thinking that you might.",
+   "timestamp": 1990,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Even though it's irrelevant, but the reason, but I only, like it mentioned, explicitly, as something, as a hobby. Unrelated. And I highly recommend, you don't have to type in the feedback. I'm sure I was going to type of feedback right now, but use like a voice transcription app like Mac Whisper, Whisper Flow, whatever.",
+   "timestamp": 2008,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Over time, it really reduces the strain of, you know, providing feedback. Well, okay, so another thing that we would vibe code again on this, if we have more time, is, so our feedback box should not be of one line.",
+   "timestamp": 2036,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Anyways. So, we got a bunch of stuff. Yeah. So one question is, do you balance affirmative and critical feedback?",
+   "timestamp": 2052,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I usually, like in the very beginning, I actually focus on critical feedback. If it's good, I just skip it. Later on, you will want to maybe get affirmative feedback if you're trying to fashion an LLM as a judge.",
+   "timestamp": 2059,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Um, but that's, you know, that's beyond this like foundation level. Yeah, my answer to that is in the very early stages, I would start with critical feedback. To start with whatever is you feel like is the better direction you would tell a human.",
+   "timestamp": 2070,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So, if the LLM is doing a lot of things well that you didn't explicitly detail in your prompt and you want to preserve that. That's affirmative feedback. But if most of your feedback, when you look at the data is, the vibes are off.",
+   "timestamp": 2087,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You can focus on critical stuff. Um, all right. So I know we don't have that much time. We're probably gonna go 5 minutes over till 11:55, but I want to move on to the next part. Um, which is, How we can kind of take this and turn this into eval criteria.",
+   "timestamp": 2103,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So I've done this with, you can export your annotations if you would like, but for the sake of time, I'm just gonna copy paste it. Into a ChatGPT. So, a good prompt that might be here is I've been coding my data.",
+   "timestamp": 2122,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So coding is a term used in qualitative research, really what we're doing here, systematically taking notes, open-ended notes on outputs. So I'll say coding my data to identify things I don't like in it.",
+   "timestamp": 2142,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Here are, um, of the feedbacks I've given. Note that this is in order. Um, later feedback. represent my updated thinking. And then you could really ask it things like, what are the 3 most common failure modes?",
+   "timestamp": 2159,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You can do that, or you can just tell it to give you categories and you can apply them. Um, you know. But you can do that too. I mean, whatever. The idea is like, look, you don't like, so you have written all these notes, right?",
+   "timestamp": 2183,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And you can get AI to categorize those notes into failure modes that then you can analyze and then you can count. Okay?",
+   "timestamp": 2199,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So, like, you know, you see you see these, like, sort of ones that is writing right now, like redundancy, verbosity, um, misrepresenting hobbies or interests, whatever. And then, you know, you have to clean it up a little bit.",
+   "timestamp": 2211,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Now, you could, like what you would do, more programmatically is have it generate like a list of categories. And then you would ask the LLM to go back with this list and then categorize those notes. Okay?",
+   "timestamp": 2224,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And then you would basically classify those notes into these various categories. You know, one note can have multiple categories. Um, okay. Yeah. No, it's good. Yeah, well, for the terms of time, we won't do that today.",
+   "timestamp": 2237,
+   "speaker": "主讲"
+  },
+  {
+   "text": "It's a 15 minute lecture, but sign up for our course or go to our future lighting lessons, and we're going to keep moving on this. Yeah. So, I mean, like, you can categorize these notes and we don't have time to show that, but basically, you can categorize each of those notes and have a pivot table even and just count, like, okay, what errors are occurring the most?",
+   "timestamp": 2251,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And you'll be very surprised. You'll see a lot of patterns in your data; we already saw some patterns in the data we were looking at. And that will help you prioritize, what do you work on?",
+   "timestamp": 2271,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You know, like what you should go fix. You know, should you go? Do you have a retrieval problem?",
+   "timestamp": 2282,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Do you have, you know, is it clearly a prompting issue for X, Y, and Z?",
+   "timestamp": 2289,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And then it also helps you focus on what to measure. Instead of all these generic metrics, healthfulness score, conciseness score, toxicity score, all this stuff, which is, frankly, bullshit, and it hurts you if you applied those generic metrics most of the time, it's like now you have concrete things you know are wrong, and then you can go after that.",
+   "timestamp": 2293,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Okay, so takeaways from this lesson. One, you should build your own data annotation tool. Shreya did it in 5 minutes in front of you, just to drive home the point that you can do it. Um Number two, write free form notes and categorize them.",
+   "timestamp": 2313,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You know, don't try to categorize too early. Just write your notes. Observe the data. Number three. You're like, okay, how many of these should I do?",
+   "timestamp": 2332,
+   "speaker": "主讲"
+  },
+  {
+   "text": "So one thing that Trey articulates, which I really like, is keep doing it until you feel like you aren't learning anything new. And number four, this is the foundation of evals. This is at the very ground level before you do anything else where you think about evals, measurements, all these experiments, whatever, you need to do this step.",
+   "timestamp": 2340,
+   "speaker": "主讲"
+  },
+  {
+   "text": "If you don't do this step, then your eval process is not going to work. And number 5 is this is the you'll get immense value out of this part. You can't skip it. Yeah. We had a question around, what if you had a really large data set, it's a certain percentage we should annotate, where we just try and improve.",
+   "timestamp": 2359,
+   "speaker": "主讲"
+  },
+  {
+   "text": "I, Hugo mentioned, look at 20 in Yoga, since everyone has their own magic number. For me, I just like to do 30. But sometimes, I will stop if I feel like I'm not learning anything new. I think that's the real stopping criteria.",
+   "timestamp": 2381,
+   "speaker": "主讲"
+  },
+  {
+   "text": "If you feel like, when you're, you've looked at 5 more examples, 10 more examples and you didn't find any failure modes that you had already observed before, you can call it and then iterate. And Shreya, I just said 20 because a number is forced and I honestly, you look at 20, you'll probably then look at 30 and then you'll be like, oh, this is interesting and I want to look at more.",
+   "timestamp": 2397,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And you'll get addicted to it. If you don't, maybe you want to build other things as well. If you don't enjoy looking at data, maybe you're in the wrong game. Yeah. Yeah, looking at 20 is like a mind, like a Jedi mind trick to like, just begin. That's what we want you to do.",
+   "timestamp": 2419,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Then what's the step after categorizing evals? Go back to prompt engineering?",
+   "timestamp": 2437,
+   "speaker": "主讲"
+  },
+  {
+   "text": "Yeah, we'll talk about that in the course. If you're really early, if you haven't done much prompt engineering. If you're seeing so many failure modes already in 20 examples. Yes, definitely go back to prompt engineering.",
+   "timestamp": 2441,
+   "speaker": "主讲"
+  },
+  {
+   "text": "You don't want to shift something where in every example output you see, the vibes are off. Go back to prompt engineering, and then, or you could try to write LLM as judge prompts around each eval, which we'll talk about how to do later.",
+   "timestamp": 2452,
+   "speaker": "主讲"
+  },
+  {
+   "text": "And then run that on more examples. Yeah. Right? In the interest of time. We'll stop here. And thanks everyone for coming. Super successful for 1st lightning lesson. I mean, tell all your friends, we're teaching a course.",
+   "timestamp": 2465,
+   "speaker": "主讲"
+  },
+  {
+   "text": "We'll hopefully do a couple more even before the course. Um, and maybe we'll take a question before, before dropping off. So. Let's see.",
+   "timestamp": 2479,
+   "speaker": "主讲"
+  }
+ ]
+}
