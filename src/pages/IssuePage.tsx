@@ -61,6 +61,25 @@ export function IssuePage() {
     setParams(updated, { replace: true });
   }
 
+  const anchors = (
+    <div className="index" role="toolbar" aria-label={copy.colTopic}>
+      {copy.verticals.map((vertical) => (
+        <a key={vertical.id} href={`#v-${vertical.id}`}>
+          <span>{vertical.label}</span>
+          <span>{issue.counts[vertical.id] ?? 0}</span>
+        </a>
+      ))}
+    </div>
+  );
+  const switches = (
+    <div className="index" role="toolbar" aria-label={copy.headlines}>
+      <button type="button" aria-pressed={density === "compact"} onClick={() => chooseDensity("compact")}>{copy.headlines}</button>
+      <button type="button" aria-pressed={density === "full"} onClick={() => chooseDensity("full")}>{copy.summaries}</button>
+      <button type="button" aria-pressed={view === "list"} onClick={() => chooseView("list")}>{copy.listView}</button>
+      <button type="button" aria-pressed={view === "board"} onClick={() => chooseView("board")}>{copy.boardView}</button>
+    </div>
+  );
+
   return (
     <div className={view === "board" ? "journal wide" : "journal"}>
       <p className="back-row"><Link to={`/news?lang=${lang}`}>{copy.newsTitle}</Link></p>
@@ -79,18 +98,21 @@ export function IssuePage() {
       >
         <NewsDigest news={issueItems(issue, catalog.news)} copy={copy} />
       </ExportImage>
-      <div className="index" role="toolbar" aria-label={copy.colTopic}>
-        {copy.verticals.map((vertical) => (
-          <a key={vertical.id} href={`#v-${vertical.id}`}>{vertical.label} {issue.counts[vertical.id] ?? 0}</a>
-        ))}
-      </div>
-      <div className="index" role="toolbar" aria-label={copy.headlines}>
-        <button type="button" aria-pressed={density === "compact"} onClick={() => chooseDensity("compact")}>{copy.headlines}</button>
-        <button type="button" aria-pressed={density === "full"} onClick={() => chooseDensity("full")}>{copy.summaries}</button>
-        <button type="button" aria-pressed={view === "list"} onClick={() => chooseView("list")}>{copy.listView}</button>
-        <button type="button" aria-pressed={view === "board"} onClick={() => chooseView("board")}>{copy.boardView}</button>
-      </div>
-      <IssueBody issue={issue} news={catalog.news} density={density} view={view} focus={focus} />
+      {view === "board" ? anchors : null}
+      {view === "board" ? switches : null}
+      {view === "list" ? (
+        <div className="layout">
+          <aside className="side">
+            {anchors}
+            {switches}
+          </aside>
+          <div className="main">
+            <IssueBody issue={issue} news={catalog.news} density={density} view={view} focus={focus} />
+          </div>
+        </div>
+      ) : (
+        <IssueBody issue={issue} news={catalog.news} density={density} view={view} focus={focus} />
+      )}
       {sameDay.length ? (
         <p className="count-line">{copy.sameDayPodcasts(sameDay.length)} · <Link to={`/podcasts?lang=${lang}&view=list`}>{copy.openTimeline}</Link></p>
       ) : null}

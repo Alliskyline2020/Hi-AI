@@ -35,6 +35,17 @@ export function PodcastsPage() {
         .sort((a, b) => b.episodes.length - a.episodes.length || b.show.latestDate.localeCompare(a.show.latestDate))
     : [];
 
+  const topicToolbar = (
+    <div className="index" role="toolbar" aria-label={copy.colTopic}>
+      <button type="button" aria-pressed={!topic} onClick={() => choose("k", "")}>{copy.allTopics}</button>
+      {copy.verticals.map((vertical) => (
+        <button key={vertical.id} type="button" aria-pressed={topic === vertical.id} onClick={() => choose("k", vertical.id)}>
+          {vertical.label}
+        </button>
+      ))}
+    </div>
+  );
+
   return (
     <div className={view === "list" ? "journal wide" : "journal"}>
       <h1>{copy.podcastsTitle}</h1>
@@ -43,16 +54,16 @@ export function PodcastsPage() {
         <button type="button" aria-pressed={view === "board"} onClick={() => choose("view", "")}>{copy.showBoard}</button>
         <button type="button" aria-pressed={view === "list"} onClick={() => choose("view", "list")}>{copy.timeline}</button>
       </div>
-      <div className="index" role="toolbar" aria-label={copy.colTopic}>
-        <button type="button" aria-pressed={!topic} onClick={() => choose("k", "")}>{copy.allTopics}</button>
-        {copy.verticals.map((vertical) => (
-          <button key={vertical.id} type="button" aria-pressed={topic === vertical.id} onClick={() => choose("k", vertical.id)}>
-            {vertical.label}
-          </button>
-        ))}
-      </div>
+      {view === "list" ? topicToolbar : null}
       {catalog.status !== "ready" ? <p className="notice">{copy.openingShows}</p> : null}
-      {catalog.status === "ready" && view === "board" ? <ShowBoard rows={visibleShows} topic={topic} /> : null}
+      {catalog.status === "ready" && view === "board" ? (
+        <div className="layout">
+          <aside className="side">{topicToolbar}</aside>
+          <div className="main">
+            <ShowBoard rows={visibleShows} topic={topic} />
+          </div>
+        </div>
+      ) : null}
       {catalog.status === "ready" && view === "list" ? <Timeline episodes={episodes} /> : null}
     </div>
   );

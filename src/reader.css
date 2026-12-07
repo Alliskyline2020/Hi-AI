@@ -3,10 +3,12 @@
 }
 
 .lecture .wrap {
-  width: min(var(--measure), calc(100% - 2 * var(--gutter)));
+  width: var(--frame);
   margin: 0 auto;
   padding: 0 0 10px;
 }
+
+.lecture-toc { display: none; }
 
 .lecture .back {
   display: inline-flex;
@@ -94,7 +96,7 @@
 .lecture .k-st b { color: var(--indigo); }
 .lecture .k-pb b { color: var(--olive); }
 
-.lecture section { padding: 38px 0 10px; }
+.lecture section { padding: 38px 0 10px; scroll-margin-top: calc(var(--mast-h) + 16px); }
 
 .lecture .sec-h {
   display: flex;
@@ -438,6 +440,37 @@
 }
 
 .lecture mark { background: var(--goldbg); color: inherit; border-radius: 2px; padding: 0 1px; }
+
+/* ---------- desktop: sticky table of contents on the left, content on the right ---------- */
+@media (min-width: 1024px) {
+  .lecture-cols { display: grid; grid-template-columns: 13rem minmax(0, 1fr); column-gap: 56px; align-items: start; }
+  .lecture-toc {
+    display: block;
+    position: sticky;
+    top: calc(var(--mast-h) + 24px);
+    font-size: var(--fs-s);
+  }
+  .lecture-toc p {
+    margin: 0 0 6px;
+    font-size: var(--fs-xs);
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .lecture-toc ol { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .lecture-toc li { border-bottom: 1px solid var(--rule); }
+  .lecture-toc a { display: flex; gap: 10px; padding: 9px 0; color: var(--ink2); text-decoration: none; line-height: 1.4; }
+  .lecture-toc a:hover { color: var(--green2); }
+  .lecture-toc .n { flex: none; font-family: var(--serif); color: var(--mute); font-variant-numeric: tabular-nums; }
+  .lecture .meta-grid { grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+  /* running prose keeps the reading measure; card grids use the whole column */
+  .lecture-main .lead,
+  .lecture-main .ov,
+  .lecture-main .points,
+  .lecture-main .chapters,
+  .lecture-main #transcript .cast,
+  .lecture-main #transcript .tx { max-width: var(--measure); }
+}
 
 @media (max-width: 719px) {
   .lecture .quotes,

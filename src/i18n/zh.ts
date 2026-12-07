@@ -90,6 +90,7 @@ export const ZH: Copy = {
   openSource: "打开",
   segmentCount: (n) => `全文 ${n} 段`,
   transcript: "完整逐字稿",
+  contents: "目录",
   transcriptLeadVideo: "有视频的时间码可以跳到原片。全文默认收起，需要时再展开。",
   transcriptLeadAudio: "这篇没有可跳转的视频，时间码只作标记。全文默认收起。",
   allSpeakers: "全部角色",

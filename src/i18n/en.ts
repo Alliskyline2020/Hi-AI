@@ -90,6 +90,7 @@ export const EN: Copy = {
   openSource: "Open",
   segmentCount: (n) => `${n} segments`,
   transcript: "Full transcript",
+  contents: "Contents",
   transcriptLeadVideo: "Timestamps with a video open the recording. The full text stays folded until you ask for it.",
   transcriptLeadAudio: "This episode has no video to jump to. Timestamps are labels only.",
   allSpeakers: "All speakers",

@@ -135,6 +135,29 @@ function Reader({ episode, backQuery }: { episode: Episode; backQuery: string })
           ) : null}
         </header>
 
+        <div className="lecture-cols">
+          <nav className="lecture-toc" aria-label={copy.contents}>
+            <p>{copy.contents}</p>
+            <ol>
+              {episode.sections.map((section, i) => (
+                <li key={section.id}>
+                  <a href={`#${section.kind}`}>
+                    <span className="n">{String(i + 1).padStart(2, "0")}</span>
+                    {section.title}
+                  </a>
+                </li>
+              ))}
+              {episode.transcript.length > 0 ? (
+                <li>
+                  <a href="#transcript">
+                    <span className="n">{String(episode.sections.length + 1).padStart(2, "0")}</span>
+                    {copy.transcript}
+                  </a>
+                </li>
+              ) : null}
+            </ol>
+          </nav>
+          <div className="lecture-main">
         {episode.sections.map((section) => {
           sectionIndex += 1;
           return <SectionBlock key={section.id} section={section} episode={episode} index={sectionIndex} />;
@@ -186,6 +209,8 @@ function Reader({ episode, backQuery }: { episode: Episode; backQuery: string })
             </div>
           </section>
         ) : null}
+          </div>
+        </div>
       </div>
     </article>
   );

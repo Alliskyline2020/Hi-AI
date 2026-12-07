@@ -27,10 +27,16 @@ export function HomePage() {
     <div className="journal">
       <h1>{copy.brand}</h1>
       <p className="deck">{copy.homeDeck}</p>
-      {latest ? <LatestIssue issue={latest} news={catalog.news} /> : <p className="notice">{copy.empty}</p>}
-      <Featured episodes={featured} />
-      <ShowRail shows={shelf} />
-      <RecentIssues issues={recent} />
+      <div className="layout">
+        <div className="main">
+          {latest ? <LatestIssue issue={latest} news={catalog.news} /> : <p className="notice">{copy.empty}</p>}
+          <Featured episodes={featured} />
+        </div>
+        <aside className="side">
+          <ShowRail shows={shelf} />
+          <RecentIssues issues={recent} />
+        </aside>
+      </div>
     </div>
   );
 }
@@ -45,22 +51,24 @@ function LatestIssue({ issue, news }: { issue: IssueRecord; news: NewsItem[] }) 
         <Link to={withLang(`/news/${issue.date}`, lang)}>{copy.readIssue}</Link>
       </div>
       <p className="byline">{copy.issueLine(issue.date, formatWeekday(issue.date, lang), issue.issueNo, issue.itemIds.length, issue.incomplete)}</p>
-      {copy.verticals.map((vertical) => {
-        const rows = items.filter((item) => item.category === vertical.id);
-        return (
-          <div key={vertical.id} className="home-vert">
-            <h3>
-              {vertical.label}
-              <span>{rows.length}</span>
-            </h3>
-            {rows.slice(0, 2).map((item) => (
-              <p key={item.id} className={hasCjk(item.title) ? "home-line" : "home-line latin"}>
-                {item.url ? <a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a> : item.title}
-              </p>
-            ))}
-          </div>
-        );
-      })}
+      <div className="vert-grid">
+        {copy.verticals.map((vertical) => {
+          const rows = items.filter((item) => item.category === vertical.id);
+          return (
+            <div key={vertical.id} className="home-vert">
+              <h3>
+                {vertical.label}
+                <span>{rows.length}</span>
+              </h3>
+              {rows.slice(0, 2).map((item) => (
+                <p key={item.id} className={hasCjk(item.title) ? "home-line" : "home-line latin"}>
+                  {item.url ? <a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a> : item.title}
+                </p>
+              ))}
+            </div>
+          );
+        })}
+      </div>
       <p className="more-links"><Link to={withLang("/news", lang)}>{copy.archive}</Link></p>
     </section>
   );
