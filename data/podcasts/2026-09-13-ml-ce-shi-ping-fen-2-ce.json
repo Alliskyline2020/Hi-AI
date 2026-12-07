@@ -6,7 +6,7 @@
  "guest": "",
  "date": "2026-09-13",
  "category": "AI",
- "summary": "这集是 Full Stack Deep Learning 课程中关于 Google ML Test Score 论文的解读，核心冲突在于：ML 系统比传统软件多了一层「代码+数据→模型训练→部署→再被新数据冲击」的循环，因此测试面从单元/集成测试扩展到数据测试、数据倾斜、预测监控。嘉宾逐条念了评分细则（数据、模型、基础设施、监控四类），并给出一个扎心的数据点：作者几年前访谈了 36 个 Google 生产环境 ML 团队，用这套标准打分，所有团队在所有维度上的平均分都不到 1 分（满分 5 分）。",
+ "summary": "这集是 Full Stack Deep Learning 课程中关于 Google ML Test Score 论文的解读，核心冲突在于：ML 系统比传统软件多了一层「代码+数据→模型训练→部署→再被新数据冲击」的循环，因此测试面从单元/集成测试扩展到数据测试、数据倾斜、预测监控。嘉宾逐条念了评分细则（数据、模型、基础设施、监控四类），并给出一个扎心的数据点：作者几年前访谈了 36 个 Google 生产环境 ML 团队，用这套标准打分，所有团队在所有维度上的平均分都不到 1 分（满分 5 分）。\n\n嘉宾给出的关键判断集中在资源受限时的优先级：第一是训练可复现（否则不算软件工程），第二是监控测试（防止生产数据分布漂移，比如分辨率从 600x800 被改成 1200x1600 导致模型静默失效），第三是重要数据切片上的模型质量（学术界 COCO 上 83%→84% 的进步不等于用户体验变好，自动驾驶不撞行人才是必须做对的事）。代码仓库策略上嘉宾倾向 monorepo，理由是跨仓库提 issue 来回折腾不值得，但承认仓库变大、测试变慢、推送需谨慎。\n\n本章节围绕ML测试评分与系统复杂性展开。首先引用Google的ML Test Score论文，强调机器学习系统比传统软件更复杂。传统软件只需代码、单元测试和集成测试，而ML系统增加了模型训练过程，涉及代码与数据的组合，部署后还需应对新数据。因此测试范围扩大，包括数据测试、数据倾斜测试、预测监控等。最后将系统映射到ML基础设施测试、模型测试、数据倾斜与预测监控以及数据测试，分别对应训练系统、预测系统、服务系统和数据本身。\n\n本章节介绍了机器学习生产系统的评分标准，并分享了Google团队的调研结果。评分从0到5分：0分表示项目仍处于研究阶段，5分以上代表自动化测试和监控达到卓越水平，2到4分之间则有一定测试但仍有自动化空间。作者几年前访谈了36个使用机器学习系统的Google团队，用该标准评分，结果所有团队在所有维度上的平均分都低于1分，说明提升空间巨大。作者强调，这套标准更多是理想化的目标，并非每个团队都严格遵循，但值得大家努力追求和思考。\n\n本章节讨论了机器学习系统中代码仓库的组织策略，即单体仓库与多仓库的权衡。嘉宾倾向于将所有相关代码放在一个仓库中，包括训练、测试、部署以及移动端代码，类似谷歌的做法。这样做的优点是当依赖变化导致问题时，能通过统一的持续集成快速发现并修复，避免跨仓库沟通的延迟。但单体仓库也有缺点，如仓库过大、测试运行慢、推送需谨慎等。多仓库则通过版本控制进行协作，但可能导致团队间来回提交问题。最终建议根据实际情况选择，若拆分，训练系统可独立，因为可复用于多个模型。",
  "sourceUrl": "",
  "sourceLabel": "",
  "showId": "ai-evals-course",
@@ -22,7 +22,29 @@
    "kind": "summary",
    "paragraphs": [
     "这集是 Full Stack Deep Learning 课程中关于 Google ML Test Score 论文的解读，核心冲突在于：ML 系统比传统软件多了一层「代码+数据→模型训练→部署→再被新数据冲击」的循环，因此测试面从单元/集成测试扩展到数据测试、数据倾斜、预测监控。嘉宾逐条念了评分细则（数据、模型、基础设施、监控四类），并给出一个扎心的数据点：作者几年前访谈了 36 个 Google 生产环境 ML 团队，用这套标准打分，所有团队在所有维度上的平均分都不到 1 分（满分 5 分）。",
-    "嘉宾给出的关键判断集中在资源受限时的优先级：第一是训练可复现（否则不算软件工程），第二是监控测试（防止生产数据分布漂移，比如分辨率从 600x800 被改成 1200x1600 导致模型静默失效），第三是重要数据切片上的模型质量（学术界 COCO 上 83%→84% 的进步不等于用户体验变好，自动驾驶不撞行人才是必须做对的事）。代码仓库策略上嘉宾倾向 monorepo，理由是跨仓库提 issue 来回折腾不值得，但承认仓库变大、测试变慢、推送需谨慎。"
+    "嘉宾给出的关键判断集中在资源受限时的优先级：第一是训练可复现（否则不算软件工程），第二是监控测试（防止生产数据分布漂移，比如分辨率从 600x800 被改成 1200x1600 导致模型静默失效），第三是重要数据切片上的模型质量（学术界 COCO 上 83%→84% 的进步不等于用户体验变好，自动驾驶不撞行人才是必须做对的事）。代码仓库策略上嘉宾倾向 monorepo，理由是跨仓库提 issue 来回折腾不值得，但承认仓库变大、测试变慢、推送需谨慎。",
+    "本章节围绕ML测试评分与系统复杂性展开。首先引用Google的ML Test Score论文，强调机器学习系统比传统软件更复杂。传统软件只需代码、单元测试和集成测试，而ML系统增加了模型训练过程，涉及代码与数据的组合，部署后还需应对新数据。因此测试范围扩大，包括数据测试、数据倾斜测试、预测监控等。最后将系统映射到ML基础设施测试、模型测试、数据倾斜与预测监控以及数据测试，分别对应训练系统、预测系统、服务系统和数据本身。",
+    "本章节介绍了机器学习生产系统的评分标准，并分享了Google团队的调研结果。评分从0到5分：0分表示项目仍处于研究阶段，5分以上代表自动化测试和监控达到卓越水平，2到4分之间则有一定测试但仍有自动化空间。作者几年前访谈了36个使用机器学习系统的Google团队，用该标准评分，结果所有团队在所有维度上的平均分都低于1分，说明提升空间巨大。作者强调，这套标准更多是理想化的目标，并非每个团队都严格遵循，但值得大家努力追求和思考。",
+    "本章节讨论了机器学习系统中代码仓库的组织策略，即单体仓库与多仓库的权衡。嘉宾倾向于将所有相关代码放在一个仓库中，包括训练、测试、部署以及移动端代码，类似谷歌的做法。这样做的优点是当依赖变化导致问题时，能通过统一的持续集成快速发现并修复，避免跨仓库沟通的延迟。但单体仓库也有缺点，如仓库过大、测试运行慢、推送需谨慎等。多仓库则通过版本控制进行协作，但可能导致团队间来回提交问题。最终建议根据实际情况选择，若拆分，训练系统可独立，因为可复用于多个模型。"
+   ]
+  },
+  {
+   "id": "contrarian-1",
+   "title": "非共识",
+   "kind": "contrarian",
+   "items": [
+    {
+     "text": "作者访谈了 36 个 Google 生产环境中的 ML 团队，用 ML Test Score 打分，结果所有团队在所有维度上的平均分都不到 1 分（满分 5 分）。",
+     "detail": "常见看法：多数人会把这一点理解成常规叙事的延续，而嘉宾的判断恰恰相反。"
+    },
+    {
+     "text": "ML 系统的复杂性来源：传统软件是代码→部署→监控；ML 系统里代码输出的不是系统，而是一个「过程」——模型训练，而训练是代码和数据的组合，部署后还要被新数据持续冲击。",
+     "detail": "常见看法：多数人会把这一点理解成常规叙事的延续，而嘉宾的判断恰恰相反。"
+    },
+    {
+     "text": "资源受限时的测试优先级：第一是训练可复现（无法回到原状态就不算在做软件工程），第二是监控测试（防止生产数据分布漂移），第三是重要数据切片上的模型质量。",
+     "detail": "常见看法：多数人会把这一点理解成常规叙事的延续，而嘉宾的判断恰恰相反。"
+    }
    ]
   },
   {
@@ -68,7 +90,60 @@
    ]
   },
   {
-   "id": "chapters-4",
+   "id": "quotes-3",
+   "title": "原话",
+   "kind": "quotes",
+   "items": [
+    {
+     "text": "In a machine learning software system, you have your code, and you have unit tests for your code, but the code actually outputs something that is a process, which is model training. And model training is a combination of your code and data.",
+     "detail": "—— 主讲",
+     "timestamp": 52
+    },
+    {
+     "text": "Out of all these tests? I think, so for me, training is reproducible as number one, in the ML infrastructure test, because if you can't get back to where you were, then you're just not doing software engineering, right?",
+     "detail": "—— 主讲",
+     "timestamp": 725
+    },
+    {
+     "text": "But then at some point, in production, some other team decided to change it to 1200 by 1600. And now your model's breaking, but you don't even know because you assume you wouldn't assume that that's going to happen.",
+     "detail": "—— 主讲",
+     "timestamp": 780
+    }
+   ]
+  },
+  {
+   "id": "takeaways-4",
+   "title": "关键收获",
+   "kind": "takeaways",
+   "items": [
+    {
+     "text": "ML Test Score论文提供系统化测试框架"
+    },
+    {
+     "text": "ML系统复杂性源于代码与数据交互"
+    },
+    {
+     "text": "训练过程引入额外测试需求"
+    },
+    {
+     "text": "数据测试和监控覆盖更广"
+    },
+    {
+     "text": "测试映射到训练、预测、服务系统"
+    },
+    {
+     "text": "数据需捕获特征模式并遵守隐私控制"
+    },
+    {
+     "text": "模型测试要求离线在线指标关联且超参数调优"
+    },
+    {
+     "text": "基础设施测试强调可复现、集成测试与金丝雀发布"
+    }
+   ]
+  },
+  {
+   "id": "chapters-5",
    "title": "章节脉络",
    "kind": "chapters",
    "items": [
@@ -111,59 +186,6 @@
      "text": "结束语",
      "detail": "00:15:44–00:15:47",
      "timestamp": 944
-    }
-   ]
-  },
-  {
-   "id": "quotes-3",
-   "title": "原话",
-   "kind": "quotes",
-   "items": [
-    {
-     "text": "In a machine learning software system, you have your code, and you have unit tests for your code, but the code actually outputs something that is a process, which is model training. And model training is a combination of your code and data.",
-     "timestamp": 52,
-     "detail": "—— 主讲"
-    },
-    {
-     "text": "Out of all these tests? I think, so for me, training is reproducible as number one, in the ML infrastructure test, because if you can't get back to where you were, then you're just not doing software engineering, right?",
-     "timestamp": 725,
-     "detail": "—— 主讲"
-    },
-    {
-     "text": "But then at some point, in production, some other team decided to change it to 1200 by 1600. And now your model's breaking, but you don't even know because you assume you wouldn't assume that that's going to happen.",
-     "timestamp": 780,
-     "detail": "—— 主讲"
-    }
-   ]
-  },
-  {
-   "id": "takeaways-8",
-   "title": "关键收获",
-   "kind": "takeaways",
-   "items": [
-    {
-     "text": "ML Test Score论文提供系统化测试框架"
-    },
-    {
-     "text": "ML系统复杂性源于代码与数据交互"
-    },
-    {
-     "text": "训练过程引入额外测试需求"
-    },
-    {
-     "text": "数据测试和监控覆盖更广"
-    },
-    {
-     "text": "测试映射到训练、预测、服务系统"
-    },
-    {
-     "text": "数据需捕获特征模式并遵守隐私控制"
-    },
-    {
-     "text": "模型测试要求离线在线指标关联且超参数调优"
-    },
-    {
-     "text": "基础设施测试强调可复现、集成测试与金丝雀发布"
     }
    ]
   }
@@ -445,5 +467,7 @@
    "speaker": "主讲"
   }
  ],
- "cover": "/covers/pod-2026-09-13-ml-ce-shi-ping-fen-2-ce.jpg"
+ "cover": "/covers/pod-2026-09-13-ml-ce-shi-ping-fen-2-ce.jpg",
+ "_eid": "ep_1789283493540",
+ "_template_v2": true
 }

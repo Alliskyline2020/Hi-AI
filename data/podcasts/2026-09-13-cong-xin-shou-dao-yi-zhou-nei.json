@@ -6,7 +6,7 @@
  "guest": "",
  "date": "2026-09-13",
  "category": "AI",
- "summary": "Teresa Torres（《Continuous Discovery Habits》作者、培训过 7 万+产品经理）在脚踝手术后居家期间，把生成式 AI 用到了自己的「持续访谈」课程上，做出了一个面试教练工具。她完全不懂 Python、从未在 IDE 里工作过，却用 ChatGPT/Claude 逐行学代码，在 Jupyter Notebook 里从零搭建了一套 eval 体系，把「凭感觉检查」变成了「可测量的反馈循环」。",
+ "summary": "Teresa Torres（《Continuous Discovery Habits》作者、培训过 7 万+产品经理）在脚踝手术后居家期间，把生成式 AI 用到了自己的「持续访谈」课程上，做出了一个面试教练工具。她完全不懂 Python、从未在 IDE 里工作过，却用 ChatGPT/Claude 逐行学代码，在 Jupyter Notebook 里从零搭建了一套 eval 体系，把「凭感觉检查」变成了「可测量的反馈循环」。\n\n她给出的关键判断是：eval 不是工程师的专属工作，领域专家（PM、设计师）必须参与评估设计——因为「笼统问题」这类失败模式，只有教了多年课的人才能一眼看出可以用关键词代码断言解决，而工程师大概率会直接上 LLM 评委。她还用亲身案例证明「先测量再改进」：一个跨 LLM 调用的摘录重复错误出现在 81% 的转录里，她花一天半做问题分类器失败，最后靠「把已用摘录列表传给后续调用」降到 3%，三天搞定。\n\n争议与局限也很明显：她坚持不用现成 eval 工具、坚持不用 vibe coding（「每次给 Claude Code 稍微长一点的绳子，事情就会变得非常糟糕」），甚至承认「我的工作方式在传授给他人方面确实存在挑战」——她还没想清楚怎么把这套方法教给不会写代码的 PM。",
  "sourceUrl": "",
  "sourceLabel": "",
  "showId": "ai-evals-course",
@@ -24,6 +24,25 @@
     "Teresa Torres（《Continuous Discovery Habits》作者、培训过 7 万+产品经理）在脚踝手术后居家期间，把生成式 AI 用到了自己的「持续访谈」课程上，做出了一个面试教练工具。她完全不懂 Python、从未在 IDE 里工作过，却用 ChatGPT/Claude 逐行学代码，在 Jupyter Notebook 里从零搭建了一套 eval 体系，把「凭感觉检查」变成了「可测量的反馈循环」。",
     "她给出的关键判断是：eval 不是工程师的专属工作，领域专家（PM、设计师）必须参与评估设计——因为「笼统问题」这类失败模式，只有教了多年课的人才能一眼看出可以用关键词代码断言解决，而工程师大概率会直接上 LLM 评委。她还用亲身案例证明「先测量再改进」：一个跨 LLM 调用的摘录重复错误出现在 81% 的转录里，她花一天半做问题分类器失败，最后靠「把已用摘录列表传给后续调用」降到 3%，三天搞定。",
     "争议与局限也很明显：她坚持不用现成 eval 工具、坚持不用 vibe coding（「每次给 Claude Code 稍微长一点的绳子，事情就会变得非常糟糕」），甚至承认「我的工作方式在传授给他人方面确实存在挑战」——她还没想清楚怎么把这套方法教给不会写代码的 PM。"
+   ]
+  },
+  {
+   "id": "contrarian-2",
+   "title": "非共识",
+   "kind": "contrarian",
+   "items": [
+    {
+     "text": "跨 LLM 调用的摘录重复错误出现在 81% 的转录文本中；Teresa 花一天半做问题分类器失败后，改用「把已用摘录列表随每次后续调用传过去」，错误率降到 3%，三天全部搞定。",
+     "detail": "常见看法：主流做法是跨 LLM 调用的摘录重复错误出现在 81% 的转录文本中；Teresa 花的自然延续"
+    },
+    {
+     "text": "「笼统问题」这个失败模式，Teresa 绞尽脑汁想教 LLM 什么是笼统问题，最后发现只有一小部分关键词能表明一般性问题——于是它变成了一个代码断言，对齐率极高、从未误报。",
+     "detail": "常见看法：主流做法是「笼统问题」这个失败模式，Teresa 绞尽脑汁想教 LLM 什么是笼统问题的自然延续"
+    },
+    {
+     "text": "Teresa 明确说：如果把这个「笼统问题」评估交给一个不是她自己的工程师，这个代码断言「不会发生」——工程师几乎百分之百会直接上 LLM 评委。领域专家必须参与评估设计。",
+     "detail": "常见看法：主流做法是Teresa 明确说：如果把这个「笼统问题」评估交给一个不是她自己的工程师，的自然延续"
+    }
    ]
   },
   {
@@ -70,21 +89,64 @@
      "text": "发布 Vistally 面试教练前跑集成测试，发现 step function 里一个未捕获的错误——原因是 JSON path 错误无法被捕获或重试，会直接让 step function 失败，而她一直把错误写在 payload 里返回。她意识到所有 step function 间调用的错误处理都是错的，周二慌了，周三到周五重构，周一早上发布。",
      "detail": "一个「最后一刻发现核心架构错误」的真实生产故事，展示 LLM 如何当救火队友。",
      "timestamp": 3078
-    },
-    {
-     "text": "「我老公开玩笑说，我为了 Claude 跟他分手了。」——Teresa 描述自己对写代码的痴迷程度，甚至要在手表上设闹钟提醒自己离开屏幕。",
-     "detail": "有画面感的金句，捕捉 AI 热潮下「过度投入」的真实状态。",
-     "timestamp": 4110
-    },
-    {
-     "text": "Teresa 坚持不用 vibe coding：「每次我给 Claude Code 稍微长一点的绳子，事情就会变得非常糟糕。」她引用 Karpathy 的话——「我优化的是 4 行差异，而不是 1000 行差异」，因为她害怕最终得到一个自己无法维护的产品。",
-     "detail": "对 vibe coding 主流叙事的明确反对，给出「结对编程而非放手生成」的具体立场。",
-     "timestamp": 2041
     }
    ]
   },
   {
-   "id": "chapters-4",
+   "id": "quotes-3",
+   "title": "原话",
+   "kind": "quotes",
+   "items": [
+    {
+     "text": "And then I had, and it all worked. And, like, I did it all in 3 days. That's what I was like, okay, I feel like an AI engineer now. Oh, you were definitely an AI engineer. You are in the very center of the engineer.",
+     "detail": "—— 主讲",
+     "timestamp": 2682
+    },
+    {
+     "text": "And then this eval, the general question, actually, banged my head about, how do I teach an LLM what a general question is, do I have to give it the whole context of a specific story and the human tendency to generalize?",
+     "detail": "—— 主讲",
+     "timestamp": 1109
+    },
+    {
+     "text": "Definitely. I can almost guarantee you with almost 100% certainty that an engineer would not have tried to make an LLM judge out of that and not have, yeah, totally. Yeah, so these 2 are literally the 1st 2 evals I wrote.",
+     "detail": "—— 主讲",
+     "timestamp": 1216
+    }
+   ]
+  },
+  {
+   "id": "takeaways-4",
+   "title": "关键收获",
+   "kind": "takeaways",
+   "items": [
+    {
+     "text": "Teresa Torres 是产品管理领域传奇，培训超七万人"
+    },
+    {
+     "text": "著有《Continuous Discovery Habits》，产品管理经典"
+    },
+    {
+     "text": "她是课程首批学员，从零开始学习 eval"
+    },
+    {
+     "text": "日常工作是产品发现教练，帮助团队决策"
+    },
+    {
+     "text": "从教育者视角探索生成式 AI 对教学的影响"
+    },
+    {
+     "text": "生成式AI应用于访谈课程，解决学生互评反馈不专业的问题"
+    },
+    {
+     "text": "课程教授通过询问具体故事收集可靠客户反馈，强调刻意练习"
+    },
+    {
+     "text": "访谈教练工具基于四个维度评估访谈记录：故事型问题、设定场景、构建时间线、引导泛化"
+    }
+   ]
+  },
+  {
+   "id": "chapters-5",
    "title": "章节脉络",
    "kind": "chapters",
    "items": [
@@ -147,84 +209,6 @@
      "text": "编码背景对成功的影响与教育思考",
      "detail": "00:58:11–01:03:11",
      "timestamp": 3491
-    },
-    {
-     "text": "关键决策点：从单一提示到多 LLM 调用",
-     "detail": "01:03:12–01:05:09",
-     "timestamp": 3792
-    },
-    {
-     "text": "评估策略：整体追踪与维度标注的权衡",
-     "detail": "01:05:09–01:06:30",
-     "timestamp": 3909
-    },
-    {
-     "text": "自建标注工具与高效标注实践",
-     "detail": "01:06:34–01:08:07",
-     "timestamp": 3994
-    },
-    {
-     "text": "休息与热情：保持创造力的心得",
-     "detail": "01:08:07–01:09:22",
-     "timestamp": 4087
-    },
-    {
-     "text": "社区共建与节目收尾",
-     "detail": "01:09:22–01:10:18",
-     "timestamp": 4162
-    }
-   ]
-  },
-  {
-   "id": "quotes-3",
-   "title": "原话",
-   "kind": "quotes",
-   "items": [
-    {
-     "text": "And then I had, and it all worked. And, like, I did it all in 3 days. That's what I was like, okay, I feel like an AI engineer now. Oh, you were definitely an AI engineer. You are in the very center of the engineer.",
-     "timestamp": 2682,
-     "detail": "—— 主讲"
-    },
-    {
-     "text": "And then this eval, the general question, actually, banged my head about, how do I teach an LLM what a general question is, do I have to give it the whole context of a specific story and the human tendency to generalize?",
-     "timestamp": 1109,
-     "detail": "—— 主讲"
-    },
-    {
-     "text": "Definitely. I can almost guarantee you with almost 100% certainty that an engineer would not have tried to make an LLM judge out of that and not have, yeah, totally. Yeah, so these 2 are literally the 1st 2 evals I wrote.",
-     "timestamp": 1216,
-     "detail": "—— 主讲"
-    }
-   ]
-  },
-  {
-   "id": "takeaways-8",
-   "title": "关键收获",
-   "kind": "takeaways",
-   "items": [
-    {
-     "text": "Teresa Torres 是产品管理领域传奇，培训超七万人"
-    },
-    {
-     "text": "著有《Continuous Discovery Habits》，产品管理经典"
-    },
-    {
-     "text": "她是课程首批学员，从零开始学习 eval"
-    },
-    {
-     "text": "日常工作是产品发现教练，帮助团队决策"
-    },
-    {
-     "text": "从教育者视角探索生成式 AI 对教学的影响"
-    },
-    {
-     "text": "生成式AI应用于访谈课程，解决学生互评反馈不专业的问题"
-    },
-    {
-     "text": "课程教授通过询问具体故事收集可靠客户反馈，强调刻意练习"
-    },
-    {
-     "text": "访谈教练工具基于四个维度评估访谈记录：故事型问题、设定场景、构建时间线、引导泛化"
     }
    ]
   }
@@ -1676,5 +1660,7 @@
    "speaker": "主讲"
   }
  ],
- "cover": "/covers/pod-2026-09-13-cong-xin-shou-dao-yi-zhou-nei.jpg"
+ "cover": "/covers/pod-2026-09-13-cong-xin-shou-dao-yi-zhou-nei.jpg",
+ "_template_v2": true,
+ "_eid": "ep_1789283554658"
 }

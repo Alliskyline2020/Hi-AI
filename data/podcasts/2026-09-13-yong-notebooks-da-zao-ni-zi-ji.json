@@ -6,7 +6,7 @@
  "guest": "",
  "date": "2026-09-13",
  "category": "AI",
- "summary": "这集是 Marimo 团队成员 Vincent 的一次深度演示，核心主线是「响应式 notebook 如何改变数据探索与标注的工作方式」。开场用一个经典教学案例 ChickWeight 数据集切入：大多数人看到按饮食分组的平均体重曲线就得出「饮食 3 最佳」，但 Vincent 指出这只是「盯着数据看」而非「看数据」——真正花 5 分钟交互式缩放后会发现有些鸡体重在下降，进一步追查发现约 5 只鸡提前死亡，被排除在均值之外，导致那条平均曲线其实毫无意义。他把这个教训延伸到 LLM 时代：做出花哨演示很容易，但批判性思维和辅助工具更重要。",
+ "summary": "这集是 Marimo 团队成员 Vincent 的一次深度演示，核心主线是「响应式 notebook 如何改变数据探索与标注的工作方式」。开场用一个经典教学案例 ChickWeight 数据集切入：大多数人看到按饮食分组的平均体重曲线就得出「饮食 3 最佳」，但 Vincent 指出这只是「盯着数据看」而非「看数据」——真正花 5 分钟交互式缩放后会发现有些鸡体重在下降，进一步追查发现约 5 只鸡提前死亡，被排除在均值之外，导致那条平均曲线其实毫无意义。他把这个教训延伸到 LLM 时代：做出花哨演示很容易，但批判性思维和辅助工具更重要。\n\n中段是干货密集区。Vincent 演示了 UMAP 降维 + Altair 散点图 + Marimo 响应式的组合：输入查询词改变点的颜色、框选数据点实时更新数据框，从而发现「配送投诉远多于会员卡投诉」这类基本向量查找给不出的结论。他反复强调 Marimo 的 DAG 静态分析机制——运行前就遍历所有代码确定执行顺序，只重跑受影响的单元格，因此「我不必担心那个，它会自动运行」。他还介绍了 anywidget 标准（跨 Jupyter/Colab/Marimo，由 Trevor 维护，Altair 底层就在用）、自己做的标注组件（是/否/跳过 + 键盘快捷键 + 游戏手柄 + Chrome 语音笔记），以及「10 分钟就能搭好标注流程，一小时 500 个样本」的效率主张。\n\n后半段是产品哲学与商业信息：Marimo 存储为纯 Python 文件（Git 友好、UV 依赖、可当脚本跑、可嵌 Click/Typer 进 CI），不存储输出；编辑模式 vs 应用模式（marimo edit / marimo run）是 Marimo 独有区分；团队每周发 3 个版本（含 widget 是 4 个），Vincent 每月发约 2 个 widget；公司已走 VC 路线、处于种子轮，由 Anthony（Cagall）和 McKinney 等老派 CTO 领投，开源部分 MIT 许可不会变卦。Vincent 的核心口号是「我们不是在升级 notebook，我们是在升级你的想象力」。",
  "sourceUrl": "",
  "sourceLabel": "",
  "showId": "ai-evals-course",
@@ -24,6 +24,25 @@
     "这集是 Marimo 团队成员 Vincent 的一次深度演示，核心主线是「响应式 notebook 如何改变数据探索与标注的工作方式」。开场用一个经典教学案例 ChickWeight 数据集切入：大多数人看到按饮食分组的平均体重曲线就得出「饮食 3 最佳」，但 Vincent 指出这只是「盯着数据看」而非「看数据」——真正花 5 分钟交互式缩放后会发现有些鸡体重在下降，进一步追查发现约 5 只鸡提前死亡，被排除在均值之外，导致那条平均曲线其实毫无意义。他把这个教训延伸到 LLM 时代：做出花哨演示很容易，但批判性思维和辅助工具更重要。",
     "中段是干货密集区。Vincent 演示了 UMAP 降维 + Altair 散点图 + Marimo 响应式的组合：输入查询词改变点的颜色、框选数据点实时更新数据框，从而发现「配送投诉远多于会员卡投诉」这类基本向量查找给不出的结论。他反复强调 Marimo 的 DAG 静态分析机制——运行前就遍历所有代码确定执行顺序，只重跑受影响的单元格，因此「我不必担心那个，它会自动运行」。他还介绍了 anywidget 标准（跨 Jupyter/Colab/Marimo，由 Trevor 维护，Altair 底层就在用）、自己做的标注组件（是/否/跳过 + 键盘快捷键 + 游戏手柄 + Chrome 语音笔记），以及「10 分钟就能搭好标注流程，一小时 500 个样本」的效率主张。",
     "后半段是产品哲学与商业信息：Marimo 存储为纯 Python 文件（Git 友好、UV 依赖、可当脚本跑、可嵌 Click/Typer 进 CI），不存储输出；编辑模式 vs 应用模式（marimo edit / marimo run）是 Marimo 独有区分；团队每周发 3 个版本（含 widget 是 4 个），Vincent 每月发约 2 个 widget；公司已走 VC 路线、处于种子轮，由 Anthony（Cagall）和 McKinney 等老派 CTO 领投，开源部分 MIT 许可不会变卦。Vincent 的核心口号是「我们不是在升级 notebook，我们是在升级你的想象力」。"
+   ]
+  },
+  {
+   "id": "contrarian-2",
+   "title": "非共识",
+   "kind": "contrarian",
+   "items": [
+    {
+     "text": "Vincent 区分了「盯着数据看」和「看数据」：看到 ChickWeight 按饮食分组的平均体重曲线就得出「饮食 3 最佳」是常见错误，因为交互式缩放后会发现有些鸡体重在下降——追查下去是约 5 只鸡提前死亡，被排除在均值之外，那条平均曲线其实毫无意义。",
+     "detail": "常见看法：主流做法是Vincent 区分了「盯着数据看」和「看数据」：看到 ChickWeigh的自然延续"
+    },
+    {
+     "text": "ChickWeight 是 R 语言自带数据集，约 5 只鸡在最终日期前提前死亡，这些个体被排除在均值计算之外，导致「饮食 3 最佳」的结论建立在一条失去代表性的曲线上。",
+     "detail": "常见看法：主流做法是ChickWeight 是 R 语言自带数据集，约 5 只鸡在最终日期前提前的自然延续"
+    },
+    {
+     "text": "Vincent 用 UMAP 做文本嵌入可视化时强调：PCA 擅长保留全局结构但难找聚类，UMAP 让高维空间中的聚类在低维持续存在，但聚类之间的距离不再有意义——这个权衡决定了你该怎么读这张图。",
+     "detail": "常见看法：主流做法是Vincent 用 UMAP 做文本嵌入可视化时强调：PCA 擅长保留全局结的自然延续"
+    }
    ]
   },
   {
@@ -70,21 +89,64 @@
      "text": "Vincent 认为单独看 AI 功能、包管理或 UI 元素，都不足以让人长期使用 Marimo——这些只是「吸引你进来」的理由，真正让人留下来的是它们整合成一个整体后带来的整体生产力跃升。",
      "detail": "反主流的功能罗列式卖点叙事，强调「整体大于部分之和」的产品判断。",
      "timestamp": 1552
-    },
-    {
-     "text": "Marimo 团队目前处于种子轮融资阶段，由 Anthony（Cagall）和 McKinney 等「老派 CTO」领投；此前是两人拿资助全职做了一年半。开源部分为 MIT 许可，Vincent 明确表示「不会对现在开源的东西搞突然变卦」。",
-     "detail": "给开发者工具投资人/选型者提供了具体的融资阶段与开源承诺信息。",
-     "timestamp": 3901
-    },
-    {
-     "text": "「我们不是在升级一个 notebook，我们也在尝试升级你的想象力。」Vincent 用这句话收尾，并引用 Bret Victor 的演讲，呼吁人们放下在 notebook 中工作的旧方式。",
-     "detail": "一句有传播力的产品宣言，概括了 Marimo 团队的野心叙事。",
-     "timestamp": 3819
     }
    ]
   },
   {
-   "id": "chapters-4",
+   "id": "quotes-3",
+   "title": "原话",
+   "kind": "quotes",
+   "items": [
+    {
+     "text": "What I've just done is staring at your data. Because the number one thing that people always forgot to do, whenever they were looking at a chart, is that you shouldn't just look at it and then move on.",
+     "detail": "—— 主讲",
+     "timestamp": 130
+    },
+    {
+     "text": "What does this line actually represent? I mean, yeah, you're gonna calculate the mean of all the chickens over here. But you're gonna not count the 5 chickens that die prematurely. Therefore, this line doesn't matter.",
+     "detail": "—— 主讲",
+     "timestamp": 238
+    },
+    {
+     "text": "It's kind of hard to find clusters when you do PCA. But then what UMAP does is it basically says, oh, but all the clusters that were there in the high-dimensional space, they persist in a low-dimensional space.",
+     "detail": "—— 主讲",
+     "timestamp": 1753
+    }
+   ]
+  },
+  {
+   "id": "takeaways-4",
+   "title": "关键收获",
+   "kind": "takeaways",
+   "items": [
+    {
+     "text": "ChickWeight 数据集展示饮食对鸡体重的影响"
+    },
+    {
+     "text": "直接看平均曲线得出饮食 3 最佳是常见错误"
+    },
+    {
+     "text": "交互式图表能帮助发现体重下降等异常"
+    },
+    {
+     "text": "部分鸡提前死亡导致均值曲线失去代表性"
+    },
+    {
+     "text": "数据探索需主动花时间观察而非被动浏览"
+    },
+    {
+     "text": "LLM 时代更需批判性思维和辅助工具"
+    },
+    {
+     "text": "图表位置可配置，支持多列布局"
+    },
+    {
+     "text": "单元格顺序无关，依赖关系决定执行"
+    }
+   ]
+  },
+  {
+   "id": "chapters-5",
    "title": "章节脉络",
    "kind": "chapters",
    "items": [
@@ -147,104 +209,6 @@
      "text": "Anywidget标准与自定义组件",
      "detail": "00:36:14–00:57:58",
      "timestamp": 2174
-    },
-    {
-     "text": "在浏览器中实现交互式 HTML 展示",
-     "detail": "00:57:58–00:59:43",
-     "timestamp": 3478
-    },
-    {
-     "text": "Marimo 特有的编辑模式与应用模式",
-     "detail": "00:59:43–01:06:05",
-     "timestamp": 3583
-    },
-    {
-     "text": "项目资源与插件生态",
-     "detail": "01:06:05–01:07:18",
-     "timestamp": 3965
-    },
-    {
-     "text": "个人项目与 Calmcode 学习平台",
-     "detail": "01:07:18–01:08:03",
-     "timestamp": 4038
-    },
-    {
-     "text": "人体工学键盘与健康建议",
-     "detail": "01:08:03–01:08:51",
-     "timestamp": 4083
-    },
-    {
-     "text": "Dear Me Email 与人性化软件",
-     "detail": "01:08:52–01:11:22",
-     "timestamp": 4132
-    },
-    {
-     "text": "开发者闪卡与后续合作",
-     "detail": "01:11:22–01:12:03",
-     "timestamp": 4282
-    },
-    {
-     "text": "个人网站、Substack 与公开学习",
-     "detail": "01:12:03–01:13:00",
-     "timestamp": 4323
-    },
-    {
-     "text": "告别与节目收尾",
-     "detail": "01:13:01–01:13:42",
-     "timestamp": 4381
-    }
-   ]
-  },
-  {
-   "id": "quotes-3",
-   "title": "原话",
-   "kind": "quotes",
-   "items": [
-    {
-     "text": "What I've just done is staring at your data. Because the number one thing that people always forgot to do, whenever they were looking at a chart, is that you shouldn't just look at it and then move on.",
-     "timestamp": 130,
-     "detail": "—— 主讲"
-    },
-    {
-     "text": "What does this line actually represent? I mean, yeah, you're gonna calculate the mean of all the chickens over here. But you're gonna not count the 5 chickens that die prematurely. Therefore, this line doesn't matter.",
-     "timestamp": 238,
-     "detail": "—— 主讲"
-    },
-    {
-     "text": "It's kind of hard to find clusters when you do PCA. But then what UMAP does is it basically says, oh, but all the clusters that were there in the high-dimensional space, they persist in a low-dimensional space.",
-     "timestamp": 1753,
-     "detail": "—— 主讲"
-    }
-   ]
-  },
-  {
-   "id": "takeaways-8",
-   "title": "关键收获",
-   "kind": "takeaways",
-   "items": [
-    {
-     "text": "ChickWeight 数据集展示饮食对鸡体重的影响"
-    },
-    {
-     "text": "直接看平均曲线得出饮食 3 最佳是常见错误"
-    },
-    {
-     "text": "交互式图表能帮助发现体重下降等异常"
-    },
-    {
-     "text": "部分鸡提前死亡导致均值曲线失去代表性"
-    },
-    {
-     "text": "数据探索需主动花时间观察而非被动浏览"
-    },
-    {
-     "text": "LLM 时代更需批判性思维和辅助工具"
-    },
-    {
-     "text": "图表位置可配置，支持多列布局"
-    },
-    {
-     "text": "单元格顺序无关，依赖关系决定执行"
     }
    ]
   }
@@ -1941,5 +1905,7 @@
    "speaker": "主讲"
   }
  ],
- "cover": "/covers/pod-2026-09-13-yong-notebooks-da-zao-ni-zi-ji.jpg"
+ "cover": "/covers/pod-2026-09-13-yong-notebooks-da-zao-ni-zi-ji.jpg",
+ "_template_v2": true,
+ "_eid": "ep_1789283554711"
 }

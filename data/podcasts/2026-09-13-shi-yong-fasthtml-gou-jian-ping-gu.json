@@ -6,7 +6,7 @@
  "guest": "",
  "date": "2026-09-13",
  "category": "AI",
- "summary": "这场分享的核心是：在 AI 时代，构建自己的数据标注应用是最高杠杆的事情之一，但 Python 生态缺乏像 JS/TS 那样高保真的工具。Isaac 以真实商业案例 AkiHub（医学 Anki 闪卡检索）为例，展示了用 FastHTML + Monster UI + FastLite 如何快速搭建一个支持键盘导航、双人标注、分歧讨论的定制化标注工具。他现场走读了一个约 70-80 行的最小可运行版本，演示了 FastHTML 如何用 Python 函数名自动生成路由、用 HTMX 实现局部更新、用 Python 抽象 UI 组件而无需模板语言。",
+ "summary": "这场分享的核心是：在 AI 时代，构建自己的数据标注应用是最高杠杆的事情之一，但 Python 生态缺乏像 JS/TS 那样高保真的工具。Isaac 以真实商业案例 AkiHub（医学 Anki 闪卡检索）为例，展示了用 FastHTML + Monster UI + FastLite 如何快速搭建一个支持键盘导航、双人标注、分歧讨论的定制化标注工具。他现场走读了一个约 70-80 行的最小可运行版本，演示了 FastHTML 如何用 Python 函数名自动生成路由、用 HTMX 实现局部更新、用 Python 抽象 UI 组件而无需模板语言。\n\n本章节作为开场介绍，主持人首先隆重介绍了嘉宾 Isaac，称其为合作过的最杰出的人之一，尤其在 fastai、nbdev 等开源项目中有大量合作。随后引出核心话题：构建自己的数据标注应用是最高杠杆的事情之一，尤其在 AI 时代，AI 本身就很擅长辅助构建这类应用。但 Python 开发者在工具选择上相对 JavaScript/TypeScript 生态存在不足，可能阻碍数据科学家。因此邀请 Isaac 分享，因为他既是 FastHTML 专家，又构建了许多标注应用。主持人强调，无论使用何种技术栈，FastHTML 背后的原则和思维方式都具有普遍适用性。\n\n本章节介绍了评估页面的设计，重点在于键盘导航和查询质量反馈。由于查询简短，可能返回400个文档（如闪卡），键盘导航能减少操作摩擦，快速浏览大量结果。评估时只收集两项反馈：结果是否相关，以及查询本身是否合理。例如，查询“heart”可能返回过多医疗卡片，用户可反馈查询太宽泛或难以解释。查询来自真实生产环境，确保用户真实兴趣。界面提供简单、好、坏、清晰的标签，虽不美观但便于快速扫描400个结果，优先考虑功能性。\n\n本章节介绍了最小化的 FastHTML 应用及其数据库设置。首先展示了一个最简 FastHTML 应用，无需 HTML 和 CSS 文件，直接运行 Python 文件即可在浏览器中访问，并可部署到 Railway。接着引入数据库示例，使用 FastLite 定义单表，包含用户输入、文档内容、查询、标注笔记及好坏标记等字段。该应用是商业版本的简化，核心功能包括查询和评估按钮，省略了最终步骤和标注者跟踪。整体目标是快速概览 FastHTML 与 FastLite 的潜力。",
  "sourceUrl": "",
  "sourceLabel": "",
  "showId": "ai-evals-course",
@@ -21,7 +21,29 @@
    "title": "核心摘要",
    "kind": "summary",
    "paragraphs": [
-    "这场分享的核心是：在 AI 时代，构建自己的数据标注应用是最高杠杆的事情之一，但 Python 生态缺乏像 JS/TS 那样高保真的工具。Isaac 以真实商业案例 AkiHub（医学 Anki 闪卡检索）为例，展示了用 FastHTML + Monster UI + FastLite 如何快速搭建一个支持键盘导航、双人标注、分歧讨论的定制化标注工具。他现场走读了一个约 70-80 行的最小可运行版本，演示了 FastHTML 如何用 Python 函数名自动生成路由、用 HTMX 实现局部更新、用 Python 抽象 UI 组件而无需模板语言。"
+    "这场分享的核心是：在 AI 时代，构建自己的数据标注应用是最高杠杆的事情之一，但 Python 生态缺乏像 JS/TS 那样高保真的工具。Isaac 以真实商业案例 AkiHub（医学 Anki 闪卡检索）为例，展示了用 FastHTML + Monster UI + FastLite 如何快速搭建一个支持键盘导航、双人标注、分歧讨论的定制化标注工具。他现场走读了一个约 70-80 行的最小可运行版本，演示了 FastHTML 如何用 Python 函数名自动生成路由、用 HTMX 实现局部更新、用 Python 抽象 UI 组件而无需模板语言。",
+    "本章节作为开场介绍，主持人首先隆重介绍了嘉宾 Isaac，称其为合作过的最杰出的人之一，尤其在 fastai、nbdev 等开源项目中有大量合作。随后引出核心话题：构建自己的数据标注应用是最高杠杆的事情之一，尤其在 AI 时代，AI 本身就很擅长辅助构建这类应用。但 Python 开发者在工具选择上相对 JavaScript/TypeScript 生态存在不足，可能阻碍数据科学家。因此邀请 Isaac 分享，因为他既是 FastHTML 专家，又构建了许多标注应用。主持人强调，无论使用何种技术栈，FastHTML 背后的原则和思维方式都具有普遍适用性。",
+    "本章节介绍了评估页面的设计，重点在于键盘导航和查询质量反馈。由于查询简短，可能返回400个文档（如闪卡），键盘导航能减少操作摩擦，快速浏览大量结果。评估时只收集两项反馈：结果是否相关，以及查询本身是否合理。例如，查询“heart”可能返回过多医疗卡片，用户可反馈查询太宽泛或难以解释。查询来自真实生产环境，确保用户真实兴趣。界面提供简单、好、坏、清晰的标签，虽不美观但便于快速扫描400个结果，优先考虑功能性。",
+    "本章节介绍了最小化的 FastHTML 应用及其数据库设置。首先展示了一个最简 FastHTML 应用，无需 HTML 和 CSS 文件，直接运行 Python 文件即可在浏览器中访问，并可部署到 Railway。接着引入数据库示例，使用 FastLite 定义单表，包含用户输入、文档内容、查询、标注笔记及好坏标记等字段。该应用是商业版本的简化，核心功能包括查询和评估按钮，省略了最终步骤和标注者跟踪。整体目标是快速概览 FastHTML 与 FastLite 的潜力。"
+   ]
+  },
+  {
+   "id": "contrarian-1",
+   "title": "非共识",
+   "kind": "contrarian",
+   "items": [
+    {
+     "text": "AkiHub 的标注场景中，单个查询（如 Coenzyme Q）可能返回 400 个闪卡结果，而查询本身可能长达 50 页 PDF——查询长、结果短，与传统检索完全相反。",
+     "detail": "常见看法：多数人会把这一点理解成常规叙事的延续，而嘉宾的判断恰恰相反。"
+    },
+    {
+     "text": "Isaac 估计，一个功能完整的标注应用（含数据库逻辑、平局决胜等）集中精力约 5 小时就能完成，分散在 3 天内。",
+     "detail": "常见看法：多数人会把这一点理解成常规叙事的延续，而嘉宾的判断恰恰相反。"
+    },
+    {
+     "text": "不要一开始就定义太多最终流程（按钮外观、字段位置、快捷键），因为标注员实际使用时会暴露你从未考虑过的需求——比如“应该先对查询进行开放编码”或“应该评估查询是否合理”。",
+     "detail": "常见看法：多数人会把这一点理解成常规叙事的延续，而嘉宾的判断恰恰相反。"
+    }
    ]
   },
   {
@@ -68,21 +90,64 @@
      "text": "AkiHub 的标注员是真正的医学生，他们与产品经理一起工作。Isaac 说：“软件工程师或 AI 工程师认为好的医学结果，并不是你想要的。”",
      "detail": "一句话点明了领域专家参与标注的必要性，场景感强，适合转述。",
      "timestamp": 561
-    },
-    {
-     "text": "“每个产品，如果可以直接即插即用，它就不会是那么有价值的产品。”",
-     "detail": "对“通用工具万能论”的犀利反驳，解释了为什么定制化是产品价值的来源。",
-     "timestamp": 394
-    },
-    {
-     "text": "评估页面只收集两项反馈：结果是否相关，以及查询本身是否合理（例如“heart”太宽泛，可能返回 6000 张闪卡）。",
-     "detail": "极简的反馈设计降低了标注摩擦，同时捕获了查询质量这一常被忽略的维度。",
-     "timestamp": 648
     }
    ]
   },
   {
-   "id": "chapters-4",
+   "id": "quotes-3",
+   "title": "原话",
+   "kind": "quotes",
+   "items": [
+    {
+     "text": "Just for this one coenzyme query, there's 400 possible results. Um, And they can put whatever they want. They can say, here this Von Willebrand is about clotting, whereas Coenzyme Q is about cell energy.",
+     "detail": "—— 主讲",
+     "timestamp": 1423
+    },
+    {
+     "text": "Yeah, so uh, the Yankee one, I think, came together over the course of uh, I think it was like start to finish, it was like 3 days, but they weren't like full days, so I don't know, um, Not a ton of time.",
+     "detail": "—— 主讲",
+     "timestamp": 2348
+    },
+    {
+     "text": "They're trying to work on that rubric. So that's why there's this workflow. Whereas, you know, if you take like a most annotation tools out of the box, like, yeah, they'll just be like, okay, well, here it is.",
+     "detail": "—— 主讲",
+     "timestamp": 806
+    }
+   ]
+  },
+  {
+   "id": "takeaways-4",
+   "title": "关键收获",
+   "kind": "takeaways",
+   "items": [
+    {
+     "text": "Isaac 是 fastai、nbdev 等开源项目的核心贡献者"
+    },
+    {
+     "text": "构建数据标注应用是最高杠杆的事情之一"
+    },
+    {
+     "text": "Python 生态在标注应用工具上不如 JS/TS 丰富"
+    },
+    {
+     "text": "FastHTML 是 Python 框架，可构建高保真标注应用"
+    },
+    {
+     "text": "其原则和思维方式适用于任何技术栈"
+    },
+    {
+     "text": "配套资源在 Discord 和代码库中提供"
+    },
+    {
+     "text": "代码库包含简化版应用和对比版本"
+    },
+    {
+     "text": "演讲聚焦真实世界的标注应用案例"
+    }
+   ]
+  },
+  {
+   "id": "chapters-5",
    "title": "章节脉络",
    "kind": "chapters",
    "items": [
@@ -145,79 +210,6 @@
      "text": "更新笔记与评估按钮的实现",
      "detail": "00:27:02–00:32:53",
      "timestamp": 1622
-    },
-    {
-     "text": "部署选项与配套仓库",
-     "detail": "00:32:53–00:34:05",
-     "timestamp": 1973
-    },
-    {
-     "text": "问答：AI辅助开发与FastHTML的权衡",
-     "detail": "00:34:05–00:38:58",
-     "timestamp": 2045
-    },
-    {
-     "text": "问答：开发时间与迭代式构建建议",
-     "detail": "00:38:58–00:40:51",
-     "timestamp": 2338
-    },
-    {
-     "text": "结束语与后续安排",
-     "detail": "00:40:51–00:41:31",
-     "timestamp": 2451
-    }
-   ]
-  },
-  {
-   "id": "quotes-3",
-   "title": "原话",
-   "kind": "quotes",
-   "items": [
-    {
-     "text": "Just for this one coenzyme query, there's 400 possible results. Um, And they can put whatever they want. They can say, here this Von Willebrand is about clotting, whereas Coenzyme Q is about cell energy.",
-     "timestamp": 1423,
-     "detail": "—— 主讲"
-    },
-    {
-     "text": "Yeah, so uh, the Yankee one, I think, came together over the course of uh, I think it was like start to finish, it was like 3 days, but they weren't like full days, so I don't know, um, Not a ton of time.",
-     "timestamp": 2348,
-     "detail": "—— 主讲"
-    },
-    {
-     "text": "They're trying to work on that rubric. So that's why there's this workflow. Whereas, you know, if you take like a most annotation tools out of the box, like, yeah, they'll just be like, okay, well, here it is.",
-     "timestamp": 806,
-     "detail": "—— 主讲"
-    }
-   ]
-  },
-  {
-   "id": "takeaways-8",
-   "title": "关键收获",
-   "kind": "takeaways",
-   "items": [
-    {
-     "text": "Isaac 是 fastai、nbdev 等开源项目的核心贡献者"
-    },
-    {
-     "text": "构建数据标注应用是最高杠杆的事情之一"
-    },
-    {
-     "text": "Python 生态在标注应用工具上不如 JS/TS 丰富"
-    },
-    {
-     "text": "FastHTML 是 Python 框架，可构建高保真标注应用"
-    },
-    {
-     "text": "其原则和思维方式适用于任何技术栈"
-    },
-    {
-     "text": "配套资源在 Discord 和代码库中提供"
-    },
-    {
-     "text": "代码库包含简化版应用和对比版本"
-    },
-    {
-     "text": "演讲聚焦真实世界的标注应用案例"
     }
    ]
   }
@@ -949,5 +941,7 @@
    "speaker": "主讲"
   }
  ],
- "cover": "/covers/pod-2026-09-13-shi-yong-fasthtml-gou-jian-ping-gu.jpg"
+ "cover": "/covers/pod-2026-09-13-shi-yong-fasthtml-gou-jian-ping-gu.jpg",
+ "_eid": "ep_1789283615779",
+ "_template_v2": true
 }

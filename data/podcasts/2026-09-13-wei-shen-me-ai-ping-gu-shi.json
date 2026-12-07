@@ -6,7 +6,7 @@
  "guest": "",
  "date": "2026-09-13",
  "category": "AI",
- "summary": "这集是 Lenny's Podcast 对 Hamel Husain 和 Shreya Shankar 的深度访谈，核心主张是：评估（evals）是 AI 产品开发中 ROI 最高的活动，但绝大多数团队做错了——他们直接写测试，而不是先看数据。两位嘉宾用 Nurture Boss（一个面向物业经理的多渠道 AI 助手）的真实 trace 现场演示了完整流程：先做错误分析（开放编码），由一位「仁慈的独裁者」（通常是 PM 或领域专家）逐条写笔记，只记录最上游的第一个错误，做够约 100 条直到「理论饱和」；再用 LLM 把开放编码聚合成轴向编码（失败模式），做基本计数找出最高频问题。",
+ "summary": "这集是 Lenny's Podcast 对 Hamel Husain 和 Shreya Shankar 的深度访谈，核心主张是：评估（evals）是 AI 产品开发中 ROI 最高的活动，但绝大多数团队做错了——他们直接写测试，而不是先看数据。两位嘉宾用 Nurture Boss（一个面向物业经理的多渠道 AI 助手）的真实 trace 现场演示了完整流程：先做错误分析（开放编码），由一位「仁慈的独裁者」（通常是 PM 或领域专家）逐条写笔记，只记录最上游的第一个错误，做够约 100 条直到「理论饱和」；再用 LLM 把开放编码聚合成轴向编码（失败模式），做基本计数找出最高频问题。\n\n关键判断包括：LLM 评委必须针对单一失败模式、输出二元通过/失败，绝不用 1-5 分量表；发布评委前必须用人工标注测一致性，但只看总体一致率是危险指标——如果错误只占 10%，评委全说通过就能拿 90% 一致率，必须看混淆矩阵的两类错误。Shreya 的研究《Who Validates the Validators?》发现「标准漂移」：专家也无法预先设想所有失败模式，评分标准会随看更多输出而改变，所以评估标准只能迭代建立。最终一个产品通常只需要 4-7 个 LLM 评委提示词，因为很多失败模式改提示词就能解决。\n\n争议与局限：两位嘉宾明确反对「买工具就能自动评估」和「用 LLM 自动化错误分析」——他们断言自由形式记笔记阶段 LLM 会漏掉幻觉类错误（如把不存在的虚拟看房说成有），因为缺乏业务上下文。他们也承认评估这个词被滥用，分歧源于过去糟糕的 Likert 量表体验。",
  "sourceUrl": "",
  "sourceLabel": "",
  "showId": "ai-evals-course",
@@ -24,6 +24,25 @@
     "这集是 Lenny's Podcast 对 Hamel Husain 和 Shreya Shankar 的深度访谈，核心主张是：评估（evals）是 AI 产品开发中 ROI 最高的活动，但绝大多数团队做错了——他们直接写测试，而不是先看数据。两位嘉宾用 Nurture Boss（一个面向物业经理的多渠道 AI 助手）的真实 trace 现场演示了完整流程：先做错误分析（开放编码），由一位「仁慈的独裁者」（通常是 PM 或领域专家）逐条写笔记，只记录最上游的第一个错误，做够约 100 条直到「理论饱和」；再用 LLM 把开放编码聚合成轴向编码（失败模式），做基本计数找出最高频问题。",
     "关键判断包括：LLM 评委必须针对单一失败模式、输出二元通过/失败，绝不用 1-5 分量表；发布评委前必须用人工标注测一致性，但只看总体一致率是危险指标——如果错误只占 10%，评委全说通过就能拿 90% 一致率，必须看混淆矩阵的两类错误。Shreya 的研究《Who Validates the Validators?》发现「标准漂移」：专家也无法预先设想所有失败模式，评分标准会随看更多输出而改变，所以评估标准只能迭代建立。最终一个产品通常只需要 4-7 个 LLM 评委提示词，因为很多失败模式改提示词就能解决。",
     "争议与局限：两位嘉宾明确反对「买工具就能自动评估」和「用 LLM 自动化错误分析」——他们断言自由形式记笔记阶段 LLM 会漏掉幻觉类错误（如把不存在的虚拟看房说成有），因为缺乏业务上下文。他们也承认评估这个词被滥用，分歧源于过去糟糕的 Likert 量表体验。"
+   ]
+  },
+  {
+   "id": "contrarian-2",
+   "title": "非共识",
+   "kind": "contrarian",
+   "items": [
+    {
+     "text": "错误分析不是新发明——它是机器学习和数据科学里存在已久的方法，Andrew Ng 八年前就在讲误差分析。Hamel 说：如果有人跑来告诉你一个完全全新、没有根基、不基于几百年文献的方法，你该警惕。",
+     "detail": "常见看法：主流做法是错误分析不是新发明——它是机器学习和数据科学里存在已久的方法，Andrew 的自然延续"
+    },
+    {
+     "text": "错误分析阶段绝不能交给 LLM 自动化：LLM 会漏掉需要业务上下文的错误。比如 AI 说「我们提供虚拟看房」，ChatGPT 看了会说「没问题，做得很好」，但只有知道公司根本没有这个功能的人才能发现这是幻觉。",
+     "detail": "常见看法：主流做法是错误分析阶段绝不能交给 LLM 自动化：LLM 会漏掉需要业务上下文的错误。的自然延续"
+    },
+    {
+     "text": "「仁慈的独裁者」：开放编码不要用委员会，指定一个你信任其品味的领域专家（通常是 PM）来决策。委员会让过程变得太贵以至于你无法做，你会吃亏。",
+     "detail": "常见看法：主流做法是「仁慈的独裁者」：开放编码不要用委员会，指定一个你信任其品味的领域专家来决策的自然延续"
+    }
    ]
   },
   {
@@ -70,21 +89,64 @@
      "text": "演示中一条真实 trace：用户问「你们提供虚拟看房吗」，AI 回答「我们确实提供虚拟看房，你可以预约」——但公司根本没有这个功能。产品人员必须带入业务背景知识才能发现这是幻觉，而 LLM 评委看不出来。",
      "detail": "一个 30 秒能讲完、画面感极强的具体案例，完美说明为什么人类必须留在错误分析回路里。",
      "timestamp": 1387
-    },
-    {
-     "text": "Claude Code 团队说'我们不做 evals 全靠感觉'是误导——他们站在 Claude 基础模型评估的肩膀上（经过微调的 Claude 已在众多编程基准上评估），且开发者本身就是领域专家、整天 dogfooding，所以评估流程看起来不一样。把编程 Agent 泛化到所有 AI 产品是错误。",
-     "detail": "直接拆解了当前最流行的'evals 无用论'案例，是这集最有传播力的反驳。",
-     "timestamp": 4311
-    },
-    {
-     "text": "评估本质上就是数据科学在 AI 产品中的应用——查看数据、做数据分析、用分析工具理解产品。AB 测试只是评估的一种形式，且必须由错误分析驱动，而非基于假设性认为重要的东西。很多人过早做 AB 测试，因为他们从未做过错误分析。",
-     "detail": "把'evals'这个神秘术语还原成'数据科学'，同时给出了 AB 测试的正确使用前提。",
-     "timestamp": 4597
     }
    ]
   },
   {
-   "id": "chapters-4",
+   "id": "quotes-3",
+   "title": "原话",
+   "kind": "quotes",
+   "items": [
+    {
+     "text": "Can I ask an LLM to do this process for me? Hmm, great question. And I loved Hamel Husain's most recent example. Because what we usually find when we try to ask an LLM to do this error analysis is it just says the trace looks good.",
+     "detail": "—— 主讲",
+     "timestamp": 1440
+    },
+    {
+     "text": "Amazing. And so, Benevolent Dictator is just a catchy term for the fact that when you're doing this open coding. A lot of teams get bogged down in having a committee do this. And for a lot of situations, that's wholly unnecessary.",
+     "detail": "—— 主讲",
+     "timestamp": 1540
+    },
+    {
+     "text": "Maybe Shreya should talk about. Yeah, so there's actually a term in data analysis and qualitative analysis called theoretical saturation. So what this means is when you do all of these processes of looking at your data, when do you stop?",
+     "detail": "—— 主讲",
+     "timestamp": 1827
+    }
+   ]
+  },
+  {
+   "id": "takeaways-4",
+   "title": "关键收获",
+   "kind": "takeaways",
+   "items": [
+    {
+     "text": "评估是AI产品开发的最高ROI活动"
+    },
+    {
+     "text": "常见误区：认为AI能自动完成评估"
+    },
+    {
+     "text": "评估应由领域专家主导，避免委员会"
+    },
+    {
+     "text": "嘉宾课程已培训超2000名产品经理和工程师"
+    },
+    {
+     "text": "本节将深入探讨评估流程与最佳实践"
+    },
+    {
+     "text": "Fin 是最高性能 AI 客服代理，平均解决率 65%"
+    },
+    {
+     "text": "Fin 无需迁移，适配任何 helpdesk 系统"
+    },
+    {
+     "text": "Fin 按解决量收费，每次 ¢99，有 90 天退款保证"
+    }
+   ]
+  },
+  {
+   "id": "chapters-5",
    "title": "章节脉络",
    "kind": "chapters",
    "items": [
@@ -147,79 +209,6 @@
      "text": "常见误解与成功技巧",
      "detail": "01:24:12–01:27:58",
      "timestamp": 5052
-    },
-    {
-     "text": "构建数据查看工具与时间投入",
-     "detail": "01:27:58–01:31:56",
-     "timestamp": 5278
-    },
-    {
-     "text": "课程介绍与额外资源",
-     "detail": "01:31:56–01:37:58",
-     "timestamp": 5516
-    },
-    {
-     "text": "闪电问答：书籍、影视、产品与人生格言",
-     "detail": "01:37:58–01:43:42",
-     "timestamp": 5878
-    },
-    {
-     "text": "互相欣赏与告别",
-     "detail": "01:43:42–01:46:30",
-     "timestamp": 6222
-    }
-   ]
-  },
-  {
-   "id": "quotes-3",
-   "title": "原话",
-   "kind": "quotes",
-   "items": [
-    {
-     "text": "Can I ask an LLM to do this process for me? Hmm, great question. And I loved Hamel Husain's most recent example. Because what we usually find when we try to ask an LLM to do this error analysis is it just says the trace looks good.",
-     "timestamp": 1440,
-     "detail": "—— 主讲"
-    },
-    {
-     "text": "Amazing. And so, Benevolent Dictator is just a catchy term for the fact that when you're doing this open coding. A lot of teams get bogged down in having a committee do this. And for a lot of situations, that's wholly unnecessary.",
-     "timestamp": 1540,
-     "detail": "—— 主讲"
-    },
-    {
-     "text": "Maybe Shreya should talk about. Yeah, so there's actually a term in data analysis and qualitative analysis called theoretical saturation. So what this means is when you do all of these processes of looking at your data, when do you stop?",
-     "timestamp": 1827,
-     "detail": "—— 主讲"
-    }
-   ]
-  },
-  {
-   "id": "takeaways-8",
-   "title": "关键收获",
-   "kind": "takeaways",
-   "items": [
-    {
-     "text": "评估是AI产品开发的最高ROI活动"
-    },
-    {
-     "text": "常见误区：认为AI能自动完成评估"
-    },
-    {
-     "text": "评估应由领域专家主导，避免委员会"
-    },
-    {
-     "text": "嘉宾课程已培训超2000名产品经理和工程师"
-    },
-    {
-     "text": "本节将深入探讨评估流程与最佳实践"
-    },
-    {
-     "text": "Fin 是最高性能 AI 客服代理，平均解决率 65%"
-    },
-    {
-     "text": "Fin 无需迁移，适配任何 helpdesk 系统"
-    },
-    {
-     "text": "Fin 按解决量收费，每次 ¢99，有 90 天退款保证"
     }
    ]
   }
@@ -2431,5 +2420,7 @@
    "speaker": "主讲"
   }
  ],
- "cover": "/covers/pod-2026-09-13-wei-shen-me-ai-ping-gu-shi.jpg"
+ "cover": "/covers/pod-2026-09-13-wei-shen-me-ai-ping-gu-shi.jpg",
+ "_template_v2": true,
+ "_eid": "ep_1789283493560"
 }

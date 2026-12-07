@@ -6,7 +6,7 @@
  "guest": "",
  "date": "2026-09-13",
  "category": "AI",
- "summary": "这集是 Teresa Torres 那篇《AI Evals：产品团队实战指南》的浓缩讲解，主线是一个被产品圈反复提起但很少有人讲清楚的问题：传统软件测试那套「写一次单元测试、通过就完事」的逻辑，在 LLM 上彻底失效——因为 LLM 是概率性的，今天 2+3=5，明天可能给你个 4，而且它处理的是「写个笑话」「总结访谈」这类充满灰色地带的语义任务，你根本没法确定性地判定对错。",
+ "summary": "这集是 Teresa Torres 那篇《AI Evals：产品团队实战指南》的浓缩讲解，主线是一个被产品圈反复提起但很少有人讲清楚的问题：传统软件测试那套「写一次单元测试、通过就完事」的逻辑，在 LLM 上彻底失效——因为 LLM 是概率性的，今天 2+3=5，明天可能给你个 4，而且它处理的是「写个笑话」「总结访谈」这类充满灰色地带的语义任务，你根本没法确定性地判定对错。\n\nTeresa 给出的解法是一个三步框架：第一步做错误分析，手动翻 AI 交互日志（traces），找出反复出现的错误模式——比如她在做面试教练工具时发现 AI 总在捏造职位名称、把两个不同客户的陈述拼成一句假引语；第二步选评估方法，工具箱里就四种：黄金数据集、代码断言、LLM 当评委、客户反馈，其中代码断言便宜快且确定性高，适合查「有没有编造引文」这种事实性错误，而「这个问题是不是太有引导性」这种语义判断只能交给 LLM 评委，更贵更慢但绕不开；第三步实验改进，但动手前必须先有基线——她发现 AI 建议的 105 个面试问题里有 15 个是误导性的，15/105 就是基线，之后调提示词、换模型、拆任务，每次重跑评估跟基线比，错误率降了才算产品变好。\n\n节目最后把 evals 拔高成一个范式转变：它不是写测试脚本，而是像客户访谈、故事地图一样，是产品团队的一种「新发现习惯」，一个持续的现实检验循环。整集只有 6 分钟，属于高浓度框架梳理，实操细节（Python 脚本、提示词示例）都指向原文。",
  "sourceUrl": "",
  "sourceLabel": "",
  "showId": "ai-evals-course",
@@ -24,6 +24,25 @@
     "这集是 Teresa Torres 那篇《AI Evals：产品团队实战指南》的浓缩讲解，主线是一个被产品圈反复提起但很少有人讲清楚的问题：传统软件测试那套「写一次单元测试、通过就完事」的逻辑，在 LLM 上彻底失效——因为 LLM 是概率性的，今天 2+3=5，明天可能给你个 4，而且它处理的是「写个笑话」「总结访谈」这类充满灰色地带的语义任务，你根本没法确定性地判定对错。",
     "Teresa 给出的解法是一个三步框架：第一步做错误分析，手动翻 AI 交互日志（traces），找出反复出现的错误模式——比如她在做面试教练工具时发现 AI 总在捏造职位名称、把两个不同客户的陈述拼成一句假引语；第二步选评估方法，工具箱里就四种：黄金数据集、代码断言、LLM 当评委、客户反馈，其中代码断言便宜快且确定性高，适合查「有没有编造引文」这种事实性错误，而「这个问题是不是太有引导性」这种语义判断只能交给 LLM 评委，更贵更慢但绕不开；第三步实验改进，但动手前必须先有基线——她发现 AI 建议的 105 个面试问题里有 15 个是误导性的，15/105 就是基线，之后调提示词、换模型、拆任务，每次重跑评估跟基线比，错误率降了才算产品变好。",
     "节目最后把 evals 拔高成一个范式转变：它不是写测试脚本，而是像客户访谈、故事地图一样，是产品团队的一种「新发现习惯」，一个持续的现实检验循环。整集只有 6 分钟，属于高浓度框架梳理，实操细节（Python 脚本、提示词示例）都指向原文。"
+   ]
+  },
+  {
+   "id": "contrarian-2",
+   "title": "非共识",
+   "kind": "contrarian",
+   "items": [
+    {
+     "text": "Teresa 的错误分析基线：AI 建议的 105 个面试问题里，有 15 个实际上对用户产生了错误引导——15/105 就是她后续所有实验的对照基准。",
+     "detail": "常见看法：主流做法是Teresa 的错误分析基线：AI 建议的 105 个面试问题里，有 15 的自然延续"
+    },
+    {
+     "text": "传统软件是确定性的：写个 2+3 的函数，单元测试通过一次就永远知道它能用；但 LLM 是概率性的，今天 2+3=5，明天可能给你个 4——所以「只测一次」在 AI 上根本不够。",
+     "detail": "常见看法：主流做法是传统软件是确定性的：写个 2+3 的函数，单元测试通过一次就永远知道它能用；的自然延续"
+    },
+    {
+     "text": "LLM 干的不是基础数学，而是语义任务——写笑话、总结复杂访谈。这就带来大量灰色地带：你怎么确定性地测试一个笑话是否「正确」？它让你笑了吗？它巧妙吗？",
+     "detail": "常见看法：主流做法是LLM 干的不是基础数学，而是语义任务——写笑话、总结复杂访谈。这就带来大量的自然延续"
+    }
    ]
   },
   {
@@ -74,7 +93,60 @@
    ]
   },
   {
-   "id": "chapters-4",
+   "id": "quotes-3",
+   "title": "原话",
+   "kind": "quotes",
+   "items": [
+    {
+     "text": "With traditional software. The code is deterministic, right? You write a function to add two numbers, say two and three, and it spits out five, every single time. You write a unit test once, it passes, boom, you know it works.",
+     "detail": "—— 主讲",
+     "timestamp": 73
+    },
+    {
+     "text": "Plus, let's be real. We aren't usually using LLMs for basic math. We're handing them semantic tasks. Things like writing a joke or summarizing a complex transcript. And that introduces a ton of gray area.",
+     "detail": "—— 主讲",
+     "timestamp": 100
+    },
+    {
+     "text": "You run your inputs through this new setup, run your evals to get a brand new score, and then just compare it to your baseline. If that error rate drops, boom. Your product is officially better. And that leads us to a new discovery habit.",
+     "detail": "—— 主讲",
+     "timestamp": 319
+    }
+   ]
+  },
+  {
+   "id": "takeaways-4",
+   "title": "关键收获",
+   "kind": "takeaways",
+   "items": [
+    {
+     "text": "AI评估是产品领域的热门话题"
+    },
+    {
+     "text": "核心问题是无法确认AI输出质量"
+    },
+    {
+     "text": "担忧AI编造事实或误解指令"
+    },
+    {
+     "text": "信任问题驱动对AI评估的需求"
+    },
+    {
+     "text": "本章基于Teresa Torres的指南"
+    },
+    {
+     "text": "传统软件确定性，测试一次通过即可"
+    },
+    {
+     "text": "LLM概率性，输出不固定，单次测试无效"
+    },
+    {
+     "text": "LLM处理语义任务，存在大量灰色地带"
+    }
+   ]
+  },
+  {
+   "id": "chapters-5",
    "title": "章节脉络",
    "kind": "chapters",
    "items": [
@@ -112,59 +184,6 @@
      "text": "评估作为新发现习惯与总结",
      "detail": "00:05:28–00:06:27",
      "timestamp": 328
-    }
-   ]
-  },
-  {
-   "id": "quotes-3",
-   "title": "原话",
-   "kind": "quotes",
-   "items": [
-    {
-     "text": "With traditional software. The code is deterministic, right? You write a function to add two numbers, say two and three, and it spits out five, every single time. You write a unit test once, it passes, boom, you know it works.",
-     "timestamp": 73,
-     "detail": "—— 主讲"
-    },
-    {
-     "text": "Plus, let's be real. We aren't usually using LLMs for basic math. We're handing them semantic tasks. Things like writing a joke or summarizing a complex transcript. And that introduces a ton of gray area.",
-     "timestamp": 100,
-     "detail": "—— 主讲"
-    },
-    {
-     "text": "You run your inputs through this new setup, run your evals to get a brand new score, and then just compare it to your baseline. If that error rate drops, boom. Your product is officially better. And that leads us to a new discovery habit.",
-     "timestamp": 319,
-     "detail": "—— 主讲"
-    }
-   ]
-  },
-  {
-   "id": "takeaways-8",
-   "title": "关键收获",
-   "kind": "takeaways",
-   "items": [
-    {
-     "text": "AI评估是产品领域的热门话题"
-    },
-    {
-     "text": "核心问题是无法确认AI输出质量"
-    },
-    {
-     "text": "担忧AI编造事实或误解指令"
-    },
-    {
-     "text": "信任问题驱动对AI评估的需求"
-    },
-    {
-     "text": "本章基于Teresa Torres的指南"
-    },
-    {
-     "text": "传统软件确定性，测试一次通过即可"
-    },
-    {
-     "text": "LLM概率性，输出不固定，单次测试无效"
-    },
-    {
-     "text": "LLM处理语义任务，存在大量灰色地带"
     }
    ]
   }
@@ -326,5 +345,7 @@
    "speaker": "主讲"
   }
  ],
- "cover": "/covers/pod-2026-09-13-ai-ping-gu-chan-pin-tuan-dui.jpg"
+ "cover": "/covers/pod-2026-09-13-ai-ping-gu-chan-pin-tuan-dui.jpg",
+ "_template_v2": true,
+ "_eid": "ep_1789283493605"
 }

@@ -6,7 +6,7 @@
  "guest": "",
  "date": "2026-10-18",
  "category": "AI",
- "summary": "这期节目是张小珺对MIT在读博士杨松琳的深度访谈，核心主线是：在数据撞墙、算力受限的2025年，中国AI公司被迫从堆数据转向“雕架构”，而注意力机制成为继MoE之后下一个主战场。杨松琳以Kimi Linear论文作者和flash-linear-attention库作者的双重身份，拆解了Kimi、DeepSeek、MiniMax三条技术路线的分叉：Kimi用KDA（细粒度衰减的线性注意力）做3:1混合注意力，DeepSeek坚持稀疏注意力不省KV cache但降单token成本，MiniMax则从M1的7:1混合线性注意力退回M2的Full Attention。",
+ "summary": "这期节目是张小珺对MIT在读博士杨松琳的深度访谈，核心主线是：在数据撞墙、算力受限的2025年，中国AI公司被迫从堆数据转向“雕架构”，而注意力机制成为继MoE之后下一个主战场。杨松琳以Kimi Linear论文作者和flash-linear-attention库作者的双重身份，拆解了Kimi、DeepSeek、MiniMax三条技术路线的分叉：Kimi用KDA（细粒度衰减的线性注意力）做3:1混合注意力，DeepSeek坚持稀疏注意力不省KV cache但降单token成本，MiniMax则从M1的7:1混合线性注意力退回M2的Full Attention。\n\n节目最有信息量的部分是对“为什么退回”和“为什么不能直接比”的追问。MiniMax M2回归Full Attention的直接原因是评估pipeline没测多跳推理，而Agentic和Coding场景恰恰最吃这个能力；Kimi Linear只和Full Attention做了苹果对苹果比较，没和DeepSeek Sparse Attention比，杨松琳直言“可能还是资源有限，没那么多卡同时跑多条路线”。她还给出3:1混合比例已成行业共识（字节论文、Qwen3-Next、Kimi都验证）、Kimi用NoPE而Qwen3-Next用25% RoPE等具体技术参数。\n\n杨松琳的研究哲学贯穿后半程：从硬件亲和力出发在历史文献里“考古”，找数学上make sense且能并行化的算法。她认为Transformer是这一代硬件的“天选架构”，因为矩阵乘法天然亲和GPU，而RNN理论复杂度更低却输在硬件效率。她对Delta Rule被埋没多年感到惋惜，主张做好代码开源让技术传承。争议点在于她明确说MiniMax M2方案“在开倒车”，以及认为国内算法创新强于硅谷是因为“卡少逼出来的”。",
  "sourceUrl": "",
  "sourceLabel": "",
  "showId": "zhang-xiaojun",
@@ -24,6 +24,25 @@
     "这期节目是张小珺对MIT在读博士杨松琳的深度访谈，核心主线是：在数据撞墙、算力受限的2025年，中国AI公司被迫从堆数据转向“雕架构”，而注意力机制成为继MoE之后下一个主战场。杨松琳以Kimi Linear论文作者和flash-linear-attention库作者的双重身份，拆解了Kimi、DeepSeek、MiniMax三条技术路线的分叉：Kimi用KDA（细粒度衰减的线性注意力）做3:1混合注意力，DeepSeek坚持稀疏注意力不省KV cache但降单token成本，MiniMax则从M1的7:1混合线性注意力退回M2的Full Attention。",
     "节目最有信息量的部分是对“为什么退回”和“为什么不能直接比”的追问。MiniMax M2回归Full Attention的直接原因是评估pipeline没测多跳推理，而Agentic和Coding场景恰恰最吃这个能力；Kimi Linear只和Full Attention做了苹果对苹果比较，没和DeepSeek Sparse Attention比，杨松琳直言“可能还是资源有限，没那么多卡同时跑多条路线”。她还给出3:1混合比例已成行业共识（字节论文、Qwen3-Next、Kimi都验证）、Kimi用NoPE而Qwen3-Next用25% RoPE等具体技术参数。",
     "杨松琳的研究哲学贯穿后半程：从硬件亲和力出发在历史文献里“考古”，找数学上make sense且能并行化的算法。她认为Transformer是这一代硬件的“天选架构”，因为矩阵乘法天然亲和GPU，而RNN理论复杂度更低却输在硬件效率。她对Delta Rule被埋没多年感到惋惜，主张做好代码开源让技术传承。争议点在于她明确说MiniMax M2方案“在开倒车”，以及认为国内算法创新强于硅谷是因为“卡少逼出来的”。"
+   ]
+  },
+  {
+   "id": "contrarian-2",
+   "title": "非共识",
+   "kind": "contrarian",
+   "items": [
+    {
+     "text": "Kimi Linear的混合比例是每3层KDA插1层全注意力，这个3:1已成行业共识：字节发论文做pretrain from scratch实验验证3:1最优，Qwen3-Next也用3:1换Gated DeltaNet，而MiniMax早期用7:1因全注意力层不够导致长文本性能欠佳。",
+     "detail": "常见看法：主流做法是Kimi Linear的混合比例是每3层KDA插1层全注意力，这个3:1已成的自然延续"
+    },
+    {
+     "text": "KDA相比Gated DeltaNet的核心改动：Gated DeltaNet每个attention head下所有维度共享一个标量衰减率（类似Mamba的scalar gating），KDA让每个维度有独立的衰减率，使RNN隐藏状态各维度有独立更新频率，更充分利用有限hidden state。",
+     "detail": "常见看法：主流做法是KDA相比Gated DeltaNet的核心改动：Gated DeltaNe的自然延续"
+    },
+    {
+     "text": "MiniMax M2退回Full Attention的真正原因不是线性注意力效率不够，而是评估pipeline没测多跳推理：第一版监控指标（MMLU等）都很好，但没检测multi-hop reasoning，而转向Agentic和Coding后多跳推理变得关键，Linear Attention掉点严重。",
+     "detail": "常见看法：主流做法是MiniMax M2退回Full Attention的真正原因不是线性注意力的自然延续"
+    }
    ]
   },
   {
@@ -70,21 +89,64 @@
      "text": "混合注意力唯一明显缺陷是多跳推理：Hybrid滑窗注意力在其他任务上基本不逊于全softmax，但多跳推理非常吃token间关系，对全局softmax层数敏感。Kimi用细粒度decay后在multi-hop reasoning、coding、math上有可观提升，说明改进线性模块能缩小甚至反超这个gap。",
      "detail": "精确划定了混合注意力的能力边界和补救路径。",
      "timestamp": 2637
-    },
-    {
-     "text": "线性注意力发展史两个关键改进：一是衰减从输入无关（RWKV固定遗忘率0.99，每token乘0.99忘掉1%）变成输入相关（Gated Attention门控、Mamba2动态衰减，decay可设为1不遗忘或0完全遗忘）；二是Delta Net用Delta Rule取代Hebbian rule，引入可学习系数beta做新旧value线性组合，并用减法有目标地删除旧记忆。",
-     "detail": "把线性注意力十年演进压缩成两个可复述的技术节点。",
-     "timestamp": 1729
-    },
-    {
-     "text": "线性注意力每次回归都是因为撞上“context wall”：2020年因平方复杂度显存溢出而兴起，FlashAttention打破这堵墙后研究降温，如今长思维链和Agentic AI需要吐几万token，解码成本再次成为瓶颈，线性注意力重新被审视。",
-     "detail": "用“context wall”框架解释了技术浪潮的周期性，比单纯讲历史更有洞察。",
-     "timestamp": 2062
     }
    ]
   },
   {
-   "id": "chapters-4",
+   "id": "quotes-3",
+   "title": "原话",
+   "kind": "quotes",
+   "items": [
+    {
+     "text": "我们在 Kimi Linear 这个论文里面，你们提出的是每三层的 KDA 也就是 Kimi Delta Attention 增量注意力机制插入一层全注意力机制 Full Attention，这个比例是怎么确定的呀？这个比例重要吗？我觉得三比一现在也快变成一个共识了吧。",
+     "detail": "—— 主讲",
+     "timestamp": 2429
+    },
+    {
+     "text": "scalar value 的一个 gating，这个的话呢，他就是说它的这个门控，它的这个值就是对于一个 attention head 来说，它下面的所有的这个维度，它全部会要共享一个decay 的一个衰减率。这样的话呢，它是可以在计算上面会带来一些简化。所以当时的考虑就是说我先在 Mamba 2 的基础上面加上 Delta Rule，然后能让它的这个效率有保证对嗯，所以就会所以当时就是只用到了他们那一种比较呃力度比较粗的一个门控的一个机制。",
+     "detail": "—— 主讲",
+     "timestamp": 952
+    },
+    {
+     "text": "这是为什么呀？我觉得是，我觉得他们他们的这个负责团队他们非常的 open，然后他们分享了很多这种经验，然后我觉得这个经验都是很宝贵的。就是比方说我记得他们说就他们第一版的，他们第一版的话，他们监控的一些指标就是发现他们用到的那个 Linear Attention 那个模块在这些指标上面表现得都很好。然后这个 Linear Attention 它又效率更高一点，所以他们最后就上这个 Linear Attention 了。对。",
+     "detail": "—— 主讲",
+     "timestamp": 1428
+    }
+   ]
+  },
+  {
+   "id": "takeaways-4",
+   "title": "关键收获",
+   "kind": "takeaways",
+   "items": [
+    {
+     "text": "嘉宾杨松琳是MIT博士，研究线性注意力机制"
+    },
+    {
+     "text": "Kimi Linear等新模型推动注意力机制创新"
+    },
+    {
+     "text": "数据撞墙和算力限制促使中国公司专注算法创新"
+    },
+    {
+     "text": "各公司在注意力机制上选择不同技术路线"
+    },
+    {
+     "text": "节目将讲解Kimi Linear并回顾算法发展史"
+    },
+    {
+     "text": "杨松琳是MIT CCL在读博士，研究高效注意力机制"
+    },
+    {
+     "text": "受Hazy Research博客影响，对序列建模产生兴趣"
+    },
+    {
+     "text": "早期工作围绕Retention的效率与性能优化"
+    }
+   ]
+  },
+  {
+   "id": "chapters-5",
    "title": "章节脉络",
    "kind": "chapters",
    "items": [
@@ -147,159 +209,6 @@
      "text": "混合比例3:1的确定与权衡",
      "detail": "00:40:29–00:43:56",
      "timestamp": 2429
-    },
-    {
-     "text": "混合注意力的局限：多跳推理",
-     "detail": "00:43:57–00:46:24",
-     "timestamp": 2637
-    },
-    {
-     "text": "杨松琳在Kimi Linear中的算法贡献",
-     "detail": "00:46:25–00:47:49",
-     "timestamp": 2785
-    },
-    {
-     "text": "注意力设计的未来：混合线性与稀疏的融合",
-     "detail": "00:47:49–00:53:52",
-     "timestamp": 2869
-    },
-    {
-     "text": "Kimi Linear相比MiniMax M1的进步",
-     "detail": "00:53:53–00:55:33",
-     "timestamp": 3233
-    },
-    {
-     "text": "线性注意力与滑动窗口注意力的公平比较",
-     "detail": "00:55:33–00:56:58",
-     "timestamp": 3333
-    },
-    {
-     "text": "算法优化的终极目标与架构共识",
-     "detail": "00:56:59–01:00:06",
-     "timestamp": 3419
-    },
-    {
-     "text": "MoE与Attention在大脑中的类比",
-     "detail": "01:00:06–01:01:23",
-     "timestamp": 3606
-    },
-    {
-     "text": "数据瓶颈下算法创新的重要性",
-     "detail": "01:01:23–01:02:45",
-     "timestamp": 3683
-    },
-    {
-     "text": "Transformer架构的天花板与未来方向",
-     "detail": "01:02:46–01:04:26",
-     "timestamp": 3766
-    },
-    {
-     "text": "如何将线性注意力Transformer继续scale up",
-     "detail": "01:04:27–01:07:36",
-     "timestamp": 3867
-    },
-    {
-     "text": "中国与硅谷的算法创新对比",
-     "detail": "01:07:37–01:09:05",
-     "timestamp": 4057
-    },
-    {
-     "text": "Kimi Linear与DeepSeek Sparse Attention效果对比的困难",
-     "detail": "01:09:06–01:10:58",
-     "timestamp": 4146
-    },
-    {
-     "text": "Kimi Linear论文其他亮点：RoPE与NoPE",
-     "detail": "01:10:59–01:12:06",
-     "timestamp": 4259
-    },
-    {
-     "text": "题外话：DeepSeek OCR与千问工作参与",
-     "detail": "01:12:07–01:13:32",
-     "timestamp": 4327
-    },
-    {
-     "text": "研究员文化：雕架构与数据scaling",
-     "detail": "01:13:33–01:15:14",
-     "timestamp": 4413
-    },
-    {
-     "text": "杨松琳的AI研究心路与挫折",
-     "detail": "01:15:14–01:20:30",
-     "timestamp": 4514
-    },
-    {
-     "text": "考古算法史：从Transformer到线性注意力",
-     "detail": "01:20:30–01:29:47",
-     "timestamp": 4830
-    },
-    {
-     "text": "Delta Rule的灵感与硬件亲和的研究哲学",
-     "detail": "01:29:47–01:35:38",
-     "timestamp": 5387
-    },
-    {
-     "text": "Kimi Linear的硬件优化与下一代算法演进",
-     "detail": "01:35:39–01:42:15",
-     "timestamp": 5739
-    },
-    {
-     "text": "给年轻研究者的建议与节目收尾",
-     "detail": "01:42:16–01:43:18",
-     "timestamp": 6136
-    }
-   ]
-  },
-  {
-   "id": "quotes-3",
-   "title": "原话",
-   "kind": "quotes",
-   "items": [
-    {
-     "text": "我们在 Kimi Linear 这个论文里面，你们提出的是每三层的 KDA 也就是 Kimi Delta Attention 增量注意力机制插入一层全注意力机制 Full Attention，这个比例是怎么确定的呀？这个比例重要吗？我觉得三比一现在也快变成一个共识了吧。",
-     "timestamp": 2429,
-     "detail": "—— 主讲"
-    },
-    {
-     "text": "scalar value 的一个 gating，这个的话呢，他就是说它的这个门控，它的这个值就是对于一个 attention head 来说，它下面的所有的这个维度，它全部会要共享一个decay 的一个衰减率。这样的话呢，它是可以在计算上面会带来一些简化。所以当时的考虑就是说我先在 Mamba 2 的基础上面加上 Delta Rule，然后能让它的这个效率有保证对嗯，所以就会所以当时就是只用到了他们那一种比较呃力度比较粗的一个门控的一个机制。",
-     "timestamp": 952,
-     "detail": "—— 主讲"
-    },
-    {
-     "text": "这是为什么呀？我觉得是，我觉得他们他们的这个负责团队他们非常的 open，然后他们分享了很多这种经验，然后我觉得这个经验都是很宝贵的。就是比方说我记得他们说就他们第一版的，他们第一版的话，他们监控的一些指标就是发现他们用到的那个 Linear Attention 那个模块在这些指标上面表现得都很好。然后这个 Linear Attention 它又效率更高一点，所以他们最后就上这个 Linear Attention 了。对。",
-     "timestamp": 1428,
-     "detail": "—— 主讲"
-    }
-   ]
-  },
-  {
-   "id": "takeaways-8",
-   "title": "关键收获",
-   "kind": "takeaways",
-   "items": [
-    {
-     "text": "嘉宾杨松琳是MIT博士，研究线性注意力机制"
-    },
-    {
-     "text": "Kimi Linear等新模型推动注意力机制创新"
-    },
-    {
-     "text": "数据撞墙和算力限制促使中国公司专注算法创新"
-    },
-    {
-     "text": "各公司在注意力机制上选择不同技术路线"
-    },
-    {
-     "text": "节目将讲解Kimi Linear并回顾算法发展史"
-    },
-    {
-     "text": "杨松琳是MIT CCL在读博士，研究高效注意力机制"
-    },
-    {
-     "text": "受Hazy Research博客影响，对序列建模产生兴趣"
-    },
-    {
-     "text": "早期工作围绕Retention的效率与性能优化"
     }
    ]
   }
@@ -1246,5 +1155,7 @@
    "speaker": "主讲"
   }
  ],
- "cover": "/covers/pod-2026-10-18-119-kimi-linear-minimax-m2-he-yang.jpg"
+ "cover": "/covers/pod-2026-10-18-119-kimi-linear-minimax-m2-he-yang.jpg",
+ "_template_v2": true,
+ "_eid": "ep_1792258997036"
 }

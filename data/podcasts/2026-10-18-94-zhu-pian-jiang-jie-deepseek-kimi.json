@@ -6,7 +6,7 @@
  "guest": "",
  "date": "2026-10-18",
  "category": "科技",
- "summary": "这期是张小珺论文系列的超长精读，MIT CSAIL 博士生杨松琳逐篇拆解 DeepSeek NSA、Kimi MoBA、MiniMax-01 三篇注意力机制论文。主线冲突是：DeepSeek 和 Kimi 同天发动态稀疏注意力，但哲学完全相反——DeepSeek 是「硬件暴力美学」，为了 kernel 效率强行让 GQA 组内所有 head 共享同一批 KV block，甚至不惜向上投影把 head 数从 64 拉到 192 来凑 tensor core 最小维度；Kimi 则是「极简优雅」，砍掉 compress 和 sliding window 两个分支，只用 mean pooling 选 block，但代价是 block size 被迫开到 512、top-3 粒度太粗，且 SFT 时梯度稀疏，得把最后三层切回 full attention 补救。",
+ "summary": "这期是张小珺论文系列的超长精读，MIT CSAIL 博士生杨松琳逐篇拆解 DeepSeek NSA、Kimi MoBA、MiniMax-01 三篇注意力机制论文。主线冲突是：DeepSeek 和 Kimi 同天发动态稀疏注意力，但哲学完全相反——DeepSeek 是「硬件暴力美学」，为了 kernel 效率强行让 GQA 组内所有 head 共享同一批 KV block，甚至不惜向上投影把 head 数从 64 拉到 192 来凑 tensor core 最小维度；Kimi 则是「极简优雅」，砍掉 compress 和 sliding window 两个分支，只用 mean pooling 选 block，但代价是 block size 被迫开到 512、top-3 粒度太粗，且 SFT 时梯度稀疏，得把最后三层切回 full attention 补救。\n\n本期节目是张小珺商业访谈录的论文系列，主持人小珺邀请MIT CSAIL博士二年级的杨松琳解读DeepSeek和Kimi同天发布的两篇关于改进注意力机制以处理长文本的技术报告，并对比MiniMax春节前发布的注意力机制论文。松琳的研究方向是硬件高效的序列建模，主要集中在线性注意力。节目采用松琳主讲、主持人提问的形式，旨在帮助非技术背景的听众了解前沿AI研究，感受技术之美。\n\n本章介绍NSA（Native Sparse Attention）的核心思想：在硬件上原生支持动态稀疏注意力的预训练。此前动态稀疏注意力因与硬件不亲和，多用于推理加速而非预训练。NSA基于Quest的思想，将Key/Value分块压缩，每个query动态选择TopN块进行细粒度注意力，并融合三个分支：粗粒度块注意力、细粒度TopN块注意力和滑窗注意力，各分支输出通过门控机制加权求和。门控由模型学习，自动平衡全局与局部信息。NSA在长文本等基准上超越全注意力，且训练和推理均更快，实现了硬件亲和的端到端高效预训练。\n\n本章节详细展示了NSA（Native Sparse Attention）的实验结果，其性能全面超越Full Attention。训练损失全程优于Full Attention，在多个基准测试中也表现更好。关键发现是：仅在推理阶段应用稀疏注意力（如Quest）会导致性能下降，因为这是对Full Attention的近似，存在上限；而NSA通过端到端预训练从头学习稀疏模式，能够突破这一上限，甚至在长文本基准（LongBench）和推理任务上超越Full Attention。此外，NSA不丢弃KV cache，避免了性能损失，并通过动态稀疏性帮助注意力集中，减少冗余。在效率方面，NSA的Triton内核在64K长度下实现近10倍加速，解码阶段也因限制每个组的头共享KV cache而具有天然优势。消融实验证明，其压缩分支提供的可微选择机制至关重要。",
  "sourceUrl": "",
  "sourceLabel": "",
  "showId": "zhang-xiaojun",
@@ -21,7 +21,29 @@
    "title": "核心摘要",
    "kind": "summary",
    "paragraphs": [
-    "这期是张小珺论文系列的超长精读，MIT CSAIL 博士生杨松琳逐篇拆解 DeepSeek NSA、Kimi MoBA、MiniMax-01 三篇注意力机制论文。主线冲突是：DeepSeek 和 Kimi 同天发动态稀疏注意力，但哲学完全相反——DeepSeek 是「硬件暴力美学」，为了 kernel 效率强行让 GQA 组内所有 head 共享同一批 KV block，甚至不惜向上投影把 head 数从 64 拉到 192 来凑 tensor core 最小维度；Kimi 则是「极简优雅」，砍掉 compress 和 sliding window 两个分支，只用 mean pooling 选 block，但代价是 block size 被迫开到 512、top-3 粒度太粗，且 SFT 时梯度稀疏，得把最后三层切回 full attention 补救。"
+    "这期是张小珺论文系列的超长精读，MIT CSAIL 博士生杨松琳逐篇拆解 DeepSeek NSA、Kimi MoBA、MiniMax-01 三篇注意力机制论文。主线冲突是：DeepSeek 和 Kimi 同天发动态稀疏注意力，但哲学完全相反——DeepSeek 是「硬件暴力美学」，为了 kernel 效率强行让 GQA 组内所有 head 共享同一批 KV block，甚至不惜向上投影把 head 数从 64 拉到 192 来凑 tensor core 最小维度；Kimi 则是「极简优雅」，砍掉 compress 和 sliding window 两个分支，只用 mean pooling 选 block，但代价是 block size 被迫开到 512、top-3 粒度太粗，且 SFT 时梯度稀疏，得把最后三层切回 full attention 补救。",
+    "本期节目是张小珺商业访谈录的论文系列，主持人小珺邀请MIT CSAIL博士二年级的杨松琳解读DeepSeek和Kimi同天发布的两篇关于改进注意力机制以处理长文本的技术报告，并对比MiniMax春节前发布的注意力机制论文。松琳的研究方向是硬件高效的序列建模，主要集中在线性注意力。节目采用松琳主讲、主持人提问的形式，旨在帮助非技术背景的听众了解前沿AI研究，感受技术之美。",
+    "本章介绍NSA（Native Sparse Attention）的核心思想：在硬件上原生支持动态稀疏注意力的预训练。此前动态稀疏注意力因与硬件不亲和，多用于推理加速而非预训练。NSA基于Quest的思想，将Key/Value分块压缩，每个query动态选择TopN块进行细粒度注意力，并融合三个分支：粗粒度块注意力、细粒度TopN块注意力和滑窗注意力，各分支输出通过门控机制加权求和。门控由模型学习，自动平衡全局与局部信息。NSA在长文本等基准上超越全注意力，且训练和推理均更快，实现了硬件亲和的端到端高效预训练。",
+    "本章节详细展示了NSA（Native Sparse Attention）的实验结果，其性能全面超越Full Attention。训练损失全程优于Full Attention，在多个基准测试中也表现更好。关键发现是：仅在推理阶段应用稀疏注意力（如Quest）会导致性能下降，因为这是对Full Attention的近似，存在上限；而NSA通过端到端预训练从头学习稀疏模式，能够突破这一上限，甚至在长文本基准（LongBench）和推理任务上超越Full Attention。此外，NSA不丢弃KV cache，避免了性能损失，并通过动态稀疏性帮助注意力集中，减少冗余。在效率方面，NSA的Triton内核在64K长度下实现近10倍加速，解码阶段也因限制每个组的头共享KV cache而具有天然优势。消融实验证明，其压缩分支提供的可微选择机制至关重要。"
+   ]
+  },
+  {
+   "id": "contrarian-1",
+   "title": "非共识",
+   "kind": "contrarian",
+   "items": [
+    {
+     "text": "NSA 的 Triton kernel 在 64K 长度下比 Triton 版 FlashAttention 快近 10 倍；而 MoBA 要到 128K 才显现加速优势，DeepSeek 在 16K 就有肉眼可见的加速。",
+     "detail": "常见看法：多数人会把这一点理解成常规叙事的延续，而嘉宾的判断恰恰相反。"
+    },
+    {
+     "text": "NSA 用 block size 64、选 top-16；MoBA 用 block size 512、选 top-3。两者总 token 数差不多，但 MoBA 粒度粗 8 倍、容错率低得多。",
+     "detail": "常见看法：多数人会把这一点理解成常规叙事的延续，而嘉宾的判断恰恰相反。"
+    },
+    {
+     "text": "在 Full Attention 基础上做推理期稀疏化（如 Quest）存在性能天花板——它只是对 Full Attention 的逼近，连 exact top-K 的上限都不高；唯一出路是从头预训练稀疏注意力，才可能反超 Full Attention。",
+     "detail": "常见看法：多数人会把这一点理解成常规叙事的延续，而嘉宾的判断恰恰相反。"
+    }
    ]
   },
   {
@@ -68,21 +90,64 @@
      "text": "MoBA 砍掉 compress 分支后，SFT 阶段出现梯度稀疏问题：长 prompt 的 prefix 不计 loss，若 loss token 没覆盖到某些 block，那些 block 就完全拿不到梯度——所以 Kimi 把最后三层切回 full attention 来保证稠密梯度。",
      "detail": "这是「极简」付出的隐藏代价，也是 NSA 保留 compress 分支的真正原因。",
      "timestamp": 5517
-    },
-    {
-     "text": "Kimi 团队说「相信 SGD 的力量」，不需要额外 loss 也能选到好 block；但嘉宾指出这与 DeepSeek 的 ablation 结论有出入——NSA 的实验显示去掉 compress 分支、换成 heuristic 选 block 会明显掉点。",
-     "detail": "两家在「要不要给选择机制可微信号」上的正面分歧，是设计哲学冲突的实锤。",
-     "timestamp": 4983
-    },
-    {
-     "text": "MoBA 的 indexing/reindexing 开销不是免费的：block size 一旦设小（比如 64），overhead 会变成无法接受的瓶颈，所以 Kimi 被迫用 512 的大 block。",
-     "detail": "解释了「优雅」设计为何在工程上被反向约束，是很好的架构-实现权衡案例。",
-     "timestamp": 5152
     }
    ]
   },
   {
-   "id": "chapters-4",
+   "id": "quotes-3",
+   "title": "原话",
+   "kind": "quotes",
+   "items": [
+    {
+     "text": "就是它在比较短的一种长度上面，它就已经要比这个 global attention 也就是 full attention 要好了。然后当训练长度越长，它这个加速比就越多比方说在 64K 上面，他就来到了快 10 倍的一个加速。",
+     "detail": "—— 主讲",
+     "timestamp": 3833
+    },
+    {
+     "text": "找一下，他们弄的是这个，就是说他每一个 block size 是 64，然后这边 Kimi 呢他是 512。然后 top k 呢，这边是选 top 16，这边呢是选 top 3，然后它整体的这个 token 加起来可能是差不多的，对。",
+     "detail": "—— 主讲",
+     "timestamp": 5208
+    },
+    {
+     "text": "去贴近这个 full attention 他原本学出的那个 attention 的分布的。因为它是一个逼近的一个过程嘛，所以它肯定是会有损失的。",
+     "detail": "—— 主讲",
+     "timestamp": 3443
+    }
+   ]
+  },
+  {
+   "id": "takeaways-4",
+   "title": "关键收获",
+   "kind": "takeaways",
+   "items": [
+    {
+     "text": "DeepSeek和Kimi同天发布论文，均聚焦改进注意力机制处理长文本。"
+    },
+    {
+     "text": "MiniMax采用混合模型方案，与动态稀疏注意力形成对比。"
+    },
+    {
+     "text": "嘉宾杨松琳是MIT CSAIL博士生，研究硬件高效的序列建模。"
+    },
+    {
+     "text": "节目形式为嘉宾主讲论文，主持人作为观众提问互动。"
+    },
+    {
+     "text": "目标是为非技术听众解读前沿AI研究，体验技术之美。"
+    },
+    {
+     "text": "长思维链推理开销大，需改进注意力机制。"
+    },
+    {
+     "text": "Kimi 和 DeepSeek 均采用动态稀疏注意力。"
+    },
+    {
+     "text": "动态稀疏性由 Query 决定，非预先设定。"
+    }
+   ]
+  },
+  {
+   "id": "chapters-5",
    "title": "章节脉络",
    "kind": "chapters",
    "items": [
@@ -145,74 +210,6 @@
      "text": "线性注意力的chunkwise训练与硬件高效",
      "detail": "01:58:10–02:09:52",
      "timestamp": 7090
-    },
-    {
-     "text": "混合架构的优势与MiniMax的工程优化",
-     "detail": "02:09:55–02:21:37",
-     "timestamp": 7795
-    },
-    {
-     "text": "三家技术路线对比与风险讨论",
-     "detail": "02:21:37–02:29:54",
-     "timestamp": 8497
-    },
-    {
-     "text": "开源竞争、个人排名与未来展望",
-     "detail": "02:29:56–02:36:03",
-     "timestamp": 8996
-    }
-   ]
-  },
-  {
-   "id": "quotes-3",
-   "title": "原话",
-   "kind": "quotes",
-   "items": [
-    {
-     "text": "就是它在比较短的一种长度上面，它就已经要比这个 global attention 也就是 full attention 要好了。然后当训练长度越长，它这个加速比就越多比方说在 64K 上面，他就来到了快 10 倍的一个加速。",
-     "timestamp": 3833,
-     "detail": "—— 主讲"
-    },
-    {
-     "text": "找一下，他们弄的是这个，就是说他每一个 block size 是 64，然后这边 Kimi 呢他是 512。然后 top k 呢，这边是选 top 16，这边呢是选 top 3，然后它整体的这个 token 加起来可能是差不多的，对。",
-     "timestamp": 5208,
-     "detail": "—— 主讲"
-    },
-    {
-     "text": "去贴近这个 full attention 他原本学出的那个 attention 的分布的。因为它是一个逼近的一个过程嘛，所以它肯定是会有损失的。",
-     "timestamp": 3443,
-     "detail": "—— 主讲"
-    }
-   ]
-  },
-  {
-   "id": "takeaways-8",
-   "title": "关键收获",
-   "kind": "takeaways",
-   "items": [
-    {
-     "text": "DeepSeek和Kimi同天发布论文，均聚焦改进注意力机制处理长文本。"
-    },
-    {
-     "text": "MiniMax采用混合模型方案，与动态稀疏注意力形成对比。"
-    },
-    {
-     "text": "嘉宾杨松琳是MIT CSAIL博士生，研究硬件高效的序列建模。"
-    },
-    {
-     "text": "节目形式为嘉宾主讲论文，主持人作为观众提问互动。"
-    },
-    {
-     "text": "目标是为非技术听众解读前沿AI研究，体验技术之美。"
-    },
-    {
-     "text": "长思维链推理开销大，需改进注意力机制。"
-    },
-    {
-     "text": "Kimi 和 DeepSeek 均采用动态稀疏注意力。"
-    },
-    {
-     "text": "动态稀疏性由 Query 决定，非预先设定。"
     }
    ]
   }
@@ -1614,5 +1611,7 @@
    "speaker": "主讲"
   }
  ],
- "cover": "/covers/pod-2026-10-18-94-zhu-pian-jiang-jie-deepseek-kimi.jpg"
+ "cover": "/covers/pod-2026-10-18-94-zhu-pian-jiang-jie-deepseek-kimi.jpg",
+ "_eid": "ep_1792259831443",
+ "_template_v2": true
 }
