@@ -55,6 +55,22 @@ npm run preview
 
 页面不会展示 Whisper、声纹分离、diarization、字幕误差或勘误表。这些句子请不要写进数据；入库脚本也会丢掉它们。
 
+## 每天自动追加（daily-sync）
+
+每日资讯工作流（`~/Downloads/grok/daily/YYYY-MM-DD/`，或任何 `DAILY_ROOT`）跑完一天后：
+
+```bash
+npm run sync            # 把还没同步过的日子写进 data/，封面写进 public/covers/，重建 issues.json
+npm run sync:dry        # 只看会写什么
+npm run sync:deploy     # 同步 → build → commit → push origin/main（CI → Vercel）
+```
+
+脚本幂等：新闻按 `sha1(date|title|url)[:12]` 识别，已存在的只补 `cover`；播客按 `<kicker_date>-<slug>` 识别，
+已索引的保留手工元数据。新闻封面用 16:9 原图（`covers/news-NN.jpg`），缩到长边 1200px 存为
+`public/covers/<id>.jpg`，列表里是标题右侧的小缩略图，看板里是格子上方的通栏图；没有封面文件的条目和以前一样。
+术语表和说话人标签在入库时处理（去“（推断）”、丢“（提及）”、“；”→“ · ”），页面不出现任何转写说明。
+同步过的日子记在 `.sync/state.json`。栏目（`shows.json`）按节目名匹配，匹配不到会新建。
+
 ## 从种子档案整库重建
 
 飞书导出和播客底稿打成一个包之后：

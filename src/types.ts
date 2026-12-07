@@ -6,6 +6,8 @@ export type NewsItem = {
   summary: string;
   source: string;
   url: string;
+  /** 16:9 OG / editorial cover, served from /covers/<id>.jpg (optional) */
+  cover?: string;
 };
 
 export type InsightItem = {

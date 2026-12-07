@@ -997,3 +997,27 @@ p { text-wrap: pretty; }
   .board details { border-bottom: 0; }
   .board summary { pointer-events: none; }
 }
+
+/* ---- News covers: 16:9 editorial photos, optional per item ---------------- */
+/* List / compact: a small thumbnail sits in the right column next to the headline,
+   meta and summary; the entry keeps its bibliographic hairline-rule look. */
+.entry.has-cover { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: start; }
+.entry.has-cover > * { grid-column: 1; min-width: 0; }
+.entry.has-cover > .cover {
+  grid-column: 2; grid-row: 1 / span 3;
+  display: block; width: 112px; aspect-ratio: 16 / 9; overflow: hidden;
+  border-radius: 3px; border: 1px solid var(--rule); background: var(--paper2);
+}
+.entry.has-cover:has(.sum) > .cover { width: 148px; }
+.entry .cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
+.entry .cover:hover img { transform: scale(1.03); }
+@media (max-width: 480px) {
+  .entry.has-cover { column-gap: 12px; }
+  .entry.has-cover > .cover { width: 96px; }
+  .entry.has-cover:has(.sum) > .cover { width: 120px; }
+}
+/* Board (desktop 4-column grid): the cover opens the cell at full width. */
+@media (min-width: 1024px) {
+  .entry.board-cell { display: block; }
+  .entry.board-cell > .cover { width: 100%; margin: 0 0 10px; border-radius: 4px; }
+}

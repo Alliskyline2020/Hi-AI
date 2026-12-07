@@ -149,7 +149,7 @@ export function IssueBody({
         {groups.map((group) => (
           <details key={group.id} id={`v-${group.id}`} open>
             <summary>{group.label}<span>{group.items.length}</span></summary>
-            {group.items.map((item) => <NewsLine key={item.id} item={item} density="compact" />)}
+            {group.items.map((item) => <NewsLine key={item.id} item={item} density="compact" board />)}
           </details>
         ))}
       </div>
@@ -168,19 +168,32 @@ export function IssueBody({
   );
 }
 
-function NewsLine({ item, density }: { item: NewsItem; density: "compact" | "full" }) {
+function NewsLine({ item, density, board = false }: { item: NewsItem; density: "compact" | "full"; board?: boolean }) {
   const { copy } = useI18n();
   const source = displaySource(item.source);
-  return (
-    <article className="entry tight">
-      <h3 className={hasCjk(item.title) ? undefined : "latin"}>
-        {item.url ? <a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a> : item.title}
-      </h3>
+  const title = item.url
+    ? <a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a>
+    : item.title;
+  const cover = item.cover ? (
+    <a className="cover" href={item.url || item.cover} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
+      <img src={item.cover} alt="" width={1200} height={675} loading="lazy" decoding="async" />
+    </a>
+  ) : null;
+  // Board: cover above the headline (grid cell). List: small thumbnail beside the headline.
+  const body = (
+    <>
+      <h3 className={hasCjk(item.title) ? undefined : "latin"}>{title}</h3>
       <p className="meta">
         <span>{verticalLabel(copy, item.category)}</span>
         {source ? <span className="dot">{source}</span> : null}
       </p>
       {density === "full" ? <p className="sum">{item.summary.trim() || copy.noSummary}</p> : null}
+    </>
+  );
+  return (
+    <article className={item.cover ? `entry tight has-cover${board ? " board-cell" : ""}` : "entry tight"}>
+      {cover}
+      {body}
     </article>
   );
 }
