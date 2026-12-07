@@ -486,6 +486,17 @@ function buildEpisode(pod, day, glossary, shows, report) {
     return null;
   }
 
+  // episode art -> public/covers/pod-<slug>.jpg (template v2 shows it above the title)
+  let cover;
+  if (!DRY) {
+    const coverSrc = [pod.cover && path.join(day.dayDir, "covers", path.basename(String(pod.cover))),
+                      ...["pod-1", "pod-2", "pod-3", "pod-4"].map((n) => path.join(day.dayDir, "covers", `${n}.jpg`))].find((f) => f && existsSync(f));
+    if (coverSrc) {
+      const dest = path.join(coversDir, `pod-${slug}.jpg`);
+      if (existsSync(dest) || resizeJpeg(coverSrc, dest, 1200, 80)) cover = `/covers/pod-${slug}.jpg`;
+    }
+  }
+
   let showRecord = show;
   if (!showRecord) {
     showRecord = {
@@ -522,6 +533,7 @@ function buildEpisode(pod, day, glossary, shows, report) {
     shelf: showRecord.shelf,
     showRaw: applyGlossary(scrub(pod.show), glossary),
     ...(youtube ? { youtubeUrl: youtube } : {}),
+    ...(cover ? { cover } : {}),
     html: existsSync(out) ? path.relative(DAILY_ROOT, out) : "",
     sections,
     transcript,

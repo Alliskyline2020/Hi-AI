@@ -64,6 +64,8 @@ export type EpisodeIndex = {
   series?: string;
   shelf?: string;
   showRaw?: string;
+  /** episode art, served from /covers/pod-<slug>.jpg (optional) */
+  cover?: string;
 };
 
 export type ShowRecord = {

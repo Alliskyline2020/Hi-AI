@@ -93,6 +93,11 @@ function Reader({ episode, backQuery }: { episode: Episode; backQuery: string })
           ) : null}
         </p>
         <header className="hero">
+          {episode.cover ? (
+            <a className="cover" href={episode.sourceUrl || episode.cover} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
+              <img src={episode.cover} alt="" width={1200} height={1200} loading="eager" decoding="async" />
+            </a>
+          ) : null}
           <p className="kicker">{showName || verticalLabel(copy, episode.category)}</p>
           <h1>{title}</h1>
           {episode.englishTitle && episode.englishTitle !== title ? <p className="subtitle">{episode.englishTitle}</p> : null}
