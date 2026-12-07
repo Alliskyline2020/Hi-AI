@@ -393,18 +393,28 @@ function categoryOf(domain) {
   return "AI 前沿";
 }
 
+const GENERIC_SHOW_WORDS = new Set(["the", "a", "an", "of", "with", "and", "show", "podcast", "podcasts", "series", "interview", "interviews", "talks", "talk", "daily", "weekly", "episode", "frontier", "method"]);
+
+function nameTokens(name) {
+  return new Set(String(name ?? "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9\u4e00-\u9fff]+/g, " ").split(/\s+/).filter((t) => t && !GENERIC_SHOW_WORDS.has(t)));
+}
+
 function findShow(shows, showName) {
   const needle = String(showName ?? "").toLowerCase();
   if (!needle) return null;
+  let tokenMatch = null;
   for (const show of shows) {
     const name = show.name.toLowerCase();
     if (needle === name || needle.includes(name) || name.includes(needle)) return show;
-    // "The a16z Show / a16z Frontier" → "The a16z Show"
-    for (const part of needle.split(/\s*[\/|×]\s*/)) {
-      if (part && (part === name || part.includes(name) || name.includes(part))) return show;
+    // "The a16z Show / a16z Frontier" → "The a16z Show"; "The Method (The a16z Podcast)" → a16z
+    for (const part of needle.split(/[\/|×()（）]+/)) {
+      const p = part.trim();
+      if (p.length >= 3 && (p === name || p.includes(name) || name.includes(p))) return show;
     }
+    const shared = [...nameTokens(show.name)].filter((t) => nameTokens(showName).has(t));
+    if (shared.length && !tokenMatch) tokenMatch = show;
   }
-  return null;
+  return tokenMatch;
 }
 
 function buildEpisode(pod, day, glossary, shows, report) {
@@ -635,7 +645,14 @@ function main() {
       return 0;
     }
     if (run(["commit", "-m", `daily: sync ${dates}`]).status !== 0) return 1;
-    if (run(["push", "origin", "main"]).status !== 0) return 1;
+    // HTTP/1.1 + big post buffer: pushes with a dozen covers were failing with
+    // "HTTP 400 / curl 56" over HTTP/2. Retry up to 3 times.
+    let pushed = false;
+    for (let i = 0; i < 3 && !pushed; i++) {
+      pushed = run(["-c", "http.version=HTTP/1.1", "-c", "http.postBuffer=524288000", "push", "origin", "main"]).status === 0;
+      if (!pushed) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5000);
+    }
+    if (!pushed) return 1;
     log("pushed to origin/main — CI builds and Vercel deploys");
   }
   return 0;
