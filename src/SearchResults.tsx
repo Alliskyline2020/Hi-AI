@@ -34,7 +34,7 @@ export function SearchResults({ query }: { query: string }) {
   const empty = result.showHits.length + result.episodeHits.length + result.newsHits.length + result.issueHits.length === 0;
 
   return (
-    <div className="journal">
+    <div className="journal search">
       <h1>{lang === "en" ? `“${needle}”` : `「${needle}」`}</h1>
       <p className="count-line">{copy.searchCount(result.showHits.length, result.episodeHits.length, result.newsHits.length, result.issueHits.length)}</p>
       {empty ? <p className="notice">{copy.searchEmpty}</p> : null}

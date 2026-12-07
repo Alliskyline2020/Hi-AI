@@ -29,6 +29,16 @@ export function NewsPage() {
   }
 
   const latest = catalog.status === "ready" ? catalog.issues[0] : undefined;
+  const topicToolbar = (
+    <div className="index" role="toolbar" aria-label={copy.colTopic}>
+      <button type="button" aria-pressed={!focus} onClick={() => choose("k", "")}>{copy.allTopics}</button>
+      {copy.verticals.map((vertical) => (
+        <button key={vertical.id} type="button" aria-pressed={focus === vertical.id} onClick={() => choose("k", vertical.id)}>
+          {vertical.label}
+        </button>
+      ))}
+    </div>
+  );
 
   return (
     <div className={view === "board" ? "journal wide" : "journal"}>
@@ -38,17 +48,15 @@ export function NewsPage() {
         <button type="button" aria-pressed={view === "archive"} onClick={() => choose("view", "")}>{copy.viewArchive}</button>
         <button type="button" aria-pressed={view === "board"} onClick={() => choose("view", "board")}>{copy.viewBoard}</button>
       </div>
-      <div className="index" role="toolbar" aria-label={copy.colTopic}>
-        <button type="button" aria-pressed={!focus} onClick={() => choose("k", "")}>{copy.allTopics}</button>
-        {copy.verticals.map((vertical) => (
-          <button key={vertical.id} type="button" aria-pressed={focus === vertical.id} onClick={() => choose("k", vertical.id)}>
-            {vertical.label}
-          </button>
-        ))}
-      </div>
+      {view === "board" ? topicToolbar : null}
       {catalog.status !== "ready" ? <p className="notice">{copy.opening}</p> : null}
       {catalog.status === "ready" && view === "archive" ? (
-        <IssueDirectory issues={catalog.issues} news={catalog.news} focus={focus} />
+        <div className="layout">
+          <aside className="side">{topicToolbar}</aside>
+          <div className="main">
+            <IssueDirectory issues={catalog.issues} news={catalog.news} focus={focus} />
+          </div>
+        </div>
       ) : null}
       {catalog.status === "ready" && latest && view === "board" ? (
         <>

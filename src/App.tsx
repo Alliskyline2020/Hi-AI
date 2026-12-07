@@ -5,6 +5,7 @@ import { showOf } from "./catalog";
 import { loadNews, loadPodcasts, loadShows } from "./data";
 import { useI18n, verticalLabel } from "./i18n/context";
 import { useTheme } from "./theme";
+import { LogoMark } from "./LogoMark";
 import { episodeHaystack, newsHaystack } from "./i18n/overlays";
 import { useCatalog } from "./i18n/useCatalog";
 import { HomePage } from "./pages/HomePage";
@@ -72,6 +73,15 @@ function MoonIcon() {
   );
 }
 
+function SearchIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+      <circle cx="8" cy="8" r="4.6" fill="none" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M11.4 11.4 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 function Footer() {
   const { copy } = useI18n();
   return <>{copy.footer}</>;
@@ -86,12 +96,23 @@ function Shell() {
   const query = params.get("q") ?? "";
   const [draft, setDraft] = useState(query);
   const [focused, setFocused] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const paramsRef = useRef(params);
   const composingRef = useRef(false);
   const timerRef = useRef<number | null>(null);
   const onEpisode = /^\/podcasts\/(?!shows(?:\/|$))[^/]+$/.test(location.pathname);
   const onAdmin = location.pathname === "/admin";
   paramsRef.current = params;
+
+  // Mobile: the search row collapses once the query is cleared.
+  useEffect(() => {
+    if (!query) setSearchOpen(false);
+  }, [query]);
+
+  function openSearch() {
+    setSearchOpen(true);
+    window.setTimeout(() => document.getElementById("site-search")?.focus(), 0);
+  }
 
   useEffect(() => {
     if (composingRef.current || timerRef.current !== null) return;
@@ -110,7 +131,8 @@ function Shell() {
       const target = event.target as HTMLElement | null;
       if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) return;
       event.preventDefault();
-      document.getElementById("site-search")?.focus();
+      setSearchOpen(true);
+      window.setTimeout(() => document.getElementById("site-search")?.focus(), 0);
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -149,8 +171,10 @@ function Shell() {
         <div className="mast-row">
           <div className="mast-brand">
             <Link className="mast-mark" to={hrefFor("/")}>
-              {copy.brand}
+              <LogoMark size={28} />
+              <span className="mast-word">{copy.brand}</span>
             </Link>
+            <p className="mast-tag">{copy.subtitle}</p>
           </div>
           <div className="mast-tools">
             <nav className="mast-nav" aria-label={copy.navHome}>
@@ -177,15 +201,26 @@ function Shell() {
             >
               {theme === "dark" ? <SunIcon /> : <MoonIcon />}
             </button>
+            {onAdmin ? null : (
+              <button
+                type="button"
+                className="mast-search-toggle"
+                aria-label={copy.searchLabel}
+                aria-expanded={searchOpen}
+                aria-controls="site-search"
+                onClick={() => (searchOpen ? setSearchOpen(false) : openSearch())}
+              >
+                <SearchIcon />
+              </button>
+            )}
           </div>
-        </div>
-        <p className="mast-sub">{copy.subtitle}</p>
         {onAdmin ? null : <form
-          className="mast-find"
+          className={searchOpen ? "mast-find open" : "mast-find"}
           role="search"
           onSubmit={(event) => {
             event.preventDefault();
             commitQuery(draft);
+            setSearchOpen(false);
             if (onEpisode) navigate(draft ? `/?q=${encodeURIComponent(draft)}` : "/");
             document.getElementById("site-search")?.focus();
           }}
@@ -236,6 +271,7 @@ function Shell() {
           ) : null}
           {onEpisode && focused && draft.trim() ? <SearchPopover query={draft} /> : null}
         </form>}
+        </div>
       </div>
     </header>
   );

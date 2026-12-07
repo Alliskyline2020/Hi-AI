@@ -87,6 +87,7 @@ export type Copy = {
   openSource: string;
   segmentCount: (n: number) => string;
   transcript: string;
+  contents: string;
   transcriptLeadVideo: string;
   transcriptLeadAudio: string;
   allSpeakers: string;
