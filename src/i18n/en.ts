@@ -9,7 +9,7 @@ export const EN: Copy = {
   navHome: "Home",
   navNews: "Daily Briefs",
   navPodcasts: "Podcasts",
-  searchPlaceholder: "Search titles, summaries, sources, guests",
+  searchPlaceholder: "Search news & podcasts",
   searchLabel: "Search news and podcasts",
   searchClear: "Clear",
   footer: "Al's Blog · Daily Tech & Podcast Notes",

@@ -9,7 +9,7 @@ export const ZH: Copy = {
   navHome: "首页",
   navNews: "每日资讯",
   navPodcasts: "深度播客",
-  searchPlaceholder: "搜索标题、摘要、来源、嘉宾",
+  searchPlaceholder: "搜索新闻与播客",
   searchLabel: "搜索新闻和播客",
   searchClear: "清除",
   footer: "Al's Blog · 每日精读",

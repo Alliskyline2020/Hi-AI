@@ -174,6 +174,7 @@ function Shell() {
               <LogoMark size={28} />
               <span className="mast-word">{copy.brand}</span>
             </Link>
+            <p className="mast-tag">{copy.subtitle}</p>
           </div>
           <div className="mast-tools">
             <nav className="mast-nav" aria-label={copy.navHome}>
@@ -213,8 +214,6 @@ function Shell() {
               </button>
             )}
           </div>
-        </div>
-        <p className="mast-sub">{copy.subtitle}</p>
         {onAdmin ? null : <form
           className={searchOpen ? "mast-find open" : "mast-find"}
           role="search"
@@ -272,6 +271,7 @@ function Shell() {
           ) : null}
           {onEpisode && focused && draft.trim() ? <SearchPopover query={draft} /> : null}
         </form>}
+        </div>
       </div>
     </header>
   );

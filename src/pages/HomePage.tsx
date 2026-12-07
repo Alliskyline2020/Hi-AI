@@ -25,8 +25,7 @@ export function HomePage() {
 
   return (
     <div className="journal">
-      <h1>{copy.brand}</h1>
-      <p className="deck">{copy.homeDeck}</p>
+      <h1 className="deck">{copy.homeDeck}</h1>
       <div className="layout">
         <div className="main">
           {latest ? <LatestIssue issue={latest} news={catalog.news} /> : <p className="notice">{copy.empty}</p>}
