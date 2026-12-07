@@ -441,7 +441,13 @@ function buildEpisode(pod, day, glossary, shows, report) {
   const englishTitle = applyGlossary(scrub(pod.title || ""), glossary);
   const stem = path.basename(out, path.extname(out || ""));
   const asciiStem = slugify(stem);
-  const slug = /^[a-z0-9][a-z0-9-]{3,80}$/.test(asciiStem) ? `${kickerDate}-${asciiStem}` : `${kickerDate}-${hash8(`${date}|${zhTitle}`)}`;
+  // English filename -> use it; Chinese filename -> fall back to the English episode title, then a hash.
+  const titleStem = slugify(String(englishTitle).split(/[:|—–]/)[0].split(/\s+/).slice(0, 7).join(" ")).slice(0, 60).replace(/-+$/, "");
+  const slug = /^[a-z0-9][a-z0-9-]{3,80}$/.test(asciiStem)
+    ? `${kickerDate}-${asciiStem}`
+    : /^[a-z0-9][a-z0-9-]{3,80}$/.test(titleStem)
+      ? `${kickerDate}-${titleStem}`
+      : `${kickerDate}-${hash8(`${date}|${zhTitle}`)}`;
   const links = (pod.links || []).filter((ln) => Array.isArray(ln) && ln[1]);
   const sourceUrl = links[0]?.[1] || "";
   const youtube = links.map((ln) => ln[1]).find((u) => /youtube\.com|youtu\.be/i.test(u));
@@ -535,7 +541,7 @@ function buildEpisode(pod, day, glossary, shows, report) {
     sourceLabel: sourceLabel(sourceUrl),
     showId: showRecord.showId,
     showName: showRecord.name,
-    host: showRecord.host,
+    host: applyGlossary(scrub(stripTags(pod.host || "")), glossary) || showRecord.host,
     publisher: showRecord.publisher,
     shelf: showRecord.shelf,
     showRaw: applyGlossary(scrub(pod.show), glossary),
