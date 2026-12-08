@@ -1,846 +1,1232 @@
 {
- "slug": "2026-09-13-ru-he-zheng-que-de-zi-dong",
- "title": "如何（正确地）自动化 AI 评估",
- "displayTitle": "如何（正确地）自动化 AI 评估",
- "show": "AI 评估与全栈深度学习（课程精读）",
- "guest": "",
- "date": "2026-09-13",
- "category": "AI",
- "summary": "Shreya Shankar（AI Evals 课程联合创始人）在这场演讲里直接拆穿了「自动化评估」的供应商叙事：评估无法端到端自动化，因为「什么是好」存在于开发者头脑里，不在 trace 里。她的杀手论证是——如果一个工具能完全替你构建和修复产品，它也能为你的所有竞争对手做同样的事，那你的产品就没有任何差异化可言。所以 AI 在评估中的正确位置是「帮你更快表达和应用判断」，而不是替代判断。\n\n她给出评估生命周期三步（错误分析→测量→改进），并指出 AI 在错误分析阶段几乎帮不上忙（太依赖品味），但在测量和改进阶段可以大幅自动化。三个常见错误分别是：让编码 Agent 直接评估应用（会漏掉所有品味特定问题、还会虚构优先级、且无复用性）；只对数据做一次遍历（反复看已标注的 trace 才会发现新失败模式，比如她看到第三篇才发现「matters」被滥用）；对所有应用用统一准确率标准（内部工具和面向客户的应用不该同等投入）。\n\n最有冲击力的研究发现：通用编码 Agent（Claude Code、Codex）在发现失败模式上往往比专门的评估平台更详尽，因为「这些评估工具本质上就是某人的提示词」——你完全可以注入自己的领域知识来缩小差距。她演示的错误分析 skill 用 4 分 42 秒构建了一个带地图视图、进度视图和实时分类体系的标注应用，把繁琐的分类工作交给 AI，人只负责给出开放式品味反馈。",
- "sourceUrl": "",
- "sourceLabel": "",
- "showId": "ai-evals-course",
- "showName": "AI 评估与全栈深度学习（课程精读）",
- "host": "Hamel Husain & Shreya Shankar 等",
- "publisher": "Parlance Labs / FSDL",
- "shelf": "AI 访谈与研究",
- "showRaw": "AI Evals / Full Stack Deep Learning",
- "sections": [
-  {
-   "id": "summary-0",
-   "title": "核心摘要",
-   "kind": "summary",
-   "paragraphs": [
-    "Shreya Shankar（AI Evals 课程联合创始人）在这场演讲里直接拆穿了「自动化评估」的供应商叙事：评估无法端到端自动化，因为「什么是好」存在于开发者头脑里，不在 trace 里。她的杀手论证是——如果一个工具能完全替你构建和修复产品，它也能为你的所有竞争对手做同样的事，那你的产品就没有任何差异化可言。所以 AI 在评估中的正确位置是「帮你更快表达和应用判断」，而不是替代判断。",
-    "她给出评估生命周期三步（错误分析→测量→改进），并指出 AI 在错误分析阶段几乎帮不上忙（太依赖品味），但在测量和改进阶段可以大幅自动化。三个常见错误分别是：让编码 Agent 直接评估应用（会漏掉所有品味特定问题、还会虚构优先级、且无复用性）；只对数据做一次遍历（反复看已标注的 trace 才会发现新失败模式，比如她看到第三篇才发现「matters」被滥用）；对所有应用用统一准确率标准（内部工具和面向客户的应用不该同等投入）。",
-    "最有冲击力的研究发现：通用编码 Agent（Claude Code、Codex）在发现失败模式上往往比专门的评估平台更详尽，因为「这些评估工具本质上就是某人的提示词」——你完全可以注入自己的领域知识来缩小差距。她演示的错误分析 skill 用 4 分 42 秒构建了一个带地图视图、进度视图和实时分类体系的标注应用，把繁琐的分类工作交给 AI，人只负责给出开放式品味反馈。"
-   ]
-  },
-  {
-   "id": "contrarian-2",
-   "title": "非共识",
-   "kind": "contrarian",
-   "items": [
+  "slug": "2026-09-13-ru-he-zheng-que-de-zi-dong",
+  "title": "如何（正确地）自动化 AI 评估",
+  "displayTitle": "如何（正确地）自动化 AI 评估",
+  "show": "AI 评估与全栈深度学习（课程精读）",
+  "guest": "Shreya Shankar（计算机科学教授、AI Evals 课程联合主理人）",
+  "date": "2026-09-13",
+  "category": "AI 前沿",
+  "summary": "在这场由 Hamel Husain 开场引荐、计算机科学教授兼 AI Evals 课程联合主理人 Shreya Shankar 主讲的实战课中，核心议题直击当下 AI 工程界最容易踩坑的痛点：如何正确借助 AI 自动化 AI 评估（Evals）。根据 LangChain 年度报告，输出质量是 Agent 走向生产的最大拦路虎，虽然 LangChain、Braintrust、Arize 等厂商纷纷主打“把 Trace 丢给 LLM 就能自动找错并修复”的端到端愿景，但 Shreya 从认识论层面一针见血地指出：Eval 永远不可能完全自动化——“对你的产品而言什么是好”只存在于开发者脑海的品味与判断里，并不存在于日志数据中；如果外部工具真能全自动修好你的产品，它也能同等修好所有竞品，你的产品护城河也就荡然无存。\n\n围绕“错误分析（Error Analysis）→ 量化测量（Measure）→ 迭代改进（Improve）”的三步评估生命周期，Shreya 明确了人机协同的清晰分工：越往后（量化与提示词优化）AI 越能大展身手，而最考验隐性品味的早期错误分析绝不能外包给 AI。她拆解了工程团队最常见的三大误区：第一，把 S3 日志直接扔给 Claude Code 笼统求评估（漏掉核心品味、伪造优先级、中间产物无法复用）；第二，只单次通读数据而不循环回看；第三，对所有 AI 应用套用一刀切的准确率标准。并以自研 AI 写作助手反“AI 废话（AI Slop）”为案例，现场演示了她开源的 Error Analysis Skill：让 Agent 在 4 分 42 秒内完成数据探索、特征聚类采样、视觉编码与三视图 Review App 搭建，由人类就地划词批注，AI 在后台实时监控、自动归纳 Taxonomy 并反向回扫历史样本，兼顾广度与深度。\n\n在实战复盘与收尾部分，Shreya 与 Hamel 进一步分享了极具冲击力的一线发现：团队正在真实数据上系统基准测试各类商业自动评估平台，却意外发现像 Claude Code 和 Codex 这样的通用编程 Agent 在挖掘失败模式上往往比专用发现平台更全面、更深入——因为商业工具归根结底也只是别人写的一套 Prompt 与轻量脚手架，而工程师用通用 Agent 结合自身领域知识和定制化数据反而能彻底抹平差距。全片最终落回一条黄金准则：用数据触发你脑中隐秘的品味，亲手外化判断标准，再让 AI 成为高速放大这份判断力的杠杆。",
+  "sourceUrl": "",
+  "sourceLabel": "",
+  "showId": "ai-evals-course",
+  "showName": "AI 评估与全栈深度学习（课程精读）",
+  "host": "Hamel Husain",
+  "publisher": "Parlance Labs / FSDL",
+  "shelf": "AI 访谈与研究",
+  "showRaw": "AI Evals / Full Stack Deep Learning",
+  "sections": [
     {
-     "text": "如果一个工具能完全替你构建和修复产品，它也能为你的所有竞争对手做同样的事——那你的产品就没有任何能区别于其他产品的东西了。你的判断力是你产品唯一的差异化因素。",
-     "detail": "常见看法：主流做法是如果一个工具能完全替你构建和修复产品，它也能为你的所有竞争对手做同样的事——的自然延续"
+      "id": "summary-0",
+      "title": "核心摘要",
+      "kind": "summary",
+      "paragraphs": [
+        "在这场由 Hamel Husain 开场引荐、计算机科学教授兼 AI Evals 课程联合主理人 Shreya Shankar 主讲的实战课中，核心议题直击当下 AI 工程界最容易踩坑的痛点：如何正确借助 AI 自动化 AI 评估（Evals）。根据 LangChain 年度报告，输出质量是 Agent 走向生产的最大拦路虎，虽然 LangChain、Braintrust、Arize 等厂商纷纷主打“把 Trace 丢给 LLM 就能自动找错并修复”的端到端愿景，但 Shreya 从认识论层面一针见血地指出：Eval 永远不可能完全自动化——“对你的产品而言什么是好”只存在于开发者脑海的品味与判断里，并不存在于日志数据中；如果外部工具真能全自动修好你的产品，它也能同等修好所有竞品，你的产品护城河也就荡然无存。",
+        "围绕“错误分析（Error Analysis）→ 量化测量（Measure）→ 迭代改进（Improve）”的三步评估生命周期，Shreya 明确了人机协同的清晰分工：越往后（量化与提示词优化）AI 越能大展身手，而最考验隐性品味的早期错误分析绝不能外包给 AI。她拆解了工程团队最常见的三大误区：第一，把 S3 日志直接扔给 Claude Code 笼统求评估（漏掉核心品味、伪造优先级、中间产物无法复用）；第二，只单次通读数据而不循环回看；第三，对所有 AI 应用套用一刀切的准确率标准。并以自研 AI 写作助手反“AI 废话（AI Slop）”为案例，现场演示了她开源的 Error Analysis Skill：让 Agent 在 4 分 42 秒内完成数据探索、特征聚类采样、视觉编码与三视图 Review App 搭建，由人类就地划词批注，AI 在后台实时监控、自动归纳 Taxonomy 并反向回扫历史样本，兼顾广度与深度。",
+        "在实战复盘与收尾部分，Shreya 与 Hamel 进一步分享了极具冲击力的一线发现：团队正在真实数据上系统基准测试各类商业自动评估平台，却意外发现像 Claude Code 和 Codex 这样的通用编程 Agent 在挖掘失败模式上往往比专用发现平台更全面、更深入——因为商业工具归根结底也只是别人写的一套 Prompt 与轻量脚手架，而工程师用通用 Agent 结合自身领域知识和定制化数据反而能彻底抹平差距。全片最终落回一条黄金准则：用数据触发你脑中隐秘的品味，亲手外化判断标准，再让 AI 成为高速放大这份判断力的杠杆。"
+      ]
     },
     {
-     "text": "通用编码 Agent（Claude Code、Codex）在发现失败模式上往往比专门的评估平台更详尽、更擅长——这个发现让 Shreya 自己都很惊讶。原因：那些评估工具本质上就是某人的提示词，你完全可以注入自己的领域知识来缩小差距。",
-     "detail": "常见看法：主流做法是在发现失败模式上往往比专门的评估平台更详尽、更擅长——这个发现让 Shrey的自然延续"
+      "id": "contrarian-1",
+      "title": "非共识",
+      "kind": "contrarian",
+      "items": [
+        {
+          "text": "AI 评估在认识论上就不可能完全自动化——“什么是好”活在开发者脑海里，根本不在日志 Trace 中。",
+          "detail": "常见看法：只要把海量线上 Agent 日志接入 LLM 驱动的自动评估平台，大模型就能自己看懂应用哪里坏了并端到端自动修好。Shreya 指出，类似“AI 写作废话感（AI Slop）”这类关键质量标准属于“看到才知道（know-it-when-I-see-it）”的隐性品味，日志本身不包含你的价值判断，因此 AI 绝不可能脱离人类完成全自动发现。",
+          "timestamp": 105,
+          "timestampLabel": "1:45"
+        },
+        {
+          "text": "如果一个自动评估工具真能端到端帮你构建并修好产品，你的产品也就彻底失去了护城河。",
+          "detail": "常见看法：工程团队梦寐以求能买到开箱即用、全自动诊断并优化产品的“银弹”工具，以此省去枯燥的人工看数据环节。Shreya 点破背后的商业悖论：凡是通用工具能自动替你修好的问题，它同样能替所有竞争对手修好；真正构成产品差异化的唯一要素，正是你脑中独一无二的品味与判断力。",
+          "timestamp": 116,
+          "timestampLabel": "1:56"
+        },
+        {
+          "text": "把 Trace 文件直接丢给 Claude Code 让它“评估我的应用”，是效率最低、误导性最强的伪自动化。",
+          "detail": "常见看法：既然编程 Agent 这么强，直接把 S3 桶或输出文件指给它，让它读完数据总结问题清单就能省事。Shreya 展示真实翻车案例指出三大硬伤：遗漏所有品味类核心缺陷；编造模糊且偏离真实优先级的“头号问题”（如笼统说“声音重复”）；每次跑新数据都要从头重读，中间定义的失败模式毫无沉淀与复用。",
+          "timestamp": 363,
+          "timestampLabel": "6:03"
+        },
+        {
+          "text": "千万别让 AI 替你发明新的失败模式分类（Taxonomy），人类必须垄断分类权，只让 AI 做同类的规模化检索。",
+          "detail": "常见看法：为了省力，很多人喜欢让 LLM 主动提出全新的错误类型供自己审核，以为这样能拓宽盲区。Shreya 亲身踩坑后彻底禁用了该功能：审核并反复验证“AI 的品味”体验极差，一半认同、一半不认同；远不如由人类先明确定性“我不喜欢什么”，再让 AI 把这套人类标准批量放大回扫全量数据。",
+          "timestamp": 1312,
+          "timestampLabel": "21:52"
+        },
+        {
+          "text": "在挖掘失败模式这件事上，通用编程 Agent（Claude Code / Codex）往往比商业专用自动 Eval 平台更彻底。",
+          "detail": "常见看法：花钱采购 LangChain、Braintrust、Arize 等垂直厂商的专用自动评估与发现平台，效果肯定强过自己拿通用编程 Agent 凑合。Shreya 与 Hamel 透露了最新真实数据基准测试的意外结果：商业自动评估工具本质上也是“别人的 Prompt 加一点脚手架”，拿通用编程 Agent 注入自身领域知识并适配自有数据，不仅能抹平差距，往往发现得更全面。",
+          "timestamp": 1487,
+          "timestampLabel": "24:47"
+        },
+        {
+          "text": "只通读一遍数据绝对挖不透错误模式，必须用“外环+内环”多轮回看已经标注过的旧样本。",
+          "detail": "常见看法：标注数据是流水线体力活，每条 Trace 仔细审过一遍打完标签就可以永久归档，回头重看是浪费时间。Shreya 基于研究与亲历证明，只有当你脑海里装入足够多样本并产生交叉联想时，新的失败模式（如反复刺眼的 AI 惯用词）才会突然涌现，这时回看第一批旧数据竟会发现大量当初漏掉的同类错误。",
+          "timestamp": 1171,
+          "timestampLabel": "19:31"
+        },
+        {
+          "text": "给 Trace 做聚类采样时，硬编码 Embedding + K-means 往往效果不佳，应把特征选择权交给 Agent 动态推理。",
+          "detail": "常见看法：处理大批日志或长文本输出做代表性采样时，标准机器学习套路是先跑向量 Embedding 再做 K-means 聚类。Shreya 最初也在 Skill 里这么写，后来发现向量表示往往抓不住评估真正关心的差异维度（尤其当你审的是最终文章而非过程 Trace 时），改让 Agent 自主推理数据特征并选聚类方法更灵活有效。",
+          "timestamp": 780,
+          "timestampLabel": "13:00"
+        },
+        {
+          "text": "不要给公司里所有 AI 应用设定统一的准确率门槛，内部提效工具过度投入 Eval 反而是资源错配。",
+          "detail": "常见看法：为了追求工程严谨，团队常试图制定全公司统一的 AI 质量红线，给每个内部和外部 AI 功能铺设同样重型的评估体系。Shreya 指出，像总结 Slack 聊天记录或内部数据这类内部工具并不需要极高准确率，不值得重仓做 Eval；高门槛投入必须聚焦在直接面向客户的线上产品，并从“最坏情况”倒推护栏。",
+          "timestamp": 1370,
+          "timestampLabel": "22:50"
+        },
+        {
+          "text": "AI 帮你现场生成的评估 Review UI 不需要精美完美，哪怕配色撞车也能大幅放大人工看数据的效率。",
+          "detail": "常见看法：要做人机协同标注工具，要么花几周让前端工程师开发精美稳定的内部平台，要么嫌弃 AI 生成的粗糙页面没法用。Shreya 现场演示用 Agent 仅花 4 分 42 秒拼出的简陋页面（甚至把两个图例都标成了橙色），强调这类一次性审查工具只需帮人通过视觉编码和三视图快速看透数据即可，不必以商业产品标准苛求 UI。",
+          "timestamp": 877,
+          "timestampLabel": "14:37"
+        },
+        {
+          "text": "人类无法靠“20 个问题”凭空向 AI 讲清自己的品味，看真实数据才是触发并外化隐性判断的最佳开关。",
+          "detail": "常见看法：写第一版 System Prompt 时，开发者总觉得只要在动手前把需求想清楚、或者让 AI 多问自己几个问题，就能把偏好提前写进提示词。Shreya 坦言自己在开发写作助手 V1 时完全意识不到讨厌句内冒号或对比句式，直到直面真实输出才瞬间被触发；目前尚无任何纯问答能替代亲眼看数据。",
+          "timestamp": 1609,
+          "timestampLabel": "26:49"
+        }
+      ]
     },
     {
-     "text": "让编码 Agent 直接读 trace 评估应用，会漏掉所有「品味特定」的问题——任何存在于你脑海中但未在 trace 或提示词里外部化的东西，Agent 永远找不到。而且它常常找不到最高优先级问题，甚至会捏造一个「最高优先级」。",
-     "detail": "常见看法：主流做法是让编码 Agent 直接读 trace 评估应用，会漏掉所有「品味特定」的问的自然延续"
+      "id": "quotes-2",
+      "title": "金句",
+      "kind": "quotes",
+      "items": [
+        {
+          "text": "你无法完全自动化 AI 评估的原因是认识论层面的：对你的产品而言什么是“好”，活在你的脑海里，而不是日志 Trace 里。",
+          "detail": "从认识论根本破除端到端自动评估工具的神话，阐明人类隐性品味不可替代。 —— Shreya Shankar",
+          "timestamp": 105,
+          "timestampLabel": "1:45"
+        },
+        {
+          "text": "如果一个工具真能全自动帮你做好并修好产品，它就能替所有竞争对手做到同样的事——你的判断力是产品唯一的差异化壁垒。",
+          "detail": "揭示全自动 Eval 的商业悖论，点明开发者品味的核心商业价值。 —— Shreya Shankar",
+          "timestamp": 116,
+          "timestampLabel": "1:56"
+        },
+        {
+          "text": "我们应该把 AI 评估工具看作一种杠杆：帮开发者把藏在脑海里的判断力更快地表达出来，并规模化应用到产品生命周期中。",
+          "detail": "重新定义 AI 在评估工作流中的正确角色定位。 —— Shreya Shankar",
+          "timestamp": 135,
+          "timestampLabel": "2:15"
+        },
+        {
+          "text": "在 AI 评估里同样存在帕累托法则：数据中 80% 的质量问题，往往是由 20% 的高频失败模式造成的。",
+          "detail": "解释为什么必须在错误分析之后紧跟量化测量步骤，按发生频率排优先级。 —— Shreya Shankar",
+          "timestamp": 290,
+          "timestampLabel": "4:50"
+        },
+        {
+          "text": "我极不喜欢去审核和验证“AI 的品味”；由我先说出我的判断，再让 Agent 把我的标准规模化套用到海量 Trace 上，体验要好得多。",
+          "detail": "解释为何严禁 AI 擅自新增错误分类，只让它执行同类例证检索。 —— Shreya Shankar",
+          "timestamp": 1322,
+          "timestampLabel": "22:02"
+        },
+        {
+          "text": "当你脑海里装入的 Trace 越多，不同样本之间的交叉碰撞才会火花四溅，激发出你之前根本没意识到的新失败模式。",
+          "detail": "阐明为何绝对不能只看一遍数据，而必须循环回看已标注样本。 —— Shreya Shankar",
+          "timestamp": 1191,
+          "timestampLabel": "19:51"
+        },
+        {
+          "text": "我只要把开放式的直觉吐槽随手丢出来，而归类、建 Taxonomy、追踪进度这些枯燥琐碎的活，全部交给后台监控的 AI Agent 去干。",
+          "detail": "概括人机协同交互式错误分析的最佳分工状态。 —— Shreya Shankar",
+          "timestamp": 1066,
+          "timestampLabel": "17:46"
+        },
+        {
+          "text": "哪怕用的是当下最顶尖的 Agent，它也不会永远听话完美，你在实战中依然需要不断哄着它、敲打它按规范干活。",
+          "detail": "现场直播演示发现 Agent 漏调监控工具后的真实吐槽与经验之谈。 —— Shreya Shankar",
+          "timestamp": 1037,
+          "timestampLabel": "17:17"
+        },
+        {
+          "text": "很多商业自动评估工具之所以没法比 Codex 或 Claude Code 带来多大提升，是因为剥开外壳，它们归根结底也只是“别人的 Prompt”。",
+          "detail": "揭示商业自动 Eval 平台在真实基准测试中难敌通用编程 Agent 的底层原因。 —— Hamel Husain",
+          "timestamp": 1517,
+          "timestampLabel": "25:17"
+        },
+        {
+          "text": "不要试图给所有 AI 应用划定一刀切的准确率红线；先代入用户视角推演“可能发生的最坏情况”，再倒推你需要什么评估和护栏。",
+          "detail": "给出按业务风险分级设计 Eval 体系与安全护栏的实操方法。 —— Shreya Shankar",
+          "timestamp": 1570,
+          "timestampLabel": "26:10"
+        },
+        {
+          "text": "目前还没有任何靠 AI 玩“20 个问题”就能逼出你脑中隐性品味的方法，亲眼看数据永远是触发并外化判断力的最佳途径。",
+          "detail": "全片收尾升华，重申人在评估闭环中不可消除的核心地位。 —— Shreya Shankar",
+          "timestamp": 1619,
+          "timestampLabel": "26:59"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "title": "暴论",
+      "kind": "hotTakes",
+      "items": [
+        {
+          "text": "鼓吹“端到端全自动 Eval”的厂商愿景虽美，但在认识论上根本是个伪命题。",
+          "detail": "日志里只记录了模型说了什么，根本不包含你对产品调性的隐性期待；把核心判断外包给厂商黑盒工具，既抓不到真正要命的品味缺陷，还会彻底抹平产品的差异化优势。",
+          "timestamp": 96,
+          "timestampLabel": "1:36"
+        },
+        {
+          "text": "商业自动评估平台剥开外壳，本质不过是“别人写的一段 Prompt”。",
+          "detail": "Hamel Husain 与 Shreya 在真实数据基准测试中发现，专用自动 Eval 平台相比 Claude Code/Codex 并没有显著增益，自己用通用编程 Agent 注入业务领域知识反而更彻底。",
+          "timestamp": 1517,
+          "timestampLabel": "25:17"
+        },
+        {
+          "text": "互联网上超过一半的文章如今读起来都充满明显的 AI 废话味（AI Slop）。",
+          "detail": "引用 Graphite 统计数据点出当前生成式内容泛滥的严峻现状，而定义和根除“废话感”恰恰没有传统机器学习里的标准标签，必须靠深度错误分析逐条捕获。",
+          "timestamp": 221,
+          "timestampLabel": "3:41"
+        },
+        {
+          "text": "把日志扔给编程 Agent 一句话求评估，它不仅找不准重点，还会自信地编造最高优先级。",
+          "detail": "真实测试中 Agent 会给出类似“声音极度重复”这种空洞笼统的头号问题，掩盖真正致命的幻觉或怪异措辞，而且每次重跑都零复用、纯烧 Token。",
+          "timestamp": 420,
+          "timestampLabel": "7:00"
+        },
+        {
+          "text": "让 AI 自己总结新错误分类纯属自找麻烦，人类根本不想花精力去审“AI 的品味”。",
+          "detail": "Shreya 曾尝试让 Agent 自动扩充失败模式 Taxonomy，结果陷入无休止地对 AI 建议点头或否决的疲惫循环；正确做法是严格锁死分类权在人类手里。",
+          "timestamp": 1322,
+          "timestampLabel": "22:02"
+        },
+        {
+          "text": "市面上根本不存在任何一个自动评估工具，能以高精确度找出你所有的失败模式。",
+          "detail": "即便是最强的通用编程 Agent 在回扫历史样本时也无法做到 100% 穷尽漏网之鱼，所有自动化手段都只能作为加速人类审查的辅助，绝不能当全权质检员。",
+          "timestamp": 1507,
+          "timestampLabel": "25:07"
+        },
+        {
+          "text": "如今哪怕是最顶级的 AI Agent，做前端 UI 生成也还有很长的路要走。",
+          "detail": "演示中 Agent 莫名其妙堆砌大量无用标签胶囊（pills/chips），甚至在聚类地图里把两种不同状态都涂成橙色，工程团队要学会容忍粗糙工具、别把时间浪费在修内部页面的颜值上。",
+          "timestamp": 877,
+          "timestampLabel": "14:37"
+        },
+        {
+          "text": "对内部 Slack 摘要工具投入重型 Eval 体系，纯粹是拿大炮打蚊子。",
+          "detail": "盲目追求全公司统一的准确率门槛只会拖垮迭代节奏；低风险内部工具够用即可，把宝贵的人工审查与严格护栏留给面向外部客户的生死线场景。",
+          "timestamp": 1391,
+          "timestampLabel": "23:11"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "title": "实战故事",
+      "kind": "stories",
+      "items": [
+        {
+          "text": "把 S3 日志直接丢给 Claude Code 评估的真实翻车截图",
+          "detail": "很多人喜欢直接打开 Claude Code 丢一句“这是我 S3 桶里的全部 Trace，帮我评估下应用”。Shreya 展示了未经 PS 的真实运行截图：Agent 煞有介事地读完数据并思考 5 分钟后，给出了看似合理的清单，并把“极度重复的语调（extremely repetitive voice）”定为头号缺陷。但这个结论不仅空洞模糊，还完全漏掉了业务方真正介意的怪异短语或事实幻觉，且下批新日志进来时一切又要从零重算。\n启示：绝不要用“一句话外包”的方式偷懒做评估，必须把错误定义与中间产出持久化沉淀到代码或记忆文件中。",
+          "timestamp": 363,
+          "timestampLabel": "6:03"
+        },
+        {
+          "text": "4 分 42 秒现场跑出三视图审查 App：开源 Skill 实战拆解",
+          "detail": "针对研究组自研 AI 写作助手生成的 33 篇博客文章，Shreya 现场未做任何预录，直接调用自己开源的 Error Analysis Skill。Agent 先运行 Shell 命令探查 JSON 结构，自主推理特征聚出 6 个簇并抽取 21 篇代表样本，随后编写本地服务器与单页 HTML 应用，全程仅耗时 4 分 42 秒，即交付出包含单条审查视图（Trace Viewer）、聚类地图视图（Map View）与失败模式树状进度视图（Progress View）的定制化人机协同工作台。\n启示：与其苦等几周让前端从零开发标注后台，不如用可复用的 Agent Skill 在 5 分钟内针对当前数据集动态生成专属审查界面。",
+          "timestamp": 708,
+          "timestampLabel": "11:48"
+        },
+        {
+          "text": "直播现场的“不完美”插曲：撞色图例与偷懒的监控 Agent",
+          "detail": "现场跑出来的审查界面并不完美：聚类图里 Agent 居然把两种不同含义的状态都标成了橙色；更尴尬的是，当 Shreya 就地划词提交批注后，本该在后台通过 Monitor 工具实时响应并更新分类树的 Agent 居然毫无动静。Shreya 当场敲打 Agent“为什么没按 Skill 要求用 Monitor 工具”，提醒后监控事件立刻被触发，3 条批注瞬间被归纳为“非正式残缺句与冒号插入”和“对比句式”两大类别并同步进进度视图。\n启示：把顶尖 Agent 接入真实工作流时，要预期它会偶发偷懒或犯傻，通过持久化本地文件、及时追问纠偏，依然能换来极高的综合提效。",
+          "timestamp": 927,
+          "timestampLabel": "15:27"
+        },
+        {
+          "text": "开发写作助手 V1 时的认知盲区：直到看数据才发现自己讨厌冒号",
+          "detail": "Shreya 坦言，在动手写第一版 AI 写作助手时，她压根没意识到要把“不要在句子里滥用冒号”“每个句子必须是完整句”“禁用‘它不是 X，而是 Y’的对比套话”写进 System Prompt——当时她潜意识里觉得“AI 应该天生就知道怎么写好文章”。直到打开审查界面逐行划词吐槽公寓盆栽文章里的别扭表达，这些隐匿在潜意识里的写作品味才被瞬间激活并具象化。\n启示：好的提示词和评估标准从来不是靠上线前拍脑袋写出来的，而是对着真实模型输出一行行“被恶心到”之后逼出来的。",
+          "timestamp": 976,
+          "timestampLabel": "16:16"
+        },
+        {
+          "text": "审到第三篇文章才惊觉“matters”滥用症：回看旧样本的连锁发现",
+          "detail": "在逐篇人工审查 AI 生成的博客时，Shreya 前两篇都没察觉异样，直到读到第三篇才突然刺眼地发现文章里高频冒出“matters”这个词（such a matters、it matters in hindsight）。她立刻回头翻看前两篇已经标完的文章，果然每篇都藏着同样的 AI 腔调——“一旦我告诉你这个词，你以后刷 X 就再也无法视而不见”。随后她让 Agent 拿刚标出的残缺句与对比句式反向重扫所有已标和未标样本，通过 Agent Suggestions 标签页一键采纳了大量漏网之鱼。\n启示：错误分析不是一次性单向流水线，必须多轮循环回看旧样本，并让 Agent 拿人类的新标准做全量回溯查漏。",
+          "timestamp": 1209,
+          "timestampLabel": "20:09"
+        },
+        {
+          "text": "主动砍掉 Embedding + K-means 硬编码：把聚类决策权还给 Agent",
+          "detail": "在开发第一版 Error Analysis Skill 时，Shreya 按照经典数据科学习惯，明确写死让 AI 先对所有 Trace 做向量 Embedding，再用 K-means 聚类抽样。但在把 Skill 复用到数据科学 Agent 轨迹分析与 AI 写作文章评估后，她发现向量嵌入往往并不是最能体现业务差异的特征表示。于是她果断把指令改成高度开放的“自己去发现数据中有用的区分特征并决定最佳聚类方式”，让具备推理能力的 Agent 因地制宜。\n启示：编写 Agent Skill 时切忌用过时的机器学习定式过度框死实现细节，应保留适度开放空间让模型随数据结构动态推理，并在每次使用后把体验反馈回写进 Skill 持续迭代。",
+          "timestamp": 780,
+          "timestampLabel": "13:00"
+        },
+        {
+          "text": "真实数据横评商业自动 Eval 平台：通用编程 Agent 意外胜出",
+          "detail": "为了摸清市面上自动评估工具的真实成色，Hamel Husain 与 Antariksha Dasgupta 牵头对多家主流商业自动 Eval 发现平台展开真实数据基准测试。原本以为专精垂直工具会占尽优势，结果却让 Shreya 大感意外：Claude Code、Codex 这类通用编程 Agent 找出的失败模式往往比专用商业平台更全面、更深入。Hamel 点破真相：商业工具背后不过是厂商写死的通用 Prompt，而开发者用通用编程 Agent 结合自有代码库与业务经验完全能后来居上。\n启示：在重金采购重型第三方自动评估平台前，先用通用编程 Agent 搭配自研 Skill 在自家真实日志上跑一轮，往往成本更低、洞察更准。",
+          "timestamp": 1477,
+          "timestampLabel": "24:37"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "title": "经验法则",
+      "kind": "heuristics",
+      "items": [
+        {
+          "text": "三步评估闭环法则：严格遵循“错误分析 → 量化测量 → 迭代改进”迭代螺旋",
+          "detail": "不要跳过分析直接盲改 Prompt。先人机协同从真实输出中挖出具体失败模式，再统计各类错误的出现频次（抓出导致 80% 问题的 20% 头号元凶），最后按优先级改 Prompt、换模型或微调，并随产品演进持续循环。",
+          "timestamp": 164,
+          "timestampLabel": "2:44"
+        },
+        {
+          "text": "自动化梯度分配法则：前期靠人定品味，后期靠 AI 提效率",
+          "detail": "错误分析（发现未知缺陷）高度依赖主观品味，AI 只能做辅助工具；一旦错误定义清晰，进入中期的量化打分（Measure）和后期的提示词爬坡优化（Improve），就可以大幅提高 AI 自动化占比。",
+          "timestamp": 320,
+          "timestampLabel": "5:20"
+        },
+        {
+          "text": "中间产物持久化法则：把所有失败模式与标注沉淀进文件与代码",
+          "detail": "杜绝在一次性对话框里做完分析就丢弃的做法。把每一条人工批注、失败模式定义和分类体系都持久化落盘保存，确保新批次 Trace 进来时可以不断复用、累积学习，而不是每次从头烧算力重来。",
+          "timestamp": 467,
+          "timestampLabel": "7:47"
+        },
+        {
+          "text": "定制三视图审查法则：用“单条视图 + 聚类地图 + 进度树图”对抗看数据疲劳",
+          "detail": "人工硬啃原始 JSON 日志极易疲惫。让 Agent 先做特征聚类采样，再用不同颜色做视觉编码，搭建包含 Trace Viewer、Map View 和 Progress View 的三视图界面，并支持划词就地批注（in situ），将审查阻力降到最低。",
+          "timestamp": 580,
+          "timestampLabel": "9:40"
+        },
+        {
+          "text": "广度与深度双优法则：分类覆盖要全，每类都要攒够多条典型例证",
+          "detail": "在交互式错误分析过程中，借助进度树图同时盯住两个维度：广度上尽可能穷尽不同类型的失败模式，深度上为每一种失败模式收集多条代表性反例，为后续写精准裁判和量化测量打好样本底座。",
+          "timestamp": 654,
+          "timestampLabel": "10:54"
+        },
+        {
+          "text": "双环回看法则：外环多轮重访数据，内环单条深挖假设",
+          "detail": "绝不满足于“一遍过”标注。采用外环（多次回头重扫已标注样本）与内环（在单条数据内迭代验证多个缺陷假设）结合的节奏，一旦新灵感浮现，立刻让 AI 拿着新标签去反向回扫所有历史与未标数据。",
+          "timestamp": 1351,
+          "timestampLabel": "22:31"
+        },
+        {
+          "text": "分类权人类垄断法则：人定 Taxonomy，AI 只做候选召回",
+          "detail": "明确划定人机边界：只允许人类新增、修改或合并失败模式类别，禁止 Agent 擅自造新词塞进分类树；把 Agent 的检索与监控能力集中在“按人类已定义的类别，去全量数据里找漏网样本并交给人类一键采纳/拒绝”。",
+          "timestamp": 1312,
+          "timestampLabel": "21:52"
+        },
+        {
+          "text": "最坏情况倒推护栏法则：先代入用户推演灾难场景，再分级设准确率门槛",
+          "detail": "把代码库、应用描述和样本 Trace 喂给 Claude Code 或 Codex，让它代入真实用户视角推演“最糟糕可能出什么事”（如记者写作助手泄露隐私素材或篡改引用来源），据此区分内部工具与外部客户产品，反向定出必备的 Eval 与安全护栏。",
+          "timestamp": 1418,
+          "timestampLabel": "23:38"
+        },
+        {
+          "text": "Skill 活文档迭代法则：把对 AI 审查界面的每次吐槽都回写进 Skill",
+          "detail": "不要指望第一版评估 Skill 就一劳永逸。每次看到 Agent 生成多余的胶囊标签、漏掉监控调用或选错视觉编码，就把纠偏指令反哺写进 Skill 提示词，让你的专属评估助手越用越顺手。",
+          "timestamp": 830,
+          "timestampLabel": "13:50"
+        },
+        {
+          "text": "先通用后专用法则：采购昂贵自动 Eval 平台前，先用通用编程 Agent 打底",
+          "detail": "既然商业自动评估工具底层大多只是通用 Prompt 封装，团队应优先把业务领域知识注入 Claude Code/Codex 配合定制数据脚本跑通错误发现，看清真实缺口后再评估是否需要额外商业软件。",
+          "timestamp": 1528,
+          "timestampLabel": "25:28"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "title": "章节脉络",
+      "kind": "chapters",
+      "items": [
+        {
+          "text": "开场与破题：为什么全自动 Eval 在认识论上不可能",
+          "detail": "00:00:06–00:02:34 · Hamel 引出 Shreya Shankar，拆解厂商“全自动找错修复”愿景的认识论死穴，阐明开发者判断力是产品唯一差异化壁垒。",
+          "timestamp": 6,
+          "timestampLabel": "0:06"
+        },
+        {
+          "text": "三步评估生命周期与人机分工曲线",
+          "detail": "00:02:34–00:05:52 · 以反“AI Slop”的 AI 写作助手为例，讲解错误分析、量化测量（80/20 法则）与改进闭环，明确 AI 越往后越能自动化。",
+          "timestamp": 154,
+          "timestampLabel": "2:34"
+        },
+        {
+          "text": "误区一：把日志直接扔给编程 Agent 求评估的三大硬伤",
+          "detail": "00:05:52–00:08:25 · 展示 Claude Code 真实翻车截图，剖析漏掉品味缺陷、编造优先级与无法持久化复用三大痛点，引出分步人机协同方案。",
+          "timestamp": 352,
+          "timestampLabel": "5:52"
+        },
+        {
+          "text": "开源 Error Analysis Skill 的五步设计蓝图",
+          "detail": "00:08:25–00:11:13 · 拆解数据探查、视觉编码、三视图审查应用（单条/地图/进度）、聚类采样与后台实时监控（广度与深度兼顾）完整架构。",
+          "timestamp": 505,
+          "timestampLabel": "8:25"
+        },
+        {
+          "text": "现场实操 Demo：4 分 42 秒构建审查 App 与聚类反思",
+          "detail": "00:11:13–00:15:46 · 实时在 33 篇 AI 博客上跑 Skill 抽取 21 篇样本，复盘为何放弃硬编码 Embedding + K-means 聚类，并点评 AI 生成 UI 的瑕疵。",
+          "timestamp": 673,
+          "timestampLabel": "11:13"
+        },
+        {
+          "text": "就地划词批注、调教监控 Agent 与交互闭环要点",
+          "detail": "00:15:46–00:19:22 · 演示对冒号、残缺句及对比句式的就地批注，现场催促偷懒的 Agent 启动监控工具自动建 Taxonomy，总结交互与广度深度要点。",
+          "timestamp": 946,
+          "timestampLabel": "15:46"
+        },
+        {
+          "text": "误区二：只看一遍数据——从“matters”滥用症到双环回看",
+          "detail": "00:19:22–00:22:50 · 讲述看第三篇文章才惊觉 AI 惯用词并回看旧样本的经历，演示 Agent 反向回扫建议，强调人类必须垄断分类权。",
+          "timestamp": 1162,
+          "timestampLabel": "19:22"
+        },
+        {
+          "text": "误区三：一刀切的准确率门槛与“最坏情况”倒推护栏",
+          "detail": "00:22:50–00:24:26 · 区分内部工具与面向客户产品的评估投入，示范如何用 Codex/Claude Code 代入用户推演灾难场景倒推护栏。",
+          "timestamp": 1370,
+          "timestampLabel": "22:50"
+        },
+        {
+          "text": "最新评测研究剧透与全篇总结：通用 Agent 反杀商业平台",
+          "detail": "00:24:26–00:27:15 · Shreya 与 Hamel 透露商业自动 Eval 平台横评的意外结论，复盘三大避坑指南并重申亲眼看数据外化品味的核心价值。",
+          "timestamp": 1466,
+          "timestampLabel": "24:26"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "viewpoints-2",
-   "title": "核心观点",
-   "kind": "viewpoints",
-   "items": [
+  ],
+  "transcript": [
     {
-     "text": "如果一个工具能完全替你构建和修复产品，它也能为你的所有竞争对手做同样的事——那你的产品就没有任何能区别于其他产品的东西了。你的判断力是你产品唯一的差异化因素。",
-     "detail": "把「评估不能外包」从工程问题上升成商业护城河论证，一句话堵死所有「买工具就行」的幻想。",
-     "timestamp": 105
+      "speaker": "Hamel Husain",
+      "text": "engineering, and we're going to kick it off with a bang. Shreya is going to go over how to use LLMs  to help you with evals and do so in the right way, cuz a lot of people are getting stuck on",
+      "timestamp": 6
     },
     {
-     "text": "通用编码 Agent（Claude Code、Codex）在发现失败模式上往往比专门的评估平台更详尽、更擅长——这个发现让 Shreya 自己都很惊讶。原因：那些评估工具本质上就是某人的提示词，你完全可以注入自己的领域知识来缩小差距。",
-     "detail": "直接动摇了「专用 eval 平台值得付费」的采购逻辑，是给团队省钱/自建的最强论据。",
-     "timestamp": 1483
+      "speaker": "Shreya Shankar",
+      "text": "this exact topic. Thanks, Hamel. Really excited to kick off the series. So, I'm Shreya Shankar. I am  a computer science professor, and I also co-teach, co-created the AI Evals course with Hamel.",
+      "timestamp": 16
     },
     {
-     "text": "让编码 Agent 直接读 trace 评估应用，会漏掉所有「品味特定」的问题——任何存在于你脑海中但未在 trace 或提示词里外部化的东西，Agent 永远找不到。而且它常常找不到最高优先级问题，甚至会捏造一个「最高优先级」。",
-     "detail": "点破了「打开 Claude Code 让它评估」这个最流行工作流的根本缺陷，且给出了机制解释（未外化的隐性标准）。",
-     "timestamp": 397
+      "speaker": "Shreya Shankar",
+      "text": "And today, I'm going to talk about how to automate some of the tricky parts of evals effectively.  It's not automating AI evals with AI is not very easy, but I mean, it's not stopping many vendors",
+      "timestamp": 26
     },
     {
-     "text": "Shreya 审到第三篇文章时才发现「matters」这个词被过度使用——而且回头看，前两篇里也全是它。她说：一旦我告诉你这个 matters 的事，你就再也无法忽视它了。",
-     "detail": "用一个具体到能立刻复现的案例，证明「只遍历一次数据」为什么必然漏掉失败模式。",
-     "timestamp": 1209
+      "speaker": "Shreya Shankar",
+      "text": "from trying to sell you automated eval tools. Goal of this talk is not to tear down any particular  vendor. In fact, I won't really get into specific vendors in this talk. The goal of this talk is to",
+      "timestamp": 36
     },
     {
-     "text": "她的错误分析 skill 用 4 分 42 秒就构建出一个带地图视图、进度视图和实时分类体系的标注应用，从 33 篇 AI 生成文章中聚类采样出 21 个供人工审核。",
-     "detail": "给出了「AI 辅助评估」到底能有多快的硬数字，把抽象方法论变成可感知的效率基准。",
-     "timestamp": 720
+      "speaker": "Shreya Shankar",
+      "text": "convince you that you can't just farm out evals to your AI coding agent, but you can still use AI to  help you. The goal is to inspire more thoughtful uses of AI when evaluating AI. So, what are evals?",
+      "timestamp": 46
     },
     {
-     "text": "评估生命周期里，AI 在错误分析阶段几乎帮不上忙（太依赖品味），但越往后（测量、爬山式提示词优化）AI 能自动化的越多。所以正确姿势是拆分工作流，而不是端到端自动化。",
-     "detail": "给出了「AI 在 eval 里到底该放哪」的分段判断，是可直接用于排期和分工的框架。",
-     "timestamp": 320
+      "speaker": "Shreya Shankar",
+      "text": "Evals are, in the abstract, systematic ways to measure the quality of your application.  And building AI products requires evals because the quality of AI outputs has to be good. In fact,",
+      "timestamp": 56
     },
     {
-     "text": "不要对所有 AI 应用用统一的准确率标准。内部工具（比如总结 Slack 线程）不需要完美准确，不必过度投入评估；但任何面向客户的东西必须有更高的准确率门槛。",
-     "detail": "反对「评估投入应一视同仁」的默认做法，直接改变团队在 eval 上分配人力的方式。",
-     "timestamp": 1375
+      "speaker": "Shreya Shankar",
+      "text": "according to one of LangChain's recent annual reports, output quality is the biggest  barrier to productionizing agents. And according to lots of Reddit posts out there, figuring out",
+      "timestamp": 67
     },
     {
-     "text": "我不知道有什么方法能让 AI 以「20 个问题」的风格来探究你，从而很好地外化品味。所以，评估中总会有一些人为因素。",
-     "detail": "承认了自动化评估的天花板，也点出了「外化品味」这个尚未被解决的真问题——对做 eval 工具的人是机会。",
-     "timestamp": 1609
+      "speaker": "Shreya Shankar",
+      "text": "how to evaluate models is actually super hard. It's quite natural that vendors want to automate  evals for you. So, LangChain, Braintrust, and Arize all have automated evals tools, and their",
+      "timestamp": 77
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "vision is to basically do evals end-to-end, it seems. So, point their tool, which is powered by  an LLM, at your agent traces, and then the tool will tell you where your application is broken",
+      "timestamp": 87
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "and fix it for you. So, this is a very ambitious vision, and I would love for it to be true. And  while these tools can find some errors, they're not a cure-all. And I found that you can't really",
+      "timestamp": 96
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "fully automate evals. And the reason for this is epistemic. What good means for your product is  living in your head. It's not in the traces. And if you think about it, if a tool could fully build",
+      "timestamp": 105
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "and fix your product for you, it could do the same for everyone else, all of your competitors,  and there would be nothing left to set your product apart from others. So, in other words,",
+      "timestamp": 116
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "your judgment is the only differentiating factor of your product. So, this begs the question of  what can AI do for evals if it can't automate evals end to end? AI tooling, we should think",
+      "timestamp": 125
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "about it as trying to help us developers express and apply our judgment that lives inside our head,  apply that judgment faster to the product life cycle process. So, today we're going to go over",
+      "timestamp": 135
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "how to use AI effectively for evals. I'll first talk about the evals framework we teach in our  course, this life cycle of evals, and then some common mistakes that we've seen folks making when",
+      "timestamp": 145
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "using AI to automate evals and how to avoid making these mistakes. And I'll go through some demos  as well with my own work on how I use AI to do evals. So, let's start with a framework. Many",
+      "timestamp": 154
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "of you might already know this, but we teach this three-step life cycle for evals, error analysis,  measure, and then improve. So, the error analysis part is about how to take all of the traces or",
+      "timestamp": 164
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "take the behavior that your agent is exhibiting in traces, and figure out what are the failure  modes in there. Then, the second measurement step is how to measure the prevalence of each failure",
+      "timestamp": 174
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "mode. So, if the failure mode is more prevalent, you want to prioritize fixing that. And then, the  third step is, okay, actually going deep into the product and improving it. So, fixing your product",
+      "timestamp": 183
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "so it doesn't make those mistakes. And this is an iterative life cycle as your product evolves. So,  you don't just do all of these three things and then stop. So, I'll illustrate some of these eval",
+      "timestamp": 192
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "steps with a tool that we're actually building in my research, an AI writing assistant. So, imagine  we're building an AI writing assistant, and form factor of it is not super necessary right now,",
+      "timestamp": 201
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "but the idea is that the AI can help users write reports or essays or articles that they need  to do. And our users don't want to use the AI writing and see that it's sloppy. And actually,",
+      "timestamp": 211
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "AI slop is a real problem today. So, some recent statistics from Graphite show that over half of  articles on the internet today sound noticeably AI generated. So, we want our assistant to not",
+      "timestamp": 221
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "generate the slop, which is a very vague thing and very hard to do. So, how might we think about  evals for such an app? First step would be to analyze AI writing for signs of mistakes or",
+      "timestamp": 231
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "signs of bad quality. And analyze is actually the hardest step we found in this whole evals  life cycle because there's no perfect definition of a mistake here. So, for example, in writing,",
+      "timestamp": 241
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "I can't perfectly define what slop is. There is this know-it-when-I-see-it flavor to the problem  and it makes it harder than found in traditional machine learning in supervised machine learning",
+      "timestamp": 251
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "where we had labels for all of our data and we could simply define the failure as the prediction  of the model doesn't equal the label. So, in this case, we're in a lot of discovery involved. Now,",
+      "timestamp": 260
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "maybe after error analysis, we have found a bunch of different failure modes. The second step is  measuring how prevalent these failure modes are. So, maybe we have all these failure modes of AI",
+      "timestamp": 270
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "has overused a lot of the emojis or it's creating these overusing some slogans or phrases like it's  not X, it's just Y. I'm sure you guys have heard of this. What we found in evals is a lot is there's",
+      "timestamp": 279
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "this Pareto principle here. So, 80% of issues in the data are often caused by 20% of failure modes.  So, we really want to find those most common failure modes and prioritize fixing those. Then,",
+      "timestamp": 290
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "once we've measured how prevalent the failure modes are, then we can go and improve our AI  writing assistant. And there are lots of different ways we can improve it for fixing a failure mode.",
+      "timestamp": 302
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "For example, we could add an instruction to the prompt, we could switch models, we could fine-tune  models. I won't get into all of those details. But hopefully, this gives you a sense for what",
+      "timestamp": 311
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "the evals life cycle is in the whole process of building a product. And in terms of how we might  use AI effectively here, we found that AI is not very good at automating the early parts, the error",
+      "timestamp": 320
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "analysis parts. These are very taste-specific. But the more we go in the life cycle,  AI can automate and do much more of that for us. So, some of this measurement step and of the hill",
+      "timestamp": 332
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "climbing and improving the prompts or doing prompt optimization, AI can be really helpful  at that. So, this is gives you a sense for how to think about where AI sits into your life cycle of",
+      "timestamp": 342
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "doing evals. So, now let's talk about some of the common mistakes people make and good ways that we  can actually use or infuse AI into our workflows. Let's start with mistake one, which is opening up",
+      "timestamp": 352
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "a coding agent and simply asking AI to evaluate the application for me. And often I'll see prompts  or people will tell me things like they just opened up Claude Code and then they said, \"Check",
+      "timestamp": 363
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "out my traces. Can you evaluate the app? Here is a pointer to Here's the S3 bucket or here's  the file of all of the outputs. Go evaluate.\" And if you look at the reading traces, the agent will",
+      "timestamp": 373
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "do something reasonable. The agent will say, \"Okay, let me read the data. Let me understand  what we're working with.\" I promise that this is a real screenshot. I didn't just doctor it. And",
+      "timestamp": 383
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "then 5 minutes later after thinking, AI will come up with something. Here's what Claude said after  reading all the traces. It found some problems. They look fine at a glance. I'm sure many of these",
+      "timestamp": 392
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "are issues we want to fix. But the real issues here are one, agents can discover some issues,  but they will miss all of the taste specific issues. So, going back to what I said earlier,",
+      "timestamp": 401
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "anything that lives in your head that's not externalized in the traces or in the prompt,  you're never going to find it. The agent is never going to find it in the error analysis. The second",
+      "timestamp": 411
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "point is that agents typically don't find the highest priority issues and they'll even fabricate  what they think is the highest priority. Like in this screenshot here, extremely repetitive voice,",
+      "timestamp": 420
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "the biggest issue. The first of all, extremely repetitive is pretty vague. But then second,  it might not be the highest priority issue to fix. There might be other really weird phrases that the",
+      "timestamp": 430
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "AI says or hallucinations that the AI makes. Who knows, right? That might actually be more high  priority for you to fix. So, you can't just rely on what the agent said. And then the third thing,",
+      "timestamp": 439
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "and this is more of an efficiency and a cost standpoint, is that there's no reuse in this  workflow. So, when you ask AI to find issues in your data, you're asking it to reread the data,",
+      "timestamp": 447
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "come up with new failure modes, do the life cycle from scratch. And if you want to do it  again on a new batch of traces or more traces, there's nothing that's being shared across these",
+      "timestamp": 458
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "different runs, which is a very suboptimal from an efficiency as well as accuracy in learning  standpoint. What we really want in our workflow is to persist intermediates of the life cycle. So,",
+      "timestamp": 467
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "once we come up with good failure modes and definitions of that, we want to be able to persist  them somewhere in the memory or persist them in code somewhere. We want constant visibility and",
+      "timestamp": 477
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "updates into the process. So, that aside, can we ask AI to help us do evals better? One thing I  found that's helpful for me is just to stick to my workflow and ask AI to help in very specific",
+      "timestamp": 486
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "parts of the workflow. So, instead of trying to automate end-to-end, maybe AI could help us in  the error analysis part. It could help us design human-in-the-loop interfaces or dashboards, for",
+      "timestamp": 497
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "example. I won't get into the AI for measure and improve today. But, part of this talk I'll share  is the skill that I've developed to help me do AI-assisted error analysis. So, I'll walk through",
+      "timestamp": 505
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "it at a high level and then demonstrate it to you in action. So, first, the skill instructs the AI  agent to look and try to understand the data. So, that might be load a sample of the data, which is",
+      "timestamp": 515
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "in some JSON file, and then try to come up with different fields or structure or content that's  repetitive or shared across these traces. Then, the second thing the AI is instructed to do in",
+      "timestamp": 526
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "this skill is to take this understanding of data and design a visual encoding. So, think of that as  a way to represent all of this data in a UI for human to review. So, this is things like if you",
+      "timestamp": 537
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "find things that vary within a trace, maybe assign different colors to those things that vary. So,  a very a simple example of this is the role, if it's an assistant or system or user that sent the",
+      "timestamp": 549
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "message, maybe you can highlight those different dimensions with different colors. So, things like  this where using visual encoding to help the human really understand the data better. It's not really",
+      "timestamp": 560
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "necessary that you know exactly what this means. It's just a common thing in design that people do  to help design good UIs. And the AI is instructed to do this in the skill. Then the meat uh",
+      "timestamp": 571
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "of the building part is to design a review app to help the human or help myself go through these  traces using this visual encoding. So there are three views that the AI agent is instructed to",
+      "timestamp": 580
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "make. But this is a trace viewer, so one-by-one trace viewer. The second one is a map view, so  you can see a map of all of the traces that need annotation. And then the third is a progress view,",
+      "timestamp": 591
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "so the more that I have labeled or more progress that I've made more failure modes that I've found.  tree map of all of the failures in that progress view. And the fourth part of this workflow is to",
+      "timestamp": 601
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "figure out what samples or what traces to show in the UI. So the agent is instructed in this  skill to cluster to sample representative traces from each cluster. So as a human I don't have to",
+      "timestamp": 610
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "review every single once. Then the last part is really the human-in-the-loop workflow that goes  on with this review app. So the agent has built the app and then now the human-in-the-loop is to",
+      "timestamp": 622
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "have a human review traces that were selected by the agent, of course. And as the human provides  input or labels or annotations in the UI, the agent is instructed to always be monitoring,",
+      "timestamp": 633
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "so you can see the AI agent box in that step five here. Always be monitoring, always try  to build a taxonomy of failure mode, and then we instruct the agent to go for breadth and depth,",
+      "timestamp": 644
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "which I'll explain a little bit more. So the idea is go for breadth, try to help the user cover all  of the failure mode possible, and then depth, which is for every single failure mode for them",
+      "timestamp": 654
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "to go in and find many examples of that failure. I know this is a lot of it as a high level,  and now let me get into actually showing you a demo. Okay, so to recap, what I'm trying to do",
+      "timestamp": 663
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "is show you my error analysis skill in action. And here are some traces for my writing assistant. So  what you These are not actually traces, these are just the actual essays that are finally generated",
+      "timestamp": 673
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "by the LLM. There's a lot going on here, so I don't expect you to be able to read it,  actually. Just know that there's a bunch of different essays that are AI-generated and we",
+      "timestamp": 685
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "want to analyze them for smells of bad AI writing. So, I'll invoke my skill to help me construct this  review interface. It'll to help me to do analysis on the AI articles. And hopefully, as the custom",
+      "timestamp": 693
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "review interface is being created, you'll see what the AI is doing. So, I'll start by reading  the data set to understand the structure and the content and the step one that I mentioned. Okay,",
+      "timestamp": 708
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "so it's running some shell commands, so you'll see that it's slow cuz it's actually trying to  look at the data here. It'll look at the structure of the data. Great. So, there's 33 AI-generated",
+      "timestamp": 717
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "blog articles. It's not very many, but you could imagine that you have a lot more. So, now it's  going to cluster and select some samples and then build the review interface app. So, what I will",
+      "timestamp": 726
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "say here it's useful to talk about why we want to do some clustering and sampling. You can try to  review every single AI-generated essay or trace. I found that I get very tired very fast, so it's",
+      "timestamp": 736
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "helpful to get a smarter sample. Unfortunately, sampling with the LLM is really hard in this  skill, the LLM is instructed to find features that could explain how these articles or these traces",
+      "timestamp": 745
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "vary, but of course, it's it's very much a guess. So, it's useful to look at samples, but you can't  assume that the clustering or that the sample selection is perfect. Okay, so it's preparing",
+      "timestamp": 757
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "some data. I guess this is all the sampling stuff. Yeah, so it's collected 21 samples for  the human to review. Human means me or us. I wrote a server. Now building the HTML app. This is the",
+      "timestamp": 769
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "main interface. It looks large, so I'll write it in one go. So, in the first version of the skill,  I actually instructed the AI to embed the traces and then cluster the embeddings with K-means. And",
+      "timestamp": 780
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "then I realized that it's not always the best idea to use embeddings. Embeddings may not be  the best representation of the trace, or sometimes we might not even be analyzing the traces itself,",
+      "timestamp": 792
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "like in this case, we're just analyzing the final essay. So, the skill is actually very open and  it just says find features that are useful in the data, and then cluster.\" It doesn't specify how to",
+      "timestamp": 800
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "do clustering, and the hope is that the AI agent is smart enough to think about what the data is,  and reason about what's the best clustering to do there. So, I have done used this skill for",
+      "timestamp": 809
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "error analysis for like data agent traces, think like data science, data that are helping with data  science, and I've used it for this AI assisted writing. And I don't have a very satisfying",
+      "timestamp": 820
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "answer other than sometimes I'm just very much iterating on the skill. So, whenever I see the  UI that's created by the agent, sometimes I have feedback for how to make it better,",
+      "timestamp": 830
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "and then I try to encode that back into the skill. So, it's definitely very much a work in progress,  and I don't know of anyone who has a great error discovery skill. So, if you have any pointers to",
+      "timestamp": 839
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "those, please send them to me. So, the skill comes from the human. This can be actual user queries.  This could also be synthetic queries. It really is dependent on what you have your building. All",
+      "timestamp": 849
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "right. So, we're now having promising experiences. Oh, lovely. Okay, so the app has shown up. So,  hopefully you got a sense for how long it also took. It took, I don't know, a few 5 minutes,",
+      "timestamp": 858
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "I would say, to come cooked for 4 minutes and 42 seconds to build this. So, it's actually pretty  fast in the grand scheme of things. I promise I didn't pre-prepare anything for you. So, now",
+      "timestamp": 868
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "let's make this smaller, so that way we can see this UI that it generated. So, right off the bat,  when I feel like UI generation with these agents, even though we're using some of the best agents, I",
+      "timestamp": 877
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "feel like we have a long ways to go for UI. Don't judge this as like the UI needs to be perfect.  It's simply something rough for us to be able to look at data better. I often find it see like it",
+      "timestamp": 888
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "generates a bunch of these labels. I don't know why. Sometimes I get frustrated, and I tell it  that my agent, \"Please don't generate all of these pills or these chips. It's really not necessary.\"",
+      "timestamp": 899
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "But anyway, let's go actually into the error analysis. So, I always like to start out with this  map view. Now, again, someone said I would have done t-SNE instead of PCA, UMAP instead of PCA. I've",
+      "timestamp": 908
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "totally used whatever clustering technique that you wanted. This the AI agent wanted to use this  method, But, the idea here is that there are six different clusters and then some of these orange",
+      "timestamp": 917
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "ones are annotated and some of them are Annotated means select or annotation. Maybe not. I don't  know why orange is said twice. So, again AI makes mistakes when generating this. So, there shouldn't",
+      "timestamp": 927
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "be the same color being used twice. That's a little bit insane. But, anyways, you can kind  of kind of get a sense for what these clusters are. So, maybe there's different topics here that",
+      "timestamp": 938
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "the AI tried to do and so forth. But, anyway, so next thing we do is go back to the reviewing. So,  there's 21 samples that are selected in this. And then I just actually just go through and like",
+      "timestamp": 946
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "actually start trying to think about, okay, how is What are the errors? What are the mistakes in  this essay? So, this is about container gardening for apartment dwellers. And the agent actually,",
+      "timestamp": 955
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "when generating this article, also had access to the internet and could search for things. So, I'm  going to just go through it. I'm not going into it too fast. But, I'm I've done some error analysis",
+      "timestamp": 966
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "on writing before, so I already have an idea of what are AI writing mistakes. One thing is I don't  like having colons in each sentence. Or I don't really like having colons. And I'll just send",
+      "timestamp": 976
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "that. And so, you'll notice here that the way that I give feedback in this app is in situ. That is,  I highlight the text and right so the text, I give feedback so that I can externalize it immediately.",
+      "timestamp": 987
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "So, that's going on. I keep can keep going. I want all my sentences to be complete sentences. I want  sentences sentences to be complete sentences. I'm going to give it one more thing. So,",
+      "timestamp": 997
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "I also good UI principles show progress as it's going. So, maybe I'll go to the next one here.  And one thing that you should have seen, but for some reason we're not seeing, is that the AI agent",
+      "timestamp": 1006
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "is instructed to monitor all the feedback that the human is giving. So, I don't know why it's  not doing that. It's supposed to use the monitor tool. So, why aren't you using the monitor tool",
+      "timestamp": 1017
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "like I instructed in the skill? So, the skill is open source cuz all the annotations get saved to  a file if somebody asked a question. So, yes, all the annotations get saved. I'm using one of the",
+      "timestamp": 1028
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "state-of-the-art agents. It's not always perfect. You do need to coax and cajole as we go on. I know  all of the bad things that you see in this app are probably they're not hard-coded in the skill. I",
+      "timestamp": 1037
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "don't like the smell of writing, which is it's not just X, it's Y. I don't like the Y framing  and phrasing. Great. All right, so that annotation went through. The monitor event was triggered.",
+      "timestamp": 1046
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "Three annotations just came in, actually just one. Yeah, so let me read them and start categorizing  it. So, you can see the AI agent in the background is simply trying to build the taxonomy of all of",
+      "timestamp": 1058
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "these open-ended outputs. So, at a meta level, what's happening to the human, I'm just getting  my open-ended feedback. I'm not thinking too much. And then all of the tedious stuff around",
+      "timestamp": 1066
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "maybe taxonomizing it, categorizing it, and so forth, visualizing progress, all of that  let's delegate to the AI agent. Yeah, so taxonomy plus you can see it in the progress view now. So,",
+      "timestamp": 1075
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "if I go to progress view, I'll see that there are two different failure modes. One is informal  fragments and colon interjections. Another one is the contrasted framing. We don't like that. And we",
+      "timestamp": 1086
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "could keep going even. So, you know what the great day was is whenever I built the first version of  the app, I had no idea that these preferences should have been encoded in the system prompt.",
+      "timestamp": 1096
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "I thought the AI should simply know. But through doing this error analysis, I'm understanding that  these are issues and then we can think about in the improved step of the life cycle going back",
+      "timestamp": 1105
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "and editing the system prompt. All right, so I'll do one more and then let's go back to the slides.  This was the bulk of the demo that by the way that I wanted to show you. I just really wanted you to",
+      "timestamp": 1114
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "get a sense of what was happening. So, what are some takeaways from that experience? I know it was  a little bit chaotic, but I love doing live demos. Anyways, point number one is to really build this",
+      "timestamp": 1123
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "interactive experience where you annotate data. So, it's not just ask your AI assistant to build  your application and then you sit and you annotate things in the application. You want to really have",
+      "timestamp": 1132
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "this iterative feedback loop where the AI agent is really reacting and responding to you in real  time. And you can do that with the skill. The second point is trying to optimize for both",
+      "timestamp": 1142
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "breadth and depth, which I didn't have a chance to annotate many examples, but as you're annotating,  think about covering adding as many failure modes as possible in that progress view is very helpful",
+      "timestamp": 1151
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "for that. And then as well as for every failure mode trying to have multiple examples of that  failure mode. All right. So, the next mistake I want to talk about is not iterating over data. So,",
+      "timestamp": 1162
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "many people look at a trace only once when annotating or look at an output only once  when annotating. And this is not ideal because research like my research as well has found that",
+      "timestamp": 1171
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "when you go back and you look at traces again, you've already analyzed, you actually end up find  new failure modes. So, concretely, why is this the case? When you've seen more traces,",
+      "timestamp": 1181
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "you have more traces living in your head, then you can actually do better analysis. When you  different combinations of traces in your head actually spark failure modes that you discover.",
+      "timestamp": 1191
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "So, let me actually show you an example of how that materialized for me in this AI writing. But  one thing I noticed when I was reviewing essays one by one is that I found new trigger phrases",
+      "timestamp": 1199
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "for me that I hadn't seen before. So, I already reviewed two. One trigger phrase that I found when  reviewing the third one is this overuse of the word matters. So, every article for some reason",
+      "timestamp": 1209
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "has the word matters in it, including the ones that I already reviewed. So, here, such a matters.  Up, this just see matters. Once I tell you this matters thing, you're never going to unsee it.",
+      "timestamp": 1220
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "When you see the article on X, you're going to be like, up, this break matters. First one, matters.  Up, it matters in the hindsight. So, anyways, I didn't like this phrasing of it matters,",
+      "timestamp": 1229
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "but this was something I only actually found very deep into my error analysis process when I'd seen  the word matters many times. So, that's kind of goes to show that you really do want to be going",
+      "timestamp": 1238
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "back and looking at things that you've already annotated for new emergence of new failure modes.  And one thing I like to do is in this skill, I like to tell my AI agent to look at my annotations",
+      "timestamp": 1247
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "and then go back and look at previous traces I've annotated to find instances of those failures. So,  this is exactly what happened here. The agent suggested new instances of failure modes of traces",
+      "timestamp": 1257
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "I'd I've reviewed. So, remember on one trace I said I don't like sentence fragments. The agent  went and looked at other traces for examples of sentence fragments, traces that are also reviewed,",
+      "timestamp": 1267
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "and then I can accept or reject them. So, here I want to accept that. Here's another contrastive  framing that I missed. Let's accept that. And maybe there's also more. Then my progress view",
+      "timestamp": 1277
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "I usually have an agent suggestions tab, which looks at again the things that I've already  flagged and then can suggest to me. Yeah, so these are all informal fragments. Typically I've always",
+      "timestamp": 1285
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "found that I just select all and accept these as examples of failures. But then I also note that  the agent is not always exhaustive at coming up with these if they're able to flag instances of",
+      "timestamp": 1294
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "the failures, but can't flag all of them. Just something to note. Again, it's for accelerating  really your own review. So, one thing that's interesting here is I don't tell the agent to",
+      "timestamp": 1304
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "find me entirely new examples of failure modes. It's not changing the taxonomy. It's not adding to  the taxonomy. That's really left to me. I've asked in previous iterations of the skill for the agent",
+      "timestamp": 1312
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "to suggest new types of failure modes, but I've always found that some of them I agree, some of  them I disagree, and I don't love the experience of just trying to validate the agent's taste. It's",
+      "timestamp": 1322
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "much easier for me to say what I think and then have the agent scale that out to the applying that  to many traces. Great, so what did we learn from this mistake number two, which is don't try to",
+      "timestamp": 1331
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "one-shot discovering all the failures, just only look at your data once. You want to loop over your  traces multiple times. So, one way to think about this is an outer loop and inner loop framing. So,",
+      "timestamp": 1340
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "you have an outer loop of iterating over the data, and you have an inner loop of kind of hypothesis  iterating through different failure modes within a specific data point itself. And then there's other",
+      "timestamp": 1351
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "thing that I mentioned is asking your AI agent to take every new annotation you give and try to  apply it to previously labeled traces as well as unlabeled traces even. All right, so those were",
+      "timestamp": 1361
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "two mistakes. This last mistake that I see some people make, this is a very short I won't spend  too much time on it, is having a uniform accuracy bar for all of your AI applications. So, all All",
+      "timestamp": 1370
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "means is sometimes people think that they should equally invest in the evals process for all of  their different AI products or AI applications in their company. That is not really ideal. How",
+      "timestamp": 1380
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "should you structure your evals? This really depends on the context of your application. So  for some internal tools like folks like myself have AI tools for summarizing Slack threads or",
+      "timestamp": 1391
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "summarizing data. These things don't need to be perfectly accurate. We don't have to spend  too much time investing in evals there. But for anything that's customer user facing, you have to",
+      "timestamp": 1400
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "spend a lot more time having a high accuracy bar there. And one way I try to think about reasoning  about what the accuracy requirements of an application are or eliciting some failure modes,",
+      "timestamp": 1408
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "hypothetical failure modes, is to reason about worst-case scenarios up front. And I actually like  to do this with an AI assistant like Claude Code or Codex. I give Codex a sample of all my traces,",
+      "timestamp": 1418
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "a description of the application, or even my code base. And then I ask it to help me reason through  if I were to put myself in the user's shoes, like what are the worst things that could possibly",
+      "timestamp": 1428
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "happen. So for the writing assistant, maybe it's like sabotaging the citation, or it could  be leaking some information that was private. Like for example, if a journalist is trying to",
+      "timestamp": 1437
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "write a story, we don't want all of the information that the journalist has collected  often to be in the output of the article. So these kinds of worst-case scenarios can help reason",
+      "timestamp": 1447
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "about what kind of evals and guardrails to really look for. So these are just three mistakes that I  had time to talk about today. Using AI to help with AI evals is a really fast-moving area. As",
+      "timestamp": 1457
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "you can see, it's not perfect. We're still working on it a lot. And we're actually in the process of  a more thorough deep dives and evaluation of the existing automated eval tools out there. We're",
+      "timestamp": 1466
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "benchmarking them on our data, on real data. So this work is actually led by Hamel and Antariksha  Dasgupta. I'm really excited for it to come out. Interestingly, we found that for general-purpose",
+      "timestamp": 1477
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "coding agents like Claude Code and Codex, what I showed you, often end up being more exhaustive and  good at finding failure modes than some of these dedicated discovery platforms. So that was very",
+      "timestamp": 1487
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "surprising to me. I guess the agents are are pretty good. And this other saying is that no,  there's no such tool or no such evals tool that can find all of your failure modes with very good",
+      "timestamp": 1498
+    },
+    {
+      "speaker": "Hamel Husain",
+      "text": "precision. So, stay tuned for this research to come out. Yeah, one thing I'll say about it is  might be surprising that these there's like automated evals tools from vendors may not give",
+      "timestamp": 1507
+    },
+    {
+      "speaker": "Hamel Husain",
+      "text": "you that much lift over Codex or Claude. And the reason that is is because at the end of the day  it's someone's prompt. And really what these like eval tools are is like someone's prompt. Maybe a",
+      "timestamp": 1517
+    },
+    {
+      "speaker": "Hamel Husain",
+      "text": "little bit of a harness, but you can likely inject your own domain expertise and prompt it yourself.  And then also you can also customize your coding agent to your data. And with that like you can",
+      "timestamp": 1528
+    },
+    {
+      "speaker": "Hamel Husain · Shreya Shankar",
+      "text": "really close the gap. That's like the kind of some intuition behind this, but we'll be  sharing a lot more details as she mentioned. All right. So, to summarize my talk today,",
+      "timestamp": 1540
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "we discussed the analyze measure improve life cycle for evals. We talked about three mistakes  that's very easy to make when using AI to automate evals. So, don't ask your AI to do evals. Split",
+      "timestamp": 1548
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "this your workflow into the steps. Engage in an interactive workflow with your AI. Second,  don't just do one pass over your traces. Loop over them to surface new failure modes. Third,",
+      "timestamp": 1560
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "don't just have a universal accuracy or uniform accuracy bar across all of your applications.  Really reason about what applications are customer facing, some worst case scenarios. Use those to",
+      "timestamp": 1570
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "work backwards into what evals and guardrails you want to have. The scale that I showed you  is open source so you could check it out. Really in flux, I always edit it keep updating it. And",
+      "timestamp": 1581
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "last but not least, I'm teaching a new version of the evals course this fall. Hamel and I are  totally revamping it, super excited for that so you can sign up. I'm also hiring undergrads,",
+      "timestamp": 1590
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "masters, PhDs for my research lab. So, if you're interested in doing research, I can be reached at  this email address. This slide really captures how I think about using AI for evals, which is",
+      "timestamp": 1599
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "figure out how to express your taste that hidden in your brain and your judgement into your product  development workflow. And this is pretty hard to do. So, I'm looking at the data as a best way to",
+      "timestamp": 1609
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "do that because it will trigger some concerns that you have about your application and then  you can externalize it to the AI. I don't know of a way for AI to probe you 20 questions style",
+      "timestamp": 1619
+    },
+    {
+      "speaker": "Shreya Shankar",
+      "text": "for how to externalize taste very good. So, there will be some human element in Evals always. Okay,  we'll figure it out later. So, thanks everyone for engaging and hope to see you next time. Thank you.",
+      "timestamp": 1629
     }
-   ]
-  },
-  {
-   "id": "quotes-3",
-   "title": "原话",
-   "kind": "quotes",
-   "items": [
-    {
-     "text": "for how to externalize taste very good. So, there&nbsp; will be some human element in Evals always. Okay,&nbsp;&nbsp; we'll figure it out later. So, thanks everyone for&nbsp; engaging and hope to see you next time. Thank you.",
-     "detail": null,
-     "timestamp": 1629
-    }
-   ]
-  },
-  {
-   "id": "takeaways-4",
-   "title": "关键收获",
-   "kind": "takeaways",
-   "items": [
-    {
-     "text": "AI 评估无法完全端到端自动化，供应商愿景过于乐观"
-    },
-    {
-     "text": "“好”的标准是主观的，存在于开发者头脑而非数据中"
-    },
-    {
-     "text": "完全自动化会让产品失去差异化，因为竞争对手也能用"
-    },
-    {
-     "text": "AI 应辅助开发者更快表达和应用判断，而非替代判断"
-    },
-    {
-     "text": "将介绍评估生命周期框架及常见错误与演示"
-    },
-    {
-     "text": "评估生命周期包括错误分析、测量和改进三个迭代步骤"
-    },
-    {
-     "text": "错误分析最难，因为失败模式如“AI 垃圾内容”难以精确定义"
-    },
-    {
-     "text": "测量失败模式普遍性，遵循帕累托原则优先修复高频问题"
-    }
-   ]
-  },
-  {
-   "id": "chapters-5",
-   "title": "章节脉络",
-   "kind": "chapters",
-   "items": [
-    {
-     "text": "开场与核心观点：AI无法端到端自动化评估",
-     "detail": "00:00:06–00:02:39",
-     "timestamp": 6
-    },
-    {
-     "text": "评估生命周期：错误分析、测量与改进",
-     "detail": "00:02:39–00:05:52",
-     "timestamp": 159
-    },
-    {
-     "text": "常见错误一：让编码代理直接评估应用",
-     "detail": "00:05:52–00:08:35",
-     "timestamp": 352
-    },
-    {
-     "text": "AI辅助错误分析技能的设计与演示",
-     "detail": "00:08:35–00:18:43",
-     "timestamp": 515
-    },
-    {
-     "text": "常见错误二：只对数据做一次遍历",
-     "detail": "00:18:43–00:22:50",
-     "timestamp": 1123
-    },
-    {
-     "text": "常见错误三：对所有应用采用统一准确率标准",
-     "detail": "00:22:50–00:24:21",
-     "timestamp": 1370
-    },
-    {
-     "text": "自动化评估工具的研究发现与总结",
-     "detail": "00:24:21–00:27:19",
-     "timestamp": 1461
-    }
-   ]
-  }
- ],
- "transcript": [
-  {
-   "text": "engineering, and we're going to kick it off with&nbsp; a bang. Shreya is going to go over how to use LLMs&nbsp;&nbsp; to help you with evals and do so in the right&nbsp; way, cuz a lot of people are getting stuck on&nbsp;&nbsp;",
-   "timestamp": 6
-  },
-  {
-   "text": "this exact topic. Thanks, Hamel. Really excited to&nbsp; kick off the series. So, I'm Shreya Shankar. I am&nbsp;&nbsp; a computer science professor, and I also co-teach,&nbsp; co-created the AI Evals course with Hamel.&nbsp;&nbsp;",
-   "timestamp": 16
-  },
-  {
-   "text": "And today, I'm going to talk about how to automate&nbsp; some of the tricky parts of evals effectively.&nbsp;&nbsp; It's not automating AI evals with AI is not very&nbsp; easy, but I mean, it's not stopping many vendors&nbsp;&nbsp;",
-   "timestamp": 26
-  },
-  {
-   "text": "from trying to sell you automated eval tools. Goal&nbsp; of this talk is not to tear down any particular&nbsp;&nbsp; vendor. In fact, I won't really get into specific&nbsp; vendors in this talk. The goal of this talk is to&nbsp;&nbsp;",
-   "timestamp": 36
-  },
-  {
-   "text": "convince you that you can't just farm out evals to&nbsp; your AI coding agent, but you can still use AI to&nbsp;&nbsp; help you. The goal is to inspire more thoughtful&nbsp; uses of AI when evaluating AI. So, what are evals?&nbsp;&nbsp;",
-   "timestamp": 46
-  },
-  {
-   "text": "Evals are, in the abstract, systematic ways&nbsp; to measure the quality of your application.&nbsp;&nbsp; And building AI products requires evals because&nbsp; the quality of AI outputs has to be good. In fact,&nbsp;&nbsp;",
-   "timestamp": 56
-  },
-  {
-   "text": "according to one of LangChain's recent&nbsp; annual reports, output quality is the biggest&nbsp;&nbsp; barrier to productionizing agents. And according&nbsp; to lots of Reddit posts out there, figuring out&nbsp;&nbsp;",
-   "timestamp": 67
-  },
-  {
-   "text": "how to evaluate models is actually super hard.&nbsp; It's quite natural that vendors want to automate&nbsp;&nbsp; evals for you. So, LangChain, Braintrust, and&nbsp; Arize all have automated evals tools, and their&nbsp;&nbsp;",
-   "timestamp": 77
-  },
-  {
-   "text": "vision is to basically do evals end-to-end, it&nbsp; seems. So, point their tool, which is powered by&nbsp;&nbsp; an LLM, at your agent traces, and then the tool&nbsp; will tell you where your application is broken&nbsp;&nbsp;",
-   "timestamp": 87
-  },
-  {
-   "text": "and fix it for you. So, this is a very ambitious&nbsp; vision, and I would love for it to be true. And&nbsp;&nbsp; while these tools can find some errors, they're&nbsp; not a cure-all. And I found that you can't really&nbsp;&nbsp;",
-   "timestamp": 96
-  },
-  {
-   "text": "fully automate evals. And the reason for this is&nbsp; epistemic. What good means for your product is&nbsp;&nbsp; living in your head. It's not in the traces. And&nbsp; if you think about it, if a tool could fully build&nbsp;&nbsp;",
-   "timestamp": 105
-  },
-  {
-   "text": "and fix your product for you, it could do the&nbsp; same for everyone else, all of your competitors,&nbsp;&nbsp; and there would be nothing left to set your&nbsp; product apart from others. So, in other words,&nbsp;&nbsp;",
-   "timestamp": 116
-  },
-  {
-   "text": "your judgment is the only differentiating factor&nbsp; of your product. So, this begs the question of&nbsp;&nbsp; what can AI do for evals if it can't automate&nbsp; evals end to end? AI tooling, we should think&nbsp;&nbsp;",
-   "timestamp": 125
-  },
-  {
-   "text": "about it as trying to help us developers express&nbsp; and apply our judgment that lives inside our head,&nbsp;&nbsp; apply that judgment faster to the product life&nbsp; cycle process. So, today we're going to go over&nbsp;&nbsp;",
-   "timestamp": 135
-  },
-  {
-   "text": "how to use AI effectively for evals. I'll first&nbsp; talk about the evals framework we teach in our&nbsp;&nbsp; course, this life cycle of evals, and then some&nbsp; common mistakes that we've seen folks making when&nbsp;&nbsp;",
-   "timestamp": 145
-  },
-  {
-   "text": "using AI to automate evals and how to avoid making&nbsp; these mistakes. And I'll go through some demos&nbsp;&nbsp; as well with my own work on how I use AI to do&nbsp; evals. So, let's start with a framework. Many&nbsp;&nbsp;",
-   "timestamp": 154
-  },
-  {
-   "text": "of you might already know this, but we teach this&nbsp; three-step life cycle for evals, error analysis,&nbsp;&nbsp; measure, and then improve. So, the error analysis&nbsp; part is about how to take all of the traces or&nbsp;&nbsp;",
-   "timestamp": 164
-  },
-  {
-   "text": "take the behavior that your agent is exhibiting&nbsp; in traces, and figure out what are the failure&nbsp;&nbsp; modes in there. Then, the second measurement step&nbsp; is how to measure the prevalence of each failure&nbsp;&nbsp;",
-   "timestamp": 174
-  },
-  {
-   "text": "mode. So, if the failure mode is more prevalent,&nbsp; you want to prioritize fixing that. And then, the&nbsp;&nbsp; third step is, okay, actually going deep into the&nbsp; product and improving it. So, fixing your product&nbsp;&nbsp;",
-   "timestamp": 183
-  },
-  {
-   "text": "so it doesn't make those mistakes. And this is an&nbsp; iterative life cycle as your product evolves. So,&nbsp;&nbsp; you don't just do all of these three things and&nbsp; then stop. So, I'll illustrate some of these eval&nbsp;&nbsp;",
-   "timestamp": 192
-  },
-  {
-   "text": "steps with a tool that we're actually building in&nbsp; my research, an AI writing assistant. So, imagine&nbsp;&nbsp; we're building an AI writing assistant, and form&nbsp; factor of it is not super necessary right now,&nbsp;&nbsp;",
-   "timestamp": 201
-  },
-  {
-   "text": "but the idea is that the AI can help users write&nbsp; reports or essays or articles that they need&nbsp;&nbsp; to do. And our users don't want to use the AI&nbsp; writing and see that it's sloppy. And actually,&nbsp;&nbsp;",
-   "timestamp": 211
-  },
-  {
-   "text": "AI slop is a real problem today. So, some recent&nbsp; statistics from Grass site show that over half of&nbsp;&nbsp; articles on the internet today sound noticeably&nbsp; AI generated. So, we want our assistant to not&nbsp;&nbsp;",
-   "timestamp": 221
-  },
-  {
-   "text": "generate the slop, which is a very vague thing&nbsp; and very hard to do. So, how might we think about&nbsp;&nbsp; evals for such an app? First step would be to&nbsp; analyze AI writing for signs of mistakes or&nbsp;&nbsp;",
-   "timestamp": 231
-  },
-  {
-   "text": "signs of bad quality. And analyze is actually&nbsp; the hardest step we found in this whole evals&nbsp;&nbsp; life cycle because there's no perfect definition&nbsp; of a mistake here. So, for example, in writing,&nbsp;&nbsp;",
-   "timestamp": 241
-  },
-  {
-   "text": "I can't perfectly define what slop is. There is&nbsp; this know-it-when-I-see-it flavor to the problem&nbsp;&nbsp; and it makes it harder than found in traditional&nbsp; machine learning in supervised machine learning&nbsp;&nbsp;",
-   "timestamp": 251
-  },
-  {
-   "text": "where we had labels for all of our data and we&nbsp; could simply define the failure as the prediction&nbsp;&nbsp; of the model doesn't equal the label. So, in this&nbsp; case, we're in a lot of discovery involved. Now,&nbsp;&nbsp;",
-   "timestamp": 260
-  },
-  {
-   "text": "maybe after error analysis, we have found a bunch&nbsp; of different failure modes. The second step is&nbsp;&nbsp; measuring how prevalent these failure modes are.&nbsp; So, maybe we have all these failure modes of AI&nbsp;&nbsp;",
-   "timestamp": 270
-  },
-  {
-   "text": "has overused a lot of the emojis or it's creating&nbsp; these overusing some slogans or phrases like it's&nbsp;&nbsp; not X, it's just Y. I'm sure you guys have heard&nbsp; of this. What we found in evals is a lot is there's&nbsp;&nbsp;",
-   "timestamp": 279
-  },
-  {
-   "text": "this Pareto principle here. So, 80% of issues in&nbsp; the data are often caused by 20% of failure modes.&nbsp;&nbsp; So, we really want to find those most common&nbsp; failure modes and prioritize fixing those. Then,&nbsp;&nbsp;",
-   "timestamp": 290
-  },
-  {
-   "text": "once we've measured how prevalent the failure&nbsp; modes are, then we can go and improve our AI&nbsp;&nbsp; writing assistant. And there are lots of different&nbsp; ways we can improve it for fixing a failure mode.&nbsp;&nbsp;",
-   "timestamp": 302
-  },
-  {
-   "text": "For example, we could add an instruction to the&nbsp; prompt, we could switch models, we could fine-tune&nbsp;&nbsp; models. I won't get into all of those details.&nbsp; But hopefully, this gives you a sense for what&nbsp;&nbsp;",
-   "timestamp": 311
-  },
-  {
-   "text": "the evals life cycle is in the whole process of&nbsp; building a product. And in terms of how we might&nbsp;&nbsp; use AI effectively here, we found that AI is not&nbsp; very good at automating the early parts, the error&nbsp;&nbsp;",
-   "timestamp": 320
-  },
-  {
-   "text": "analysis parts. These are very taste-specific.&nbsp; But the more we go in the life cycle,&nbsp;&nbsp; AI can automate and do much more of that for us.&nbsp; So, some of this measurement step and of the hill&nbsp;&nbsp;",
-   "timestamp": 332
-  },
-  {
-   "text": "climbing and improving the prompts or doing&nbsp; prompt optimization, AI can be really helpful&nbsp;&nbsp; at that. So, this is gives you a sense for how to&nbsp; think about where AI sits into your life cycle of&nbsp;&nbsp;",
-   "timestamp": 342
-  },
-  {
-   "text": "doing evals. So, now let's talk about some of the&nbsp; common mistakes people make and good ways that we&nbsp;&nbsp; can actually use or infuse AI into our workflows.&nbsp; Let's start with mistake one, which is opening up&nbsp;&nbsp;",
-   "timestamp": 352
-  },
-  {
-   "text": "a coding agent and simply asking AI to evaluate&nbsp; the application for me. And often I'll see prompts&nbsp;&nbsp; or people will tell me things like they just&nbsp; opened up Claude Code and then they said, \"Check&nbsp;&nbsp;",
-   "timestamp": 363
-  },
-  {
-   "text": "out my traces. Can you evaluate the app? Here&nbsp; is a pointer to Here's the S3 bucket or here's&nbsp;&nbsp; the file of all of the outputs. Go evaluate.\" And&nbsp; if you look at the reading traces, the agent will&nbsp;&nbsp;",
-   "timestamp": 373
-  },
-  {
-   "text": "do something reasonable. The agent will say,&nbsp; \"Okay, let me read the data. Let me understand&nbsp;&nbsp; what we're working with.\" I promise that this is&nbsp; a real screenshot. I didn't just doctor it. And&nbsp;&nbsp;",
-   "timestamp": 383
-  },
-  {
-   "text": "then 5 minutes later after thinking, AI will come&nbsp; up with something. Here's what Claude said after&nbsp;&nbsp; reading all the traces. It found some problems.&nbsp; They look fine at a glance. I'm sure many of these&nbsp;&nbsp;",
-   "timestamp": 392
-  },
-  {
-   "text": "are issues we want to fix. But the real issues&nbsp; here are one, agents can discover some issues,&nbsp;&nbsp; but they will miss all of the taste specific&nbsp; issues. So, going back to what I said earlier,&nbsp;&nbsp;",
-   "timestamp": 401
-  },
-  {
-   "text": "anything that lives in your head that's not&nbsp; externalized in the traces or in the prompt,&nbsp;&nbsp; you're never going to find it. The agent is never&nbsp; going to find it in the error analysis. The second&nbsp;&nbsp;",
-   "timestamp": 411
-  },
-  {
-   "text": "point is that agents typically don't find the&nbsp; highest priority issues and they'll even fabricate&nbsp;&nbsp; what they think is the highest priority. Like in&nbsp; this screenshot here, extremely repetitive voice,&nbsp;&nbsp;",
-   "timestamp": 420
-  },
-  {
-   "text": "the biggest issue. The first of all, extremely&nbsp; repetitive is pretty vague. But then second,&nbsp;&nbsp; it might not be the highest priority issue to fix.&nbsp; There might be other really weird phrases that the&nbsp;&nbsp;",
-   "timestamp": 430
-  },
-  {
-   "text": "AI says or hallucinations that the AI makes. Who&nbsp; knows, right? That might actually be more high&nbsp;&nbsp; priority for you to fix. So, you can't just rely&nbsp; on what the agent said. And then the third thing,&nbsp;&nbsp;",
-   "timestamp": 439
-  },
-  {
-   "text": "and this is more of an efficiency and a cost&nbsp; standpoint, is that there's no reuse in this&nbsp;&nbsp; workflow. So, when you ask AI to find issues in&nbsp; your data, you're asking it to reread the data,&nbsp;&nbsp;",
-   "timestamp": 447
-  },
-  {
-   "text": "come up with new failure modes, do the life&nbsp; cycle from scratch. And if you want to do it&nbsp;&nbsp; again on a new batch of traces or more traces,&nbsp; there's nothing that's being shared across these&nbsp;&nbsp;",
-   "timestamp": 458
-  },
-  {
-   "text": "different runs, which is a very suboptimal from&nbsp; an efficiency as well as accuracy in learning&nbsp;&nbsp; standpoint. What we really want in our workflow&nbsp; is to persist intermediates of the life cycle. So,&nbsp;&nbsp;",
-   "timestamp": 467
-  },
-  {
-   "text": "once we come up with good failure modes and&nbsp; definitions of that, we want to be able to persist&nbsp;&nbsp; them somewhere in the memory or persist them in&nbsp; code somewhere. We want constant visibility and&nbsp;&nbsp;",
-   "timestamp": 477
-  },
-  {
-   "text": "updates into the process. So, that aside, can we&nbsp; ask AI to help us do evals better? One thing I&nbsp;&nbsp; found that's helpful for me is just to stick to&nbsp; my workflow and ask AI to help in very specific&nbsp;&nbsp;",
-   "timestamp": 486
-  },
-  {
-   "text": "parts of the workflow. So, instead of trying to&nbsp; automate end-to-end, maybe AI could help us in&nbsp;&nbsp; the error analysis part. It could help us design&nbsp; human-in-the-loop interfaces or dashboards, for&nbsp;&nbsp;",
-   "timestamp": 497
-  },
-  {
-   "text": "example. I won't get into the AI for measure and&nbsp; improve today. But, part of this talk I'll share&nbsp;&nbsp; is the skill that I've developed to help me do&nbsp; AI-assisted error analysis. So, I'll walk through&nbsp;&nbsp;",
-   "timestamp": 505
-  },
-  {
-   "text": "it at a high level and then demonstrate it to you&nbsp; in action. So, first, the skill instructs the AI&nbsp;&nbsp; agent to look and try to understand the data. So,&nbsp; that might be load a sample of the data, which is&nbsp;&nbsp;",
-   "timestamp": 515
-  },
-  {
-   "text": "in some JSON file, and then try to come up with&nbsp; different fields or structure or content that's&nbsp;&nbsp; repetitive or shared across these traces. Then,&nbsp; the second thing the AI is instructed to do in&nbsp;&nbsp;",
-   "timestamp": 526
-  },
-  {
-   "text": "this skill is to take this understanding of data&nbsp; and design a visual encoding. So, think of that as&nbsp;&nbsp; a way to represent all of this data in a UI for&nbsp; human to review. So, this is things like if you&nbsp;&nbsp;",
-   "timestamp": 537
-  },
-  {
-   "text": "find things that vary within a trace, maybe assign&nbsp; different colors to those things that vary. So,&nbsp;&nbsp; a very a simple example of this is the role, if&nbsp; it's an assistant or system or user that sent the&nbsp;&nbsp;",
-   "timestamp": 549
-  },
-  {
-   "text": "message, maybe you can highlight those different&nbsp; dimensions with different colors. So, things like&nbsp;&nbsp; this where using visual encoding to help the human&nbsp; really understand the data better. It's not really&nbsp;&nbsp;",
-   "timestamp": 560
-  },
-  {
-   "text": "necessary that you know exactly what this means.&nbsp; It's just a common thing in design that people do&nbsp;&nbsp; to help design good UIs. And the AI is instructed&nbsp; to do this in the skill. Then the meat uh&nbsp;&nbsp;",
-   "timestamp": 571
-  },
-  {
-   "text": "of the building part is to design a review app&nbsp; to help the human or help myself go through these&nbsp;&nbsp; traces using this visual encoding. So there are&nbsp; three views that the AI agent is instructed to&nbsp;&nbsp;",
-   "timestamp": 580
-  },
-  {
-   "text": "make. But this is a trace viewer, so one-by-one&nbsp; trace viewer. The second one is a map view, so&nbsp;&nbsp; you can see a map of all of the traces that need&nbsp; annotation. And then the third is a progress view,&nbsp;&nbsp;",
-   "timestamp": 591
-  },
-  {
-   "text": "so the more that I have labeled or more progress&nbsp; that I've made more failure modes that I've found.&nbsp;&nbsp; tree map of all of the failures in that progress&nbsp; view. And the fourth part of this workflow is to&nbsp;&nbsp;",
-   "timestamp": 601
-  },
-  {
-   "text": "figure out what samples or what traces to show&nbsp; in the UI. So the agent is instructed in this&nbsp;&nbsp; skill to cluster to sample representative traces&nbsp; from each cluster. So as a human I don't have to&nbsp;&nbsp;",
-   "timestamp": 610
-  },
-  {
-   "text": "review every single once. Then the last part is&nbsp; really the human-in-the-loop workflow that goes&nbsp;&nbsp; on with this review app. So the agent has built&nbsp; the app and then now the human-in-the-loop is to&nbsp;&nbsp;",
-   "timestamp": 622
-  },
-  {
-   "text": "have a human review traces that were selected by&nbsp; the agent, of course. And as the human provides&nbsp;&nbsp; input or labels or annotations in the UI, the&nbsp; agent is instructed to always be monitoring,&nbsp;&nbsp;",
-   "timestamp": 633
-  },
-  {
-   "text": "so you can see the AI agent box in that step&nbsp; five here. Always be monitoring, always try&nbsp;&nbsp; to build a taxonomy of failure mode, and then we&nbsp; instruct the agent to go for breadth and depth,&nbsp;&nbsp;",
-   "timestamp": 644
-  },
-  {
-   "text": "which I'll explain a little bit more. So the idea&nbsp; is go for breadth, try to help the user cover all&nbsp;&nbsp; of the failure mode possible, and then depth,&nbsp; which is for every single failure mode for them&nbsp;&nbsp;",
-   "timestamp": 654
-  },
-  {
-   "text": "to go in and find many examples of that failure.&nbsp; I know this is a lot of it as a high level,&nbsp;&nbsp; and now let me get into actually showing you a&nbsp; demo. Okay, so to recap, what I'm trying to do&nbsp;&nbsp;",
-   "timestamp": 663
-  },
-  {
-   "text": "is show you my error analysis skill in action. And&nbsp; here are some traces for my writing assistant. So&nbsp;&nbsp; what you These are not actually traces, these are&nbsp; just the actual essays that are finally generated&nbsp;&nbsp;",
-   "timestamp": 673
-  },
-  {
-   "text": "by the LLM. There's a lot going on here, so&nbsp; I don't expect you to be able to read it,&nbsp;&nbsp; actually. Just know that there's a bunch of&nbsp; different essays that are AI-generated and we&nbsp;&nbsp;",
-   "timestamp": 685
-  },
-  {
-   "text": "want to analyze them for smells of bad AI writing.&nbsp; So, I'll invoke my skill to help me construct this&nbsp;&nbsp; review interface. It'll to help me to do analysis&nbsp; on the AI articles. And hopefully, as the custom&nbsp;&nbsp;",
-   "timestamp": 693
-  },
-  {
-   "text": "review interface is being created, you'll see&nbsp; what the AI is doing. So, I'll start by reading&nbsp;&nbsp; the data set to understand the structure and the&nbsp; content and the step one that I mentioned. Okay,&nbsp;&nbsp;",
-   "timestamp": 708
-  },
-  {
-   "text": "so it's running some shell commands, so you'll&nbsp; see that it's slow cuz it's actually trying to&nbsp;&nbsp; look at the data here. It'll look at the structure&nbsp; of the data. Great. So, there's 33 AI-generated&nbsp;&nbsp;",
-   "timestamp": 717
-  },
-  {
-   "text": "blog articles. It's not very many, but you could&nbsp; imagine that you have a lot more. So, now it's&nbsp;&nbsp; going to cluster and select some samples and then&nbsp; build the review interface app. So, what I will&nbsp;&nbsp;",
-   "timestamp": 726
-  },
-  {
-   "text": "say here it's useful to talk about why we want to&nbsp; do some clustering and sampling. You can try to&nbsp;&nbsp; review every single AI-generated essay or trace.&nbsp; I found that I get very tired very fast, so it's&nbsp;&nbsp;",
-   "timestamp": 736
-  },
-  {
-   "text": "helpful to get a smarter sample. Unfortunately,&nbsp; sampling with the LLM is really hard in this&nbsp;&nbsp; skill, the LLM is instructed to find features that&nbsp; could explain how these articles or these traces&nbsp;&nbsp;",
-   "timestamp": 745
-  },
-  {
-   "text": "vary, but of course, it's it's very much a guess.&nbsp; So, it's useful to look at samples, but you can't&nbsp;&nbsp; assume that the clustering or that the sample&nbsp; selection is perfect. Okay, so it's preparing&nbsp;&nbsp;",
-   "timestamp": 757
-  },
-  {
-   "text": "some data. I guess this is all the sampling&nbsp; stuff. Yeah, so it's collected 21 samples for&nbsp;&nbsp; the human to review. Human means me or us. I wrote&nbsp; a server. Now building the HTML app. This is the&nbsp;&nbsp;",
-   "timestamp": 769
-  },
-  {
-   "text": "main interface. It looks large, so I'll write it&nbsp; in one go. So, in the first version of the skill,&nbsp;&nbsp; I actually instructed the AI to embed the traces&nbsp; and then cluster the embeddings with K-means. And&nbsp;&nbsp;",
-   "timestamp": 780
-  },
-  {
-   "text": "then I realized that it's not always the best&nbsp; idea to use embeddings. Embeddings may not be&nbsp;&nbsp; the best representation of the trace, or sometimes&nbsp; we might not even be analyzing the traces itself,&nbsp;&nbsp;",
-   "timestamp": 792
-  },
-  {
-   "text": "like in this case, we're just analyzing the final&nbsp; essay. So, the skill is actually very open and&nbsp;&nbsp; it just says find features that are useful in the&nbsp; data, and then cluster.\" It doesn't specify how to&nbsp;&nbsp;",
-   "timestamp": 800
-  },
-  {
-   "text": "do clustering, and the hope is that the AI agent&nbsp; is smart enough to think about what the data is,&nbsp;&nbsp; and reason about what's the best clustering to&nbsp; do there. So, I have done used this skill for&nbsp;&nbsp;",
-   "timestamp": 809
-  },
-  {
-   "text": "error analysis for like data agent traces, think&nbsp; like data science, data that are helping with data&nbsp;&nbsp; science, and I've used it for this AI assisted&nbsp; writing. And I don't have a very satisfying&nbsp;&nbsp;",
-   "timestamp": 820
-  },
-  {
-   "text": "answer other than sometimes I'm just very much&nbsp; iterating on the skill. So, whenever I see the&nbsp;&nbsp; UI that's created by the agent, sometimes&nbsp; I have feedback for how to make it better,&nbsp;&nbsp;",
-   "timestamp": 830
-  },
-  {
-   "text": "and then I try to encode that back into the skill.&nbsp; So, it's definitely very much a work in progress,&nbsp;&nbsp; and I don't know of anyone who has a great error&nbsp; discovery skill. So, if you have any pointers to&nbsp;&nbsp;",
-   "timestamp": 839
-  },
-  {
-   "text": "those, please send them to me. So, the skill comes&nbsp; from the human. This can be actual user queries.&nbsp;&nbsp; This could also be synthetic queries. It really&nbsp; is dependent on what you have your building. All&nbsp;&nbsp;",
-   "timestamp": 849
-  },
-  {
-   "text": "right. So, we're now having promising experiences.&nbsp; Oh, lovely. Okay, so the app has shown up. So,&nbsp;&nbsp; hopefully you got a sense for how long it also&nbsp; took. It took, I don't know, a few 5 minutes,&nbsp;&nbsp;",
-   "timestamp": 858
-  },
-  {
-   "text": "I would say, to come cooked for 4 minutes and 42&nbsp; seconds to build this. So, it's actually pretty&nbsp;&nbsp; fast in the grand scheme of things. I promise&nbsp; I didn't pre-prepare anything for you. So, now&nbsp;&nbsp;",
-   "timestamp": 868
-  },
-  {
-   "text": "let's make this smaller, so that way we can see&nbsp; this UI that it generated. So, right off the bat,&nbsp;&nbsp; when I feel like UI generation with these agents,&nbsp; even though we're using some of the best agents, I&nbsp;&nbsp;",
-   "timestamp": 877
-  },
-  {
-   "text": "feel like we have a long ways to go for UI. Don't&nbsp; judge this as like the UI needs to be perfect.&nbsp;&nbsp; It's simply something rough for us to be able to&nbsp; look at data better. I often find it see like it&nbsp;&nbsp;",
-   "timestamp": 888
-  },
-  {
-   "text": "generates a bunch of these labels. I don't know&nbsp; why. Sometimes I get frustrated, and I tell it&nbsp;&nbsp; that my agent, \"Please don't generate all of these&nbsp; pills or these chips. It's really not necessary.\"&nbsp;&nbsp;",
-   "timestamp": 899
-  },
-  {
-   "text": "But anyway, let's go actually into the error&nbsp; analysis. So, I always like to start out with this&nbsp;&nbsp; map view. Now, again, someone said I would have&nbsp; done t-SNE instead of PC UMAP instead of PCA. I've&nbsp;&nbsp;",
-   "timestamp": 908
-  },
-  {
-   "text": "totally used whatever clustering technique that&nbsp; you wanted. This the AI agent wanted to use this&nbsp;&nbsp; method, But, the idea here is that there are six&nbsp; different clusters and then some of these orange&nbsp;&nbsp;",
-   "timestamp": 917
-  },
-  {
-   "text": "ones are annotated and some of them are Annotated&nbsp; means select or annotation. Maybe not. I don't&nbsp;&nbsp; know why orange is said twice. So, again AI makes&nbsp; mistakes when generating this. So, there shouldn't&nbsp;&nbsp;",
-   "timestamp": 927
-  },
-  {
-   "text": "be the same color being used twice. That's a&nbsp; little bit insane. But, anyways, you can kind&nbsp;&nbsp; of kind of get a sense for what these clusters&nbsp; are. So, maybe there's different topics here that&nbsp;&nbsp;",
-   "timestamp": 938
-  },
-  {
-   "text": "the AI tried to do and so forth. But, anyway, so&nbsp; next thing we do is go back to the reviewing. So,&nbsp;&nbsp; there's 21 samples that are selected in this.&nbsp; And then I just actually just go through and like&nbsp;&nbsp;",
-   "timestamp": 946
-  },
-  {
-   "text": "actually start trying to think about, okay, how&nbsp; is What are the errors? What are the mistakes in&nbsp;&nbsp; this essay? So, this is about container gardening&nbsp; for apartment dwellers. And the agent actually,&nbsp;&nbsp;",
-   "timestamp": 955
-  },
-  {
-   "text": "when generating this article, also had access to&nbsp; the internet and could search for things. So, I'm&nbsp;&nbsp; going to just go through it. I'm not going into it&nbsp; too fast. But, I'm I've done some error analysis&nbsp;&nbsp;",
-   "timestamp": 966
-  },
-  {
-   "text": "on writing before, so I already have an idea of&nbsp; what are AI writing mistakes. One thing is I don't&nbsp;&nbsp; like having colons in each sentence. Or I don't&nbsp; really like having colons. And I'll just send&nbsp;&nbsp;",
-   "timestamp": 976
-  },
-  {
-   "text": "that. And so, you'll notice here that the way that&nbsp; I give feedback in this app is in situ. That is,&nbsp;&nbsp; I highlight the text and right so the text, I give&nbsp; feedback so that I can externalize it immediately.&nbsp;&nbsp;",
-   "timestamp": 987
-  },
-  {
-   "text": "So, that's going on. I keep can keep going. I want&nbsp; all my sentences to be complete sentences. I want&nbsp;&nbsp; sentences sentences to be complete sentences.&nbsp; I'm going to give it one more thing. So,&nbsp;&nbsp;",
-   "timestamp": 997
-  },
-  {
-   "text": "I also good UI principles show progress as it's&nbsp; going. So, maybe I'll go to the next one here.&nbsp;&nbsp; And one thing that you should have seen, but for&nbsp; some reason we're not seeing, is that the AI agent&nbsp;&nbsp;",
-   "timestamp": 1006
-  },
-  {
-   "text": "is instructed to monitor all the feedback that&nbsp; the human is giving. So, I don't know why it's&nbsp;&nbsp; not doing that. It's supposed to use the monitor&nbsp; tool. So, why aren't you using the monitor tool&nbsp;&nbsp;",
-   "timestamp": 1017
-  },
-  {
-   "text": "like I instructed in the skill? So, the skill is&nbsp; open source cuz all the annotations get saved to&nbsp;&nbsp; a file if somebody asked a question. So, yes, all&nbsp; the annotations get saved. I'm using one of the&nbsp;&nbsp;",
-   "timestamp": 1028
-  },
-  {
-   "text": "state-of-the-art agents. It's not always perfect.&nbsp; You do need to coax and cajole as we go on. I know&nbsp;&nbsp; all of the bad things that you see in this app are&nbsp; probably they're not hard-coded in the skill. I&nbsp;&nbsp;",
-   "timestamp": 1037
-  },
-  {
-   "text": "don't like the smell of writing, which is it's&nbsp; not just X, it's Y. I don't like the Y framing&nbsp;&nbsp; and phrasing. Great. All right, so that annotation&nbsp; went through. The monitor event was triggered.&nbsp;&nbsp;",
-   "timestamp": 1046
-  },
-  {
-   "text": "Three annotations just came in, actually just one.&nbsp; Yeah, so let me read them and start categorizing&nbsp;&nbsp; it. So, you can see the AI agent in the background&nbsp; is simply trying to build the taxonomy of all of&nbsp;&nbsp;",
-   "timestamp": 1058
-  },
-  {
-   "text": "these open-ended outputs. So, at a meta level,&nbsp; what's happening to the human, I'm just getting&nbsp;&nbsp; my open-ended feedback. I'm not thinking too&nbsp; much. And then all of the tedious stuff around&nbsp;&nbsp;",
-   "timestamp": 1066
-  },
-  {
-   "text": "maybe taxonomizing it, categorizing it, and&nbsp; so forth, visualizing progress, all of that&nbsp;&nbsp; let's delegate to the AI agent. Yeah, so taxonomy&nbsp; plus you can see it in the progress view now. So,&nbsp;&nbsp;",
-   "timestamp": 1075
-  },
-  {
-   "text": "if I go to progress view, I'll see that there&nbsp; are two different failure modes. One is informal&nbsp;&nbsp; fragments and colon interjections. Another one is&nbsp; the contrasted framing. We don't like that. And we&nbsp;&nbsp;",
-   "timestamp": 1086
-  },
-  {
-   "text": "could keep going even. So, you know what the great&nbsp; day was is whenever I built the first version of&nbsp;&nbsp; the app, I had no idea that these preferences&nbsp; should have been encoded in the system prompt.&nbsp;&nbsp;",
-   "timestamp": 1096
-  },
-  {
-   "text": "I thought the AI should simply know. But through&nbsp; doing this error analysis, I'm understanding that&nbsp;&nbsp; these are issues and then we can think about in&nbsp; the improved step of the life cycle going back&nbsp;&nbsp;",
-   "timestamp": 1105
-  },
-  {
-   "text": "and editing the system prompt. All right, so I'll&nbsp; do one more and then let's go back to the slides.&nbsp;&nbsp; This was the bulk of the demo that by the way that&nbsp; I wanted to show you. I just really wanted you to&nbsp;&nbsp;",
-   "timestamp": 1114
-  },
-  {
-   "text": "get a sense of what was happening. So, what are&nbsp; some takeaways from that experience? I know it was&nbsp;&nbsp; a little bit chaotic, but I love doing live demos.&nbsp; Anyways, point number one is to really build this&nbsp;&nbsp;",
-   "timestamp": 1123
-  },
-  {
-   "text": "interactive experience where you annotate data.&nbsp; So, it's not just ask your AI assistant to build&nbsp;&nbsp; your application and then you sit and you annotate&nbsp; things in the application. You want to really have&nbsp;&nbsp;",
-   "timestamp": 1132
-  },
-  {
-   "text": "this iterative feedback loop where the AI agent&nbsp; is really reacting and responding to you in real&nbsp;&nbsp; time. And you can do that with the skill. The&nbsp; second point is trying to optimize for both&nbsp;&nbsp;",
-   "timestamp": 1142
-  },
-  {
-   "text": "breadth and depth, which I didn't have a chance to&nbsp; annotate many examples, but as you're annotating,&nbsp;&nbsp; think about covering adding as many failure modes&nbsp; as possible in that progress view is very helpful&nbsp;&nbsp;",
-   "timestamp": 1151
-  },
-  {
-   "text": "for that. And then as well as for every failure&nbsp; mode trying to have multiple examples of that&nbsp;&nbsp; failure mode. All right. So, the next mistake I&nbsp; want to talk about is not iterating over data. So,&nbsp;&nbsp;",
-   "timestamp": 1162
-  },
-  {
-   "text": "many people look at a trace only once when&nbsp; annotating or look at an output only once&nbsp;&nbsp; when annotating. And this is not ideal because&nbsp; research like my research as well has found that&nbsp;&nbsp;",
-   "timestamp": 1171
-  },
-  {
-   "text": "when you go back and you look at traces again,&nbsp; you've already analyzed, you actually end up find&nbsp;&nbsp; new failure modes. So, concretely, why is&nbsp; this the case? When you've seen more traces,&nbsp;&nbsp;",
-   "timestamp": 1181
-  },
-  {
-   "text": "you have more traces living in your head, then&nbsp; you can actually do better analysis. When you&nbsp;&nbsp; different combinations of traces in your head&nbsp; actually spark failure modes that you discover.&nbsp;&nbsp;",
-   "timestamp": 1191
-  },
-  {
-   "text": "So, let me actually show you an example of how&nbsp; that materialized for me in this AI writing. But&nbsp;&nbsp; one thing I noticed when I was reviewing essays&nbsp; one by one is that I found new trigger phrases&nbsp;&nbsp;",
-   "timestamp": 1199
-  },
-  {
-   "text": "for me that I hadn't seen before. So, I already&nbsp; reviewed two. One trigger phrase that I found when&nbsp;&nbsp; reviewing the third one is this overuse of the&nbsp; word matters. So, every article for some reason&nbsp;&nbsp;",
-   "timestamp": 1209
-  },
-  {
-   "text": "has the word matters in it, including the ones&nbsp; that I already reviewed. So, here, such a matters.&nbsp;&nbsp; Up, this just see matters. Once I tell you this&nbsp; matters thing, you're never going to unsee it.&nbsp;&nbsp;",
-   "timestamp": 1220
-  },
-  {
-   "text": "When you see the article on X, you're going to be&nbsp; like, up, this break matters. First one, matters.&nbsp;&nbsp; Up, it matters in the hindsight. So, anyways,&nbsp; I didn't like this phrasing of it matters,&nbsp;&nbsp;",
-   "timestamp": 1229
-  },
-  {
-   "text": "but this was something I only actually found very&nbsp; deep into my error analysis process when I'd seen&nbsp;&nbsp; the word matters many times. So, that's kind of&nbsp; goes to show that you really do want to be going&nbsp;&nbsp;",
-   "timestamp": 1238
-  },
-  {
-   "text": "back and looking at things that you've already&nbsp; annotated for new emergence of new failure modes.&nbsp;&nbsp; And one thing I like to do is in this skill, I&nbsp; like to tell my AI agent to look at my annotations&nbsp;&nbsp;",
-   "timestamp": 1247
-  },
-  {
-   "text": "and then go back and look at previous traces I've&nbsp; annotated to find instances of those failures. So,&nbsp;&nbsp; this is exactly what happened here. The agent&nbsp; suggested new instances of failure modes of traces&nbsp;&nbsp;",
-   "timestamp": 1257
-  },
-  {
-   "text": "I'd I've reviewed. So, remember on one trace I&nbsp; said I don't like sentence fragments. The agent&nbsp;&nbsp; went and looked at other traces for examples of&nbsp; sentence fragments, traces that are also reviewed,&nbsp;&nbsp;",
-   "timestamp": 1267
-  },
-  {
-   "text": "and then I can accept or reject them. So, here I&nbsp; want to accept that. Here's another contrastive&nbsp;&nbsp; framing that I missed. Let's accept that. And&nbsp; maybe there's also more. Then my progress view&nbsp;&nbsp;",
-   "timestamp": 1277
-  },
-  {
-   "text": "I usually have an agent suggestions tab, which&nbsp; looks at again the things that I've already&nbsp;&nbsp; flagged and then can suggest to me. Yeah, so these&nbsp; are all informal fragments. Typically I've always&nbsp;&nbsp;",
-   "timestamp": 1285
-  },
-  {
-   "text": "found that I just still doll and accept these as&nbsp; examples of failures. But then I also note that&nbsp;&nbsp; the agent is not always exhaustive at coming up&nbsp; with these if they're able to flag instances of&nbsp;&nbsp;",
-   "timestamp": 1294
-  },
-  {
-   "text": "the failures, but can't flag all of them. Just&nbsp; something to note. Again, it's for accelerating&nbsp;&nbsp; really your own review. So, one thing that's&nbsp; interesting here is I don't tell the agent to&nbsp;&nbsp;",
-   "timestamp": 1304
-  },
-  {
-   "text": "find me entirely new examples of failure modes.&nbsp; It's not changing the taxonomy. It's not adding to&nbsp;&nbsp; the taxonomy. That's really left to me. I've asked&nbsp; in previous iterations of the skill for the agent&nbsp;&nbsp;",
-   "timestamp": 1312
-  },
-  {
-   "text": "to suggest new types of failure modes, but I've&nbsp; always found that some of them I agree, some of&nbsp;&nbsp; them I disagree, and I don't love the experience&nbsp; of just trying to validate the agent's taste. It's&nbsp;&nbsp;",
-   "timestamp": 1322
-  },
-  {
-   "text": "much easier for me to say what I think and then&nbsp; have the agent scale that out to the applying that&nbsp;&nbsp; to many traces. Great, so what did we learn from&nbsp; this mistake number two, which is don't try to&nbsp;&nbsp;",
-   "timestamp": 1331
-  },
-  {
-   "text": "one-shot discovering all the failures, just only&nbsp; look at your data once. You want to loop over your&nbsp;&nbsp; traces multiple times. So, one way to think about&nbsp; this is an outer loop and inner loop framing. So,&nbsp;&nbsp;",
-   "timestamp": 1340
-  },
-  {
-   "text": "you have an outer loop of iterating over the data,&nbsp; and you have an inner loop of kind of hypothesis&nbsp;&nbsp; iterating through different failure modes within a&nbsp; specific data point itself. And then there's other&nbsp;&nbsp;",
-   "timestamp": 1351
-  },
-  {
-   "text": "thing that I mentioned is asking your AI agent&nbsp; to take every new annotation you give and try to&nbsp;&nbsp; apply it to previously labeled traces as well as&nbsp; unlabeled traces even. All right, so those were&nbsp;&nbsp;",
-   "timestamp": 1361
-  },
-  {
-   "text": "two mistakes. This last mistake that I see some&nbsp; people make, this is a very short I won't spend&nbsp;&nbsp; too much time on it, is having a uniform accuracy&nbsp; bar for all of your AI applications. So, all All&nbsp;&nbsp;",
-   "timestamp": 1370
-  },
-  {
-   "text": "means is sometimes people think that they should&nbsp; equally invest in the evals process for all of&nbsp;&nbsp; their different AI products or AI applications&nbsp; in their company. That is not really ideal. How&nbsp;&nbsp;",
-   "timestamp": 1380
-  },
-  {
-   "text": "should you structure your evals? This really&nbsp; depends on the context of your application. So&nbsp;&nbsp; for some internal tools like folks like myself&nbsp; have AI tools for summarizing Slack threads or&nbsp;&nbsp;",
-   "timestamp": 1391
-  },
-  {
-   "text": "summarizing data. These things don't need to&nbsp; be perfectly accurate. We don't have to spend&nbsp;&nbsp; too much time investing in evals there. But for&nbsp; anything that's customer user facing, you have to&nbsp;&nbsp;",
-   "timestamp": 1400
-  },
-  {
-   "text": "spend a lot more time having a high accuracy bar&nbsp; there. And one way I try to think about reasoning&nbsp;&nbsp; about what the accuracy requirements of an&nbsp; application are or eliciting some failure modes,&nbsp;&nbsp;",
-   "timestamp": 1408
-  },
-  {
-   "text": "hypothetical failure modes, is to reason about&nbsp; worst-case scenarios up front. And I actually like&nbsp;&nbsp; to do this with an AI assistant like Claude Code&nbsp; or Codex. I give Codex a sample of all my traces,&nbsp;&nbsp;",
-   "timestamp": 1418
-  },
-  {
-   "text": "a description of the application, or even my code&nbsp; base. And then I ask it to help me reason through&nbsp;&nbsp; if I were to put myself in the user's shoes, like&nbsp; what are the worst things that could possibly&nbsp;&nbsp;",
-   "timestamp": 1428
-  },
-  {
-   "text": "happen. So for the writing assistant, maybe&nbsp; it's like sabotaging the citation, or it could&nbsp;&nbsp; be leaking some information that was private.&nbsp; Like for example, if a journalist is trying to&nbsp;&nbsp;",
-   "timestamp": 1437
-  },
-  {
-   "text": "write a story, we don't want all of the&nbsp; information that the journalist has collected&nbsp;&nbsp; often to be in the output of the article. So these&nbsp; kinds of worst-case scenarios can help reason&nbsp;&nbsp;",
-   "timestamp": 1447
-  },
-  {
-   "text": "about what kind of evals and guardrails to really&nbsp; look for. So these are just three mistakes that I&nbsp;&nbsp; had time to talk about today. Using AI to help&nbsp; with AI evals is a really fast-moving area. As&nbsp;&nbsp;",
-   "timestamp": 1457
-  },
-  {
-   "text": "you can see, it's not perfect. We're still working&nbsp; on it a lot. And we're actually in the process of&nbsp;&nbsp; a more thorough deep dives and evaluation of the&nbsp; existing automated eval tools out there. We're&nbsp;&nbsp;",
-   "timestamp": 1466
-  },
-  {
-   "text": "benchmarking them on our data, on real data. So&nbsp; this work is actually led by Hamel and Antariksha&nbsp;&nbsp; Dasgupta. I'm really excited for it to come out.&nbsp; Interestingly, we found that for general-purpose&nbsp;&nbsp;",
-   "timestamp": 1477
-  },
-  {
-   "text": "coding agents like Claude Code and Codex, what I&nbsp; showed you, often end up being more exhaustive and&nbsp;&nbsp; good at finding failure modes than some of these&nbsp; dedicated discovery platforms. So that was very&nbsp;&nbsp;",
-   "timestamp": 1487
-  },
-  {
-   "text": "surprising to me. I guess the agents are are&nbsp; pretty good. And this other saying is that no,&nbsp;&nbsp; there's no such tool or no such evals tool that&nbsp; can find all of your failure modes with very good&nbsp;&nbsp;",
-   "timestamp": 1498
-  },
-  {
-   "text": "precision. So, stay tuned for this research to&nbsp; come out. Yeah, one thing I'll say about it is&nbsp;&nbsp; might be surprising that these there's like&nbsp; automated evals tools from vendors may not give&nbsp;&nbsp;",
-   "timestamp": 1507
-  },
-  {
-   "text": "you that much lift over Codex or Claude. And the&nbsp; reason that is is because at the end of the day&nbsp;&nbsp; it's someone's prompt. And really what these like&nbsp; eval tools are is like someone's prompt. Maybe a&nbsp;&nbsp;",
-   "timestamp": 1517
-  },
-  {
-   "text": "little bit of a harness, but you can likely inject&nbsp; your own domain expertise and prompt it yourself.&nbsp;&nbsp; And then also you can also customize your coding&nbsp; agent to your data. And with that like you can&nbsp;&nbsp;",
-   "timestamp": 1528
-  },
-  {
-   "text": "really close the gap. That's like the kind&nbsp; of some intuition behind this, but we'll be&nbsp;&nbsp; sharing a lot more details as she mentioned.&nbsp; All right. So, to summarize my talk today,&nbsp;&nbsp;",
-   "timestamp": 1540
-  },
-  {
-   "text": "we discussed the analyze measure improve life&nbsp; cycle for evals. We talked about three mistakes&nbsp;&nbsp; that's very easy to make when using AI to automate&nbsp; evals. So, don't ask your AI to do evals. Split&nbsp;&nbsp;",
-   "timestamp": 1548
-  },
-  {
-   "text": "this your workflow into the steps. Engage in&nbsp; an interactive workflow with your AI. Second,&nbsp;&nbsp; don't just do one pass over your traces. Loop&nbsp; over them to surface new failure modes. Third,&nbsp;&nbsp;",
-   "timestamp": 1560
-  },
-  {
-   "text": "don't just have a universal accuracy or uniform&nbsp; accuracy bar across all of your applications.&nbsp;&nbsp; Really reason about what applications are customer&nbsp; facing, some worst case scenarios. Use those to&nbsp;&nbsp;",
-   "timestamp": 1570
-  },
-  {
-   "text": "work backwards into what evals and guardrails&nbsp; you want to have. The scale that I showed you&nbsp;&nbsp; is open source so you could check it out. Really&nbsp; in flux, I always edit it keep updating it. And&nbsp;&nbsp;",
-   "timestamp": 1581
-  },
-  {
-   "text": "last but not least, I'm teaching a new version&nbsp; of the evals course this fall. Hamel and I are&nbsp;&nbsp; totally revamping it, super excited for that&nbsp; so you can sign up. I'm also hiring undergrads,&nbsp;&nbsp;",
-   "timestamp": 1590
-  },
-  {
-   "text": "masters, PhDs for my research lab. So, if you're&nbsp; interested in doing research, I can be reached at&nbsp;&nbsp; this email address. This slide really captures&nbsp; how I think about using AI for evals, which is&nbsp;&nbsp;",
-   "timestamp": 1599
-  },
-  {
-   "text": "figure out how to express your taste that hidden&nbsp; in your brain and your judgement into your product&nbsp;&nbsp; development workflow. And this is pretty hard to&nbsp; do. So, I'm looking at the data as a best way to&nbsp;&nbsp;",
-   "timestamp": 1609
-  },
-  {
-   "text": "do that because it will trigger some concerns&nbsp; that you have about your application and then&nbsp;&nbsp; you can externalize it to the AI. I don't know&nbsp; of a way for AI to probe you 20 questions style&nbsp;&nbsp;",
-   "timestamp": 1619
-  },
-  {
-   "text": "for how to externalize taste very good. So, there&nbsp; will be some human element in Evals always. Okay,&nbsp;&nbsp; we'll figure it out later. So, thanks everyone for&nbsp; engaging and hope to see you next time. Thank you.",
-   "timestamp": 1629
-  }
- ],
- "cover": "/covers/pod-2026-09-13-ru-he-zheng-que-de-zi-dong.jpg",
- "_template_v2": true,
- "_eid": "ep_1789283615804"
+  ],
+  "cover": "/covers/pod-2026-09-13-ru-he-zheng-que-de-zi-dong.jpg",
+  "_template_v2": true,
+  "_eid": "ep_1789283615804"
 }
