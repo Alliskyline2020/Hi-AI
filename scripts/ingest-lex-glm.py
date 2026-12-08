@@ -534,73 +534,81 @@ def generate_digest(raw_ep: dict, api_key: str) -> dict:
     raise RuntimeError(f"Digest failed validation: {last_errs}")
 
 
+INDEX_LOCK = threading.Lock()
+GIT_LOCK = threading.Lock()
+
+
 def upsert_index_and_shows(ep_obj: dict):
-    idx_path = POD_DIR / "index.json"
-    shows_path = POD_DIR / "shows.json"
-    idx = json.loads(idx_path.read_text())
-    shows = json.loads(shows_path.read_text())
+    with INDEX_LOCK:
+        idx_path = POD_DIR / "index.json"
+        shows_path = POD_DIR / "shows.json"
+        idx = json.loads(idx_path.read_text())
+        shows = json.loads(shows_path.read_text())
 
-    meta = {
-        "slug": ep_obj["slug"],
-        "title": ep_obj["title"],
-        "displayTitle": ep_obj["displayTitle"],
-        "englishTitle": ep_obj.get("englishTitle", ""),
-        "show": ep_obj["show"],
-        "guest": ep_obj["guest"],
-        "date": ep_obj["date"],
-        "category": ep_obj["category"],
-        "summary": ep_obj["summary"],
-        "sourceUrl": ep_obj["sourceUrl"],
-        "sourceLabel": ep_obj["sourceLabel"],
-        "showId": SHOW_META["showId"],
-        "showName": SHOW_META["showName"],
-        "host": SHOW_META["host"],
-        "publisher": SHOW_META["publisher"],
-        "shelf": SHOW_META["shelf"],
-        "showRaw": SHOW_META["showRaw"],
-        "youtubeUrl": ep_obj.get("youtubeUrl", ""),
-    }
-    if ep_obj.get("cover"):
-        meta["cover"] = ep_obj["cover"]
+        meta = {
+            "slug": ep_obj["slug"],
+            "title": ep_obj["title"],
+            "displayTitle": ep_obj["displayTitle"],
+            "englishTitle": ep_obj.get("englishTitle", ""),
+            "show": ep_obj["show"],
+            "guest": ep_obj["guest"],
+            "date": ep_obj["date"],
+            "category": ep_obj["category"],
+            "summary": ep_obj["summary"],
+            "sourceUrl": ep_obj["sourceUrl"],
+            "sourceLabel": ep_obj["sourceLabel"],
+            "showId": SHOW_META["showId"],
+            "showName": SHOW_META["showName"],
+            "host": SHOW_META["host"],
+            "publisher": SHOW_META["publisher"],
+            "shelf": SHOW_META["shelf"],
+            "showRaw": SHOW_META["showRaw"],
+            "youtubeUrl": ep_obj.get("youtubeUrl", ""),
+        }
+        if ep_obj.get("cover"):
+            meta["cover"] = ep_obj["cover"]
 
-    pos = next((i for i, e in enumerate(idx) if e["slug"] == ep_obj["slug"]), None)
-    if pos is not None:
-        idx[pos] = {**idx[pos], **meta}
-    else:
-        idx.append(meta)
+        pos = next((i for i, e in enumerate(idx) if e["slug"] == ep_obj["slug"]), None)
+        if pos is not None:
+            idx[pos] = {**idx[pos], **meta}
+        else:
+            idx.append(meta)
 
-    idx.sort(key=lambda e: (e.get("date") or "", e.get("slug") or ""), reverse=True)
+        idx.sort(key=lambda e: (e.get("date") or "", e.get("slug") or ""), reverse=True)
 
-    for s in shows:
-        rows = [e for e in idx if e.get("showId") == s["showId"]]
-        s["episodeCount"] = len(rows)
-        s["latestDate"] = max((r.get("date") or "" for r in rows), default="")
+        for s in shows:
+            rows = [e for e in idx if e.get("showId") == s["showId"]]
+            s["episodeCount"] = len(rows)
+            s["latestDate"] = max((r.get("date") or "" for r in rows), default="")
 
-    idx_path.write_text(json.dumps(idx, ensure_ascii=False, indent=2) + "\n")
-    shows_path.write_text(json.dumps(shows, ensure_ascii=False, indent=2) + "\n")
+        idx_path.write_text(json.dumps(idx, ensure_ascii=False, indent=2) + "\n")
+        shows_path.write_text(json.dumps(shows, ensure_ascii=False, indent=2) + "\n")
 
 
 def git_publish(count: int, slugs: list[str]):
-    log(f"Building and pushing batch of {count} episodes...")
-    subprocess.run(["npm", "run", "build"], cwd=ROOT, check=True)
-    subprocess.run(["git", "add", "data/podcasts", "public/covers"], cwd=ROOT, check=True)
-    msg = f"podcasts: ingest {count} Lex Fridman bilingual episodes ({slugs[0]} .. {slugs[-1]})"
-    subprocess.run(["git", "commit", "-m", msg], cwd=ROOT, check=True)
-    subprocess.run(["git", "push", "origin", "main"], cwd=ROOT, check=True)
-    log("Pushed to origin/main!")
+    with GIT_LOCK:
+        log(f"Building and pushing batch of {count} episodes...")
+        subprocess.run(["npm", "run", "build"], cwd=ROOT, check=True)
+        subprocess.run(["git", "add", "data/podcasts", "public/covers"], cwd=ROOT, check=True)
+        msg = f"podcasts: ingest {count} Lex Fridman bilingual episodes ({slugs[0]} .. {slugs[-1]})"
+        subprocess.run(["git", "commit", "-m", msg], cwd=ROOT, check=True)
+        subprocess.run(["git", "push", "origin", "main"], cwd=ROOT, check=True)
+        log("Pushed to origin/main!")
 
 
-def process_one(item: dict, api_key: str) -> dict:
+def process_one(raw_ep: dict, cover: str | None, api_key: str) -> dict:
     t0 = time.time()
-    raw_ep = fetch_transcript(item)
     ep_num = raw_ep["ep_num"]
     slug_tail = f"lex-{ep_num}-{raw_ep['tx_slug']}" if ep_num else f"lex-{raw_ep['tx_slug']}"
     slug = f"{raw_ep['date']}-{slug_tail}"[:72].rstrip("-")
     log(f"Start {slug} ({len(raw_ep['segments'])} segs, {sum(len(s['original']) for s in raw_ep['segments'])} chars)")
 
-    cover = download_cover(slug, raw_ep["thumb"], raw_ep["yt_id"])
-    digest = generate_digest(raw_ep, api_key)
-    transcript = translate_segments(raw_ep, api_key)
+    # Overlap digest generation and transcript translation on the shared 2-slot GLM semaphore
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ep_pool:
+        dig_fut = ep_pool.submit(generate_digest, raw_ep, api_key)
+        tr_fut = ep_pool.submit(translate_segments, raw_ep, api_key)
+        digest = dig_fut.result()
+        transcript = tr_fut.result()
 
     summ_sec = next(s for s in digest["sections"] if s["kind"] == "summary")
     summary_text = "\n\n".join(summ_sec["paragraphs"])
@@ -638,15 +646,18 @@ def process_one(item: dict, api_key: str) -> dict:
 
 
 def main():
+    import queue
+
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0, help="Max episodes to process (0 = all)")
-    ap.add_argument("--batch-push", type=int, default=8, help="Commit & push every N episodes (0 = no push)")
+    ap.add_argument("--batch-push", type=int, default=3, help="Commit & push every N episodes (0 = no push)")
     ap.add_argument("--skip-existing", action="store_true", default=True)
     args = ap.parse_args()
 
     api_key = get_api_key()
     SYNC_DIR.mkdir(parents=True, exist_ok=True)
     state = json.loads(STATE_FILE.read_text()) if STATE_FILE.exists() else {"completed": {}, "failed": {}}
+    state_lock = threading.Lock()
 
     yt_ids, ep_nums = existing_index_keys()
     catalog = scrape_catalog()
@@ -662,41 +673,89 @@ def main():
 
     if args.limit > 0:
         todo = todo[: args.limit]
-    log(f"Queue size: {len(todo)} episodes")
+    log(f"Queue size: {len(todo)} episodes (pipelined: prefetch + 2-slot GLM overlap + async publish)")
 
-    batch_slugs = []
-    for idx_i, item in enumerate(todo, 1):
-        try:
-            # Double-check ep_num after fetching transcript header
-            raw_ep = fetch_transcript(item)
-            if raw_ep["ep_num"] and raw_ep["ep_num"] in ep_nums:
-                log(f"Skip #{raw_ep['ep_num']} ({item['tx_slug']}) — already in site")
-                state["completed"][item["tx_slug"]] = {"skipped": True, "ep_num": raw_ep["ep_num"]}
-                STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2))
-                continue
-            if not raw_ep["segments"]:
-                log(f"Skip {item['tx_slug']} — 0 segments found")
-                continue
+    # Stage 1: Background prefetcher (transcripts + covers) so GLM workers never wait on network I/O
+    ready_q: queue.Queue = queue.Queue(maxsize=6)
+    SENTINEL = None
 
-            res = process_one(item, api_key)
-            state["completed"][item["tx_slug"]] = res
-            state["failed"].pop(item["tx_slug"], None)
-            STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2))
-            if raw_ep["ep_num"]:
-                ep_nums.add(raw_ep["ep_num"])
-            batch_slugs.append(res["slug"])
-            log(f"Progress: {idx_i}/{len(todo)} (total done: {len(state['completed'])})")
+    def prefetcher():
+        for item in todo:
+            try:
+                raw_ep = fetch_transcript(item)
+                if raw_ep["ep_num"] and raw_ep["ep_num"] in ep_nums:
+                    log(f"Skip #{raw_ep['ep_num']} ({item['tx_slug']}) — already in site")
+                    with state_lock:
+                        state["completed"][item["tx_slug"]] = {"skipped": True, "ep_num": raw_ep["ep_num"]}
+                        STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2))
+                    continue
+                if not raw_ep["segments"]:
+                    log(f"Skip {item['tx_slug']} — 0 segments found")
+                    continue
+                ep_num = raw_ep["ep_num"]
+                slug_tail = f"lex-{ep_num}-{raw_ep['tx_slug']}" if ep_num else f"lex-{raw_ep['tx_slug']}"
+                slug = f"{raw_ep['date']}-{slug_tail}"[:72].rstrip("-")
+                cover = download_cover(slug, raw_ep["thumb"], raw_ep["yt_id"])
+                ready_q.put((raw_ep, cover))
+            except Exception as e:
+                log(f"Prefetch ERROR on {item['tx_slug']}: {e}")
+                with state_lock:
+                    state["failed"][item["tx_slug"]] = f"prefetch: {e}"
+                    STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2))
+        for _ in range(2):
+            ready_q.put(SENTINEL)
 
-            if args.batch_push > 0 and len(batch_slugs) >= args.batch_push:
-                git_publish(len(batch_slugs), batch_slugs)
-                batch_slugs = []
-        except Exception as e:
-            log(f"ERROR on {item['tx_slug']}: {e}")
-            state["failed"][item["tx_slug"]] = str(e)
-            STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2))
+    pf_thread = threading.Thread(target=prefetcher, daemon=True)
+    pf_thread.start()
 
+    # Stage 3: Async publisher pool (1 thread) so git build/push doesn't stall GLM workers
+    pub_pool = concurrent.futures.ThreadPoolExecutor(max_workers=1)
+    pub_futs = []
+    batch_slugs: list[str] = []
+    done_counter = [0]
+
+    # Stage 2: 2 concurrent episode workers sharing API_SEM(2) so both GLM slots stay 100% saturated
+    def worker():
+        while True:
+            entry = ready_q.get()
+            if entry is SENTINEL:
+                return
+            raw_ep, cover = entry
+            try:
+                res = process_one(raw_ep, cover, api_key)
+                to_push = None
+                with state_lock:
+                    state["completed"][raw_ep["tx_slug"]] = res
+                    state["failed"].pop(raw_ep["tx_slug"], None)
+                    STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2))
+                    if raw_ep["ep_num"]:
+                        ep_nums.add(raw_ep["ep_num"])
+                    done_counter[0] += 1
+                    batch_slugs.append(res["slug"])
+                    log(f"Progress: {done_counter[0]}/{len(todo)} (total done: {len(state['completed'])})")
+                    if args.batch_push > 0 and len(batch_slugs) >= args.batch_push:
+                        to_push = list(batch_slugs)
+                        batch_slugs.clear()
+                if to_push:
+                    pub_futs.append(pub_pool.submit(git_publish, len(to_push), to_push))
+            except Exception as e:
+                log(f"ERROR on {raw_ep['tx_slug']}: {e}")
+                with state_lock:
+                    state["failed"][raw_ep["tx_slug"]] = str(e)
+                    STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2))
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as w_pool:
+        wfuts = [w_pool.submit(worker) for _ in range(2)]
+        for f in wfuts:
+            f.result()
+
+    pf_thread.join()
     if args.batch_push > 0 and batch_slugs:
-        git_publish(len(batch_slugs), batch_slugs)
+        pub_futs.append(pub_pool.submit(git_publish, len(batch_slugs), list(batch_slugs)))
+    for f in pub_futs:
+        f.result()
+    pub_pool.shutdown(wait=True)
+    log("All Lex Fridman episodes completed!")
 
 
 if __name__ == "__main__":
