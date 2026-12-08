@@ -1,8 +1,9 @@
 import { Link, useSearchParams } from "react-router-dom";
-import { episodeTitle, issueItems, pickFeatured, showOf, topShows } from "../catalog";
-import { useI18n, verticalLabel } from "../i18n/context";
+import { issueItems, pickFeatured, topShows } from "../catalog";
+import { useI18n } from "../i18n/context";
 import { useCatalog } from "../i18n/useCatalog";
 import { SearchResults } from "../SearchResults";
+import { EpisodeRow } from "../EpisodeRow";
 import { useTitle } from "../useLibrary";
 import { formatDay, formatWeekday, hasCjk } from "../text";
 import type { EpisodeIndex, IssueRecord, NewsItem, ShowRecord } from "../types";
@@ -82,20 +83,9 @@ function Featured({ episodes }: { episodes: EpisodeIndex[] }) {
         <Link to={withLang("/podcasts", lang)}>{copy.allPodcasts}</Link>
       </div>
       {episodes.length === 0 ? <p className="notice">{copy.noRecentEpisodes}</p> : null}
-      {episodes.map((item) => (
-        <article className="entry" key={item.slug}>
-          <p className="meta">
-            <Link to={withLang(item.showId ? `/podcasts/shows/${item.showId}` : "/podcasts", lang)}>{showOf(item)}</Link>
-            {item.host ? <span className="dot">{item.host}</span> : null}
-            <span className="dot">{verticalLabel(copy, item.category)}</span>
-            {item.date ? <span className="dot">{formatDay(item.date, lang)}</span> : null}
-          </p>
-          <h3 className={hasCjk(episodeTitle(item)) ? undefined : "latin"}>
-            <Link to={withLang(`/podcasts/${item.slug}`, lang)}>{episodeTitle(item)}</Link>
-          </h3>
-          {item.guest ? <p className="sum clamp">{item.guest}</p> : null}
-        </article>
-      ))}
+      <div className="ep-list">
+        {episodes.map((item) => <EpisodeRow key={item.slug} item={item} />)}
+      </div>
     </section>
   );
 }

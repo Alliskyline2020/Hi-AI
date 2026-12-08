@@ -110,6 +110,7 @@ export type Copy = {
   moreItems: (n: number) => string;
   fewerItems: string;
   latestLabel: string;
+  readEpisode: string;
   adminTitle: string;
   adminDeck: string;
   passwordLabel: string;

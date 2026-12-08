@@ -113,6 +113,7 @@ export const ZH: Copy = {
   moreItems: (n) => `展开其余 ${n} 条`,
   fewerItems: "收起",
   latestLabel: "最新",
+  readEpisode: "阅读精读",
   adminTitle: "数据看板",
   adminDeck: "这一页不出现在导航里。输入访问密码后，才能看到流量和内容库。",
   passwordLabel: "访问密码",

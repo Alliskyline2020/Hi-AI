@@ -3,6 +3,7 @@ import { episodeTitle, showOf, verticalOf } from "../catalog";
 import { useI18n, verticalLabel } from "../i18n/context";
 import { useCatalog } from "../i18n/useCatalog";
 import { SearchResults } from "../SearchResults";
+import { Thumb } from "../EpisodeRow";
 import { useTitle } from "../useLibrary";
 import { formatDay, hasCjk } from "../text";
 import type { EpisodeIndex, ShowRecord } from "../types";
@@ -74,24 +75,32 @@ function ShowBoard({ rows, topic }: { rows: Array<{ show: ShowRecord; episodes: 
         return (
           <section key={shelf}>
             <h2 className="shelf-name">{shelf}<span>{group.length}</span></h2>
-            <div className="show-tiles">
+            <div className="show-list">
               {group.map(({ show, episodes }) => {
-                const latest = [...episodes].sort((a, b) => b.date.localeCompare(a.date))[0];
+                const recent = [...episodes].sort((a, b) => b.date.localeCompare(a.date));
+                const showHref = `/podcasts/shows/${show.showId}?lang=${lang}${topic ? `&k=${encodeURIComponent(topic)}` : ""}`;
                 return (
-                  <Link className="show-tile" key={show.showId} to={`/podcasts/shows/${show.showId}?lang=${lang}${topic ? `&k=${encodeURIComponent(topic)}` : ""}`}>
-                    <span className="st-head">
-                      <strong className={hasCjk(show.name) ? undefined : "latin"}>{show.name}</strong>
-                      <b>{copy.countEpisodes(topic ? episodes.length : show.episodeCount)}</b>
-                    </span>
-                    <span className="st-host">{[show.host, show.publisher].filter((v, i, arr) => v && arr.indexOf(v) === i).join(" · ")}</span>
-                    {latest ? (
-                      <span className="st-latest">
-                        <small>{copy.latestLabel} · {formatDay(latest.date, lang)}</small>
-                        <em>{episodeTitle(latest)}</em>
-                      </span>
-                    ) : null}
-                    {show.series?.length ? <i>{show.series.join(" · ")}</i> : null}
-                  </Link>
+                  <article className="show-row" key={show.showId}>
+                    <Thumb src={recent.find((item) => item.cover)?.cover} label={show.name} to={showHref} />
+                    <div className="sr-body">
+                      <div className="sr-head">
+                        <h3 className={hasCjk(show.name) ? undefined : "latin"}><Link to={showHref}>{show.name}</Link></h3>
+                        <span className="sr-count">{copy.countEpisodes(topic ? episodes.length : show.episodeCount)}</span>
+                      </div>
+                      <p className="sr-host">
+                        {[show.host, show.publisher].filter((v, i, arr) => v && arr.indexOf(v) === i).join(" · ")}
+                        {show.series?.length ? <i> · {show.series.join(" · ")}</i> : null}
+                      </p>
+                      <ul className="sr-eps">
+                        {recent.slice(0, 3).map((item) => (
+                          <li key={item.slug}>
+                            <time>{formatDay(item.date, lang)}</time>
+                            <Link className={hasCjk(episodeTitle(item)) ? undefined : "latin"} to={`/podcasts/${item.slug}?lang=${lang}`}>{episodeTitle(item)}</Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </article>
                 );
               })}
             </div>

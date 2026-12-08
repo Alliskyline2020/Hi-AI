@@ -113,6 +113,7 @@ export const EN: Copy = {
   moreItems: (n) => `Show ${n} more`,
   fewerItems: "Show less",
   latestLabel: "Latest",
+  readEpisode: "Read",
   adminTitle: "Dashboard",
   adminDeck: "This page is not in the navigation. The password opens traffic and the library inventory.",
   passwordLabel: "Password",

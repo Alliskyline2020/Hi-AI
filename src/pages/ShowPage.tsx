@@ -1,10 +1,11 @@
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { episodeTitle, verticalOf } from "../catalog";
+import { verticalOf } from "../catalog";
+import { EpisodeRow } from "../EpisodeRow";
 import { useI18n, verticalLabel } from "../i18n/context";
 import { useCatalog } from "../i18n/useCatalog";
 import { SearchResults } from "../SearchResults";
 import { useTitle } from "../useLibrary";
-import { formatDay, hasCjk } from "../text";
+import { hasCjk } from "../text";
 
 export function ShowPage() {
   const { showId = "" } = useParams();
@@ -37,36 +38,20 @@ export function ShowPage() {
         {show.host ? `${show.host} · ` : ""}
         {show.publisher} · {copy.countEpisodes(show.episodeCount)}
       </p>
-      <div className="layout">
-        <aside className="side">
-          {show.blurb ? <p className="deck">{show.blurb}</p> : null}
-          {related.length ? (
-            <p className="count-line">
-              {copy.sameNetwork}
-              {related.map((item) => (
-                <span key={item.showId}> · <Link to={`/podcasts/shows/${item.showId}?lang=${lang}`}>{item.name}</Link></span>
-              ))}
-            </p>
-          ) : null}
-          <p className="count-line">{topic ? copy.topicCount(verticalLabel(copy, topic), episodes.length) : copy.allOfShow(episodes.length)}</p>
-        </aside>
-        <div className="main">
-          <div className="entry-grid">
-            {episodes.map((item) => (
-              <article className="entry tight" key={item.slug}>
-                <p className="meta">
-                  <span>{formatDay(item.date, lang)}</span>
-                  <span className="dot">{verticalLabel(copy, item.category)}</span>
-                  {item.series ? <span className="dot">{item.series}</span> : null}
-                </p>
-                <h3 className={hasCjk(episodeTitle(item)) ? undefined : "latin"}>
-                  <Link to={`/podcasts/${item.slug}?lang=${lang}`}>{episodeTitle(item)}</Link>
-                </h3>
-                {item.guest ? <p className="sum clamp">{item.guest}</p> : null}
-              </article>
-            ))}
-          </div>
-        </div>
+      {show.blurb ? <p className="deck show-blurb">{show.blurb}</p> : null}
+      {related.length ? (
+        <p className="count-line">
+          {copy.sameNetwork}
+          {related.map((item) => (
+            <span key={item.showId}> · <Link to={`/podcasts/shows/${item.showId}?lang=${lang}`}>{item.name}</Link></span>
+          ))}
+        </p>
+      ) : null}
+      <div className="list-head">
+        <span>{topic ? copy.topicCount(verticalLabel(copy, topic), episodes.length) : copy.allOfShow(episodes.length)}</span>
+      </div>
+      <div className="ep-list">
+        {episodes.map((item) => <EpisodeRow key={item.slug} item={item} showShow={false} />)}
       </div>
     </div>
   );
