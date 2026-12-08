@@ -1,473 +1,683 @@
 {
- "slug": "2026-09-13-ml-ce-shi-ping-fen-2-ce",
- "title": "ML 测试评分 (2) - 测试与部署 - 全栈深度学习",
- "displayTitle": "ML 测试评分 (2) - 测试与部署 - 全栈深度学习",
- "show": "AI 评估与全栈深度学习（课程精读）",
- "guest": "",
- "date": "2026-09-13",
- "category": "AI",
- "summary": "这集是 Full Stack Deep Learning 课程中关于 Google ML Test Score 论文的解读，核心冲突在于：ML 系统比传统软件多了一层「代码+数据→模型训练→部署→再被新数据冲击」的循环，因此测试面从单元/集成测试扩展到数据测试、数据倾斜、预测监控。嘉宾逐条念了评分细则（数据、模型、基础设施、监控四类），并给出一个扎心的数据点：作者几年前访谈了 36 个 Google 生产环境 ML 团队，用这套标准打分，所有团队在所有维度上的平均分都不到 1 分（满分 5 分）。\n\n嘉宾给出的关键判断集中在资源受限时的优先级：第一是训练可复现（否则不算软件工程），第二是监控测试（防止生产数据分布漂移，比如分辨率从 600x800 被改成 1200x1600 导致模型静默失效），第三是重要数据切片上的模型质量（学术界 COCO 上 83%→84% 的进步不等于用户体验变好，自动驾驶不撞行人才是必须做对的事）。代码仓库策略上嘉宾倾向 monorepo，理由是跨仓库提 issue 来回折腾不值得，但承认仓库变大、测试变慢、推送需谨慎。\n\n本章节围绕ML测试评分与系统复杂性展开。首先引用Google的ML Test Score论文，强调机器学习系统比传统软件更复杂。传统软件只需代码、单元测试和集成测试，而ML系统增加了模型训练过程，涉及代码与数据的组合，部署后还需应对新数据。因此测试范围扩大，包括数据测试、数据倾斜测试、预测监控等。最后将系统映射到ML基础设施测试、模型测试、数据倾斜与预测监控以及数据测试，分别对应训练系统、预测系统、服务系统和数据本身。\n\n本章节介绍了机器学习生产系统的评分标准，并分享了Google团队的调研结果。评分从0到5分：0分表示项目仍处于研究阶段，5分以上代表自动化测试和监控达到卓越水平，2到4分之间则有一定测试但仍有自动化空间。作者几年前访谈了36个使用机器学习系统的Google团队，用该标准评分，结果所有团队在所有维度上的平均分都低于1分，说明提升空间巨大。作者强调，这套标准更多是理想化的目标，并非每个团队都严格遵循，但值得大家努力追求和思考。\n\n本章节讨论了机器学习系统中代码仓库的组织策略，即单体仓库与多仓库的权衡。嘉宾倾向于将所有相关代码放在一个仓库中，包括训练、测试、部署以及移动端代码，类似谷歌的做法。这样做的优点是当依赖变化导致问题时，能通过统一的持续集成快速发现并修复，避免跨仓库沟通的延迟。但单体仓库也有缺点，如仓库过大、测试运行慢、推送需谨慎等。多仓库则通过版本控制进行协作，但可能导致团队间来回提交问题。最终建议根据实际情况选择，若拆分，训练系统可独立，因为可复用于多个模型。",
- "sourceUrl": "",
- "sourceLabel": "",
- "showId": "ai-evals-course",
- "showName": "AI 评估与全栈深度学习（课程精读）",
- "host": "Hamel Husain & Shreya Shankar 等",
- "publisher": "Parlance Labs / FSDL",
- "shelf": "AI 访谈与研究",
- "showRaw": "AI Evals / Full Stack Deep Learning",
- "sections": [
-  {
-   "id": "summary-0",
-   "title": "核心摘要",
-   "kind": "summary",
-   "paragraphs": [
-    "这集是 Full Stack Deep Learning 课程中关于 Google ML Test Score 论文的解读，核心冲突在于：ML 系统比传统软件多了一层「代码+数据→模型训练→部署→再被新数据冲击」的循环，因此测试面从单元/集成测试扩展到数据测试、数据倾斜、预测监控。嘉宾逐条念了评分细则（数据、模型、基础设施、监控四类），并给出一个扎心的数据点：作者几年前访谈了 36 个 Google 生产环境 ML 团队，用这套标准打分，所有团队在所有维度上的平均分都不到 1 分（满分 5 分）。",
-    "嘉宾给出的关键判断集中在资源受限时的优先级：第一是训练可复现（否则不算软件工程），第二是监控测试（防止生产数据分布漂移，比如分辨率从 600x800 被改成 1200x1600 导致模型静默失效），第三是重要数据切片上的模型质量（学术界 COCO 上 83%→84% 的进步不等于用户体验变好，自动驾驶不撞行人才是必须做对的事）。代码仓库策略上嘉宾倾向 monorepo，理由是跨仓库提 issue 来回折腾不值得，但承认仓库变大、测试变慢、推送需谨慎。",
-    "本章节围绕ML测试评分与系统复杂性展开。首先引用Google的ML Test Score论文，强调机器学习系统比传统软件更复杂。传统软件只需代码、单元测试和集成测试，而ML系统增加了模型训练过程，涉及代码与数据的组合，部署后还需应对新数据。因此测试范围扩大，包括数据测试、数据倾斜测试、预测监控等。最后将系统映射到ML基础设施测试、模型测试、数据倾斜与预测监控以及数据测试，分别对应训练系统、预测系统、服务系统和数据本身。",
-    "本章节介绍了机器学习生产系统的评分标准，并分享了Google团队的调研结果。评分从0到5分：0分表示项目仍处于研究阶段，5分以上代表自动化测试和监控达到卓越水平，2到4分之间则有一定测试但仍有自动化空间。作者几年前访谈了36个使用机器学习系统的Google团队，用该标准评分，结果所有团队在所有维度上的平均分都低于1分，说明提升空间巨大。作者强调，这套标准更多是理想化的目标，并非每个团队都严格遵循，但值得大家努力追求和思考。",
-    "本章节讨论了机器学习系统中代码仓库的组织策略，即单体仓库与多仓库的权衡。嘉宾倾向于将所有相关代码放在一个仓库中，包括训练、测试、部署以及移动端代码，类似谷歌的做法。这样做的优点是当依赖变化导致问题时，能通过统一的持续集成快速发现并修复，避免跨仓库沟通的延迟。但单体仓库也有缺点，如仓库过大、测试运行慢、推送需谨慎等。多仓库则通过版本控制进行协作，但可能导致团队间来回提交问题。最终建议根据实际情况选择，若拆分，训练系统可独立，因为可复用于多个模型。"
-   ]
-  },
-  {
-   "id": "contrarian-1",
-   "title": "非共识",
-   "kind": "contrarian",
-   "items": [
+  "slug": "2026-09-13-ml-ce-shi-ping-fen-2-ce",
+  "title": "ML 测试评分 (2) - 测试与部署 - 全栈深度学习",
+  "displayTitle": "ML 测试评分 (2) - 测试与部署 - 全栈深度学习",
+  "show": "AI 评估与全栈深度学习（课程精读）",
+  "guest": "",
+  "date": "2026-09-13",
+  "category": "AI 前沿",
+  "summary": "本节是全栈深度学习（Full Stack Deep Learning）“测试与部署”课程的第二部分，由联合创始人 Sergey Karayev 深度拆解 Google 经典论文《ML Test Score》。他首先点明机器学习系统比传统软件难测的根本原因：传统软件是“代码→部署→监控可用性”，单测与集成测试即可覆盖大部；而 ML 系统的代码输出的不是最终程序，而是一个由“代码 + 数据”共同驱动的“模型训练过程”，训练产出部署上线后还要持续承受外部新数据的冲击。因此，测试面必然从软件代码外溢到数据测试、数据倾斜测试、预测监控与更广的集成测试，并分别映射到数据本身、训练系统（基础设施测试）、预测系统（模型测试）与服务系统（监控）四大层面。\n\n随后，Sergey 逐条通读了 ML Test Score 涵盖数据、模型、基础设施与监控四大维度的 28 项检查细则，包括特征 Schema、收益成本审计、隐私控制、离线与在线指标对齐、超参调优、简单基线对比、重要数据切片质量、偏见与包容性测试、训练可复现、金丝雀发布与一键回滚、依赖变更告警及数值稳定性等。最发人深省的数据来自评分刻度与调研结果：按 0–5 分制（0 分为科研项目，5 分以上为极高自动化测试水平），论文作者访谈了 Google 内部 36 支已把 ML 推上生产的团队，结果所有团队在全部维度上的平均分竟然不到 1 分——这说明这套清单本质上是行业共同追求的“理想化北极星”，而非大厂都已全盘落地的底线。\n\n课堂后半段进入高密度的现场答疑，串联起 ML 工程落地中最棘手的架构与协作问题。针对隐私控制，他建议在进入模型前直接丢弃用户名等敏感列，或将其映射为不可反匿名化的 ID；针对代码组织，他旗帜鲜明地倾向 Google 式的 Monorepo（把训练、模型甚至移动端代码放进同一仓库），因为不同技术栈和依赖演进速度不同，分仓协作只能陷入“跨仓提 issue→锁版本→催升级”的低效拉扯，同时他也认同现场学员的补充——单仓并不意味着只有一个巨型构建产物，若确实必须拆仓，最值得独立的是可跨模型复用的训练系统。他还澄清了数值不稳定性（输入微变引发计算溢出）与 Model Spec（跨团队输入输出契约），并直言这份源自传统特征工程与逻辑回归时代的清单，对深度学习团队并非字字适用。\n\n全课最具实操价值的收束，是 Sergey 对“资源受限时该如何排优先级”的回答。他直接给出了三条不可妥协的生死防线：第一是“训练可复现”，若回不到过去的状态，就根本不算在做软件工程；第二是“生产监控”，警惕“训练完部署好就撒手不管”的错觉，否则上游团队把输入图像分辨率从 600×800 改成 1200×1600 时，模型会静默崩溃而你浑然不知；第三是“重要数据切片上的模型质量”，他犀利批评学术界出身的工程师过于迷恋 COCO 上 83% 涨到 84% 的单一平均指标，而真实用户体验取决于基础关键场景绝不翻车（如自动驾驶绝不能撞行人），必须把致命用例显式抽离成独立的“功能测试”，绝不让它们被平均指标掩盖。",
+  "sourceUrl": "",
+  "sourceLabel": "",
+  "showId": "ai-evals-course",
+  "showName": "AI 评估与全栈深度学习（课程精读）",
+  "host": "Sergey Karayev（全栈深度学习联合创始人）",
+  "publisher": "Parlance Labs / FSDL",
+  "shelf": "AI 访谈与研究",
+  "showRaw": "AI Evals / Full Stack Deep Learning",
+  "sections": [
     {
-     "text": "作者访谈了 36 个 Google 生产环境中的 ML 团队，用 ML Test Score 打分，结果所有团队在所有维度上的平均分都不到 1 分（满分 5 分）。",
-     "detail": "常见看法：多数人会把这一点理解成常规叙事的延续，而嘉宾的判断恰恰相反。"
+      "id": "summary-0",
+      "title": "核心摘要",
+      "kind": "summary",
+      "paragraphs": [
+        "本节是全栈深度学习（Full Stack Deep Learning）“测试与部署”课程的第二部分，由联合创始人 Sergey Karayev 深度拆解 Google 经典论文《ML Test Score》。他首先点明机器学习系统比传统软件难测的根本原因：传统软件是“代码→部署→监控可用性”，单测与集成测试即可覆盖大部；而 ML 系统的代码输出的不是最终程序，而是一个由“代码 + 数据”共同驱动的“模型训练过程”，训练产出部署上线后还要持续承受外部新数据的冲击。因此，测试面必然从软件代码外溢到数据测试、数据倾斜测试、预测监控与更广的集成测试，并分别映射到数据本身、训练系统（基础设施测试）、预测系统（模型测试）与服务系统（监控）四大层面。",
+        "随后，Sergey 逐条通读了 ML Test Score 涵盖数据、模型、基础设施与监控四大维度的 28 项检查细则，包括特征 Schema、收益成本审计、隐私控制、离线与在线指标对齐、超参调优、简单基线对比、重要数据切片质量、偏见与包容性测试、训练可复现、金丝雀发布与一键回滚、依赖变更告警及数值稳定性等。最发人深省的数据来自评分刻度与调研结果：按 0–5 分制（0 分为科研项目，5 分以上为极高自动化测试水平），论文作者访谈了 Google 内部 36 支已把 ML 推上生产的团队，结果所有团队在全部维度上的平均分竟然不到 1 分——这说明这套清单本质上是行业共同追求的“理想化北极星”，而非大厂都已全盘落地的底线。",
+        "课堂后半段进入高密度的现场答疑，串联起 ML 工程落地中最棘手的架构与协作问题。针对隐私控制，他建议在进入模型前直接丢弃用户名等敏感列，或将其映射为不可反匿名化的 ID；针对代码组织，他旗帜鲜明地倾向 Google 式的 Monorepo（把训练、模型甚至移动端代码放进同一仓库），因为不同技术栈和依赖演进速度不同，分仓协作只能陷入“跨仓提 issue→锁版本→催升级”的低效拉扯，同时他也认同现场学员的补充——单仓并不意味着只有一个巨型构建产物，若确实必须拆仓，最值得独立的是可跨模型复用的训练系统。他还澄清了数值不稳定性（输入微变引发计算溢出）与 Model Spec（跨团队输入输出契约），并直言这份源自传统特征工程与逻辑回归时代的清单，对深度学习团队并非字字适用。",
+        "全课最具实操价值的收束，是 Sergey 对“资源受限时该如何排优先级”的回答。他直接给出了三条不可妥协的生死防线：第一是“训练可复现”，若回不到过去的状态，就根本不算在做软件工程；第二是“生产监控”，警惕“训练完部署好就撒手不管”的错觉，否则上游团队把输入图像分辨率从 600×800 改成 1200×1600 时，模型会静默崩溃而你浑然不知；第三是“重要数据切片上的模型质量”，他犀利批评学术界出身的工程师过于迷恋 COCO 上 83% 涨到 84% 的单一平均指标，而真实用户体验取决于基础关键场景绝不翻车（如自动驾驶绝不能撞行人），必须把致命用例显式抽离成独立的“功能测试”，绝不让它们被平均指标掩盖。"
+      ]
     },
     {
-     "text": "ML 系统的复杂性来源：传统软件是代码→部署→监控；ML 系统里代码输出的不是系统，而是一个「过程」——模型训练，而训练是代码和数据的组合，部署后还要被新数据持续冲击。",
-     "detail": "常见看法：多数人会把这一点理解成常规叙事的延续，而嘉宾的判断恰恰相反。"
+      "id": "quotes-1",
+      "title": "金句",
+      "kind": "quotes",
+      "items": [
+        {
+          "text": "在机器学习软件系统里，你的代码输出的不是最终运行的系统，而是一个“过程”——模型训练；而模型训练是代码与数据的共同产物。",
+          "detail": "一语道破 ML 系统测试复杂度远高于传统软件的结构性根源。 —— Sergey Karayev",
+          "timestamp": 52,
+          "timestampLabel": "0:52"
+        },
+        {
+          "text": "论文作者访谈了 Google 内部 36 支运行生产级 ML 系统的团队，用这套标准逐项打分，结果所有团队在几乎所有维度上的平均分都不到 1 分。",
+          "detail": "用 Google 内部的真实摸底数据打破对完美工程体系的幻想。 —— Sergey Karayev",
+          "timestamp": 258,
+          "timestampLabel": "4:18"
+        },
+        {
+          "text": "这套评分细则并不是每个 Google 团队都一丝不苟照搬的现状，而是一份我们都应该认真思考并向往的理想化准则。",
+          "detail": "点明 ML Test Score 作为行业北极星而非焦虑制造机的正确用法。 —— Sergey Karayev",
+          "timestamp": 278,
+          "timestampLabel": "4:38"
+        },
+        {
+          "text": "如果不同团队在各自仓库工作，他们只能靠极其死板的版本管理来沟通；而在同一个仓库里，一个团队改坏了另一个团队的东西会立刻暴露，迭代反而更快。",
+          "detail": "从依赖演进速度与跨团队反馈闭环剖析 Monorepo 的核心优势。 —— Sergey Karayev",
+          "timestamp": 528,
+          "timestampLabel": "8:48"
+        },
+        {
+          "text": "如果必须拆分成多个仓库，最合理的是把训练系统单独拆出来，因为同一套训练流程可以复用于多个不同的模型。",
+          "detail": "给出多仓库架构下最具工程合理性的切分边界。 —— Sergey Karayev",
+          "timestamp": 580,
+          "timestampLabel": "9:40"
+        },
+        {
+          "text": "Model Spec 本质上是不同团队之间的一份契约：我告诉你我对输入特征有什么预期，同时向你承诺我会产出什么样的输出。",
+          "detail": "解释处于上下游团队夹心层中的生产模型如何建立清晰接口边界。 —— Sergey Karayev",
+          "timestamp": 682,
+          "timestampLabel": "11:22"
+        },
+        {
+          "text": "在所有测试里，训练可复现必须排第一——如果你连回到之前的状态都做不到，那你根本就不算在做软件工程。",
+          "detail": "回答资源受限时最不能砍掉的底线能力。 —— Sergey Karayev",
+          "timestamp": 725,
+          "timestampLabel": "12:05"
+        },
+        {
+          "text": "最大的危险在于，你以为把模型训练好、部署上线就大功告成了，于是停止关注它——而数据进入生产的方式随时可能以超出你掌控的方式发生变化。",
+          "detail": "阐明为什么生产监控必须排在资源受限清单的第二位。 —— Sergey Karayev",
+          "timestamp": 745,
+          "timestampLabel": "12:25"
+        },
+        {
+          "text": "训练时图像分辨率是 600×800，生产中别的团队突然改成了 1200×1600，你的模型已经彻底坏了，你却一无所知——因为你压根不会假设这种事会发生。",
+          "detail": "用极具画面感的真实事故场景揭示 ML 系统的静默失效风险。 —— Sergey Karayev",
+          "timestamp": 761,
+          "timestampLabel": "12:41"
+        },
+        {
+          "text": "在学术界，COCO 上的指标从 83% 涨到 84% 就是胜利；但在真实世界里，好的用户体验往往意味着你在基础场景上永远不要犯错。",
+          "detail": "指出学术界出身的工程师在评估生产模型时最容易踩的思维盲区。 —— Sergey Karayev",
+          "timestamp": 848,
+          "timestampLabel": "14:08"
+        },
+        {
+          "text": "把那些绝对必须做对的关键样例显式固化成一套“功能测试”，而不是把它们混在验证集里，让它们的真实表现被一个汇总指标掩盖掉。",
+          "detail": "将“重要数据切片”理念转化为可落地的工程测试方法。 —— Sergey Karayev",
+          "timestamp": 894,
+          "timestampLabel": "14:54"
+        }
+      ]
     },
     {
-     "text": "资源受限时的测试优先级：第一是训练可复现（无法回到原状态就不算在做软件工程），第二是监控测试（防止生产数据分布漂移），第三是重要数据切片上的模型质量。",
-     "detail": "常见看法：多数人会把这一点理解成常规叙事的延续，而嘉宾的判断恰恰相反。"
+      "id": "contrarian-2",
+      "title": "非共识",
+      "kind": "contrarian",
+      "items": [
+        {
+          "text": "即便在论文诞生地 Google，36 支生产级 ML 团队在 ML Test Score 所有维度上的平均分也低于 1 分（满分 5 分），这套清单是理想化的演进方向而非连大厂都已达标的最低准入门槛。",
+          "detail": "常见看法：Google 提出的 ML 工程标准代表着大厂普遍落地的基线水平，自己团队达不到高分就说明工程极其不合格。",
+          "timestamp": 258,
+          "timestampLabel": "4:18"
+        },
+        {
+          "text": "ML 系统的测试复杂性本质上来自中间多了一层“代码 + 数据→训练过程”的产物，以及上线后持续被外部新数据冲击的反馈环，绝不能靠给模型代码多补单元测试来解决。",
+          "detail": "常见看法：ML 系统也是软件系统，只要沿用传统软件工程的单元测试、集成测试和宕机监控就足够保障稳定。",
+          "timestamp": 52,
+          "timestampLabel": "0:52"
+        },
+        {
+          "text": "ML Test Score 带有浓厚的传统特征工程与逻辑回归时代烙印（例如大量条款围绕人工 feature 审计），深度学习团队不必盲目照单全收，而应筛选真正适配自身范式的条款。",
+          "detail": "常见看法：顶级大厂总结的 ML 工程检查清单具有普适性，所有深度学习项目都应该逐条原样套用。",
+          "timestamp": 659,
+          "timestampLabel": "10:59"
+        },
+        {
+          "text": "模型部署上线不是项目的终点而是高危期的起点；只要上游数据管道在无人通知的情况下改动（如图像分辨率翻倍），模型就会在没有任何程序报错的状态下静默崩溃。",
+          "detail": "常见看法：模型最难的是离线训练和调优，一旦验证指标达标并顺利部署上线，维护成本就很低、基本大功告成。",
+          "timestamp": 745,
+          "timestampLabel": "12:25"
+        },
+        {
+          "text": "整体验证集指标的稳步上涨（如从 83% 提到 84%）并不等价于用户体验提升，用户根本不在乎模型在复杂边缘案例上有多炫技，只在乎高频基础场景绝不能出低级错误。",
+          "detail": "常见看法：只要模型在标准测试集上的综合指标（如 PR 曲线下面积或准确率）持续创新高，产品体验就会同步变好。",
+          "timestamp": 832,
+          "timestampLabel": "13:52"
+        },
+        {
+          "text": "决定产品生死的关键用例必须单独抽离为硬性通过的“功能测试”，一旦混入大验证集参与平均指标计算，致命短板就会被庞大的普通样本彻底稀释和掩盖。",
+          "detail": "常见看法：把关键样本一起放进全局验证集里统一评测，既省事又能客观反映模型的综合泛化能力。",
+          "timestamp": 894,
+          "timestampLabel": "14:54"
+        },
+        {
+          "text": "看似泾渭分明的移动端代码与 ML 模型/训练代码，放进同一个 Monorepo 反而比拆仓更高效——移动 OS 升级震坏模型时，统一 CI 能立刻定位并就地修复，避免跨仓反复提 issue 催发版。",
+          "detail": "常见看法：移动端 App 和机器学习模型属于完全不同的技术栈与团队，理应拆分到各自独立的代码仓库以实现解耦。",
+          "timestamp": 396,
+          "timestampLabel": "6:36"
+        },
+        {
+          "text": "采用单仓库（Monorepo）并不会强迫你打出一个庞大臃肿的单一二进制文件，代码仓库组织与构建产物拆分是两回事，单仓同样可以分别产出移动端与服务端等多个独立 artifacts。",
+          "detail": "常见看法：把所有代码塞进一个大仓库，必然导致构建产物臃肿耦合、移动端和服务端被迫绑在一起发布。",
+          "timestamp": 482,
+          "timestampLabel": "8:02"
+        },
+        {
+          "text": "资源捉襟见肘时，第一优先级既不是继续调优模型，也不是堆砌数据测试，而是确保“训练可复现”——无法回到历史状态的系统连软件工程的门槛都没跨进去。",
+          "detail": "常见看法：小团队人手紧张时，应该优先把精力投在提升模型精度和快速上线功能，复现性之类的基础设施可以等以后再补。",
+          "timestamp": 725,
+          "timestampLabel": "12:05"
+        },
+        {
+          "text": "必须把“确认更简单的模型不会更好”和“没有特征的维护成本过高”做成常态化检查，逼迫复杂模型和新增特征持续自证其边际价值，而不是默认越复杂、特征越多就越先进。",
+          "detail": "常见看法：在工业界做 ML 迭代，不断堆叠新特征、换用更复杂的模型架构是提升效果最稳妥的路径。",
+          "timestamp": 114,
+          "timestampLabel": "1:54"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "title": "暴论",
+      "kind": "hotTakes",
+      "items": [
+        {
+          "text": "如果训练无法复现，你根本不算在做软件工程。",
+          "detail": "Sergey 将“训练可复现”排在所有测试项的绝对第一位。在他看来，连回退到之前某个已知状态都做不到的 ML 工作流，依然停留在手工作坊式的实验阶段，谈不上任何工程可靠性。",
+          "timestamp": 725,
+          "timestampLabel": "12:05"
+        },
+        {
+          "text": "36 支 Google 生产 ML 团队，测试评分全员不及格。",
+          "detail": "按照 Google 自己设计的 0–5 分制 ML Test Score 标准，内部 36 个已在生产环境跑起来的 ML 团队在所有维度的平均分居然不到 1 分，狠狠戳破了“大厂早就实现完美自动化 ML 测试”的滤镜。",
+          "timestamp": 278,
+          "timestampLabel": "4:38"
+        },
+        {
+          "text": "所有测试项得零分的线上模型，本质上只是科研项目。",
+          "detail": "哪怕一个模型已经挂在生产服务器上对外吐结果，只要在数据、模型、基础设施与监控四大维度都拿 0 分，它就还不配被称为真正的生产系统，随时可能因外部变化彻底失控。",
+          "timestamp": 239,
+          "timestampLabel": "3:59"
+        },
+        {
+          "text": "以为训练完上线就结束了，模型会在你眼皮底下静默死亡。",
+          "detail": "传统软件挂了通常会直接报错宕机，但 ML 模型在输入数据分布或尺寸被上游团队悄悄改掉后，依然会面不改色地持续输出错误预测，没有监控就等于彻底失明。",
+          "timestamp": 745,
+          "timestampLabel": "12:25"
+        },
+        {
+          "text": "学术指标涨了 1%，不代表真实用户体验变好哪怕一点。",
+          "detail": "在 COCO 上把分割指标从 83% 刷到 84% 足以发论文庆祝，但在真实产品里，用户根本不买复杂难题的账——只要你在显而易见的基础场景里翻车一次，信任就崩塌了。",
+          "timestamp": 848,
+          "timestampLabel": "14:08"
+        },
+        {
+          "text": "把移动端和模型拆仓互提 issue，纯属不值得的自我折腾。",
+          "detail": "一旦底层 OS 升级导致模型异常，多仓库团队不得不在两个仓库间来回开 issue、改代码、升版本号；Sergey 直言这种来回扯皮的沟通税完全不划算，不如放进同一个 Monorepo 用统一 CI 秒级暴露。",
+          "timestamp": 446,
+          "timestampLabel": "7:26"
+        },
+        {
+          "text": "把保命用例塞进平均指标里，就是替致命漏洞打掩护。",
+          "detail": "自动驾驶不撞行人和测准单车道宽度完全不在一个重要级别。把关键切片混在验证集里只看一个综合得分，等于亲手掩盖了最不能出事的边界失效。",
+          "timestamp": 894,
+          "timestampLabel": "14:54"
+        },
+        {
+          "text": "成本过高的特征，哪怕有点用也该被审计挡在门外。",
+          "detail": "ML Test Score 数据测试明确要求“每个特征都有益”且“没有特征的成本过高”。一个维护开销巨大、容易引入技术债的特征，即使带来微弱增益，在生产系统里也是一笔亏本买卖。",
+          "timestamp": 114,
+          "timestampLabel": "1:54"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "title": "实战故事",
+      "kind": "stories",
+      "items": [
+        {
+          "text": "Google 36 支生产 ML 团队的“平均分不到 1 分”大摸底",
+          "detail": "提出 ML Test Score 的 Google 论文作者团队（与《Hidden Technical Debt in Machine Learning Systems》和《Rules of Machine Learning》作者高度重合），曾访谈了 Google 内部 36 支已在生产环境部署 ML 系统的团队，并用这套涵盖数据、模型、基础设施与监控的 0–5 分制评分标准逐一打分（0 分为科研项目，2–4 分为有一定测试但仍可更自动化，5 分以上为卓越自动化水平）。结果出乎所有人意料：所有团队在几乎全部维度上的平均分竟然都低于 1 分。\n启示：顶级科技公司的真实工程水位也远非教科书般完美，面对庞大的 MLOps 最佳实践清单，团队不必陷入“一步到位”的完美主义焦虑，而应把它当成循序渐进的路线图。",
+          "timestamp": 258,
+          "timestampLabel": "4:18"
+        },
+        {
+          "text": "图像分辨率从 600×800 被改成 1200×1600 的静默灾难",
+          "detail": "Sergey 举了一个极具代表性的生产事故场景：你在做图像预测任务，模型训练时使用的图片分辨率一直是 600×800，训练完上线后一切看似岁月静好。直到某天，生产链路上的另一个团队单方面决定把输入图像升级成 1200×1600。你的模型瞬间崩溃、预测质量暴跌，但系统并没有抛出显眼宕机警报，而你更是浑然不知——因为从建模者的直觉出发，你压根不会预设上游分辨率会凭空改变。\n启示：生产环境中的数据链路永远不会静止不变，必须布设上游依赖变更通知、输入数据不变量（如张量形状校验）告警或训练/服务分布倾斜监测，才能在静默失效演变成业务事故前及时止损。",
+          "timestamp": 761,
+          "timestampLabel": "12:41"
+        },
+        {
+          "text": "移动 OS 升级震碎模型后的跨仓库拉锯战",
+          "detail": "当一个机器学习模型最终需要部署到移动端 App 中时，往往牵涉移动代码、模型代码与训练代码三部分。Sergey 描绘了分仓协作的典型噩梦：某天团队升级了所支持的移动操作系统版本，结果直接把模型跑崩了，而根因必须修在模型代码里而非移动代码里。如果分属两个仓库，移动团队只能先向模型仓提 issue；等模型团队修完并发布新版本后，还得反过来向移动仓提 issue 催促升级模型版本号。反之，如果全部放进同一个 Monorepo 并共用一套持续集成（CI），破坏会在第一时间暴露并就地修复。\n启示：仓库拆分策略的本质是权衡“跨团队依赖演进速度”与“大仓测试开销”，当上下游耦合紧密且易互相震坏时，用统一仓库换取零延迟的集成反馈远胜于死板的跨仓版本号接力。",
+          "timestamp": 396,
+          "timestampLabel": "6:36"
+        },
+        {
+          "text": "Microsoft COCO 从 83% 到 84% 却赢不了真实用户",
+          "detail": "Sergey 剖析了学术背景工程师转战工业界时最常碰壁的一课：在学术界，所有人都在同一个公开基准（如 Microsoft COCO）上打榜，用分割任务的 PR 曲线下面积（AUPRC）这一个数字论英雄——今年做到 83%，明年刷到 84%，就是一场无可争议的胜利。但放到真实产品中，用户根本感受不到复杂难例上多出来的 1%，反而会对模型在显而易见的基础场景里犯的蠢错深恶痛绝。\n启示：工业界评估模型不能只盯全局平均分，必须跳出刷榜思维，站在终端用户的真实感知去定义“绝不能错的基础体验”。",
+          "timestamp": 832,
+          "timestampLabel": "13:52"
+        },
+        {
+          "text": "自动驾驶里的“绝不撞行人”与“单车道宽度”",
+          "detail": "为了把抽象的“重要数据切片（important data slices）”讲透，Sergey 拿自动驾驶做对比：同样是感知系统面对的样本，不同数据切片的权重天差地别——确保车辆绝对不会撞到行人是生死红线，而在一条单车道公路上精确测出车道线的确切位置或宽度，其重要性则远远排在后面。如果只把所有样本混在同一个验证集里算综合指标，撞行人的致命失误完全可能被海量普通路况的高分冲淡。\n启示：必须按业务后果严重程度对数据切片分级，将生死攸关的关键样例单独固化为必过的“功能测试（functionality tests）”，让每一次模型上线前都必须逐条过关。",
+          "timestamp": 873,
+          "timestampLabel": "14:33"
+        },
+        {
+          "text": "同一张数据库表里的“用户姓名”与“网站行为”脱敏",
+          "detail": "现场学员追问数据流水线中的隐私控制具体该怎么做，Sergey 给出了一个贴近日常研发的例子：原始数据库、数据表或日志里，用户的敏感字段（如真实姓名、用户名）与模型真正需要的非敏感信号（如用户在网站上的点击/操作行为）往往混在同一条记录里。如果直接把整表送进训练流水线，敏感隐私就会悄然渗入模型与中间数据。工程上最稳妥的做法，是在进入模型前直接丢弃用户名列，或者将其映射为无法被反匿名化还原的随机 ID。\n启示：隐私合规不是模型上线后再打的补丁，而是数据管道入口处就必须强制执行的字段裁剪与不可逆匿名化机制。",
+          "timestamp": 316,
+          "timestampLabel": "5:16"
+        },
+        {
+          "text": "夹在上下游团队之间的模型如何靠 Model Spec 签契约",
+          "detail": "面对学员关于“什么是 Model Spec 以及为何要给它做单元测试”的疑问，Sergey 把镜头拉回真实的大厂多团队协作现场：你负责维护的模型往往既不直接生产原始数据，也不直接面向最终界面，而是夹在中间——上游有别的团队不断产出特征数据，下游有另一个团队消费你的模型输出去驱动自己的模型或业务应用。这时，Model Spec 就是三方之间的正式契约，白纸黑字写清楚“我要求输入特征长什么样”以及“我保证会输出什么格式与含义”，并通过评审与单元测试确保契约不被暗中违背。\n启示：在多团队串联的 ML 流水线里，模型接口契约（Model Spec）与代码单测同等重要，它能把隐性的口头假设显性化、可测试化。",
+          "timestamp": 682,
+          "timestampLabel": "11:22"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "title": "经验法则",
+      "kind": "heuristics",
+      "items": [
+        {
+          "text": "资源受限三步止血法（可复现 → 监控 → 关键切片）",
+          "detail": "当团队人手与时间极其有限、无法覆盖全部 28 项测试时，严格按此顺序保底：① 确保训练完全可复现；② 上线生产监控防止数据变化引发静默失效；③ 守住重要数据切片上的模型质量，其余项目随团队成熟度逐步补齐。",
+          "timestamp": 725,
+          "timestampLabel": "12:05"
+        },
+        {
+          "text": "四维测试与系统模块映射法",
+          "detail": "规划 ML 测试体系时，将四大测试类别精准锚定到对应子系统：数据测试管数据本身，基础设施测试管训练系统，模型测试管预测系统，数据倾斜与预测监控管在线服务系统，避免遗漏任何一个风险暴露面。",
+          "timestamp": 88,
+          "timestampLabel": "1:28"
+        },
+        {
+          "text": "0–5 分制生产成熟度自评刻度",
+          "detail": "用统一刻度给线上 ML 系统做体检：0 分代表仍停留在科研项目阶段，2–4 分表示已有基础测试但仍具较高自动化空间，5 分及以上才代表具备卓越的自动化测试与监控能力，借此量化每次工程治理的进展。",
+          "timestamp": 239,
+          "timestampLabel": "3:59"
+        },
+        {
+          "text": "特征 Schema 与成本收益双重守门",
+          "detail": "在数据接入层用 Schema 显式锁定特征预期，并定期审计所有特征：既验证每个特征确实带来正向收益，又检查是否存在维护成本过高的特征，同时兼顾业务层面的元需求（meta-level requirements）并对全部特征代码编写测试。",
+          "timestamp": 114,
+          "timestampLabel": "1:54"
+        },
+        {
+          "text": "数据流水线最小权限脱敏法则",
+          "detail": "只要原始日志或数据表中混杂敏感信息（如用户名）与非敏感业务特征（如用户行为），就在进入模型前强制执行“能删则删，必留则匿名”：直接剔除敏感列，或将其映射为不可反匿名化的 ID，从源头阻断隐私泄露。",
+          "timestamp": 316,
+          "timestampLabel": "5:16"
+        },
+        {
+          "text": "金丝雀发布与一键回滚安全网",
+          "detail": "新模型切全量前必须先经过金丝雀发布（canarying），仅让一小部分真实生产流量或预测任务走新模型；一旦监控发现指标回退或异常，影响范围被严格锁死在极小比例用户内，并确保随时能够安全回滚至旧版本。",
+          "timestamp": 182,
+          "timestampLabel": "3:02"
+        },
+        {
+          "text": "关键样例固化为“功能测试”法则",
+          "detail": "不要把决定产品底线的关键场景混在常规验证集里看平均分。专门挑出业务上绝对不容出错的核心样本（重要数据切片），编纂成独立的功能测试集（functionality test），作为每次发版必须全部通过的硬门槛。",
+          "timestamp": 894,
+          "timestampLabel": "14:54"
+        },
+        {
+          "text": "上游依赖变更与数据不变量主动告警法则",
+          "detail": "不要寄希望于上游团队改动数据前会主动口头通知你。在生产监控中落地三道防线之一或组合：依赖变更自动通知、输入数据不变量校验（如图像尺寸/张量形状异常告警），以及训练与服务数据分布倾斜监测。",
+          "timestamp": 792,
+          "timestampLabel": "13:12"
+        },
+        {
+          "text": "默认 Monorepo、优先独立训练系统的拆仓准则",
+          "detail": "能放进一个仓库的代码（含模型与调用端）尽量合仓并用统一 CI 降低跨团队版本扯皮，同时通过多产物构建避免打出巨型单体二进制；若因仓库过大、测试过慢必须拆仓，优先把可复用于多个模型的训练系统独立出来。",
+          "timestamp": 580,
+          "timestampLabel": "9:40"
+        },
+        {
+          "text": "Model Spec 契约化与数值溢出防线",
+          "detail": "当模型位于多团队数据链路的中间环节时，将预期输入特征与承诺输出写成经评审和单元测试的 Model Spec 契约；同时在监控中盯紧数值稳定性，防止输入出现细微扰动时触发计算溢出或结果剧烈畸变。",
+          "timestamp": 634,
+          "timestampLabel": "10:34"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "title": "章节脉络",
+      "kind": "chapters",
+      "items": [
+        {
+          "text": "ML 系统复杂性根源与四维测试映射",
+          "detail": "00:00:00–00:01:54 · 从 Google 技术债与 ML 规则经典论文切入，剖析“代码+数据→训练过程→部署后受新数据冲击”为何扩大测试面，并将四类测试映射到对应子系统。",
+          "timestamp": 0,
+          "timestampLabel": "0:00"
+        },
+        {
+          "text": "ML Test Score 细则（上）：数据测试与模型测试",
+          "detail": "00:01:54–00:02:46 · 逐条梳理 7 项数据测试（Schema、成本收益、隐私等）与 7 项模型测试（Specs、离线在线相关性、简单基线、重要切片与包容性偏差等）。",
+          "timestamp": 114,
+          "timestampLabel": "1:54"
+        },
+        {
+          "text": "ML Test Score 细则（下）：基础设施与生产监控",
+          "detail": "00:02:46–00:03:54 · 逐条梳理 7 项基础设施测试（可复现、金丝雀发布、一键回滚等）与 7 项监控测试（依赖告警、数据倾斜、数值稳定与计算性能等）。",
+          "timestamp": 166,
+          "timestampLabel": "2:46"
+        },
+        {
+          "text": "0–5 分制刻度与 Google 36 支团队摸底真相",
+          "detail": "00:03:54–00:05:02 · 解释 0 分、2–4 分与 5 分以上的含义，揭晓 Google 36 支生产 ML 团队在全维度平均分不到 1 分的调研结果，定调其“理想化准则”属性。",
+          "timestamp": 234,
+          "timestampLabel": "3:54"
+        },
+        {
+          "text": "课堂答疑（一）：数据流水线隐私控制实操",
+          "detail": "00:05:02–00:05:54 · 以用户姓名与站内行为混存于同一数据表为例，说明直接丢弃敏感列或映射为不可反匿名化 ID 的脱敏做法。",
+          "timestamp": 302,
+          "timestampLabel": "5:02"
+        },
+        {
+          "text": "课堂答疑（二）：Monorepo vs 多仓库与拆仓边界",
+          "detail": "00:05:54–00:09:54 · 结合移动端部署与 OS 升级踩坑案例，深度权衡单仓与多仓的依赖演进速度、多产物构建，并指出若须拆仓应优先独立训练系统。",
+          "timestamp": 354,
+          "timestampLabel": "5:54"
+        },
+        {
+          "text": "课堂答疑（三）：数值稳定性与 Model Spec 契约",
+          "detail": "00:09:54–00:11:55 · 详解输入微变导致的计算溢出风险，以及 Model Spec 作为上下游团队契约的本质，同时指出该框架对深度学习工作流并非全部适用。",
+          "timestamp": 594,
+          "timestampLabel": "9:54"
+        },
+        {
+          "text": "课堂答疑（四）：资源受限时的前两大生死优先级",
+          "detail": "00:11:55–00:13:30 · 确立第一优先级“训练可复现”与第二优先级“生产监控”，以 600×800 图像被上游改成 1200×1600 为例警示静默失效。",
+          "timestamp": 715,
+          "timestampLabel": "11:55"
+        },
+        {
+          "text": "课堂答疑（五）：重要数据切片与功能测试收束",
+          "detail": "00:13:30–00:15:46 · 确立第三优先级“重要数据切片质量”，借 COCO 指标与自动驾驶对比引出“功能测试”方法论，并总结三大核心优先级结束本节。",
+          "timestamp": 810,
+          "timestampLabel": "13:30"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "viewpoints-2",
-   "title": "核心观点",
-   "kind": "viewpoints",
-   "items": [
+  ],
+  "transcript": [
     {
-     "text": "作者访谈了 36 个 Google 生产环境中的 ML 团队，用 ML Test Score 打分，结果所有团队在所有维度上的平均分都不到 1 分（满分 5 分）。",
-     "detail": "连 Google 内部生产 ML 系统的平均分都不到 1/5，说明这套标准是理想化目标而非现状基线，能直接用来反驳「我们测试做得不够」的焦虑。",
-     "timestamp": 266
+      "speaker": "Sergey Karayev",
+      "text": "To formalize, just thinking about all these different components, there's a helpful paper called the ML Test Score, which is really by the same people at Google or overlapping set of people that published the work that we found useful yesterday and that Chevalier actually pointed to also in his lecture yesterday, which is Machine Learning: The High-Interest Credit Card of Technical Debt, Hidden Technical Debt in Machine Learning Systems,",
+      "timestamp": 0
     },
     {
-     "text": "ML 系统的复杂性来源：传统软件是代码→部署→监控；ML 系统里代码输出的不是系统，而是一个「过程」——模型训练，而训练是代码和数据的组合，部署后还要被新数据持续冲击。",
-     "detail": "把 ML 测试面扩大的根因讲清楚了：不是测试变多，而是系统里多了一个由数据驱动的中间产物。",
-     "timestamp": 44
+      "speaker": "Sergey Karayev",
+      "text": "and Rules of Machine Learning: Best Practices for ML Engineering. So what is the source of complexity?",
+      "timestamp": 28
     },
     {
-     "text": "资源受限时的测试优先级：第一是训练可复现（无法回到原状态就不算在做软件工程），第二是监控测试（防止生产数据分布漂移），第三是重要数据切片上的模型质量。",
-     "detail": "给出了一个可以直接抄的「砍需求」顺序，比泛泛说「测试都重要」有用得多。",
-     "timestamp": 727
+      "speaker": "Sergey Karayev",
+      "text": "Well, when you're writing traditional software, you have your code and then you deploy it, it's a running system, you have unit tests for the code. Maybe you have integration tests for how it interfaces with other systems that are running, and then as it's running, you just monitor and make sure it's still up.",
+      "timestamp": 36
     },
     {
-     "text": "你训练时图像分辨率是 600x800，生产环境里另一个团队把它改成 1200x1600，模型坏了但你根本不知道——因为你不会假设这种事会发生。",
-     "detail": "一个具体到能复述的静默失效场景，是「为什么监控测试排第二」最有说服力的论据。",
-     "timestamp": 761
+      "speaker": "Sergey Karayev",
+      "text": "In a machine learning software system, you have your code, and you have unit tests for your code, but the code actually outputs something that is a process, which is model training. And model training is a combination of your code and data.",
+      "timestamp": 52
     },
     {
-     "text": "「重要数据切片」的含义：不同数据片段重要性不同。自动驾驶里不撞行人绝对重要，车道的确切位置或宽度可能没那么重要——这些关键例子应该被显式编纂成一组测试，而不是混在验证集里被平均指标掩盖。",
-     "detail": "把「重要数据切片」从抽象名词落成可操作做法：单独建关键例子集，不让它们被 aggregate metric 稀释。",
-     "timestamp": 873
+      "speaker": "Sergey Karayev",
+      "text": "And then the result of that is what gets deployed as a running system. The running system responds to other data that comes in. So there's a bunch of other tests now. There's the data tests, data skew tests, maybe a prediction monitoring, and the integration tests have to cover more kind of surface area.",
+      "timestamp": 70
     },
     {
-     "text": "monorepo vs 多仓库的本质是「不同东西以不同速度演进」：同仓库团队能立刻看到自己改坏了别人什么，多仓库团队只能靠版本管理和互相提 issue，来回折腾不值得。",
-     "detail": "把仓库策略从「习惯问题」提升到「依赖演进速度与团队沟通成本」的权衡框架。",
-     "timestamp": 517
+      "speaker": "Sergey Karayev",
+      "text": "If we want to map our system onto this system, then I think it kind of goes like this. The ML infrastructure tests are a test of the training system. The model tests are tests of the prediction system, all these data skew monitoring and prediction monitoring tests are monitoring of the serving system, and then your data tests are something about your data.",
+      "timestamp": 88
     },
     {
-     "text": "ML Test Score 的评分刻度：0 分=还是研究项目不是生产系统，5 分以上=异常级别的自动化测试和监控，2-4 分之间=有一些测试但还能自动化更多。",
-     "detail": "一个可以直接拿去给团队自评的 0-5 分刻度，比「测试做得好不好」这种模糊讨论可操作。",
-     "timestamp": 239
+      "speaker": "Sergey Karayev",
+      "text": "I want to just read the machine learning rubric, the test score. So for data, you want to capture feature expectations in a schema. All the features are beneficial. No feature's cost is too much. Features adhere to meta-level requirements. So that might mean there's some business reason to have a specific feature, and you obey that.",
+      "timestamp": 114
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "The data pipeline has appropriate privacy controls. So you're not leaking sensitive data. New features can be added quickly; all input feature code is tested. For model tests, model specs are reviewed and submitted, offline and online metrics correlate.",
+      "timestamp": 138
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "All hyperparameters have been tuned. The impact of model staleness is known. A simpler model is not better. Model quality sufficient on important data slices. The model is tested for considerations of inclusion.",
+      "timestamp": 154
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "This refers to the bias problem that we've seen. The infrastructure tests, training is reproducible, model specs are unit tested, the machine learning pipeline is integration tested, model quality is validated before actually putting it in production.",
+      "timestamp": 166
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "The model is debuggable. Models are canaried before serving. That refers to deploying a small part of your production workflow, or your production predictions. A small part of them should be made by the new model before all of the predictions are made by the new model.",
+      "timestamp": 182
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "That way, if you detect something going wrong, it only affects a small part of the users, and you can roll it back. So that's the last one. Models can be rolled back. For monitoring, Dependency changes result in notification.",
+      "timestamp": 199
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "Data invariants hold for inputs; training and serving are not skewed. So that refers to the data distribution. Models are not too stale. Models are numerically stable; computing performance is not regressed.",
+      "timestamp": 212
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "That refers to how fast it takes to actually run the model. Prediction quality has not regressed. So, to score the test, basically, like a zero point is, so, let's say, you know, we're considering a given, machine learning thing in production.",
+      "timestamp": 224
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "We consider it on all these, sorry, in all these aspects, and if they get a 0 on all the points, then really, it's kind of a research project, but not really a production system. If they get a 5 or above, then that's exceptional levels of automated testing and monitoring.",
+      "timestamp": 239
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "And, uh, between, you know, around two to four, it's, there's some tests, but it's also possible that we can automate more. So what the authors did is they interview 36 different teams. This is a couple years ago, at Google with a machine learning system in production, and they scored them on the rubric that they devised.",
+      "timestamp": 258
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "And the average score across all the teams was less than one for basically all these dimensions. And so that means, you know, there's a lot of room to grow. This is mostly aspirational. This isn't like, it's not like every team on Google definitely follows this whole rubric, uh, to the T, but it's an aspirational set of rules that we should all aspire to, and think about hard.",
+      "timestamp": 278
+    },
+    {
+      "speaker": "Sergey Karayev · 现场学员",
+      "text": "I want to pause here before getting into the details. Can you give examples of privacy controls in the pipeline?",
+      "timestamp": 302
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "So you might have a data source that has something sensitive about the user, and something not sensitive about the user, and you only care about the part that's not sensitive, so maybe the action that they took on the site, and the sensitive thing is their name.",
+      "timestamp": 316
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "But in the original data format, they're just in the same database or the same table, or the same log. When you feed it to the model, it would be wise to potentially mask it, just drop the column with a username, and only leave the user action.",
+      "timestamp": 331
+    },
+    {
+      "speaker": "Sergey Karayev · 现场学员",
+      "text": "Or maybe you want to map a username to just some kind of ID that can't be deanonymized. So we talked about a bunch of different systems. So for training, for testing, for deployment, how do you recommend splitting those into repos, or do you recommend just having one repo to cover everything?",
+      "timestamp": 347
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "Just gonna reconstruct this thing. So, I think the question of whether to have multiple repos or a single monorepo is just the general software engineering question that different people have different answers to. I tend to want everything in one repo, and that's also the answer for a lot of companies like Google.",
+      "timestamp": 370
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "Everything is in one repo. So that means, let's say you have a machine learning system that's eventually deployed to mobile. So that means the mobile code is gonna be in the same repo as the model code as the training code.",
+      "timestamp": 396
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "So it's all in the same repo. So the reason that is nice is because, let's say, you update the mobile operating system that you want to support, now your model breaks. So you can, that has to be fixed potentially in the model code, not in the mobile code.",
+      "timestamp": 410
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "So if you have the same set of continuous integration, and it's all in one repo, then you'll find out about it. You can fix it right there. A reason why it's not a good idea is because the mobile app is very separate from your model, and so why should it be in the same repo?",
+      "timestamp": 428
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "So you might have two different repos, and then something will break in the mobile repo, they'll have to submit an issue to the model repo, and then when the model repo's updated, you'll have to submit an issue to the mobile app repo for them to increase the version of the model that you're using.",
+      "timestamp": 446
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "So I think that's kind of more back and forth. I think it's not worth it. It's nice to just try to have stuff as much as possible in one repo. But I can see the, I can see the downsides, too. You know, it gets, there's a lot in one repo.",
+      "timestamp": 464
+    },
+    {
+      "speaker": "现场学员",
+      "text": "Having one single repo isn't about how many artifacts you have. One repo can still produce many artifacts — one for mobile, one for your site — so it's not that you have one huge binary; you can split them at the artifact level.",
+      "timestamp": 482
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "Yeah, that's a good point. A single repo can produce multiple artifacts, and that, yeah. So. Basically, you know, the fundamental problem is that things develop at different rates, and dependencies change at different rates, at different parts in the stack.",
+      "timestamp": 506
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "And dependencies might affect things downstream of them in a way that is very hard to predict, and involves different teams of people. If the different teams of people work in different repositories, then the way they communicate with each other is through versioning, and everything has to be rigidly versioned.",
+      "timestamp": 528
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "If the different teams of people work in the same repository, then they don't necessarily have the version as much, and they can iterate faster, because they will see that something, this team changed, broke something in this other team immediately.",
+      "timestamp": 546
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "at the cost of just the bigger repo. Yeah, bigger repo is added overhead because then you have to be more careful about pushing to it. There's a bigger set of tests that you have to run. So in some cases, that can make you move slower as well.",
+      "timestamp": 561
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "But if you have to split into multiple repos, then I could actually see the training system be a separate thing, because the same training process could apply to multiple different models, and then your different models could live in different repos.",
+      "timestamp": 580
+    },
+    {
+      "speaker": "Sergey Karayev · 现场学员",
+      "text": "And potentially, yeah, that's all I want to say about that. Two questions on the ML Test Score. ML Test Score paper. Two things that it refers to are model spec, and then also numerical instability. Can you give examples of both of those?",
+      "timestamp": 594
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "So that's probably in the bottom right corner, Number 5: models are numerically stable. So that would be. There's possibilities of overflows in your computations that depending on the exact input, might or might not happen.",
+      "timestamp": 611
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "I think that's what this would refer to. You just want to make sure that there's no possibility that your model actually drastically changes the computation that it does, simply because the input that you feed into it is slightly different.",
+      "timestamp": 634
+    },
+    {
+      "speaker": "Sergey Karayev · 现场学员",
+      "text": "Was that was one question. Another one? Um, yeah, on the the, uh, model spec is unit tested. So what are model specs?",
+      "timestamp": 650
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "Model specs are reviewed and submitted. Um, So this kind of framework refers more to the, it refers to the deep learning workflow, but it also refers to the more old school feature engineering, you know, logistic regression type of workflow, where, and that you can kind of see that on the data test, it, like, it really talks about features.",
+      "timestamp": 659
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "And so some of this stuff isn't necessarily relevant to us. I think a model spec in this case would be something that just explains what features it has to use, what output it would produce, and that is an agreement between different teams, right?",
+      "timestamp": 682
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "So if I'm responsible for some model that lives in between data that some other teams generate, and I output something that another team is gonna use downstream in their own model or in their own application.",
+      "timestamp": 700
+    },
+    {
+      "speaker": "Sergey Karayev · 现场学员",
+      "text": "That's how we communicate. I tell you what I expect from the features, and I'll tell you what I'll output from that. How would you approach this if you're resource-constrained?",
+      "timestamp": 711
+    },
+    {
+      "speaker": "现场学员",
+      "text": "Which of these things would you prioritize and which ones would you cut?",
+      "timestamp": 720
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "Out of all these tests? I think, so for me, training is reproducible as number one, in the ML infrastructure test, because if you can't get back to where you were, then you're just not doing software engineering, right?",
+      "timestamp": 725
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "That would definitely be number one. Number 2 would probably be in monitoring test, and there, I think, there's a huge danger of feeling like once you've trained the model, you're done, and you just deploy it, and then you stop paying attention to it.",
+      "timestamp": 745
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "And that can be dangerous because something about the way data gets into your production system can change, and it might be out of your control. So maybe, let's say you're doing predictions on images, and at some point, when you trained, the resolution was, I don't know, 600 by 800.",
+      "timestamp": 761
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "But then at some point, in production, some other team decided to change it to 1200 by 1600. And now your model's breaking, but you don't even know because you assume you wouldn't assume that that's going to happen.",
+      "timestamp": 780
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "And so I think some part of this monitoring test is very important, potentially dependency changes result, and a notification to you, or some kind of data invariant, that would alert you the shape of your data changed, or the training and serving distributions are not skewed because that would also be reflected in this problem.",
+      "timestamp": 792
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "But something that handles that kind of problem. And then the 3rd thing is, I'd say, model quality is sufficient on important data slices, number six, and model tests. So I think that's under appreciated in people coming from academic backgrounds.",
+      "timestamp": 810
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "So in academia, you have your data set that everyone is working on, right?",
+      "timestamp": 827
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "So, like Microsoft COCO, everyone's working on that. And you measure your goodness of your model is measured by a metric, like, what is your area under the precision-recall curve on the segmentation task.",
+      "timestamp": 832
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "83%, then next year you get 84%, that's a win. But in the real world, that does not necessarily translate to a user experience. That is good. So a good user experience might actually be that you never mess up on these basic things.",
+      "timestamp": 848
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "And it doesn't really matter to me how well you do on these things that I perceive to be complicated as a user. And so that, to me, is captured by the word important data slices. There are different levels of importance for different pieces of data. Like in the self-driving car, very important to not run over a pedestrian, probably not that important to know exactly where the lane is, if it's just a one-lane road, right?",
+      "timestamp": 867
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "Or exactly how wide the lane is in a road. So that's where I see what I call functionality test play a role, which is the crucial examples that you absolutely must get right. Actually codify them as a set of examples and not just as part of a validation test where the actual performance on them is gonna get hidden behind a metric.",
+      "timestamp": 894
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "So yeah, the top three: training is reproducible. Something about knowing when your production system is going to break, and then testing model quality on important data. Cool. Yeah, maybe that's cool.",
+      "timestamp": 921
+    },
+    {
+      "speaker": "Sergey Karayev",
+      "text": "That's it. Cool. So.",
+      "timestamp": 946
     }
-   ]
-  },
-  {
-   "id": "quotes-3",
-   "title": "原话",
-   "kind": "quotes",
-   "items": [
-    {
-     "text": "In a machine learning software system, you have your code, and you have unit tests for your code, but the code actually outputs something that is a process, which is model training. And model training is a combination of your code and data.",
-     "detail": "—— 主讲",
-     "timestamp": 52
-    },
-    {
-     "text": "Out of all these tests? I think, so for me, training is reproducible as number one, in the ML infrastructure test, because if you can't get back to where you were, then you're just not doing software engineering, right?",
-     "detail": "—— 主讲",
-     "timestamp": 725
-    },
-    {
-     "text": "But then at some point, in production, some other team decided to change it to 1200 by 1600. And now your model's breaking, but you don't even know because you assume you wouldn't assume that that's going to happen.",
-     "detail": "—— 主讲",
-     "timestamp": 780
-    }
-   ]
-  },
-  {
-   "id": "takeaways-4",
-   "title": "关键收获",
-   "kind": "takeaways",
-   "items": [
-    {
-     "text": "ML Test Score论文提供系统化测试框架"
-    },
-    {
-     "text": "ML系统复杂性源于代码与数据交互"
-    },
-    {
-     "text": "训练过程引入额外测试需求"
-    },
-    {
-     "text": "数据测试和监控覆盖更广"
-    },
-    {
-     "text": "测试映射到训练、预测、服务系统"
-    },
-    {
-     "text": "数据需捕获特征模式并遵守隐私控制"
-    },
-    {
-     "text": "模型测试要求离线在线指标关联且超参数调优"
-    },
-    {
-     "text": "基础设施测试强调可复现、集成测试与金丝雀发布"
-    }
-   ]
-  },
-  {
-   "id": "chapters-5",
-   "title": "章节脉络",
-   "kind": "chapters",
-   "items": [
-    {
-     "text": "ML测试评分与系统复杂性",
-     "detail": "00:00:00–00:01:51",
-     "timestamp": 0
-    },
-    {
-     "text": "ML测试评分细则：数据、模型、基础设施与监控",
-     "detail": "00:01:54–00:03:50",
-     "timestamp": 114
-    },
-    {
-     "text": "评分标准与Google团队调研结果",
-     "detail": "00:03:50–00:05:02",
-     "timestamp": 230
-    },
-    {
-     "text": "数据隐私控制示例",
-     "detail": "00:05:02–00:05:53",
-     "timestamp": 302
-    },
-    {
-     "text": "代码仓库策略：单体仓库 vs 多仓库",
-     "detail": "00:05:54–00:09:59",
-     "timestamp": 354
-    },
-    {
-     "text": "模型规格与数值稳定性",
-     "detail": "00:09:59–00:11:57",
-     "timestamp": 599
-    },
-    {
-     "text": "资源受限下的测试优先级",
-     "detail": "00:11:57–00:15:35",
-     "timestamp": 717
-    },
-    {
-     "text": "结束语",
-     "detail": "00:15:44–00:15:47",
-     "timestamp": 944
-    }
-   ]
-  }
- ],
- "transcript": [
-  {
-   "text": "To formalize, just thinking about all these different components, there's a helpful paper called the ML Test Score, which is really by the same people at Google or overlapping set of people that published the work that we found useful yesterday and that Chevalier actually pointed to also in his lecture yesterday, which is machine learning, the high interest credit card of technical debt, hidden technical debt and machine learning systems,",
-   "timestamp": 0,
-   "speaker": "主讲"
-  },
-  {
-   "text": "and rules of machine learning, best practices for machine learning engineering. So what is the source of complexity?",
-   "timestamp": 28,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Well, when you're writing traditional software, you have your code and then you deploy it, it's a running system, you have unit tests for the code. Maybe you have integration tests for how it interfaces with other systems that are running, and then as it's running, you just monitor and make sure it's still up.",
-   "timestamp": 36,
-   "speaker": "主讲"
-  },
-  {
-   "text": "In a machine learning software system, you have your code, and you have unit tests for your code, but the code actually outputs something that is a process, which is model training. And model training is a combination of your code and data.",
-   "timestamp": 52,
-   "speaker": "主讲"
-  },
-  {
-   "text": "And then the result of that is what gets deployed as a running system. The running system responds to other data that comes in. So there's a bunch of other tests now. There's the data tests, data skew tests, maybe a prediction monitoring, and the integration tests have to cover more kind of surface area.",
-   "timestamp": 70,
-   "speaker": "主讲"
-  },
-  {
-   "text": "If we want to map our system onto this system, then I think it kind of goes like this. The ML infrastructure tests are a test of the training system. The model tests are tests of the prediction system, all these data skew monitoring and prediction monitoring tests are monitoring of the serving system, and then your data tests are something about your data.",
-   "timestamp": 88,
-   "speaker": "主讲"
-  },
-  {
-   "text": "I want to just read the machine learning rubric, the test score. So for data, you want to capture feature expectations in a schema. All the features are beneficial. The no features cost is too much. Features adhere to metal level requirements. So that might mean there's some business reason to have a specific feature, and you obey that.",
-   "timestamp": 114,
-   "speaker": "主讲"
-  },
-  {
-   "text": "The data pipeline has appropriate privacy controls. So you're not leaking sensitive data. New features can be added quickly; all input feature code is tested. For model tests, model specs are reviewed and submitted, offline and online metrics correlate.",
-   "timestamp": 138,
-   "speaker": "主讲"
-  },
-  {
-   "text": "All hyperparameters have been tuned. The impact of model staleness is known. A simpler model is not better. Model quality sufficient on important data slices. The model is tested for considerations of inclusion.",
-   "timestamp": 154,
-   "speaker": "主讲"
-  },
-  {
-   "text": "This refers to the bias problem that we've seen. The infrastructure tests, training is reproducible, model specs are unit tested, the machine learning pipeline is integration tested, model quality is validated before actually putting it in production.",
-   "timestamp": 166,
-   "speaker": "主讲"
-  },
-  {
-   "text": "The model is debuggable. Models are canaried before serving. That refers to deploying a small part of your production workflow, or your production predictions. A small part of them should be made by the new model before all of the predictions are made by the new model.",
-   "timestamp": 182,
-   "speaker": "主讲"
-  },
-  {
-   "text": "That way, if you detect something going wrong, it only affects a small part of the users, and you can roll it back. So that's the last one. Models can be rolled back. For monitoring, Dependency changes result in notification.",
-   "timestamp": 199,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Data invariants hold for inputs; training and serving are not skewed. So that refers to the data distribution. Models are not too stale. Models are numerically stable; computing performance is not regressed.",
-   "timestamp": 212,
-   "speaker": "主讲"
-  },
-  {
-   "text": "That refers to how fast it takes to actually run the model. Prediction quality has not regressed. So, to score the test, basically, like a zero point is, so, let's say, you know, we're considering a given, machine learning thing in production.",
-   "timestamp": 224,
-   "speaker": "主讲"
-  },
-  {
-   "text": "We consider it on all these, sorry, in all these aspects, and if they get a 0 and all the points, then really, it's kind of a research project, but not really a production they system. If they get a 5 or above, then that's exceptional levels of automated testing and monitoring.",
-   "timestamp": 239,
-   "speaker": "主讲"
-  },
-  {
-   "text": "And, uh, between, you know, around two to four, it's, there's some tests, but it's also possible that we can automate more. So what the authors did is they interview 36 different teams. This is a couple years ago, at Google with a machine learning system in production, and they scored them on the rubric that they devised.",
-   "timestamp": 258,
-   "speaker": "主讲"
-  },
-  {
-   "text": "And the average score across all the teams was less than one for basically all these dimensions. And so that means, you know, there's a lot of room to grow. This is mostly aspirational. This isn't like, it's not like every team on Google definitely follows this whole rubric, uh, to the T, but it's an aspirational set of rules that we should all aspire to, and think about hard.",
-   "timestamp": 278,
-   "speaker": "主讲"
-  },
-  {
-   "text": "I want to pause here before getting into the details. Can you give examples of privacy controls in the pipeline?",
-   "timestamp": 302,
-   "speaker": "主讲"
-  },
-  {
-   "text": "So you might have a data source that has something sensitive about the user, and something not sensitive about the user, and you only care about the part that's not sensitive, so maybe the action that they took on the site, and the sensitive thing is their name.",
-   "timestamp": 316,
-   "speaker": "主讲"
-  },
-  {
-   "text": "But in the original data format, they're just in the same database or the same table, or the same log. When you feed it to the model, it would be wise to potentially mask it, just drop the column with a username, and only leave the user action.",
-   "timestamp": 331,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Or maybe you want to map a username to just some kind of ID that can't be deanonymized. So we talked about a bunch of different systems. So for training, for testing, for deployment, how do you recommend splitting those into repos, or do you recommend just having one repo to cover everything?",
-   "timestamp": 347,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Just gonna reconstruct this thing. So, I think the question of whether to have multiple repos or a single mono repo is just the general software engineering question that different people have different answers to. I tend to want everything about one repo, and that's also the answer for a lot of companies like Google.",
-   "timestamp": 370,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Everything is in one repo. So that means, let's say you have a machine learning system that's eventually deployed to mobile. So that means the mobile code is gonna be in the same repo as the model code as the training code.",
-   "timestamp": 396,
-   "speaker": "主讲"
-  },
-  {
-   "text": "So it's all in the same repo. So the reason that is nice is because, let's say, you update the mobile operating system that you want to support, now your model breaks. So you can, that has to be fixed potentially in the model code, not in the mobile code.",
-   "timestamp": 410,
-   "speaker": "主讲"
-  },
-  {
-   "text": "So if you have the same set of continuous integration, and it's all in one repo, then you'll find out about it. You can fix it right there. A reason why it's not a good idea is because the mobile app is very separate from your model, and so why should it be in the same repo?",
-   "timestamp": 428,
-   "speaker": "主讲"
-  },
-  {
-   "text": "So you might have two different repos, and then something will break in the mobile repo, they'll have to submit an issue to the model repo, and then when the model repo's updated, you'll have to submit an issue to the mobile app repo for them to increase the version of the model that you're using.",
-   "timestamp": 446,
-   "speaker": "主讲"
-  },
-  {
-   "text": "So I think that's kind of more back and forth. I think it's not worth it. It's nice to just try to have stuff as much as possible in one repo. But I can see the, I can see the downsides, too. You know, it gets, there's a lot in one repo.",
-   "timestamp": 464,
-   "speaker": "主讲"
-  },
-  {
-   "text": "has one single about how many artifacts you have. So it has many artifacts you kind of get all this worry. So in this case, you have one of come from a well, one of come from your site, so it's not that you have a huge binary, you kind of spiritual violence level.",
-   "timestamp": 482,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Yeah, that's a good point. A single repo can produce multiple artifacts, and that, yeah. So. Basically, you know, the fundamental problem is that things develop at different rates, and dependencies change at different rates, at different parts in the stack.",
-   "timestamp": 506,
-   "speaker": "主讲"
-  },
-  {
-   "text": "And dependencies might affect things downstream of them in a way that is very hard to predict, and involves different teams of people. If the different teams of people work in different repositories, then the way they communicate with each other is through versioning, and everything has to be rigidly versioned.",
-   "timestamp": 528,
-   "speaker": "主讲"
-  },
-  {
-   "text": "If the different teams of people work in the same repository, then they don't necessarily have the version as much, and they can iterate faster, because they will see that something, this team changed, broke something in this other team immediately.",
-   "timestamp": 546,
-   "speaker": "主讲"
-  },
-  {
-   "text": "at the cost of just the bigger repo. Yeah, bigger repo is added overhead because then you have to be more careful about pushing to it. There's a bigger set of tests that you have to run. So in some cases, that can make you move slower as well.",
-   "timestamp": 561,
-   "speaker": "主讲"
-  },
-  {
-   "text": "But if you have to split into multiple repos, then I could actually see the training system be a separate thing, because the same training process could apply to multiple different models, and then your different models could live in different repos.",
-   "timestamp": 580,
-   "speaker": "主讲"
-  },
-  {
-   "text": "And potentially, yeah, that's all I want to say about that. Two questions on the ML Test Score. ML Test Score paper. Two things that refers to our model spec, and then also numerical instability. Can you give examples of both of those?",
-   "timestamp": 594,
-   "speaker": "主讲"
-  },
-  {
-   "text": "So that's probably in the bottom right corner, Number 5: models are numerically stable. So that would be. There's possibilities of overflows in your computations that depending on the exact input, might or might not happen.",
-   "timestamp": 611,
-   "speaker": "主讲"
-  },
-  {
-   "text": "I think that's what this would refer to. You just want to make sure that there's no possibility that your model actually drastically changes the computation that it does, simply because the input that you feed into it is slightly different.",
-   "timestamp": 634,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Was that was one question. Another one? Um, yeah, on the the, uh, model spec is unit tested. So what are model specs?",
-   "timestamp": 650,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Model specs are reviewed and submitted. Um, So this kind of framework refers more to the, it refers to the deep learning workflow, but it also refers to the more old school feature engineering, you know, logistic regression type of workflow, where, and that you can kind of see that on the data test, it, like, it really talks about features.",
-   "timestamp": 659,
-   "speaker": "主讲"
-  },
-  {
-   "text": "And so some of this stuff isn't necessarily relevant to us. I think a model spec in this case would be something that just explains what features it has to use, what output it would produce, and that is an agreement between different teams, right?",
-   "timestamp": 682,
-   "speaker": "主讲"
-  },
-  {
-   "text": "So if I'm responsible for some model that lives in between data that some other teams generate, and I output something that another team is gonna use downstream in their own model or in their own application.",
-   "timestamp": 700,
-   "speaker": "主讲"
-  },
-  {
-   "text": "That's how we communicate. I tell you what I expect from the features, and I'll tell you what I'll put from that. How would you approach this if you're a resource constraint?",
-   "timestamp": 711,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Which of these things would you prioritize and which ones would you cut?",
-   "timestamp": 720,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Out of all these tests? I think, so for me, training is reproducible as number one, in the ML infrastructure test, because if you can't get back to where you were, then you're just not doing software engineering, right?",
-   "timestamp": 725,
-   "speaker": "主讲"
-  },
-  {
-   "text": "That would definitely be number one. Number 2 would probably be in monitoring test, and there, I think, there's a huge danger of feeling like once you've trained the model, you're done, and you just deploy it, and then you stop paying attention to it.",
-   "timestamp": 745,
-   "speaker": "主讲"
-  },
-  {
-   "text": "And that can be dangerous because something about the way data gets into your production system can change, and it might be out of your control. So maybe, let's say you're doing predictions on images, and at some point, when you trained, the resolution was, I don't know, 600 by 800.",
-   "timestamp": 761,
-   "speaker": "主讲"
-  },
-  {
-   "text": "But then at some point, in production, some other team decided to change it to 1200 by 1600. And now your model's breaking, but you don't even know because you assume you wouldn't assume that that's going to happen.",
-   "timestamp": 780,
-   "speaker": "主讲"
-  },
-  {
-   "text": "And so I think some part of this monitoring test is very important, potentially dependency changes result, and a notification to you, or some kind of data invariant, that would alert you the shape of your data changed, or the training and serving distributions are not skewed because that would also be reflected in this problem.",
-   "timestamp": 792,
-   "speaker": "主讲"
-  },
-  {
-   "text": "But something that handles that kind of problem. And then the 3rd thing is, I'd say, model quality is sufficient on important data slices, number six, and model tests. So I think that's under appreciated in people coming from academic backgrounds.",
-   "timestamp": 810,
-   "speaker": "主讲"
-  },
-  {
-   "text": "So in academia, you have your data set that everyone is working on, right?",
-   "timestamp": 827,
-   "speaker": "主讲"
-  },
-  {
-   "text": "So, like Microsoft Coco, everyone's working on that. And you measure your goodness of your model is measured by a metric, like, what is your area under the precision recall curve on the segmentation task.",
-   "timestamp": 832,
-   "speaker": "主讲"
-  },
-  {
-   "text": "83%, then next year you get 84%, that's a win. But in the real world, that does not necessarily translate to a user experience. That is good. So a good user experience might actually be that you never mess up on these basic things.",
-   "timestamp": 848,
-   "speaker": "主讲"
-  },
-  {
-   "text": "And it doesn't really matter to me how well you do on these things that I perceive to be complicated as a user. And so that, to me, is captured by the word important data slices. There are different levels of importance for different pieces of data. Like in the self-driving car, very important to not run over a pedestrian, probably not that important to know exactly where the lane is, if it's just a one-lane road, right?",
-   "timestamp": 867,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Or exactly how wide the lane is in a road. So that's where I see what I call functionality test play a role, which is the crucial examples that you absolutely must get right. Actually codify them as a set of examples and not just as part of a validation test where the actual performance on them is gonna get hidden behind a metric.",
-   "timestamp": 894,
-   "speaker": "主讲"
-  },
-  {
-   "text": "So yeah, the top three: training is reproducible. Something about knowing when your production system is going to break, and then testing model quality on important data. Cool. Yeah, maybe that's cool.",
-   "timestamp": 921,
-   "speaker": "主讲"
-  },
-  {
-   "text": "That's it. Cool. So.",
-   "timestamp": 946,
-   "speaker": "主讲"
-  }
- ],
- "cover": "/covers/pod-2026-09-13-ml-ce-shi-ping-fen-2-ce.jpg",
- "_eid": "ep_1789283493540",
- "_template_v2": true
+  ],
+  "cover": "/covers/pod-2026-09-13-ml-ce-shi-ping-fen-2-ce.jpg",
+  "_eid": "ep_1789283493540",
+  "_template_v2": true
 }

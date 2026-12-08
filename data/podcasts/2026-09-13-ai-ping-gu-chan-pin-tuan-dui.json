@@ -1,351 +1,545 @@
 {
- "slug": "2026-09-13-ai-ping-gu-chan-pin-tuan-dui",
- "title": "AI 评估：产品团队的实操指南",
- "displayTitle": "AI 评估：产品团队的实操指南",
- "show": "AI 评估与全栈深度学习（课程精读）",
- "guest": "",
- "date": "2026-09-13",
- "category": "AI",
- "summary": "这集是 Teresa Torres 那篇《AI Evals：产品团队实战指南》的浓缩讲解，主线是一个被产品圈反复提起但很少有人讲清楚的问题：传统软件测试那套「写一次单元测试、通过就完事」的逻辑，在 LLM 上彻底失效——因为 LLM 是概率性的，今天 2+3=5，明天可能给你个 4，而且它处理的是「写个笑话」「总结访谈」这类充满灰色地带的语义任务，你根本没法确定性地判定对错。\n\nTeresa 给出的解法是一个三步框架：第一步做错误分析，手动翻 AI 交互日志（traces），找出反复出现的错误模式——比如她在做面试教练工具时发现 AI 总在捏造职位名称、把两个不同客户的陈述拼成一句假引语；第二步选评估方法，工具箱里就四种：黄金数据集、代码断言、LLM 当评委、客户反馈，其中代码断言便宜快且确定性高，适合查「有没有编造引文」这种事实性错误，而「这个问题是不是太有引导性」这种语义判断只能交给 LLM 评委，更贵更慢但绕不开；第三步实验改进，但动手前必须先有基线——她发现 AI 建议的 105 个面试问题里有 15 个是误导性的，15/105 就是基线，之后调提示词、换模型、拆任务，每次重跑评估跟基线比，错误率降了才算产品变好。\n\n节目最后把 evals 拔高成一个范式转变：它不是写测试脚本，而是像客户访谈、故事地图一样，是产品团队的一种「新发现习惯」，一个持续的现实检验循环。整集只有 6 分钟，属于高浓度框架梳理，实操细节（Python 脚本、提示词示例）都指向原文。",
- "sourceUrl": "",
- "sourceLabel": "",
- "showId": "ai-evals-course",
- "showName": "AI 评估与全栈深度学习（课程精读）",
- "host": "Hamel Husain & Shreya Shankar 等",
- "publisher": "Parlance Labs / FSDL",
- "shelf": "AI 访谈与研究",
- "showRaw": "AI Evals / Full Stack Deep Learning",
- "sections": [
-  {
-   "id": "summary-0",
-   "title": "核心摘要",
-   "kind": "summary",
-   "paragraphs": [
-    "这集是 Teresa Torres 那篇《AI Evals：产品团队实战指南》的浓缩讲解，主线是一个被产品圈反复提起但很少有人讲清楚的问题：传统软件测试那套「写一次单元测试、通过就完事」的逻辑，在 LLM 上彻底失效——因为 LLM 是概率性的，今天 2+3=5，明天可能给你个 4，而且它处理的是「写个笑话」「总结访谈」这类充满灰色地带的语义任务，你根本没法确定性地判定对错。",
-    "Teresa 给出的解法是一个三步框架：第一步做错误分析，手动翻 AI 交互日志（traces），找出反复出现的错误模式——比如她在做面试教练工具时发现 AI 总在捏造职位名称、把两个不同客户的陈述拼成一句假引语；第二步选评估方法，工具箱里就四种：黄金数据集、代码断言、LLM 当评委、客户反馈，其中代码断言便宜快且确定性高，适合查「有没有编造引文」这种事实性错误，而「这个问题是不是太有引导性」这种语义判断只能交给 LLM 评委，更贵更慢但绕不开；第三步实验改进，但动手前必须先有基线——她发现 AI 建议的 105 个面试问题里有 15 个是误导性的，15/105 就是基线，之后调提示词、换模型、拆任务，每次重跑评估跟基线比，错误率降了才算产品变好。",
-    "节目最后把 evals 拔高成一个范式转变：它不是写测试脚本，而是像客户访谈、故事地图一样，是产品团队的一种「新发现习惯」，一个持续的现实检验循环。整集只有 6 分钟，属于高浓度框架梳理，实操细节（Python 脚本、提示词示例）都指向原文。"
-   ]
-  },
-  {
-   "id": "contrarian-2",
-   "title": "非共识",
-   "kind": "contrarian",
-   "items": [
+  "slug": "2026-09-13-ai-ping-gu-chan-pin-tuan-dui",
+  "title": "AI 评估：产品团队的实操指南",
+  "displayTitle": "AI 评估：产品团队的实操指南",
+  "show": "AI 评估与全栈深度学习（课程精读）",
+  "guest": "Teresa Torres（Product Talk 创始人，原文作者）",
+  "date": "2026-09-13",
+  "category": "AI 前沿",
+  "summary": "本集是 Product Talk 对 Teresa Torres 长文《AI Evals：产品团队实操指南》的高密度导读，直指产品团队日常使用 AI 时最核心的痛点——信任危机。无论是用 AI 起草 PRD，还是汇总零散的客户访谈，从业者心里都悬着同一个问号：我们怎么确定它没有编造事实、捏造客户原话或偏离指令？要填补这一信任鸿沟，必须先认清软件测试的底层范式已经改变：传统代码是确定性的，写一个 2+3 的函数，单元测试通过一次就永远可用；而大语言模型是概率性的，今天 2+3=5、明天可能输出 4，单次验证彻底失效。更棘手的是，我们交给 LLM 的往往是写笑话、总结复杂逐字稿等语义任务，充满灰色地带，在结合具体产品语境定义“什么叫正确答案”之前，根本无从测试。\n\n为驾驭这一灰色地带，导读系统拆解了 Teresa Torres 提出的三步 AI Evals 框架。第一步是错误分析（Error Analysis）：发现问题先于解决问题，团队必须坐下来人工审阅 traces（包含提示词、上下文与最终输出的完整交互日志）。Teresa 在打造自己的面试教练（interview coach）工具时，正是通过逐条手翻日志，识别出 AI 反复捏造职位名称、甚至把两位不同客户的陈述拼凑成一句假引语等具体失效模式。只有把模糊的“幻觉焦虑”归类为具象的错误清单，团队才知道究竟要防什么。\n\n第二步是选择评估方法（Choose Your Eval），工具箱共有四类：黄金数据集（用已知理想输出建立基准）、代码断言（用传统编程规则核查）、LLM-as-a-judge（让第二个 AI 充当评委）以及客户反馈（用真实用户行为做终极检验）。导读重点划清了代码断言与 LLM 评委的分界：检查 AI 有没有凭空捏造引文，只需写脚本在原始逐字稿中检索精确字符串，便宜、极快且 100% 确定；而判断 AI 生成的面试问题是否“过于引导”属于细微语义评判，传统代码无能为力，必须动用更贵更慢但不可替代的 LLM-as-a-judge。\n\n第三步是实验与改进（Experiment and Improve），核心铁律是动手改任何配置前先锁定基线分数。Teresa 在错误分析中统计出 AI 建议的 105 个面试问题里有 15 个对用户产生了错误引导，15/105 就成为后续所有对照实验的基准线。随后通过调整系统提示词、补充背景上下文、更换底层模型，或把复杂任务拆成更小更简单的 API 调用，每次重跑评估并与基线比对——只有错误率真正下降，才算产品变好。全片最终将 Evals 拔高至产品范式转变：它绝非流水线式地写测试脚本，而是与客户访谈、故事地图并列的“持续发现新习惯”，确保 AI 功能真正在解决问题而非制造新麻烦。",
+  "sourceUrl": "",
+  "sourceLabel": "",
+  "showId": "ai-evals-course",
+  "showName": "AI 评估与全栈深度学习（课程精读）",
+  "host": "Product Talk 导读旁白",
+  "publisher": "Parlance Labs / FSDL",
+  "shelf": "AI 访谈与研究",
+  "showRaw": "AI Evals / Full Stack Deep Learning",
+  "sections": [
     {
-     "text": "Teresa 的错误分析基线：AI 建议的 105 个面试问题里，有 15 个实际上对用户产生了错误引导——15/105 就是她后续所有实验的对照基准。",
-     "detail": "常见看法：主流做法是Teresa 的错误分析基线：AI 建议的 105 个面试问题里，有 15 的自然延续"
+      "id": "summary-0",
+      "title": "核心摘要",
+      "kind": "summary",
+      "paragraphs": [
+        "本集是 Product Talk 对 Teresa Torres 长文《AI Evals：产品团队实操指南》的高密度导读，直指产品团队日常使用 AI 时最核心的痛点——信任危机。无论是用 AI 起草 PRD，还是汇总零散的客户访谈，从业者心里都悬着同一个问号：我们怎么确定它没有编造事实、捏造客户原话或偏离指令？要填补这一信任鸿沟，必须先认清软件测试的底层范式已经改变：传统代码是确定性的，写一个 2+3 的函数，单元测试通过一次就永远可用；而大语言模型是概率性的，今天 2+3=5、明天可能输出 4，单次验证彻底失效。更棘手的是，我们交给 LLM 的往往是写笑话、总结复杂逐字稿等语义任务，充满灰色地带，在结合具体产品语境定义“什么叫正确答案”之前，根本无从测试。",
+        "为驾驭这一灰色地带，导读系统拆解了 Teresa Torres 提出的三步 AI Evals 框架。第一步是错误分析（Error Analysis）：发现问题先于解决问题，团队必须坐下来人工审阅 traces（包含提示词、上下文与最终输出的完整交互日志）。Teresa 在打造自己的面试教练（interview coach）工具时，正是通过逐条手翻日志，识别出 AI 反复捏造职位名称、甚至把两位不同客户的陈述拼凑成一句假引语等具体失效模式。只有把模糊的“幻觉焦虑”归类为具象的错误清单，团队才知道究竟要防什么。",
+        "第二步是选择评估方法（Choose Your Eval），工具箱共有四类：黄金数据集（用已知理想输出建立基准）、代码断言（用传统编程规则核查）、LLM-as-a-judge（让第二个 AI 充当评委）以及客户反馈（用真实用户行为做终极检验）。导读重点划清了代码断言与 LLM 评委的分界：检查 AI 有没有凭空捏造引文，只需写脚本在原始逐字稿中检索精确字符串，便宜、极快且 100% 确定；而判断 AI 生成的面试问题是否“过于引导”属于细微语义评判，传统代码无能为力，必须动用更贵更慢但不可替代的 LLM-as-a-judge。",
+        "第三步是实验与改进（Experiment and Improve），核心铁律是动手改任何配置前先锁定基线分数。Teresa 在错误分析中统计出 AI 建议的 105 个面试问题里有 15 个对用户产生了错误引导，15/105 就成为后续所有对照实验的基准线。随后通过调整系统提示词、补充背景上下文、更换底层模型，或把复杂任务拆成更小更简单的 API 调用，每次重跑评估并与基线比对——只有错误率真正下降，才算产品变好。全片最终将 Evals 拔高至产品范式转变：它绝非流水线式地写测试脚本，而是与客户访谈、故事地图并列的“持续发现新习惯”，确保 AI 功能真正在解决问题而非制造新麻烦。"
+      ]
     },
     {
-     "text": "传统软件是确定性的：写个 2+3 的函数，单元测试通过一次就永远知道它能用；但 LLM 是概率性的，今天 2+3=5，明天可能给你个 4——所以「只测一次」在 AI 上根本不够。",
-     "detail": "常见看法：主流做法是传统软件是确定性的：写个 2+3 的函数，单元测试通过一次就永远知道它能用；的自然延续"
+      "id": "quotes-1",
+      "title": "金句",
+      "kind": "quotes",
+      "items": [
+        {
+          "text": "传统软件是确定性的，单元测试通过一次你就知道它永远能用；但 LLM 是概率性的，今天 2+3=5、明天可能给你个 4，只测一次根本不够。",
+          "detail": "一语道破传统 QA 方法论在生成式 AI 时代失效的底层原因。 —— Product Talk 导读旁白",
+          "timestamp": 73,
+          "timestampLabel": "1:13"
+        },
+        {
+          "text": "你怎么确定性地测试一个笑话“对不对”？在面对语义任务的灰色地带时，必须先结合具体产品语境定义什么是正确答案，才谈得上测试。",
+          "detail": "点出 AI 评估最容易被忽略的前置动作：定义好坏标准先于编写测试。 —— Product Talk 导读旁白",
+          "timestamp": 112,
+          "timestampLabel": "1:52"
+        },
+        {
+          "text": "AI 评估就是用来衡量你的 AI 产品或工作流是否真的按预期运转的方法，它是让团队在客户撞见错误之前先一步拦截的关键反馈闭环。",
+          "detail": "用产品经理听得懂的语言给 AI Evals 下了最精准的功能定义。 —— Product Talk 导读旁白",
+          "timestamp": 126,
+          "timestampLabel": "2:06"
+        },
+        {
+          "text": "解决问题之前得先发现问题，所以打地基的第一步，就是坐下来仔细看 LLM 到底干了什么、人工审阅你的 traces 日志。",
+          "detail": "强调错误分析必须从一手交互记录起步，而非凭空设计评估指标。 —— Product Talk 导读旁白",
+          "timestamp": 154,
+          "timestampLabel": "2:34"
+        },
+        {
+          "text": "一旦你把“捏造职位名称”“把两个不同客户的陈述拼成一句假引语”这类错误逐一归类，你就彻底清楚自己到底要防什么了。",
+          "detail": "以 Teresa 打造面试教练工具的亲历，示范如何把笼统的幻觉转化为可执行防线。 —— Product Talk 导读旁白",
+          "timestamp": 182,
+          "timestampLabel": "3:02"
+        },
+        {
+          "text": "代码断言的绝妙之处在于便宜、极快且完全确定：要防 AI 凭空编引文，写个简单脚本去原始逐字稿里搜一遍原字符串就行。",
+          "detail": "给出优先使用确定性代码做事实核查的清晰实操范例。 —— Product Talk 导读旁白",
+          "timestamp": 240,
+          "timestampLabel": "4:00"
+        },
+        {
+          "text": "当你要评判“AI 生成的面试问题是不是太有引导性”这种语义灰区时，LLM-as-a-judge 虽然更贵更慢，却是在传统代码失效处必不可少的武器。",
+          "detail": "划清代码断言与大模型评委的能力边界，避免盲目混用。 —— Product Talk 导读旁白",
+          "timestamp": 256,
+          "timestampLabel": "4:16"
+        },
+        {
+          "text": "在动手改任何东西之前，你必须先拿到基线分数——比如 105 个建议面试问题里有 15 个误导了用户，15/105 就是你的起点。",
+          "detail": "用 Teresa 的真实盘点数字说明量化基线对系统性迭代的决定意义。 —— Product Talk 导读旁白",
+          "timestamp": 285,
+          "timestampLabel": "4:45"
+        },
+        {
+          "text": "用新配置跑完输入、重算评估分数、再和基线比对；只有错误率真正降下来，你的产品才算正式变好了。",
+          "detail": "把 AI 产品优化从“凭感觉调 Prompt”拉回可验证的实验科学。 —— Product Talk 导读旁白",
+          "timestamp": 319,
+          "timestampLabel": "5:19"
+        },
+        {
+          "text": "构建评估绝不只是流水线式地写测试脚本，而是当今所有 AI 产品团队必须经历的巨大范式转变。",
+          "detail": "将 AI Evals 从边缘测试任务提升到产品团队核心工作方式的高度。 —— Product Talk 导读旁白",
+          "timestamp": 332,
+          "timestampLabel": "5:32"
+        },
+        {
+          "text": "评估是一种新的产品发现习惯——就像客户访谈和故事地图一样，它为你提供持续的现实检验，确保 AI 功能是在解决真问题，而不是制造新问题。",
+          "detail": "全片收束核心论断，直接锚定持续产品发现的方法论体系。 —— Teresa Torres（Product Talk 导读引述）",
+          "timestamp": 344,
+          "timestampLabel": "5:44"
+        }
+      ]
     },
     {
-     "text": "LLM 干的不是基础数学，而是语义任务——写笑话、总结复杂访谈。这就带来大量灰色地带：你怎么确定性地测试一个笑话是否「正确」？它让你笑了吗？它巧妙吗？",
-     "detail": "常见看法：主流做法是LLM 干的不是基础数学，而是语义任务——写笑话、总结复杂访谈。这就带来大量的自然延续"
+      "id": "contrarian-2",
+      "title": "非共识",
+      "kind": "contrarian",
+      "items": [
+        {
+          "text": "LLM 是概率性系统，今天 2+3=5、明天可能吐出 4；传统软件“单元测试跑通一次即确保可用”的逻辑在 AI 上完全失效，必须用评估度量“做对的频率”而非单次成败。",
+          "detail": "常见看法：AI 功能上线前手动试几个例子、或者写几个传统单元测试跑绿了，就说明模型行为稳定可靠。",
+          "timestamp": 73,
+          "timestampLabel": "1:13"
+        },
+        {
+          "text": "我们交给 LLM 的大多是写笑话、总结复杂访谈等语义任务，充满灰色地带；在结合自身产品上下文明确定义“什么是好答案”之前，任何测试工具都无从发力。",
+          "detail": "常见看法：AI 评估难落地主要是缺少好用的自动化评测框架或工程工具，工具到位了就能直接测。",
+          "timestamp": 100,
+          "timestampLabel": "1:40"
+        },
+        {
+          "text": "做 AI 评估的第一步不是套用通用指标或直接配打分模型，而是坐下来人工通读 traces 日志（提示词、上下文与最终输出），从真实失效里肉眼归类错误模式。",
+          "detail": "常见看法：启动 AI 评估应该先找行业公开基准集，或者直接配一套全自动评分指标跑分。",
+          "timestamp": 154,
+          "timestampLabel": "2:34"
+        },
+        {
+          "text": "把失败笼统归咎于“模型会幻觉”毫无指导意义；必须拆解到“持续捏造职位名称”“把两位不同客户的陈述拼凑成一句假引语”这种颗粒度，防守才有靶心。",
+          "detail": "常见看法：AI 出错都是因为大模型天生会幻觉，除了等底座模型升级或加一句“不要胡说”外别无他法。",
+          "timestamp": 182,
+          "timestampLabel": "3:02"
+        },
+        {
+          "text": "能用传统编程规则核查的事实错误（如查引文是否存在于原始逐字稿），坚决用便宜、极快、100% 确定性的代码断言；只有代码彻底无能为力的细微语义评判，才动用更贵更慢的 LLM-as-a-judge。",
+          "detail": "常见看法：评估大模型输出就该全程用更强的大模型当评委（LLM-as-a-judge），既省事又通用。",
+          "timestamp": 240,
+          "timestampLabel": "4:00"
+        },
+        {
+          "text": "优化 AI 之前必须先锁死量化基线（例如 105 个建议问题中有 15 个误导性提问）；没有基线对照，改完 Prompt 后觉得“好像变好了”不过是自我安慰。",
+          "detail": "常见看法：看到 AI 输出不满意就立刻动手改提示词、补几句约束，肉眼抽查两三条满意了就能发版。",
+          "timestamp": 285,
+          "timestampLabel": "4:45"
+        },
+        {
+          "text": "提示词只是四个实验杠杆之一；除了微调系统提示词和补充背景上下文，整套替换模型或把复杂任务拆解成更小、更简单的多个 API 调用，往往才是降低错误率的决定性解法。",
+          "detail": "常见看法：AI 工作流效果不理想，核心解法就是不断打磨和堆长那一段系统提示词。",
+          "timestamp": 305,
+          "timestampLabel": "5:05"
+        },
+        {
+          "text": "构建 Evals 不是工程师的 QA 测试脚本活，而是与客户访谈、故事地图同等级的“产品发现新习惯”，必须由产品团队深度拥有并形成持续现实检验闭环。",
+          "detail": "常见看法：评估和自动化测试属于研发或 QA 团队的工程职责，产品经理只需要提需求、验收最终体验。",
+          "timestamp": 332,
+          "timestampLabel": "5:32"
+        },
+        {
+          "text": "客户反馈虽是终极试金石，却绝不能替代前置评估；团队应先用内部评估闭环在客户看到之前拦住可预见错误，再叠加真实用户行为反馈验证最终成效。",
+          "detail": "常见看法：小团队资源有限，不如直接把 AI 功能推给真实用户，根据线上吐槽和留存数据再回头修。",
+          "timestamp": 140,
+          "timestampLabel": "2:20"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "title": "暴论",
+      "kind": "hotTakes",
+      "items": [
+        {
+          "text": "在 LLM 时代，只测一次就敢上线等于闭眼裸奔。",
+          "detail": "确定性代码的单元测试跑过一次就永远成立，但概率性的 LLM 今天算对 2+3=5、明天就可能吐出 4；沿用传统单次验证思维测试 AI，根本建立不起任何真实信任。",
+          "timestamp": 86,
+          "timestampLabel": "1:26"
+        },
+        {
+          "text": "连“什么是好笑话”都没定义清楚，谈测试全是空谈。",
+          "detail": "大模型干的不是基础算术，而是充满灰色地带的语义任务。如果产品团队自己都没结合业务语境界定清楚“正确答案长什么样”，再花哨的评估工具也测不出真结果。",
+          "timestamp": 112,
+          "timestampLabel": "1:52"
+        },
+        {
+          "text": "不肯人肉翻 Trace 日志的团队，根本没资格谈 AI 评估。",
+          "detail": "发现问题永远先于解决问题。只有坐下来亲眼审阅包含提示词、上下文与输出的完整交互日志，你才能抓出“捏造职位”“拼凑假引语”等真实病灶，而不是对着空气写规则。",
+          "timestamp": 166,
+          "timestampLabel": "2:46"
+        },
+        {
+          "text": "能用字符串检索拦住的假引语，上 LLM 评委纯属烧钱找慢。",
+          "detail": "检查 AI 有没有凭空编造客户原话，一段简单的确定性代码去原始逐字稿里匹配字符串就行，既便宜又飞快；昂贵且慢的 LLM-as-a-judge 只该留给代码处理不了的语义判断。",
+          "timestamp": 240,
+          "timestampLabel": "4:00"
+        },
+        {
+          "text": "没有锁定错误率基线就改 Prompt，全是在碰运气。",
+          "detail": "改动任何系统提示词、上下文或模型之前，必须先数清楚现状有多糟（比如 15/105 的误导率）。没有前后分数对比，你根本不知道自己是在改进产品，还是在制造新退化。",
+          "timestamp": 285,
+          "timestampLabel": "4:45"
+        },
+        {
+          "text": "死磕一条复杂 Prompt，不如把任务拆成几个简单 API 调用。",
+          "detail": "面对复杂工作流，把所有要求塞进一次调用里往往按下葫芦浮起瓢。系统性实验不只靠改措辞，还要敢于补上下文、换底层模型，甚至直接拆解任务链路。",
+          "timestamp": 305,
+          "timestampLabel": "5:05"
+        },
+        {
+          "text": "把 Evals 当成工程 QA 测试脚本，是对它最大的矮化。",
+          "detail": "构建 AI 评估不是机械产出测试脚本，而是产品团队的范式级转变——它和客户访谈、故事地图一样，属于持续验证产品是否真的解决问题的核心发现能力。",
+          "timestamp": 332,
+          "timestampLabel": "5:32"
+        },
+        {
+          "text": "缺少持续评估闭环，你的 AI 功能很可能正在批量制造新问题。",
+          "detail": "在看似流畅的输出背后，AI 随时可能编造事实、捏造引语或误导用户。没有像持续发现一样的常态化现实检验，上线 AI 功能非但解不了旧痛点，反而会毁掉用户信任。",
+          "timestamp": 344,
+          "timestampLabel": "5:44"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "title": "实战故事",
+      "kind": "stories",
+      "items": [
+        {
+          "text": "日常办公的 AI 信任裂缝：起草 PRD 与汇总访谈时的隐秘不安",
+          "detail": "导读开篇把听众直接拉回产品经理最熟悉的日常：当你用 AI 帮忙起草 PRD，或者把一堆零散的客户访谈记录交给它做综合提炼时，心里总会冒出一个挥之不去的疑问——我怎么知道它干得好不好？它会不会悄无声息地编造了一堆事实、凭空捏造了一句客户原话，或者彻底曲解了我的指令？正是这种无法托底的隐忧，构成了横亘在所有产品团队面前的“AI 信任问题”。\n启示：AI 产品落地的第一瓶颈往往不是模型能不能跑通演示，而是团队和用户能否对输出结果建立起可验证的信任。",
+          "timestamp": 32,
+          "timestampLabel": "0:32"
+        },
+        {
+          "text": "2+3 今天得 5、明天得 4：加法函数照出传统测试的失效",
+          "detail": "为了解释为什么老一套 QA 方法搬不到 AI 上，导读对比了两种软件本质：传统软件是确定性的，写一个两数相加的函数，输入 2 和 3，它每一次都必然吐出 5，单元测试通过一次你就彻底放心；但 LLM 是概率性的，不遵循固定预设路径，哪怕面对同样的输入，今天给出 5、明天也可能给出 4，只测一次就放行在生成式 AI 上完全行不通。\n启示：面对概率性系统，质量保障的目标必须从“证明单次正确”切换为“持续度量做对的频率”。",
+          "timestamp": 73,
+          "timestampLabel": "1:13"
+        },
+        {
+          "text": "怎么测试一个笑话“对不对”？语义灰区的定义难题",
+          "detail": "现实工作中我们很少拿 LLM 做基础算术，而是把写笑话、总结复杂访谈逐字稿这类语义任务交给它。导读反问：你该如何确定性地测试一个笑话是否“正确”？它让你笑了吗？构思巧妙吗？这种天然的灰色地带意味着，没有任何现成的通用标尺可以直接套用，产品团队必须在动手写任何测试之前，先结合自身业务语境把“好答案长什么样”说清楚。\n启示：在语义任务里，清晰定义“正确答案的标准”本身就是核心产品设计工作，不能外包给测试工具。",
+          "timestamp": 100,
+          "timestampLabel": "1:40"
+        },
+        {
+          "text": "Teresa 的面试教练工具：手翻 Traces 揪出假职位与拼凑假引语",
+          "detail": "在构建自己的面试教练（interview coach）工具时，Teresa Torres 没有直接上自动化指标，而是老老实实坐下来人工审阅 traces——也就是包含发送的提示词、附带的上下文和模型最终输出的完整交互日志。逐条翻看后，重复出现的故障模式浮出水面：AI 要么不停凭空捏造职位名称，要么把两位完全不同客户的陈述硬拼成一句假引语。把这些具体错误逐一归类后，防守目标瞬间清晰。\n启示：高质量的 AI 评估一定长自一手日志里的真实错误模式，人工读 Trace 是无法跳过的地基。",
+          "timestamp": 166,
+          "timestampLabel": "2:46"
+        },
+        {
+          "text": "防假引语 vs 判引导性提问：代码断言与 LLM 评委的实战分流",
+          "detail": "确定错误类别后，Teresa 对两种截然不同的问题采取了完全不同的评估手段：若要检查 AI 有没有凭空编造客户引文，只需写一段简单的确定性脚本，直接去原始访谈逐字稿中搜索那段精确字符串即可，成本极低、速度极快、零歧义；但若要判断 AI 生成的面试问题“是不是过于有引导性”，属于高度细微的语义评判，传统代码束手无策，就必须动用第二个 AI 作为 LLM-as-a-judge 来打分——尽管更贵、更慢，却是绕不开的刚需。\n启示：评估手段必须按错误性质分层——事实核查尽量交给确定性代码，把昂贵的 LLM 评委精准留给语义灰区。",
+          "timestamp": 240,
+          "timestampLabel": "4:00"
+        },
+        {
+          "text": "15/105 基线对照实验：把 AI 调优从玄学拉回科学",
+          "detail": "在面试教练的错误分析阶段，Teresa 逐一核查发现，AI 建议的 105 个面试问题中有 15 个实际上对用户产生了不当引导。她没有急着改提示词，而是先把 15/105 锁定为基线分数；随后系统性地开展实验——微调系统提示词、补充额外背景上下文、更换底层 AI 模型，甚至把复杂任务拆分成更小更简单的 API 调用。每换一套方案就重跑输入、算出新评估分并与基线对比，唯有错误率较 15/105 真正下降，才认定产品实现了有效改进。\n启示：先锁基线、再动变量、以错误率下降为唯一判据，是产品团队走出“盲改 Prompt 死循环”的唯一路径。",
+          "timestamp": 285,
+          "timestampLabel": "4:45"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "title": "经验法则",
+      "kind": "heuristics",
+      "items": [
+        {
+          "text": "先定义产品语境下的“好答案”，再谈测试",
+          "detail": "面对写总结、生成问题等存在大量灰色地带的语义任务，切忌上来就找评测工具；必须先结合具体产品目标明确写出“什么是合格输出、什么是典型失败”，评估才会有清晰锚点。",
+          "timestamp": 116,
+          "timestampLabel": "1:56"
+        },
+        {
+          "text": "人工审阅 Trace 是构建评估的必经第一步",
+          "detail": "把每次 AI 交互的提示词、上下文与最终输出记录为完整 trace，亲自坐下来逐条肉眼排查。只有亲手看过真实输出，才能跳出臆想，发现模型真正在反复犯哪些错。",
+          "timestamp": 166,
+          "timestampLabel": "2:46"
+        },
+        {
+          "text": "将“幻觉”具象化为可归类的错误清单",
+          "detail": "不要停留在“AI 会胡说”这种笼统抱怨上，应把 Trace 里发现的问题拆解归类为“捏造职位名称”“拼凑两位客户发言成假引语”等具体条目，让每一类错误都对应明确防线。",
+          "timestamp": 182,
+          "timestampLabel": "3:02"
+        },
+        {
+          "text": "善用四大评估工具箱按需组合",
+          "detail": "根据验证阶段与问题类型灵活选用四类工具：黄金数据集建理想基线、代码断言做规则核查、LLM-as-a-judge 处理细微语义评分、客户反馈做真实行为的终极检验。",
+          "timestamp": 210,
+          "timestampLabel": "3:30"
+        },
+        {
+          "text": "事实校验优先代码断言，语义灰区再用 LLM 评委",
+          "detail": "像“引文是否存在于原文逐字稿”这类客观事实问题，一律用便宜、极快且确定性的代码脚本解决；把更贵更慢的 LLM-as-a-judge 精准用在“提问是否过于引导”等代码失效的语义场景。",
+          "timestamp": 240,
+          "timestampLabel": "4:00"
+        },
+        {
+          "text": "无基线，不调优",
+          "detail": "在修改任何提示词、上下文或模型配置之前，必须先跑出一份量化的现状错误率（如 15/105）作为基线分数；没有起点坐标，后续所有迭代都无法证明究竟是进步还是退步。",
+          "timestamp": 285,
+          "timestampLabel": "4:45"
+        },
+        {
+          "text": "四维实验杠杆系统性迭代",
+          "detail": "锁定基线后，不要只盯着改措辞，可围绕四大杠杆开展受控实验：调整系统提示词、补充额外背景上下文、整体替换底层模型，以及将复杂任务拆解为更小、更简单的多个 API 调用。",
+          "timestamp": 305,
+          "timestampLabel": "5:05"
+        },
+        {
+          "text": "用评估分数对比替代“肉眼体感变好”",
+          "detail": "每次调整配置后，用同一批输入重跑新流程并重新计算评估分数，直接与基线比对；只有目标错误率客观下降，才正式确认本次改动让产品变得更好。",
+          "timestamp": 319,
+          "timestampLabel": "5:19"
+        },
+        {
+          "text": "把 AI Evals 固化为产品持续发现习惯",
+          "detail": "别把评估当成一次性上线前检查或纯工程脚本，而要像日常开展客户访谈和画故事地图一样，将 Evals 融入持续产品发现闭环，常态化校验 AI 功能是否在解决真问题。",
+          "timestamp": 344,
+          "timestampLabel": "5:44"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "title": "章节脉络",
+      "kind": "chapters",
+      "items": [
+        {
+          "text": "开篇导读：为什么产品圈都在谈 AI Evals",
+          "detail": "00:00:00–00:00:32 · 引出 Teresa Torres 的《AI Evals：产品团队实操指南》，点明本集旨在夯实核心概念、建立对 AI 输出的真实信任。",
+          "timestamp": 0,
+          "timestampLabel": "0:00"
+        },
+        {
+          "text": "日常工作里的 AI 信任危机",
+          "detail": "00:00:32–00:01:00 · 从用 AI 写 PRD 和汇总客户访谈切入，揭示对编造事实、捏造引语与偏离指令的普遍担忧。",
+          "timestamp": 32,
+          "timestampLabel": "0:32"
+        },
+        {
+          "text": "确定性 vs 概率性：传统软件测试为何失效",
+          "detail": "00:01:00–00:01:40 · 用 2+3 加法函数对比概率性 LLM，说明传统“单元测试通过一次即有效”在 AI 时代不再适用。",
+          "timestamp": 60,
+          "timestampLabel": "1:00"
+        },
+        {
+          "text": "语义任务的灰色地带与“正确答案”定义",
+          "detail": "00:01:40–00:02:06 · 以写笑话、总结复杂逐字稿为例，指出必须先在具体产品语境中定义好答案，才能开展测试。",
+          "timestamp": 100,
+          "timestampLabel": "1:40"
+        },
+        {
+          "text": "AI Evals 的定义与三步闭环框架",
+          "detail": "00:02:06–00:02:34 · 定义 Evals 为度量 AI 做对频率、在客户之前拦截错误的反馈闭环，并预告三步实操法。",
+          "timestamp": 126,
+          "timestampLabel": "2:06"
+        },
+        {
+          "text": "第一步错误分析：手翻 Trace 日志给故障分类",
+          "detail": "00:02:34–00:03:15 · 解释 trace 组成，以 Teresa 打造面试教练工具揪出假职位、拼凑假引语为例，说明先找错再防守。",
+          "timestamp": 154,
+          "timestampLabel": "2:34"
+        },
+        {
+          "text": "第二步选择评估方法：四大工具箱与分层取舍",
+          "detail": "00:03:15–00:04:31 · 梳理黄金数据集、代码断言、LLM-as-a-judge 与客户反馈，并深入对比代码断言查假引语与 LLM 评委判引导性提问的适用边界。",
+          "timestamp": 195,
+          "timestampLabel": "3:15"
+        },
+        {
+          "text": "第三步实验与改进：锁定 15/105 基线与四大杠杆",
+          "detail": "00:04:31–00:05:32 · 以 105 条面试建议中 15 条误导为基线案例，拆解调 Prompt、补上下文、换模型、拆小 API 调用并用错误率对比验证的闭环。",
+          "timestamp": 271,
+          "timestampLabel": "4:31"
+        },
+        {
+          "text": "范式跃迁：把 Evals 当作持续产品发现新习惯",
+          "detail": "00:05:32–00:06:26 · 将 Evals 类比客户访谈与故事地图，强调其持续现实检验价值，并引导读者深入原文获取代码与实战测试框架。",
+          "timestamp": 332,
+          "timestampLabel": "5:32"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "viewpoints-2",
-   "title": "核心观点",
-   "kind": "viewpoints",
-   "items": [
+  ],
+  "transcript": [
     {
-     "text": "Teresa 的错误分析基线：AI 建议的 105 个面试问题里，有 15 个实际上对用户产生了错误引导——15/105 就是她后续所有实验的对照基准。",
-     "detail": "这是全片唯一一个可量化的真实案例数字，把抽象的「评估」变成了一个具体的分数，PM 可以直接照搬这个「先数错误、再定基线」的动作。",
-     "timestamp": 291
+      "speaker": "旁白",
+      "text": "Okay, let's jump right into this explainer. Look, if you've been in the product space lately, you've absolutely heard the buzz around AI Evals, but what are they?",
+      "timestamp": 0
     },
     {
-     "text": "传统软件是确定性的：写个 2+3 的函数，单元测试通过一次就永远知道它能用；但 LLM 是概率性的，今天 2+3=5，明天可能给你个 4——所以「只测一次」在 AI 上根本不够。",
-     "detail": "一句话说清了为什么传统 QA 方法论搬到 LLM 上会失效，是理解 evals 必要性的最短路径。",
-     "timestamp": 73
+      "speaker": "旁白",
+      "text": "Really? And more importantly, how do you actually build them? Well, today we're hitting the highlights of Teresa Torres's incredibly detailed article, \"AI Evals: A Hands-On Guide for Product Teams,\" which you can find right here at ProductTalk.org.",
+      "timestamp": 9
     },
     {
-     "text": "LLM 干的不是基础数学，而是语义任务——写笑话、总结复杂访谈。这就带来大量灰色地带：你怎么确定性地测试一个笑话是否「正确」？它让你笑了吗？它巧妙吗？",
-     "detail": "点出了 AI 评估难的根本原因不在工程而在「正确答案本身无法定义」，必须先结合产品上下文明确定义什么叫对，才谈得上测。",
-     "timestamp": 102
+      "speaker": "旁白",
+      "text": "We're going to lay down the core concept so you've got a rock-solid foundation before you dive into the full article below. So let's get into it and figure out how to build some real trust in your AI outputs.",
+      "timestamp": 22
     },
     {
-     "text": "评估工具箱就四种：黄金数据集（用已知理想输出建基线）、代码断言（传统编程规则查 LLM）、LLM 当评委（让第二个 AI 给第一个 AI 打分）、客户反馈（让用户行为告诉你有没有效）。",
-     "detail": "这是全片最可操作的一张清单，把「我该怎么做 eval」从模糊焦虑变成四个可选项。",
-     "timestamp": 198
+      "speaker": "旁白",
+      "text": "Think about your day-to-day for a second. If you're using AI to help you draft PRDs, or maybe synthesize a bunch of scattered customer interviews, you've probably had this creeping thought. Wait, how do I actually know if it's doing a good job?",
+      "timestamp": 32
     },
     {
-     "text": "代码断言 vs LLM 评委的取舍：查「AI 有没有凭空捏造引文」只需写个脚本在原始转录里搜那个字符串，便宜、极快、完全确定性；但问「AI 生成的面试问题是不是太有引导性」就必须上 LLM 评委，更贵更慢，却是传统代码处理不了的细微评分。",
-     "detail": "给出了「什么错误用什么方法」的明确判据——事实性错误用代码，语义性错误用 LLM，避免团队一上来就无脑堆最贵方案。",
-     "timestamp": 243
+      "speaker": "旁白",
+      "text": "We really have to ask ourselves how we can guarantee it didn't just hallucinate a bunch of facts, or completely make up a customer quote, or just totally miss the mark on our instructions, which brings us to the core of the issue, the AI trust problem.",
+      "timestamp": 46
     },
     {
-     "text": "Teresa 手动审查 traces（AI 交互的详细日志：提示词、上下文、最终输出）时，发现 AI 总在捏造职位名称，或者把两个完全不同的客户陈述拼凑成一句假引言。",
-     "detail": "两个具体到能想象的错误模式，比「AI 会幻觉」这种空话有说服力得多，也示范了错误分析到底在看什么。",
-     "timestamp": 166
+      "speaker": "旁白",
+      "text": "To solve this massive trust gap, we first have to wrap our heads around a fundamental shift in how we test software when large language models are in the mix. It's a totally different ball game now. This really illustrates what we're up against.",
+      "timestamp": 60
     },
     {
-     "text": "确定基线后的实验手段清单：调整系统提示词、喂额外背景上下文、整个替换 AI 模型、或把复杂任务拆成更小更简单的 API 调用——每次重跑评估跟基线比，错误率降了才算改进。",
-     "detail": "把「优化 AI 工作流」从玄学变成四个可勾选的杠杆，且强调必须用错误率对比来判定，而不是凭感觉。",
-     "timestamp": 305
+      "speaker": "旁白",
+      "text": "With traditional software, the code is deterministic, right? You write a function to add two numbers, say two and three, and it spits out five, every single time. You write a unit test once, it passes, boom, you know it works.",
+      "timestamp": 73
     },
     {
-     "text": "「评估是一种新的发现习惯。」——就像你依赖客户访谈或故事地图来验证产品选择一样，AI 评估本质上是一个持续发现的循环，提供至关重要的持续现实检验。",
-     "detail": "这是全片的收束金句，把 evals 从「工程测试」重新定位成「产品发现方法论」，是听完最值得转述的一句。",
-     "timestamp": 344
+      "speaker": "旁白",
+      "text": "But LLMs, they're probabilistic. They do not follow fixed predetermined paths. So testing an AI, where 2 plus 3 might equal 5 today, but could literally give you a 4 tomorrow, well, it means testing it just one time just doesn't cut it anymore.",
+      "timestamp": 86
+    },
+    {
+      "speaker": "旁白",
+      "text": "Plus, let's be real. We aren't usually using LLMs for basic math. We're handing them semantic tasks. Things like writing a joke or summarizing a complex transcript. And that introduces a ton of gray area.",
+      "timestamp": 100
+    },
+    {
+      "speaker": "旁白",
+      "text": "I mean, how do you definitively test if a joke is, quote-unquote, right?",
+      "timestamp": 112
+    },
+    {
+      "speaker": "旁白",
+      "text": "Did it make you laugh? Was it clever? Because of all this gray area, we have to clearly define what a right answer actually looks like for our specific product context, before we can even think about testing it.",
+      "timestamp": 116
+    },
+    {
+      "speaker": "旁白",
+      "text": "So how do we navigate that gray area? The answer is AI Evals. Evals are just methods for measuring whether your AI product or workflow is doing what you actually expect it to do. They give product teams a way to measure how often the AI gets it right.",
+      "timestamp": 126
+    },
+    {
+      "speaker": "旁白",
+      "text": "Acting as this absolutely crucial feedback loop so we can catch errors way before our customers ever see them. And as Teresa Torres outlines in her piece below, there's actually a super clear, actionable three-step framework for baking these evaluations right into your workflow.",
+      "timestamp": 140
+    },
+    {
+      "speaker": "旁白",
+      "text": "Let's break down exactly how you can pull this off. Step one, error analysis. Obviously, before you can fix a problem, you gotta find it. So we build our foundation by just looking closely at what the LLM is actually doing.",
+      "timestamp": 154
+    },
+    {
+      "speaker": "旁白",
+      "text": "This means sitting down and reviewing your traces, and a trace is really just a detailed log of the AI interaction, the prompt you sent, the context, and the final output it gave you. By manually reviewing these, which is exactly what Teresa Torres did when she built her interview coach tool.",
+      "timestamp": 166
+    },
+    {
+      "speaker": "旁白",
+      "text": "You'll start to spot patterns. Maybe the AI keeps hallucinating job titles, or maybe it's mashing two completely different customer statements into one fake quote. But once you categorize those specific errors, you know exactly what you're guarding against.",
+      "timestamp": 182
+    },
+    {
+      "speaker": "旁白",
+      "text": "Moving on to step two, choose your eval. Once you know exactly what errors you're hunting for, you need to figure out the absolute best metric to count how often those mistakes are popping up in the wild. You have four main types of evals in your toolkit.",
+      "timestamp": 195
+    },
+    {
+      "speaker": "旁白",
+      "text": "You can use a golden dataset, which establishes a solid baseline using ideal known outputs. You can rely on code assertions, which use traditional programming rules to check the LLM's work. If things are a bit more nuanced, you can bring in LLM-as-a-judge, where a second AI actually acts as a grader for the first one.",
+      "timestamp": 210
+    },
+    {
+      "speaker": "旁白",
+      "text": "Or you go straight to the ultimate test: customer feedback, letting user behavior tell you if it worked. And just a heads up, you'll find the actual Python scripts and prompt examples for all of these further down the page in the full article.",
+      "timestamp": 228
+    },
+    {
+      "speaker": "旁白",
+      "text": "Now look at the stark contrast between these methods. Code assertions. They're brilliant because they are cheap, incredibly fast, and totally deterministic. If you just want to make sure the AI didn't invent a fake quote out of thin air, you can write a simple script to search the original transcript for that exact text string.",
+      "timestamp": 240
+    },
+    {
+      "speaker": "旁白",
+      "text": "Super easy. But when you need to evaluate something semantic, like asking, \"Hey, was that interview question the AI just generated too leading?\" you're gonna need that LLM-as-a-judge. It's definitely pricier and slower, but it's an absolute must for that kind of nuanced grading where traditional code just fails.",
+      "timestamp": 256
+    },
+    {
+      "speaker": "旁白",
+      "text": "Which brings us to step three: experiment and improve. This is where we take those error counts and use them to systematically upgrade your AI workflow. This is where the magic happens and your product actually gets better.",
+      "timestamp": 271
+    },
+    {
+      "speaker": "旁白",
+      "text": "But wait, before you go changing anything, you have to get a baseline score. You need to know where you're starting from. For instance, during her error analysis, Teresa found that 15 out of 105 of her AI's suggested interview questions were actually incorrectly leading the user, so that 15 out of 105, that becomes your baseline.",
+      "timestamp": 285
+    },
+    {
+      "speaker": "旁白",
+      "text": "Once that baseline is locked in, you can start running your experiments. You might tweak the system prompt, maybe feed it some extra background context, swap out the AI model completely, or even break a really complex task down into smaller, simpler API calls.",
+      "timestamp": 305
+    },
+    {
+      "speaker": "旁白",
+      "text": "You run your inputs through this new setup, run your evals to get a brand new score, and then just compare it to your baseline. If that error rate drops, boom. Your product is officially better. And that leads us to a new discovery habit.",
+      "timestamp": 319
+    },
+    {
+      "speaker": "旁白",
+      "text": "Ultimately, the biggest takeaway here is that building evals isn't just about churning out test scripts. It's a massive, massive paradigm shift for any product team working with AI today. Teresa frames it perfectly.",
+      "timestamp": 332
+    },
+    {
+      "speaker": "旁白",
+      "text": "Evals are a new discovery habit. Think about it. Just like you rely on customer interviews or story mapping to validate your product choices, AI Evals are a continuous discovery loop. They feed you that vital ongoing reality check you absolutely need to make sure your AI features are actually solving real problems and not just creating new ones.",
+      "timestamp": 344
+    },
+    {
+      "speaker": "旁白",
+      "text": "So, the only question left is, are you ready to stop guessing and actually start trusting your AI?",
+      "timestamp": 365
+    },
+    {
+      "speaker": "旁白",
+      "text": "We have literally just scratched the surface here. To see all the real-world examples, grab the code for the test harnesses, and start building your very own hallucination guards, you really need to dive into Teresa Torres's full article right below this explainer.",
+      "timestamp": 371
+    },
+    {
+      "speaker": "旁白",
+      "text": "What if you could practically guarantee your next prompt would succeed?",
+      "timestamp": 383
+    },
+    {
+      "speaker": "旁白",
+      "text": "Give it a read and happy building!",
+      "timestamp": 386
     }
-   ]
-  },
-  {
-   "id": "quotes-3",
-   "title": "原话",
-   "kind": "quotes",
-   "items": [
-    {
-     "text": "With traditional software. The code is deterministic, right? You write a function to add two numbers, say two and three, and it spits out five, every single time. You write a unit test once, it passes, boom, you know it works.",
-     "detail": "—— 主讲",
-     "timestamp": 73
-    },
-    {
-     "text": "Plus, let's be real. We aren't usually using LLMs for basic math. We're handing them semantic tasks. Things like writing a joke or summarizing a complex transcript. And that introduces a ton of gray area.",
-     "detail": "—— 主讲",
-     "timestamp": 100
-    },
-    {
-     "text": "You run your inputs through this new setup, run your evals to get a brand new score, and then just compare it to your baseline. If that error rate drops, boom. Your product is officially better. And that leads us to a new discovery habit.",
-     "detail": "—— 主讲",
-     "timestamp": 319
-    }
-   ]
-  },
-  {
-   "id": "takeaways-4",
-   "title": "关键收获",
-   "kind": "takeaways",
-   "items": [
-    {
-     "text": "AI评估是产品领域的热门话题"
-    },
-    {
-     "text": "核心问题是无法确认AI输出质量"
-    },
-    {
-     "text": "担忧AI编造事实或误解指令"
-    },
-    {
-     "text": "信任问题驱动对AI评估的需求"
-    },
-    {
-     "text": "本章基于Teresa Torres的指南"
-    },
-    {
-     "text": "传统软件确定性，测试一次通过即可"
-    },
-    {
-     "text": "LLM概率性，输出不固定，单次测试无效"
-    },
-    {
-     "text": "LLM处理语义任务，存在大量灰色地带"
-    }
-   ]
-  },
-  {
-   "id": "chapters-5",
-   "title": "章节脉络",
-   "kind": "chapters",
-   "items": [
-    {
-     "text": "AI评估简介与信任问题",
-     "detail": "00:00:00–00:00:59",
-     "timestamp": 0
-    },
-    {
-     "text": "传统软件与LLM测试差异",
-     "detail": "00:01:00–00:02:06",
-     "timestamp": 60
-    },
-    {
-     "text": "AI评估定义与三步框架",
-     "detail": "00:02:06–00:02:36",
-     "timestamp": 126
-    },
-    {
-     "text": "第一步：错误分析",
-     "detail": "00:02:37–00:03:15",
-     "timestamp": 157
-    },
-    {
-     "text": "第二步：选择评估方法",
-     "detail": "00:03:15–00:04:31",
-     "timestamp": 195
-    },
-    {
-     "text": "第三步：实验与改进",
-     "detail": "00:04:31–00:05:28",
-     "timestamp": 271
-    },
-    {
-     "text": "评估作为新发现习惯与总结",
-     "detail": "00:05:28–00:06:27",
-     "timestamp": 328
-    }
-   ]
-  }
- ],
- "transcript": [
-  {
-   "text": "Okay, let's jump right into this explainer. Look, if you've been in the product space lately, you've absolutely heard the buzz around AI Evals, but what are they?",
-   "timestamp": 0,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Really? And more importantly, how do you actually build them? Well, today we're hitting the highlights of Teresa Torres's incredibly detailed article, AI Evals, a hands-on guide for product teams, which you can find right here at producttalk.org.",
-   "timestamp": 9,
-   "speaker": "主讲"
-  },
-  {
-   "text": "We're going to lay down the core concept so you've got a rock solid foundation before you dive into the full article below. So let's get into it and figure out how to build some real trust in your AI outputs.",
-   "timestamp": 22,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Think about your day-to-day for a second. If you're using AI to help you draft PRDs, or maybe synthesize a bunch of scattered customer interviews, you've probably had this creeping thought. Wait, how do I actually know if it's doing a good job?",
-   "timestamp": 32,
-   "speaker": "主讲"
-  },
-  {
-   "text": "We really have to ask ourselves how we can guarantee it didn't just hallucinate a bunch of facts, or completely make up a customer quote, or just totally miss the mark on our instructions, which brings us to the core of the issue, the AI trust problem.",
-   "timestamp": 46,
-   "speaker": "主讲"
-  },
-  {
-   "text": "To solve this massive trust gap, we first have to wrap our heads around a fundamental shift in how we test software when large language models are in the mix. It's a totally different ball game now. This really illustrates what we're up against.",
-   "timestamp": 60,
-   "speaker": "主讲"
-  },
-  {
-   "text": "With traditional software. The code is deterministic, right? You write a function to add two numbers, say two and three, and it spits out five, every single time. You write a unit test once, it passes, boom, you know it works.",
-   "timestamp": 73,
-   "speaker": "主讲"
-  },
-  {
-   "text": "But LLMs, they're probabilistic. They do not follow fixed predetermined paths. So testing an AI, where 2 plus 3 might equal 5 today, but could literally give you a 4 tomorrow, well, it means testing it just one time just doesn't cut it anymore.",
-   "timestamp": 86,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Plus, let's be real. We aren't usually using LLMs for basic math. We're handing them semantic tasks. Things like writing a joke or summarizing a complex transcript. And that introduces a ton of gray area.",
-   "timestamp": 100,
-   "speaker": "主讲"
-  },
-  {
-   "text": "I mean, how do you definitively test if a joke is, quote unquote, right?",
-   "timestamp": 112,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Did it make you laugh? Was it clever? Because of all this gray area, we have to clearly define what a right answer actually looks like for our specific product context, before we can even think about testing it.",
-   "timestamp": 116,
-   "speaker": "主讲"
-  },
-  {
-   "text": "So how do we navigate that gray area? The answer is AI Evals. Evals are just methods for measuring whether your AI product or workflow is doing what you actually expect it to do. They give product teams a way to measure how often the AI gets it right.",
-   "timestamp": 126,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Acting as this absolutely crucial feedback loop so we can catch errors way before our customers ever see them. And as Teresa Torres outlines in her piece below, there's actually a super clear, actionable three-step framework for baking these evaluations right into your workflow.",
-   "timestamp": 140,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Let's break down exactly how you can pull this off. Step one, error analysis. Obviously, before you can fix a problem, you gotta find it. So we build our foundation by just looking closely at what the LLM is actually doing.",
-   "timestamp": 154,
-   "speaker": "主讲"
-  },
-  {
-   "text": "This means sitting down and reviewing your traces, and a trace is really just a detailed log of the AI interaction, the prompt you sent, the context, and the final output it gave you. By manually reviewing these, which is exactly what Teresa Torres did when she built her interview coach tool.",
-   "timestamp": 166,
-   "speaker": "主讲"
-  },
-  {
-   "text": "You'll start to spot patterns. Maybe the AI keeps hallucinating job titles, or maybe it's mashing two completely different customer statements into one fake quote. But once you categorize those specific errors, you know exactly what you're guarding against.",
-   "timestamp": 182,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Moving on to step two, choose your eval. Once you know exactly what errors you're hunting for, you need to figure out the absolute best metric to count how often those mistakes are popping up in the wild. You have four main types of evals in your toolkit.",
-   "timestamp": 195,
-   "speaker": "主讲"
-  },
-  {
-   "text": "You can use a golden data set, which establishes a solid baseline using ideal known outputs. You can rely on code assertions, which use traditional programming rules to check the LLMs' work. If things are a bit more nuanced, you can bring in LLM as a judge, where a second AI actually acts as a grader for the first one.",
-   "timestamp": 210,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Or you go straight to the ultimate test. Customer feedback, letting user behavior tell you if it worked. And just a heads up, you'll find the actual Python scripts and prompt examples for all of these further down the page in the full article.",
-   "timestamp": 228,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Now look at the stark contrast between these methods. Code assertions. They're brilliant because they are cheap, incredibly fast, and totally deterministic. If you just want to make sure the AI didn't invent a fake quote out of thin air, you can write a simple script to search the original transcript for that exact text string.",
-   "timestamp": 240,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Super easy. But when you need to evaluate something semantic, like asking, hey, was that interview question the AI just generated too leading, you're gonna need that LLM as a judge. It's definitely pricier here and slower, but it's an absolute must for that kind of nuanced grading where traditional code just fails.",
-   "timestamp": 256,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Which brings us to step three: experiment and improve. This is where we take those error counts and use them to systematically upgrade your AI workflow. This is where the magic happens and your product actually gets better.",
-   "timestamp": 271,
-   "speaker": "主讲"
-  },
-  {
-   "text": "But wait, before you go changing anything, you have to get a baseline score. You need to know where you're starting from. For instance, during her error analysis, Teresa found that 15 out of 105 of her AI's suggested interview questions were actually incorrectly leading the user, so that 15 out of 105, that becomes your baseline.",
-   "timestamp": 285,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Once that baseline is locked in, you can start running your experiments. You might tweak the system prompt, maybe feed it some extra background context, swap out the AI model completely, or even break a really complex task down into smaller, simpler API calls.",
-   "timestamp": 305,
-   "speaker": "主讲"
-  },
-  {
-   "text": "You run your inputs through this new setup, run your evals to get a brand new score, and then just compare it to your baseline. If that error rate drops, boom. Your product is officially better. And that leads us to a new discovery habit.",
-   "timestamp": 319,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Ultimately, the biggest takeaway here is that building evals isn't just about turning out test scripts. It's a massive, massive paradigm shift for any product team working with AI today. Teresa frames it perfectly.",
-   "timestamp": 332,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Evals are a new discovery habit. Think about it. Just like you rely on customer interviews or story mapping to validate your product choices, AI Evals are a continuous discovery loop. They feed you that vital ongoing reality check you absolutely need to make sure your AI features are actually solving real problems and not just creating new ones.",
-   "timestamp": 344,
-   "speaker": "主讲"
-  },
-  {
-   "text": "So, the only question left is, are you ready to stop guessing and actually start trusting your AI?",
-   "timestamp": 365,
-   "speaker": "主讲"
-  },
-  {
-   "text": "We have literally just scratched the surface here. To see all the real world examples, grab the code for the test harnesses, and start building your very own hallucination guards. You really need to dive into Teresa Torres's full article right below this explainer.",
-   "timestamp": 371,
-   "speaker": "主讲"
-  },
-  {
-   "text": "What if you could practically guarantee your next prompt would succeed?",
-   "timestamp": 383,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Give it a read and happy building!",
-   "timestamp": 386,
-   "speaker": "主讲"
-  }
- ],
- "cover": "/covers/pod-2026-09-13-ai-ping-gu-chan-pin-tuan-dui.jpg",
- "_template_v2": true,
- "_eid": "ep_1789283493605"
+  ],
+  "cover": "/covers/pod-2026-09-13-ai-ping-gu-chan-pin-tuan-dui.jpg",
+  "_template_v2": true,
+  "_eid": "ep_1789283493605"
 }

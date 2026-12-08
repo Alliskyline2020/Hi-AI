@@ -1,392 +1,608 @@
 {
- "slug": "2026-09-13-cuo-wu-fen-xi-ai-gong-cheng",
- "title": "错误分析：AI 工程中回报率最高的技术",
- "displayTitle": "错误分析：AI 工程中回报率最高的技术",
- "show": "张小珺·商业访谈录",
- "guest": "",
- "date": "2026-09-13",
- "category": "AI",
- "summary": "Nurture Boss 创始人 Jacob Carter 做的是公寓行业的虚拟租赁助理（语音/邮件/短信，底层跑 OpenAI），产品上线后他一度把 AI 当成黑盒，直到读了 Hamill 的博客、被迫去看自己的数据，才发现错误分析是构建 AI 产品回报最高的技术。他看了数千条真实对话，发现用户对产品的假设永远和设计者的假设不一样，这些差距会自动生成产品路线图。\n\n本章节介绍了 Nurture Boss 创始人 Jacob Carter 及其 AI 产品。Nurture Boss 为多户住宅或公寓行业构建 AI 产品，核心是虚拟租赁助理，帮助现场团队处理电话咨询、安排看房、解答设施与价格问题，并通过短信和邮件跟进潜在住户，促进转化。成为住户后，AI 还负责催缴租金、提升在线评价、处理维修请求等。产品通过语音、邮件和文本渠道沟通，均基于 OpenAI 运行。主持人强调错误分析是构建 AI 产品的高影响力技术，但多数人并不了解，尤其非机器学习背景者。\n\n本章节讲述了团队从产品发布后的“黑盒”状态，转向通过错误分析和数据洞察来理解AI产品表现的过程。起初对查看自身数据感到困惑甚至抵触，但通过分析数千条对话记录，团队发现了巨大价值：不仅明确了产品应构建的方向，还能识别用户需求与产品能力之间的差距，从而自动生成产品路线图。这一转变让团队从盲目迭代走向数据驱动的决策，强调了评估和审视自有数据对AI产品开发的关键作用。\n\n本章节探讨了数据如何驱动产品路线图与用户理解。通过分析用户对话，团队能发现用户对产品的预期与设计假设之间的差异，从而识别出需要修复的缺陷和调整。随着阅读更多对话，这些模式会变得明显，帮助理解用户需求。同时，观察AI模型对同类问题的反复回应，可以预测模型行为，进而指导未来功能开发、工具与RAG的运用以及提示工程。最后，主播建议查看数据查看器以获取更多洞察。",
- "sourceUrl": "",
- "sourceLabel": "",
- "showId": "zhang-xiaojun",
- "showName": "张小珺·商业访谈录",
- "host": "张小珺",
- "publisher": "语言即世界工作室",
- "shelf": "科技媒体与长访谈",
- "showRaw": "张小珺Jùn｜商业访谈录",
- "sections": [
-  {
-   "id": "summary-0",
-   "title": "核心摘要",
-   "kind": "summary",
-   "paragraphs": [
-    "Nurture Boss 创始人 Jacob Carter 做的是公寓行业的虚拟租赁助理（语音/邮件/短信，底层跑 OpenAI），产品上线后他一度把 AI 当成黑盒，直到读了 Hamill 的博客、被迫去看自己的数据，才发现错误分析是构建 AI 产品回报最高的技术。他看了数千条真实对话，发现用户对产品的假设永远和设计者的假设不一样，这些差距会自动生成产品路线图。",
-    "本章节介绍了 Nurture Boss 创始人 Jacob Carter 及其 AI 产品。Nurture Boss 为多户住宅或公寓行业构建 AI 产品，核心是虚拟租赁助理，帮助现场团队处理电话咨询、安排看房、解答设施与价格问题，并通过短信和邮件跟进潜在住户，促进转化。成为住户后，AI 还负责催缴租金、提升在线评价、处理维修请求等。产品通过语音、邮件和文本渠道沟通，均基于 OpenAI 运行。主持人强调错误分析是构建 AI 产品的高影响力技术，但多数人并不了解，尤其非机器学习背景者。",
-    "本章节讲述了团队从产品发布后的“黑盒”状态，转向通过错误分析和数据洞察来理解AI产品表现的过程。起初对查看自身数据感到困惑甚至抵触，但通过分析数千条对话记录，团队发现了巨大价值：不仅明确了产品应构建的方向，还能识别用户需求与产品能力之间的差距，从而自动生成产品路线图。这一转变让团队从盲目迭代走向数据驱动的决策，强调了评估和审视自有数据对AI产品开发的关键作用。",
-    "本章节探讨了数据如何驱动产品路线图与用户理解。通过分析用户对话，团队能发现用户对产品的预期与设计假设之间的差异，从而识别出需要修复的缺陷和调整。随着阅读更多对话，这些模式会变得明显，帮助理解用户需求。同时，观察AI模型对同类问题的反复回应，可以预测模型行为，进而指导未来功能开发、工具与RAG的运用以及提示工程。最后，主播建议查看数据查看器以获取更多洞察。"
-   ]
-  },
-  {
-   "id": "contrarian-1",
-   "title": "非共识",
-   "kind": "contrarian",
-   "items": [
+  "slug": "2026-09-13-cuo-wu-fen-xi-ai-gong-cheng",
+  "title": "错误分析：AI 工程中回报率最高的技术",
+  "displayTitle": "错误分析：AI 工程中回报率最高的技术",
+  "show": "AI 评估与全栈深度学习（课程精读）",
+  "guest": "Jacob Carter（Nurture Boss 创始人）",
+  "date": "2026-09-13",
+  "category": "AI 前沿",
+  "summary": "本期由 AI 评估专家 Hamel Husain 主持，邀请面向公寓与多户住宅行业的 AI 创业公司 Nurture Boss 创始人 Jacob Carter，深度复盘他在落地「错误分析（Error Analysis）」过程中的一线实战经验。Nurture Boss 打造了一套基于 OpenAI 的虚拟租赁助理，覆盖电话语音、邮件与短信三大渠道，代替公寓现场团队处理潜在租客咨询、看房预约、定价与设施问答、跟进转化，以及入住后的收租催缴、在线好评提升和报修协调。Hamel 开门见山指出，错误分析是构建 AI 产品时回报率最高的技术，但绝大多数非机器学习或数据科学背景的从业者甚至根本不知道它的存在。\n\nJacob 坦承，产品刚上线时对团队而言完全是一个「巨大的黑盒」——不知道线上交互到底运转得好还是坏。为了自学破局，他读到 Hamel 的博客并寻求辅导，却在最初被反复叮嘱「去看你自己的数据」时感到挫败，怀疑这背后究竟藏着什么不传之秘。直到真正通读数千条语音、邮件与短信对话后，拥有 15 年工程与产品背景的 Jacob 才彻底折服：直面真实数据不仅能跳过繁琐的传统需求调研流程，直接为团队「自动生成产品路线图」，更能暴露出用户对产品的真实心理预期与设计者预设之间的巨大鸿沟；同时，反复观察模型对同类问题的回应，还能让工程师「进入模型的思维」，直接指导未来的工具设计、RAG 与提示词工程。\n\n在落地方法上，Jacob 并没有直接套用市面上的通用监控平台，而是自建了一款极简的内部数据查看器，把每一轮短信交互中人类说了什么、AI 回复了什么、调用了什么工具、工具返回了什么参数完整呈现出来，并支持一键标注好坏与随手写下诊断笔记。随后，他用 LLM 将这些负面笔记自动聚类计数，一眼锁定了最高频的两类致命故障——看房预约与改期错误，以及未能按预期触发「转人工（Handoff）」。拿到这份清单，作为产品负责人的他无需等待漫长的评测基建，立刻就能向工程团队拆解 Bug 单与功能单。针对其中最棘手的「大模型不理解相对日期与年份」问题，团队把错误样本导入 Braintrust Playground 构造多样化日期测试用例进行定向迭代，最终将日期解析成功率从 33% 拉升至 100%。\n\n对谈后半段，两人矛头直指当前 AI 评估圈流行的「通用指标崇拜」。Hamel 毫不客气地将简洁性评分、幻觉评分等开箱即用指标斥为「废话」，指出脱离业务真实痛点的评估只会沦为一场自嗨的「学术练习」。Jacob 更结合自身架构进一步补刀：公寓租赁对话并非有始有终的孤立会话，而是贯穿看房、签约、居住到续约全生命周期的「常青线程（Evergreen Threads）」，导致许多通用评估工具开箱即用根本跑不通。收尾时，Hamel 将本案浓缩为两条可立即复制的原则：第一，自建无摩擦的数据查看器，按业务最合理的视图呈现数据；第二，从最简单的错误分析四步法——看数据、写问题笔记、归类、高频计数——立刻起步。",
+  "sourceUrl": "",
+  "sourceLabel": "",
+  "showId": "ai-evals-course",
+  "showName": "AI 评估与全栈深度学习（课程精读）",
+  "host": "Hamel Husain",
+  "publisher": "Parlance Labs / FSDL",
+  "shelf": "AI 访谈与研究",
+  "showRaw": "AI 评估与全栈深度学习（课程精读）",
+  "sections": [
     {
-     "text": "AI 模型处理日期的成功率从 33% 提升到 100%——用 Brain Trust 的 playground 建了一批不同日期引用方式的测试用例，迭代后彻底解决。",
-     "detail": "常见看法：多数人会把这一点理解成常规叙事的延续，而嘉宾的判断恰恰相反。"
+      "id": "summary-0",
+      "title": "核心摘要",
+      "kind": "summary",
+      "paragraphs": [
+        "本期由 AI 评估专家 Hamel Husain 主持，邀请面向公寓与多户住宅行业的 AI 创业公司 Nurture Boss 创始人 Jacob Carter，深度复盘他在落地「错误分析（Error Analysis）」过程中的一线实战经验。Nurture Boss 打造了一套基于 OpenAI 的虚拟租赁助理，覆盖电话语音、邮件与短信三大渠道，代替公寓现场团队处理潜在租客咨询、看房预约、定价与设施问答、跟进转化，以及入住后的收租催缴、在线好评提升和报修协调。Hamel 开门见山指出，错误分析是构建 AI 产品时回报率最高的技术，但绝大多数非机器学习或数据科学背景的从业者甚至根本不知道它的存在。",
+        "Jacob 坦承，产品刚上线时对团队而言完全是一个「巨大的黑盒」——不知道线上交互到底运转得好还是坏。为了自学破局，他读到 Hamel 的博客并寻求辅导，却在最初被反复叮嘱「去看你自己的数据」时感到挫败，怀疑这背后究竟藏着什么不传之秘。直到真正通读数千条语音、邮件与短信对话后，拥有 15 年工程与产品背景的 Jacob 才彻底折服：直面真实数据不仅能跳过繁琐的传统需求调研流程，直接为团队「自动生成产品路线图」，更能暴露出用户对产品的真实心理预期与设计者预设之间的巨大鸿沟；同时，反复观察模型对同类问题的回应，还能让工程师「进入模型的思维」，直接指导未来的工具设计、RAG 与提示词工程。",
+        "在落地方法上，Jacob 并没有直接套用市面上的通用监控平台，而是自建了一款极简的内部数据查看器，把每一轮短信交互中人类说了什么、AI 回复了什么、调用了什么工具、工具返回了什么参数完整呈现出来，并支持一键标注好坏与随手写下诊断笔记。随后，他用 LLM 将这些负面笔记自动聚类计数，一眼锁定了最高频的两类致命故障——看房预约与改期错误，以及未能按预期触发「转人工（Handoff）」。拿到这份清单，作为产品负责人的他无需等待漫长的评测基建，立刻就能向工程团队拆解 Bug 单与功能单。针对其中最棘手的「大模型不理解相对日期与年份」问题，团队把错误样本导入 Braintrust Playground 构造多样化日期测试用例进行定向迭代，最终将日期解析成功率从 33% 拉升至 100%。",
+        "对谈后半段，两人矛头直指当前 AI 评估圈流行的「通用指标崇拜」。Hamel 毫不客气地将简洁性评分、幻觉评分等开箱即用指标斥为「废话」，指出脱离业务真实痛点的评估只会沦为一场自嗨的「学术练习」。Jacob 更结合自身架构进一步补刀：公寓租赁对话并非有始有终的孤立会话，而是贯穿看房、签约、居住到续约全生命周期的「常青线程（Evergreen Threads）」，导致许多通用评估工具开箱即用根本跑不通。收尾时，Hamel 将本案浓缩为两条可立即复制的原则：第一，自建无摩擦的数据查看器，按业务最合理的视图呈现数据；第二，从最简单的错误分析四步法——看数据、写问题笔记、归类、高频计数——立刻起步。"
+      ]
     },
     {
-     "text": "客户说“想安排两周后的参观”，AI 回答“好的，两周后，那是 2 月 28 日或 29 日，闰年的话 3 月 1 日”——但肯定不是两周后。",
-     "detail": "常见看法：多数人会把这一点理解成常规叙事的延续，而嘉宾的判断恰恰相反。"
+      "id": "contrarian-1",
+      "title": "非共识",
+      "kind": "contrarian",
+      "items": [
+        {
+          "text": "AI 工程中回报率最高的技术不是复杂微调或高深提示词技巧，而是最朴素的「错误分析」——老老实实逐条阅读自己的真实生产数据。",
+          "detail": "常见看法：AI 产品效果不理想时，团队往往急于寻找高级 Prompt 秘籍、换更强基座模型或引入重型评测框架，认为人工看对话日志太原始、不够规模化。",
+          "timestamp": 147,
+          "timestampLabel": "2:27"
+        },
+        {
+          "text": "绝大多数非机器学习或数据科学背景的软件工程师，根本不知道「错误分析」的存在，导致 AI 产品上线后沦为巨大的黑盒。",
+          "detail": "常见看法：只要把 OpenAI API 接进既有业务流并跑通演示，拥有多年经验的传统软件工程师就能像维护普通 SaaS 一样顺畅地迭代 AI 产品。",
+          "timestamp": 23,
+          "timestampLabel": "0:23"
+        },
+        {
+          "text": "系统阅读线上真实对话可以直接「自动生成产品路线图」，比用户访谈、Beta 测试和用户旅程图等传统需求发现流程更高效精准。",
+          "detail": "常见看法：判断下一步该开发什么功能，必须按部就班地执行标准产品发现流程——做客户调研、画旅程图、组织内测来推导需求优先级。",
+          "timestamp": 208,
+          "timestampLabel": "3:28"
+        },
+        {
+          "text": "用户对 AI 产品工作方式的假设，永远不会与开发者的预设一致，这种必然错位恰恰是最高价值的 Bug 清单与改版指南。",
+          "detail": "常见看法：只要产品定位清晰、引导文案明确，用户就会沿着团队预设的交互路径去使用虚拟助理，偏离预期的行为只是少数边缘案例。",
+          "timestamp": 242,
+          "timestampLabel": "4:02"
+        },
+        {
+          "text": "高频阅读真实对话的价值远不止排障，而是帮你「进入大模型的思维」，直觉化地指导后续的工具调用、RAG 与提示词架构设计。",
+          "detail": "常见看法：翻看线上日志属于被动的运维查错动作，只在客户投诉或系统报错时临时定位问题，与前瞻性的功能架构设计关系不大。",
+          "timestamp": 270,
+          "timestampLabel": "4:30"
+        },
+        {
+          "text": "「简洁性评分」「幻觉评分」这类通用开箱即用指标本质上是废话，盲目追逐它们只会让团队陷入毫无产出的学术式评估练习。",
+          "detail": "常见看法：搭建 AI 评估体系的标准起点是接入主流评测平台，直接启用简洁性、相关性、幻觉率等现成打分器，用综合评分曲线来监控模型质量。",
+          "timestamp": 462,
+          "timestampLabel": "7:42"
+        },
+        {
+          "text": "不要指望通用评估工具开箱即用就能契合你的业务，团队往往必须先自建贴合自身数据结构与交互视图的极简数据查看器。",
+          "detail": "常见看法：为了节约研发人力并遵循最佳实践，应该直接采购成熟的第三方 AI 可观测性与评估工具，避免团队「重复造轮子」写内部小工具。",
+          "timestamp": 546,
+          "timestampLabel": "9:06"
+        },
+        {
+          "text": "许多真实业务中的 AI 交互根本不是有始有终的独立会话，而是跨越客户全生命周期、永不结束的「常青线程」，直接击穿标准会话评估假设。",
+          "detail": "常见看法：对话式 AI 的记录天然按一次次有明确起止点的独立 Session 切分，可以直接成批导入标准评测流水线进行端到端打分。",
+          "timestamp": 570,
+          "timestampLabel": "9:30"
+        },
+        {
+          "text": "大模型在「两周后是哪天」「今年是哪一年」这类看似基础的日期推理上极易翻车，但只要定向构造测试用例迭代，就能把成功率从 33% 提到 100%。",
+          "detail": "常见看法：前沿大模型已经能胜任复杂推理和专业问答，像租房预约里「两周后」「3 月 1 日」这种日常时间换算应该手到擒来，无需专门设防。",
+          "timestamp": 403,
+          "timestampLabel": "6:43"
+        },
+        {
+          "text": "无需等待完整的自动化评测流水线建成，仅靠人工标注笔记加 LLM 聚类计数，就足以立刻驱动产品与工程团队产出实打实的业务收益。",
+          "detail": "常见看法：评估必须先建成高度自动化的回归测试集和 CI/CD 拦截门槛，否则手工抽检只是临时应付，很难形成真正的工程推进力。",
+          "timestamp": 329,
+          "timestampLabel": "5:29"
+        }
+      ]
     },
     {
-     "text": "用户对你产品的假设，从来都和你以为他们会有的假设不一样——这个差距就是 bug 修复和功能调整的清单。",
-     "detail": "常见看法：多数人会把这一点理解成常规叙事的延续，而嘉宾的判断恰恰相反。"
+      "id": "quotes-2",
+      "title": "金句",
+      "kind": "quotes",
+      "items": [
+        {
+          "text": "错误分析是我在构建 AI 产品时迄今最喜欢的技术，因为它的影响力与回报率实在太高了。",
+          "detail": "Hamel 在开场引出本集核心主题时，直接将错误分析定性为 AI 工程中最高杠杆的实践。 —— Hamel Husain",
+          "timestamp": 1,
+          "timestampLabel": "0:01"
+        },
+        {
+          "text": "真正耐人寻味的是，很多人——甚至可以说大多数人——根本不知道错误分析的存在，尤其是那些并非来自机器学习或数据科学背景的人。",
+          "detail": "点出传统软件工程转向 AI 工程时最普遍也最隐蔽的方法论断层。 —— Hamel Husain",
+          "timestamp": 23,
+          "timestampLabel": "0:23"
+        },
+        {
+          "text": "老实说，当你一遍遍告诉我去看数据时，我其实挺沮丧的，心想这里面到底藏着什么秘密？直到真正沉下去看了，才意识到这件事有多具洞察力、有多重要。",
+          "detail": "Jacob 坦诚还原自己从怀疑、抵触到彻底被「看数据」震撼的心路转折。 —— Jacob Carter",
+          "timestamp": 147,
+          "timestampLabel": "2:27"
+        },
+        {
+          "text": "每天亲眼看到用户在问什么、哪里得不到解决——它几乎是在亲手帮你写出产品路线图。",
+          "detail": "结合 15 年工程与产品经验，Jacob 比较传统需求发现与直接阅读 AI 对话日志的巨大效率差。 —— Jacob Carter",
+          "timestamp": 231,
+          "timestampLabel": "3:51"
+        },
+        {
+          "text": "用户对你的产品会如何运作的假设，从来都不会和你以为他们会有的假设保持一致。",
+          "detail": "解释为什么光靠脑补设计远远不够，真实对话里的预期落差才是迭代金矿。 —— Jacob Carter",
+          "timestamp": 242,
+          "timestampLabel": "4:02"
+        },
+        {
+          "text": "当你反复看到模型对同一类问题的回应，你就真的能把自己放进模型的思维里，进而指导未来的工具设计、RAG 和提示词工程。",
+          "detail": "说明持续看数据不仅能找错，还能培养工程师对大模型行为边界的直觉。 —— Jacob Carter",
+          "timestamp": 270,
+          "timestampLabel": "4:30"
+        },
+        {
+          "text": "我们谈的不是简洁性评分、幻觉评分那种通用废话，而是 Jacob 亲手挖出的真实痛点——他在取得真实进展，而不是在做一场学术练习。",
+          "detail": "在听完日期解析成功率从 33% 提升到 100% 后，Hamel 猛烈抨击脱离场景的通用评估指标。 —— Hamel Husain",
+          "timestamp": 462,
+          "timestampLabel": "7:42"
+        },
+        {
+          "text": "虽然听起来简单得甚至有点傻，但我怎么强调都不为过：仅仅是去看数据、弄清对话里到底发生了什么，带来的冲击力就已经大得惊人。",
+          "detail": "Jacob 回顾从第一天看数据起就立刻源源不断涌现出可落地改进项的切身体验。 —— Jacob Carter",
+          "timestamp": 510,
+          "timestampLabel": "8:30"
+        },
+        {
+          "text": "这些对话不是开始然后就结束了，它们是『常青线程』——贯穿一个人找房、租房、居住到续约的整个生命周期，你永远不知道它何时结束。",
+          "detail": "Jacob 用自家公寓租赁业务数据结构，拆解为何市面上的通用评估框架无法开箱即用。 —— Jacob Carter",
+          "timestamp": 587,
+          "timestampLabel": "9:47"
+        },
+        {
+          "text": "自建专属的数据查看器至关重要，因为它能彻底移除看数据过程中的所有摩擦，让你用对自己最有意义的方式把数据渲染出来。",
+          "detail": "Hamel 总结 Jacob 之所以能持续审阅数千条对话的关键工程抓手。 —— Hamel Husain",
+          "timestamp": 641,
+          "timestampLabel": "10:41"
+        },
+        {
+          "text": "错误分析最朴素的流程就是：看数据、详细记下发现的问题、给笔记分类，再数一数哪类错误出现得最多——这就是我最推荐的起点。",
+          "detail": "Hamel 在结尾给出人人可立刻上手的最小错误分析工作流定义。 —— Hamel Husain",
+          "timestamp": 661,
+          "timestampLabel": "11:01"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "title": "暴论",
+      "kind": "hotTakes",
+      "items": [
+        {
+          "text": "简洁性评分、幻觉评分这类通用指标全是废话。",
+          "detail": "Hamel 毫不留情地否定市面上最常见的开箱即用通用打分器，认为它们脱离具体业务痛点，既不能指导修复，也无法衡量产品是否在核心任务上取得真实进步。",
+          "timestamp": 462,
+          "timestampLabel": "7:42"
+        },
+        {
+          "text": "多数非 ML 背景的 AI 工程师根本不知道错误分析。",
+          "detail": "尽管错误分析是构建 AI 产品回报率最高的技术，Hamel 直言绝大多数转行做 AI 应用的传统软件与产品团队甚至从未听说过这套方法，一直在盲人摸象。",
+          "timestamp": 23,
+          "timestampLabel": "0:23"
+        },
+        {
+          "text": "很多团队做 AI 评估，本质上只是一场学术练习。",
+          "detail": "不少人在做 Eval 时沉迷于搭建漂亮但脱离业务的评分体系，跑出一堆报表却推不动产品改善；唯有紧盯真实错误日志并落地修复，才算真正向前推进。",
+          "timestamp": 493,
+          "timestampLabel": "8:13"
+        },
+        {
+          "text": "通用评估工具开箱即用，在真实系统里几乎必然水土不服。",
+          "detail": "Jacob 指出，每个真实产品的架构和交互形态都有独特之处（例如跨越数年生命周期的常青对话线程），不吃透自身数据细节就硬套现成工具，结果必然失真。",
+          "timestamp": 546,
+          "timestampLabel": "9:06"
+        },
+        {
+          "text": "用户对产品的假设，永远和你以为的完全相反。",
+          "detail": "即便拥有 15 年工程与产品履历，Jacob 在读完数千条真实对话后仍断言：开发团队脑补的用户使用方式从来对不上真实行为，只有对话日志能戳破这种幻觉。",
+          "timestamp": 242,
+          "timestampLabel": "4:02"
+        },
+        {
+          "text": "谁也没想到，大模型连「两周后是哪天」都算不明白。",
+          "detail": "每个团队都会撞上但没人提前预料到：大模型对当前日期、过去与未来概念极其薄弱，客户约两周后看房它能胡扯到闰年 2 月 29 日，甚至去查 2022 年的档期。",
+          "timestamp": 403,
+          "timestampLabel": "6:43"
+        },
+        {
+          "text": "真实对话日志比传统需求调研更能直接写出路线图。",
+          "detail": "传统软件团队要靠客户访谈、Beta 测试和旅程图费劲拼凑需求，而在 AI 产品里，每天涌入的真实自然语言提问直接把能力缺口摊在眼前，自动长出产品路线图。",
+          "timestamp": 208,
+          "timestampLabel": "3:28"
+        },
+        {
+          "text": "不看自家生产对话，上线 AI 产品只是在运营黑盒。",
+          "detail": "Nurture Boss 早期把语音、邮件、短信全跑在 OpenAI 上，产品一发布团队就彻底失明，连服务跑得好不好都无从判断，直到强制看数据才打破黑盒。",
+          "timestamp": 114,
+          "timestampLabel": "1:54"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "title": "实战故事",
+      "kind": "stories",
+      "items": [
+        {
+          "text": "从「巨大黑盒」到半信半疑地看数据",
+          "detail": "Nurture Boss 将语音、邮件和短信三渠道的公寓虚拟租赁助理基于 OpenAI 推上线后，团队立刻陷入「完全不知道线上跑得好不好」的黑盒焦虑。创始人 Jacob Carter 网上自学时撞见 Hamel 的博客并主动邀约辅导，结果 Hamel 反复只给一条核心建议——「去看你自己的数据」。Jacob 当时甚至心生挫败，暗自纳闷这背后到底有什么高深秘诀。直到硬着头皮沉下心开始逐条查看，他才惊觉原来所有关键洞察都赤裸裸地躺在真实对话里。\n启示：AI 工程里最致命的认知偏差，是总以为存在某种神秘的银弹技巧；打破黑盒的第一步往往反直觉地简单——放下对「秘籍」的执念，亲自去读真实用户数据。",
+          "timestamp": 114,
+          "timestampLabel": "1:54"
+        },
+        {
+          "text": "15 年老兵被数千条真实对话自动重写产品路线图",
+          "detail": "Jacob 拥有约 15 年软件工程与多年产品岗位经验，过去做功能规划习惯走标准发现流程：用户访谈、Beta 测试、绘制用户旅程图。但当他累计通读数千条公寓潜在租客与住户的语音、邮件和短信对话后，发现每天用户直接向 AI 提的诉求清清楚楚暴露了产品答不上来的能力缺口，以及用户对产品逻辑与团队预设截然不同的理解。这批一手模式直接替他写出了产品路线图，也让他逐步摸透大模型在同类问题上的思维习惯。\n启示：对话式 AI 天然自带高密度的用户意图矿藏，把错误分析前置为常态化的产品发现机制，能以极低成本同时收获功能规划、Bug 清单与模型直觉。",
+          "timestamp": 180,
+          "timestampLabel": "3:00"
+        },
+        {
+          "text": "自建极简内部数据查看器，全景透视工具调用链路",
+          "detail": "为了能高频、无阻力地审阅海量对话，Jacob 没有硬凑现成的重型平台，而是专门自建了一款贴合自家业务的内部数据查看器。界面按最直观的顺序还原每一段短信对话的全链路：人类说了什么、AI 回复了什么、AI 调用了哪个工具，以及工具具体返回了什么结果。旁边直接配有「好 / 坏」判定按钮和快速备注框，让他可以一边快速翻阅，一边随手记下出错原因。\n启示：决定团队能不能长期坚持错误分析的关键，在于把「看数据」的摩擦降到零——花小成本自建能完整展示工具调用入参与出参的定制视图，回报远胜复杂通用面板。",
+          "timestamp": 296,
+          "timestampLabel": "4:56"
+        },
+        {
+          "text": "人工写笔记 + LLM 一键归类，揪出两大高频致命故障",
+          "detail": "在用自建工具积累了一批带详细原因说明的「坏对话」笔记后，Jacob 顺手接入 LLM 做了轻量自动化：只需一键点击「将所有短信负面结果分类汇总」，系统便自动聚合并统计出各类错误的频次。排行榜一目了然——排在最前面的正是看房预约错误（以及可合并归类的改期错误），紧随其后的是「未触发转人工（Handoff）」，即本该呼叫现场人类员工接手时 AI 却没交接。拿到这份排序后，Jacob 当场就能给研发团队开出优先级清晰的 Bug 单与功能单。\n启示：不必把人工看数据与自动化对立起来——由人亲自把关定性笔记、再用 LLM 做归纳与计数，就能构成轻量级且立竿见影的错误分析飞轮。",
+          "timestamp": 329,
+          "timestampLabel": "5:29"
+        },
+        {
+          "text": "荒诞的日期幻觉：两周后变闰年，3 月 1 日穿越回 2022",
+          "detail": "在持续翻看对话日志时，Jacob 撞上了一个几乎所有团队都会遇到却没人提前料到的离谱漏洞：大模型极不擅长理解日期、今天是几号以及过去与未来的关系。当租客说「我想预约两周后看房」，AI 会一本正经地回答「好的，两周后就是 2 月 28 日，或者闰年的话 2 月 29 日、3 月 1 日」——总之绝不是真正的两周后；还有人说要约 3 月 1 日看房，AI 竟然跑去系统里查询 2022 年 3 月 1 日的可约档期。\n启示：不要用人类常识去预设大模型的能力基线，越是看似理所当然的基础逻辑（如相对时间与年份换算），越容易在生产环境中引发灾难性体验崩坏。",
+          "timestamp": 403,
+          "timestampLabel": "6:43"
+        },
+        {
+          "text": "Braintrust Playground 专项攻坚，日期解析从 33% 飙升到 100%",
+          "detail": "锁死「日期理解错乱」这一具体高频痛点后，Jacob 团队将错误分析无缝衔接到自动化测试阶段：他们把真实业务中五花八门的日期表达方式整理成一批测试用例，放进 Braintrust 的 Playground 里，逐一检验模型如何解析这些日期输出，并围绕这批定向用例持续迭代优化。经过一轮聚焦打磨，系统处理日期的成功率从最初惨淡的 33% 一路拉升至 100%。\n启示：真正高价值的自动化 Eval 绝不是凭空想象出来的，而是从错误分析中精准长出来的「靶向回归测试」，专治一个痛点就能带来立竿见影的质变。",
+          "timestamp": 435,
+          "timestampLabel": "7:15"
+        },
+        {
+          "text": "发现「常青线程」真相：跨越找房到续约的永续对话",
+          "detail": "当团队试图借用现成评估工具时，深入查看自家数据让他们意识到一个关键架构特性：Nurture Boss 的租客对话根本不是「开始—结束」清晰的短会话，而是「常青线程（Evergreen Threads）」。同一条沟通线程会从潜在客户咨询找房开始，一路延续到签租、入住日常服务、报修、催租乃至多年后续约，根本无法切出一个「已完成对话」的固定终点。正因为看清了这一点，团队才明白为什么通用工具套不上，进而知道该如何自建辅助工具或改造现有工具来适配。\n启示：任何评估体系都必须服从业务本身的数据拓扑结构；只有先沉进原始数据里看清自己系统的独特性，才能决定该自研还是魔改现有工具。",
+          "timestamp": 570,
+          "timestampLabel": "9:30"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "title": "经验法则",
+      "kind": "heuristics",
+      "items": [
+        {
+          "text": "错误分析最小四步闭环",
+          "detail": "启动 AI 质量改进时，严格执行最简四步法：亲自看原始数据→为每条问题写下具体诊断笔记→将笔记归类成错误模式→按频次计数排序，优先攻克排名最靠前的高频故障。",
+          "timestamp": 661,
+          "timestampLabel": "11:01"
+        },
+        {
+          "text": "零摩擦自建数据查看器法则",
+          "detail": "别被笨重的通用后台劝退，花极少时间做一个贴合业务直觉的内部查看器，必须把用户输入、AI 回复、工具调用参数与工具返回结果放在同一屏里，并配一键打标和笔记框。",
+          "timestamp": 296,
+          "timestampLabel": "4:56"
+        },
+        {
+          "text": "人工定性 + LLM 归类计数法则",
+          "detail": "第一手判断与写笔记务必由业务负责人亲自完成以建立体感，随后再调用 LLM 对所有负面笔记做批量归类与聚合计数，兼顾深度洞察与汇总效率。",
+          "timestamp": 329,
+          "timestampLabel": "5:29"
+        },
+        {
+          "text": "对话即路线图法则",
+          "detail": "把定期审阅生产对话纳入产品发现核心例会，专门盯紧「用户提了但 AI 答不上来」的能力缺口以及用户假设与产品设计的错位，直接转化为高优先级路线图。",
+          "timestamp": 208,
+          "timestampLabel": "3:28"
+        },
+        {
+          "text": "拒绝通用打分、靶向建评测法则",
+          "detail": "坚决跳过简洁性、幻觉率等脱离业务的通用评分，只针对错误分析中确认的真实高频痛点编写单元测试或 Playground 回归集，确保每次评估都直接对应业务指标改善。",
+          "timestamp": 462,
+          "timestampLabel": "7:42"
+        },
+        {
+          "text": "先出工单、再补自动化法则",
+          "detail": "不必等到自动化评测流水线完备才动手修产品：只要通过错误分析锁定了高频问题（如未触发转人工），产品负责人应立刻开出 Bug 单与功能单驱动研发修复，再逐步沉淀为回归测试。",
+          "timestamp": 371,
+          "timestampLabel": "6:11"
+        },
+        {
+          "text": "模型心智建模法则",
+          "detail": "不要只看单条报错就匆忙改提示词，持续批量阅读模型对同一类问题的重复回应，直到你能预判模型在类似场景下会怎么反应，再据此统筹设计工具、RAG 与 Prompt。",
+          "timestamp": 270,
+          "timestampLabel": "4:30"
+        },
+        {
+          "text": "日期与时空边界专项设防法则",
+          "detail": "凡涉及预约、排期或时间推理的 AI 应用，切勿假定大模型具备常识性时间计算能力，务必针对相对时间（「两周后」）、跨年与闰年等表达建立专项测试用例并拉满通过率。",
+          "timestamp": 403,
+          "timestampLabel": "6:43"
+        },
+        {
+          "text": "按会话拓扑定制评估口径法则",
+          "detail": "在选型或搭建评估工具前，先通过看数据厘清自家交互究竟是一次性短会话还是跨越全生命周期的「常青线程」，避免用错误的会话切分假设导致评估全面失真。",
+          "timestamp": 570,
+          "timestampLabel": "9:30"
+        },
+        {
+          "text": "多渠道差异化审视法则",
+          "detail": "当 AI 助手同时运行在语音、短信与邮件等多个渠道时，切忌只看聚合指标一概而论；不同渠道的交互节奏与失败模式各有差异，必须分渠道审阅对话并定制改进策略。",
+          "timestamp": 97,
+          "timestampLabel": "1:37"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "title": "章节脉络",
+      "kind": "chapters",
+      "items": [
+        {
+          "text": "开场引言：为什么错误分析是回报率最高的 AI 工程技术",
+          "detail": "00:00:01–00:00:53 · Hamel 介绍嘉宾 Jacob Carter，指出错误分析回报极高却被多数非 ML 背景团队忽视。",
+          "timestamp": 1,
+          "timestampLabel": "0:01"
+        },
+        {
+          "text": "业务背景：Nurture Boss 的多渠道公寓虚拟租赁助理",
+          "detail": "00:00:53–00:01:54 · Jacob 介绍公司面向公寓行业打造的语音、邮件、短信 AI 助理及其全周期业务场景。",
+          "timestamp": 53,
+          "timestampLabel": "0:53"
+        },
+        {
+          "text": "破除黑盒：从抵触「看数据」到通读数千条对话的震撼",
+          "detail": "00:01:54–00:03:14 · 复盘产品上线后沦为黑盒的困境，以及 Jacob 从怀疑 Hamel 建议到被真实数据彻底折服的转变。",
+          "timestamp": 114,
+          "timestampLabel": "1:54"
+        },
+        {
+          "text": "数据驱动路线图：识破用户假设错位并进入模型思维",
+          "detail": "00:03:14–00:04:56 · 拆解看对话如何取代传统调研自动生成路线图、暴露预期差，并指导工具、RAG 与 Prompt 设计。",
+          "timestamp": 194,
+          "timestampLabel": "3:14"
+        },
+        {
+          "text": "实操演示：自建数据查看器与 LLM 辅助错误归类计数",
+          "detail": "00:04:56–00:06:23 · 演示内部工具如何呈现工具调用全链路，结合人工备注与 LLM 聚类揪出预约与转人工高频故障。",
+          "timestamp": 296,
+          "timestampLabel": "4:56"
+        },
+        {
+          "text": "专项攻坚案例：用 Braintrust 把日期解析从 33% 提到 100%",
+          "detail": "00:06:23–00:07:42 · 详述大模型在相对日期与年份上的离谱翻车，以及通过 Playground 构造专项测试彻底解决的过程。",
+          "timestamp": 383,
+          "timestampLabel": "6:23"
+        },
+        {
+          "text": "批判通用指标：拒绝简洁性评分与学术式评估练习",
+          "detail": "00:07:42–00:09:06 · Hamel 与 Jacob 共批脱离痛点的通用打分废话，强调从第一天起产出可执行改进项的真实价值。",
+          "timestamp": 462,
+          "timestampLabel": "7:42"
+        },
+        {
+          "text": "架构深水区：「常青线程」为何让通用评估工具水土不服",
+          "detail": "00:09:06–00:10:24 · 剖析公寓租赁对话跨越找房到续约永不结束的特性，论证必须基于业务数据独特性定制工具。",
+          "timestamp": 546,
+          "timestampLabel": "9:06"
+        },
+        {
+          "text": "全集收束：错误分析四步法与自建查看器核心启示",
+          "detail": "00:10:24–00:12:04 · Hamel 提炼本案两大核心收获，明确「看数据—写笔记—归类—计数」的最简起步路径。",
+          "timestamp": 624,
+          "timestampLabel": "10:24"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "viewpoints-2",
-   "title": "核心观点",
-   "kind": "viewpoints",
-   "items": [
+  ],
+  "transcript": [
     {
-     "text": "AI 模型处理日期的成功率从 33% 提升到 100%——用 Brain Trust 的 playground 建了一批不同日期引用方式的测试用例，迭代后彻底解决。",
-     "detail": "一个可引用的具体数字，证明系统化测试能解决 AI 的特定弱点。",
-     "timestamp": 444
+      "speaker": "Hamel Husain",
+      "text": "Hey everyone, in today's video, I'm sharing a conversation with Jacob Carter, founder of Nurture Boss. And Jacob is going to walk you through his experience with error analysis, which is my favorite technique by far, when building AI products, because it has such a high impact.",
+      "timestamp": 1
     },
     {
-     "text": "客户说“想安排两周后的参观”，AI 回答“好的，两周后，那是 2 月 28 日或 29 日，闰年的话 3 月 1 日”——但肯定不是两周后。",
-     "detail": "把“模型不懂日期”这个抽象问题变成一个让人会心一笑的具体 bug。",
-     "timestamp": 419
+      "speaker": "Hamel Husain",
+      "text": "What's fascinating about error analysis is that many people, I would go even as far as say most people don't know about it, especially if you're not coming from a machine learning or data science background.",
+      "timestamp": 23
     },
     {
-     "text": "用户对你产品的假设，从来都和你以为他们会有的假设不一样——这个差距就是 bug 修复和功能调整的清单。",
-     "detail": "把“看数据”从运营动作升级为产品定义动作，PM 听完会重新想自己的需求发现流程。",
-     "timestamp": 238
+      "speaker": "Hamel Husain",
+      "text": "If you've read my recent blog post, \"A Field Guide to Improving AI Products\", you'll notice error analysis as a key theme. While the blog post has several case studies in it, I'm excited that you get to hear from Jacob himself.",
+      "timestamp": 35
     },
     {
-     "text": "通用评估指标（简洁性评分、幻觉评分）是“废话”，脱离具体场景价值有限；而且很多通用评估工具开箱即用根本跑不通，你必须理解自己系统的细微差别。",
-     "detail": "直接点名反对圈内流行的通用 eval 工具叙事，立场鲜明。",
-     "timestamp": 473
+      "speaker": "Jacob Carter",
+      "text": "Quick background of Nurture Boss and what we do. We build AI products for multi-family or the apartment industry. AI products for us means virtual leasing assistant. So I manage, uh, imagine the folks that are working on site at apartment communities.",
+      "timestamp": 53
     },
     {
-     "text": "租房对话是“常青”的——它贯穿找房、租房、居住、续约的整个生命周期，没有明确的起止点，所以你不能把它当成一段有始有终的对话来评估。",
-     "detail": "一个反直觉的数据结构判断，解释了为什么通用 eval 框架套不上他的业务。",
-     "timestamp": 575
+      "speaker": "Jacob Carter",
+      "text": "They're answering phones, uh, having conversations with prospective residents, helping to get tour scheduled, uh, answer questions around amenities or pricing and availability. Uh, and then also following up with those prospects, uh, via text and email to try to drive them uh, to convert to become residents.",
+      "timestamp": 67
     },
     {
-     "text": "Jacob 自建了数据查看器：展示短信对话里人类说了什么、AI 说了什么、AI 调用了什么工具、工具返回了什么，然后人工标注好坏并写笔记，再用 LLM 自动把负面结果分类（看房安排错误、未触发转人工等）。",
-     "detail": "一套可复制的错误分析最小工作流，包含工具调用这一层，比只看对话文本更完整。",
-     "timestamp": 299
+      "speaker": "Jacob Carter",
+      "text": "And then once they are residents, there's all kinds of work around collecting rent on time, chasing down overdue rent, uh, boosting online reviews uh, for that property, um, facilitating maintenance requests and service requests.",
+      "timestamp": 85
     },
     {
-     "text": "“我其实有点沮丧，心想这里面的秘密到底是什么？然后我真正去做了，才意识到这有多么有影响力。”",
-     "detail": "嘉宾亲口承认自己一开始抵触看数据，这种坦白比任何方法论都更能说服犹豫的人。",
-     "timestamp": 153
+      "speaker": "Jacob Carter",
+      "text": "So all these things. Nurture Boss has AI products that do that on behalf of the on-site team. Also worth calling out the main channels that we communicate with are voice, Um, email and text. Uh, and uh, those are all gonna operate and work a little bit differently.",
+      "timestamp": 97
     },
     {
-     "text": "错误分析的基本过程就是：查看数据、写下发现的问题、分类、计数——这是最简单也最该先做的形式，Jacob 甚至用 LLM 把分类和汇总自动化了。",
-     "detail": "把“错误分析”这个听起来很重的词拆成四步可执行动作，降低启动门槛。",
-     "timestamp": 667
+      "speaker": "Jacob Carter",
+      "text": "Um, but they do uh, ultimately all run uh, on OpenAI. So when we released our products, um, you know, it was a giant black box for us in terms of what was happening, if it was going well, if it was not going well. In an effort to self-educate,",
+      "timestamp": 114
+    },
+    {
+      "speaker": "Jacob Carter",
+      "text": "Uh, I took to the internet and stumbled upon, uh, Hamel's blog, which I learned a ton from, and ultimately just led me to reach out to him and ask if he could help us kind of, um, become experts uh, in developing, iterating on uh, in measuring uh, AI products.",
+      "timestamp": 131
+    },
+    {
+      "speaker": "Jacob Carter",
+      "text": "And uh, that's when we got into the eval conversation and the, look at your own data conversation. So, um, For context, I, uh, had no idea or understood at all the value that would come from quite literally just looking at our data, uh, Hamel, I don't know if I ever expressed this with you, but it was kind of frustrating when you kept telling me that, like, what is the secret here that I'm going to learn? And then I got into it, uh, and realized, uh, um, how impactful, insightful, and, um, important it was that we do that and we'll continue to do that.",
+      "timestamp": 147
+    },
+    {
+      "speaker": "Jacob Carter",
+      "text": "So to this point, you know, I've looked at 1000s of conversations via phone email and text that our AI has had with residents or prospective residents, and a few things have stood out. Um, that I think are worth mentioning really quick.",
+      "timestamp": 180
+    },
+    {
+      "speaker": "Jacob Carter",
+      "text": "One of those is getting an understanding of what we should be building. So, my background. I've been a software engineer for about 15 years. I spent a handful of those years on the product side of the house versus the engineering side of the house.",
+      "timestamp": 194
+    },
+    {
+      "speaker": "Jacob Carter",
+      "text": "And when you're trying to decide what to build for your customers, you do discovery. Uh, you do, um, you know, beta testing, you do journey maps. You have all these processes, being able to actually see what people are asking your product, uh, every day, um, and identifying gaps where they're looking to get problem solved that our product does not know how to solve.",
+      "timestamp": 208
+    },
+    {
+      "speaker": "Jacob Carter",
+      "text": "It builds your product roadmap for you. So that's been really exciting and really helpful to be able to get that out of it. Equally as important though. You start understanding how people assume your product is going to work.",
+      "timestamp": 231
+    },
+    {
+      "speaker": "Jacob Carter",
+      "text": "which never lines up with how you thought people were going to assume your product would work. So it identifies a lot of bugs, adjustments and changes that you need to make based off of what users are looking for.",
+      "timestamp": 242
+    },
+    {
+      "speaker": "Jacob Carter",
+      "text": "Uh, out of your product versus what you've actually uh, built. And those patterns, um, really just surface and become obvious when you start reading more and more conversations. You also start to get an idea of how the AI model is going to respond.",
+      "timestamp": 253
+    },
+    {
+      "speaker": "Jacob Carter · Hamel Husain",
+      "text": "So you make assumptions there as well, but when you see it respond to the same type of questions again and again, you really start to be able to kind of put yourself into the mind of what the model's going to do, which informs how you build features in the future, and how you work on different things like tools and RAG, um, when, uh, you know, and prompt engineering, when, uh, would it be, would it be helpful to share your data viewer?",
+      "timestamp": 270
+    },
+    {
+      "speaker": "Hamel Husain · Jacob Carter",
+      "text": "If you, yeah, look it up now. Yep. Um, so, When we started getting into looking at this stuff, um, you know, we uh, built our own tool, uh, like a lot of people do to quickly iterate and go through, uh, and judge uh, different conversations.",
+      "timestamp": 296
+    },
+    {
+      "speaker": "Jacob Carter",
+      "text": "So these are text message conversations, um, and then we can read through this conversation and see in detail what happened with the AI. The human said this, the AI said that, the AI called the tool. This is the response that the AI got back from the tool.",
+      "timestamp": 313
+    },
+    {
+      "speaker": "Jacob Carter",
+      "text": "And then I can come through here and say if this conversation was good or bad, and then I can quickly type up notes explaining why it was good or bad. And the act of doing this, I learn a lot, but then also, it's really easy to build tools that are also powered by AI, saying, hey, for all of my text messages, categorize the negative results that I get, and by clicking that, I see, okay, I'm getting tour scheduling errors at the most, rescheduling, which I would group with tour scheduling, handoffs were not triggered.",
+      "timestamp": 329
+    },
+    {
+      "speaker": "Jacob Carter",
+      "text": "What that means is, we wanted the AI to call in help from a human and it didn't. That's what a handoff would be considered. So it's really easy for me to see this and get an idea of what's going well and not going well.",
+      "timestamp": 358
+    },
+    {
+      "speaker": "Jacob Carter",
+      "text": "And now that I have that, I can just get to work. Like, that's enough for me to just get to work, as a product owner, I can start creating bug tickets, creating feature tickets, instructing the engineering team on what to focus on and what to build.",
+      "timestamp": 371
+    },
+    {
+      "speaker": "Jacob Carter",
+      "text": "So that alone is incredibly valuable. But what we then can do is take this data into a tool like Braintrust and start running actual automated tasks, you know, the variety of evals, whether it be unit tests, or other, to start understanding how changes we're making are actually implementing or solving those problems.",
+      "timestamp": 383
+    },
+    {
+      "speaker": "Jacob Carter",
+      "text": "So one thing that I guess I'll just bring up because it's specific that we use Braintrust to solve. Everybody deals with this problem, but I think nobody expects to deal with it, which is that AI models are not very good at understanding dates, what day it is, what the future is, what the past is.",
+      "timestamp": 403
+    },
+    {
+      "speaker": "Jacob Carter",
+      "text": "So we would have a lot of customers say, hey, we want to schedule a tour for 2 weeks from now. And if they ask that question today, the AI would say, okay, 2 weeks from now, that's February 28th or February 29th, if we're on a leap year, March 1st, but definitely not 2 weeks from now, right?",
+      "timestamp": 419
+    },
+    {
+      "speaker": "Jacob Carter",
+      "text": "Or we'd get somebody say, hey, we want to schedule a tour for March 1st, and the AI would look for tour availability for March 1st of 2022. So this date handling issue was a big problem for us, and we were able to use the playground in Braintrust to create a bunch of use cases or tests of different ways to reference dates and then see the output the model was giving us for what it interpreted those dates as.",
+      "timestamp": 435
+    },
+    {
+      "speaker": "Jacob Carter · Hamel Husain",
+      "text": "And we went from a 33% success rate to a 100% success rate by iterating on that problem through Braintrust. So I think that's another just hyper. Well, one thing I want to highlight here is like, we're not using, so we're not, we didn't, you know, we're not talking about generic stuff, like conciseness score, hallucination score, all that nonsense, you know, we're talking about real pain points that Jacob identified, and now he is addressing, and, you know, we're going to start measuring that soon.",
+      "timestamp": 462
+    },
+    {
+      "speaker": "Hamel Husain",
+      "text": "We just got off the, you know, we're just ending this like error analysis stage. But he's making real progress. Like he's moving forward. It's not just some exercise, academic exercise, which is a lot of people go through when they try to do evals.",
+      "timestamp": 493
+    },
+    {
+      "speaker": "Hamel Husain · Jacob Carter",
+      "text": "He's actually making real progress. You can even hear it in his story. Like he has an understanding. Yeah, yeah, absolutely. Everything that we've been doing, really from the start, immediately started exposing action items that our product team could operate on immediately and start improving our product, creating a better experience for our customers and also educate us internally on how to build things moving forward based on the learnings that you get by just looking at your data, which again, while it sounds so simple and silly, I can't stress enough how impactful it's actually been to just look at the data and see what's going on with the conversations.",
+      "timestamp": 510
+    },
+    {
+      "speaker": "Jacob Carter",
+      "text": "The other thing I just, I would mention last thing, I'd mentioned really quick around those generic comments that Hamel's making and the lack of value in the generic evals is that. Inevitably, your system's going to be set up in a way that not only makes it so the generic eval doesn't make sense, but even a lot of the generic eval tools won't work perfectly off the shelf.",
+      "timestamp": 546
+    },
+    {
+      "speaker": "Jacob Carter",
+      "text": "You have to understand the nuances of your setup so that you can use these things in a way that's valuable for you. So what I mean by that is, I think Hamel, one of the big realizations that we had is when getting into our data is that we really have evergreen threads, if you will, right?",
+      "timestamp": 570
+    },
+    {
+      "speaker": "Jacob Carter",
+      "text": "Because these conversations don't just start and then they're over. They go on for the lifetime of somebody looking for an apartment to renting the apartment, to living in the apartment, to renewing the lease, so on and so forth.",
+      "timestamp": 587
+    },
+    {
+      "speaker": "Jacob Carter",
+      "text": "So it's not like I just have a conversation. I can say, here's a start and stop completed conversation. It's evergreen. There may be more, there may be less. You know, we don't really know when it's going to end.",
+      "timestamp": 597
+    },
+    {
+      "speaker": "Jacob Carter",
+      "text": "And that's something we had to think about and consider. By getting into the data, by looking at the data, you start to realize why it's not working or making sense, what your unique use case is, and you can start to either build tooling around that or know how to leverage existing tooling in a way that makes sense for the way that you have things set up.",
+      "timestamp": 607
+    },
+    {
+      "speaker": "Hamel Husain",
+      "text": "Okay, so we heard from Jacob about his journey with error analysis. There's a couple of things that I think we should take away from that. One. Jacob didn't use off-the-shelf metrics or generic approaches to diagnosing his AI issues.",
+      "timestamp": 624
+    },
+    {
+      "speaker": "Hamel Husain",
+      "text": "He started by looking at his own data. And you heard it from Jacob himself. He used what he found to drive his entire product roadmap. It was that powerful. Second, Jacob created his own data viewer. And I think this is really important because it removes all friction from looking at data.",
+      "timestamp": 641
+    },
+    {
+      "speaker": "Hamel Husain",
+      "text": "And Jacob was able to render the data in a way that made sense for him. The process of doing error analysis involves looking at data, writing detailed notes about problems you find, and then categorizing those notes, and counting which errors are occurring most often.",
+      "timestamp": 661
+    },
+    {
+      "speaker": "Hamel Husain",
+      "text": "And that's the simplest form of error analysis, and that's what I recommend starting with. Well, you saw that Jacob even automated a bit of this by using LLMs to help categorize those notes and then aggregating those categories and counting them.",
+      "timestamp": 685
+    },
+    {
+      "speaker": "Hamel Husain",
+      "text": "Lastly, I'd like to take, I'd like to thank Jacob for sharing his experience. Not all companies are that open. I hope you learned something about error analysis today, or it has piqued your interest. Either way, I'll drop a link to the blog post that accompanies this video in the show notes.",
+      "timestamp": 704
+    },
+    {
+      "speaker": "Hamel Husain",
+      "text": "Thank you.",
+      "timestamp": 724
     }
-   ]
-  },
-  {
-   "id": "quotes-3",
-   "title": "原话",
-   "kind": "quotes",
-   "items": [
-    {
-     "text": "It builds your product roadmap for you. So that's been really exciting and really helpful to be able to get that out of it. Equally as important though. You start understanding how people assume your product is going to work.",
-     "detail": "—— 主讲",
-     "timestamp": 231
-    },
-    {
-     "text": "Because these conversations don't just start and then they're over. They go on for the lifetime of somebody looking for an apartment to renting the apartment, to living in the apartment, to renewing the lease, so on and so forth.",
-     "detail": "—— 主讲",
-     "timestamp": 587
-    }
-   ]
-  },
-  {
-   "id": "takeaways-4",
-   "title": "关键收获",
-   "kind": "takeaways",
-   "items": [
-    {
-     "text": "Nurture Boss 为公寓行业构建 AI 产品"
-    },
-    {
-     "text": "虚拟租赁助理处理咨询、看房与跟进"
-    },
-    {
-     "text": "AI 还负责催租、评价与维修请求"
-    },
-    {
-     "text": "产品通过语音、邮件和文本渠道沟通"
-    },
-    {
-     "text": "错误分析是构建 AI 产品的高影响技术"
-    },
-    {
-     "text": "产品发布后初期如同黑盒，不知运行好坏"
-    },
-    {
-     "text": "通过博客学习并引入评估与数据查看方法"
-    },
-    {
-     "text": "查看数千条对话发现数据洞察的巨大价值"
-    }
-   ]
-  },
-  {
-   "id": "chapters-5",
-   "title": "章节脉络",
-   "kind": "chapters",
-   "items": [
-    {
-     "text": "介绍与背景：Nurture Boss的AI产品",
-     "detail": "00:00:01–00:01:58",
-     "timestamp": 1
-    },
-    {
-     "text": "从黑盒到数据洞察：错误分析之旅",
-     "detail": "00:01:58–00:03:56",
-     "timestamp": 118
-    },
-    {
-     "text": "数据如何驱动产品路线图与用户理解",
-     "detail": "00:03:56–00:04:59",
-     "timestamp": 236
-    },
-    {
-     "text": "自建数据查看器与错误分类",
-     "detail": "00:04:59–00:06:43",
-     "timestamp": 299
-    },
-    {
-     "text": "案例：日期处理问题的解决",
-     "detail": "00:06:43–00:07:52",
-     "timestamp": 403
-    },
-    {
-     "text": "错误分析的实际影响与通用评估的局限",
-     "detail": "00:07:53–00:10:23",
-     "timestamp": 473
-    },
-    {
-     "text": "总结与关键要点",
-     "detail": "00:10:24–00:12:05",
-     "timestamp": 624
-    }
-   ]
-  }
- ],
- "transcript": [
-  {
-   "text": "Hey everyone, in today's video, I'm sharing a conversation with Jacob Carter, founder of Nurture Boss. And Jacob is going to walk you through his experience with error analysis, which is my favorite technique by far, when building AI products, because it has such a high impact.",
-   "timestamp": 1,
-   "speaker": "主讲"
-  },
-  {
-   "text": "What's fascinating about error analysis is that many people, I would go even as far as say most people don't know about it, especially if you're not coming from a machine learning or data science background.",
-   "timestamp": 23,
-   "speaker": "主讲"
-  },
-  {
-   "text": "If you've read my recent blog post, a field guide, to improving AI products, you'll notice error analysis as a key theme. While the blog post has several case studies in it, I'm excited that you get to hear from Jacob himself.",
-   "timestamp": 35,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Quick background of Nurture Boss and what we do. We build AI products for multi-family or the apartment industry. AI products for us means virtual leasing assistant. So I manage, uh, imagine the folks that are working on site at apartment communities.",
-   "timestamp": 53,
-   "speaker": "主讲"
-  },
-  {
-   "text": "They're answering phones, uh, having conversations with prospective residents, helping to get tour scheduled, uh, answer questions around amenities or pricing and availability. Uh, and then also following up with those prospects, uh, via text and email to try to drive them uh, to convert to become residents.",
-   "timestamp": 67,
-   "speaker": "主讲"
-  },
-  {
-   "text": "And then once they are residents, there's all kinds of work around collecting rent on time, chasing down overdue rent, uh, boosting online reviews uh, for that property, um, facilitating maintenance requests and service requests.",
-   "timestamp": 85,
-   "speaker": "主讲"
-  },
-  {
-   "text": "So all these things. Nurture Boss has AI products that do that on behalf of the on-site team. I'm so worth calling out the main channels that we communicate with, our voice. Um, email and text. Uh, and uh, those are all gonna operate and work a little bit differently.",
-   "timestamp": 97,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Um, but they do uh, ultimately all run uh, on open AI. So when we released our products, um, you know, it was a giant black box for us in terms of what was happening, if it was going well, if it was not going well. In an effort to self-educate,",
-   "timestamp": 114,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Uh, I took to the internet and stumbled upon, uh, Hamill's blog, which I learned a ton from, and ultimately just led me to reach out to him and ask if if he could help us kind of, um, become experts uh, in developing, iterating on uh, in measuring uh, AI products.",
-   "timestamp": 131,
-   "speaker": "主讲"
-  },
-  {
-   "text": "And uh, that's when we we got into the eval conversation and the, look at your own data conversation. So, um, For context, I, uh, had no idea or understood at all the value that would come from quite literally just looking at our data, uh, Hamill, I don't know if I ever expressed this with you, but it was kind of frustrating when you kept telling me that, like, what is the secret here that I'm going to learn? And then I got into it, uh, and realized, uh, um, how impactful, insightful, and, um, important it was that we do that and we'll continue to do that.",
-   "timestamp": 147,
-   "speaker": "主讲"
-  },
-  {
-   "text": "So to this point, you know, I've looked at 1000s of conversations via phone email and text that our AI has had with residents or prospective residents, and a few things have stood out. Um, that I think are worth worth mentioning really quick.",
-   "timestamp": 180,
-   "speaker": "主讲"
-  },
-  {
-   "text": "One of those is getting an understanding of what we should be building. So, my background. I've been a software engineer for about 15 years. I spent a handful of those years on the product side of the house versus the engineering side of the house.",
-   "timestamp": 194,
-   "speaker": "主讲"
-  },
-  {
-   "text": "And when you're trying to decide what to build for your customers, you do discovery. Uh, you do, um, you know, beta testing, you do journey maps. You have all these processes, being able to actually see what people are asking your product, uh, every day, um, and identifying gaps where they're looking to get problem solved that our product does not know how to solve.",
-   "timestamp": 208,
-   "speaker": "主讲"
-  },
-  {
-   "text": "It builds your product roadmap for you. So that's been really exciting and really helpful to be able to get that out of it. Equally as important though. You start understanding how people assume your product is going to work.",
-   "timestamp": 231,
-   "speaker": "主讲"
-  },
-  {
-   "text": "which never lines up with how you thought people were going to assume your product would work. So it identifies a lot of bugs, adjustments and changes that you need to make based off of what users are looking for.",
-   "timestamp": 242,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Uh, out of your product versus what you've you've actually uh, built. And those patterns, um, really just surface and become obvious when you start reading more and more conversations. You also start to get an idea of how the AI model is going to respond.",
-   "timestamp": 253,
-   "speaker": "主讲"
-  },
-  {
-   "text": "So you make assumptions there as well, but when you see it respond to the same type of questions again and again, you really start to be able to kind of put yourself into the mind of what the model's going to do, which informs how you build features in the future, and how you work on different things like tools and rag, um, when, uh, you know, and prompt engineering, when, uh, would it be, would it be helpful to share your data viewer?",
-   "timestamp": 270,
-   "speaker": "主讲"
-  },
-  {
-   "text": "If you, yeah, look it up now. Yep. Um, so, When we started getting into looking at this stuff, um, you know, we uh, built our own tool, uh, like a lot of people do to quickly iterate and go through, uh, and judge uh, different conversations.",
-   "timestamp": 296,
-   "speaker": "主讲"
-  },
-  {
-   "text": "So these are text message conversations, um, and then we can read through this conversation and see in detail what happened with the AI. The human said this, the AI said that, the AI called the tool. This is the response that the AI got back from the tool.",
-   "timestamp": 313,
-   "speaker": "主讲"
-  },
-  {
-   "text": "And then I can come through here and say if this conversation was good or bad, and then I can quickly type up notes explaining why it was good or bad. And the act of doing this, I learn a lot, but then also, it's really easy to build tools that are also powered by AI, saying, hey, for all of my text messages, categorize the negative results that I get, and by clicking that, I see, okay, I'm getting tour scheduling errors at the most, rescheduling, which I would group with tour scheduling, handoffs were not triggered.",
-   "timestamp": 329,
-   "speaker": "主讲"
-  },
-  {
-   "text": "What that means is, we wanted the AI to call in help from a human and it didn't. That's what a handoff would be considered. So it's really easy for me to see this and get an idea of what's going well and not going well.",
-   "timestamp": 358,
-   "speaker": "主讲"
-  },
-  {
-   "text": "And now that I have that, I can just get to work. Like, that's enough for me to just get to work, as a product owner, I can start creating bug tickets, creating feature tickets, instructing the engineering team on what to focus on and what to build.",
-   "timestamp": 371,
-   "speaker": "主讲"
-  },
-  {
-   "text": "So that alone is incredibly valuable. But what we then can do is take this data into a cool like brain trust and start running actual automated tasks, you know, the variety of evalves, whether it be unit tests, or other, to start understanding how changes we're making or actually implementing or solving those problems.",
-   "timestamp": 383,
-   "speaker": "主讲"
-  },
-  {
-   "text": "So one thing that I guess I'll just bring up because it's specific that we use brain trust to solve. Everybody deals with this problem, but I think nobody expects to deal with it, which is that AI models are not very good at understanding dates, what day it is, what the future is, what the past is.",
-   "timestamp": 403,
-   "speaker": "主讲"
-  },
-  {
-   "text": "So we would have a lot of customers say, hey, we want to schedule a tour for 2 weeks from now. And if they ask that question today, the AI would say, okay, 2 weeks from now, that's February 28th or February 29th, if we're on a leap year, March 1st, but definitely not 2 weeks from now, right?",
-   "timestamp": 419,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Or we'd get somebody say, hey, we want to schedule a tour for March 1st, and the AI would look for tour availability for March 1st of 2022. So this date handling issue was a big problem for us, and we were able to use the playground in Brain Trust to create a bunch of use cases or tests of different ways to reference dates and then see the output the model was giving us for what it interpreted those dates as.",
-   "timestamp": 435,
-   "speaker": "主讲"
-  },
-  {
-   "text": "And we went from a 33% success rate to a 100% success rate by iterating on that problem through Brain Trust. So I think that's another just hyper. Well, one thing I want to highlight here is like, we're not using, so we're not, we didn't, you know, we're not talking about generic stuff, like concise in score, hallucination score, all that nonsense, you know, we're talking about real pain points that Jacob identified, and now he is addressing, and, you know, we're going to start measuring that soon.",
-   "timestamp": 462,
-   "speaker": "主讲"
-  },
-  {
-   "text": "We just got off the, you know, we're just ending this like error analysis stage. But he's making real progress. Like he's moving forward. It's not just some exercise, academic exercise, which is a lot of people go through when they try to do evals.",
-   "timestamp": 493,
-   "speaker": "主讲"
-  },
-  {
-   "text": "He's actually making real progress. He can even hear it in his story. Like he has an understanding. Yeah, yeah, absolutely. Everything that we've been doing, really from the start, immediately started exposing action items that our product team could operate on immediately and start improving our product, creating a better experience for our customers and also educate us internally on how to build things moving forward based on the learnings that you get by just looking at your data, which again, while it sounds so simple and silly, I can't stress enough how impactful it's actually been to just look at the data and see what's going on with the conversations.",
-   "timestamp": 510,
-   "speaker": "主讲"
-  },
-  {
-   "text": "The other thing I just, I would mention last thing, I'd mentioned really quick around those generic comments that Hamel's making and the lack of value in the generic evals is that. Inevitably, your system's going to be set up in a way that not only makes it so the generic eval doesn't make sense, but even a lot of the generic eval tools won't work perfectly off the shelf.",
-   "timestamp": 546,
-   "speaker": "主讲"
-  },
-  {
-   "text": "You have to understand the nuances of your setup so that you can use these things in a way that's valuable for you. So what I mean by that is, I think Hamill, one of the big realizations that we had is when getting into our data is that we really have evergreen threads, if you will, right?",
-   "timestamp": 570,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Because these conversations don't just start and then they're over. They go on for the lifetime of somebody looking for an apartment to renting the apartment, to living in the apartment, to renewing the lease, so on and so forth.",
-   "timestamp": 587,
-   "speaker": "主讲"
-  },
-  {
-   "text": "So it's not like I just have a conversation. I can say, here's a start and stop completed conversation. It's evergreen. There may be more, there may be less. You know, we don't really know when it's going to end.",
-   "timestamp": 597,
-   "speaker": "主讲"
-  },
-  {
-   "text": "And that's something we had to think about and consider. By getting into the data, by looking at the data, you start to realize why it's not working or making sense, what your unique use case is, and you can start to either build tooling around that or know how to leverage existing tooling in a way that makes sense for the way that you have things set up.",
-   "timestamp": 607,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Okay, so we heard from Jacob about his journey with error analysis. There's a couple of things that I think we should take away from that. One. Jacob didn't use off-the-shelf metrics or generic approaches to diagnosing his AI issues.",
-   "timestamp": 624,
-   "speaker": "主讲"
-  },
-  {
-   "text": "He started by looking at his own data. And you heard it from Jacob himself. He used what he found to drive his entire product roadmap. It was that powerful. Second, Jacob created his own data viewer. And I think this is really important because it removes all friction from looking at data.",
-   "timestamp": 641,
-   "speaker": "主讲"
-  },
-  {
-   "text": "And Jacob was able to render the data in a way that made sense for him. The process of doing error analysis involves looking at data, writing detailed notes about problems you find, and then categorizing those notes, and counting which errors are occurring most often.",
-   "timestamp": 661,
-   "speaker": "主讲"
-  },
-  {
-   "text": "And that's the simplest form of error analysis, and that's what I recommend starting with. Well, you saw that Jacob even automated a bit of this by using LLMs to help categorize those notes and then aggregating those categories and counting them.",
-   "timestamp": 685,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Lastly, I'd like to take, I'd like to thank Jacob for sharing his experience. Not all companies are that open. I hope you learned something about error analysis today, or it has piqued your interest. Either way, I'll drop a link to the blog post that accompanies this video in the show notes.",
-   "timestamp": 704,
-   "speaker": "主讲"
-  },
-  {
-   "text": "Thank you.",
-   "timestamp": 724,
-   "speaker": "主讲"
-  }
- ],
- "cover": "/covers/pod-2026-09-13-cuo-wu-fen-xi-ai-gong-cheng.jpg",
- "_eid": "ep_1789283554725",
- "_template_v2": true
+  ],
+  "cover": "/covers/pod-2026-09-13-cuo-wu-fen-xi-ai-gong-cheng.jpg",
+  "_eid": "ep_1789283554725",
+  "_template_v2": true
 }

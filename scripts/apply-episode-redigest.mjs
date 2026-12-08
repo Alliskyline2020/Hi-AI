@@ -65,7 +65,7 @@ function applyGlossaryPairs(text, pairs) {
 
 function stripHallucinationPrefix(text) {
   return String(text ?? "")
-    .replace(/^(?:You\.?\s*|我?Young\s+hat\s+sing[。.!！\s]*|我?Young\s+hearts\s+kiking[^。\n]*[。\s]*)/i, "")
+    .replace(/^(?:You\.(?=\s*(?:Hello|哈喽|大家好|[\u4e00-\u9fff]))|我?Young\s+hat\s+sing[。.!！\s]*|我?Young\s+hearts\s+kiking[^。\n]*[。\s]*)/i, "")
     .trim();
 }
 
@@ -281,8 +281,25 @@ if (realSpeakerCount === 0) {
   throw new Error(`No real speaker labels assigned in transcript! Provide speakerRanges / speakerByIndex / defaultSpeaker.`);
 }
 
+let showFields = {};
+if (patch.showId) {
+  const shows = readJson(path.join(podDir, "shows.json"), []);
+  const hit = shows.find((s) => s.showId === patch.showId);
+  if (hit) {
+    showFields = {
+      show: hit.name,
+      showId: hit.showId,
+      showName: hit.name,
+      showRaw: hit.name,
+      publisher: hit.publisher || "",
+      shelf: hit.shelf || ep.shelf,
+    };
+  }
+}
+
 const nextEp = {
   ...ep,
+  ...showFields,
   displayTitle: String(patch.displayTitle || ep.displayTitle || ep.title).trim(),
   title: String(patch.displayTitle || ep.title || ep.displayTitle).trim(),
   host: String(patch.host ?? ep.host ?? "").trim(),
