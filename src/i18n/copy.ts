@@ -107,6 +107,9 @@ export type Copy = {
   storyBody: string;
   storyLesson: string;
   stats: Record<string, string>;
+  moreItems: (n: number) => string;
+  fewerItems: string;
+  latestLabel: string;
   adminTitle: string;
   adminDeck: string;
   passwordLabel: string;

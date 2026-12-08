@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { episodeTitle } from "../catalog";
 import { loadEpisode, loadEpisodeEn } from "../data";
@@ -77,6 +77,13 @@ function Reader({ episode, backQuery }: { episode: Episode; backQuery: string })
     const count = episode.sections.find((item) => item.kind === kind)?.items?.length ?? 0;
     return count > 0 ? [{ kind, label: copy.stats[kind] ?? kind, className, count }] : [];
   });
+  const tocEntries = [
+    ...episode.sections
+      .filter((section) => (section.paragraphs ?? []).some(Boolean) || (section.items ?? []).some((item) => item.text))
+      .map((section) => ({ id: section.kind, title: section.title, count: section.kind === "summary" ? 0 : (section.items ?? []).filter((item) => item.text).length })),
+    ...(episode.transcript.length > 0 ? [{ id: "transcript", title: copy.transcript, count: 0 }] : []),
+  ];
+  const active = useScrollSpy(tocEntries.map((entry) => entry.id));
 
   let sectionIndex = 0;
 
@@ -92,42 +99,46 @@ function Reader({ episode, backQuery }: { episode: Episode; backQuery: string })
             </>
           ) : null}
         </p>
-        <header className="hero">
+        <header className={episode.cover ? "hero has-cover" : "hero"}>
           {episode.cover ? (
             <a className="cover" href={episode.sourceUrl || episode.cover} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
               <img src={episode.cover} alt="" width={1200} height={1200} loading="eager" decoding="async" />
             </a>
           ) : null}
-          <p className="kicker">{showName || verticalLabel(copy, episode.category)}</p>
-          <h1>{title}</h1>
-          {episode.englishTitle && episode.englishTitle !== title ? <p className="subtitle">{episode.englishTitle}</p> : null}
-          <p className="byline">
-            {host ? <b>{host}</b> : null}
-            {host && episode.guest ? " · " : null}
-            {episode.guest ? <span>{episode.guest}</span> : null}
-          </p>
-          <div className="meta-grid">
-            {episode.date ? <div><span>{copy.dateLabel}</span>{formatDay(episode.date, lang)}</div> : null}
-            {episode.category ? <div><span>{copy.topicLabel}</span>{verticalLabel(copy, episode.category)}</div> : null}
-            {showName ? <div><span>{copy.showLabel}</span>{showId ? <Link to={`/podcasts/shows/${showId}?lang=${lang}`}>{showName}</Link> : showName}</div> : null}
-            {episode.sourceUrl ? (
-              <div>
-                <span>{copy.sourceLabel}</span>
-                <a href={episode.sourceUrl} target="_blank" rel="noopener noreferrer">{episode.sourceLabel || copy.openSource}</a>
-              </div>
+          <div className="hero-text">
+            <p className="kicker">{verticalLabel(copy, episode.category) || showName}</p>
+            <h1>{title}</h1>
+            {episode.englishTitle && episode.englishTitle !== title ? <p className="subtitle">{episode.englishTitle}</p> : null}
+            {host || episode.guest ? (
+              <p className="byline">
+                {host ? <b>{host}</b> : null}
+                {host && episode.guest ? <span className="sep">×</span> : null}
+                {episode.guest ? <span>{episode.guest}</span> : null}
+              </p>
             ) : null}
+            <p className="hero-meta">
+              {episode.date ? <span>{formatDay(episode.date, lang)}</span> : null}
+              {showName ? <span>{showId ? <Link to={`/podcasts/shows/${showId}?lang=${lang}`}>{showName}</Link> : showName}</span> : null}
+              {episode.transcript.length > 0 ? <span><a href="#transcript">{copy.segmentCount(episode.transcript.length)}</a></span> : null}
+              {episode.sourceUrl ? (
+                <span>
+                  <a href={episode.sourceUrl} target="_blank" rel="noopener noreferrer">{episode.sourceLabel || copy.openSource} ↗</a>
+                </span>
+              ) : null}
+            </p>
+            <div className="hero-actions">
+              <ExportImage
+                filename={shareFilename(episode.slug)}
+                url={shareUrl(`/podcasts/${episode.slug}?lang=${lang}`)}
+                kicker={[showName, episode.date ? formatDay(episode.date, lang) : ""].filter(Boolean).join(" · ")}
+                title={title}
+                subtitle={[host, episode.guest].filter(Boolean).join(" · ")}
+                note={episode.transcript.length > 0 ? copy.transcriptOnWeb : undefined}
+              >
+                <EpisodeDigest episode={episode} copy={copy} />
+              </ExportImage>
+            </div>
           </div>
-          <ExportImage
-            filename={shareFilename(episode.slug)}
-            url={shareUrl(`/podcasts/${episode.slug}?lang=${lang}`)}
-            kicker={[showName, episode.date ? formatDay(episode.date, lang) : ""].filter(Boolean).join(" · ")}
-            title={title}
-            subtitle={[host, episode.guest].filter(Boolean).join(" · ")}
-            note={episode.transcript.length > 0 ? copy.transcriptOnWeb : undefined}
-          >
-            <EpisodeDigest episode={episode} copy={copy} />
-          </ExportImage>
-          {episode.transcript.length > 0 ? <div className="badges"><span className="badge">{copy.segmentCount(episode.transcript.length)}</span></div> : null}
           {stats.length >= 3 ? (
             <div className="stats">
               {stats.map((stat) => (
@@ -144,26 +155,19 @@ function Reader({ episode, backQuery }: { episode: Episode; backQuery: string })
           <nav className="lecture-toc" aria-label={copy.contents}>
             <p>{copy.contents}</p>
             <ol>
-              {episode.sections.map((section, i) => (
-                <li key={section.id}>
-                  <a href={`#${section.kind}`}>
+              {tocEntries.map((entry, i) => (
+                <li key={entry.id}>
+                  <a href={`#${entry.id}`} aria-current={active === entry.id ? "location" : undefined}>
                     <span className="n">{String(i + 1).padStart(2, "0")}</span>
-                    {section.title}
+                    <span className="t">{entry.title}</span>
+                    {entry.count ? <span className="c">{entry.count}</span> : null}
                   </a>
                 </li>
               ))}
-              {episode.transcript.length > 0 ? (
-                <li>
-                  <a href="#transcript">
-                    <span className="n">{String(episode.sections.length + 1).padStart(2, "0")}</span>
-                    {copy.transcript}
-                  </a>
-                </li>
-              ) : null}
             </ol>
           </nav>
           <div className="lecture-main">
-        {episode.sections.map((section) => {
+        {episode.sections.filter((section) => tocEntries.some((entry) => entry.id === section.kind)).map((section) => {
           sectionIndex += 1;
           return <SectionBlock key={section.id} section={section} episode={episode} index={sectionIndex} />;
         })}
@@ -221,99 +225,72 @@ function Reader({ episode, backQuery }: { episode: Episode; backQuery: string })
   );
 }
 
+const LIMITS: Partial<Record<InsightSection["kind"], number>> = {
+  quotes: 6,
+  contrarian: 6,
+  hotTakes: 6,
+  stories: 4,
+  heuristics: 8,
+  chapters: 14,
+};
+
 function SectionBlock({ section, episode, index }: { section: InsightSection; episode: Episode; index: number }) {
   const { copy, lang } = useI18n();
+  const [all, setAll] = useState(false);
   const paragraphs = (section.paragraphs ?? []).filter(Boolean);
   const items = (section.items ?? []).filter((item) => item.text);
   if (paragraphs.length === 0 && items.length === 0) return null;
+  const limit = LIMITS[section.kind] ?? Infinity;
+  const hidden = Math.max(0, items.length - limit);
+  const shown = all || hidden <= 2 ? items : items.slice(0, limit);
+  const id = section.kind;
   const heading = (
     <div className="sec-h">
       <span className="num">{String(index).padStart(2, "0")}</span>
       <h2>{section.title}</h2>
-        {lang === "zh" && SECTION_EN[section.kind] ? <span className="en">{SECTION_EN[section.kind]}</span> : null}
+      {items.length > 0 && section.kind !== "summary" ? <span className="cnt">{items.length}</span> : null}
+      {lang === "zh" && SECTION_EN[section.kind] ? <span className="en">{SECTION_EN[section.kind]}</span> : null}
     </div>
   );
+  const toggle =
+    hidden > 2 ? (
+      <button
+        className="more-items"
+        type="button"
+        aria-expanded={all}
+        onClick={() => {
+          if (all) document.getElementById(id)?.scrollIntoView({ block: "start" });
+          setAll((value) => !value);
+        }}
+      >
+        {all ? copy.fewerItems : copy.moreItems(hidden)}
+      </button>
+    ) : null;
 
+  let body: ReactNode;
   if (section.kind === "summary") {
-    return (
-      <section id="summary">
-        {heading}
-        <div className="ov"><div className="sum">{paragraphs.map((paragraph, i) => <p key={i}>{paragraph}</p>)}</div></div>
-      </section>
-    );
-  }
-
-  if (section.kind === "chapters") {
-    return (
-      <section id="chapters">
-        {heading}
-        <ol className="chapters">
-          {items.map((item, i) => <Chapter key={i} item={item} episode={episode} />)}
-        </ol>
-      </section>
-    );
-  }
-
-  if (section.kind === "quotes") {
-    return (
-      <section id="quotes">
-        {heading}
-        <p className="lead">{timestampHref(episode, 0) ? copy.quotesLeadVideo : copy.quotesLeadPlain}</p>
-        <div className="quotes">
-          {items.map((item, i) => <Quote key={i} item={item} episode={episode} />)}
-        </div>
-      </section>
-    );
-  }
-
-  if (section.kind === "contrarian") {
-    return (
-      <section id="contrarian">
-        {heading}
+    body = <div className="ov"><div className="sum">{paragraphs.map((paragraph, i) => <p key={i}>{paragraph}</p>)}</div></div>;
+  } else if (section.kind === "chapters") {
+    body = <ol className="chapters">{shown.map((item, i) => <Chapter key={i} item={item} episode={episode} />)}</ol>;
+  } else if (section.kind === "quotes") {
+    body = <div className="quotes">{shown.map((item, i) => <Quote key={i} item={item} episode={episode} />)}</div>;
+  } else if (section.kind === "contrarian") {
+    body = (
+      <>
         <p className="lead">{copy.contrarianLead}</p>
-        {items.map((item, i) => <Contra key={i} item={item} episode={episode} />)}
-      </section>
+        <div className="contras">{shown.map((item, i) => <Contra key={i} item={item} episode={episode} index={i} />)}</div>
+      </>
     );
-  }
-
-  if (section.kind === "hotTakes") {
-    return (
-      <section id="sharp">
-        {heading}
-        <div className="sharps">
-          {items.map((item, i) => <Sharp key={i} item={item} episode={episode} index={i} />)}
-        </div>
-      </section>
-    );
-  }
-
-  if (section.kind === "stories") {
-    return (
-      <section id="stories">
-        {heading}
-        <div className="stories">
-          {items.map((item, i) => <Story key={i} item={item} episode={episode} />)}
-        </div>
-      </section>
-    );
-  }
-
-  if (section.kind === "heuristics") {
-    return (
-      <section id="heuristics">
-        {heading}
-        <div className="pbs">
-          {items.map((item, i) => <Play key={i} item={item} episode={episode} index={i} />)}
-        </div>
-      </section>
-    );
-  }
-
-  return (
-    <section id={section.kind}>
-      {heading}
+  } else if (section.kind === "hotTakes") {
+    body = <div className="sharps">{shown.map((item, i) => <Sharp key={i} item={item} episode={episode} index={i} />)}</div>;
+  } else if (section.kind === "stories") {
+    body = <div className="stories">{shown.map((item, i) => <Story key={i} item={item} episode={episode} />)}</div>;
+  } else if (section.kind === "heuristics") {
+    body = <div className="pbs">{shown.map((item, i) => <Play key={i} item={item} episode={episode} index={i} />)}</div>;
+  } else {
+    body = (
       <ol className="points">
-        {items.map((item, i) => (
+        {shown.map((item, i) => (
           <li key={i}>
             <span className="n">{String(i + 1).padStart(2, "0")}</span>
             <div>
@@ -324,6 +301,14 @@ function SectionBlock({ section, episode, index }: { section: InsightSection; ep
           </li>
         ))}
       </ol>
+    );
+  }
+
+  return (
+    <section id={id} className={`sec sec-${section.kind}`}>
+      {heading}
+      {body}
+      {toggle}
     </section>
   );
 }
@@ -347,29 +332,29 @@ function Chapter({ item, episode }: { item: InsightItem; episode: Episode }) {
 function Quote({ item, episode }: { item: InsightItem; episode: Episode }) {
   return (
     <figure className="quote">
-      <span className="qmark" aria-hidden="true">“</span>
       <blockquote>{item.text}</blockquote>
       <figcaption>
-        <span>{item.detail}</span>
+        {item.detail ? <span>{item.detail}</span> : null}
         <Stamp item={item} episode={episode} />
       </figcaption>
     </figure>
   );
 }
 
-function Contra({ item, episode }: { item: InsightItem; episode: Episode }) {
+function Contra({ item, episode, index }: { item: InsightItem; episode: Episode; index: number }) {
   const { copy, lang } = useI18n();
   const common = (item.detail || "").replace(lang === "en" ? /^Consensus:\s*/ : /^常见看法：/, "");
   return (
     <article className="contra">
-      <div className="c-side c-common">
-        <span className="lbl">{copy.consensus}</span>
-        <p>{common}</p>
-      </div>
-      <div className="c-arrow" aria-hidden="true">→</div>
-      <div className="c-side c-his">
-        <span className="lbl">{copy.contrarianTake}</span>
-        <p>{item.text}</p>
+      <span className="c-n">{String(index + 1).padStart(2, "0")}</span>
+      <div className="c-body">
+        {common ? (
+          <p className="c-common">
+            <span className="lbl">{copy.consensus}</span>
+            {common}
+          </p>
+        ) : null}
+        <p className="c-his">{item.text}</p>
         <Stamp item={item} episode={episode} />
       </div>
     </article>
@@ -380,9 +365,11 @@ function Sharp({ item, episode, index }: { item: InsightItem; episode: Episode; 
   return (
     <article className="sharp">
       <span className="no">{String(index + 1).padStart(2, "0")}</span>
-      <h3>{item.text}</h3>
-      {item.detail ? <p>{item.detail}</p> : null}
-      <div className="meta"><Stamp item={item} episode={episode} /></div>
+      <div>
+        <h3>{item.text}</h3>
+        {item.detail ? <p>{item.detail}</p> : null}
+        <Stamp item={item} episode={episode} />
+      </div>
     </article>
   );
 }
@@ -393,10 +380,10 @@ function Story({ item, episode }: { item: InsightItem; episode: Episode }) {
   return (
     <article className="story">
       <header>
+        <h3>{item.text}</h3>
         <Stamp item={item} episode={episode} />
       </header>
-      <h3>{item.text}</h3>
-      {body ? <div className="s-body"><span className="lbl">{copy.storyBody}</span><p>{body}</p></div> : null}
+      {body ? <p className="s-body">{body}</p> : null}
       {lesson ? <div className="s-lesson"><span className="lbl">{copy.storyLesson}</span><p>{lesson}</p></div> : null}
     </article>
   );
@@ -405,12 +392,44 @@ function Story({ item, episode }: { item: InsightItem; episode: Episode }) {
 function Play({ item, episode, index }: { item: InsightItem; episode: Episode; index: number }) {
   return (
     <article className="pb">
-      <div className="pb-head"><span className="pb-n">{String(index + 1).padStart(2, "0")}</span></div>
-      <h3>{item.text}</h3>
-      {item.detail ? <p>{item.detail}</p> : null}
-      <Stamp item={item} episode={episode} />
+      <span className="pb-n">{String(index + 1).padStart(2, "0")}</span>
+      <div>
+        <h3>{item.text}</h3>
+        {item.detail ? <p>{item.detail}</p> : null}
+        <Stamp item={item} episode={episode} />
+      </div>
     </article>
   );
+}
+
+/** Highlights the section currently under the sticky masthead. */
+function useScrollSpy(ids: string[]) {
+  const [active, setActive] = useState(ids[0] ?? "");
+  const key = ids.join("|");
+  useEffect(() => {
+    const onScroll = () => {
+      const line = window.innerHeight * 0.3;
+      let current = ids[0] ?? "";
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
+      }
+      setActive((prev) => (prev === current ? prev : current));
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  useEffect(() => {
+    // keep the active chip visible in the horizontal mobile contents bar
+    const link = document.querySelector<HTMLElement>(`.lecture-toc a[href="#${active}"]`);
+    const bar = link?.closest("ol");
+    if (link && bar && bar.scrollWidth > bar.clientWidth) {
+      bar.scrollTo({ left: link.offsetLeft - 16, behavior: "smooth" });
+    }
+  }, [active]);
+  return active;
 }
 
 function Stamp({ item, episode }: { item: InsightItem; episode: Episode }) {

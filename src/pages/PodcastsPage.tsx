@@ -50,20 +50,15 @@ export function PodcastsPage() {
     <div className={view === "list" ? "journal wide" : "journal"}>
       <h1>{copy.podcastsTitle}</h1>
       <p className="deck">{copy.podcastsDeck}</p>
-      <div className="index" role="toolbar" aria-label={copy.showBoard}>
-        <button type="button" aria-pressed={view === "board"} onClick={() => choose("view", "")}>{copy.showBoard}</button>
-        <button type="button" aria-pressed={view === "list"} onClick={() => choose("view", "list")}>{copy.timeline}</button>
-      </div>
-      {view === "list" ? topicToolbar : null}
-      {catalog.status !== "ready" ? <p className="notice">{copy.openingShows}</p> : null}
-      {catalog.status === "ready" && view === "board" ? (
-        <div className="layout">
-          <aside className="side">{topicToolbar}</aside>
-          <div className="main">
-            <ShowBoard rows={visibleShows} topic={topic} />
-          </div>
+      <div className="pod-bar">
+        {topicToolbar}
+        <div className="index view-switch" role="toolbar" aria-label={copy.showBoard}>
+          <button type="button" aria-pressed={view === "board"} onClick={() => choose("view", "")}>{copy.showBoard}</button>
+          <button type="button" aria-pressed={view === "list"} onClick={() => choose("view", "list")}>{copy.timeline}</button>
         </div>
-      ) : null}
+      </div>
+      {catalog.status !== "ready" ? <p className="notice">{copy.openingShows}</p> : null}
+      {catalog.status === "ready" && view === "board" ? <ShowBoard rows={visibleShows} topic={topic} /> : null}
       {catalog.status === "ready" && view === "list" ? <Timeline episodes={episodes} /> : null}
     </div>
   );
@@ -78,19 +73,23 @@ function ShowBoard({ rows, topic }: { rows: Array<{ show: ShowRecord; episodes: 
         if (group.length === 0) return null;
         return (
           <section key={shelf}>
-            <h2 className="shelf-name">{shelf}</h2>
-            <div className="show-grid">
+            <h2 className="shelf-name">{shelf}<span>{group.length}</span></h2>
+            <div className="show-tiles">
               {group.map(({ show, episodes }) => {
                 const latest = [...episodes].sort((a, b) => b.date.localeCompare(a.date))[0];
                 return (
-                  <Link className="show-line" key={show.showId} to={`/podcasts/shows/${show.showId}?lang=${lang}${topic ? `&k=${encodeURIComponent(topic)}` : ""}`}>
-                    <strong className={hasCjk(show.name) ? undefined : "latin"}>{show.name}</strong>
-                    <span>{[show.host, show.publisher].filter(Boolean).join(" · ")}</span>
-                    <em>
-                      {topic ? copy.inTopic(episodes.length) : copy.countEpisodes(show.episodeCount)}
-                      {latest ? ` · ${formatDay(latest.date, lang)}` : ""}
-                      {latest ? ` · ${episodeTitle(latest)}` : ""}
-                    </em>
+                  <Link className="show-tile" key={show.showId} to={`/podcasts/shows/${show.showId}?lang=${lang}${topic ? `&k=${encodeURIComponent(topic)}` : ""}`}>
+                    <span className="st-head">
+                      <strong className={hasCjk(show.name) ? undefined : "latin"}>{show.name}</strong>
+                      <b>{copy.countEpisodes(topic ? episodes.length : show.episodeCount)}</b>
+                    </span>
+                    <span className="st-host">{[show.host, show.publisher].filter((v, i, arr) => v && arr.indexOf(v) === i).join(" · ")}</span>
+                    {latest ? (
+                      <span className="st-latest">
+                        <small>{copy.latestLabel} · {formatDay(latest.date, lang)}</small>
+                        <em>{episodeTitle(latest)}</em>
+                      </span>
+                    ) : null}
                     {show.series?.length ? <i>{show.series.join(" · ")}</i> : null}
                   </Link>
                 );
