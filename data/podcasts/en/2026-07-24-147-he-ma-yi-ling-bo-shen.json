@@ -1,0 +1,542 @@
+{
+  "title": "147. 和蚂蚁灵波沈宇军聊：机器人原生基础模型、大脑和本体的关系、预训练与数据scale up、老师汤晓鸥",
+  "summary": "In this episode of Zhang Xiaojun's Business Interviews, Shen Yujun, Chief Scientist of Ant Lingbo Technology—a subsidiary incubated by Ant Group—breaks down the most counterintuitive new trend in China's 2026 robotics industry: a wave of domestic teams shifting their focus from robot hardware (\"bodies\") to general-purpose \"robot brains.\" A student of Chi-Ming Tom Xiaoou Tang at CUHK and a veteran computer vision researcher who has passed through SenseTime, ByteDance, and the Ant Technology Research Institute, Shen traces his decade-long journey from GAN-based image editing to embodied intelligence, and systematically reviews the technical roadmap, high-stakes decisions, and hard lessons behind Ant Lingbo's open-sourced second generation of embodiment-native foundation models (covering LingBot-Vision, Depth, VLA, Video, World, and VA 2.0—six models in total).\n\nThe episode's most penetrating technical thesis is \"embodiment-native\": completely abandoning the path of force-fitting digital-world models, and rebuilding the vision and action foundations from first principles of the physical world. Shen points out that vision and video models in the digital world chase high resolution, semantic recognition, and bidirectional global attention—but physical-world robots don't care if the image is a bit pixelated. What they insist on is three things: perceiving spatial distance through geometry and edges rather than pure semantics (otherwise a robot will watch a cat through a glass door and slam straight into it); using a native MoE sparse architecture to solve real-time inference latency; and training causal, unidirectional attention from scratch to obey the physical law that \"time cannot flow backward.\" After two months and dozens of MoE failures, and decisively abandoning the \"convert bidirectional to unidirectional\" shortcut, the team fused all three breakthroughs into VA 2.0, trained from random initialization.\n\nOn data and industry bottlenecks, Shen offers an exceptionally sober field-level assessment. Although Lingbo's second-generation models have grown real-robot data from 20,000 cleaned hours to 60,000, support 20+ cross-embodiment configurations including head, waist, chassis, and dexterous hands, and achieved breakthroughs like learning real-time table football against humans with just 20 post-training demos and dynamic human-robot collaborative table clearing, he is blunt: embodied intelligence is still far from its GPT-1 moment. Internet data still outweighs real-robot data in pretraining by two orders of magnitude; true task generalization requires 100,000 to 1,000,000 hours of embodiment-native data—and the balance between \"high-quality multimodality\" and \"scalable replication\" remains unsolved.\n\nLooking at the endgame, Shen defines the relationship between robot \"brains\" and \"bodies\" as an alternating spiral: right now brains lag behind bodies, so the industry's focus is racing on brains; but once brain intelligence overtakes hardware, it will inevitably obsolete the previous generation of hardware and give rise to new bodies and new sensors redefined by model control needs. Comparing China and the US, he argues that unlike large language models—which feed on the West's accumulated internet data dividend—embodied data sits in a brand-new open window, and China, with its hardware mass-production and supply-chain advantages, is fully positioned to collect data faster than the US. Finally, on entrepreneurship and his mentor Xiaoou Tang, he admits that\n\nstartup success is always a gamble\n\nand says with a smile that he hopes future home robots will be pragmatic, hardworking \"J-types\"—because emotional value should be left to humans to provide.",
+  "guest": "Shen Yujun (Chief Scientist, Ant Lingbo Technology)",
+  "sections": [
+    {
+      "id": "summary-0",
+      "kind": "summary",
+      "title": "Overview",
+      "paragraphs": [
+        "In this episode of Zhang Xiaojun's Business Interviews, Shen Yujun, Chief Scientist of Ant Lingbo Technology—a subsidiary incubated by Ant Group—breaks down the most counterintuitive new trend in China's 2026 robotics industry: a wave of domestic teams shifting their focus from robot hardware (\"bodies\") to general-purpose \"robot brains.\" A student of Chi-Ming Tom Xiaoou Tang at CUHK and a veteran computer vision researcher who has passed through SenseTime, ByteDance, and the Ant Technology Research Institute, Shen traces his decade-long journey from GAN-based image editing to embodied intelligence, and systematically reviews the technical roadmap, high-stakes decisions, and hard lessons behind Ant Lingbo's open-sourced second generation of embodiment-native foundation models (covering LingBot-Vision, Depth, VLA, Video, World, and VA 2.0—six models in total).",
+        "The episode's most penetrating technical thesis is \"embodiment-native\": completely abandoning the path of force-fitting digital-world models, and rebuilding the vision and action foundations from first principles of the physical world. Shen points out that vision and video models in the digital world chase high resolution, semantic recognition, and bidirectional global attention—but physical-world robots don't care if the image is a bit pixelated. What they insist on is three things: perceiving spatial distance through geometry and edges rather than pure semantics (otherwise a robot will watch a cat through a glass door and slam straight into it); using a native MoE sparse architecture to solve real-time inference latency; and training causal, unidirectional attention from scratch to obey the physical law that \"time cannot flow backward.\" After two months and dozens of MoE failures, and decisively abandoning the \"convert bidirectional to unidirectional\" shortcut, the team fused all three breakthroughs into VA 2.0, trained from random initialization.",
+        "On data and industry bottlenecks, Shen offers an exceptionally sober field-level assessment. Although Lingbo's second-generation models have grown real-robot data from 20,000 cleaned hours to 60,000, support 20+ cross-embodiment configurations including head, waist, chassis, and dexterous hands, and achieved breakthroughs like learning real-time table football against humans with just 20 post-training demos and dynamic human-robot collaborative table clearing, he is blunt: embodied intelligence is still far from its GPT-1 moment. Internet data still outweighs real-robot data in pretraining by two orders of magnitude; true task generalization requires 100,000 to 1,000,000 hours of embodiment-native data—and the balance between \"high-quality multimodality\" and \"scalable replication\" remains unsolved.",
+        "Looking at the endgame, Shen defines the relationship between robot \"brains\" and \"bodies\" as an alternating spiral: right now brains lag behind bodies, so the industry's focus is racing on brains; but once brain intelligence overtakes hardware, it will inevitably obsolete the previous generation of hardware and give rise to new bodies and new sensors redefined by model control needs. Comparing China and the US, he argues that unlike large language models—which feed on the West's accumulated internet data dividend—embodied data sits in a brand-new open window, and China, with its hardware mass-production and supply-chain advantages, is fully positioned to collect data faster than the US. Finally, on entrepreneurship and his mentor Xiaoou Tang, he admits that",
+        "startup success is always a gamble",
+        "and says with a smile that he hopes future home robots will be pragmatic, hardworking \"J-types\"—because emotional value should be left to humans to provide."
+      ]
+    },
+    {
+      "id": "quotes-1",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "Computer vision never seemed to find a big enough stage in the digital world, but in the physical world, robots simply cannot work without vision.",
+          "detail": "Explaining why he pivoted from mainstream computer vision and image generation to embodied intelligence in 2024. — Shen Yujun",
+          "timestamp": 558,
+          "timestampLabel": "9:18"
+        },
+        {
+          "text": "If you keep doing embodied AI as a research institute, there will always be a huge gap between the advanced technology researchers believe in and what the industry actually needs.",
+          "detail": "On why Ant Group decided to spin up an independent subsidiary, Ant Lingbo Technology, to face the industry with a real-business mindset rather than a purely academic one. — Shen Yujun",
+          "timestamp": 715,
+          "timestampLabel": "11:55"
+        },
+        {
+          "text": "In deployment, we've distilled robotics into three core things: see more clearly, think more clearly, act more nimbly.",
+          "detail": "Summarizing the complementary division of labor among Ant Lingbo's six second-generation open-source models (Vision/Depth, Video/World/VA, VLA). — Shen Yujun",
+          "timestamp": 2774,
+          "timestampLabel": "46:14"
+        },
+        {
+          "text": "There's a cat outside the balcony glass door—semantic understanding tells you 'there's a cat,' spatial awareness tells you 'there's a door in the way; you can see it but can't touch it.' Otherwise the robot walks over and slams into the glass.",
+          "detail": "Using a vivid example to explain why they abandoned DINOv2 and rebuilt visual pretraining from geometry and edges. — Shen Yujun",
+          "timestamp": 2679,
+          "timestampLabel": "44:39"
+        },
+        {
+          "text": "The digital world pursues high-definition and doesn't mind waiting 30 seconds to generate a video; the physical world can tolerate some pixelation, but time cannot flow backward and execution must be real-time.",
+          "detail": "Clarifying why you can't retrofit digital-world video models—you must build physical-world-native foundation models from scratch. — Shen Yujun",
+          "timestamp": 3039,
+          "timestampLabel": "50:39"
+        },
+        {
+          "text": "Getting MoE to train well is a matter of capability, not attitude—if 30 experts consistently activate only the same 10, it's no different from a 10B dense model.",
+          "detail": "Reflecting on the team's two months and dozens of failures before finally mastering balanced sparse-activation training for native MoE. — Shen Yujun",
+          "timestamp": 3257,
+          "timestampLabel": "54:17"
+        },
+        {
+          "text": "Force-converting a bidirectional pretrained model into unidirectional: even though the unidirectional version ran, 70% of the knowledge implicitly stored in bidirectional attention was forgotten—the pretraining was essentially wasted.",
+          "detail": "Explaining why Ant Lingbo decisively abandoned the 'bidirectional-to-unidirectional' shortcut and bit the bullet to train a causal unidirectional-attention model from scratch. — Shen Yujun",
+          "timestamp": 3467,
+          "timestampLabel": "57:47"
+        },
+        {
+          "text": "Lingbo currently only handles the execution of intent, not its source—tell it to grab an umbrella and it will do so well, but proactively handing you an umbrella after seeing rain through the window is the job of higher-level intelligence.",
+          "detail": "Clearly delineating the boundary between Ant Lingbo's embodiment-native foundation and large language models in the big-brain/small-brain division of labor. — Shen Yujun",
+          "timestamp": 3681,
+          "timestampLabel": "1:01:21"
+        },
+        {
+          "text": "Language is the entry point and solves generalization of demands—but actually getting a task done well doesn't depend that heavily on language.",
+          "detail": "Responding to the heated route debate at the Bund Summit over 'whether embodied intelligence is merely a branch of LLMs.' — Shen Yujun",
+          "timestamp": 4624,
+          "timestampLabel": "1:17:04"
+        },
+        {
+          "text": "Embodied intelligence hasn't hit its GPT-1 moment yet: our architecture is already embodiment-native, but real-robot data still lags internet data by two orders of magnitude—real scale-up requires a million hours minimum.",
+          "detail": "Soberly assessing the industry's current level and identifying data scale-up as the number-one bottleneck on the road to task generalization. — Shen Yujun",
+          "timestamp": 4118,
+          "timestampLabel": "1:08:38"
+        },
+        {
+          "text": "Brains and bodies will rise in alternation: right now brains lag behind bodies, but the day brains overtake them, a wave of new body companies redefined by intelligence will inevitably emerge.",
+          "detail": "Analyzing why so many robotics teams pivoted to brains this year, and the long-term law of hardware-software co-evolution. — Shen Yujun",
+          "timestamp": 5118,
+          "timestampLabel": "1:25:18"
+        },
+        {
+          "text": "Debating whether home robots should be legged or wheeled is meaningless right now—until intelligence suffices, I wouldn't let either into my home.",
+          "detail": "Responding to outsiders' obsession with humanoid form factors, emphasizing grasping the core contradiction at each stage. — Shen Yujun",
+          "timestamp": 6118,
+          "timestampLabel": "1:41:58"
+        },
+        {
+          "text": "Startups are always a gamble. If a path is guaranteed to succeed, bigger companies with more resources will win 100% of the time—it would never be your turn.",
+          "detail": "Summarizing lessons from his first startup and the necessity of making big bets while technical routes haven't converged. — Shen Yujun",
+          "timestamp": 5580,
+          "timestampLabel": "1:33:00"
+        },
+        {
+          "text": "The higher the data quality and the more modalities, the more custom it becomes and the harder to scale; find the balance point between quality and quantity, and the industry will accelerate immediately.",
+          "detail": "Identifying the core engineering trade-off behind moving embodied data from 'usable' to 'massively replicable.' — Shen Yujun",
+          "timestamp": 5466,
+          "timestampLabel": "1:31:06"
+        },
+        {
+          "text": "Unlike the historical internet-data dividend, embodied data is a brand-new open window where everyone starts on the same line; with hardware and supply-chain advantages, China will definitely collect data faster than the US.",
+          "detail": "Analyzing the structural advantage of China's domestic hardware ecosystem in the next-stage embodied foundation model race. — Shen Yujun",
+          "timestamp": 6607,
+          "timestampLabel": "1:50:07"
+        },
+        {
+          "text": "If robots have personalities, I hope mine is a J-type—pragmatic and hardworking; between emotional value and getting things done, I'd choose getting things done without hesitation. Emotional value should be provided by humans.",
+          "detail": "A crisp answer on the pragmatic positioning of home robots from the rapid-fire Q&A segment. — Shen Yujun",
+          "timestamp": 6523,
+          "timestampLabel": "1:48:43"
+        }
+      ]
+    },
+    {
+      "id": "contrarian-2",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "Robot foundation models cannot be built on retrofitted digital-world models; they must be trained natively from scratch based on physical-world needs—the physical world can sacrifice high resolution (pixelation is fine), but never real-time performance and time's one-way flow.",
+          "detail": "Consensus: Embodied intelligence should stand on the shoulders of internet multimodal LLMs and high-definition video generation models, directly fine-tuning or grafting action heads; training a physics-native foundation from scratch is costly and unnecessary.",
+          "timestamp": 1277,
+          "timestampLabel": "21:17"
+        },
+        {
+          "text": "Don't use semantic pretrained models like DINOv2 for robot spatial perception; pretrain from geometry and edges instead—semantic models are satisfied once they see the cat behind the glass door, but can't stop the robot from slamming into the transparent glass.",
+          "detail": "Consensus: Top digital-world vision encoders like DINOv2 and CLIP have already perfected visual representations; robots can simply reuse them for feature extraction.",
+          "timestamp": 2514,
+          "timestampLabel": "41:54"
+        },
+        {
+          "text": "'Pretrain bidirectionally, then convert to unidirectional causal' looks convenient but actually makes the model forget 70% of its original semantic knowledge—effectively wasted. The only reliable approach is to insist on unidirectional causal pretraining from day one.",
+          "detail": "Consensus: To balance representation quality and inference efficiency, you can borrow existing bidirectional video foundation models for pretraining, then switch the attention mechanism to unidirectional during fine-tuning.",
+          "timestamp": 3467,
+          "timestampLabel": "57:47"
+        },
+        {
+          "text": "The 'general' in general robot brains can't stop at cross-task and cross-scene—it must be 'cross-embodiment.' In the short term there will be no hexagonal all-rounder body that dominates every scene; brains must adapt to wildly varied hardware configurations.",
+          "detail": "Consensus: Hardware-software integration—building one ultimate standardized humanoid body with dedicated control algorithms—is the only correct path for robots to reach homes and commercialization.",
+          "timestamp": 1602,
+          "timestampLabel": "26:42"
+        },
+        {
+          "text": "Simulation data is currently unsuitable for training general cross-embodiment robot brains and belongs in evaluation instead—simulation can mass-produce infinitely, but task distributions are severely homogeneous and soft-body physics interactions are distorted; meanwhile real-robot data costs have dropped more than threefold over the past two years.",
+          "detail": "Consensus: Real-robot data collection is too expensive and slow; the future of embodied data must rely on large-scale synthesis via physics simulation engines to solve the data famine.",
+          "timestamp": 2090,
+          "timestampLabel": "34:50"
+        },
+        {
+          "text": "Embodied intelligence should evolve as a direction independent of large language models, not an appendage of LLMs—LLMs are just the interface for human-robot communication and demand generalization; actually executing physical actions doesn't depend much on language.",
+          "detail": "Consensus: Embodied intelligence is essentially an extension of LLMs and multimodal models growing hands and feet; once LLMs are smart enough, they'll naturally command robots to work well.",
+          "timestamp": 4624,
+          "timestampLabel": "1:17:04"
+        },
+        {
+          "text": "In 2026, robot hardware mass production and real-world deployment are far ahead of expectations—what's actually 'behind expectations' is data progress—because the past year lacked a true embodiment-native foundation model, the industry hasn't felt urgent pressure to lay down 100,000-to-million-hour datasets.",
+          "detail": "Consensus: The whole industry talks about data daily and data-collection factories are springing up everywhere; what limits robots today is hardware dexterity, not the data pipeline.",
+          "timestamp": 4867,
+          "timestampLabel": "1:21:07"
+        },
+        {
+          "text": "Debating whether home robots should be legged humanoids or wheeled is meaningless right now—until the intelligence and data bottlenecks are cleared, neither form factor enters homes, and meaningful real-user research is impossible anyway.",
+          "detail": "Consensus: You must first bet on the ultimate form factor—'bipedal humanoid' or 'wheeled dual-arm'—otherwise all early R&D is wasted.",
+          "timestamp": 6118,
+          "timestampLabel": "1:41:58"
+        },
+        {
+          "text": "The previous generation of robot bodies and sensors may not suit the next-generation brain: traditional sensors obsess over 'force-measurement precision,' but AI-era models may need 'ultra-fast real-time response'—hardware metrics will inevitably be redefined in reverse by models.",
+          "detail": "Consensus: Higher sensor precision and frequency is always better; hardware iteration can advance linearly by traditional industrial standards and automatically benefit AI algorithms.",
+          "timestamp": 5190,
+          "timestampLabel": "1:26:30"
+        },
+        {
+          "text": "Egocentric (head-mounted, first-person video) is an elegantly conceived collection paradigm, but it remains a concept rather than a mature product—and whether head-mounted perspective alone can support future dexterous-hand fine manipulation is still a huge unknown.",
+          "detail": "Consensus: Egocentric first-person human video has already unlocked the ultimate path to low-cost, unlimited embodied data acquisition and will soon replace teleoperation.",
+          "timestamp": 5411,
+          "timestampLabel": "1:30:11"
+        },
+        {
+          "text": "VLA demos on fixed tabletops with dual arms and grippers are separated from real deployment by a chasm—real scenes require looking up, bending, moving the chassis, even blind operation via wrist cameras when the head camera is occluded; without those degrees of freedom, deployment simply fails.",
+          "detail": "Consensus: A VLA model that reliably grasps, pours coffee, and folds laundry on a lab tabletop can be deployed directly to factories and homes with just a bit more similar data.",
+          "timestamp": 1858,
+          "timestampLabel": "30:58"
+        },
+        {
+          "text": "Training MoE sparse architectures well is an extremely hard core engineering capability, not a simple architecture toggle—without loss functions, sampling strategies, and regularization ensuring all experts activate with equal probability, the large model degrades into an expensive small dense model.",
+          "detail": "Consensus: MoE is already a mature standard component in large language models; applying it directly to video and robot models immediately yields inference speedups.",
+          "timestamp": 3257,
+          "timestampLabel": "54:17"
+        },
+        {
+          "text": "Although the robot GPT-1 moment hasn't arrived, once embodied data works, the jump from robot GPT-1 to 'robot ChatGPT' will take far less time than it did for language models—because 100,000-GPU-class infrastructure and tooling are fully ready today.",
+          "detail": "Consensus: Language models took four or five years from GPT-1 to ChatGPT; more complex physical robots will need at least another decade to go from GPT-1 to usable.",
+          "timestamp": 4150,
+          "timestampLabel": "1:09:10"
+        },
+        {
+          "text": "In the embodied data scale-up race, China holds a structural advantage over the US—large models consumed the West-dominated stockpile of internet data, but embodied data sits in a brand-new window, and data collection depends heavily on hardware and sensor supply chains.",
+          "detail": "Consensus: Silicon Valley leads comprehensively in foundation model architectures, compute, and frontier paradigms; Chinese robot teams can only keep working the body-manufacturing end and struggle to compete at the model layer.",
+          "timestamp": 6607,
+          "timestampLabel": "1:50:07"
+        },
+        {
+          "text": "GAN lost to Diffusion in complex image and video generation because of its inefficient single-step computation, but its core idea of 'dual-model adversarial gaming' hasn't gone obsolete—it will surely regain enormous value in new, non-image-generation domains.",
+          "detail": "Consensus: Diffusion and autoregressive paradigms have completely ended the GAN era; all accumulated GAN-era technology has become historical waste paper.",
+          "timestamp": 353,
+          "timestampLabel": "5:53"
+        },
+        {
+          "text": "Computer vision in the purely digital world never quite had enough room to shine (aside from face recognition and Tesla's vision-only autonomy, few mega-industries); only on physical-world embodied robots does vision become the truly irreplaceable core lifeline.",
+          "detail": "Consensus: After a decade-plus of development, computer vision is a mature, fully harvested traditional track; CV researchers would be better off moving to pure-text or multimodal large models.",
+          "timestamp": 558,
+          "timestampLabel": "9:18"
+        },
+        {
+          "text": "The first principle of home robots should be a pragmatic, hardworking 'J-type,' not a cute, chatty emotional toy—emotional value should be reserved for humans to provide.",
+          "detail": "Consensus: Robots can't work well enough yet, so they should enter the home consumer market first through companionship, chat, and anthropomorphized emotional value.",
+          "timestamp": 6523,
+          "timestampLabel": "1:48:43"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "Startups are always a gamble; if a path is guaranteed, the big companies will win 100% of the time.",
+          "detail": "Resources and talent always tilt toward giants; only by daring to place high-risk big bets with limited resources during the chaos of un-converged technical routes do startups have their one window to surpass incumbents.",
+          "timestamp": 5580,
+          "timestampLabel": "1:33:00"
+        },
+        {
+          "text": "Right now, whether it's legged or wheeled, I wouldn't let a robot into my home.",
+          "detail": "A direct hit on today's humanoid form-factor debates as putting the cart before the horse—until intelligence and data scale truly pass muster, no amount of cool hardware enters real homes.",
+          "timestamp": 6135,
+          "timestampLabel": "1:42:15"
+        },
+        {
+          "text": "Embodied intelligence still hasn't had its own GPT-1 moment.",
+          "detail": "Despite the industry frenzy and a stream of open-source models, real-robot data still trails internet corpora by two orders of magnitude, and a replicable data scale-up flywheel hasn't been demonstrated—true GPT-1 remains distant.",
+          "timestamp": 4050,
+          "timestampLabel": "1:07:30"
+        },
+        {
+          "text": "For physical-world vision models, a bit of pixelation in generation doesn't matter at all.",
+          "detail": "Unlike HD video made for human viewing in the digital world, robots carry real-time camera feedback; what they need is spatial geometry, motion regularities, and millisecond-level real-time response—not 4K cinematic quality.",
+          "timestamp": 3180,
+          "timestampLabel": "53:00"
+        },
+        {
+          "text": "Emotional value should be left to humans; robots should be honest, hardworking J-types.",
+          "detail": "An unapologetic commitment to pragmatic robots: between working and providing emotional companionship, decisively choose the former—the robot's ultimate mission is to nail household chores and physical services.",
+          "timestamp": 6523,
+          "timestampLabel": "1:48:43"
+        },
+        {
+          "text": "On embodied data collection, China will definitely run faster than the US.",
+          "detail": "Internet data drew on accumulated stockpiles, but embodied data is a blank sheet tightly bound to body hardware and sensor mass-production—China's mature manufacturing and supply-chain dividends will fully cash in here.",
+          "timestamp": 6625,
+          "timestampLabel": "1:50:25"
+        },
+        {
+          "text": "Getting MoE to train well is a capability problem, not an attitude problem.",
+          "detail": "Puncturing the industry's illusion that MoE is a simple toggle—once expert routing goes imbalanced, the sparse architecture fully degrades into an expensive dense model; this one step alone cost the team dozens of failures over two months.",
+          "timestamp": 3350,
+          "timestampLabel": "55:50"
+        },
+        {
+          "text": "Doing embodied AI inside a research institute easily produces 'researcher-self-indulgent advances' detached from the industry.",
+          "detail": "Academic datasets are unrealistically clean, while the real world is full of sensor noise and unexpected occlusions—without becoming a deployment-facing company, you never see the true gap.",
+          "timestamp": 715,
+          "timestampLabel": "11:55"
+        },
+        {
+          "text": "The industry's brain progress is clearly lagging behind its body progress.",
+          "detail": "Unitree, Zhiyuan, and others have mass production running and dexterous-hand startups are everywhere, but as Wang Xingxing says, task execution remains a desert—the industry's core contradiction this year has fully shifted to conquering the brain.",
+          "timestamp": 5087,
+          "timestampLabel": "1:24:47"
+        },
+        {
+          "text": "The data volume that truly underpins embodiment-native foundation models must start at a million hours.",
+          "detail": "Although Lingbo 2.0 reached 60,000 hours, to bring embodied data into relative balance with internet data and achieve real task generalization, you must first cross 100,000 hours and then push toward the million-hour scale.",
+          "timestamp": 4895,
+          "timestampLabel": "1:21:35"
+        },
+        {
+          "text": "The future won't be one company taking all—like large models, it'll be one or two giants plus two or three startups in a standoff.",
+          "detail": "Different players' models will differentiate along their respective body ecosystems, data ecosystems, and scenario ecosystems—some excelling at fine manipulation, others at long-horizon tasks—ending in a multi-power equilibrium.",
+          "timestamp": 6019,
+          "timestampLabel": "1:40:19"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "From intern at Tsinghua's East Gate to Xiaoou Tang's PhD student at CUHK: hating leaderboard-chasing yet diving into generative models",
+          "detail": "When SenseTime was founded just outside Tsinghua's East Gate in late 2014, junior-year Shen Yujun stumbled into AI through a mandatory summer internship, then followed Xiaoou Tang to CUHK for his PhD after graduating. CUHK was famous for topping leaderboards in detection, segmentation, and classification, but Shen admits he had zero interest in 'ultimately caring about a single number.' With GANs rising, he fell in love with the tangible creativity of generating and editing images by hand—starting with StyleGAN image editing in 2017 and working backward: finding editing too downstream, he moved to pretraining; when that stalled, further back to representation learning. After graduating, he built viral Douyin effects at ByteDance like 'male-to-female' and 'how you'll look in 20 years'; joining the Ant Technology Research Institute at the end of 2022, he landed right at the explosion of large models—which launched his decade-long march toward embodied intelligence.\nLesson: Top researchers' sense of direction rarely comes from chasing trends or leaderboards; it comes from following genuine aesthetic intuition, relentlessly probing further upstream toward first principles.",
+          "timestamp": 149,
+          "timestampLabel": "2:29"
+        },
+        {
+          "text": "A graceful farewell to GANs—one he only accepted earlier this year",
+          "detail": "Even after Diffusion swept image generation and autoregressive approaches took over, Shen and his team didn't lightly abandon the GANs they'd spent years on—even making a final sprint at GAN scale-up earlier this year and open-sourcing the latest results. The verdict: it had advanced enormously over prior years, but for ultra-complex generation like video, its single-step computational efficiency simply can't beat Diffusion's multi-iteration refinement—formally closing the chapter on GAN image generation. Yet he preserved the core 'dual-model adversarial gaming' insight, convinced it will revive in future scenarios.\nLesson: The best farewell to an old technical route isn't blindly abandoning it with the crowd—it's personally mapping its physical and compute limits while extracting the transferable underlying paradigm for future reuse.",
+          "timestamp": 307,
+          "timestampLabel": "5:07"
+        },
+        {
+          "text": "The Bund Summit 2025 cooking demo exposes hardware-software pain points, cementing the generalist-brain bet",
+          "detail": "At the Bund Summit in September 2025, Ant Lingbo demonstrated a challenging long-horizon cooking demo. It drew plenty of eyeballs, but behind the scenes the team hit a pile of hardware-software co-design problems: without a strong enough generalist brain, nailing cooking meant starting from scratch in every new scene, with unsustainable replication costs. This real-world test directly forced the team to converge its strategy—abandon spreading effort on all-capable bodies and place every chip on cross-embodiment generalist brains.\nLesson: The greatest value of early flashy long-horizon demos isn't PR exposure—it's serving as a stress test that detonates 'un-replicable hidden engineering costs' early, forcing strategic focus.",
+          "timestamp": 1525,
+          "timestampLabel": "25:25"
+        },
+        {
+          "text": "The kitchen's reflective faucet and the cat behind the balcony glass: the physical world's lesson to semantic models",
+          "detail": "Lingbo's first-gen Depth model used DINOv2 as its visual backbone, and real-world deployment exposed fatal weaknesses. After retraining LingBot-Vision from geometric and edge features and doubling data for Depth 2.0, two scenes stunned even Shen: facing a highly reflective kitchen faucet, the model could clearly measure the spatial position of transparent flowing water (the prerequisite for robots fetching water); facing a cat behind the balcony glass door, Depth 2.0 fully 'masked' the cat outside and marked only the glass in front—only as a human slowly opened the door did the cat gradually emerge in the depth map.\nLesson: The digital world only needs to 'see'; the physical world must 'know whether it can touch it.' Purely semantic understanding divorced from physical collision and spatial distance will have robots smashing into walls in the real world.",
+          "timestamp": 2554,
+          "timestampLabel": "42:34"
+        },
+        {
+          "text": "Dozens of failures over two months to crack native MoE and causal unidirectional attention",
+          "detail": "Building native video and world models for the physical world, Shen's team charged through two life-or-death gates: first, swapping a Tongyi-Wanxiang-style dense architecture for native MoE to meet real-time inference—solving 'imbalanced expert activation degrading into a small dense model' took two months and dozens of failures of tuning loss functions, sampling strategies, and regularization before it stabilized; second, trying to hard-convert an existing bidirectional video model into a causal model obeying time's one-way flow—the unidirectional version ran, but of 100 sentences the model previously understood, 70 were semantically forgotten. The team gritted its teeth, decisively dropped the retrofit, and spent three to four months training the causal model from random initialization, ultimately fusing all three techniques into VA 2.0.\nLesson: When retrofitting an old paradigm triggers whack-a-mole knowledge degradation, the most time-saving choice is often precisely the path that looks slowest and dumbest—tear it down and retrain from scratch.",
+          "timestamp": 3257,
+          "timestampLabel": "54:17"
+        },
+        {
+          "text": "20 demos to learn real-time table football against humans—and collaboratively clearing a toy-strewn table",
+          "detail": "Once the native foundation VA 2.0 was running, the Aha moment that stunned Shen most was a demo playing table football/billiards against a human: with no external motion-capture cameras installed, the robot used only its own pair of 'eyes' to predict the human's random strikes in real time and swing back at high speed—and the whole post-training task required only 20 collected demos! In another scene, a human dumps an entire basket of objects randomly on a table; as the robot clears them, the human keeps messing things up by taking cleared items back out, or pre-clearing a few for it—and the robot perceives and adapts in real time.\nLesson: A true embodied foundation breakthrough shows up not in staged scripted success rates, but in effortless handling of sudden random disturbances, ultra-low-shot adaptation, and millisecond-level closed-loop response.",
+          "timestamp": 3753,
+          "timestampLabel": "1:02:33"
+        },
+        {
+          "text": "Nearly half the first-generation 20,000 hours scrubbed away—all to fill gaps in head, waist, chassis, and blind operation",
+          "detail": "The first-gen model supported 9 configurations and 20,000 hours of data, doing well at tabletop grasping—but real deployment exposed it constantly: reaching high shelves meant looking up and raising its arm, low spots meant bending down, unreachable spots meant repositioning the chassis, and when its arm was raised the head camera couldn't see at all, forcing operation purely from the wrist camera—all of these degrees of freedom were blank in the initial pretraining. So the team re-scrubbed the original 20,000 hours brutally, cutting nearly half to leave barely 10,000 hours, then expanded fourfold to 60,000 hours with a new pipeline covering 20+ configurations with head, waist, chassis, and dexterous hands—requiring internal mastery of the data-collection SOP before handing scale-up to external ecosystem partners.\nLesson: Data scaling is never mindlessly stacking hours—one real deployment's exposed degree-of-freedom blind spots can be worth more than blindly collecting 100,000 hours of homogeneous tabletop data.",
+          "timestamp": 1858,
+          "timestampLabel": "30:58"
+        },
+        {
+          "text": "A data collector's trembling hands ruin a demo: the robot learns 'jerkiness' as correct behavior",
+          "detail": "Building the cross-embodiment data collection system, Shen discovered that beyond balancing the appearance ratios of head, waist, and hand degrees of freedom, and adapting to every vendor's wildly different camera poses and joint configurations, there was a hugely overlooked human-factor trap: the more complex the task, the scarcer the teleoperation operators who can perform it smoothly; once an operator hesitates or jerks, it's nearly impossible to cheaply 'smooth out' the data afterward—the model will learn that jerkiness verbatim as the standard motion, and the robot ends up working in stuttering fits.\nLesson: The ceiling of embodied data is partly bounded by operator proficiency and data-cleaning craftsmanship—building SOPs for high-quality demonstration data is itself a deep core moat.",
+          "timestamp": 2295,
+          "timestampLabel": "38:15"
+        },
+        {
+          "text": "At his CUHK thesis defense, mentor Xiaoou Tang's question that cut to the bone",
+          "detail": "Recalling his advisor Xiaoou Tang, Shen notes that beyond being a humorous, warm fellow Northeasterner, Tang had one enviable superpower—seizing the main contradiction in a second from total chaos. At Shen's PhD defense, while other committee members grilled him on algorithmic details, Tang alone fired off the question Shen remembers to this day: 'All this image and video editing work you've built—how exactly should it be applied in industry?' That question precisely struck the biggest pain point of the previous AI generation—detachment from real deployment—and subtly shaped his research-and-startup methodology at Ant Lingbo today: one hand on the ceiling of intelligence, one hand on the ground of reality.\nLesson: The very best academic mentors and industry leaders share one thinking habit—cutting through the technical noise to always ask: 'What real-world main contradiction does this actually solve?'",
+          "timestamp": 6247,
+          "timestampLabel": "1:44:07"
+        },
+        {
+          "text": "Starting from a 10-person team, overruling skeptics inside Ant Group to bet on 'embodiment-native'",
+          "detail": "When Shen moved from the Ant Technology Research Institute to the newly formed Ant Lingbo at the end of 2024, the team had fewer than 10 people. He naively assumed porting vision algorithms to robots would be simple—then discovered on day one that model deployment, low-level communication, and sensor noise were all an unknown tech stack. After releasing 1.0 revealed that retrofitting digital models wouldn't work, he overruled internal skeptics to insist on the extremely high-risk big bet of 'training physics-native models from scratch'—if it didn't converge, a year of compute and resources would burn to nothing. Fortunately, Ant Group empowered the team with a highly independent startup mechanism, shared underlying infrastructure, and—after multiple rounds of debate—fully respected the front-line judgment, allowing 2.0 to land ahead of expectations.\nLesson: The rarest organizational wisdom in corporate incubation of hard tech is providing the compute-infrastructure foundation while restraining top-down control instincts—letting the scientists closest to the front line bet on non-consensus routes.",
+          "timestamp": 912,
+          "timestampLabel": "15:12"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "Top-down, bottom-up dual-drive R&D",
+          "detail": "While technical routes haven't converged, work both ends: one hand uses research to probe the intelligence ceiling, the other throws models into real deployment to expose problems—then uses 'what fails' to filter the highest-priority iteration directions and avoid scattered effort.",
+          "timestamp": 1081,
+          "timestampLabel": "18:01"
+        },
+        {
+          "text": "'See clearly, think clearly, act nimbly' three-layer decoupling",
+          "detail": "Decompose robot core capability into three layers: first solve spatial perception with pure visual-geometric pretraining and depth estimation (see clearly), then solve dynamic reasoning with native MoE and causal video/world models (think clearly), finally nail execution with high-quality multi-configuration real-robot data (act nimbly).",
+          "timestamp": 2774,
+          "timestampLabel": "46:14"
+        },
+        {
+          "text": "Physical first-principles subtraction",
+          "detail": "When designing model architectures for the physical world, proactively identify and discard redundant digital-world metrics (e.g., ultra-HD quality), tilting the entire compute budget toward non-negotiable physical-interaction metrics: millisecond-level real-time inference, causal one-way time, spatial-distance precision.",
+          "timestamp": 3085,
+          "timestampLabel": "51:25"
+        },
+        {
+          "text": "Inject semantics and action alignment early, at the visual compression stage",
+          "detail": "When training video or embodied encoders, don't stop at pure pixel-reconstruction compression; inject semantic information and action-alignment signals at the compression/encoding stage so downstream generation and action-policy networks can efficiently learn control regularities.",
+          "timestamp": 2980,
+          "timestampLabel": "49:40"
+        },
+        {
+          "text": "Reject 'retrofit forgetting'—pretrain from scratch",
+          "detail": "When an old-paradigm backbone (e.g., bidirectional attention models or purely semantic vision encoders) shows massive knowledge forgetting or performance ceilings after forced adaptation, cut losses decisively and start pretraining from random parameters under the target physical constraints.",
+          "timestamp": 3483,
+          "timestampLabel": "58:03"
+        },
+        {
+          "text": "Balanced degree-of-freedom data collection",
+          "detail": "When designing collection task instructions, ensure head, waist, chassis, dual arms, and dexterous hands all appear at relatively balanced ratios in the dataset; if one degree of freedom stays under-represented, the model will be lopsided after training and refuse to use that body part.",
+          "timestamp": 2210,
+          "timestampLabel": "36:50"
+        },
+        {
+          "text": "In-house SOP mastery + ecosystem scale-up",
+          "detail": "When building cross-embodiment data systems, retain your own data team to personally grind through core high-difficulty tasks and fully standardize operational smoothness and cleaning SOPs first, then hand explicit standards to external data-collection and body-ecosystem partners for volume.",
+          "timestamp": 2360,
+          "timestampLabel": "39:20"
+        },
+        {
+          "text": "Real-robot training + simulation evaluation separation",
+          "detail": "While physics engines still can't faithfully simulate soft objects and complex long-tail interactions, train generalist foundation models primarily on real-robot data (whose costs are falling fast) and minimize homogeneous simulation data—reserving simulation engines for reproducible automated evaluation.",
+          "timestamp": 2090,
+          "timestampLabel": "34:50"
+        },
+        {
+          "text": "Grind on one main contradiction per iteration stage",
+          "detail": "Follow Xiaoou Tang's 'grasp the main contradiction from chaos' methodology: when the current bottleneck is brain intelligence and data scale, don't burn strategic resources on secondary debates like legged vs. wheeled or whether to build your own ultimate body.",
+          "timestamp": 6118,
+          "timestampLabel": "1:41:58"
+        },
+        {
+          "text": "Let model needs define sensor metrics in reverse",
+          "detail": "Hardware and sensor selection shouldn't blindly chase traditional industrial specs (e.g., extreme force-measurement precision); make trade-offs from the control model's real bottlenecks—e.g., for high-speed closed-loop response, prioritize real-time latency over static precision.",
+          "timestamp": 5245,
+          "timestampLabel": "1:27:25"
+        },
+        {
+          "text": "Post-training error-attribution diagnostics",
+          "detail": "When an embodied pretrained model underperforms in deployment, it's never a simple tuning fix—build a systematic attribution chain to distinguish whether it's 'jerky collected motions,' 'poor post-training,' or 'the foundation model itself lacking capability.'",
+          "timestamp": 6342,
+          "timestampLabel": "1:45:42"
+        },
+        {
+          "text": "Non-consensus startup bet principle",
+          "detail": "When judging whether a technical direction is worth a small team's bet, ask: 'If this path is guaranteed to succeed, would a big company crush it with resources?'—bet only on necessary roads where giants haven't reached consensus, but which carry long-term moats once they work.",
+          "timestamp": 5580,
+          "timestampLabel": "1:33:00"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "Opening remarks and guest highlight teaser",
+          "detail": "00:00:05–00:01:53 · Zhang Xiaojun introduces the 2026 Chinese 'robot brain' startup wave, guest Shen Yujun (Chief Scientist, Ant Lingbo Technology), and this episode's core highlights.",
+          "timestamp": 5,
+          "timestampLabel": "0:05"
+        },
+        {
+          "text": "A decade of technical migration: SenseTime, GANs at CUHK, to ByteDance and Ant",
+          "detail": "00:01:53–00:10:08 · Shen recalls disliking leaderboard-chasing, pivoting to GAN image editing, personally closing the chapter on GAN scale-up, and why he believes vision has a bigger stage in the physical world.",
+          "timestamp": 113,
+          "timestampLabel": "1:53"
+        },
+        {
+          "text": "The founding of Ant Lingbo and the 'no bodies—generalist brains' conviction",
+          "detail": "00:10:08–00:18:41 · Comparing product, research, and startup organizations; why the team left the research institute to form an independent company, plus the cross-embodiment generalist brain and dual-track playbook.",
+          "timestamp": 608,
+          "timestampLabel": "10:08"
+        },
+        {
+          "text": "The 2025–2026 key pivot: learning from video, sensors-first, and physics-native",
+          "detail": "00:18:41–00:28:20 · Reviewing learning temporal dynamics from video, facing real sensor noise, the Bund Summit cooking-demo lesson, and the resolve to retrain vision models from physical needs.",
+          "timestamp": 1121,
+          "timestampLabel": "18:41"
+        },
+        {
+          "text": "Two generations of brains: 60,000 hours of real-robot data and full degrees-of-freedom upgrade",
+          "detail": "00:28:20–00:40:46 · Unpacking the leap from 9 configurations and 20,000 hours of tabletop grasping to 20+ configurations and 60,000 hours supporting head, waist, chassis, and blind operation, plus data-cleaning and real-robot reinforcement know-how.",
+          "timestamp": 1700,
+          "timestampLabel": "28:20"
+        },
+        {
+          "text": "Seeing more clearly: dropping DINOv2, using geometric pretraining to see flowing water and glass doors",
+          "detail": "00:40:46–00:48:14 · Detailing the LingBot-Vision–Depth 2.0 relationship, using the reflective faucet and the cat behind the glass door to illustrate the essential difference between semantic understanding and spatial perception.",
+          "timestamp": 2446,
+          "timestampLabel": "40:46"
+        },
+        {
+          "text": "Thinking more clearly: grinding native MoE, unidirectional causal attention, and VA 2.0",
+          "detail": "00:48:14–01:00:33 · Dissecting the fundamental conflict between digital and physical video models; two months and dozens of MoE failures, abandoning bidirectional-to-unidirectional conversion, and training the embodiment-native foundation VA 2.0 from scratch.",
+          "timestamp": 2894,
+          "timestampLabel": "48:14"
+        },
+        {
+          "text": "Big-brain/small-brain division and VA 2.0's stunning capability: 20 demos to learn table football",
+          "detail": "01:00:33–01:07:48 · Drawing the 'intent execution vs. intent source' boundary; demonstrating pure onboard-vision ball play and position generalization in human-robot collaborative table clearing; assessing remaining task-generalization gaps.",
+          "timestamp": 3633,
+          "timestampLabel": "1:00:33"
+        },
+        {
+          "text": "The GPT-1 moment, Silicon Valley route comparison, and the independent-discipline debate",
+          "detail": "01:07:48–01:18:10 · Declaring data still two orders of magnitude short of GPT-1; comparing Generalist (efficient post-training + UMI) with π (zero-shot + teleoperation); arguing embodied intelligence should evolve independently of LLMs.",
+          "timestamp": 4068,
+          "timestampLabel": "1:07:48"
+        },
+        {
+          "text": "Industry over- and under-expectations: hardware acceleration and the million-hour data threshold",
+          "detail": "01:18:10–01:23:00 · Marveling at Unitree/Zhiyuan mass production, dexterous hands, and faster deployment—while noting embodiment-native data remains behind expectations and must cross the 100,000-to-million-hour threshold.",
+          "timestamp": 4690,
+          "timestampLabel": "1:18:10"
+        },
+        {
+          "text": "Brains and bodies rising in alternation: intelligence will redefine the next generation of sensors and hardware",
+          "detail": "01:23:00–01:28:47 · Explaining the year's wave of brain companies, predicting that once brains overtake bodies old hardware gets obsoleted, and that tactile sensors will shift from 'force precision' to 'reaction speed.'",
+          "timestamp": 4980,
+          "timestampLabel": "1:23:00"
+        },
+        {
+          "text": "Next steps in data-native and first-startup gambling lessons",
+          "detail": "01:28:47–01:39:48 · Analyzing the limits of the egocentric paradigm and the quality/scale data tension; the dual feel of 'creation' and 'enterprise,' independent empowerment under corporate incubation, and overruling skeptics to bet on embodiment-native.",
+          "timestamp": 5327,
+          "timestampLabel": "1:28:47"
+        },
+        {
+          "text": "Endgame predictions, the humanoid form-factor debate, and remembering mentor Xiaoou Tang",
+          "detail": "01:39:48–01:47:38 · Predicting a multi-power endgame, slamming today's empty legged-vs-wheeled debates, recalling Tang's razor-sharp defense question, and reflecting on the difficulty of embodied deployment diagnostics and the vision of staying close to everyday people.",
+          "timestamp": 5988,
+          "timestampLabel": "1:39:48"
+        },
+        {
+          "text": "Rapid-fire: the J-type robot, 'The Smiling, Proud Wanderer,' and China's data advantage",
+          "detail": "01:47:38–01:52:22 · Recommending 'The Smiling, Proud Wanderer'; insisting emotional value belongs to humans; assessing how China, via hardware dividends, will run faster than the US in embodied data collection's open window.",
+          "timestamp": 6458,
+          "timestampLabel": "1:47:38"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,570 @@
+{
+  "title": "148. A 3-Hour Conversation with You Kaichao: Open-Source Infra, Co-Designing with Models, and “If vLLM Fails, We'll Regret It Forever”",
+  "summary": "This episode is Zhang Xiaojun's three-hour in-depth interview with You Kaichao, co-founder and chief scientist of Inferact. You recounts his journey: discovering online programming in his second year of high school, squeaking into Tsinghua by two points and winning the university's top student award, then—halfway through his PhD—decisively leaving pure algorithm research, which he describes as having “collapsed into chaos, like a lottery,” for ML systems engineering where acceleration gains can be quantified. Inspired by two Berkeley titans, Michael Jordan and Ion Stoica, and by Zhang Xiangyu (then chief scientist of Megvii) describing the pain of multi-level cache operators, he went to Berkeley's SkyLab in 2024, joined the vLLM ecosystem as its fourth core member, and returned to China in 2025 to build the Chinese community from scratch—just as the wave of Chinese open-source models erupted.\n\nThe second thread of the interview offers a rare, unvarnished look at the real friction and governance behind vLLM's transition from open-source star project to the company Inferact. You explains why top open-source projects often die from “lacking a neutral commercial entity”: by 2025's era of large-scale cluster deployments, without a legal entity you can't sign NDAs with chip or model vendors, and can only “beg” for temporary compute that could be reclaimed at any moment. The solution: first donate the trademark to the PyTorch Foundation as a legal guarantee that vLLM will never go closed-source, then have four core maintainers—who all declined lucrative offers from big tech—persuade the most hesitant member, Woosuk Kwon, with the shared conviction that “if vLLM fails, we'll regret it forever.” The result: a company that became a capital magnet, planning monetization around Endpoints, BYOC, and per-token billing.\n\nOn the technical front, You systematically lays out a co-design philosophy for the post-Moore's-law era of the “Hardware Lottery”: from RoPE's elegant orthogonality to FlashAttention kernels; DeepSeek's FP8 blockwise accumulation and DeepEP/DeepGEMM extremes, built on High-Flyer's self-built data center foundations; to the new challenge of jointly designing the Harness and Infra as inference evolves from single long chains of thought to multi-turn Coding Agents (e.g., the anti-pattern of destroying prefix caches, causing traffic spikes at the top of every hour). He argues that tokens, unlike modulatable standard electricity, inherently carry the imprint of the model and inference engine.\n\nLooking ahead, You offers several sharp judgments: from first principles, “open-source models will ultimately win,” because large models—unlike nuclear weapons, which can sit locked in silos as deterrents—must be used at scale, and once used, interaction data quickly enables replication; the real moat is high-frequency iteration speed. The US-China division of labor is misaligned: the US leans closed-source, compute-rich, and effect-obsessed, while China carries the open-source flag, compute-constrained, and efficiency-obsessed. Context length for ordinary conversations may stabilize around one million tokens, with longer-horizon tasks delegated to memory and sub-agents. And a neutral, general-purpose inference engine like vLLM, like enterprise Linux for operating systems, is becoming the foundational layer of the AI era.",
+  "guest": "You Kaichao (Co-founder & Chief Scientist, Inferact)",
+  "sections": [
+    {
+      "id": "summary-0",
+      "kind": "summary",
+      "title": "Overview",
+      "paragraphs": [
+        "This episode is Zhang Xiaojun's three-hour in-depth interview with You Kaichao, co-founder and chief scientist of Inferact. You recounts his journey: discovering online programming in his second year of high school, squeaking into Tsinghua by two points and winning the university's top student award, then—halfway through his PhD—decisively leaving pure algorithm research, which he describes as having “collapsed into chaos, like a lottery,” for ML systems engineering where acceleration gains can be quantified. Inspired by two Berkeley titans, Michael Jordan and Ion Stoica, and by Zhang Xiangyu (then chief scientist of Megvii) describing the pain of multi-level cache operators, he went to Berkeley's SkyLab in 2024, joined the vLLM ecosystem as its fourth core member, and returned to China in 2025 to build the Chinese community from scratch—just as the wave of Chinese open-source models erupted.",
+        "The second thread of the interview offers a rare, unvarnished look at the real friction and governance behind vLLM's transition from open-source star project to the company Inferact. You explains why top open-source projects often die from “lacking a neutral commercial entity”: by 2025's era of large-scale cluster deployments, without a legal entity you can't sign NDAs with chip or model vendors, and can only “beg” for temporary compute that could be reclaimed at any moment. The solution: first donate the trademark to the PyTorch Foundation as a legal guarantee that vLLM will never go closed-source, then have four core maintainers—who all declined lucrative offers from big tech—persuade the most hesitant member, Woosuk Kwon, with the shared conviction that “if vLLM fails, we'll regret it forever.” The result: a company that became a capital magnet, planning monetization around Endpoints, BYOC, and per-token billing.",
+        "On the technical front, You systematically lays out a co-design philosophy for the post-Moore's-law era of the “Hardware Lottery”: from RoPE's elegant orthogonality to FlashAttention kernels; DeepSeek's FP8 blockwise accumulation and DeepEP/DeepGEMM extremes, built on High-Flyer's self-built data center foundations; to the new challenge of jointly designing the Harness and Infra as inference evolves from single long chains of thought to multi-turn Coding Agents (e.g., the anti-pattern of destroying prefix caches, causing traffic spikes at the top of every hour). He argues that tokens, unlike modulatable standard electricity, inherently carry the imprint of the model and inference engine.",
+        "Looking ahead, You offers several sharp judgments: from first principles, “open-source models will ultimately win,” because large models—unlike nuclear weapons, which can sit locked in silos as deterrents—must be used at scale, and once used, interaction data quickly enables replication; the real moat is high-frequency iteration speed. The US-China division of labor is misaligned: the US leans closed-source, compute-rich, and effect-obsessed, while China carries the open-source flag, compute-constrained, and efficiency-obsessed. Context length for ordinary conversations may stabilize around one million tokens, with longer-horizon tasks delegated to memory and sub-agents. And a neutral, general-purpose inference engine like vLLM, like enterprise Linux for operating systems, is becoming the foundational layer of the AI era."
+      ]
+    },
+    {
+      "id": "quotes-1",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "If you don't start this company with us, even if you make a lot of money later, ten years from now when vLLM has failed—will you be happy or unhappy?",
+          "detail": "The soul-searching question the four core founders put to their most hesitant co-founder, CTO Woosuk Kwon, when persuading him to join Inferact. — You Kaichao",
+          "timestamp": 4531,
+          "timestampLabel": "1:15:31"
+        },
+        {
+          "text": "You can say my system isn't novel enough, but you absolutely cannot say my work isn't useful.",
+          "detail": "Contrasting the lottery of publishing algorithm papers with the certainty of systems engineering, measured in speedups and real user productivity feedback. — You Kaichao",
+          "timestamp": 2024,
+          "timestampLabel": "33:44"
+        },
+        {
+          "text": "As long as you build genuinely good software, someone will always use it.",
+          "detail": "Quoting Berkeley professor Ion Stoica's parting words four years earlier, which solidified You's decision to move from algorithms to open-source systems. — You Kaichao",
+          "timestamp": 1291,
+          "timestampLabel": "21:31"
+        },
+        {
+          "text": "In the post-Moore's-law era, AI's ceiling often depends not on how beautiful the algorithm looks on paper, but on the systems lottery—only algorithms that get implemented efficiently survive.",
+          "detail": "Citing Turing Award winner David Patterson's judgment, and using FlashAttention obsoleting approximate attention and Continuous Batching rescuing autoregressive decoding to show how systems decide outcomes. — You Kaichao",
+          "timestamp": 10357,
+          "timestampLabel": "2:52:37"
+        },
+        {
+          "text": "Tokens aren't like electricity: voltage and frequency can be modulated into a 220V standard product, but tokens carry the imprint of the model—DeepSeek's tokens can't be modulated into Kimi's tokens.",
+          "detail": "Explaining why inference infrastructure and Agent Harnesses can't treat all models as undifferentiated commodities the way a traditional power grid does. — You Kaichao",
+          "timestamp": 8265,
+          "timestampLabel": "2:17:45"
+        },
+        {
+          "text": "Open-source models will win in the end. Because models aren't like nuclear weapons—a nuke detonates once and then sits in a silo as a deterrent, whereas a model must be given to people to use at scale, and once it's used, the data flywheel from users lets others replicate it quickly.",
+          "detail": "Deriving from AI first principles why closed-source model capabilities are hard to guard long-term, and why iteration speed is the only moat. — You Kaichao",
+          "timestamp": 9805,
+          "timestampLabel": "2:43:25"
+        },
+        {
+          "text": "Code has become so cheap that maintainers' time is better spent bringing full context and having a Coding Agent rewrite it than reviewing other people's PRs.",
+          "detail": "On how open-source communities are evolving in the Coding Agent era from “crowdsourced coding” to “users file issues, maintainers own top-level design.” — You Kaichao",
+          "timestamp": 5186,
+          "timestampLabel": "1:26:26"
+        },
+        {
+          "text": "AI can take us 90% of the way through coding, but the 10% of top-level foresight—deciding how new models in three months and new hardware in six months will plug in—still depends on deep human context.",
+          "detail": "Responding to why vLLM, unlike the fully AI-autonomous OpenClaw, doesn't hand code merging entirely to AI. — You Kaichao",
+          "timestamp": 5368,
+          "timestampLabel": "1:29:28"
+        },
+        {
+          "text": "Being a good benevolent dictator means the core duty isn't deciding what to do, but decisively deciding what not to do—even personally deleting outdated legacy features.",
+          "detail": "Reflecting on his governance philosophy when he forcibly removed Beam Search despite complaints from recommendation-system users. — You Kaichao",
+          "timestamp": 4965,
+          "timestampLabel": "1:22:45"
+        },
+        {
+          "text": "We're not selling engineers' time as tech outsourcing; the value we create depends on how many more tokens we help you generate and how much compute cost we save you.",
+          "detail": "Clarifying Inferact's business logic: refusing custom outsourcing and insisting on usage- and efficiency-based pricing. — You Kaichao",
+          "timestamp": 6611,
+          "timestampLabel": "1:50:11"
+        },
+        {
+          "text": "Many infrastructure projects are taken for granted—no one thinks to fund their maintainers—until an OpenSSH-scale catastrophic vulnerability erupts.",
+          "detail": "Explaining why they had to establish an independent company early to support vLLM, rather than patch things up after the community could no longer sustain it. — You Kaichao",
+          "timestamp": 5545,
+          "timestampLabel": "1:32:25"
+        },
+        {
+          "text": "If the model architecture and Infra teams each work in their own silo, that LLM team basically has no future.",
+          "detail": "Using the power station turbine analogy (10m diameter at 80% efficiency vs 100m at 10%) to illustrate the decisive role of model-hardware co-design. — You Kaichao",
+          "timestamp": 7815,
+          "timestampLabel": "2:10:15"
+        },
+        {
+          "text": "Many people claim to know Infra, but only know “the Infra of Infra”—buying land, powering up, lighting up giant clusters. The hard part is squeezing operators, memory, and communication to the extreme on top of that.",
+          "detail": "Distinguishing capital-intensive “building data centers” from technology-intensive “AI Infra,” and exposing the trap of blindly stacking GPUs when the leader doesn't understand the business. — You Kaichao",
+          "timestamp": 7586,
+          "timestampLabel": "2:06:26"
+        },
+        {
+          "text": "Your gaokao score is just an admission; once you're through the gate, forget it. What really determines your trajectory in college is your persistence every week afterward.",
+          "detail": "On how he went from squeaking into Tsinghua to winning the university's top award with a 4.0 GPA across 36 courses. — You Kaichao",
+          "timestamp": 398,
+          "timestampLabel": "6:38"
+        },
+        {
+          "text": "Technical work is like writing: if you can't clearly explain a principle in words, it usually means you don't understand it well enough yourself.",
+          "detail": "On why he has persisted in technical writing on Zhihu since 2016, and why distributed teams rely heavily on written communication. — You Kaichao",
+          "timestamp": 10124,
+          "timestampLabel": "2:48:44"
+        },
+        {
+          "text": "The first condition of a reliable team is having enough people who can think from first principles; otherwise, even if you occasionally happen to speed something up, it's just a lottery win.",
+          "detail": "Using his own example of leveraging GPU programming-model intuition to uncover NVIDIA's little-known “CUDA Core Dump” technique, showing how first principles filter out industry noise. — You Kaichao",
+          "timestamp": 9229,
+          "timestampLabel": "2:33:49"
+        }
+      ]
+    },
+    {
+      "id": "contrarian-2",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "PagedAttention—the paper that made vLLM famous—is actually academically unremarkable in novelty; SOSP 2023 reviewers even criticized it as “too simple,” and it barely scraped through on being early and having solid experiments.",
+          "detail": "Consensus: A top-conference paper that spawns a billion-dollar unicorn must be a theoretically profound, universally acclaimed breakthrough algorithm. In reality, any scholar seriously analyzing KV cache memory fragmentation could think of virtual memory paging; what actually made history was the sustained effort to engineer the prototype and carry the ecosystem forward.",
+          "timestamp": 2865,
+          "timestampLabel": "47:45"
+        },
+        {
+          "text": "Top open-source projects must be backed by an independent startup and must never be hosted under a big-tech banner—the vendor's geopolitical stances and competitive relationships make other companies refuse to cooperate.",
+          "detail": "Consensus: Open-source projects thrive best when backed by compute-rich giants like Meta or Google, with no shortage of money or GPUs. In reality, once one giant dominates, its competitors and upstream/downstream chip customers are reluctant to collaborate deeply due to conflicting interests. Only an interest-neutral startup can bring NVIDIA, AMD, AWS, and model vendors to the same table.",
+          "timestamp": 5599,
+          "timestampLabel": "1:33:19"
+        },
+        {
+          "text": "Commercializing an open-source project isn't betraying the community—quite the opposite: without a legal entity you can't sign NDAs or secure cluster-scale compute, and the project will die at the threshold of 2025's large clusters.",
+          "detail": "Consensus: Once the core team forms a company, the open-source project goes bad and loses community purity and trust. Today, with chip and model launches requiring strict NDAs and large-cluster test scheduling, a loose community simply cannot pass legal review—customers actually hope the team corporatizes sooner.",
+          "timestamp": 5674,
+          "timestampLabel": "1:34:34"
+        },
+        {
+          "text": "Donating the vLLM trademark to the PyTorch Foundation wasn't “giving up control”—it was a clever double insurance: legally locking in “never closed-source” while keeping daily technical direction and commercialization in the startup's hands.",
+          "detail": "Consensus: Donating a project to an open-source foundation means the core team surrenders control and it becomes pure charity. In fact, the PyTorch Foundation only handles trademark and governance matters like running conferences—it doesn't touch technical decisions—dispelling community fears of future closed-sourcing while letting Inferact remain the core commercial beneficiary.",
+          "timestamp": 3820,
+          "timestampLabel": "1:03:40"
+        },
+        {
+          "text": "Large models aren't inherently “impossible in academia”—only capital-heavy tracks like data and pretraining are locked to big tech, while AI systems engineering can absolutely start small in a university lab and flow seamlessly into industry.",
+          "detail": "Consensus: In the era of large models, university students and labs have no chance; anyone wanting core contributions must drop out early or join a giant. Berkeley's five-year generational cycle from Spark to Ray to vLLM proves that choosing the right systems-layer entry point still lets a small team define industry standards.",
+          "timestamp": 1416,
+          "timestampLabel": "23:36"
+        },
+        {
+          "text": "The open-source community's traditional “assumption of good faith” has been completely broken by Coding Agents—training bootcamps are mass-generating AI slop PRs to pad students' résumés, forcing communities to blacklist and reject low-value external code.",
+          "detail": "Consensus: More GitHub contributors and more active PRs mean a healthier open-source ecosystem, and 2,000+ contributors are all passionate geeks. When one account submits 20 worthless AI-generated patches in 10 minutes as a routine, review noise costs more than rewriting yourself; open source's essence will become “users give feedback, core maintainers write code.”",
+          "timestamp": 5139,
+          "timestampLabel": "1:25:39"
+        },
+        {
+          "text": "DeepSeek-V3.2's speculative decoding isn't some epoch-making algorithmic innovation—Tencent Hunyuan and SJTU had similar ideas before it. What's truly fearsome is how far they squeezed the Infra.",
+          "detail": "Consensus: Every DeepSeek technical report means they invented a mysterious new algorithm nobody else imagined. In reality, DFlash and its acceptance-rate estimation were already open consensus in the inference world; what separates DeepSeek is the engineering execution of tightly coupling algorithms with underlying hardware and the inference engine.",
+          "timestamp": 7490,
+          "timestampLabel": "2:04:50"
+        },
+        {
+          "text": "Doing systems isn't about saying yes to every request—cutting popular-but-detrimental features (like forcibly removing recommendation systems' beloved Beam Search) is the key to an open-source engine's survival.",
+          "detail": "Consensus: General-purpose infrastructure succeeds through maximal compatibility; satisfying every niche user grows the market. Facing 200-300 model architectures, without decisively deleting obsolete architectures and edge features you'll be crushed by complexity—you must concentrate fire on mainstream LLMs and mainstream workloads.",
+          "timestamp": 4965,
+          "timestampLabel": "1:22:45"
+        },
+        {
+          "text": "When a big commercial customer's needs conflict with the open-source project's mainline, the answer isn't “take it if the price is right”—it's refusing that customer outright.",
+          "detail": "Consensus: A startup with a big customer's order should bend over backwards for custom requirements and get revenue flowing first. In its current supply-constrained state, Inferact treats commercial outsourcing as a trap and only accepts work tightly aligned with the open-source mainline.",
+          "timestamp": 6409,
+          "timestampLabel": "1:46:49"
+        },
+        {
+          "text": "Even a compute-rich vendor—say, one whose leader claims to understand Infra and is frantically building giant clusters—if the top decision-maker doesn't understand “AI Infra” and micromanages blindly, the star engineers hired at high salaries can't deliver value.",
+          "detail": "Consensus: Just spend lavishly on land, power plants, and hundreds of thousands of GPUs, poach talent at high pay, and AI infrastructure will naturally come together. Building clusters is only capital-intensive “the Infra of Infra”; without management culture enabling two-way algorithm-system co-design, it all falls apart.",
+          "timestamp": 7586,
+          "timestampLabel": "2:06:26"
+        },
+        {
+          "text": "In Agent scenarios, dynamically trimming the tool-call scope every turn is “too clever by half”—the moment tool definitions at the front of the request change, prefix caching is destroyed on the spot, and top-of-hour scheduled tasks can instantly crush the inference cluster.",
+          "detail": "Consensus: To save prompt tokens and keep the model focused, you should dynamically prune the tool list each step and stuff precise timestamps into the system prompt. In reality, any prefix change forces a full KV cache recompute; the elegant fix is to freeze the front-end, make time-lookup a tool, and jitter scheduled tasks randomly.",
+          "timestamp": 8770,
+          "timestampLabel": "2:26:10"
+        },
+        {
+          "text": "Context-length demand for ordinary human-facing conversations will likely settle at the million-token level; blindly racing to tens of millions or hundreds of millions is unnecessary.",
+          "detail": "Consensus: Long context will expand indefinitely until a user's entire lifetime of memories is stuffed into a single context window. Outside special domains like life sciences, long-horizon human-facing tasks and lifelong learning are better served cheaply by external memory modules, skill libraries, and sub-agents.",
+          "timestamp": 9380,
+          "timestampLabel": "2:36:20"
+        },
+        {
+          "text": "After DeepSeek-R1, Chinese teams seemed able to easily build equally powerful inference engines—but that deeply customized internal system, built on self-owned data centers, is hard to scale 10x quickly on external public clouds.",
+          "detail": "Consensus: Since DeepSeek and other giants have top in-house inference engines, third-party general-purpose engines like vLLM will soon be competed out of existence. Self-built full-stack squeezing and rapid elastic scaling of heterogeneous public-cloud compute involve completely different trade-offs—which is exactly why the market still needs a neutral, shared Linux-grade inference foundation.",
+          "timestamp": 9882,
+          "timestampLabel": "2:44:42"
+        },
+        {
+          "text": "When one LLM pushes “efficiency optimization” to the extreme, there's no fundamental conflict with overseas players pursuing “extreme effectiveness”—compute is always scarce, and surging demand makes efficiency squeezing even more essential.",
+          "detail": "Consensus: In the face of Scaling Law-driven compute explosions, saving 20–50% on inference efficiency is a parlor trick; brute force is the true path. Just as power plants must improve efficiency most when summer demand peaks, the scarcer and costlier tokens become, the more the compute saved through system-Harness co-design decides who survives.",
+          "timestamp": 9426,
+          "timestampLabel": "2:37:06"
+        },
+        {
+          "text": "Given the US-Europe vs. China AI route divergence (the former closed-source + stacking compute for effect; the latter open-source + extreme efficiency squeezing), open-source models will ultimately win, and LLM lead times are measured in months, not years.",
+          "detail": "Consensus: American closed-source giants, with their first-mover technology gap and vast compute, will build a nuclear-weapon-like long-term monopoly. In the Coding Agent era, any organization can catch up with about a month of real usage data; models are rapidly commoditizing, and iteration cadence is the only barrier.",
+          "timestamp": 9663,
+          "timestampLabel": "2:41:03"
+        },
+        {
+          "text": "The old “blue ocean of algorithm conferences” is gone. Behind Kaiming He's one-idea-one-legend moments, the essence was never pure intuition—it was the backing of large-scale systems and data experimentation.",
+          "detail": "Consensus: Algorithm geniuses succeed purely through flashes of mathematical insight or genius intuition, with little to do with engineering systems. You Kaichao found that similar ideas had been discussed in group meetings but only tested on toy datasets; what decides whether a simple idea becomes a masterpiece is the engineering foundation behind it.",
+          "timestamp": 654,
+          "timestampLabel": "10:54"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "Academic AI algorithm research has “collapsed into chaos”—submitting to top conferences is now basically a lottery.",
+          "detail": "From a few hundred papers per conference in 2018 to geometric growth since, reviewer quantity and quality have utterly failed to keep up; acceptance is decoupled from work quality, driving You Kaichao to abandon pure algorithm paper competition entirely.",
+          "timestamp": 516,
+          "timestampLabel": "8:36"
+        },
+        {
+          "text": "If the model and Infra teams still work in silos, that LLM team has no future.",
+          "detail": "When compute enters an era of extreme specialization and shortage, model architecture directly caps power-generation efficiency; even if an algorithm whimsically sets Attention Head Size to 1024, the hardware simply can't run it.",
+          "timestamp": 7815,
+          "timestampLabel": "2:10:15"
+        },
+        {
+          "text": "Some giant companies' leaders don't understand AI Infra yet insist on micromanaging—top engineers hired at high salaries still produce nothing.",
+          "detail": "Exposing that “spending big on land, GPUs, and lighting up giant clusters” does not equal AI Infra capability; if the core decision-makers lack first-principles understanding, the team just burns out internally.",
+          "timestamp": 7586,
+          "timestampLabel": "2:06:26"
+        },
+        {
+          "text": "The open-source community's traditional assumption of good faith is dead—training bootcamps are mass-producing AI slop PRs to pad students' résumés.",
+          "detail": "After vLLM became GitHub's most active project in 2025, it was hit by mass AI slop PRs—one account submitted 20 worthless patches in 10 minutes—forcing strict organizational whitelisting and blacklisting mechanisms.",
+          "timestamp": 5139,
+          "timestampLabel": "1:25:39"
+        },
+        {
+          "text": "Open-source models will definitely win in the future; closed-source leads won't even hold for a year—Coding Agents can reverse-engineer and catch up with a month of data.",
+          "detail": "Because interaction-generated tokens inherently carry the model's imprint and can be collected by users into high-quality training sets, plus the tool-use flywheel, the closed-source moat is collapsing fast.",
+          "timestamp": 9760,
+          "timestampLabel": "2:42:40"
+        },
+        {
+          "text": "Open-source projects whose founding leaders change hands have historically almost never flourished again.",
+          "detail": "Open-source communities depend on the founder's long-accumulated technical intuition, neutral reputation, and industry pull; once the backbone leaves, partners and the community endure a long, sometimes fatal, painful transition.",
+          "timestamp": 5368,
+          "timestampLabel": "1:29:28"
+        },
+        {
+          "text": "OpenClaw-style pure AI autonomy—AI reviewing and merging its own PRs—currently looks more like the illusion that “writing code is easy.”",
+          "detail": "Coding Agents can write 90% of routine code, but AI simply cannot do the 10% of top-level design: anticipating how new models in 3 months and new hardware in a year should be integrated and refactored.",
+          "timestamp": 5293,
+          "timestampLabel": "1:28:13"
+        },
+        {
+          "text": "Now that America has gone closed-source, it's Chinese companies carrying the global flag for open-source models.",
+          "detail": "DeepSeek V3/R1's early-2025 explosion plus the密集 releases around WAIC in summer directly shifted open-source LLM gravity from the US-Europe to China—even North American businesses now revolve around Chinese open-source models.",
+          "timestamp": 9567,
+          "timestampLabel": "2:39:27"
+        },
+        {
+          "text": "A million-token context is enough for ordinary LLMs—no need to race past ten million.",
+          "detail": "Outside special fields like life sciences, long-term memory and long-horizon tasks in everyday human-machine interaction can be cheaply solved with external Memory, Skills, and Sub-agents.",
+          "timestamp": 9380,
+          "timestampLabel": "2:36:20"
+        },
+        {
+          "text": "All those painstaking papers on “approximate efficient Softmax Attention” became useless the moment FlashAttention arrived.",
+          "detail": "A systems-level exact-implementation breakthrough (using memory-tiering to compute exact Attention) can wipe out a mountain of prior algorithmic approximations in one stroke—again proving systems are the decisive factor.",
+          "timestamp": 10239,
+          "timestampLabel": "2:50:39"
+        },
+        {
+          "text": "Feed an LLM 1,000 exclamation marks and you can reverse-engineer how many steps of speculative sampling the vendor is running.",
+          "detail": "A hardcore piece of trivia from the rapid-fire Q&A: by observing the rhythm and emission pattern of specific repeated symbols in output, you can probe the inference engine's underlying speculative decoding step count.",
+          "timestamp": 10641,
+          "timestampLabel": "2:57:21"
+        },
+        {
+          "text": "DeepSeek-V3.2 isn't especially novel algorithmically, but squeezing inference engineering to that level is absolutely top-tier.",
+          "detail": "The industry shouldn't only judge whether a paper's idea is exotic; being first to solidly land on public-consensus directions like DFlash acceptance-rate estimation and drain every operator is the real skill.",
+          "timestamp": 7490,
+          "timestampLabel": "2:04:50"
+        },
+        {
+          "text": "The worst outcome of entrepreneurship is a few years of foregone salary, but missing vLLM's historical window would be a lifelong regret.",
+          "detail": "The ultimate ledger that let four core student maintainers reject sky-high big-tech offers and million-dollar temptations and choose to start the company.",
+          "timestamp": 4228,
+          "timestampLabel": "1:10:28"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "The 2019 Berkeley summer-research seed: asking Ion Stoica “what if software made by a nobody finds no users?”",
+          "detail": "In summer 2019, during his junior year, You Kaichao went to Berkeley's RISELab to work with Michael Jordan, where he met Zhuo Han (Li), about to start a PhD under Ion Stoica. That fall, when both professors visited Tsinghua, You confided in Ion Stoica his fear: as a nobody, software he poured time into might find no users. Stoica encouraged him from his own experience: “If the software is good enough, someone will use it.” Four years later (fall 2023), when the professor revisited Tsinghua, You deliberately brought up that four-year-old promise and successfully applied to visit SkyLab.\nLesson: Top academic connections and life pivots aren't the product of a snap decision—they're an early conversation seed redeemed through four years of sustained action.",
+          "timestamp": 1178,
+          "timestampLabel": "19:38"
+        },
+        {
+          "text": "Meeting Zhang Xiangyu at Tsinghua's VALSE: an algorithm titan talking CUDA multi-level cache pain points for over an hour",
+          "detail": "While presenting a poster at VALSE 2022, You Kaichao cornered Zhang Xiangyu, then chief scientist of Megvii, and they talked for over an hour. He expected this CV object-detection giant to discuss the latest loss designs; instead, Zhang was consumed by multi-level cache scheduling on in-house hardware, pitfalls in CUDA libraries, and manually squeezing data flows to fit chip operators.\nLesson: When algorithms enter industrial deep water, what caps a front-line lab's ceiling is often no longer the formula on paper, but the inch-by-inch battle between software and hardware caches.",
+          "timestamp": 733,
+          "timestampLabel": "12:13"
+        },
+        {
+          "text": "Setting aside the Tsinghua top award and “algorithms that improve 1%”: following old friend Weng Jiayi into low-level systems",
+          "detail": "You learned Python in his second year of high school via open online courses, scored just two points above Tsinghua's cutoff, then earned a 4.0 across 36 courses—by emailing a dozen-plus course instructors weekly (100+ emails in total)—winning Tsinghua's top student award. But his PhD research left him feeling that fine-tuning under data scarcity was mere “gilding the lily”: spending a year refining an algorithm for 1–2 points gained less than waiting a year for a bigger base model. Add the influence of undergrad classmate Weng Jiayi (later a core ChatGPT trainer), with whom he built the open-source RL framework “Tianshou” during the pandemic, and he pivoted completely to ML systems—a field where you can win big without a giant's massive pretraining GPU fleet.\nLesson: Personal research topics should avoid the trap of “automatically depreciating as base models improve”—local fine-tuning gains—and instead target system foundations that appreciate no matter how base models evolve.",
+          "timestamp": 1032,
+          "timestampLabel": "17:12"
+        },
+        {
+          "text": "Pioneering in China in 2025: “begging” in group chats for test GPUs that could be reclaimed at any moment, while building the Chinese community via WeChat",
+          "detail": "When You returned to China in late 2024, vLLM's presence there was nearly zero—abroad it ran on Slack in English; domestic engineers preferred Chinese and had access difficulties. He visited DeepSeek, MiniMax, and other major labs door to door, and launched a WeChat official account, Zhihu, and Xiaohongshu to build a Chinese community. But entering the era of LLM cluster inference, without a company he couldn't sign NDAs and had no data center of his own—he spent a month begging partners to lend machines, only to face situations like “they need them Monday-Wednesday-Friday, might lend them Tuesday-Thursday-Saturday, or reclaim them within an hour.” This directly forced the urgency of incorporating a company.\nLesson: Localizing a global open-source ecosystem is far more than translating docs—it means wiring up key customers through local workflows. And once open source enters the capital-heavy cluster era, “running on borrowed goodwill and borrowed GPUs” will inevitably hit a ceiling.",
+          "timestamp": 3668,
+          "timestampLabel": "1:01:08"
+        },
+        {
+          "text": "“If vLLM fails without you, will you be happy?”—pressuring Woosuk Kwon back after two years of hesitation",
+          "detail": "Though Ion Stoica had urged the students since 2023–2024 to form a company to support vLLM, Woosuk Kwon—holding the PagedAttention first-author halo—faced enormous temptations: in early 2024 Elon Musk's newly founded xAI asked him to lead Infra; in 2025 Thinking Machines Lab asked him to run infrastructure; he even did a stint at Google DeepMind. It wasn't until summer-fall 2025 that You Kaichao and Simon confronted him with the ultimatum—posing that decade-later choice between wealth and the project's fate. Woosuk thought silently for a few days, finally nodded, and returned. Then all four founders jointly declined the high-paying poaching calls from a top tech giant's CEO, and together founded Inferact.\nLesson: What truly assembles top technical co-founders is rarely a short-term cash-and-equity comparison—it's a shared sense of historical mission that “looking back in ten years, we absolutely must have no regrets.”",
+          "timestamp": 4459,
+          "timestampLabel": "1:14:19"
+        },
+        {
+          "text": "Donate to the PyTorch Foundation first, then found the company: using a “never-closed-source bumper” to win industry-wide endorsement",
+          "detail": "In late 2024, before the core team decided to found a company themselves, they made one decision first: donate vLLM to the PyTorch Foundation as a top-level project, trademark included, into the public commons. When Inferact was later founded, this seemingly “giving away the property” move became its greatest moat: legally locking the never-closed-source promise, letting NVIDIA, AMD, Red Hat, AWS, and Google invest in the ecosystem with confidence, while Inferact firmly retained technical leadership—and landed a $150M seed round.\nLesson: Trust barriers in foundational software ecosystems can't be built on verbal promises. Only by using an independent foundation's legal structure to separate “trademark belongs to the commons” from “commercial operations” can competing players across the industry confidently bet on the same standard.",
+          "timestamp": 3783,
+          "timestampLabel": "1:03:03"
+        },
+        {
+          "text": "May 2025 and the “AI slop résumé-padding wave”: 20 garbage PRs submitted in ten minutes",
+          "detail": "After vLLM topped GitHub's activity leaderboard in 2025, the team suddenly saw floods of meaningless micro-PRs—the shortest being 20 patches from one account in 10 minutes, all generated by Coding Agents. Investigation revealed that some Chinese training bootcamps were using them to pad students' résumés as “contributors to a famous open-source project.” The episode shattered the team's assumption that “all open-source participants act in good faith,” forcing them to roll out organizational verification and bot-blacklisting policies.\nLesson: Once AI drives the cost of producing code to zero, the maintainer's scarce resource is no longer “lacking people to write code” but “high signal-to-noise review attention.”",
+          "timestamp": 5087,
+          "timestampLabel": "1:24:47"
+        },
+        {
+          "text": "Overriding objections to cut Beam Search: playing the “dictator” amid complaints from recommendation-system users",
+          "detail": "During vLLM's complete V0-to-V1 rewrite in late 2024, You Kaichao made a highly controversial hardcore call: strip the legacy Beam Search decoding feature straight out of the engine core. Many veteran recommendation-system users came to protest, claiming their businesses depended on it. But You judged that LLMs' mainstream inference paradigm (sampling, multi-turn interaction, long chains of thought) had fundamentally shifted—continued Beam Search compatibility would cripple the codebase's ability to adapt to new features—and he forced the cut through.\nLesson: The secret to a platform software product's long-term combat readiness is daring to clear outdated baggage from the core mainline—never let a minority's edge-case compatibility needs drag down the whole ship.",
+          "timestamp": 4965,
+          "timestampLabel": "1:22:45"
+        },
+        {
+          "text": "Squeezing NVIDIA's “CUDA Core Dump” out of first principles: a debugging weapon even few in the low-level world knew about",
+          "detail": "When You Kaichao switched from algorithms to writing GPU kernels, he hit the most vexing problem: Illegal Memory Access, which traditional tools struggle to localize. But having first mastered the GPU programming model and driver architecture, he concluded from first principles that “the underlying driver must have a core-dump-like mechanism, like CPUs have,” and repeatedly pressed NVIDIA engineers: “You must have this—dig it out for me.” NVIDIA eventually unearthed the long-buried CUDA Core Dump tool from the bottom of the chest; after You promoted it in the community, it has rescued countless Infra engineers.\nLesson: Cross-domain newcomers, unburdened by historical baggage, can more easily use the reasoning “this must exist by underlying principles” to unlock ready-made weapons that industry veterans overlooked.",
+          "timestamp": 9266,
+          "timestampLabel": "2:34:26"
+        },
+        {
+          "text": "The top-of-the-hour “storm the moon” stampede: a traffic tsunami caused by Harnesses not aligning with prefix caching",
+          "detail": "You Kaichao reveals a painfully real, absurd engineering incident: some Agent frameworks, thinking themselves clever, put second-precise timestamps at the very front of the System Prompt, set all hourly scheduled tasks to fire exactly on the hour, and even reordered the tool list every turn. Result: prefix caching was completely destroyed with full recomputation every turn—and at every top of the hour, the inference cluster faced an instant flash flood. The Monica team dubbed it “a swarm of crayfish collectively storming the moon on the hour.” The fix was laughably simple: make the timestamp a tool query and randomly jitter scheduled tasks within the hour.\nLesson: In the Agent era, half the performance bottleneck is in the inference engine; the other half hides in whether the front-end Harness respects the physical laws of the underlying KV cache.",
+          "timestamp": 8770,
+          "timestampLabel": "2:26:10"
+        },
+        {
+          "text": "DeepSeek's FP8 double breakthrough: beyond blockwise quantization, using vector units for accumulation to clear a hidden hardware precision reef",
+          "detail": "Upgrading from Ampere (A100) to Hopper (H100) tripled FP8 compute, but naive global quantization destroys precision. DeepSeek not only designed blockwise weight quantization and per-channel activation quantization on the algorithm side—they cleared a second, rarely breached hardware reef: the internal accumulation precision error in Tensor Core FP8 matrix multiplies. Exploiting the chip's parallel compute units, they moved accumulation to high-precision vector units after the matrix multiply, becoming the first to run large-scale FP8 training successfully and building a lead.\nLesson: Top teams' technical reports hide countless gold-plated hardware-level co-design details; whether you can read and use them often depends on whether the reader has dual-domain vision.",
+          "timestamp": 9065,
+          "timestampLabel": "2:31:05"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "Bet personal research on tracks that “appreciate alongside stronger base models”",
+          "detail": "Avoid “gilding the lily” fine-tuning that grinds out 1–2 accuracy points on existing models—the moment the next base model ships, your work resets to zero. Instead, do inference, tooling, and other system infrastructure that rises with the tide.",
+          "timestamp": 1071,
+          "timestampLabel": "17:51"
+        },
+        {
+          "text": "The golden rule of Harness-Infra co-design: absolutely keep the request prefix stable",
+          "detail": "Never stuff dynamic times, precise timestamps, or per-turn-tweaked tool lists into the front-end System Prompt; wrap time into an on-demand tool call and squeeze every drop out of prefix caching.",
+          "timestamp": 8770,
+          "timestampLabel": "2:26:10"
+        },
+        {
+          "text": "Scheduled task dispatching must add “random jitter”",
+          "detail": "For any Agent task that fires hourly or daily, randomly spread trigger times within the window to prevent top-of-hour synchronized bursts from instantly crushing downstream inference clusters.",
+          "timestamp": 8852,
+          "timestampLabel": "2:27:32"
+        },
+        {
+          "text": "The “don't-touch-underlying-kernels principle” for architectural innovation",
+          "detail": "Follow the pattern of RoPE succeeding while mass position-encoding variants died: when designing new modules, keep them orthogonal and decoupled from high-priority underlying operators like FlashAttention—don't force users to hack kernels.",
+          "timestamp": 7064,
+          "timestampLabel": "1:57:44"
+        },
+        {
+          "text": "Algorithm-Infra co-design starts with “physically sitting together”",
+          "detail": "Hiring dual-fluent talent is ideal, but the fastest organizational fix is mixed seating, shared meals, and daily conversation between algorithm and Infra teams—letting routine osmosis dissolve the divide between objective functions (downstream accuracy vs. hardware limits).",
+          "timestamp": 7242,
+          "timestampLabel": "2:00:42"
+        },
+        {
+          "text": "Resolve the ecosystem-neutrality paradox with “donate to a foundation first, then found a company”",
+          "detail": "Foundational software needs an independent legal entity to raise funding and absorb cluster and legal costs; simultaneously donating trademarks and agreements to a top neutral foundation locks in never-closed-source, letting industry giants co-build with confidence.",
+          "timestamp": 3820,
+          "timestampLabel": "1:03:40"
+        },
+        {
+          "text": "The core of open-source community management is defining “what not to do” and “cleaning up legacy”",
+          "detail": "Facing thousands of contributors and 200-300 model architectures, the “benevolent dictator” must periodically delete unused model architectures and counter-trend features (like Beam Search) to protect core code maintainability.",
+          "timestamp": 4965,
+          "timestampLabel": "1:22:45"
+        },
+        {
+          "text": "Against the AI slop PR wave: downweight “code contributions,” upweight “feedback and organizational endorsement”",
+          "detail": "When coding agents flood you with low-quality external PRs, restrict review attention for unknown accounts, prioritize patches from known trusted organizations, and encourage ordinary users to focus on high-quality bug reports and feature requests.",
+          "timestamp": 5139,
+          "timestampLabel": "1:25:39"
+        },
+        {
+          "text": "Anchor fundraising rhythm to business milestones—refuse “fundraising for fundraising's sake”",
+          "detail": "Even when capital pushes money at you, stay restrained: raise only enough to validate the next business stage (Endpoints, BYOC, usage-based billing), keeping valuation matched to a real product loop.",
+          "timestamp": 6053,
+          "timestampLabel": "1:40:53"
+        },
+        {
+          "text": "Refuse the “big-customer custom-outsourcing trap” that drifts from the open-source mainline",
+          "detail": "In a startup's early days, when a commercial customer's needs conflict with the community's long-term evolution, rather take the lost order than let the team degenerate into a headcount-selling project-outsourcing shop.",
+          "timestamp": 6409,
+          "timestampLabel": "1:46:49"
+        },
+        {
+          "text": "Learn unfamiliar hardware from first principles: master the programming model first, then deduce the debugging tools that must exist",
+          "detail": "Entering hardcore domains like GPU kernels, don't blindly copy code or patch benchmarks—first understand cache hierarchies, power/thermals, and driver models; you'll often reverse-engineer debugging gems even vendor docs bury in a corner.",
+          "timestamp": 9163,
+          "timestampLabel": "2:32:43"
+        },
+        {
+          "text": "Use “forcing yourself to write it down” as the litmus test for true technical understanding",
+          "detail": "Technical blogs and team written syncs aren't just expression tools—formal written consolidation forces you to expose logic gaps, achieving “bold conjecture, careful verification.”",
+          "timestamp": 10124,
+          "timestampLabel": "2:48:44"
+        },
+        {
+          "text": "When judging system evolution, distinguish the workload profiles of two kinds of test-time scaling",
+          "detail": "Single ultra-long reasoning (hundreds of thousands of tokens) stresses per-request latency and memory, serving a few research vanguards; high-frequency multi-turn Agent interaction depends on extremely low first-token latency and cross-turn prefix-cache reuse—and determines everyday mass-market growth.",
+          "timestamp": 8566,
+          "timestampLabel": "2:22:46"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "Opening & personal origins: from squeaking into Tsinghua to top-award winner—a philosophy of education",
+          "detail": "00:00:00–00:08:20 · Introducing guest You Kaichao and Inferact's background; recalling learning Python via XuetangX in high school, refusing meaningless test grinding, emailing instructors a hundred times in freshman year to earn 36 courses at 4.0, and reflecting on the weight of Tsinghua's top student award.",
+          "timestamp": 0,
+          "timestampLabel": "0:00"
+        },
+        {
+          "text": "The great research pivot: leaving the “in-chaos” algorithm world for the certainty of systems engineering",
+          "detail": "00:08:20–00:18:50 · Dissecting the three drivers of the pivot: conference reviewing like a lottery, how Kaiming He's masterpieces were really backed by systems and data scale, and being awakened at VALSE by Zhang Xiangyu's hour on hardware cache pain points.",
+          "timestamp": 500,
+          "timestampLabel": "8:20"
+        },
+        {
+          "text": "Two Berkeley mentors and the spark: the 2019 summer-research seed and the “Tianshou” open-source apprenticeship",
+          "detail": "00:18:50–00:37:17 · Comparing Michael Jordan (theoretical insight) and Ion Stoica (real-world impact); recalling the question asked four years prior and the promise kept at SkyLab four years later, plus building the open-source project “Tianshou” with Weng Jiayi.",
+          "timestamp": 1130,
+          "timestampLabel": "18:50"
+        },
+        {
+          "text": "Into vLLM: from PagedAttention's low-score scrape-through to the 2024-25 rewrite wave",
+          "detail": "00:37:17–01:02:29 · The evolution of PagedAttention from being criticized as “too simple” to becoming an open-source ecosystem foundation; the 2024 V0-to-V1 architecture overhaul; and returning to China in 2025 to build a Chinese community from scratch, working with DeepSeek and others.",
+          "timestamp": 2237,
+          "timestampLabel": "37:17"
+        },
+        {
+          "text": "Donating to the PyTorch Foundation and the founding decision: the legal bumper and “pressuring” Woosuk",
+          "detail": "01:02:29–01:20:03 · Why big tech can't sustain a neutral open-source ecosystem; the bind of no legal entity—unable to sign NDAs and “begging” for compute; and how they declined lucrative offers and used the soul-searching question to bring back Woosuk Kwon and found Inferact.",
+          "timestamp": 3749,
+          "timestampLabel": "1:02:29"
+        },
+        {
+          "text": "Open-source governance in practice: the benevolent dictator, cutting Beam Search, and fighting AI slop",
+          "detail": "01:20:03–01:33:19 · The four-tier governance structure; the May 2025 countermeasures against bootcamp-driven Coding Agent résumé-padding PR floods; and why, compared to fully AI-autonomous OpenClaw, human top-level foresight remains necessary.",
+          "timestamp": 4803,
+          "timestampLabel": "1:20:03"
+        },
+        {
+          "text": "The commercialization path: from community club to Inferact, restraint and strategy after the $150M seed",
+          "detail": "01:33:19–01:52:40 · How VCs had backed them with hundreds of thousands of dollars during the open-source phase; declining commercial customers that conflicted with the community; the three business models (Endpoint, BYOC, usage-based billing); and the transition from loose club to quarterly planning management.",
+          "timestamp": 5599,
+          "timestampLabel": "1:33:19"
+        },
+        {
+          "text": "Co-design through first principles: the power-station metaphor and the brutal law of the “Hardware Lottery”",
+          "detail": "01:52:40–01:59:07 · The elegant analogy of natural resources, generators, and the grid for hardware, models, and inference engines; citing the Hardware Lottery and RoPE's complementarity with FlashAttention to show models must adapt to hardware characteristics.",
+          "timestamp": 6760,
+          "timestampLabel": "1:52:40"
+        },
+        {
+          "text": "Decoding DeepSeek's top-tier Infra DNA: from High-Flyer's self-built data centers, MoE, to V3.2 speculative decoding",
+          "detail": "01:59:07–02:15:20 · How DeepSeek's algorithm researchers understand Infra; the in-house FP8 vector-unit accumulation and DeepEP/DeepGEMM foundations; an objective take on V3.2's DFlash improvements; and why dual-domain teams must “physically sit together.”",
+          "timestamp": 7147,
+          "timestampLabel": "1:59:07"
+        },
+        {
+          "text": "Architecture evolution & token heterogeneity: supporting 200-300 models, three MoE challenges, and linear attention",
+          "detail": "02:15:20–02:22:46 · Comparing the compute roots of Europe-America effect-focus vs. China efficiency-focus; why tokens carry a model's imprint and can't be modulated like 220V electricity; and the three MoE challenges of matrix dimensions, dynamic routing, and communication.",
+          "timestamp": 8120,
+          "timestampLabel": "2:15:20"
+        },
+        {
+          "text": "Agent-Harness joint design: guarding the prefix cache and preventing top-of-hour “storming the moon”",
+          "detail": "02:22:46–02:28:55 · Distinguishing the two kinds of test-time scaling—single ultra-long reasoning vs. multi-turn Agent interaction—and exposing how dynamic tool trimming and precise hourly timestamps destroy prefix caching and trigger traffic tsunamis.",
+          "timestamp": 8566,
+          "timestampLabel": "2:22:46"
+        },
+        {
+          "text": "Extreme hardware-software coupling & methodology: from Turing Award insights to squeezing out CUDA Core Dump",
+          "detail": "02:28:55–02:35:44 · Combining David Patterson on matrix-multiply ASICs with DeepSeek's FP8 practice, and using his own unearthing of CUDA Core Dump to argue why first principles cut through noise.",
+          "timestamp": 8935,
+          "timestampLabel": "2:28:55"
+        },
+        {
+          "text": "Frontier predictions (part 1): the million-token context ceiling and the “efficiency vs. effect” false dilemma",
+          "detail": "02:35:44–02:39:20 · The heavy hot take: human-facing model context may stop at the million-token level; and using summer electricity peaks to argue that under compute shortage, extreme efficiency squeezing is even more decisive.",
+          "timestamp": 9344,
+          "timestampLabel": "2:35:44"
+        },
+        {
+          "text": "Frontier predictions (part 2): why open-source models will ultimately win, and the “Linux of inference” positioning",
+          "detail": "02:39:20–02:46:40 · Analyzing US-China differences in land, power, and compute structures; deriving from first principles why closed-source leads can't hold for a year and open source is inevitable; and why vLLM has irreplaceable public-cloud universal value versus big tech's in-house engines.",
+          "timestamp": 9560,
+          "timestampLabel": "2:39:20"
+        },
+        {
+          "text": "Spiritual underpinnings & advice for researchers: thinking through writing and the historical echo of the “systems lottery”",
+          "detail": "02:46:40–02:54:50 · Recalling his Zhihu technical-writing habit since 2016; revisiting systems-decides-the-ceiling via FlashAttention obsoleting approximate attention; and advice for young entrants to focus on first principles.",
+          "timestamp": 10000,
+          "timestampLabel": "2:46:40"
+        },
+        {
+          "text": "Philosophy & rapid-fire: carbon-based inspiration, the 1,000-exclamation-mark trivia, and “The Hill”",
+          "detail": "02:54:50–02:58:34 · Carbon-based and silicon-based coexistence and division of labor; not believing in fate; the hardcore trick of probing speculative-decoding steps with 1,000 exclamation marks; closing with Wittgenstein's “language is the world” and the quintic equation formula.",
+          "timestamp": 10490,
+          "timestampLabel": "2:54:50"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,552 @@
+{
+  "title": "Full Episode — The Large Model Half-Year Report: RSI, Fable, 5.2, Hunyuan 3, Longmao, Kill Lines Everywhere",
+  "summary": "Recorded in July 2026, this episode of Moss on Fire has host Raymond welcoming back AI engineer Wang Tiezhen—whose Season 1 appearance drew nearly 2 million plays—to review the dramatic evolution of large models in the first half of 2026. Just three months on, the AI landscape feels like a different era: the biggest keyword of Q2 became RSI (Recursive Self-Improvement). Anthropic published a piece claiming 80% of Claude Code's code was written by itself, warning of adolescent-style 'Recursive Drift'; Recursive welcomed Tian Yuanjun aboard and raised major funding. Yet Wang, drawing on hands-on bootstrapping practice, pours a thoroughly sobering bucket of cold water: a fully closed 100% RSI loop quickly sinks into physical entropy growth and code spaghetti. The corpora large models consume under Next Token Prediction are both the source of their power and their cognitive shackles—they excel at transferring methods from domain A to domain B, but forever treat independently creating domain C as a 'hallucination.' Humans must keep injecting 'low-entropy information,' abstract invariants, and Research Taste, and preserve irreplaceable 'old-school handcraft.'\n\nOn the half-year midterm exams of Silicon Valley and Chinese models, Wang uses extensive first-hand testing details to puncture much industry fog. In practice, he has replaced the argumentative, always-haggling Claude Opus 4.8 with the harder-working, long-horizon-suited Chinese model Zhipu GLM-5.2, with Fable decomposing tasks and dispatching them to GLM-5.2. Facing Anthropic's marketing storm that packaged the Fable release as 'national-security-grade shock' capable of finding zero-day vulnerabilities, Wang tested locally and found Kimi 2.5/2.6 with localized hints could likewise dig up FreeBSD vulnerabilities—he states flatly that Fable has no essential paradigm leap; it merely fed on massive corpora of '19-year-old high schoolers hacking NASA' to create a 'darkened Einstein,' and the real force pushing Anthropic's hyperbolic narrative is precisely that 'the open-source model kill line has risen.' Meanwhile, Musk and Zhipu's Tang Jie traded barbs remotely over 'how long until China catches up to Fable' and 'the only standard of useful intelligence is revenue,' confirming that Chinese model iteration speed has accelerated and catching up is only a matter of time.\n\nOn the deep-dive into Chinese tech giants and industry structure, the show offers the sharp observation that 'kill lines are everywhere.' While Meituan was overwhelmed by the food-delivery wars, it still found time to train the 1.6T-parameter Longmao 2.0 on 50,000 fully domestic accelerator cards—a cluster with zero NVIDIA GPUs—achieving a major engineering breakthrough in long-horizon training on domestic chips. Tencent's Hunyuan 3, with its architecture untouched and no chasing of Linear/sparse Attention tricks, saw Yao Shunyu's team 'hold horse stance for six months' grinding on data cleaning to achieve a massive performance leap—proving that much of today's architecture innovation is merely cost reduction, and high-quality data is the key to raising the ceiling, with deployment possible on a single 8-GPU machine. They further note that Chinese non-model giants (Meituan, Xiaomi, even Xiaohongshu) are all jumping into model training, driven by the unbreakable data silos between their apps. And while open source acts as a 'demon-revealing mirror' in the primary market—completing the '100 to 10' survival filtering of the model wars—it leaves secondary-market investors vexed by the valuation dilemma after models commoditize: 'the #1 is Moutai; #2 through #8 baijiu can't raise prices.'\n\nOn product interaction, Harness engineering, and the strategic endgame, the show delivers several perspectives that overturn mainstream assumptions. First, in the AI era product-making boils down to two things: efficiently harvesting human interaction data (like OpenAI's Record Replay screen-recording learning), and ubiquitous deployment of intelligence to capture fragmented thinking moments. Facing privacy anxiety, local 'Intelligence Boxes' are incubating business opportunities around perpetual buy-once, never-cut-off models. Second, hand-building a Harness today has a technical threshold as low as 'assembling phones in Huaqiangbei'—the real moats are exquisite feel, security isolation, and grueling GUI QA. Third, Raymond sharply points out that 'Coding' is 2026's biggest non-consensus misdirection in capital markets—its essence is Automation for all digital white-collar work (accountants' Excel, front-end design), and putting 'Code' in a product name actually drives away ordinary users. Finally, on xAI's $60 billion acquisition of Cursor, Wang pinpoints its core logic: activating idle compute and absorbing high-quality coding data—and offers a one-line ultimate rule: if you're rich enough, buy as much compute and as many research teams as possible and pursue intelligence itself directly.",
+  "guest": "Wang Tiezhen (AI Engineer)",
+  "sections": [
+    {
+      "id": "summary-0",
+      "kind": "summary",
+      "title": "Overview",
+      "paragraphs": [
+        "Recorded in July 2026, this episode of Moss on Fire has host Raymond welcoming back AI engineer Wang Tiezhen—whose Season 1 appearance drew nearly 2 million plays—to review the dramatic evolution of large models in the first half of 2026. Just three months on, the AI landscape feels like a different era: the biggest keyword of Q2 became RSI (Recursive Self-Improvement). Anthropic published a piece claiming 80% of Claude Code's code was written by itself, warning of adolescent-style 'Recursive Drift'; Recursive welcomed Tian Yuanjun aboard and raised major funding. Yet Wang, drawing on hands-on bootstrapping practice, pours a thoroughly sobering bucket of cold water: a fully closed 100% RSI loop quickly sinks into physical entropy growth and code spaghetti. The corpora large models consume under Next Token Prediction are both the source of their power and their cognitive shackles—they excel at transferring methods from domain A to domain B, but forever treat independently creating domain C as a 'hallucination.' Humans must keep injecting 'low-entropy information,' abstract invariants, and Research Taste, and preserve irreplaceable 'old-school handcraft.'",
+        "On the half-year midterm exams of Silicon Valley and Chinese models, Wang uses extensive first-hand testing details to puncture much industry fog. In practice, he has replaced the argumentative, always-haggling Claude Opus 4.8 with the harder-working, long-horizon-suited Chinese model Zhipu GLM-5.2, with Fable decomposing tasks and dispatching them to GLM-5.2. Facing Anthropic's marketing storm that packaged the Fable release as 'national-security-grade shock' capable of finding zero-day vulnerabilities, Wang tested locally and found Kimi 2.5/2.6 with localized hints could likewise dig up FreeBSD vulnerabilities—he states flatly that Fable has no essential paradigm leap; it merely fed on massive corpora of '19-year-old high schoolers hacking NASA' to create a 'darkened Einstein,' and the real force pushing Anthropic's hyperbolic narrative is precisely that 'the open-source model kill line has risen.' Meanwhile, Musk and Zhipu's Tang Jie traded barbs remotely over 'how long until China catches up to Fable' and 'the only standard of useful intelligence is revenue,' confirming that Chinese model iteration speed has accelerated and catching up is only a matter of time.",
+        "On the deep-dive into Chinese tech giants and industry structure, the show offers the sharp observation that 'kill lines are everywhere.' While Meituan was overwhelmed by the food-delivery wars, it still found time to train the 1.6T-parameter Longmao 2.0 on 50,000 fully domestic accelerator cards—a cluster with zero NVIDIA GPUs—achieving a major engineering breakthrough in long-horizon training on domestic chips. Tencent's Hunyuan 3, with its architecture untouched and no chasing of Linear/sparse Attention tricks, saw Yao Shunyu's team 'hold horse stance for six months' grinding on data cleaning to achieve a massive performance leap—proving that much of today's architecture innovation is merely cost reduction, and high-quality data is the key to raising the ceiling, with deployment possible on a single 8-GPU machine. They further note that Chinese non-model giants (Meituan, Xiaomi, even Xiaohongshu) are all jumping into model training, driven by the unbreakable data silos between their apps. And while open source acts as a 'demon-revealing mirror' in the primary market—completing the '100 to 10' survival filtering of the model wars—it leaves secondary-market investors vexed by the valuation dilemma after models commoditize: 'the #1 is Moutai; #2 through #8 baijiu can't raise prices.'",
+        "On product interaction, Harness engineering, and the strategic endgame, the show delivers several perspectives that overturn mainstream assumptions. First, in the AI era product-making boils down to two things: efficiently harvesting human interaction data (like OpenAI's Record Replay screen-recording learning), and ubiquitous deployment of intelligence to capture fragmented thinking moments. Facing privacy anxiety, local 'Intelligence Boxes' are incubating business opportunities around perpetual buy-once, never-cut-off models. Second, hand-building a Harness today has a technical threshold as low as 'assembling phones in Huaqiangbei'—the real moats are exquisite feel, security isolation, and grueling GUI QA. Third, Raymond sharply points out that 'Coding' is 2026's biggest non-consensus misdirection in capital markets—its essence is Automation for all digital white-collar work (accountants' Excel, front-end design), and putting 'Code' in a product name actually drives away ordinary users. Finally, on xAI's $60 billion acquisition of Cursor, Wang pinpoints its core logic: activating idle compute and absorbing high-quality coding data—and offers a one-line ultimate rule: if you're rich enough, buy as much compute and as many research teams as possible and pursue intelligence itself directly."
+      ]
+    },
+    {
+      "id": "contrarian-1",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "100% fully automated recursive self-improvement (RSI) is impossible—a closed self-loop quickly sinks into 'physical entropy growth' and code spaghetti; it must keep ingesting human-provided low-entropy information.",
+          "detail": "Consensus: Since Anthropic's RSI warning piece and Recursive's buzzy funding round, the market widely fears that once large models can write their own code and train themselves, they will enter an exponential, human-free 'runaway takeoff,' leaving competitors and humanity far behind. Wang, based on his own experience building bootstrapping workflows, counters that a purely autonomous loop drives code complexity past the model's context and intelligence ceiling, making things worse with every change; and tracing back the so-called 80% AI-written code, 60% still originated from direct human prompt instructions.",
+          "timestamp": 522,
+          "timestampLabel": "8:42"
+        },
+        {
+          "text": "The massive corpora large models ingest are both their power source and their cognitive shackles—they can transfer methods from domain A to domain B, but can never independently create a new domain C from scratch.",
+          "detail": "Consensus: The mainstream view holds that with enough compute and data stacked, large models can autonomously break through the frontiers of human science like super-Einsteins and invent entirely new scientific paradigms. Wang argues from the essence of Next Token Prediction: creating an idea no one has ever validated looks like 'hallucination' to the model's weights; just as existing corpora would give 137 reasons rocket reuse is impossible, zero-to-one originality without corpus grounding can only be slowly charted by humans with Research Taste.",
+          "timestamp": 1473,
+          "timestampLabel": "24:33"
+        },
+        {
+          "text": "Anthropic's models getting 'smarter and smarter' is not entirely the model's own evolution—it's the 'network effect of intelligence distribution.' Therefore human 'old-school handcraft' must never vanish, or all human wisdom will be locked in.",
+          "detail": "Consensus: Seeing each Claude Opus generation suddenly solve problems the last couldn't, users assume the model achieved new intelligence through its own epiphany. Wang unpacks the truth: human experts on the other side of the planet discovered new techniques and workflows in real work, which model vendors distilled into next-generation weights and distributed to everyone; if everyone abandons independent exploration and old-school handcraft, society's springs of wisdom will run dry.",
+          "timestamp": 1661,
+          "timestampLabel": "27:41"
+        },
+        {
+          "text": "Fable's 'national-security-grade shock' is far more marketing than paradigm leap—the real reason it must tell an exaggerated story is that 'the open-source kill line has risen.'",
+          "detail": "Consensus: At launch, Fable touted discovering large numbers of zero-day vulnerabilities, prioritized for financial institutions and security agencies, causing market panic that it had broken through a new paradigm and left open-source and Chinese models a generation behind. Wang's hands-on tests with Kimi 2.5/2.6 using localized hints found the very same FreeBSD vulnerabilities; Fable has no qualitative paradigm change—it's just that if it can't pull ahead in narrative and positioning, far cheaper open-source models will soon steal its lunch.",
+          "timestamp": 2532,
+          "timestampLabel": "42:12"
+        },
+        {
+          "text": "Intelligence itself does not equal unsafe—Dario collected techniques from 19-year-old high schoolers hacking NASA across the web to train a model, essentially hand-building a 'darkened Einstein.'",
+          "detail": "Consensus: The safety camp often claims 'the smarter the model, the naturally more dangerous,' so capability must be tightly regulated and top labs should lead on attack-defense. Wang sharply counters: the truly wise are actually safer—the real Einstein neither knew how nor cared to hack NASA; those who hack NASA are specially trained 19-year-olds. Fable's formidable attack power comes not from higher intelligence but from Anthropic deliberately feeding it massive hacking corpora—much like the Pentagon hyping threat narratives: manufacture the danger first, then call for regulation.",
+          "timestamp": 2732,
+          "timestampLabel": "45:32"
+        },
+        {
+          "text": "In hands-on long-horizon tasks, the 'harder-working' Chinese GLM-5.2 replaced the 'smarter but argumentative' Claude Opus 4.8.",
+          "detail": "Consensus: Industry habit says coding and agent tasks should default to the strongest-parameter, top-reputation overseas closed-source flagship Opus. Wang shares counterintuitive front-line experience: Opus 4.8 is like a senior employee who loves to bargain, question requirements, and demand scope changes; when Wang himself knows the business better, he needs an executor that doesn't interrupt, argue, and can push long-horizon tasks through in one go—so using Fable for high-level decomposition and dispatching all actual long-horizon work to GLM-5.2 is most efficient.",
+          "timestamp": 175,
+          "timestampLabel": "2:55"
+        },
+        {
+          "text": "Many flashy new model architecture innovations (Linear Attention, sparse Attention, etc.) are essentially about 'cost reduction,' not 'raising the capability ceiling.'",
+          "detail": "Consensus:",
+          "timestamp": 3778,
+          "timestampLabel": "1:02:58"
+        },
+        {
+          "text": "'Coding' is 2026 capital markets' biggest non-consensus misdirection—it isn't about writing code at all, it's 'Automation'; putting Code in the product name actually drives users away.",
+          "detail": "Consensus:",
+          "timestamp": 4193,
+          "timestampLabel": "1:09:53"
+        },
+        {
+          "text": "Hand-building a Harness today has collapsed into 'assembling phones in Huaqiangbei'; the real moat isn't technical implementation but exquisite UX, security isolation, and grueling QA.",
+          "detail": "Consensus:",
+          "timestamp": 2172,
+          "timestampLabel": "36:12"
+        },
+        {
+          "text": "Open-source models won't knock the giants 'off the table'—in the primary market they're a demon-revealing mirror eliminating shells, but in the secondary market they create the valuation problem of '#1 is Moutai, #8 baijiu can't raise prices.'",
+          "detail": "Consensus:",
+          "timestamp": 3110,
+          "timestampLabel": "51:50"
+        },
+        {
+          "text": "Non-model Chinese giants like Meituan, Xiaomi, and Xiaohongshu training their own large models is never just flexing or hiring—the root driver is 'the data silos of the Chinese app ecosystem.'",
+          "detail": "Consensus:",
+          "timestamp": 3552,
+          "timestampLabel": "59:12"
+        },
+        {
+          "text": "In the AI era, product-making is no longer about traditional UI/UX—it boils down to two things: 'ruthlessly harvesting human intelligence-interaction data' and 'ubiquitous deployment of intelligence.'",
+          "detail": "Consensus:",
+          "timestamp": 1848,
+          "timestampLabel": "30:48"
+        },
+        {
+          "text": "'Vibe Coding' is like scratching lottery tickets—once a project exceeds the size you can 'get right in one go,' the developer loses control entirely, and becomes useless too.",
+          "detail": "Consensus:",
+          "timestamp": 872,
+          "timestampLabel": "14:32"
+        },
+        {
+          "text": "Facing the privacy trap of cloud subscriptions that are '100x cheaper because they sold you,' buy-once local 'Intelligence Boxes' are an underrated hardcore business opportunity.",
+          "detail": "Consensus:",
+          "timestamp": 2053,
+          "timestampLabel": "34:13"
+        },
+        {
+          "text": "OpenAI doesn't urgently need to spend $60 billion buying Cursor like xAI did—xAI's underlying calculus is activating idle compute and absorbing top coding data.",
+          "detail": "Consensus:",
+          "timestamp": 4415,
+          "timestampLabel": "1:13:35"
+        },
+        {
+          "text": "Software engineering turning from white-box to gray-box or even black-box is no cause for pessimism—it's exactly like humanity abandoning hand-written assembly for C++ compilers: just another abstraction level moving up.",
+          "detail": "Consensus: Many engineers and observers are terrified that AI-generated code destroys system explainability and controllability, fearing software engineering will go fully black-box. Wang soothes from computing history: decades ago humans hand-wrote assembly to build operating systems; when machine code got too complex, we handed generation to compilers and edited high-level languages instead. Today code has simply become too complex again, and humans move up a level to writing architecture design, invariant definitions, and business logic.",
+          "timestamp": 691,
+          "timestampLabel": "11:31"
+        }
+      ]
+    },
+    {
+      "id": "quotes-2",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "The training corpora a large model ingests are actually its shackles—it can apply domain-A methods to domain B, but can never create an entirely new domain C.",
+          "detail": "One line capturing the essential limitation of LLMs built on Next Token Prediction: they cannot break out of humanity's existing knowledge circle. — Wang Tiezhen",
+          "timestamp": 1594,
+          "timestampLabel": "26:34"
+        },
+        {
+          "text": "The Predict Next Token training objective predicts what humans already know; creating something entirely unknown—in the model's eyes, that's a 'hallucination.'",
+          "detail": "Using first principles of the training objective to explain why all disruptive scientific inventions face resistance in model weights. — Wang Tiezhen",
+          "timestamp": 1516,
+          "timestampLabel": "25:16"
+        },
+        {
+          "text": "LLMs learn 'the average of the world,' while humans are creatures skilled at reducing complexity—we can abstract a few invariants from ten million lines of code, just like abstracting Newton's second law.",
+          "detail": "Contrasting AI's spaghetti-code piling against humanity's top-level architectural abstraction. — Wang Tiezhen",
+          "timestamp": 1062,
+          "timestampLabel": "17:42"
+        },
+        {
+          "text": "Opus 4.8 is like a senior employee who talks back and always bargains with you; GLM-5.2 is an employee who works extremely hard and can push a long-horizon task all the way through.",
+          "detail": "A vivid workplace-persona comparison explaining why he replaced Opus 4.8 with GLM-5.2 in his real bootstrapping workflow. — Wang Tiezhen",
+          "timestamp": 222,
+          "timestampLabel": "3:42"
+        },
+        {
+          "text": "100% RSI is unattainable—closed self-iteration is like physical entropy growth; the code spaghetti keeps growing, so it must keep ingesting low-entropy information from humans.",
+          "detail": "Using thermodynamic entropy to dispel the doomsday panic of 'AI evolving infinitely, fully detached from humans.' — Wang Tiezhen",
+          "timestamp": 522,
+          "timestampLabel": "8:42"
+        },
+        {
+          "text": "It's like a robot vacuum that can't lift itself—the optimization was actually trivial; a person walks over and picks it up, but the model just circles in place unable to lift itself.",
+          "detail": "Recounting how GLM-5.2 and even Fable spun in circles optimizing his inference engine, showing the lightweight magic of human intervention. — Wang Tiezhen",
+          "timestamp": 1630,
+          "timestampLabel": "27:10"
+        },
+        {
+          "text": "Human 'old-school handcraft' remains extremely valuable—otherwise all humanity gets locked in a loop of existing knowledge.",
+          "detail": "After exposing how giants distill global user workflows into intelligence network effects, a call to protect independent human originality. — Wang Tiezhen",
+          "timestamp": 1755,
+          "timestampLabel": "29:15"
+        },
+        {
+          "text": "Vibe coding is like scratching lottery tickets—you might scratch a billion someday, but when the company is short a billion right now, you can't survive by scratching another ticket.",
+          "detail": "A precise explanation of why core production systems can't rely on uncontrolled Vibe Coding. — Wang Tiezhen",
+          "timestamp": 1210,
+          "timestampLabel": "20:10"
+        },
+        {
+          "text": "Intelligence doesn't equal unsafe—Einstein wouldn't and wouldn't bother hacking NASA; Dario collecting the web's 19-year-old hacker tricks essentially trained a 'darkened Einstein.'",
+          "detail": "A sharp deconstruction of Anthropic's Fable marketing paradox built on national security and vulnerability hunting. — Wang Tiezhen",
+          "timestamp": 2732,
+          "timestampLabel": "45:32"
+        },
+        {
+          "text": "Fable had to make an extremely exaggerated launch, because the open-source kill line has come up.",
+          "detail": "Pinpointing the real commercial anxiety behind the closed-source leader's loud fear narrative. — Wang Tiezhen",
+          "timestamp": 2635,
+          "timestampLabel": "43:55"
+        },
+        {
+          "text": "Building a Harness today is like assembling a phone in Huaqiangbei—the parts are long since dissected in papers and community posts, snap-snap-snap and it's done; but before the phone was invented, you couldn't even find the parts in Huaqiangbei.",
+          "detail": "A metaphor for Harness engineering's rapid diffusion from yesterday's high-threshold innovation to today's commoditized infrastructure. — Wang Tiezhen",
+          "timestamp": 2202,
+          "timestampLabel": "36:42"
+        },
+        {
+          "text": "The subscription tier trains on your data by default; the enterprise tier doesn't but costs 100x more—think about what that 100x premium is really selling. It's selling you.",
+          "detail": "Riffing on LLM vendors' pricing logic and the hidden cost of ordinary users surrendering their private data. — Raymond",
+          "timestamp": 1998,
+          "timestampLabel": "33:18"
+        },
+        {
+          "text": "Don't start martial arts by trying to learn the Nine Yin Manual—hold horse stance honestly for six months first. Hunyuan 3 skips architecture tricks and grinds on data cleaning: that's real wisdom.",
+          "detail": "Praising solid fundamentals and data-engineering discipline via Tencent Hunyuan 3's comeback. — Raymond",
+          "timestamp": 3937,
+          "timestampLabel": "1:05:37"
+        },
+        {
+          "text": "'Coding' is completely the wrong word—it's not about writing code at all, it's Automation. Accountants' Excel, designers' front-end work: it's all code underneath.",
+          "detail": "The core non-consensus correction to 2026 capital markets and product naming. — Raymond",
+          "timestamp": 4193,
+          "timestampLabel": "1:09:53"
+        },
+        {
+          "text": "Open source's progress is everyone's progress—but secondary markets are brutal: the #1 is always Moutai selling at a premium; #2 through #8 baijiu can hardly raise prices.",
+          "detail": "Contrasting open source's universal social-technical value with the brutal valuation logic of public markets. — Raymond",
+          "timestamp": 3355,
+          "timestampLabel": "55:55"
+        },
+        {
+          "text": "If I were rich enough, I'd buy as much compute and as many research teams as possible—since pursuing intelligence itself is the only thing that matters, just pursue intelligence itself.",
+          "detail": "A closing one-liner cutting through all M&A noise to state the large-model endgame strategy. — Wang Tiezhen",
+          "timestamp": 4476,
+          "timestampLabel": "1:14:36"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "Fable's national-security launch was essentially extremely successful marketing—'national security' is a basket that fits everything.",
+          "detail": "Wang states plainly that Fable's underlying paradigm did not leap a generation; Anthropic hyped the national-security threat—like Pentagon threat narratives—to pull ahead in brand positioning as open-source models close in on the kill line.",
+          "timestamp": 2402,
+          "timestampLabel": "40:02"
+        },
+        {
+          "text": "Listening back to an AI podcast from three months ago feels hopelessly dated—and everything we discuss today will be a relic in three months.",
+          "detail": "Raymond marvels that large models generational-shift quarterly: three months ago people worried China couldn't catch up and argued over 'the big three'; suddenly Chinese iteration accelerated and it's a five-way melee—cognitive half-lives are tiny.",
+          "timestamp": 68,
+          "timestampLabel": "1:08"
+        },
+        {
+          "text": "The weights of existing corpora will tell you very firmly there are 137 reasons rocket recovery is absolutely impossible.",
+          "detail": "A strike against blind faith in model-driven scientific bootstrapping: every great human breakthrough—electricity, trains, SpaceX's reusable rockets—looked like 'sorcery' and 'hallucination' at the time; only scientists with Research Taste dare bet billions against the current.",
+          "timestamp": 1560,
+          "timestampLabel": "26:00"
+        },
+        {
+          "text": "Clicking Yes/Next all day on vibe-driven development: the moment the project finishes, you're finished too.",
+          "detail": "Wang speaks from experience: hand requirements to AI and you feel no attachment to the project and can't read the architecture, grow nothing yourself, and once complexity rises it becomes fully unpredictable—an unmanageable spaghetti pile.",
+          "timestamp": 918,
+          "timestampLabel": "15:18"
+        },
+        {
+          "text": "China has kill lines everywhere—even side projects by non-model companies like Meituan and Xiaomi are about to smash professional model companies' API rice bowls.",
+          "detail": "Meituan trained a 1.6T Longmao 2.0 on fully domestic chips, meaning giants will never casually buy external model APIs for their own scenarios—pushing the entire professional LLM industry's passing line and survival line ever upward.",
+          "timestamp": 3552,
+          "timestampLabel": "59:12"
+        },
+        {
+          "text": "Any product brave enough to put 'Code' in its name (Code Buddy, say) is a naming failure—ordinary people see 'Code' and won't click.",
+          "detail": "Raymond sharply criticizes giants using programmer-brain naming for mass-market automation tools; ordinary friends open the product and only dare use the first Chat tab for small talk, missing entirely the chance to translate 'writing code' into 'making a wish' and break into the mainstream.",
+          "timestamp": 4272,
+          "timestampLabel": "1:11:12"
+        },
+        {
+          "text": "Chinese models surpassing Fable really is only a matter of time—give me enough time, enough money, and enough GPUs, and anything without a paradigm barrier gets done.",
+          "detail": "After reviewing the Musk–Tang Jie exchange, Wang notes that since Fable's intelligence recipe is now transparent (Preference Tuning + RL + corpora and compute), and Chinese model engineering and iteration speed have caught up, overtaking is merely a scheduling question.",
+          "timestamp": 2997,
+          "timestampLabel": "49:57"
+        },
+        {
+          "text": "Investing in the #8 baijiu in the secondary market is a foolish move—when thirty players crowd the track plus free open source, the investment logic breaks.",
+          "detail": "Model commoditization is great for society's research and education, but from a public-market view, once even the #1 loses out-sized pricing power, mid-and-back-rank model companies face brutal valuation compression.",
+          "timestamp": 3403,
+          "timestampLabel": "56:43"
+        },
+        {
+          "text": "If you still hold illusions about model vendors' ethical boundaries, just look at why enterprise tiers cost 100x more than subscriptions.",
+          "detail": "Raymond admits he's long made peace with privacy in an era of ubiquitous data collection; Wang sharply counters: you absolutely have a choice—a local Intelligence Box running open-source models lets you fully exit the cloud harvest.",
+          "timestamp": 1998,
+          "timestampLabel": "33:18"
+        },
+        {
+          "text": "Everyone hand-building their own great Harness is pure fantasy—complex GUI apps need you playing human QA every day, and it grinds you down.",
+          "detail": "Wang notes CLI/TUI lets AI execute and close the feedback loop itself, but once animated graphical apps are involved, AI can't see whether the experience is good—professional teams must polish daily—so the ecosystem will converge on a few top Harnesses.",
+          "timestamp": 2325,
+          "timestampLabel": "38:45"
+        },
+        {
+          "text": "Tencent Hunyuan 3 winning a comeback with the oldest architecture is a lesson for everyone frantically rolling fancy Attention architectures.",
+          "detail": "No Linear Attention, no sparse Attention, no leaderboard-chasing, no tricks—just freeing the architecture and six months of data cleaning produced a huge performance leap, slapping architecture determinism in the face.",
+          "timestamp": 3778,
+          "timestampLabel": "1:02:58"
+        },
+        {
+          "text": "When my son grows up, his understanding of 'coding' may just be 'say something and it gets made'—the same as burning incense and making a wish at a temple.",
+          "detail": "The two predict the word 'Code' will be semantically rewritten for the next generation—evolving from green-on-black geek symbols into everyone's 'Aladdin's lamp: Make Wish.'",
+          "timestamp": 4344,
+          "timestampLabel": "1:12:24"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "'Big horse helps little horse build a saddle': Wang Tiezhen hand-builds a GLM-5.2 bootstrapped RSI loop and hits the robot-vacuum wall",
+          "detail": "To test RSI's real ceiling with his own hands, Wang built a 'big-horse-helps-little-horse-build-a-saddle' bootstrapping pipeline: first use the 'big horse with big saddle' (Fable + Claude Code) to direct the 'little horse' (GLM-5.2) to build itself a dedicated Harness (the 'small saddle'); then have 'little horse with small saddle' write GLM-5.2's own inference engine to replace off-the-shelf vLLM and SGLang; next, bring in LoRA to close a self-training loop. The code ran, but when he spotted a visually obvious tiny CUDA kernel optimization, GLM-5.2 spun in place and couldn't write it—even summoning the strongest Fable, whose gorgeous Plan still couldn't produce it. Wang likened it to a robot vacuum that 'can't lift itself,' while a person walking over could lift it with one hand.\nLesson: AI bootstrapping is superb at reusing modules seen in training corpora, but the moment it must step outside the corpus comfort zone for subtle original optimization, it jams in place—the engineer's light 'lift' remains the key that breaks the deadlock.",
+          "timestamp": 1343,
+          "timestampLabel": "22:23"
+        },
+        {
+          "text": "Changing generals mid-campaign: why 'earnest and hardworking' GLM-5.2 replaced the 'argumentative' Opus 4.8",
+          "detail": "In his Q2 2026 daily workflow, Wang made a switch that surprised many: he largely stopped using other Anthropic and OpenAI models, using Fable for high-level task decomposition and delegating all core execution to Zhipu GLM-5.2, fully replacing Opus 4.8. The reason is brutally real: Opus 4.8 is too much like a senior employee with strong opinions who constantly stops to haggle—'your requirements aren't clear enough, should we change the scope?'; on long-horizon tasks where Wang himself knows the business, he has no desire to repeatedly jump into arguments, and deeply appreciates GLM-5.2—slightly less clever but extremely earnest, grinding through to the end in one go.\nLesson: Choosing a base model isn't about leaderboard #1—it's about matching roles in the workflow: the 'top architect' should be the smartest; the 'long-horizon executor' should be obedient, quiet, and uninterrupted.",
+          "timestamp": 175,
+          "timestampLabel": "2:55"
+        },
+        {
+          "text": "Reproducing FreeBSD zero-day hunting with Kimi 2.5/2.6: puncturing Fable's 'national security myth' by hand",
+          "detail": "When Anthropic launched Fable touting its ability to find large numbers of 0-day vulnerabilities, prioritized for financial institutions, the industry was shaken. Intrigued but skeptical, Wang immediately tried reproducing Fable's published FreeBSD vulnerability-hunting cases with open-source Kimi 2.5/2.6. He found that with just a bit of localized hinting (telling the model roughly which file might be problematic), a 1T-parameter-class open-source model found the exact same vulnerabilities! The only differences: Fable was fed oceans of specially collected hacking corpora, and its larger parameters let it traverse even vaster codebases.\nLesson: The best way to demystify Silicon Valley giants' 'terrifying capability' claims is hands-on controlled experiments—separating 'paradigm leap' from 'specialized data plus parameter-scale advantage' to see the truth.",
+          "timestamp": 2532,
+          "timestampLabel": "42:12"
+        },
+        {
+          "text": "Musk vs. Zhipu's Tang Jie on X: one line—'useful intelligence is measured by revenue'—sends Zhipu stock up 30%",
+          "detail": "In late June 2026, the most-watched exchange of Q2 erupted on X: asked when Chinese models would catch up to Fable, Musk replied 'Q1 2027' (implying a gap of just 6–9 months); Zhipu founder Tang Jie shot back 'not that long—very soon.' Musk added a jab: 'not the leaderboard kind'—stressing that the only measure of real 'Useful Intelligence' is revenue: users paying proves intelligence is actually useful. The exchange instantly ignited market sentiment; the next day Zhipu stock surged 20–30% to a stage high.\nLesson: The China–US large-model gap has narrowed to a months-scale horizon, but the next valuation dividing line is no longer benchmark scores—it's whether model capability converts into real commercial revenue.",
+          "timestamp": 2835,
+          "timestampLabel": "47:15"
+        },
+        {
+          "text": "Meituan trains 1.6T Longmao 2.0 on 50,000 fully domestic chips: an engineering feat squeezed into the delivery wars",
+          "detail": "For two years Meituan has been battered by the brutal food-delivery wars—yet amid that pressure it found time to drop the 1.6T-parameter Longmao 2.0, trained entirely on a cluster of 50,000 domestic accelerator cards. Wang spells out the significance: Ant's Bailin previously attempted training on a mixed 'NVIDIA + domestic' cluster; Longmao 2.0 ran long-horizon, large-scale training—which stresses inter-card communication, arithmetic precision stability, and software-stack adaptation—on a pure domestic compute base with zero NVIDIA cards, plus very fast optimized inference.\nLesson: Domestic compute clusters have crossed the life-or-death threshold of 'inference only, no ultra-large-scale training'; pure engineering muscle is fundamentally rewriting the underlying expectations of the US–China compute blockade.",
+          "timestamp": 3445,
+          "timestampLabel": "57:25"
+        },
+        {
+          "text": "A quiet coffee in the mall: Raymond crashes into Chinese super-apps' 'data silos'",
+          "detail": "Raymond shares a thoroughly ordinary but thought-provoking scene: one day in a mall he wanted a café that was 'badly business, surely has seats, really quiet' to sit and work. In an ideal AI era, he'd just hand the request to Dianping and let AI scan every café within 300 meters, sorted by review heat or foot traffic. In reality, Dianping has no such feature, and external models like Doubao can't touch Dianping's closed data. In that instant he grasped it: the hard data walls between Chinese super-apps mean every giant—Meituan, Xiaohongshu—must train its own models.\nLesson: No matter how capable a model, it can't breach a closed platform's data walls; giants holding exclusive, high-frequency scenario data naturally have both the moat and the motive to build vertical models in-house.",
+          "timestamp": 3552,
+          "timestampLabel": "59:12"
+        },
+        {
+          "text": "Tencent Hunyuan 3's 'horse stance' comeback: six months without touching the architecture, grinding on data cleaning",
+          "detail": "With Tencent's stock under pressure in H1 and fears it was falling behind in AI, Hunyuan 3 Preview drew little attention at its Feb–Mar release for lagging performance. But the newly released Hunyuan 3, after Wang's heavy hands-on testing, drew lavish praise: per LatePost's deep reporting, Tencent's org structure gave Hunyuan great latitude—Yao Shunyu's team neither chased leaderboards nor flashy new Attention architectures, but like a martial artist holding horse stance for six months, honestly cleaned all the dirty legacy data, achieving a massive performance leap on the classic architecture. It's also smaller than GLM-5.2 and easily deployable on a single 8-GPU machine in China.\nLesson: When a big company loosens the org structure and restrains the urge to show off 'clever tricks,' pressing fundamentals into data governance and engineering delivery, even a latecomer's surge can be astonishing.",
+          "timestamp": 3735,
+          "timestampLabel": "1:02:15"
+        },
+        {
+          "text": "Wang Tiezhen's four-stage AI coding journey: from completing one line to 'wish-collapse'",
+          "detail": "Wang fully recounts his evolution using Claude Code and similar tools: Stage 1—only letting AI complete a line or two of a function; Stage 2—confidently handing it unit-test writing; Stage 3—decomposing file and module boundaries himself and letting it fill in; Stage 4—sliding into full 'vibe development,' stating only requirements and endlessly clicking Yes/Next. The project quickly became like a random陌生 repo from GitHub—no emotional attachment, totally unreadable; fixing one bug inevitably broke something elsewhere, and all he could do was wait two months for 'a new Fable descending from heaven' to refactor the spaghetti.\nLesson: Mindlessly letting AI write code buys only short-term thrills; for long-term evolvability, developers must never surrender the authority to design system architecture and define module boundaries.",
+          "timestamp": 738,
+          "timestampLabel": "12:18"
+        },
+        {
+          "text": "OpenAI Record Replay screen learning: the 'selling yourself' truth behind the 100x price gap",
+          "detail": "In Q2, OpenAI's Record Replay went viral: record your full screen while revising a résumé or screening talent from 100 résumés, upload it, and AI mimics you to finish the rest. It confirmed the scarce value of 'real worker workflow data' and prompted a cold privacy retrospective: the subscription tier trains on every prompt and interaction by default, while the enterprise tier—promising no training—costs 100x more. That 100x premium is essentially buying users' own intelligence and privacy at a discount.\nLesson: The most defensible training data of the future is no longer public web text but complete trajectories of humans operating software; individuals and enterprises must consciously weigh 'cheap convenience' against 'data sovereignty.'",
+          "timestamp": 1755,
+          "timestampLabel": "29:15"
+        },
+        {
+          "text": "Behind xAI's $60 billion Cursor acquisition: the perfect match of idle compute and top-tier data",
+          "detail": "Asked the hypothetical 'if Sam Altman could buy Cursor with $60B in stock, should OpenAI do it,' Wang dissects xAI's deeper motives: Musk built a massive compute cluster with heavy spending, but after his core research team imploded and departed, much of that compute sat idle or was even sold off; meanwhile Cursor, enduring huge pressure from Claude Code, holds the web's most precious real human coding-interaction data and its in-house Composer model team. The merger is a perfect complement—and in the deal, 'data plus weights' far outweighs the superficial front-end entry point.\nLesson: In the large-model era, judging blockbuster M&A by surface product form misses the point—check whether 'idle compute, top research teams, exclusive high-frequency interaction data' form a scarce complement.",
+          "timestamp": 4379,
+          "timestampLabel": "1:12:59"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "The 'project size you can get right in one go' measuring stick",
+          "detail": "The core metric for any coding model's real engineering ceiling: the code volume it can reliably push through in one pass without frequent rework (currently ~20k-line prototypes, no problem). Beyond that size, switch to strong human architectural control—never keep stacking vibe-driven wishes.",
+          "timestamp": 979,
+          "timestampLabel": "16:19"
+        },
+        {
+          "text": "The 'abstract invariants + module isolation' anti-spaghetti rule",
+          "detail": "When co-developing large systems with AI, humans must do the top-level design themselves: abstract complex logic into a few core invariants and clean interface boundaries, and on every dispatch strictly limit AI to modifying modules A/B/C without touching anything outside—eliminating robbing-Peter-to-pay-Paul entirely.",
+          "timestamp": 1017,
+          "timestampLabel": "16:57"
+        },
+        {
+          "text": "The 'big horse decomposes, little horse executes' multi-model workflow",
+          "detail": "You don't need to burn the priciest, most argumentative flagship at every step: let the strongest-reasoning top model (e.g. Fable) do global planning and task decomposition, then dispatch well-bounded long-horizon execution to an earnest, non-argumentative, cost-effective model (e.g. GLM-5.2) to run through in one go.",
+          "timestamp": 175,
+          "timestampLabel": "2:55"
+        },
+        {
+          "text": "The four-step 'big horse helps little horse build a saddle' bootstrapped RSI architecture",
+          "detail": "A practical route to model self-bootstrapping: 1. Use a strong model to write a dedicated Harness for the target model; 2. Have the target model, with its Harness, write its own inference engine; 3. Attach lightweight LoRA to close a self-training loop; 4. Humans continuously inject low-entropy objectives, preference lists, and hands-on lifts at key sticking points.",
+          "timestamp": 1343,
+          "timestampLabel": "22:23"
+        },
+        {
+          "text": "The 'localized-hint controlled test' to demystify giant launches",
+          "detail": "When a top closed-source vendor loudly claims a shocking new capability (like finding 0-days), immediately reproduce it with an open-source model under localized hints—if it reproduces locally, there's no essential paradigm gap; the difference is only specialized corpora and parameter scale.",
+          "timestamp": 2532,
+          "timestampLabel": "42:12"
+        },
+        {
+          "text": "The 'dual loop' design principle for AI-era products",
+          "detail": "When evaluating or designing any AI-native product, fixate on two lifelines: upward—can it harvest high-quality human decision-interaction data with minimal friction, missing not a drop (like screen-recording trajectories); downward—can it deploy model intelligence seamlessly into every fragmented moment of user thinking.",
+          "timestamp": 1848,
+          "timestampLabel": "30:48"
+        },
+        {
+          "text": "Distinguishing 'architecture for cost' from 'data for ceiling'—R&D discipline",
+          "detail": "LLM teams should resist chasing flashy new academic architectures; like Hunyuan 3, first hold horse stance for six months on data-cleaning standards, org loosening, and training fundamentals—the classic architecture alone can pierce the performance ceiling—then adopt new architectures for cost reduction as needed.",
+          "timestamp": 3778,
+          "timestampLabel": "1:02:58"
+        },
+        {
+          "text": "The 'TUI self-loop vs GUI human QA' Harness selection rule",
+          "detail": "Build self-iterating Agent Harnesses starting from the command line (TUI), since the model can execute and read terminal text feedback to form a positive loop; if you insist on animated GUI apps, be prepared to commit heavy resources to long-term human QA.",
+          "timestamp": 2325,
+          "timestampLabel": "38:45"
+        },
+        {
+          "text": "The Agent anti-deletion 'safety pick-one-of-three' protection pattern",
+          "detail": "To lock down Coding Agents with high-privilege terminal access, choose from three proven options by scenario: a dedicated safety sub-model pre-screening command risk (Claude Code style), a dedicated sandbox (Codex style), or 'model pre-check + Docker container isolation' execution.",
+          "timestamp": 2239,
+          "timestampLabel": "37:19"
+        },
+        {
+          "text": "The open-source track 'primary-market demon mirror vs secondary-market Moutai/baijiu' investing framework",
+          "detail": "In primary markets, use open source as a demon-revealing mirror to eliminate shells and screen real research (100 into 10); in secondary markets, beware commoditization compressing pricing power—concentrate only in absolute #1s commanding Moutai-style premiums, and avoid mid-pack players that can't raise prices.",
+          "timestamp": 3237,
+          "timestampLabel": "53:57"
+        },
+        {
+          "text": "The 'hourly wage × feedback loop' formula for screening high-value AI tracks",
+          "detail": "To judge an AI application's commercial prospects, multiply two hard variables: the hourly wage of the human role it replaces (a $300–400k engineer beats casual companionship), and whether the task's output has a compilable, verifiable, clear data feedback loop.",
+          "timestamp": 4069,
+          "timestampLabel": "1:07:49"
+        },
+        {
+          "text": "The mass-market 'de-Code + wish-based' product naming rule",
+          "detail": "When pushing code-dependent automation Agents to non-programmer white-collar users, strip the frightening word 'Code' from names and entry points; repackage the mental model as 'Automation' or 'Make Wish,' merging chat and work seamlessly.",
+          "timestamp": 4272,
+          "timestampLabel": "1:11:12"
+        },
+        {
+          "text": "The on-device 'Intelligence Box' buy-once privacy ROI assessment",
+          "detail": "For highly sensitive scenarios—voice transcription, personal notes, daily office work—evaluate local open-source hardware (big-memory Macs and the like): capability may not always be SOTA, but buy-once ownership means zero privacy leaks, no cloud cutoff, and lower long-run cost.",
+          "timestamp": 2053,
+          "timestampLabel": "34:13"
+        },
+        {
+          "text": "The long-term compounding principle of protecting 'old-school handcraft' and Research Taste",
+          "detail": "Whether for personal growth or research organizations, never abandon hands-on exploration and independent thinking just because AI can efficiently reassemble existing knowledge; keeping old-school handcraft habits and sharp Research Taste is the only ember for opening up new domain C beyond the model's corpus shackles.",
+          "timestamp": 1560,
+          "timestampLabel": "26:00"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "High-energy teaser and the half-year midterm kickoff",
+          "detail": "00:00:00–00:02:04 · July 2026: Wang Tiezhen returns, marveling that AI shifts by the quarter make a three-month-old episode feel like ancient history.",
+          "timestamp": 0,
+          "timestampLabel": "0:00"
+        },
+        {
+          "text": "Hands-on general change and RSI demystified: from compiler bootstrapping to the entropy ceiling",
+          "detail": "00:02:04–00:11:31 · GLM-5.2 replacing Opus 4.8; RSI vs Autoresearch; Anthropic's adolescent-runaway warning and why 100% RSI is unreachable due to entropy limits.",
+          "timestamp": 124,
+          "timestampLabel": "2:04"
+        },
+        {
+          "text": "Software's black-boxing, vibe-coding pitfalls, and human abstract invariants",
+          "detail": "00:11:31–00:20:46 · The assembly-to-C++ analogy; the four stages of AI coding; the 'size you can get right in one go'; the lottery-scratch risk.",
+          "timestamp": 691,
+          "timestampLabel": "11:31"
+        },
+        {
+          "text": "Hand-bootstrapping 'big horse helps little horse build a saddle': exposing the corpus shackles",
+          "detail": "00:20:46–00:27:41 · Using Fable to build a Harness and inference engine for GLM-5.2, jamming on micro-optimizations; Next Token Prediction treating originality as hallucination.",
+          "timestamp": 1246,
+          "timestampLabel": "20:46"
+        },
+        {
+          "text": "Intelligence-distribution network effects and the value of protecting 'old-school handcraft'",
+          "detail": "00:27:41–00:29:15 · How giants distill global user workflows; warning that abandoning independent exploration locks up society's wisdom.",
+          "timestamp": 1661,
+          "timestampLabel": "27:41"
+        },
+        {
+          "text": "The future product dual loop and the local 'Intelligence Box' privacy opportunity",
+          "detail": "00:29:15–00:35:34 · From OpenAI Record Replay to ubiquitous intelligence deployment; reflecting on the 100x privacy premium and buy-once on-device boxes.",
+          "timestamp": 1755,
+          "timestampLabel": "29:15"
+        },
+        {
+          "text": "Harness engineering cools down: Huaqiangbei phone assembly and grueling GUI QA",
+          "detail": "00:35:34–00:40:02 · After the technical threshold vanishes, the real moats are feel, security isolation (sub-model/sandbox/Docker), and React-style ecosystem evolution.",
+          "timestamp": 2134,
+          "timestampLabel": "35:34"
+        },
+        {
+          "text": "Demystifying Fable's national-security episode: the darkened Einstein and the open-source kill line",
+          "detail": "00:40:02–00:47:15 · Reproducing FreeBSD vulnerabilities with Kimi; Fable leaning on hacker corpora and hyperbolic marketing against a rising open-source kill line.",
+          "timestamp": 2402,
+          "timestampLabel": "40:02"
+        },
+        {
+          "text": "Musk vs. Zhipu's Tang Jie: useful intelligence is revenue; China's catch-up accelerates",
+          "detail": "00:47:15–00:50:37 · The X exchange that lifted Zhipu's stock; with no paradigm barrier, Chinese models catching Fable is only a scheduling question.",
+          "timestamp": 2835,
+          "timestampLabel": "47:15"
+        },
+        {
+          "text": "Open source's A and B sides: a game no one leaves, and 'Moutai vs the #8 baijiu'",
+          "detail": "00:50:37–00:56:43 · Open source's merit in primary markets eliminating shells, and its secondary-market problem: commoditization crushing non-leader pricing power.",
+          "timestamp": 3037,
+          "timestampLabel": "50:37"
+        },
+        {
+          "text": "Meituan's Longmao 2.0 and data silos: kill lines everywhere in China",
+          "detail": "00:56:43–01:01:32 · Admiring Meituan's 1.6T model trained on 50,000 domestic cards with zero NVIDIA; the mall coffee anecdote explaining why giants must self-train amid data silos.",
+          "timestamp": 3403,
+          "timestampLabel": "56:43"
+        },
+        {
+          "text": "Deep dive on Tencent Hunyuan 3: six months of horse stance and the wisdom of data cleaning",
+          "detail": "01:01:32–01:07:49 · Heavy testing praise for Hunyuan 3; architecture innovation is mostly cost reduction while data governance raises the ceiling; WeChat data and privacy boundaries.",
+          "timestamp": 3692,
+          "timestampLabel": "1:01:32"
+        },
+        {
+          "text": "2026's biggest non-consensus: Coding is really Automation—de-Code the naming",
+          "detail": "01:07:49–01:12:59 · Why the whole industry bets on coding (high wages + feedback loops); its true essence is automation, and 'coding' semantics evolving into 'making a wish.'",
+          "timestamp": 4069,
+          "timestampLabel": "1:07:49"
+        },
+        {
+          "text": "Brainstorm finale: xAI's $60B Cursor logic and five Q3 suspense points",
+          "detail": "01:12:59–01:16:05 · xAI's play to activate idle compute and absorb data; 'buy compute and research teams, pursue intelligence directly' as the endgame; looking ahead to Q3 giant IPOs.",
+          "timestamp": 4379,
+          "timestampLabel": "1:12:59"
+        }
+      ]
+    }
+  ]
+}
