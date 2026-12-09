@@ -4,7 +4,7 @@
   "displayTitle": "119. Kimi Linear、Minimax M2？和杨松琳考古算法变种史，并预演未来架构改进方案",
   "show": "张小珺·商业访谈录",
   "guest": "杨松琳（MIT 博士生、FLA 开源库作者）",
-  "date": "2026-10-18",
+  "date": "2025-11-03",
   "category": "AI 前沿",
   "summary": "在数据墙与算力约束双重逼近的 2025 年，继 MoE 成为前馈网络（FFN）侧的全球共识之后，Attention（注意力机制）成为大模型架构“雕花”的下一个主战场。张小珺对话 MIT CSAIL 博士生、知名开源库 flash-linear-attention（FLA）核心作者、Kimi Linear 论文作者之一杨松琳，围绕 Kimi Linear、Qwen3-Next、DeepSeek Sparse Attention 与 MiniMax M1/M2 的路线分化，系统拆解了新一代高效注意力架构的底层逻辑。\n\n在长思维链（Long CoT）推理与 Agentic 工作流爆发的背景下，传统全注意力（Full Attention）因平方级解码成本与庞大 KV Cache 再次撞上“Context Wall”。杨松琳详细还原了线性注意力的两次关键进化——从早期输入无关衰减（RWKV），进化到输入相关门控（GLA / Mamba-2），再到引入“减法”实现精准擦除旧值的 Delta Rule——以及 Kimi Linear 如何借助新的 chunk 并行算法，将细粒度通道衰减与 Delta Rule 融合成 KDA（Kimi Delta Attention），并以 3:1 混合全注意力的比例在多项推理与长文本任务上追平甚至反超 Full Attention。\n\n对比国内三家头部厂商的差异化押注，杨松琳指出：MiniMax M2 退回全注意力并非线性路线失败，而是早期 M1 采用了停留在两年前的弱线性模块、激进的 7:1 比例且评测遗漏了多跳推理；而 Kimi/Qwen 的混合线性注意力与 DeepSeek 的动态稀疏注意力并非你死我活的竞争对手，前者大幅削减 KV Cache 提升批处理吞吐，后者擅长精准检索但省不下显存，二者的理想终局是用 Sparse Attention 替换混合架构中的 Full Attention 层。\n\n进一步拉长视角，杨松琳通过“算法考古”复盘了 Transformer 架构演进与硬件的协同关系：现代 GPU 沿着矩阵乘法极致加速演进，算法必须遵循内存层级与矩阵乘亲和等硬件通用原则，才能在“Scalability is all you need”的时代存活。正因国内算力相对稀缺，中国团队在推理架构与软硬协同（如 DeepSeek 的 FP8 Indexer）上的创新动力反而强于卡多“懒得动架构”的硅谷，并借开源模型与 FLA、SGLang 等基础设施共同推动新一代架构走向成熟。",
   "sourceUrl": "",

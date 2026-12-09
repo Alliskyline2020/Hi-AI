@@ -4,7 +4,7 @@
   "displayTitle": "152. 领读Kimi K3技术报告：从架构创新聊起，注意力美学、多教师蒸馏和开源MoE",
   "show": "张小珺·商业访谈录",
   "guest": "孙宇涛（清华大学计算机系博士候选人、上海创智学院璞锐学者）",
-  "date": "2026-10-18",
+  "date": "2026-08-26",
   "category": "AI 前沿",
   "summary": "在这期硬核论文领读播客中，张小珺邀请清华大学计算机系博士候选人、上海创智学院璞锐学者孙宇涛（RetNet 与 YOCO 架构核心作者），以 Kimi K3 技术报告（总参数有效扩展至 2.8T、激活参数 104B、原生支持 1M 上下文并全量开源的 MoE 模型）为锚点，系统串联起十余篇经典架构论文、DeepSeek V3/V4 与 GLM-5 的技术演进以及苏剑林的系列工程博客，完成了一场跨越模型架构、前后训练与底层 Infra 协同设计的全景拆解。\n\n在模型架构维度，孙宇涛将当前演进比作一艘不断更换船板的“忒修斯之船”：Kimi K3 沿用 3:1 混合注意力骨架，用通道级衰减的 Kimi DeltaNet 搭配固定 16-Token 窗口下界防 BF16 溢出；在全注意力层引入千问同源门控形成 Gated MLA 提升稳定性，并用 NoPE 直接砍掉损害长文本外推的 RoPE；在残差连接与 MoE 侧则吸纳了 Hyper-Connections、Latent MoE 降维减通信、双矩阵连乘必插 RMSNorm 以及 C2GLU 封死激活值爆炸上界（呼应苏剑林“必须从架构锁死 Outlier”的主张）。同时他犀利拆穿了当下“Sparse Attention 在 Blackwell 显卡上几乎无 Decode 加速”以及“WSD 学习率调度其实不比 Cosine Decay 省心”的两大行业迷思。\n\n在后训练与 Infra 工程侧，报告重点揭示了“高精度预训练 + SFT 引入 QAT 低精度”的稳妥路线、从“大模型带小模型”演变为“多教师同构合版”的 On-Policy Distillation（OPD），以及 KDA 双层 Chunk 上下文并行、动态冗余专家负载均衡、比 DeepSeek DualPipe 更轻量的单批次 Shared Expert 通信掩盖，乃至将 Vision Encoder 后移消除 PP 气泡和复利用 Gradient Buffer 省显存的极致巧思。回到终局判断，孙宇涛发出“大模型架构已无本质创新、新团队起炉灶机会归零”的直言，并解释了自己从纯语言模型架构转向世界模型探索的深层动因。",
   "sourceUrl": "",
