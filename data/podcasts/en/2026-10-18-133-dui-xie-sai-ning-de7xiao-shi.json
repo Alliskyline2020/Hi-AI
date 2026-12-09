@@ -1,0 +1,702 @@
+{
+  "title": "133. A 7-Hour Marathon Conversation with Saining Xie: World Models, Escaping Silicon Valley, AMI Labs, Turning Down Ilya Twice, LeCun, Fei-Fei Li, and 42",
+  "summary": "This nearly seven-hour marathon conversation first traces the 'atypical' path of young scientist Saining Xie's upbringing and academic career. He describes himself as neither a Yao-class nor Olympiad-level 'A-class chosen one': he grew up in a relaxed, literary, media-rich household, with BBS forums, Sina blogs, and Fanfou sparking his urge to express himself. After entering SJTU's ACM class, he went through a 'career highlight' of gaming in his dorm; influenced by senior Hou Xiaodi and the 'SJTU Survival Handbook,' he declined a non-vision role at Microsoft Research Asia in his junior year and privately emailed NUS's Shuicheng Yan and Jiashi Feng to seek an internship there. Nearly shut out of PhD admissions, he got a 3 a.m. call from Professor Zhuowen Tu the night before the April deadline and followed him to UCSD. From his first to fourth PhD year, he completed five 'nomadic internships' at NEC, Adobe, FAIR, Google, and DeepMind — in 2018, drawn by the vision mecca FAIR, he rejected OpenAI outright (prompting a personal phone call from Ilya questioning him), and in 2024, due to a fundamental disagreement over whether 'multimodal perception has been solved,' he turned down Ilya Sutskever again, this time at newly founded SSI.\n\nRunning through Xie's decade-plus of research (from DSN, HED, ResNeXt, MoCo, MAE, PointContrast to ConvNeXt, DiT, Cambrian, and REPA/RAE) is what he calls his 'eternal root': representation learning, along with the research taste he absorbed from advisor Zhuowen Tu, mentor Kaiming He, and peer Fei-Fei Li. In his view, research is a nonlinear, antifragile 'infinite game' — a researcher is not a chess player afraid of mistakes but an inventor who only needs to optimize the maximum (Max). No good idea can be dreamed up sitting in a room; you can only build the most hardcore benchmark scaffolding first, watch for negative gradients and surprises in the experiment spreadsheet, pivot repeatedly through the first five months, and converge at the end. Having lived through the absurdity of FAIR's late-era 'strategic alignment meetings' — DiT was rejected and stripped of his authorship credit, only to become the foundation of OpenAI's Sora in Bill Peebles's hands — and having felt the budget famine of North American academia, scavenging for compute on Google's free TPUs, he is ever more convinced that only by defending 'the ability to define problems' and a minimalist, elegant aesthetic can one avoid becoming a follower on the LLM leaderboard assembly line.\n\nIn the episode's most hardcore theoretical analysis, Xie systematically deconstructs the Silicon Valley-dominated LLM narrative. He points out that if 530 million years of evolution since the Cambrian explosion were compressed into 24 hours, human language and symbolic reasoning would occupy only the last 8–10 seconds; language is not a primitive human sense but a communication tool refined by civilization, so LLMs are essentially strong supervised learning on the internet's free 'human annotation,' their Scaling Law diluted by retrieval and memorization of encyclopedic facts — indeed, fundamentally anti-'Bitter Lesson.' In multimodality, the language shortcut acts like 'opium and crutches,' masking the deficiencies of visual representation. The true general world model is not a single algorithm but the ultimate goal: understanding the physical world with causal prediction and planning. It differs from World Simulators like Sora/Genie, which render pixel grids merely 'for humans to watch,' and from explicit 3D CAD assets — it must, in a high-dimensional abstract representation space, emulate the human brain (compressing 10^11 bits/s of sensory input into 10–100 bits/s action decisions at 20 watts) to filter information and predict state transitions, thereby 'solving Robotics without doing Robotics,' building a true 'prediction brain' for industrial sites, always-on wearables, and general robots.\n\nFacing universities' 'mid-tier paper trap' and big tech's salary arms race draining the oxygen from research, in autumn 2025 Xie hit it off with Turing Award winner Yann LeCun — then preparing to leave Meta — during a 1-on-1 meeting, and together they fled an LLM-hypnotized Silicon Valley to co-found AMI Labs (Xie as co-founder and chief scientist; initial team of ~25, valuation ~€3 billion, first outposts in Paris, New York, Montreal, and Singapore). They aim to build a 'reverse OpenAI' and a 'Mastercard-style grassroots alliance': rejecting the monopoly path of a few closed-source giants scraping the public web, they will deliver foundation models to the 'invisible world' beyond the Silicon Valley narrative — hospitals, farms, aircraft engines, and other non-visual high-dimensional sensor environments — returning the data flywheel to the real world. The interview closes on LeCun's '65-year-old boyhood': deriving formulas on whiteboards while loving model aircraft, deep-space nebula photography, and New York jazz; on Liverpool manager Klopp's battery-style 'The Normal One' leadership; on sharp critiques of the misuse of Wittgenstein and Feynman quotes; and finally on the weight of genuine human connection and the universe's own mystical answer to fate that cannot be computed in advance — 42.",
+  "guest": "Saining Xie (NYU Professor; Co-founder & Chief Scientist of AMI Labs)",
+  "sections": [
+    {
+      "id": "summary-0",
+      "kind": "summary",
+      "title": "Overview",
+      "paragraphs": [
+        "This nearly seven-hour marathon conversation first traces the 'atypical' path of young scientist Saining Xie's upbringing and academic career. He describes himself as neither a Yao-class nor Olympiad-level 'A-class chosen one': he grew up in a relaxed, literary, media-rich household, with BBS forums, Sina blogs, and Fanfou sparking his urge to express himself. After entering SJTU's ACM class, he went through a 'career highlight' of gaming in his dorm; influenced by senior Hou Xiaodi and the 'SJTU Survival Handbook,' he declined a non-vision role at Microsoft Research Asia in his junior year and privately emailed NUS's Shuicheng Yan and Jiashi Feng to seek an internship there. Nearly shut out of PhD admissions, he got a 3 a.m. call from Professor Zhuowen Tu the night before the April deadline and followed him to UCSD. From his first to fourth PhD year, he completed five 'nomadic internships' at NEC, Adobe, FAIR, Google, and DeepMind — in 2018, drawn by the vision mecca FAIR, he rejected OpenAI outright (prompting a personal phone call from Ilya questioning him), and in 2024, due to a fundamental disagreement over whether 'multimodal perception has been solved,' he turned down Ilya Sutskever again, this time at newly founded SSI.",
+        "Running through Xie's decade-plus of research (from DSN, HED, ResNeXt, MoCo, MAE, PointContrast to ConvNeXt, DiT, Cambrian, and REPA/RAE) is what he calls his 'eternal root': representation learning, along with the research taste he absorbed from advisor Zhuowen Tu, mentor Kaiming He, and peer Fei-Fei Li. In his view, research is a nonlinear, antifragile 'infinite game' — a researcher is not a chess player afraid of mistakes but an inventor who only needs to optimize the maximum (Max). No good idea can be dreamed up sitting in a room; you can only build the most hardcore benchmark scaffolding first, watch for negative gradients and surprises in the experiment spreadsheet, pivot repeatedly through the first five months, and converge at the end. Having lived through the absurdity of FAIR's late-era 'strategic alignment meetings' — DiT was rejected and stripped of his authorship credit, only to become the foundation of OpenAI's Sora in Bill Peebles's hands — and having felt the budget famine of North American academia, scavenging for compute on Google's free TPUs, he is ever more convinced that only by defending 'the ability to define problems' and a minimalist, elegant aesthetic can one avoid becoming a follower on the LLM leaderboard assembly line.",
+        "In the episode's most hardcore theoretical analysis, Xie systematically deconstructs the Silicon Valley-dominated LLM narrative. He points out that if 530 million years of evolution since the Cambrian explosion were compressed into 24 hours, human language and symbolic reasoning would occupy only the last 8–10 seconds; language is not a primitive human sense but a communication tool refined by civilization, so LLMs are essentially strong supervised learning on the internet's free 'human annotation,' their Scaling Law diluted by retrieval and memorization of encyclopedic facts — indeed, fundamentally anti-'Bitter Lesson.' In multimodality, the language shortcut acts like 'opium and crutches,' masking the deficiencies of visual representation. The true general world model is not a single algorithm but the ultimate goal: understanding the physical world with causal prediction and planning. It differs from World Simulators like Sora/Genie, which render pixel grids merely 'for humans to watch,' and from explicit 3D CAD assets — it must, in a high-dimensional abstract representation space, emulate the human brain (compressing 10^11 bits/s of sensory input into 10–100 bits/s action decisions at 20 watts) to filter information and predict state transitions, thereby 'solving Robotics without doing Robotics,' building a true 'prediction brain' for industrial sites, always-on wearables, and general robots.",
+        "Facing universities' 'mid-tier paper trap' and big tech's salary arms race draining the oxygen from research, in autumn 2025 Xie hit it off with Turing Award winner Yann LeCun — then preparing to leave Meta — during a 1-on-1 meeting, and together they fled an LLM-hypnotized Silicon Valley to co-found AMI Labs (Xie as co-founder and chief scientist; initial team of ~25, valuation ~€3 billion, first outposts in Paris, New York, Montreal, and Singapore). They aim to build a 'reverse OpenAI' and a 'Mastercard-style grassroots alliance': rejecting the monopoly path of a few closed-source giants scraping the public web, they will deliver foundation models to the 'invisible world' beyond the Silicon Valley narrative — hospitals, farms, aircraft engines, and other non-visual high-dimensional sensor environments — returning the data flywheel to the real world. The interview closes on LeCun's '65-year-old boyhood': deriving formulas on whiteboards while loving model aircraft, deep-space nebula photography, and New York jazz; on Liverpool manager Klopp's battery-style 'The Normal One' leadership; on sharp critiques of the misuse of Wittgenstein and Feynman quotes; and finally on the weight of genuine human connection and the universe's own mystical answer to fate that cannot be computed in advance — 42."
+      ]
+    },
+    {
+      "id": "quotes-1",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "The eyes are the only part of the brain exposed to the real world, so solving vision isn't about solving vision itself — it's about solving intelligence itself.",
+          "detail": "From biological evolution and cortical allocation, explaining why computer vision is the fundamental vantage point toward general intelligence. — Saining Xie",
+          "timestamp": 1698,
+          "timestampLabel": "28:18"
+        },
+        {
+          "text": "Don't think that if you don't do it, someone else will; think that if you don't do it, it will never happen in the world.",
+          "detail": "Telling students about his personal background and the irreplaceability of research topics — every person is a unique variable in this world. — Saining Xie",
+          "timestamp": 1716,
+          "timestampLabel": "28:36"
+        },
+        {
+          "text": "Research is never linear; or rather, linearly developing research is never good research.",
+          "detail": "Recalling two clueless months at FAIR, then teaming with Kaiming He in the final four weeks to build ResNeXt. — Saining Xie",
+          "timestamp": 3812,
+          "timestampLabel": "1:03:32"
+        },
+        {
+          "text": "Don't obsess over success or failure at every moment; don't obsess over a point estimate, because in the end every evaluation is an integral.",
+          "detail": "On finding peace after his first PhD paper was rejected by NeurIPS over a squared-symbol typo — and winning a Test of Time award ten years later. — Saining Xie",
+          "timestamp": 4617,
+          "timestampLabel": "1:16:57"
+        },
+        {
+          "text": "The purpose of publishing isn't to show off; it's to share knowledge — so that after reading, others' horizons open up and there are new things to do.",
+          "detail": "Relaying Kaiming He's definition of academic publishing, and criticizing today's rat race chasing acceptance counts and hollow fame. — Saining Xie",
+          "timestamp": 5437,
+          "timestampLabel": "1:30:37"
+        },
+        {
+          "text": "If our research helps more people in the world understand a problem one layer deeper, the total intelligence on Earth rises — and that can never be a wrong thing.",
+          "detail": "Citing Hannah Arendt's 'seek understanding, not dominating impact,' defining the soft core of scientific exploration. — Saining Xie",
+          "timestamp": 5618,
+          "timestampLabel": "1:33:38"
+        },
+        {
+          "text": "No good idea is born from sitting in a room and brainstorming; if you dream one up, either ten thousand people worldwide are thinking of it at the same time, or it was tried long ago and doesn't work.",
+          "detail": "Summarizing Kaiming He's first iron rule of topic selection: no building behind closed doors — rely on massive input and hands-on trial and error to find gradients. — Saining Xie",
+          "timestamp": 7438,
+          "timestampLabel": "2:03:58"
+        },
+        {
+          "text": "The idea you start with doesn't belong to you; the idea you stumble into through exploration truly does. For a researcher, an unexpected surprise is always the happiest thing.",
+          "detail": "Using stochastic gradient descent as a metaphor: bad experiments or unexpected observations often provide bigger information gradients than smooth ones. — Saining Xie",
+          "timestamp": 7726,
+          "timestampLabel": "2:08:46"
+        },
+        {
+          "text": "The worst research is when the opening idea and the final paper match perfectly with zero obstacles — that means it was a boring idea.",
+          "detail": "Warning young students not to treat 'think of a small trick, verify it smoothly, publish' as ideal research, because it yields almost no personal growth. — Saining Xie",
+          "timestamp": 7793,
+          "timestampLabel": "2:09:53"
+        },
+        {
+          "text": "Research optimizes not the average of all your work but the maximum; a researcher is more like an inventor — you only need to succeed once or twice in a lifetime.",
+          "detail": "Drawing on MIT professor Bill Freeman's career impact curve, distinguishing science's 'infinite game' from the 'finite games' of chess players and athletes. — Saining Xie",
+          "timestamp": 8109,
+          "timestampLabel": "2:15:09"
+        },
+        {
+          "text": "The ceiling of your research depends on how good your benchmark is; gains scraped on a weak benchmark are just padding. Push a benchmark as high as it can go, and only the next step beyond it is a real breakthrough.",
+          "detail": "Recalling Kaiming He single-handedly building TPU infrastructure from scratch at FAIR, stressing the decisive role of 'research scaffolding.' — Saining Xie",
+          "timestamp": 9197,
+          "timestampLabel": "2:33:17"
+        },
+        {
+          "text": "'All appearances are illusory' — the source of research aesthetics is breaking through a paper's surface appearances (acceptance, fame, hype) to probe what's substantive underneath.",
+          "detail": "On the meaning of Kaiming He gifting him the Diamond Sutra upon joining, explaining what true research taste means. — Saining Xie",
+          "timestamp": 9958,
+          "timestampLabel": "2:45:58"
+        },
+        {
+          "text": "The most creative things are the most personal; in doing research, you must find the fire in your own heart and let it guide your research taste.",
+          "detail": "Borrowing director Martin Scorsese's words, unifying cinematic narrative conflict with research aesthetics. — Saining Xie",
+          "timestamp": 10497,
+          "timestampLabel": "2:54:57"
+        },
+        {
+          "text": "If you compress the 530 million years from the Cambrian explosion to today into 24 hours, humanity has had language and abstract symbolic reasoning for only the last 8 to 10 seconds.",
+          "detail": "Using evolutionary timescales to dismantle anthropocentric blind spots, showing language is far from the whole foundation of intelligence. — Saining Xie",
+          "timestamp": 11824,
+          "timestampLabel": "3:17:04"
+        },
+        {
+          "text": "Living in this world is one long take: our eyes are the camera, but we see everything behind the pixels — reasoning about causality, perceiving space.",
+          "detail": "Inspired by directors Bi Gan and Jia Zhangke, explaining why multimodality must move beyond static images toward streaming video and spatial cognition (Cambrian-S). — Saining Xie",
+          "timestamp": 12472,
+          "timestampLabel": "3:27:52"
+        },
+        {
+          "text": "What I most want to do is solve Robotics by 'not doing Robotics' — build the robot's general brain first.",
+          "detail": "On why he didn't just buy humanoid robots to start a company: hardware-first companies are trapped by delivery; someone must focus on the general perception brain of the second half of pretraining. — Saining Xie",
+          "timestamp": 13630,
+          "timestampLabel": "3:47:10"
+        },
+        {
+          "text": "Language is actually a poison, a crutch: keep smoking opium and you're ruined; keep leaning on crutches and you'll never train your thigh muscles.",
+          "detail": "Expressing concern that language priors dominate multimodal understanding too much — strong linguistic statistical shortcuts mask genuine flaws in visual representation. — Saining Xie",
+          "timestamp": 14970,
+          "timestampLabel": "4:09:30"
+        },
+        {
+          "text": "The past era was Download Internet; the coming era is Download Human — downloading humanity's perception and understanding of the real world.",
+          "detail": "Contrasting the exhausted dividend of scraping web text: the visual stream a four-year-old has seen already far exceeds 30T language tokens. — Saining Xie",
+          "timestamp": 17272,
+          "timestampLabel": "4:47:52"
+        },
+        {
+          "text": "You can't remember every detail or reconstruct everything pixel-perfectly; you must filter noise and make predictions in an abstract representation space — that's the core of JEPA.",
+          "detail": "From doubting JEPA to understanding and embracing it, pinpointing the fundamental divergence between world models and pixel-level generative models. — Saining Xie",
+          "timestamp": 20093,
+          "timestampLabel": "5:34:53"
+        },
+        {
+          "text": "This world is of course a giant world model, but we cannot predict fate, because you'd need a computer the size of the universe to compute the answer — and that answer might be 42.",
+          "detail": "Closing the interview by responding to 'can you predict your fate,' echoing The Hitchhiker's Guide to the Galaxy. — Saining Xie",
+          "timestamp": 24244,
+          "timestampLabel": "6:44:04"
+        }
+      ]
+    },
+    {
+      "id": "contrarian-2",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "Large language models are essentially a strong-supervised learning process: language is a highly refined discrete abstraction produced by millennia of civilization digesting the world, and writing knowledge into text and uploading it to the internet is itself extremely costly human annotation — it just happens to be free for researchers.",
+          "detail": "Consensus: LLMs are trained by next-token prediction on massive unlabeled web data, the greatest triumph of self-supervised learning.",
+          "timestamp": 13852,
+          "timestampLabel": "3:50:52"
+        },
+        {
+          "text": "The LLM Scaling Law largely fits 'encyclopedic fact retrieval and compression' — models need vast parameters to memorize Wikipedia names and facts. A true physical world model is the opposite: its core, like the human brain, is filtering high-bandwidth noise into minimal decisions, and parameters need not be huge.",
+          "detail": "Consensus: the LLM Scaling Law proves that just stacking parameters and data at Chinchilla ratios approaches the optimal general-intelligence architecture.",
+          "timestamp": 17035,
+          "timestampLabel": "4:43:55"
+        },
+        {
+          "text": "LLMs are not 'Bitter Lesson' enough — language itself is the crystallization of the most refined human intellectual priors; squeezing the physical world into language syntax or pixel grids imposes a human interface. The true Bitter Lesson is learning and searching directly in an abstract representation space, free of language and pixels.",
+          "detail": "Consensus: LLMs replace handcrafted linguistic rules with generic compute and search — the perfect modern exemplar of Rich Sutton's Bitter Lesson.",
+          "timestamp": 15735,
+          "timestampLabel": "4:22:15"
+        },
+        {
+          "text": "Pixels are human-imposed rule grids; making videos and games is just an 'interface for humans.' A prediction-first world model built on first principles doesn't need pixel-level rendering of every detail — it filters redundancy in latent space and predicts state transitions and causal consequences.",
+          "detail": "Consensus: Sora, Genie, and other models that interactively generate high-fidelity video are the ultimate form of world models (World Simulator).",
+          "timestamp": 16771,
+          "timestampLabel": "4:39:31"
+        },
+        {
+          "text": "Dropping anthropocentric arrogance, building a 'squirrel intelligence' — with hunger, emotions, intrinsic rewards, social behavior, and the ability to survive in the physical world — is far harder than building AI that writes code or wins IMO gold. Once you have the squirrel's underlying intelligence, coding and going to Mars are trivial side tasks.",
+          "detail": "Consensus: AI writing complex code or winning IMO gold medals is far more advanced — and far harder technically — than a small animal's raw survival instincts.",
+          "timestamp": 22365,
+          "timestampLabel": "6:12:45"
+        },
+        {
+          "text": "No intelligence is absolutely 'general': the ~2 million optic nerve fibers in the human eye model a function space of size 2^2000000, while what humans actually perceive is nearly zero of it. Human intelligence itself is a highly specialized product; we should pursue human-level intelligence, not a fictional AGI concept.",
+          "detail": "Consensus: AGI is an objective, well-defined endpoint — one supermodel that solves every human and non-human task.",
+          "timestamp": 22038,
+          "timestampLabel": "6:07:18"
+        },
+        {
+          "text": "Robots' limbs already surpass humans', but their brains remain a desert; hardware-first startups are locked into 'hardware scaling' and short-term delivery and cannot afford foundation-model pretraining. In the second half of pretraining, training multimodal perception and the predictive brain first matters more than prematurely spending on robot hardware.",
+          "detail": "Consensus: embodied intelligence must start from real hardware, teleoperation data collection, and simulator control loops to train truly usable general robots.",
+          "timestamp": 13630,
+          "timestampLabel": "3:47:10"
+        },
+        {
+          "text": "Strong language priors create 'language shortcuts' in multimodal tasks — models can guess answers by statistics without looking at the image; this masks flaws in visual representation like opium and crutches: fast in the short run, but you'll never build the leg muscles needed for the real physical world.",
+          "detail": "Consensus: bolting a vision encoder onto a powerful LLM base naturally gives multimodal models perception beyond traditional computer vision.",
+          "timestamp": 14970,
+          "timestampLabel": "4:09:30"
+        },
+        {
+          "text": "ConvNeXt's rigorously controlled ablations show that in Vision Transformers, self-attention may be the least important component; what actually drives the performance leap is overall architectural design — large kernels, inverted bottlenecks, normalization, and more.",
+          "detail": "Consensus: ViT beat convolutional networks because self-attention's global modeling was the revolutionary core.",
+          "timestamp": 10703,
+          "timestampLabel": "2:58:23"
+        },
+        {
+          "text": "The harder problem than collecting physical-world data is finding the world model's 'ultimate product form' — LLMs were lucky to meet ChatGPT, such a natural conversational interface; world models must rely on brand-new outlets like always-on wearables and embodied brains, or they can't escape the shadow of existing products.",
+          "detail": "Consensus: the sole core bottleneck for world-model commercialization is the scale of physical-world video and sensor data collection and the copyright barriers around it.",
+          "timestamp": 17472,
+          "timestampLabel": "4:51:12"
+        },
+        {
+          "text": "The most dangerous thing for a researcher is flat results — no signal, no gradient. A metric dropping 10 points proves you've touched a critical knob; designing in the opposite direction often yields big gains. And before every experiment you must predict the outcome — the surprise of being wrong is the biggest gradient.",
+          "detail": "Consensus: a 10-point metric drop in research means the idea failed and should be abandoned immediately; flat or slightly rising metrics at least mean the direction is safe.",
+          "timestamp": 9563,
+          "timestampLabel": "2:39:23"
+        },
+        {
+          "text": "If a paper goes from proposal to final draft with no obstacles and conclusions identical to the original vision, it's almost certainly a boring idea; truly high-value results are highly nonlinear, often hitting walls repeatedly for five months before pivoting and converging in the last month.",
+          "detail": "Consensus: the ideal research flow is to think of an ingenious idea at the start, run experiments smoothly, verify the hypothesis, and publish quickly.",
+          "timestamp": 7793,
+          "timestampLabel": "2:09:53"
+        },
+        {
+          "text": "Your research ceiling depends on how strong your benchmark is — fine-tuning on fragile baselines only produces padding papers, and wrong signals mislead judgment; only push the baseline to 'as high as it can go' with extreme engineering, and then one step forward is a real breakthrough.",
+          "detail": "Consensus: pick topics with low baselines where gains are easy to show, making it easier to publish at top conferences quickly.",
+          "timestamp": 9197,
+          "timestampLabel": "2:33:17"
+        },
+        {
+          "text": "Sudden wealth irreversibly changes lifestyle and risk appetite; after two years of earning big-tech money, you may no longer have the courage to 'lean fearlessly down the mountain.' Jump while your scientific intuition is still pure — the fear vanishes the moment you leap.",
+          "detail": "Consensus: young researchers should first take a few years of eight-figure salaries at big tech to achieve financial freedom, then pursue high-risk entrepreneurship.",
+          "timestamp": 20668,
+          "timestampLabel": "5:44:28"
+        },
+        {
+          "text": "'Lightning rarely strikes the same person twice': the superstar who wrote those 25 history-making papers is actually less likely to produce another disruptive breakthrough. AMI prefers exceptionally capable young scholars not yet widely known — leaving the character arc to them.",
+          "detail": "Consensus: a dream AI lab lineup means gathering every famous big-name scientist with hall-of-fame achievements at one table.",
+          "timestamp": 19356,
+          "timestampLabel": "5:22:36"
+        },
+        {
+          "text": "Holding top-down 'research alignment meetings' for weeks on end to plan the next year or two of projects fundamentally violates the bottom-up nature of scientific exploration; this commercial horse-racing drains all the oxygen of research freedom.",
+          "detail": "Consensus: when facing paradigm shifts, large R&D organizations must run frequent cross-team strategic alignment meetings to concentrate resources on big projects top-down.",
+          "timestamp": 10907,
+          "timestampLabel": "3:01:47"
+        },
+        {
+          "text": "Lumping non-first-author projects under 'the XX team' erases the contributions and visibility of the students doing the frontline work, and turns the team lead into a target; good research should 'stick to the matter itself' — explain what problem was solved and why it matters, and that's enough.",
+          "detail": "Consensus: branding results with a famous professor or lab head ('XX team releases landmark study') maximizes the work's reach.",
+          "timestamp": 5723,
+          "timestampLabel": "1:35:23"
+        },
+        {
+          "text": "Working part-time in industry to see what they're actually doing helps academic teams decisively avoid the crowded main lane — big tech has overwhelming compute under established paradigms, and universities chasing them with peanut-sized resources is pure waste; seeing what giants do clarifies what academia 'should not do.'",
+          "detail": "Consensus: professors moonlight at top industrial labs to gain internal compute and hot topics, bringing big-tech directions back to campus to chase papers.",
+          "timestamp": 8332,
+          "timestampLabel": "2:18:52"
+        },
+        {
+          "text": "As Yi Ma says, 'Don't fear high dimensions' — problems that are linearly inseparable in low dimensions dissolve when lifted to high dimensions. RAE shows that doing generation directly in a high-dimensional self-supervised representation space is not only feasible but more efficient; the real obstacle is an industry habitually clinging to local optima like VAEs.",
+          "detail": "Consensus: using high-dimensional representations as the latent space in generative models greatly increases training complexity and optimization difficulty; it must be compressed to low dimensions.",
+          "timestamp": 14632,
+          "timestampLabel": "4:03:52"
+        },
+        {
+          "text": "Physical-world data (hospitals, farms, aircraft-engine sensors) can't be downloaded from the internet; a world model naturally needs to build a 'Mastercard-style grassroots alliance' against the Visa of closed giants, partnering with global non-Silicon-Valley industries, trading model enablement for real feedback loops.",
+          "detail": "Consensus: world models, like LLMs, will be trained by a few closed-source compute giants into one supermodel that wins everything.",
+          "timestamp": 19608,
+          "timestampLabel": "5:26:48"
+        },
+        {
+          "text": "School rankings and short-term halo are noise; what determines your ceiling is 'who you're doing what you truly want with' and the place's growth slope. UCSD ranked below UCLA back then and its star professor Sergey Levine was about to leave — yet following Zhuowen Tu there landed right on the upward trajectory of AI's rise.",
+          "detail": "Consensus: when choosing a PhD advisor or job, prioritize the highest-ranked school or the currently most star-studded lab.",
+          "timestamp": 2368,
+          "timestampLabel": "39:28"
+        },
+        {
+          "text": "From being rejected by NeurIPS with scores of 8/8/6 over a squared-symbol typo in his first PhD year (yet winning a Test of Time award ten years later), to DiT being rejected by CVPR for 'lack of novelty' then accepted as an Oral by another conference with zero edits — paper acceptance and awards are inherently stochastic processes and shouldn't be what researchers truly care about.",
+          "detail": "Consensus: whether a paper is accepted at a top conference or wins best paper directly and objectively reflects the research's value and the researcher's ability.",
+          "timestamp": 3125,
+          "timestampLabel": "52:05"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "Let Wittgenstein go!",
+          "detail": "Riffing on how papers and media quote 'the limits of my language are the limits of my world' out of context to endorse LLMs — early Wittgenstein addressed a logical world capturable by propositions; the later Wittgenstein overturned his own system, arguing language itself has no meaning and meaning arises from action and practice in the real world.",
+          "timestamp": 23988,
+          "timestampLabel": "6:39:48"
+        },
+        {
+          "text": "LLMs will never die, but they will just fade away.",
+          "detail": "Like old soldiers, LLMs as communication interfaces and knowledge-retrieval tools will persist and stay highly useful — but they are not the foundation for building general physical intelligence and world models.",
+          "timestamp": 8660,
+          "timestampLabel": "2:24:20"
+        },
+        {
+          "text": "All of Silicon Valley has been LLM-pilled.",
+          "detail": "Bound by the 'leaderboard–resource allocation–arms race' value chain, Silicon Valley giants and most new labs drain the oxygen of research freedom; placing AMI's HQ in Paris and distributed globally is precisely to escape this collective hypnosis — and the hypnotized always wake up eventually.",
+          "timestamp": 20823,
+          "timestampLabel": "5:47:03"
+        },
+        {
+          "text": "Robots that can actually work are still a desert; solve it 'without doing Robotics.'",
+          "detail": "Spring Festival Gala robot dance shows are dazzling, but far from truly entering homes to carry the elderly up and down stairs; rather than prematurely spending on hardware and motion demos, focus on the general visual perception and predictive brain of the 'second half of pretraining.'",
+          "timestamp": 13630,
+          "timestampLabel": "3:47:10"
+        },
+        {
+          "text": "If someone can come up with an idea purely by armchair thinking, it's probably a bad idea.",
+          "detail": "In an era when the world's brightest researchers are all gathered, any idea you dream up is either being contested by thousands simultaneously or was tried and failed long ago; real breakthroughs only come from the gradients of hands-on code and trial and error.",
+          "timestamp": 7438,
+          "timestampLabel": "2:03:58"
+        },
+        {
+          "text": "A researcher's career isn't chess — you only need to succeed once or twice in a lifetime.",
+          "detail": "Chess players and Olympians are judged by their worst blunder — one slip loses everything. But scientists are more like inventors: mediocre or failed papers are quickly forgotten; only your career's peak (Max) defines you.",
+          "timestamp": 8204,
+          "timestampLabel": "2:16:44"
+        },
+        {
+          "text": "Stop using Feynman's 'What I cannot create, I do not understand' to gold-plate diffusion models.",
+          "detail": "Feynman meant humans must deepen understanding through action and transformation in the real physical world; calling backpropagated reconstruction loss over pixel grids 'intelligence unifying generation and understanding' is logically incoherent.",
+          "timestamp": 24174,
+          "timestampLabel": "6:42:54"
+        },
+        {
+          "text": "Today's industrial model labs are turning young geniuses into 'easily replaceable screws.'",
+          "detail": "Big tech preaches 'flat collaboration, no individual heroism' while canceling personal attribution on blogs and blocking research discussion channels — stripping the young researchers who actually deliver breakthroughs of their character arcs and independent growth paths.",
+          "timestamp": 19298,
+          "timestampLabel": "5:21:38"
+        },
+        {
+          "text": "All generative models are 95% a data problem; architecture stopped mattering long ago.",
+          "detail": "Praising ByteDance's Seedance video generation, he notes that having massive video data is far from enough — what truly separates it from Sora and Veo is the grueling labor of data cleaning, fine-grained captioning, distribution calibration, and language alignment.",
+          "timestamp": 23903,
+          "timestampLabel": "6:38:23"
+        },
+        {
+          "text": "Chain-of-thought and all alignment-fine-tuning safety patches are just transitional artifacts.",
+          "detail": "LLMs, lacking a physical world model that predicts consequences, can only brute-force memorize through massive fine-tuning data what not to say and which knives not to swing; forcing LLMs to serve as world models carries fundamental flaws in safety and controllability.",
+          "timestamp": 15811,
+          "timestampLabel": "4:23:31"
+        },
+        {
+          "text": "Beyond Silicon Valley's field of vision lies an 'invisible world' that pure language models are helpless against.",
+          "detail": "Farms, hospitals, manufacturing lines, and aircraft engines generate massive high-dimensional continuous sensor signals daily — completely invisible to a Silicon Valley narrative fixated on web text and chat. That is the biggest real battlefield for physical world models.",
+          "timestamp": 18695,
+          "timestampLabel": "5:11:35"
+        },
+        {
+          "text": "The ocean in Solaris is today's LLM — it doesn't understand you; it's just your projection.",
+          "detail": "A Tarkovsky sci-fi metaphor: the alien ocean reads human subconscious memories and projects them into form, just as today's language models, trained on massive human text, mirror human cognition — but remain only a reflection of human civilization.",
+          "timestamp": 20970,
+          "timestampLabel": "5:49:30"
+        },
+        {
+          "text": "North American academia is widely trapped in the 'mid-tier paper trap' of resource exhaustion.",
+          "detail": "NSF gives a single professor roughly $100K a year on average; a big tech $100K fund draws hundreds of applicants; even a decent GPU cluster is unaffordable — so many excellent scholars can only keep publishing papers that are 'fine but paradigm-unchanging.'",
+          "timestamp": 17952,
+          "timestampLabel": "4:59:12"
+        },
+        {
+          "text": "This era belongs neither to the elders nor the kids — it may belong to 'mid-tier' founders.",
+          "detail": "Self-deprecating: neither as conservative as established luminaries nor as fearless as an 18-year-old sleeping in a Shenzhen factory collecting data, the 'mid-tier' straddling academia and industry is uniquely positioned to bridge basic research and real-world deployment.",
+          "timestamp": 19963,
+          "timestampLabel": "5:32:43"
+        },
+        {
+          "text": "Most of Silicon Valley doesn't believe in AMI's path, but what I enjoy most is 'the more you don't believe me, the more excited I get.'",
+          "detail": "Facing doubts about its 'born with a silver spoon, sky-high valuation' start, he admits that compared to LLMs' hundred-billion-dollar resources, AMI is still an underdog under mainstream-narrative pressure — all-in on its bet, waiting for time to deliver the answer.",
+          "timestamp": 21125,
+          "timestampLabel": "5:52:05"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "The Math Book That Stumped Him in His SJTU Interview, and the Ten-Year Loop Back to NYU's Courant Institute",
+          "detail": "At his SJTU ACM-class admission interview, the old professor skipped algorithm questions and asked 'what have you been reading lately?' Xie said he'd just finished 'What is Mathematics?'; pressed for the author, he barely scraped 'Richard Courant' from memory, and the professor solemnly told him never to forget the greatest mathematician of the twentieth century. Over a decade later he joined NYU — the very Courant Institute of Mathematical Sciences, whose first shovelful of earth Richard Courant dug himself.\nLesson: seemingly aimless, even accidental reading today quietly closes into life's most wondrous foreshadowing a dozen years later.",
+          "timestamp": 832,
+          "timestampLabel": "13:52"
+        },
+        {
+          "text": "The 'Troublemaker Student' Skips Microsoft Research Asia: Emailing His Own Way to a Singapore Internship",
+          "detail": "In the SJTU ACM class, juniors conventionally all interned six months at Microsoft Research Asia — but its vision group (crowded with masters like Yi Ma, Jian Sun, Kaiming He) didn't want 'undergrads who know nothing.' Despite advisor Yong Yu's counsel that 'as an undergrad just learn how research is done, don't pick directions,' Xie, set on computer vision, refused to compromise and secretly emailed Shuicheng Yan's NUS lab, only confessing once the timing and stipend were settled. After a few seconds of silence, Yu surprisingly let him go — opening a new NUS path for junior classmates ever since.\nLesson: daring to take initiative to protect your core interest against collective inertia not only keeps your main line intact but blazes a new trail for those who follow.",
+          "timestamp": 1285,
+          "timestampLabel": "21:25"
+        },
+        {
+          "text": "A 3 A.M. Transpacific Call the Night Before the April Deadline: Following Zhuowen Tu to UCSD",
+          "detail": "With scattered internship directions, as the April 15 deadline neared he had no offer from a vision professor he wanted — he was so desperate he considered switching to recommender systems. After blasting cold emails, UCLA's Professor Zhuowen Tu extended a hand; they spoke by phone at 3 a.m. outside his dorm, and his genuine love of research 'fished him out' in the final days. But just as his visa was processed, Tu suddenly announced a move to UCSD — a school ranked far below UCLA whose star Sergey Levine was leaving. Xie abandoned the deferred on-campus option without hesitation, becoming Tu's founding student at UCSD and witnessing his mentor's rigor, starting from 50,000 lines of hand-written C++.\nLesson: in major decisions, block out the noise of rankings and short-term turbulence; anchor only on 'with whom, and on the true problems you love' — and you may land on an unexpectedly upward curve.",
+          "timestamp": 2171,
+          "timestampLabel": "36:11"
+        },
+        {
+          "text": "Rejected by NeurIPS with 8/8/6 Over a Squared-Symbol Typo — Winning a Test of Time Award a Decade Later",
+          "detail": "His first major PhD paper, Deeply Supervised Nets, earned very high review scores at NeurIPS in 2013–2014 but was rejected by the program chairs as 'mathematically invalid' because a squared symbol was missing from one equation and reviewers never saw the rebuttal. Devastated, he published at the ML conference AISTATS instead — and ten years later that same paper won AISTATS's Test of Time Award for the most influential work of the decade. Conversely, after HED earned an ICCV Marr Prize nomination in his second year he thought he'd soared, yet he never won another best-paper award in the following decade.\nLesson: research evaluation is a temporal integral across a decade, not a point estimate of any single review; desensitizing early to the randomness of acceptances and awards is how you go the distance.",
+          "timestamp": 4519,
+          "timestampLabel": "1:15:19"
+        },
+        {
+          "text": "Turning Down Ilya Sutskever Twice: From a 2018 Pencil Problem in a Closed Room to 2024's 'Philosophy of Love'",
+          "detail": "In 2018, at his OpenAI interview after PhD graduation, he was locked in a small room with a pencil-written problem on an A4 sheet for five or six hours and landed a $400–500K offer; but drawn to FAIR's vision trifecta (Kaiming He, Piotr, Ross), he rejected it outright without discussion — prompting a stern personal call from Ilya asking 'is the money not enough?' In July 2024, after founding SSI, Ilya invited him again; they talked deeply by phone about 'how to give future AI the capacity to love.' But when Xie asked his views on multimodal and visual perception, Ilya answered 'that's mostly solved.' The philosophical gap made him say no a second time.\nLesson: high pay and fame are short-term variables; the true bottom line for working together is whether you share the same obsession about 'which piece of the intelligence puzzle is still missing.'",
+          "timestamp": 4755,
+          "timestampLabel": "1:19:15"
+        },
+        {
+          "text": "One Month Left at FAIR: Teaching Kaiming He Linux, Then Landing ResNeXt Together",
+          "detail": "After a fruitless Adobe internship left him in a slump, Xie's first two months at FAIR were equally unproductive. With one month left, Kaiming He — newly arrived from Microsoft — was assigned by the manager to 'coach this intern who can't produce anything.' He, new to America, couldn't drive and, used to Windows at Microsoft, knew nothing of clusters or Linux; Xie drove him to meals daily and taught him Linux, while He proposed 'let's just do an ImageNet competition together.' Their grouped-convolution idea turned to gold: in one month they built ResNeXt — later seen as a precursor of MoE architectures — effectively ranking first with a single model, and He cleverly hid Xie in the 'X' of the name.\nLesson: top-tier research is intensely nonlinear — two months of fumbling isn't wasted effort but stored potential for sudden convergence with a first-rate partner in the final weeks.",
+          "timestamp": 3440,
+          "timestampLabel": "57:20"
+        },
+        {
+          "text": "FAIR's First Lesson Isn't Code: Finding Research Gradients with One Excel Sheet",
+          "detail": "A newcomer's first lesson at FAIR wasn't writing fancy neural networks but maintaining a meticulously designed experiment-tracking spreadsheet. Kaiming He required collaborators to study it daily like clerks: what each column records, which rows form rigorously controlled comparisons, which failed experiments carry the most information — and he insisted you write down your predicted result before every run. Even a 10-point performance drop was a great sign — reversing direction often produced big gains; the worst was mediocre stagnation, or guessing wrong and never digging into why.\nLesson: in an era of abundant compute, the cardinal sin is mindlessly running everything; rigorous experiment sheets and a 'predict first, verify after' habit are how compute becomes clear research gradients.",
+          "timestamp": 9397,
+          "timestampLabel": "2:36:37"
+        },
+        {
+          "text": "'One Hour Research, One Hour Hearthstone,' Drafting a Month Early, and the Diamond Sutra's De-Appearancing",
+          "detail": "In their years working together, Kaiming He was no ascetic research machine — he'd spend an hour discussing research, then an hour animatedly recounting twelve-win Hearthstone streaks and World of Warcraft. For new hires he'd even gift the Diamond Sutra, reminding everyone that 'all appearances are illusory' — don't obsess over acceptance rates and outside hype. On writing, He always finished a full draft a month before the deadline, then spent the remaining month polishing word by word with obsessive care, even requiring every line of typeset text to fill at least 60% of its width — because 'a paper is a communication interface for peers.'\nLesson: write early, treat formatting as a communication interface, and internally 'see through' fame — these are the talismans that keep a researcher pure and tasteful over the long run.",
+          "timestamp": 9775,
+          "timestampLabel": "2:42:55"
+        },
+        {
+          "text": "DiT's Irony and Legend: Rejected Attribution at FAIR, Then the Cornerstone of OpenAI's Sora",
+          "detail": "In summer 2022, rattled by ChatGPT and outside competition, FAIR sank into weekly hours-long 'research alignment meetings' with no conclusions, opposing diffusion models before they'd proven themselves. Xie and intern Bill Peebles had planned to compare diffusion models with self-supervised representations; after two months that path dead-ended, but pivoting in the final month they found that swapping U-Net for a minimal, elegant ViT (DiT) — barely any code — showed remarkable scalability. Yet FAIR refused attribution on the departing intern's paper, and CVPR rejected it for 'lack of novelty'; resubmitted unchanged to another top venue, it became an Oral. Bill Peebles carried this insight to OpenAI at the end of 2022 and built the world-shaking Sora.\nLesson: breakthroughs that will define the next few years usually look out of place in a big lab's top-down alignment meetings; a minimal, elegant architecture, once planted in free soil, erupts with astonishing energy.",
+          "timestamp": 10951,
+          "timestampLabel": "3:02:31"
+        },
+        {
+          "text": "Watching a Perplexity Prototype in a Palo Alto Coffee Shop — and Passing Because It Felt Like a 'Wrapper'",
+          "detail": "Shortly after leaving OpenAI, Aravind Srinivas pulled out his laptop at a Blue Bottle coffee shop in Palo Alto and demoed a browser prototype that could revolutionize Google — Xie was among the first people in the world to see the Perplexity demo. Aravind eagerly invited him to co-found; Xie praised it outwardly while thinking inwardly, 'isn't this just a GPT wrapper?' and chose instead to settle into NYU for basic research. Looking back at Perplexity's ascent, he admits he underestimated the product-interaction founder's perspective — but he stayed true to himself and has no regrets.\nLesson: the academic lens easily undervalues product-interaction revolutions because the underlying tech isn't 'original' — but don't rue missed fortunes; guarding the questions you truly want to solve matters more.",
+          "timestamp": 11483,
+          "timestampLabel": "3:11:23"
+        },
+        {
+          "text": "North American Academia's Alms Round: Grinding Through Free TPUs, Hiking an Hour with a Google Researcher in Midsummer",
+          "detail": "US university labs have grown increasingly starved: NSF totals roughly $500K over five years, big tech's $100K funds draw hundreds of professors, and even a few H100s stretch budgets. To gather compute for the Cambrian multimodal series, Xie targeted Google's free but notoriously difficult TPU Research Cloud; his students gave up in a week begging to switch to GPUs, but he insisted they grind three or four weeks to build the infrastructure. To secure long-term compute collaboration, he even flew to the Bay Area in midsummer to hike an hour on mountain trails with a Google collaborator who never came into the office — an 'alms round' that finally paid off as students Boyang, Shusheng, and others connected the full TPU pipeline.\nLesson: for resource-starved academic teams to avoid becoming big tech's followers, they must dare to gnaw on infrastructure bones no one else will touch, leveraging scarce compute through engineering sweat equity.",
+          "timestamp": 12028,
+          "timestampLabel": "3:20:28"
+        },
+        {
+          "text": "V* Meets OpenAI's 'Think with Images': The Bittersweet Lesson of Inspiring Open Source",
+          "detail": "Months before OpenAI's o1 launched, Xie's NYU team built V*, pioneering active visual search reasoning at test time in multimodal models, with a dedicated benchmark. He then candidly discussed the full technical details and benchmark design with friends at OpenAI (including SAM's authors); over a year later OpenAI shipped 'Think with Images,' whose demo examples and core evaluation followed the V* benchmark. He was glad academia could genuinely inspire top industry, yet felt a pang of bitterness at big tech's growing closure — blogs stripped of personal attribution and academic acknowledgment.\nLesson: as commercial competition erodes the traditional 'academic credit allocation mechanism,' open source remains the strongest inspiration engine — but scholars must vigilantly protect the next generation's contribution visibility.",
+          "timestamp": 14230,
+          "timestampLabel": "3:57:10"
+        },
+        {
+          "text": "From 'Never Thought It Possible' to a 1-on-1 Handshake: Deciding to Build AMI Labs with Yann LeCun Within Two Weeks",
+          "detail": "In autumn 2025, a Bay Area friend privately tipped Xie: 'Ask Yann LeCun — he doesn't seem happy at Meta.' His first reaction: fantasy — how would the 65-year-old AI godfather start a company? Yet at their routine Monday 1-on-1 the very next week, LeCun sat down and said, 'Keep this quiet — I've decided to start a new company.' What LeCun envisioned was neither a small academic workshop nor a closed, cutthroat Silicon Valley model factory, but an independent lab focused on the predictive brain. After a week of soul-searching, Xie was 'spellbound' into joining, launching with a six-person founding team and offices in Paris, New York, Montreal, and Singapore.\nLesson: when the existing academic or big-tech stage can no longer hold the grand hypothesis you want to test, bravely leave the comfort zone and merge with a like-minded guide — one week of resolve is all it takes.",
+          "timestamp": 17987,
+          "timestampLabel": "4:59:47"
+        },
+        {
+          "text": "The 'Mastercard vs. Visa' Play: Building the World-Model Alliance Outside Silicon Valley",
+          "detail": "Xie uses financial history to explain AMI's business and data logic: Bank of America pioneered the Visa credit card and profited enormously while crying poverty publicly — until the financials couldn't hide it and community banks across the country allied to launch Mastercard, breaking the monopoly. Physical-world data is scattered across global hospitals, farms, aircraft-engine sensors, and factories, and can never be crawled from the web; so AMI positions itself as a neutral global 'grassroots alliance,' delivering foundation world models to physical industries and feeding back their real non-visual and physical data to improve the models.\nLesson: when a key production factor — high-dimensional physical-world data — is naturally dispersed across the real economy, an open, mutually beneficial ecosystem alliance outlasts closed compute monopolies.",
+          "timestamp": 19703,
+          "timestampLabel": "5:28:23"
+        },
+        {
+          "text": "The Solaris Movie Cue and 65-Year-Old Boyhood: Gathering Eight-Figure Talent Through Passion",
+          "detail": "Once, when naming a video-generation paper 'Solaris,' Xie tentatively asked LeCun if he knew the film — and 65-year-old LeCun immediately shot back: 'The 1975 Tarkovsky one, or the 2000s Soderbergh?' The scholar who derives formulas on whiteboards and battles on Twitter privately loves building model aircraft, photographing deep-space nebulae in his backyard as Zoom backgrounds, writing guides to New York jazz venues, and plans to sail the Caribbean. It is precisely this breadth beyond papers, aesthetic resonance, and the warm safety of 'let anyone disagree with you to your face' that made multiple young researchers with $15–20M OpenAI and Meta offers walk away from the money to follow him.\nLesson: a top hard-tech founding team's deepest moat isn't equity promises, but the leader's breadth of curiosity about the world, shared aesthetic resonance, and the pure sense of safety that welcomes dissent.",
+          "timestamp": 20970,
+          "timestampLabel": "5:49:30"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "The Six-Month Cycle: 'Two Months Explore — Three Months Scale — Two Months Write'",
+          "detail": "After getting a broad direction, don't rush a formal plan: spend the first 1–2 months hacking like an engineer — reproduce baselines, derive formulas, thrash the code hunting for gradient signals; once confirmed, take 2–3 months scaling up and filling in ablations, and reserve 1–2 months to polish the work into a paper.",
+          "timestamp": 7540,
+          "timestampLabel": "2:05:40"
+        },
+        {
+          "text": "The Spreadsheet's 'Predict First, Run After' Rule",
+          "detail": "Before submitting every experiment, write down your predicted result in black and white: guessing right means your chain of thought extrapolates; guessing wrong is the highest-value surprise — trace it thoroughly and explain the mechanism deviation, never running experiments thoughtlessly.",
+          "timestamp": 9600,
+          "timestampLabel": "2:40:00"
+        },
+        {
+          "text": "Code Minimalism as the Litmus Test of Research Taste",
+          "detail": "If a new idea can be implemented in extremely short, clean, minimal code with equal or better results, it is almost certainly paradigmatically superior to a bloated system stacked with thousands of lines of engineering patches.",
+          "timestamp": 11063,
+          "timestampLabel": "3:04:23"
+        },
+        {
+          "text": "Build the Strongest 'Research Scaffolding' Before Any Breakthrough",
+          "detail": "Always throw your first burst of energy at the most solid codebase and the highest-quality baseline; push the benchmark as high as it can go — then even one small step beyond it is a real breakthrough, otherwise you're self-deceiving on a fragile baseline.",
+          "timestamp": 9197,
+          "timestampLabel": "2:33:17"
+        },
+        {
+          "text": "Polish the Communication Interface: Finish a Month Early and Fill Every Line Sixty Percent",
+          "detail": "A paper isn't a memo to yourself but an interface for dialogue with the world. Force an early final draft a month ahead and polish every sentence, every figure, even avoiding a lone word on its own line — plus a dedicated webpage and demo video to amplify comprehension.",
+          "timestamp": 10071,
+          "timestampLabel": "2:47:51"
+        },
+        {
+          "text": "Build the Paper's Narrative Like a Film Director: Write Conflict, Not a Chronology",
+          "detail": "Borrowing Robert McKee's 'Story': mediocre papers merely list linear results from A to B; excellent work must explain what obstacles you faced at key junctions and why you made each decision, letting readers gain new insights through the conflicts of your choices.",
+          "timestamp": 10364,
+          "timestampLabel": "2:52:44"
+        },
+        {
+          "text": "Use 'Controlled-Variable Evolution Ladders' for Constructive Scholarly Challenge",
+          "detail": "When challenging mainstream consensus (as ConvNeXt challenged ViT's self-attention core), design a step-by-step ablation ladder that smoothly morphs the old model into the new, with clean controlled experiments making the conclusion irrefutable.",
+          "timestamp": 10756,
+          "timestampLabel": "2:59:16"
+        },
+        {
+          "text": "Embrace Research's Nonlinearity and Pivot Timely",
+          "detail": "Psychologically accept in advance that the first five months may be directionless or overturned entirely; never cling to your initial mediocre idea. Daring to pivot late based on real experimental signals often leads to a winding but coherent endpoint.",
+          "timestamp": 7894,
+          "timestampLabel": "2:11:34"
+        },
+        {
+          "text": "Hedge 'What if I'm wrong?' with Cross-Domain Internships",
+          "detail": "When young, don't replicate yourself too early within one small circle; proactively intern or exchange at organizations with wildly different temperaments (even if half yield nothing) — it broadens your view of downstream applications and helps you eliminate unsuitable research directions early.",
+          "timestamp": 3192,
+          "timestampLabel": "53:12"
+        },
+        {
+          "text": "Turn Yourself and Your Team into an 'Antifragile System'",
+          "detail": "When black-swan shocks hit — paper rejections, compute blocked, outside distrust — extract useful information from negative shocks and emerge stronger than before the blow, as Taleb defines the antifragile, rather than shattering at a touch.",
+          "timestamp": 11644,
+          "timestampLabel": "3:14:04"
+        },
+        {
+          "text": "Use 'Asymmetric Avoidance' to Decide What Academia Should and Shouldn't Do",
+          "detail": "Once you see the main lanes where giants have committed massive compute and headcount (like routine leaderboard-chasing under established paradigms), academia and small teams should decisively avoid them, concentrating limited resources on the non-consensus deep waters big tech abandons due to product cycles.",
+          "timestamp": 8332,
+          "timestampLabel": "2:18:52"
+        },
+        {
+          "text": "Don't Fear High-Dimensional Representations; Beware Comfortable Local Optima",
+          "detail": "When the old paradigm (e.g., low-dimensional compressed latent spaces) shows a ceiling, don't be scared off by the traditional intuition of the 'curse of dimensionality'; bravely ascend dimensions and test physical regularities in higher-dimensional abstract spaces — previously knotted problems often become linearly separable.",
+          "timestamp": 14632,
+          "timestampLabel": "4:03:52"
+        },
+        {
+          "text": "The Ultimate Test of Talent and Collaborators: Does the Problem Live in Their Heart?",
+          "detail": "In interviews or student selection, look beyond leaderboard scores and paper counts to whether, facing a real problem, they think about it 'waking, eating, showering' — and whether, on failure, they can fail and pivot together with the team.",
+          "timestamp": 21447,
+          "timestampLabel": "5:57:27"
+        },
+        {
+          "text": "Be the Team's Battery Against Research's Underlying Loneliness and Gloom",
+          "detail": "Ninety percent of scientific exploration is groping in darkness; the joy of real results is only 5–10%. As a team lead, play the battery like Liverpool's Klopp — continuously transmitting power to teammates, driving innovation with enthusiasm rather than pressure.",
+          "timestamp": 22785,
+          "timestampLabel": "6:19:45"
+        },
+        {
+          "text": "Balance Research Freedom and Organizational Discipline with the 'Sailing Rule'",
+          "detail": "In daily work, fully trust each member's agency and autonomy and avoid micromanaging; but when the heading drifts or structural risk emerges, the helmsman must calibrate direction decisively, as early as possible.",
+          "timestamp": 20318,
+          "timestampLabel": "5:38:38"
+        },
+        {
+          "text": "Take Off the Lab's Armor: Source Problem Definitions from Real Life Outside the Bubble",
+          "detail": "Reserve daily contact with real life beyond research — walking through a bustling park, talking with frontline practitioners who know nothing about AI. Only by loving life and understanding ordinary people's real struggles will you avoid imposing made-in-a-vacuum pseudo-needs on the world.",
+          "timestamp": 23192,
+          "timestampLabel": "6:26:32"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "Opening and Childhood: A B-Class Household's Relaxed Vibes and Internet-Era Self-Expression",
+          "detail": "0:00:12–0:08:42 · Opening after a New York snowstorm; memories of traveling with his mother at four or five, reading in his father's study, and how BBS, Sina blogs, and Fanfou ignited his urge to express himself.",
+          "timestamp": 12,
+          "timestampLabel": "0:12"
+        },
+        {
+          "text": "SJTU ACM Class: Glorious 'Wasted Time,' the Survival Handbook, and Breaking Out to Singapore",
+          "detail": "0:08:42–0:24:17 · Dorm gaming years after skipping the gaokao, the inspiration of senior Hou Xiaodi, and how he declined a non-vision MSRA role and privately arranged an NUS internship.",
+          "timestamp": 522,
+          "timestampLabel": "8:42"
+        },
+        {
+          "text": "Why Vision: The Cambrian Arms Race and the Brain's Only Exposed Outpost",
+          "detail": "0:24:17–0:35:20 · From a childhood question — 'which sense hurts most to lose?' — to the Cambrian explosion 530 million years ago: solving vision means solving intelligence itself.",
+          "timestamp": 1457,
+          "timestampLabel": "24:17"
+        },
+        {
+          "text": "A Last-Second Transpacific Call in April and the Move to UCSD: DSN, HED, and the Randomness of Awards",
+          "detail": "0:35:20–0:52:29 · Being rescued by Zhuowen Tu in his hour of need and following him to UCSD; reflecting on DSN's Test of Time award a decade later and the mindset shift after HED's Marr Prize nomination.",
+          "timestamp": 2120,
+          "timestampLabel": "35:20"
+        },
+        {
+          "text": "Five Nomadic Internships in Five Years: Meeting Kaiming He and Rooting in 'Representation Learning'",
+          "detail": "0:52:29–1:17:45 · Through NEC, Adobe, FAIR, Google, and DeepMind; building ResNeXt with Kaiming He in FAIR's final four weeks, and converging scattered directions into representation learning.",
+          "timestamp": 3149,
+          "timestampLabel": "52:29"
+        },
+        {
+          "text": "From Rejecting OpenAI in 2018 to Declining Ilya Twice: Seeking 'Understanding' in FAIR's Sanctuary",
+          "detail": "1:17:45–1:36:32 · The OpenAI closed-room pencil problem and the rejected offer that drew Ilya's angry call; a bizarre FAIR interview; and in 2024 declining SSI over multimodal convictions.",
+          "timestamp": 4665,
+          "timestampLabel": "1:17:45"
+        },
+        {
+          "text": "Landing at NYU and Meeting Fei-Fei Li: Redefining Research Through 'Problem Definition'",
+          "detail": "1:36:32–1:47:55 · Yann LeCun's foresight in founding NYU's data science center, and Fei-Fei Li's vision in using ImageNet to define a scientific problem, not merely build a dataset.",
+          "timestamp": 5792,
+          "timestampLabel": "1:36:32"
+        },
+        {
+          "text": "The Representation Learning Mainline and Nonlinear Exploration: Don't Dream Ideas — Stumble into Gradients",
+          "detail": "1:47:55–2:13:35 · Why MoCo and self-supervised learning must transcend pseudo-labels; a systematic exposition of 'two months of hacker-style exploration + SGD-style trial and error.'",
+          "timestamp": 6475,
+          "timestampLabel": "1:47:55"
+        },
+        {
+          "text": "Research Is an Infinite Game: Optimize Max, Not Average — and Beware Big Tech's Siphon",
+          "detail": "2:13:35–2:25:11 · Bill Freeman's career curve showing inventors only need to succeed once or twice; moonlighting at Google to learn 'what academia shouldn't do'; and predicting LLMs will fade away.",
+          "timestamp": 8015,
+          "timestampLabel": "2:13:35"
+        },
+        {
+          "text": "Inside FAIR's Core Methodology: TPU Infrastructure, Excel Gradient Sheets, and the Diamond Sutra",
+          "detail": "2:25:11–2:56:29 · The evolution from MoCo to MAE; how Kaiming He hand-built the TPU stack, controlled variables in Excel, played Hearthstone, and drafted a month early.",
+          "timestamp": 8711,
+          "timestampLabel": "2:25:11"
+        },
+        {
+          "text": "From ConvNeXt to DiT's Birth and Irony: Rejecting Alignment Meetings, the Sora Prequel, and Antifragility",
+          "detail": "2:56:29–3:15:53 · Zhuang Liu questioning ViT's self-attention, FAIR's suffocating alignment meetings, Bill Peebles building DiT only to lose attribution before Sora, and missing Perplexity over coffee.",
+          "timestamp": 10589,
+          "timestampLabel": "2:56:29"
+        },
+        {
+          "text": "The Cambrian Series and TPU Alms Rounds: Rethinking the Multimodal Ladder Through a Long Lens",
+          "detail": "3:15:53–3:39:51 · Human language occupies only Earth evolution's last 8 seconds; grinding TPUs and hiking for compute amid North American funding drought; the L0–L4 multimodal and spatial intelligence framework.",
+          "timestamp": 11753,
+          "timestampLabel": "3:15:53"
+        },
+        {
+          "text": "Language as 'Opium and Crutches': V*, REPA, RAE, and Not Fearing High Dimensions",
+          "detail": "3:39:51–4:10:54 · How language shortcuts mask visual-representation flaws; the mixed feelings of V* inspiring OpenAI's 'Think with Images'; and RAE's confidence in embracing high-dimensional space.",
+          "timestamp": 13191,
+          "timestampLabel": "3:39:51"
+        },
+        {
+          "text": "Deconstructing the 'World Model': LLMs Are Anti-Bitter-Lesson; JEPA and Three Technical Branches",
+          "detail": "4:10:54–4:42:31 · Tracing Craik 1943, MPC, and Dyna; distinguishing pixel simulators (Sora/Genie), explicit 3D assets (World Labs), and the predictive brain.",
+          "timestamp": 15054,
+          "timestampLabel": "4:10:54"
+        },
+        {
+          "text": "Download Human and the Data Predicament: The 20-Watt Brain Filter, AI Glasses, and Robotics Outlets",
+          "detail": "4:42:31–4:56:45 · The retrieval水分 in language scaling laws; reasoning through high-bandwidth sensory compression, always-on wearables, and the 'solve Robotics without doing Robotics' path.",
+          "timestamp": 16951,
+          "timestampLabel": "4:42:31"
+        },
+        {
+          "text": "Escaping the Silicon Valley Narrative: A 1-on-1 Handshake with LeCun, Building AMI as a Mastercard-Style Alliance",
+          "detail": "4:56:45–5:32:43 · The full story of hitting it off with LeCun in late 2025; a critique of the oxygen-starved arms race; and an anti-cult-of-celebrity, decentralized alliance facing the global 'invisible world.'",
+          "timestamp": 17805,
+          "timestampLabel": "4:56:45"
+        },
+        {
+          "text": "Unpacking 65-Year-Old Boy LeCun, a €3B Valuation, and the Courage to 'Ski Down the Mountain'",
+          "detail": "5:32:43–6:07:18 · Revealing AMI's six co-founders and early progress; LeCun's model aircraft, astrophotography, jazz, and Solaris resonance; and the courage to face the storm.",
+          "timestamp": 19963,
+          "timestampLabel": "5:32:43"
+        },
+        {
+          "text": "'Squirrel Intelligence' and The Normal One: Abandoning the AGI Pseudo-Question, Being the Team's Battery",
+          "detail": "6:07:18–6:28:24 · Deconstructing AGI through Rich Sutton and animal politics; returning to the machine brain of pretraining's second half; Klopp's 'Normal One' and the warmth of Washington Square Park.",
+          "timestamp": 22038,
+          "timestampLabel": "6:07:18"
+        },
+        {
+          "text": "Book and Film Picks, Saluting Seedance, 'Let Wittgenstein Go,' and the Ultimate Answer: 42",
+          "detail": "6:28:24–6:45:00 · Recommending Person of Interest, Gödel Escher Bach, and Zen and the Art of Motorcycle Maintenance; unpacking Seedance's data craft; skewering the misuse of philosophy quotes; closing the question of fate with 42.",
+          "timestamp": 23304,
+          "timestampLabel": "6:28:24"
+        }
+      ]
+    }
+  ]
+}
