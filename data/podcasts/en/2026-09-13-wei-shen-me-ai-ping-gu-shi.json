@@ -1,0 +1,564 @@
+{
+  "title": "Why AI Evals Are the Hottest New Skill for Product Builders | Hamel Husain & Shreya Shankar",
+  "summary": "The Chief Product Officers of both OpenAI and Anthropic have said publicly that AI evaluations (Evals) are becoming the most important and fastest-growing core skill for today's product builders. In this episode, Lenny Rachitsky sits down with the power duo Hamel Husain and Shreya Shankar, whose best-selling Maven course has trained over 2,000 PMs and engineers from more than 500 companies, including OpenAI and Anthropic. They strip away all the academic mystique and engineering intimidation around \"Evals,\" reframing them as a data-science practice any product person can pick up—essentially, a high-ROI workflow of systematically examining data, quantifying failure modes, and driving product iteration for inherently unpredictable LLM applications.\n\nTo \"show, don't tell,\" Hamel opens up a real client case—the anonymized production logs (traces) and actual system prompt of Nurture Boss, an AI assistant for apartment leasing—and walks through a practical eval workflow live. Step one is manual \"open coding\" for error analysis: bring a product manager's lens and sample-read about 100 traces (until reaching \"theoretical saturation\"), recording only the first, most upstream cause of failure in each trace (e.g., failing to escalate to a human, SMS messages split into fragments that break the conversation flow, hallucinating a nonexistent virtual tour service). Step two brings in LLMs to assist with \"axial coding\"—clustering and categorizing—then uses the humblest possible tool, pivot-table counting, to pinpoint the highest-frequency or highest-risk pain points, distinguishing \"dumb errors fixable by editing the prompt\" from genuinely hard problems that need evals.\n\nOn building automated evals, the two experts offer razor-sharp rules of thumb for common industry pain points: if deterministic code can do it (e.g., validating JSON or length), never use a model; for complex subjective judgments (like when to escalate to a human), build a single, narrowly focused, strictly binary Pass/Fail LLM-as-a-Judge—and firmly reject 1–5 or 1–7 Likert scales. Crucially, never blindly trust a judge model: validate its alignment against a human-labeled set with a confusion matrix, and beware the statistical trap of \"90% overall agreement.\" They also draw on Shreya's groundbreaking paper \"Who Validates the Validators?\" and its revelation of \"criteria drift\"—humans only discover what they actually want after seeing real outputs. So Evals can't replace upfront thinking, but they can become a living PRD that runs continuously in CI and production monitoring.\n\nOn the heated X (Twitter) debates over \"Claude Code gets by on vibes without Evals\" and \"can A/B tests replace Evals,\" Shreya and Hamel cut straight to the point: coding agents can seem to run on vibes because they stand on the shoulders of massive code-benchmark evals for base models, plus a natural dogfooding loop where developers are both builders and domain experts. But most non-coding AI products (healthcare, legal, apartment-leasing customer service) can't copy this playbook at all. Ultimately, Evals aren't expensive ceremony: after an initial 3–4 day investment in lightweight tooling and 4–7 core judges built around your own pain points, they take just 30 minutes a week to maintain—and form a real product moat competitors can't copy, while letting you safely slash costs by switching to small models like GPT-5 nano/mini once quality is up to standard.",
+  "guest": "Hamel Husain (AI Evals Consultant), Shreya Shankar (UC Berkeley Researcher)",
+  "sections": [
+    {
+      "id": "summary-0",
+      "kind": "summary",
+      "title": "Overview",
+      "paragraphs": [
+        "The Chief Product Officers of both OpenAI and Anthropic have said publicly that AI evaluations (Evals) are becoming the most important and fastest-growing core skill for today's product builders. In this episode, Lenny Rachitsky sits down with the power duo Hamel Husain and Shreya Shankar, whose best-selling Maven course has trained over 2,000 PMs and engineers from more than 500 companies, including OpenAI and Anthropic. They strip away all the academic mystique and engineering intimidation around \"Evals,\" reframing them as a data-science practice any product person can pick up—essentially, a high-ROI workflow of systematically examining data, quantifying failure modes, and driving product iteration for inherently unpredictable LLM applications.",
+        "To \"show, don't tell,\" Hamel opens up a real client case—the anonymized production logs (traces) and actual system prompt of Nurture Boss, an AI assistant for apartment leasing—and walks through a practical eval workflow live. Step one is manual \"open coding\" for error analysis: bring a product manager's lens and sample-read about 100 traces (until reaching \"theoretical saturation\"), recording only the first, most upstream cause of failure in each trace (e.g., failing to escalate to a human, SMS messages split into fragments that break the conversation flow, hallucinating a nonexistent virtual tour service). Step two brings in LLMs to assist with \"axial coding\"—clustering and categorizing—then uses the humblest possible tool, pivot-table counting, to pinpoint the highest-frequency or highest-risk pain points, distinguishing \"dumb errors fixable by editing the prompt\" from genuinely hard problems that need evals.",
+        "On building automated evals, the two experts offer razor-sharp rules of thumb for common industry pain points: if deterministic code can do it (e.g., validating JSON or length), never use a model; for complex subjective judgments (like when to escalate to a human), build a single, narrowly focused, strictly binary Pass/Fail LLM-as-a-Judge—and firmly reject 1–5 or 1–7 Likert scales. Crucially, never blindly trust a judge model: validate its alignment against a human-labeled set with a confusion matrix, and beware the statistical trap of \"90% overall agreement.\" They also draw on Shreya's groundbreaking paper \"Who Validates the Validators?\" and its revelation of \"criteria drift\"—humans only discover what they actually want after seeing real outputs. So Evals can't replace upfront thinking, but they can become a living PRD that runs continuously in CI and production monitoring.",
+        "On the heated X (Twitter) debates over \"Claude Code gets by on vibes without Evals\" and \"can A/B tests replace Evals,\" Shreya and Hamel cut straight to the point: coding agents can seem to run on vibes because they stand on the shoulders of massive code-benchmark evals for base models, plus a natural dogfooding loop where developers are both builders and domain experts. But most non-coding AI products (healthcare, legal, apartment-leasing customer service) can't copy this playbook at all. Ultimately, Evals aren't expensive ceremony: after an initial 3–4 day investment in lightweight tooling and 4–7 core judges built around your own pain points, they take just 30 minutes a week to maintain—and form a real product moat competitors can't copy, while letting you safely slash costs by switching to small models like GPT-5 nano/mini once quality is up to standard."
+      ]
+    },
+    {
+      "id": "quotes-1",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "To build great AI products, you have to be really good at Evals—it's the highest-ROI activity you can invest in when building AI applications.",
+          "detail": "Opens by framing evals as a strategic capability for modern product teams. — Hamel Husain",
+          "timestamp": 0,
+          "timestampLabel": "0:00"
+        },
+        {
+          "text": "Evals are essentially data analysis for your LLM application: systematically look at real data first, build metrics where necessary, then iterate on experiments with confidence instead of blindly tweaking prompts and praying you didn't break something else.",
+          "detail": "Breaks the narrow definition of \"Evals = writing unit tests.\" — Hamel Husain",
+          "timestamp": 359,
+          "timestampLabel": "5:59"
+        },
+        {
+          "text": "The goal of evals is never to make the evals themselves perfect—it's to concretely, practically make your product better.",
+          "detail": "Stresses that evals always serve product improvement, not the vanity of a beautiful test suite. — Shreya Shankar",
+          "timestamp": 5214,
+          "timestampLabel": "1:26:54"
+        },
+        {
+          "text": "Many teams get stuck in \"committee democracy\" during open coding, but what you actually need is a \"benevolent dictator\"—pick one person whose taste you trust and who knows the business, and let them decide. Never let the process get so expensive you can't sustain it.",
+          "detail": "Proposes the \"Benevolent Dictator\" principle: use a domain expert (often the PM) to break through the labeling bottleneck fast. — Hamel Husain",
+          "timestamp": 1540,
+          "timestampLabel": "25:40"
+        },
+        {
+          "text": "When reading log traces, don't try to find every flaw in a conversation; write down only the first, most upstream error you see, then immediately move to the next one.",
+          "detail": "Shares the practical key to efficiently reading a hundred traces manually without information overload. — Hamel Husain",
+          "timestamp": 1331,
+          "timestampLabel": "22:11"
+        },
+        {
+          "text": "The most powerful analytical technique in data science is really just \"basic counting\"—it's simple enough for anyone to use, yet chronically underrated.",
+          "detail": "Shows how counting axial-coding frequencies with a pivot table instantly cuts through chaos. — Hamel Husain",
+          "timestamp": 1937,
+          "timestampLabel": "32:17"
+        },
+        {
+          "text": "Having an LLM judge score things 1 to 5 is often a way of dodging decisions—when your dashboard moves from 3.2 to 3.7, nobody on the team knows what that actually means.",
+          "detail": "Explains why you must force yourself into binary Pass/Fail criteria. — Hamel Husain",
+          "timestamp": 3153,
+          "timestampLabel": "52:33"
+        },
+        {
+          "text": "With large models, you genuinely don't know what you want until you've seen real outputs; your criteria drift and emerge as you look at the data.",
+          "detail": "Summarizes the core finding of \"criteria drift\" from her paper \"Who Validates the Validators?\" — Shreya Shankar",
+          "timestamp": 3764,
+          "timestampLabel": "1:02:44"
+        },
+        {
+          "text": "Coding assistants can iterate \"by vibes\" because programmers themselves are the domain experts and stare at generated code all day; you can't extrapolate that logic to people building products for doctors, lawyers, or customer service.",
+          "detail": "Responds to the X debate sparked by Claude Code's claim of not doing Evals. — Shreya Shankar",
+          "timestamp": 4433,
+          "timestampLabel": "1:13:53"
+        },
+        {
+          "text": "Everyone is secretly building their own production eval dashboards and never sharing them publicly—because that's precisely the real moat of their AI products.",
+          "detail": "Explains why mature companies rarely showcase their core eval systems. — Shreya Shankar",
+          "timestamp": 4099,
+          "timestampLabel": "1:08:19"
+        },
+        {
+          "text": "If someone reports \"our LLM judge agrees with humans 90% of the time,\" immediately ask for details—because when a given error occurs only 10% of the time, a lazy judge that always says \"Pass\" can easily hit 90% agreement.",
+          "detail": "Warns PMs against relying on a single agreement metric; you must inspect the confusion matrix of true and false positives. — Hamel Husain",
+          "timestamp": 3512,
+          "timestampLabel": "58:32"
+        },
+        {
+          "text": "Use AI as much as possible to organize your thinking, cluster, and build dashboards—but never let AI do the most core step: personally looking at real user data.",
+          "detail": "Draws the human-AI boundary: human-in-the-loop review of raw traces is irreplaceable. — Lenny Rachitsky / Shreya Shankar",
+          "timestamp": 5259,
+          "timestampLabel": "1:27:39"
+        },
+        {
+          "text": "If a product team just writes an imagined PRD and goes straight to A/B testing, they're usually testing their own armchair assumptions—not the failures actually happening in production data.",
+          "detail": "Refutes the strawman that \"if you have A/B tests, you don't need error analysis and Evals.\" — Shreya Shankar",
+          "timestamp": 4654,
+          "timestampLabel": "1:17:34"
+        },
+        {
+          "text": "When a client proudly told me \"the AI's recruiting emails got the names and résumés right,\" I told him directly: an email opening with \"Given your background in machine learning...\" is one I'd delete on sight.",
+          "detail": "Shows how PMs should apply critical taste to traces that are technically \"error-free\" but terrible in experience. — Hamel Husain",
+          "timestamp": 5572,
+          "timestampLabel": "1:32:52"
+        },
+        {
+          "text": "If someone pitches you a \"completely hands-off, plug-and-play method that handles all your evals,\" be very skeptical—it must violate centuries of accumulated data science.",
+          "detail": "Explains why they deliberately reuse social-science \"open/axial coding\" and classic ML \"error analysis\" terminology. — Shreya Shankar",
+          "timestamp": 2243,
+          "timestampLabel": "37:23"
+        },
+        {
+          "text": "Evals aren't about building a gorgeous but useless museum of tests—if you spot an obvious, easily fixed flaw while reading the data, just go fix the application code; don't write an Eval for it.",
+          "detail": "Calls for focusing limited effort on genuinely stubborn or high-risk failure modes. — Hamel Husain",
+          "timestamp": 5415,
+          "timestampLabel": "1:30:15"
+        }
+      ]
+    },
+    {
+      "id": "contrarian-2",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "Never start by writing test cases—the root cause of most teams' failure at Evals is skipping \"look at the data and do error analysis\" before writing tests.",
+          "detail": "Consensus: Like TDD in traditional software development, you should list expectations and write automated test cases before building. Hamel argues LLMs' randomness and huge surface area demand that you first analyze real log traces to discover actual failure modes before you know what to test.",
+          "timestamp": 610,
+          "timestampLabel": "10:10"
+        },
+        {
+          "text": "Never let an LLM do the first step of \"open coding\" to find errors—AI lacks your product taste and business context, and will politely report that \"everything looks great.\"",
+          "detail": "Consensus: In the AI era, just feed thousands of conversation logs to ChatGPT or buy an off-the-shelf AI eval tool to automatically find product flaws. Shreya's \"hallucinated virtual tour\" case shows an LLM without real business-boundary awareness can't detect product smell at all.",
+          "timestamp": 1440,
+          "timestampLabel": "24:00"
+        },
+        {
+          "text": "Don't align labeling standards via multi-person committee democracy—appoint a \"Benevolent Dictator\" with full authority to decide.",
+          "detail": "Consensus: Data labeling requires multiple people cross-annotating blind and holding consensus reviews to remove subjective bias, as in academia or big-company data teams. Hamel argues that for small and mid-size teams, chasing multi-person agreement makes costs balloon until everything stalls—just have your most business-savvy, trusted-taste person (usually the PM) lead.",
+          "timestamp": 1540,
+          "timestampLabel": "25:40"
+        },
+        {
+          "text": "Never use 1–5 or 1–7 scales to evaluate LLM outputs; every LLM-as-a-Judge must be forced into a binary Pass/Fail judgment.",
+          "detail": "Consensus: Generated content quality is a continuous spectrum, so scoring fluency and relevance on a 1–5 Likert scale is more nuanced and objective. Hamel and Shreya tear into multi-level scoring as lazy decision-avoidance—and 3.2 vs. 3.7 is uninterpretable in engineering iterations.",
+          "timestamp": 3153,
+          "timestampLabel": "52:33"
+        },
+        {
+          "text": "True \"non-technical product managers\" are better suited than software engineers to lead early-stage AI error analysis.",
+          "detail": "Consensus: Evals belong to engineering testing and MLOps, so backend engineers or ML researchers should own writing and maintaining them. Hamel argues the conversation log IS the entire user experience of an AI product; developers settle for \"no errors, format correct,\" while only PMs can keenly spot business-conversion and experience breaks.",
+          "timestamp": 1049,
+          "timestampLabel": "17:29"
+        },
+        {
+          "text": "You don't need dozens or hundreds of complex judges—typically just 4 to 7 precisely focused LLM judges are enough to support your entire core product.",
+          "detail": "Consensus: A complex AI app needs a vast automated eval matrix covering every instruction and edge case, like traditional unit-test coverage. Shreya stresses that many errors vanish the moment you glance at the data and tweak the prompt—writing expensive evals for them is pointless; resources must go only to the most stubborn, high-risk issues.",
+          "timestamp": 3911,
+          "timestampLabel": "1:05:11"
+        },
+        {
+          "text": "Generic off-the-shelf eval metrics like \"hallucination rate, cosine similarity, toxicity\" are nearly useless—real Evals must be tailor-made for your specific business failure modes.",
+          "detail": "Consensus: Just hook up generic vendor metrics (e.g., Hallucination Score, semantic similarity) to monitor AI application quality. Shreya points out MMLU or generic metrics have zero correlation with \"failed to escalate to a human\" or \"garbled SMS splitting\"; over-relying on generic metrics breeds false confidence.",
+          "timestamp": 4908,
+          "timestampLabel": "1:21:48"
+        },
+        {
+          "text": "The Claude Code team's \"we just use vibes, no Evals\" is a dangerously misleading survivor narrative—developers must not blindly imitate it.",
+          "detail": "Consensus: Even Anthropic's core engineers behind the hit Claude Code say on podcasts \"we don't do Evals, we go on intuition,\" proving top products don't need elaborate eval systems. Shreya breaks it down: they stand on countless coding-benchmark evals of base models, dogfood internally at high frequency, and quietly do error analysis anyway; generalizing this ultra-special coding scenario to all industries is a fatal mistake.",
+          "timestamp": 4309,
+          "timestampLabel": "1:11:49"
+        },
+        {
+          "text": "Don't trust \"90% agreement with human labels\"—in long-tail error scenarios that number can be a complete illusion.",
+          "detail": "Consensus: If the LLM judge matches human experts on the test set above 85–90%, it's reliable enough to ship and auto-approve. Hamel's probability breakdown: when a fault class is only 10% of traffic, even a broken judge that always says Pass achieves 90% agreement—you must scrutinize both error types in the confusion matrix.",
+          "timestamp": 3512,
+          "timestampLabel": "58:32"
+        },
+        {
+          "text": "A/B testing and Evals are not substitutes—running A/B tests blindly without error analysis and Evals just efficiently validates wrong hypotheses.",
+          "detail": "Consensus: Since you can watch final business conversion metrics (clicks, retention) via staged A/B tests after launch, there's no need to bother with Evals underneath. Shreya notes that without reviewing traces first, a team can't even tell whether conversions are being killed by garbled SMS fragmentation or abrupt hang-up escalations—so they can't formulate correct A/B hypotheses.",
+          "timestamp": 4597,
+          "timestampLabel": "1:16:37"
+        },
+        {
+          "text": "Evals can't replace the traditional one-page PRD—but the traditional static PRD is doomed in the AI era, because you don't know your criteria before seeing model outputs.",
+          "detail": "Consensus: The industry slogan \"Evals are the new PRD\" suggests eval prompts can directly replace product requirement docs. The two refine this: before launch you still need a traditional PRD to align on goals and the \"why\"; but after seeing real outputs, sharp \"criteria drift\" occurs, and the eval system in turn keeps rewriting and evolving the original PRD.",
+          "timestamp": 3668,
+          "timestampLabel": "1:01:08"
+        },
+        {
+          "text": "Stop hoping a generic commercial SaaS dashboard will solve your data-review problem—teams should spend a few hours having AI \"vibe code\" a custom labeling interface.",
+          "detail": "Consensus: Enterprises should buy standardized third-party observability platforms and use the vendor's preset UI to inspect and label logs. Hamel shows a client that built, in just hours with AI, a minimal web app (hiding long system prompts, aggregating voice/SMS threads)—removing the friction of looking at data is what matters.",
+          "timestamp": 5289,
+          "timestampLabel": "1:28:09"
+        },
+        {
+          "text": "Dogfooding is often a dangerous illusion—most teams claiming to dogfood aren't testing under real pain and edge-user distributions.",
+          "detail": "Consensus: If founders and team members use their own AI product daily, they'll spot all product problems first. Shreya notes that unless you're like engineers building a coding assistant—who fully represent the target user—internal teams building products for doctors, job seekers, or apartment managers simply cannot simulate real users' bizarre inputs and tolerance levels.",
+          "timestamp": 4554,
+          "timestampLabel": "1:15:54"
+        },
+        {
+          "text": "Big sample sizes alone aren't enough—\"read 100 logs\" is just a comforting number to remove psychological barriers; what truly decides when to stop is \"theoretical saturation.\"",
+          "detail": "Consensus: Data-sampling evals must strictly follow statistical confidence-interval formulas, requiring thousands of labels to be valid. The two admit \"100\" is just to make it less scary for newcomers; in practice, once you start, you're hooked after 20—and you stop when consecutive new samples yield no new error types (theoretical saturation).",
+          "timestamp": 1786,
+          "timestampLabel": "29:46"
+        },
+        {
+          "text": "Even for problems already identified and fixed in the prompt, writing an automated Eval isn't necessarily worth it.",
+          "detail": "Consensus: Like software regression testing, every bug fixed must be paired with an automated regression test case to prevent recurrence. Shreya and Hamel stress resources are finite: for dumb errors like missing output formats, just fix the prompt; only chronic issues that keep failing despite explicit instructions, or fatal compliance risks, deserve dedicated LLM judges.",
+          "timestamp": 3932,
+          "timestampLabel": "1:05:32"
+        },
+        {
+          "text": "OpenAI's acquisition of Statsig, or the complaints all over the internet, make one thing clear: even top labs haven't \"solved Evals\"—everyone is desperately collecting every signal they can.",
+          "detail": "Consensus: OpenAI, Anthropic, and other giants already possess airtight, perfect internal eval systems that small teams can only envy. Shreya reveals the giants also over-indulged in generic academic leaderboards (like MMLU) while neglecting product-level experience evals—even needing to assign people to crawl Reddit and Twitter complaints to reverse-diagnose their products.",
+          "timestamp": 4825,
+          "timestampLabel": "1:20:25"
+        },
+        {
+          "text": "Don't invent brand-new jargon just to look \"AI\"—sound AI-eval methodology is essentially decades-old social-science coding plus classic ML error analysis.",
+          "detail": "Consensus: LLM application development is an unprecedented new paradigm requiring entirely new terminology and evaluation frameworks. Shreya even cites Andrew Ng's eight-year-old video on traditional ML error analysis, stressing that a methodology not rooted in deep historical theory is the one worth doubting.",
+          "timestamp": 2243,
+          "timestampLabel": "37:23"
+        },
+        {
+          "text": "Evals aren't just a pre-launch quality gate—they're also the insurance prerequisite for replacing expensive SOTA models with cheaper small ones.",
+          "detail": "Consensus: Evals exist only to find errors and prevent the model from messing up before launch. Sharing her course's advanced module, Shreya notes that after polishing excellent metrics with the priciest flagship model, what lets you confidently swap parts of the pipeline to GPT-5 nano or mini for big cost savings without quality loss is precisely that validated set of eval guardrails.",
+          "timestamp": 5688,
+          "timestampLabel": "1:34:48"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "The shovel-sellers hawking \"plug in AI and it will fully automate your evals\" are selling fantasies that fundamentally cannot work.",
+          "detail": "Hamel calls this the #1 misconception of his consulting career—people crave escaping the pain of manually reviewing data so badly that it has spawned a wave of tools claiming zero human involvement; but evals without human product context are doomed to fail.",
+          "timestamp": 5070,
+          "timestampLabel": "1:24:30"
+        },
+        {
+          "text": "Judge prompts with 1-to-7 scales are practically industry misinformation—every time I see one online I have to text Hamel to vent.",
+          "detail": "Shreya complains that even tutorials by well-known experts still teach 1–7 scoring; countless newcomers run it, get a \"4.2,\" feel completely lost, and end up disillusioned with the entire Evals paradigm.",
+          "timestamp": 3182,
+          "timestampLabel": "53:02"
+        },
+        {
+          "text": "\"Applying software-engineering unit tests to AI products\" covers less than a sliver of the puzzle.",
+          "detail": "When Lenny intuitively compares Evals to code unit tests, Shreya laughs and shakes her head: unit tests only verify a handful of black-and-white hard rules, while evaluating LLMs on open-domain interactions and long-tail distribution drift goes far beyond their scope.",
+          "timestamp": 515,
+          "timestampLabel": "8:35"
+        },
+        {
+          "text": "If you don't look at your own product's raw conversation traces, you don't deserve to iterate on an AI product.",
+          "detail": "Lenny's exclamation after watching the live demo—and Hamel confirms that most teams coming to him for consulting widen their eyes at \"let's open a few real traces right now\"—they've never personally read conversations between users and their AI.",
+          "timestamp": 2666,
+          "timestampLabel": "44:26"
+        },
+        {
+          "text": "The word \"Evals\" now carries so much PTSD-laden emotional baggage; calling it \"using data science to analyze where your product breaks\" would avoid all this squabbling.",
+          "detail": "Lenny and Hamel joke that Twitter flame wars largely stem from over-mythologizing the word \"Evals\"—if you just said \"read logs, attribute causes, count frequencies,\" nobody would declare \"I'm against looking at user data.\"",
+          "timestamp": 4789,
+          "timestampLabel": "1:19:49"
+        },
+        {
+          "text": "Generic academic benchmarks (MMLU, math competition scores) are almost entirely uncorrelated with whether your commercial AI product works well.",
+          "detail": "Shreya sharply notes that big labs have long chased generic capability scores—but acing math problems can't predict whether your customer-service agent will coldly wish a user \"a pleasant day\" right when they need human help.",
+          "timestamp": 4908,
+          "timestampLabel": "1:21:48"
+        },
+        {
+          "text": "If your annotation notes just say lazy things like \"janky,\" not even AI clustering can save you.",
+          "detail": "Hamel jokes aloud that the SMS flow was \"janky,\" but then solemnly warns: when writing open-coding notes you must state what specifically happened (e.g., \"call transferred without confirming with the user\"), or nobody can decipher them later.",
+          "timestamp": 1745,
+          "timestampLabel": "29:05"
+        },
+        {
+          "text": "If an app has truly gotten its production eval flywheel spinning, it will never publish a blog post about how it's done.",
+          "detail": "Explains why \"anti-Evals\" voices seem louder than supporters: the email-assistant and vertical-agent companies that built moats through meticulous evals treat them as core trade secrets.",
+          "timestamp": 4099,
+          "timestampLabel": "1:08:19"
+        },
+        {
+          "text": "Many people who say \"we're seriously dogfooding\" haven't come close to the depth of real users' pain.",
+          "detail": "Shreya warns teams not to mistake a founder trying a few personally satisfying examples for full validation—this fake dogfooding masks the brutal experience of real users across channels and multi-turn interruptions.",
+          "timestamp": 4569,
+          "timestampLabel": "1:16:09"
+        },
+        {
+          "text": "A truly great production LLM judge only needs to focus on one extremely narrow question—that's far simpler than building the original agent.",
+          "detail": "Rebuts the classic objection \"if LLMs can't get things right themselves, how can they be judges?\": getting an agent to juggle tools, memory, and tone on complex tasks is hard, but having another model watch a single trace for one thing—\"did it miss the human escalation?\"—is extremely reliable.",
+          "timestamp": 3045,
+          "timestampLabel": "50:45"
+        },
+        {
+          "text": "Anyone who outsources all LLM development work to AI will eventually crash; one of humanity's last, most secure jobs in the AI era is \"reviewing real traces.\"",
+          "detail": "The two joke that despite rapidly advancing coding agents and automation, \"trace reviewers\" and \"benevolent dictators\" with product intuition and business context are exactly where humans remain irreplaceable.",
+          "timestamp": 1919,
+          "timestampLabel": "31:59"
+        },
+        {
+          "text": "Declaring \"I'm anti-eval\" just because predecessors burned you with bad methods (like never validating alignment) is pure overcorrection.",
+          "detail": "Shreya empathizes with the \"Anti-Eval\" sentiment on X but firmly debunks it: nearly everyone who lost trust in evals did so by blindly believing judge scores never calibrated against a confusion matrix.",
+          "timestamp": 4250,
+          "timestampLabel": "1:10:50"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "Dissecting Nurture Boss's real production logs (Part 1): Technically flawless, yet coldly losing a high-intent customer",
+          "detail": "Hamel shows the real trace and full system prompt of Nurture Boss, an apartment-leasing assistant. A prospective renter asks \"do you have a one-bedroom with a den?\" The AI properly calls the user-info and inventory tools, finds no such unit in the system, and honestly replies \"we don't currently have one—feel free to ask again anytime.\" The renter politely thanks it and the conversation ends. From a purely technical lens: zero hallucination, all tool calls correct. But through the lens of a leasing-sales PM, the customer explicitly asked to be notified when a unit opened up, and the AI let a high-intent prospect walk away—it should have escalated to a human immediately.\nLesson: A pure engineering lens or automated tool would score this trace a \"perfect pass\"—only a PM armed with business goals can spot this invisible conversion loss at a glance.",
+          "timestamp": 832,
+          "timestampLabel": "13:52"
+        },
+        {
+          "text": "Dissecting Nurture Boss's real production logs (Part 2): SMS \"fragmented bursts\" crushing the conversation flow",
+          "detail": "Scrolling through production logs, Hamel opens a second trace: a real user chatting with the apartment assistant over SMS, splitting one thought into four or five short bursts like everyday texting. The system's backend lacked debouncing and multi-message merging, so context got truncated and scrambled, and the AI inexplicably interrupted mid-conversation with nonsense. Without reading the raw traces line by line, the dev team would never have discovered this hidden channel-level defect.\nLesson: AI product failures often lie not in the model itself, but at the friction between messy real-world interaction channels (SMS, voice) and engineering architecture.",
+          "timestamp": 1206,
+          "timestampLabel": "20:06"
+        },
+        {
+          "text": "Dissecting Nurture Boss's real production logs (Part 3): The out-of-thin-air \"virtual tour\" hallucination",
+          "detail": "In a third trace, a customer asks about two-bedroom availability and whether \"virtual tours\" are offered. After checking inventory, the model replies that no two-bedrooms exist—then warmly adds \"we offer virtual tours; you can book an experience.\" Hamel points out this apartment community doesn't support virtual tours at all—but if you handed this conversation to ChatGPT for a self-audit, it would praise it as \"excellent service attitude, zero errors.\"\nLesson: Detecting business-level hallucinations depends heavily on the team's private knowledge of real service boundaries; a generic LLM auditor cannot replace insiders doing open coding.",
+          "timestamp": 1350,
+          "timestampLabel": "22:30"
+        },
+        {
+          "text": "Dissecting Nurture Boss's real production logs (Part 4): Hanging up and transferring without a word",
+          "detail": "A user who is both a renter-seeker and a current resident asks about first-floor one-bedroom prices, then casually adds \"my apartment needs a maintenance repair.\" The model hears the repair request and triggers the transfer_call tool—with no transitional phrase informing the user—coldly cutting the conversation off. In his notes, Hamel deliberately avoids vague words like \"janky\" and precisely records: \"call transferred without confirming with the user.\"\nLesson: Open-coding notes needn't follow a rigid format, but must contain sufficiently specific factual detail so downstream LLM clustering and team retrospectives don't lose context.",
+          "timestamp": 1687,
+          "timestampLabel": "28:07"
+        },
+        {
+          "text": "The \"low-tech magic moment\" of Google Sheets + pivot tables",
+          "detail": "To prove evals don't need expensive, complex toolchains, Hamel exports a hundred open-coding notes to CSV, drops them into a Claude Project to generate initial \"axial coding\" (failure modes), manually refines the vague \"capability limited\" into actionable categories like \"escalation issues, scheduling issues, fabricated promises,\" then uses a built-in Gemini formula in Google Sheets to one-click classify every note (plus a \"none of the above\" catch-all bucket), and finally clicks open a bare-bones pivot table—17 conversation-flow failures and several failed escalations laid bare.\nLesson: Breaking seemingly arcane AI evals into \"notes + clustering + pivot-table counting\" instantly dissolves non-technical PMs' fear of the work.",
+          "timestamp": 1974,
+          "timestampLabel": "32:54"
+        },
+        {
+          "text": "A client's recruiting-email case: \"Given your background in machine learning\" made me want to delete it in one second",
+          "detail": "The day before recording, Hamel sat with a client building an automated recruiting-email product to review raw traces. The client's team was proud: the AI accurately extracted candidate names, résumés, and matched roles—zero technical sending errors. But Hamel opened the first generated email, saw it begin \"Given your background in machine learning...\" and immediately asked: \"When you get this obviously templated blast email, don't you just delete it?\" The client's eyes were opened on the spot.\nLesson: The core value of PMs in error analysis is using the critical intuition of real human users to reject outputs that are \"all green on technical metrics but nauseating to receive.\"",
+          "timestamp": 5525,
+          "timestampLabel": "1:32:05"
+        },
+        {
+          "text": "Hours of \"vibe coding\" a custom data-viewing tool that hides the system prompt",
+          "detail": "In the Nurture Boss project, the generic observability platform forced them to scroll past a long, identical system prompt every time, and switching across voice, SMS, and email channels was tedious. So the team used AI coding tools like Cursor and Claude Code to hand-build a minimal internal data-viewing web app in a few hours: system prompt collapsed by default, threads grouped by channel, axial-error counts displayed live in bold red numbers—reducing trace-reviewing friction to zero.\nLesson: In the AI coding era, the marginal cost of internal data tools is near zero; removing the interface friction of \"looking at data\" is often more effective than picking the best model.",
+          "timestamp": 5289,
+          "timestampLabel": "1:28:09"
+        },
+        {
+          "text": "The \"Who Validates the Validators?\" user study: even experienced developers experience \"criteria drift\"",
+          "detail": "Back in late 2023, before Evals went mainstream, Shreya Shankar's team recruited a group of experienced LLM developers to study how they wrote prompts and evaluation criteria. Surprisingly, even veterans who had built many AI pipelines couldn't write complete eval criteria upfront—nearly everyone changed their mind after personally reading the first 10 model outputs, suddenly coming up with new criteria they'd never considered, like \"I hate how it breaks lines\" or \"it shouldn't use that tone here.\"\nLesson: Accept the dynamic cognition of \"see outputs first, then set criteria,\" and abandon the fantasy of writing perfect, frozen eval rules in one shot.",
+          "timestamp": 3783,
+          "timestampLabel": "1:03:03"
+        },
+        {
+          "text": "The \"90% agreement\" illusion and real-world alignment with a Google Sheets confusion matrix",
+          "detail": "For the stubborn \"failed human escalation\" issue found in the 100 human-labeled traces, Hamel wrote a binary judge prompt outputting True/False, then built a 2×2 confusion-matrix pivot table comparing human labels against judge outputs. He reminded the team: if only 10% of production conversations need escalation, even a lazy judge that always says False scores 90% overall agreement. Only by fixing both off-diagonal error types—\"human says wrong, judge says right\" and \"human says right, judge says wrong\"—and iterating the judge prompt until both errors are minimized does the judge become truly trustworthy.\nLesson: Never trust a single overall agreement percentage; the confusion matrix is the only magic mirror that reveals whether an LLM judge deserves your trust.",
+          "timestamp": 3496,
+          "timestampLabel": "58:16"
+        },
+        {
+          "text": "Getting 2,000 students into eval practice with a 160-page textbook and a dedicated AI teaching assistant",
+          "detail": "To make post-course learning more than passive lectures, Hamel and Shreya—beyond writing a meticulous 160-page print/digital guide—also followed Lennybot's Delphi software approach, feeding every lecture, office hours session, Discord discussion, blog post, and paper into a dedicated AI evals teaching assistant, giving every student 10 months of unlimited free access; meanwhile, in the active student Discord, practitioners from 500 companies including OpenAI and Anthropic continuously share real cost-saving and quality-boosting case studies.\nLesson: The best AI courses and product education should themselves be AI-native—a high-quality structured knowledge base plus real-time practice feedback lets new skills replicate and spread rapidly across organizations.",
+          "timestamp": 5719,
+          "timestampLabel": "1:35:19"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "The four-step loop: \"look at data → categorize → count → build evals\"",
+          "detail": "Always start by sampling and reading real logs (traces) for open coding, then use LLMs to assist axial clustering, then use pivot tables to count error frequencies and set priorities, and only then decide which stubborn problems merit automated evals.",
+          "timestamp": 1937,
+          "timestampLabel": "32:17"
+        },
+        {
+          "text": "The first-upstream-error stop rule",
+          "detail": "When manually reviewing a long conversation or complex agent trace, don't greedily hunt every flaw; the moment you spot the first (most upstream) obvious error, jot a note and move to the next trace—keep a fast flipping rhythm and flow.",
+          "timestamp": 1331,
+          "timestampLabel": "22:11"
+        },
+        {
+          "text": "Start at 100 traces; stop at theoretical saturation",
+          "detail": "Set a psychological target of \"read 100 traces\" to start; in practice you'll hit gold by trace 20 and won't want to stop; stop only when consecutive new samples yield no new failure types (theoretical saturation).",
+          "timestamp": 1786,
+          "timestampLabel": "29:46"
+        },
+        {
+          "text": "Benevolent-dictator accountability",
+          "detail": "Don't form a cross-department labeling committee and burn energy; directly appoint one person with high product taste and deep domain knowledge (usually a PM or senior domain expert) to complete the first round of open coding and baseline-setting solo.",
+          "timestamp": 1540,
+          "timestampLabel": "25:40"
+        },
+        {
+          "text": "Prefer deterministic code; never overuse model judges",
+          "detail": "Any objective check doable in Python or regex (valid JSON output, Markdown presence, length limits) must be hard-coded as a deterministic check; reserve expensive LLM-as-a-Judge only for highly semantic subjective judgments.",
+          "timestamp": 2874,
+          "timestampLabel": "47:54"
+        },
+        {
+          "text": "The binary-judge iron rule (Pass/Fail)",
+          "detail": "Each LLM-as-a-Judge must own exactly one narrow failure mode and output only True/False or Pass/Fail; 1–5 and 1–7 scales are strictly forbidden to avoid score drift and team confusion.",
+          "timestamp": 3153,
+          "timestampLabel": "52:33"
+        },
+        {
+          "text": "Confusion-matrix alignment check (Meta-Eval)",
+          "detail": "Before shipping any LLM judge, run it against a human-labeled set to produce a 2×2 confusion matrix, focus on eliminating false negatives and false positives, and iterate the prompt accordingly—never be fooled by overall agreement (e.g., 90%).",
+          "timestamp": 3576,
+          "timestampLabel": "59:36"
+        },
+        {
+          "text": "The \"None of the above\" catch-all bucket principle",
+          "detail": "When having an LLM auto-sort open-coding notes into preset axial categories, always add a \"none of the above\" class; whenever that bucket spikes, your error taxonomy is outdated or missing new failures.",
+          "timestamp": 2611,
+          "timestampLabel": "43:31"
+        },
+        {
+          "text": "The \"if you can fix it at a glance, don't write an Eval\" ROI priority rule",
+          "detail": "If reading logs reveals an obvious dumb error like a missing output format, just fix the business code or system prompt; save precious judge capacity (usually only 4–7 needed) for chronic issues that recur despite prompt fixes or for high-risk ones.",
+          "timestamp": 3918,
+          "timestampLabel": "1:05:18"
+        },
+        {
+          "text": "The \"3–4 days to start + 30 minutes a week\" cadence",
+          "detail": "Building the team's first error analysis, pivot tables, and initial judges takes roughly 3–4 concentrated days; once wired into CI regression tests and daily production sampling monitors (cron jobs), upkeep takes only 30 minutes a week to patrol new anomalies.",
+          "timestamp": 5445,
+          "timestampLabel": "1:30:45"
+        },
+        {
+          "text": "Quality first, then swap in small models to cut costs",
+          "detail": "Early on, use the strongest flagship model (e.g., GPT-5) with Evals to bring the core experience up to standard; then use the aligned LLM judges as safety guardrails to progressively replace specific subtasks with mini or nano models, verifying zero quality regression.",
+          "timestamp": 5688,
+          "timestampLabel": "1:34:48"
+        },
+        {
+          "text": "Reject vacuous annotation vocabulary",
+          "detail": "Open-coding notes must not use information-free adjectives like \"weird,\" \"terrible,\" or \"janky\"; they must precisely state things like \"the AI interrupted the conversation without asking the user and invoked the transfer tool,\" or machine classification downstream will fail.",
+          "timestamp": 1745,
+          "timestampLabel": "29:05"
+        },
+        {
+          "text": "Build a custom, low-friction data-review workbench",
+          "detail": "Use AI coding tools like Claude Code or Cursor to build a bespoke log-labeling web app for your business within hours: hide redundant system prompts by default, merge multi-channel messages in the same thread, and dissolve the team's psychological inertia around looking at data.",
+          "timestamp": 5289,
+          "timestampLabel": "1:28:09"
+        },
+        {
+          "text": "Dual deployment: CI interception + round-the-clock production sampling",
+          "detail": "Don't just put labeled failure examples into pre-release unit tests (CI) to prevent regressions—also have your binary LLM judges batch-sample real production traces daily (e.g., 1,000 per day) and chart real failure-rate trend dashboards.",
+          "timestamp": 4083,
+          "timestampLabel": "1:08:03"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "01 · Intro: Why Evals became the #1 skill for today's AI product people",
+          "detail": "00:00:00–00:05:45 · Opening highlight quotes and Lenny introduces the guests' backgrounds (Maven's top-selling course, 2,000+ students trained from OpenAI/Anthropic and beyond).",
+          "timestamp": 0,
+          "timestampLabel": "0:00"
+        },
+        {
+          "text": "02 · First principles: What exactly are Evals, and why they're more than unit tests",
+          "detail": "00:05:45–00:10:41 · Hamel and Shreya define Evals as data-science analysis for LLM applications, dispelling both \"out-of-control vibe checks\" and the \"narrow unit test\" misconception.",
+          "timestamp": 345,
+          "timestampLabel": "5:45"
+        },
+        {
+          "text": "03 · Hands-on unboxing: Inside Nurture Boss's real production logs and system prompt",
+          "detail": "00:10:41–00:17:07 · Screen-shared demo of the apartment-leasing AI assistant's full trace in Braintrust, anonymized real system prompt, tool calls, and RAG pipeline.",
+          "timestamp": 641,
+          "timestampLabel": "10:41"
+        },
+        {
+          "text": "04 · Error analysis step one: Put on the PM hat and hand-write \"open coding\"",
+          "detail": "00:17:07–00:24:00 · Dissecting three real failure cases one by one (missed human escalation, garbled fragmented SMS flow, hallucinated virtual tour), demonstrating the first-upstream-error note method.",
+          "timestamp": 1027,
+          "timestampLabel": "17:07"
+        },
+        {
+          "text": "05 · Why you can't outsource this to AI, and the \"Benevolent Dictator\" rule",
+          "detail": "00:24:00–00:29:24 · Why directly asking an LLM to find errors is doomed (no business context), and an efficient labeling mechanism led by a domain expert with no committee drag.",
+          "timestamp": 1440,
+          "timestampLabel": "24:00"
+        },
+        {
+          "text": "06 · From 100 traces to \"theoretical saturation\": When to stop looking at data",
+          "detail": "00:29:24–00:31:42 · Demonstrating the fourth cold-hangup escalation case, explaining why 100 is the recommended target and the qualitative-research concept of \"theoretical saturation.\"",
+          "timestamp": 1764,
+          "timestampLabel": "29:24"
+        },
+        {
+          "text": "07 · Step two: LLM-assisted \"axial coding\" and Google Sheets pivot-table magic",
+          "detail": "00:31:42–00:48:44 · Using Claude/ChatGPT/Google Sheets to cluster open-coding notes into actionable failure modes and count them; deciding between fixing the prompt directly vs. writing an Eval.",
+          "timestamp": 1902,
+          "timestampLabel": "31:42"
+        },
+        {
+          "text": "08 · Building binary LLM-as-a-Judge and the confusion-matrix calibration trap",
+          "detail": "00:48:44–01:00:56 · The division of labor between code checks and model judges, a takedown of 1–5 scales, and a live confusion-matrix demo exposing the 90%-agreement illusion.",
+          "timestamp": 2924,
+          "timestampLabel": "48:44"
+        },
+        {
+          "text": "09 · Are Evals a living PRD? \"Criteria drift\" and why 4–7 judges suffice",
+          "detail": "01:00:56–01:10:10 · Reading Shreya's paper \"Who Validates the Validators?\" on criteria drift, and how CI plus production monitoring builds a product moat.",
+          "timestamp": 3656,
+          "timestampLabel": "1:00:56"
+        },
+        {
+          "text": "10 · The X platform flame wars revisited: Claude Code \"going on vibes\" and the A/B testing debate",
+          "detail": "01:10:10–01:24:23 · Why coding agents can't represent non-coding apps, guarding against fake dogfooding, why A/B tests must rest on error analysis, and a take on the Statsig acquisition.",
+          "timestamp": 4210,
+          "timestampLabel": "1:10:10"
+        },
+        {
+          "text": "11 · The three most common mistakes and hand-building your own data-review interface",
+          "detail": "01:24:23–01:30:42 · Counting down mistakes like \"expecting AI to fully automate evals\" and \"never reading logs,\" and showing how a client vibe-coded a system-prompt-hiding data tool in hours with AI.",
+          "timestamp": 5063,
+          "timestampLabel": "1:24:23"
+        },
+        {
+          "text": "12 · Time cost and the awakening of taste: the \"Given your background in machine learning\" case",
+          "detail": "01:30:42–01:33:51 · The time estimate (3–4 days upfront, 30 minutes a week after) and the just-yesterday story of de-templating blast recruiting emails.",
+          "timestamp": 5442,
+          "timestampLabel": "1:30:42"
+        },
+        {
+          "text": "13 · Deep dive into the Maven course: model cost-cutting strategies, a 160-page handbook, and an AI TA",
+          "detail": "01:33:51–01:37:55 · The course's advanced content (live data-interface building, swapping GPT-5 for small models without quality loss), the 160-page curated textbook, and the dedicated evals teaching assistant.",
+          "timestamp": 5631,
+          "timestampLabel": "1:33:51"
+        },
+        {
+          "text": "14 · Rapid-fire: Book recommendations, Cursor/Claude Code experiences, and parting words",
+          "detail": "01:37:55–01:46:27 · Both guests share book picks (Pinball, Apple in China, classic ML textbooks), favorite tools, and sincere parting messages to each other and the community.",
+          "timestamp": 5875,
+          "timestampLabel": "1:37:55"
+        }
+      ]
+    }
+  ]
+}
