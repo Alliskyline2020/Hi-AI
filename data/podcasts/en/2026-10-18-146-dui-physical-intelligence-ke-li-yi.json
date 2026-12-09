@@ -1,0 +1,649 @@
+{
+  "title": "146. A 4-Hour Conversation with Physical Intelligence's Liyi Ke: Pi's Open-Source Model Research, the Robot World's Clans, Lineages, and Protagonists",
+  "summary": "In this episode, Zhang Xiaojun sits down with Liyi Ke, a researcher at Physical Intelligence (PI)—the Silicon Valley embodied AI star company valued at over $5 billion—and one of the authors of its core papers (primarily focused on reinforcement learning), for a nearly 4-hour conversation spanning technical frontiers, the genealogy of academic schools, organizational culture, and humanistic philosophy. Outside of work, Liyi Ke is a sci-fi web novelist who prefers not to reveal her pen name—an experience that gives her a unique dual perspective. Born in Wuhu, Anhui, she first encountered programming at age 8 after stumbling into the informatics olympiad class taught by a local teacher, Jiang Tao. After moving to the US, she switched majors twice—from psychology to economics to computer science—and entered AI through game theory and adversarial machine learning (studying under Professor Bo Li). She then spent 7 years pursuing her PhD at the University of Washington, deep-diving into imitation learning and reinforcement learning with her \"chopstick robot,\" and, despite having received a Cambridge University faculty offer, made a last-minute pivot to join the newly founded PI right at her thesis defense.\n\nThe middle section systematically maps out the robot field's 50-year lineage of schools and the Silicon Valley industry landscape. Liyi Ke divides the industry into the \"traditional full-stack control school\" (represented by CMU's Robotics Institute, Matt Mason, Sid Srinivasa, Boston Dynamics' Marc Raibert, and MIT Cheetah founder Sangbae Kim) and the \"data-driven machine learning school\" (represented by the mentorship line of Andrew Ng→Pieter Abbeel→Sergey Levine and Chelsea Finn, Fei-Fei Li's lineage including Ruohan Zhu and Jim Fan, Stanford's Shuran Song with Diffusion Policy, and Skild AI founders Deepak and Abhinav who left CMU). She cites Jitendra Malik's famous line, \"Robotics is far too important to be left to roboticists,\" to argue that embodied intelligence demands cross-disciplinary collaboration. Comparing industry players, she explains PI's conviction in \"non-humanoid pragmatism + a universal brain across morphologies\": prioritizing dual-arm fine manipulation and high-frequency household challenges rather than betting on bipedal humanoids first like Tesla, Figure, and 1X, while deliberately restraining early commercialization—taking Pieter Abbeel's early founding of Covariant as a cautionary tale—to avoid distraction.\n\nIn the most technically dense segment reviewing PI's research, she breaks down PI's three generations of flagship models through \"capability → generalization → performance\": `π0` (released November 2024) proved via laundry folding, box folding, and table bussing that large models could conquer previously unthinkable high-deformability tasks; `π0.5` (open-world generalization) left the lab to collect data in roughly 100 real, cluttered Airbnb homes, marking the first observation of marginal slowdown in cross-environment generalization as the number of homes increased; `π*0.6` is the RL team's first flagship work, proposing `throughput`—success within fixed time—as the core evaluation yardstick, letting deployed robots collect their own \"experience data (rollouts)\" and feed it back into the training pool, ultimately outperforming the very best human teleoperation data collectors on real tasks. She also introduces `FAST` for optimizing action representations, `Hi Robot` which uses a hierarchical high-low level policy to solve 10-minute long-horizon confusion, the internal extreme challenge competition `Olympiad`, and the `Partner` ecosystem for commercial deployments, along with in-house hardware explorations like swappable grippers.\n\nOn the debates around reinforcement learning and data, Liyi Ke breaks RL down into three essential challenges: exploration, credit assignment, and intent transmission. She points out that traditional mathematical reward functions are easily gamed by models (e.g., glitching Super Mario for max score); rather than hard-coding functions, the key is transmitting true intent to agents through verifiable tasks and human common sense. On the data front, for complex soft-body friction scenarios like laundry folding, physics simulation remains at a \"half-frontier\" stage—for now, real-robot data and self-rollout-based correction data are irreplaceable. She also vividly recreates the garage atmosphere of PI's ~70-person team: conference rooms that trigger the CO2 detector's red light when more than three or four people enter, Sergey Levine's sci-fi epigraphs and the \"SergeyGPT\" editing legend, Chelsea Finn's 4 a.m. swims and data intuition, and everyone using Claude Agents to boost individual R&D productivity 3 to 4 times.\n\nThe latter half of the conversation drifts into deep musings on human nature, culture, and the universe's endgame. She openly states that China holds a dominant advantage in motors, joints, and manufacturing supply chains that the US cannot easily catch up with short-term—Unitree's Spring Festival Gala appearance sparked lively teardown discussions inside PI, and they even considered inviting scholars like Guanya Shi (OmniH2O) to exchange ideas. She examines Silicon Valley's efficiency worship as a \"lone-wolf player\" living by a \"do nine-tenths and save one-tenth\" dynamic-programming philosophy of life, and reflects on society's invisible shaping of personal taste through Bourdieu's Distinction. On whether AI will destroy humanity or develop consciousness, she rebuts doomsday arguments via agents' current permissions, accountability, and learning efficiency, and proposes her dream research goal: \"teaching robots to assemble and self-replicate\"—even if humans live only a hundred years, we can still hope to build something that will see the universe's end on our behalf.",
+  "guest": "Liyi Ke (Researcher, Physical Intelligence)",
+  "sections": [
+    {
+      "id": "summary-0",
+      "kind": "summary",
+      "title": "Overview",
+      "paragraphs": [
+        "In this episode, Zhang Xiaojun sits down with Liyi Ke, a researcher at Physical Intelligence (PI)—the Silicon Valley embodied AI star company valued at over $5 billion—and one of the authors of its core papers (primarily focused on reinforcement learning), for a nearly 4-hour conversation spanning technical frontiers, the genealogy of academic schools, organizational culture, and humanistic philosophy. Outside of work, Liyi Ke is a sci-fi web novelist who prefers not to reveal her pen name—an experience that gives her a unique dual perspective. Born in Wuhu, Anhui, she first encountered programming at age 8 after stumbling into the informatics olympiad class taught by a local teacher, Jiang Tao. After moving to the US, she switched majors twice—from psychology to economics to computer science—and entered AI through game theory and adversarial machine learning (studying under Professor Bo Li). She then spent 7 years pursuing her PhD at the University of Washington, deep-diving into imitation learning and reinforcement learning with her \"chopstick robot,\" and, despite having received a Cambridge University faculty offer, made a last-minute pivot to join the newly founded PI right at her thesis defense.",
+        "The middle section systematically maps out the robot field's 50-year lineage of schools and the Silicon Valley industry landscape. Liyi Ke divides the industry into the \"traditional full-stack control school\" (represented by CMU's Robotics Institute, Matt Mason, Sid Srinivasa, Boston Dynamics' Marc Raibert, and MIT Cheetah founder Sangbae Kim) and the \"data-driven machine learning school\" (represented by the mentorship line of Andrew Ng→Pieter Abbeel→Sergey Levine and Chelsea Finn, Fei-Fei Li's lineage including Ruohan Zhu and Jim Fan, Stanford's Shuran Song with Diffusion Policy, and Skild AI founders Deepak and Abhinav who left CMU). She cites Jitendra Malik's famous line, \"Robotics is far too important to be left to roboticists,\" to argue that embodied intelligence demands cross-disciplinary collaboration. Comparing industry players, she explains PI's conviction in \"non-humanoid pragmatism + a universal brain across morphologies\": prioritizing dual-arm fine manipulation and high-frequency household challenges rather than betting on bipedal humanoids first like Tesla, Figure, and 1X, while deliberately restraining early commercialization—taking Pieter Abbeel's early founding of Covariant as a cautionary tale—to avoid distraction.",
+        "In the most technically dense segment reviewing PI's research, she breaks down PI's three generations of flagship models through \"capability → generalization → performance\": `π0` (released November 2024) proved via laundry folding, box folding, and table bussing that large models could conquer previously unthinkable high-deformability tasks; `π0.5` (open-world generalization) left the lab to collect data in roughly 100 real, cluttered Airbnb homes, marking the first observation of marginal slowdown in cross-environment generalization as the number of homes increased; `π*0.6` is the RL team's first flagship work, proposing `throughput`—success within fixed time—as the core evaluation yardstick, letting deployed robots collect their own \"experience data (rollouts)\" and feed it back into the training pool, ultimately outperforming the very best human teleoperation data collectors on real tasks. She also introduces `FAST` for optimizing action representations, `Hi Robot` which uses a hierarchical high-low level policy to solve 10-minute long-horizon confusion, the internal extreme challenge competition `Olympiad`, and the `Partner` ecosystem for commercial deployments, along with in-house hardware explorations like swappable grippers.",
+        "On the debates around reinforcement learning and data, Liyi Ke breaks RL down into three essential challenges: exploration, credit assignment, and intent transmission. She points out that traditional mathematical reward functions are easily gamed by models (e.g., glitching Super Mario for max score); rather than hard-coding functions, the key is transmitting true intent to agents through verifiable tasks and human common sense. On the data front, for complex soft-body friction scenarios like laundry folding, physics simulation remains at a \"half-frontier\" stage—for now, real-robot data and self-rollout-based correction data are irreplaceable. She also vividly recreates the garage atmosphere of PI's ~70-person team: conference rooms that trigger the CO2 detector's red light when more than three or four people enter, Sergey Levine's sci-fi epigraphs and the \"SergeyGPT\" editing legend, Chelsea Finn's 4 a.m. swims and data intuition, and everyone using Claude Agents to boost individual R&D productivity 3 to 4 times.",
+        "The latter half of the conversation drifts into deep musings on human nature, culture, and the universe's endgame. She openly states that China holds a dominant advantage in motors, joints, and manufacturing supply chains that the US cannot easily catch up with short-term—Unitree's Spring Festival Gala appearance sparked lively teardown discussions inside PI, and they even considered inviting scholars like Guanya Shi (OmniH2O) to exchange ideas. She examines Silicon Valley's efficiency worship as a \"lone-wolf player\" living by a \"do nine-tenths and save one-tenth\" dynamic-programming philosophy of life, and reflects on society's invisible shaping of personal taste through Bourdieu's Distinction. On whether AI will destroy humanity or develop consciousness, she rebuts doomsday arguments via agents' current permissions, accountability, and learning efficiency, and proposes her dream research goal: \"teaching robots to assemble and self-replicate\"—even if humans live only a hundred years, we can still hope to build something that will see the universe's end on our behalf."
+      ]
+    },
+    {
+      "id": "contrarian-1",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "Physical Intelligence (PI) aims to build a \"universal brain for robots,\" yet deliberately refuses to start with humanoid robots—the essence of a universal brain is not being bound to the most human-like body, but one brain that can drive wildly different hardware morphologies: dual arms, mobile bases, quadrupeds, and more.",
+          "detail": "Consensus: Everything in the real world—tools and environments alike—is designed for human proportions, so building a universal embodied brain must start with a bipedal humanoid as the sole ultimate carrier.",
+          "timestamp": 6282,
+          "timestampLabel": "1:44:42"
+        },
+        {
+          "text": "Compared to relying entirely on expensive, perfect demonstrations collected by human teleoperators, the \"rollout\" experience data and correction data robots generate during real deployment are not only far cheaper, but can push model performance beyond the limits of human teleoperation (`π*0.6` empirically proves this).",
+          "detail": "Consensus: A robot's capability ceiling is determined by the quality of demonstration data collected via human teleoperation; the only right way to scale is hiring more teleoperators and piling up millions of hours of demonstrations.",
+          "timestamp": 7210,
+          "timestampLabel": "2:00:10"
+        },
+        {
+          "text": "The hardest core challenge of reinforcement learning on robots is not \"how to craft the reward function formula,\" but how to bridge the gap between language and physical action to accurately transmit human implicit intent and common sense to the agent; against Super Mario-style reward function exploits, verifiable tasks are far more effective than hard-coded scalar scoring.",
+          "detail": "Consensus: RL engineering is all about carefully designing weighted reward functions (reward shaping); as long as the metric function is detailed enough, the model will obediently learn the target behavior.",
+          "timestamp": 10316,
+          "timestampLabel": "2:51:56"
+        },
+        {
+          "text": "At the current point in time (2026), relying purely on physics simulation to solve high-deformability, high-friction tasks like laundry folding is a still-unsolved \"half-frontier problem\"; blindly hyping \"ten thousand simulation data\" without examining physical plausibility will most likely yield entirely worthless garbage data.",
+          "detail": "Consensus: Simulation compute is cheap and infinitely parallelizable, so just synthesizing massive data in physics engines and doing Sim-to-Real transfer can solve every manipulation task.",
+          "timestamp": 7489,
+          "timestampLabel": "2:04:49"
+        },
+        {
+          "text": "The robot field still cannot run a clear \"Leaderboard\" the way large language models do—not because algorithm teams hate competing, but because the physical world's initial lighting, table height, placement angles, and hardware perturbations are endless, making it fundamentally impossible to unify evaluation benchmarks across teams.",
+          "detail": "Consensus: Just as NLP uses MMLU and SWE-bench, embodied intelligence will soon be able to objectively rank industry leaders with a few standardized public leaderboards.",
+          "timestamp": 6540,
+          "timestampLabel": "1:49:00"
+        },
+        {
+          "text": "PI deliberately restrains itself from rushing toward commercialization at this stage, even citing founder Pieter Abbeel's early experience with Covariant—going deep into warehouse logistics and \"distracting\" from general-purpose large model R&D—as a cautionary tale; premature commercialization can actually kill breakthroughs in universal generalization.",
+          "detail": "Consensus: AI startups must plunge into vertical industrial or warehouse scenarios early, signing contracts and charging fees, so a real commercial flywheel can feed back into technology; avoiding commercialization entirely is just burning money detached from reality.",
+          "timestamp": 11837,
+          "timestampLabel": "3:17:17"
+        },
+        {
+          "text": "If forced to choose between \"using a complex humanoid for simple locomotion\" and \"using simple dual arms to conquer extremely difficult manipulation first,\" mastering the hardest manipulation tasks on simple morphologies makes future transfer to complex humanoids far easier than the reverse.",
+          "detail": "Consensus: You must first build out the most complex, highest-DOF humanoid hardware platform; otherwise policies trained on simple dual arms can never be upgraded later.",
+          "timestamp": 6352,
+          "timestampLabel": "1:45:52"
+        },
+        {
+          "text": "The robot field's trajectory resembles large language models more than autonomous driving: driving has near-zero fault tolerance, its low-level controllers were mature long ago, and the challenge lies in extreme safety decisions; household and industrial manipulation robots have much higher fault tolerance but are stuck on multi-joint physical interaction and hand-eye decision-making itself.",
+          "detail": "Consensus: Autonomous driving is just a robot on four wheels, so general-purpose embodied robots will fully replicate driving's technical路线, simulator dependence, and commercial safety barriers.",
+          "timestamp": 11309,
+          "timestampLabel": "3:08:29"
+        },
+        {
+          "text": "\"Embodied general-purpose zero-shot capability\" and \"single-scenario peak performance (RL polish)\" are by no means a zero-sum pair of paths—they reinforce each other: pushing a single scenario to beyond-human peak performance itself significantly raises the global ceiling of the general foundation model.",
+          "detail": "Consensus: Teams building general Foundation Models and teams optimizing single commercial tasks pursue completely opposite goals—the former prizes breadth, the latter overfits.",
+          "timestamp": 10885,
+          "timestampLabel": "3:01:25"
+        },
+        {
+          "text": "Open-world generalization doesn't necessarily require humans collecting data from hundreds of millions of homes across the planet—`π0.5`'s data from roughly 100 real, cluttered Airbnb homes already shows an inflection point of decelerating performance gains; once you cross some distribution coverage threshold, generalization capability can take off.",
+          "detail": "Consensus: Real home environments have endless long tails; without massive data covering thousands of real homes, robots will fail immediately outside the lab.",
+          "timestamp": 7097,
+          "timestampLabel": "1:58:17"
+        },
+        {
+          "text": "Consumer household robots don't necessarily need \"perfect zero-mistake\" reliability before shipping; as long as the body is light, doesn't hurt people, and won't smash expensive floors when it falls, home scenarios actually offer higher fault tolerance than industrial lines—and may even enter homes earlier as \"co-exploration\" companions.",
+          "detail": "Consensus: The home is an unstructured high-risk environment; household robots must wait until reliability exceeds 99.99% before they can possibly be allowed into ordinary people's living rooms.",
+          "timestamp": 11682,
+          "timestampLabel": "3:14:42"
+        },
+        {
+          "text": "The \"language (L)\" in VLA (Vision-Language-Action models) is far from a dispensable command shell; heavy use of Claude Agents proves language itself carries strong logical planning and reasoning capability, and future robots too must ingest massive context like LLMs to plan long-horizon actions.",
+          "detail": "Consensus: Physical-world manipulation relies mainly on vision and muscle feedback; natural language is too vague and coarse, so the language module in a VLA is just simple trigger words for humans to issue commands.",
+          "timestamp": 10572,
+          "timestampLabel": "2:56:12"
+        },
+        {
+          "text": "Traditional robotics has long championed the \"quadruped robot dog\" over dexterous manipulator arms not because dogs are more commercially valuable, but because quadrupedal running mostly involves transient collision contacts, far less dependent on precise friction and physical modeling than an arm grasping compliant objects.",
+          "detail": "Consensus: Robo dogs went viral and commercialized first because the quadruped form is technically harder than robot arms and sits at the top of academia's contempt chain.",
+          "timestamp": 4297,
+          "timestampLabel": "1:11:37"
+        },
+        {
+          "text": "\"Black-box machine learning\" is actually more mission-driven on robots than traditional elegant analytical dynamics: traditional control requires experts to derive every physical formula, whereas the core mission of machine learning is precisely to remove experts from the loop so ordinary people can easily drive machines.",
+          "detail": "Consensus: Using black-box end-to-end neural networks to control hardware without understanding physical mechanics models is an unprincipled shortcut lacking stability guarantees.",
+          "timestamp": 3006,
+          "timestampLabel": "50:06"
+        },
+        {
+          "text": "Against the industry's current obsession with a \"humanoid unified aesthetic\" of hardware form, the truly mature general-purpose robots of the future may well be \"dynamically reconfigurable wild-style\"—four hands, multiple wheels, even swapping grippers and limbs on demand like LEGO and tools.",
+          "detail": "Consensus: The human body structure, refined over eons of evolution, is proven to be the optimal universal form; all future general-purpose robots will converge to a human-like two-arms-two-legs standard.",
+          "timestamp": 6209,
+          "timestampLabel": "1:43:29"
+        },
+        {
+          "text": "The US robot industry's catch-up with China's hardware and supply chain advantages can't be closed by spending money in a year or two—manufacturing hollowing-out plus long-term absence of relevant university majors and career paths has created a deep structural talent gap.",
+          "detail": "Consensus: As long as Silicon Valley capital keeps pouring billions into robotics, the US can quickly rebuild a robot hardware R&D iteration chain as efficient as Shenzhen's.",
+          "timestamp": 12236,
+          "timestampLabel": "3:23:56"
+        },
+        {
+          "text": "Viewed through the lens of 2026's real technical snapshot, the AI-will-destroy-humanity thesis doesn't yet hold logically: current agents are extremely limited in permission boundaries, accountability mechanisms (e.g., medical consultations still require human doctors as backstop), and real-world physical learning speed—they're still struggling to learn block manipulation a 3-year-old has mastered.",
+          "detail": "Consensus: As large models and embodied intelligence iterate exponentially, AI awakening to autonomous consciousness and entering a survival confrontation with humans is an imminent, inevitable fate.",
+          "timestamp": 836,
+          "timestampLabel": "13:56"
+        },
+        {
+          "text": "AI coding agents like Claude Code are quietly weakening the strong person-to-person communication dependencies inside R&D teams—when facing cross-module interface questions, researchers now prefer asking Claude Code first rather than directly chatting with the module owner.",
+          "detail": "Consensus: The smarter the coding tools, the more time engineers save on writing code and the more energy they'll spend on face-to-face team communication and brainstorming.",
+          "timestamp": 430,
+          "timestampLabel": "7:10"
+        },
+        {
+          "text": "Viewed from an algorithms perspective, Silicon Valley's \"full-throttle hyper-competition\" doesn't necessarily reach the global optimum—a \"greedy algorithm\" chasing local optimality at every step may miss it; life is more like \"dynamic programming\": doing nine-tenths and saving one-tenth on everything, allowing mid-course pivots, is what can connect into an unexpectedly globally optimal trajectory.",
+          "detail": "Consensus: Only by maxing out the same track from high school competitions, to a PhD at an elite school, to front-line entrepreneurship can you win Silicon Valley's elite competition.",
+          "timestamp": 13236,
+          "timestampLabel": "3:40:36"
+        },
+        {
+          "text": "Spending 7 or even 9 years on a PhD is by no means a mark of failure or inefficiency; as long as you're immersed in real problems, unshackled from the clock anxiety of \"graduating in X years,\" the seemingly winding cross-field trial-and-error and long free exploration can cultivate the purest research taste.",
+          "detail": "Consensus: A PhD is extremely poor time-value; the smartest students should lock onto a hot topic on day one and aim to graduate quickly within three or four years.",
+          "timestamp": 9804,
+          "timestampLabel": "2:43:24"
+        }
+      ]
+    },
+    {
+      "id": "quotes-2",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "One of our great missions in machine learning is to make the expert disappear from the loop—to let the machine learn on its own, so that even ordinary people without prior knowledge can drive it.",
+          "detail": "Recalling debates with her traditional-control-school mentor over \"whether black-box optimization is elegant,\" Liyi Ke pinpoints the core values of the data-driven route. — Liyi Ke",
+          "timestamp": 3006,
+          "timestampLabel": "50:06"
+        },
+        {
+          "text": "Robotics is far too important to be left to roboticists.",
+          "detail": "Quoting the famous line from UC Berkeley computer vision giant Jitendra Malik to explain that the confluence of large language models, vision, and hardware supply chains is the key to breakthrough. — Liyi Ke",
+          "timestamp": 5005,
+          "timestampLabel": "1:23:25"
+        },
+        {
+          "text": "If you're a serious machine learning researcher who truly wants to get things done, you'll eventually have to build your own hardware.",
+          "detail": "Using an industry insider's joke to reveal that off-the-shelf general-purpose hardware remains far from \"ready to use\"; PI even developed its own swappable grippers in `π*0.6`. — Liyi Ke",
+          "timestamp": 5678,
+          "timestampLabel": "1:34:38"
+        },
+        {
+          "text": "It's like when people bought cars with wheels—wheels never existed in nature, but as long as they were useful enough, humans built highways for them all over the world.",
+          "detail": "From her \"wild-school\" perspective, rebutting humanoid-only dogma and arguing that mature robots' forms can completely transcend the limits of biological evolution. — Liyi Ke",
+          "timestamp": 6209,
+          "timestampLabel": "1:43:29"
+        },
+        {
+          "text": "If you can completely solve \"pick and place\"—just that one thing—you can eliminate almost all of the housework in human life.",
+          "detail": "Explaining why PI early on preferred to forgo bipedal walking and go all-in on dual-arm fine manipulation and tabletop object handling. — Liyi Ke",
+          "timestamp": 5280,
+          "timestampLabel": "1:28:00"
+        },
+        {
+          "text": "Humans spend five years doing PhDs teaching robots to put a red block on a blue block, and in the end they might still lose to a 3-year-old—because human learning speed is terrifying.",
+          "detail": "Self-deprecating about PhD students' gatherings three or four years ago complaining about industry progress, to show how far we remain from sci-fi anxieties about \"AI awakening to destroy humanity.\" — Liyi Ke",
+          "timestamp": 957,
+          "timestampLabel": "15:57"
+        },
+        {
+          "text": "Doing research is like firing shots forward nonstop, seeing where the bullets land and then adjusting; but blindly spraying everywhere won't hit the bullseye—it still fundamentally depends on human research intuition and judgment.",
+          "detail": "After discussing how Claude Agents tripled or quadrupled R&D productivity, calmly drawing the boundary between AI tools and human research taste. — Liyi Ke",
+          "timestamp": 9089,
+          "timestampLabel": "2:31:29"
+        },
+        {
+          "text": "Before ChatGPT existed, Berkeley grad students were already using \"SergeyGPT\"—you'd toss Sergey Levine your lousy paper draft and he'd throw back a super-refined version, fast and excellent.",
+          "detail": "Vividly portraying PI co-founder Sergey Levine's exceptional academic storytelling and paper-polishing speed. — Liyi Ke",
+          "timestamp": 3688,
+          "timestampLabel": "1:01:28"
+        },
+        {
+          "text": "From `π0` to `π0.5` to `π*0.6`, our three generations of flagship work really only answered three keywords: capability, generalization, performance.",
+          "detail": "Summarizing, with three precise anchors, the core arc of how Physical Intelligence advanced embodied large models over its first two-plus years. — Liyi Ke",
+          "timestamp": 6904,
+          "timestampLabel": "1:55:04"
+        },
+        {
+          "text": "Merely saying \"we collected a hundred thousand data points\" is meaningless—if you don't check physical plausibility and task relevance, ten thousand of them could all be garbage.",
+          "detail": "Answering the \"real-robot data vs simulation data\" route debate, stressing that data must be pragmatically tested for whether it actually makes the model stronger. — Liyi Ke",
+          "timestamp": 7529,
+          "timestampLabel": "2:05:29"
+        },
+        {
+          "text": "If a model can do every task a little, but does each one half-baked, what use is it in the end?",
+          "detail": "Directly hitting the pain point of general-purpose robots moving from \"moving demos\" to real deployment, leading into `π*0.6`'s obsession with throughput and peak performance. — Liyi Ke",
+          "timestamp": 7154,
+          "timestampLabel": "1:59:14"
+        },
+        {
+          "text": "In the real world, only whoever can take responsibility can build genuine trust—and today's large models and agents can take on negligible responsibility.",
+          "detail": "Using her own experience of climbing injuries, where AI consultation still couldn't replace confirming with a human doctor, to unpack the bottom line of human-machine trust. — Liyi Ke",
+          "timestamp": 922,
+          "timestampLabel": "15:22"
+        },
+        {
+          "text": "Laziness may be the most essential pursuit of human civilization—boosting productivity and wanting to be lazy are fundamentally two sides of the same coin.",
+          "detail": "A wry reflection on her journey from choosing machine learning because traditional modeling was too tedious, to now running three or four Agents to work for her. — Liyi Ke",
+          "timestamp": 12590,
+          "timestampLabel": "3:29:50"
+        },
+        {
+          "text": "If one day robots can truly assemble and manufacture themselves, they'd be like an independent species with reproduction and continuity; perhaps humans, despite a mere hundred-year lifespan, could create something that sees the universe's end on our behalf.",
+          "detail": "Revealing her ultimate research dream since her job-search days: robot self-replication and the romance of continuity across time scales. — Liyi Ke",
+          "timestamp": 12365,
+          "timestampLabel": "3:26:05"
+        },
+        {
+          "text": "I love the contrast between greedy algorithms and dynamic programming: greedy takes the current local optimum at every step, but dynamic programming tells you that grinding to the max at every step may never reach the global optimum.",
+          "detail": "Using classic algorithms learned from informatics competitions as a metaphor for her life philosophy—from giving up gaokao remedial classes, to switching majors twice, to turning down a Cambridge professorship. — Liyi Ke",
+          "timestamp": 13265,
+          "timestampLabel": "3:41:05"
+        },
+        {
+          "text": "Our lives may have no grand predetermined meaning, but I'm grateful I get to do what I most want to do every day; many points that seemed unrelated as I passed them turn out, looking back, to form a single line.",
+          "detail": "Answering Zhang Xiaojun's questions on nihilism and intrinsic motivation, echoing Steve Jobs's \"Connecting the dots\" experience. — Liyi Ke",
+          "timestamp": 13022,
+          "timestampLabel": "3:37:02"
+        },
+        {
+          "text": "In that era when you could get things running through black-box optimization without asking why, we pragmatists who believed \"any cat that catches mice is a good cat\" finally got our golden age.",
+          "detail": "Reflecting on the 2016–2017 historical watershed when NLP and robotics both shifted from expert hand-crafted rules to end-to-end data-driven approaches. — Liyi Ke",
+          "timestamp": 3034,
+          "timestampLabel": "50:34"
+        },
+        {
+          "text": "If we really do live inside a giant simulator, as long as the simulator is everything you perceive, then whether it's a simulation may make no difference at all.",
+          "detail": "A philosophical close when asked about the \"Language is the World\" studio name, ending the near-four-hour conversation with the brain-in-a-vat and idealism. — Liyi Ke",
+          "timestamp": 13588,
+          "timestampLabel": "3:46:28"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "If they were building humanoid robots, I never would have joined Physical Intelligence.",
+          "detail": "Liyi Ke says the first thing she confirmed before joining PI in 2024 was whether they'd build humanoids; because once you bet on bipedal humanoids, research focus slides toward gait and hardware balance—while she wanted to grind on genuinely useful manipulation tasks.",
+          "timestamp": 9160,
+          "timestampLabel": "2:32:40"
+        },
+        {
+          "text": "Fully conquering \"pick and place\" would eliminate 90% of household chores.",
+          "detail": "Extending her old provocative claim to her mentor that \"one pair of chopsticks solves 90% of problems\": the physics of tabletop and home tasks concentrates heavily on fine grasping and placement—far more important than growing two legs.",
+          "timestamp": 5280,
+          "timestampLabel": "1:28:00"
+        },
+        {
+          "text": "Today the \"full stack\" in Western robotics is almost software only—for hardware, the US no longer knows how to catch up with China.",
+          "detail": "Having witnessed China's powerful motors, joints, and manufacturing supply chains, she admits it's hard to imagine a robot without Chinese parts; the US lacks the corresponding manufacturing industry and education pipeline, and can't close the gap by throwing money in the short term.",
+          "timestamp": 11795,
+          "timestampLabel": "3:16:35"
+        },
+        {
+          "text": "Rather than painstakingly learning to write \"elegant reward functions,\" learn to transmit common sense through verifiable tasks first.",
+          "detail": "Against the classic Super Mario glitch-for-max-score failure, she asserts that hand-written scalar reward functions are extremely fragile in complex real-world tasks; the real path out is verifiable feedback and common-sense alignment.",
+          "timestamp": 10316,
+          "timestampLabel": "2:51:56"
+        },
+        {
+          "text": "A general model that can only do everything a little has almost zero commercial value.",
+          "detail": "Pouring cold water on today's many \"generalizable but half-baked\" demos: even if a home or commercial task generalizes across a hundred objects, if throughput and success rate can't beat a skilled human, it hasn't crossed the practical threshold.",
+          "timestamp": 7154,
+          "timestampLabel": "1:59:14"
+        },
+        {
+          "text": "Silicon Valley folks would rather chat with Claude Code than align interfaces with the colleague next door.",
+          "detail": "As a heavy user driving three or four Agents daily, she observes that high-productivity agents are directly replacing some cross-module human collaboration, and working relationships between people are becoming looser than ever.",
+          "timestamp": 430,
+          "timestampLabel": "7:10"
+        },
+        {
+          "text": "Finish a PhD at an elite school to research \"placing blocks a 3-year-old can do,\" and often do worse than the kid.",
+          "detail": "Using a robotics in-joke to puncture excessive fear of AGI and embodied-threat narratives—since even basic physical dexterity hasn't surpassed toddlers, worrying about robots turning on humanity is premature.",
+          "timestamp": 957,
+          "timestampLabel": "15:57"
+        },
+        {
+          "text": "On deformable objects like laundry folding, the physics-simulation school is currently likely just hallucinating.",
+          "detail": "Cloth wrinkles, friction, and damping properties are extremely hard to reproduce precisely in simulators; grinding on pure simulation for laundry folding at this stage is an uncertain \"half-frontier,\" far less honest than real-robot data and self-collected rollouts.",
+          "timestamp": 7500,
+          "timestampLabel": "2:05:00"
+        },
+        {
+          "text": "Laziness is the true first principle of civilizational progress and machines replacing labor.",
+          "detail": "From refusing to hand-derive complex physics formulas and switching to \"black-box optimization,\" to dreaming of living alone in the wilderness with a robot team renovating a castle, she attributes productivity gains to humanity's innate \"desire to do less work.\"",
+          "timestamp": 12590,
+          "timestampLabel": "3:29:50"
+        },
+        {
+          "text": "In Silicon Valley, a lone-wolf researcher plus three or four AI Agents can match a whole small team of the past.",
+          "detail": "Based on her own 3–4x productivity leap after copying Claude Agent workflows at PI's reading group, she believes personal compute leverage is pulling small teams back into geek-workshop mode.",
+          "timestamp": 9065,
+          "timestampLabel": "2:31:05"
+        },
+        {
+          "text": "Watching Tesla Optimus walk, what scares me most isn't it waking up—it's it falling and smashing my floor.",
+          "detail": "Facing the safety paradox of heavy bipedal humanoid robots entering homes: if hardware self-weight is too large and stability unproven, tripping in cluttered home environments or toppling onto humans carries daunting repair costs and safety risks.",
+          "timestamp": 11682,
+          "timestampLabel": "3:14:42"
+        },
+        {
+          "text": "If humanity outsources all execution to robots, we may eventually not even need excuses for why we live.",
+          "detail": "Openly admitting her nihilist undertone: living doesn't require a grand utilitarian purpose; once survival labor is stripped away, humanity's truly eternal themes remain \"love, death, games, and literary creation.\"",
+          "timestamp": 12490,
+          "timestampLabel": "3:28:10"
+        },
+        {
+          "text": "Better to do nine-tenths on everything and save one-tenth to pivot, than use a greedy algorithm to grind yourself to death on one narrow track.",
+          "detail": "Rebutting the \"single-track maximalism\" of Silicon Valley and East Asia's hyper-competitive environments: skipping gaokao remedial classes, switching majors twice in college, a 7-year PhD, and a last-minute rejection of Cambridge all forged her unique research path.",
+          "timestamp": 13285,
+          "timestampLabel": "3:41:25"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "The Wuhu teacher's fateful stumble: how a small-town girl entered an informatics olympiad class at age 8",
+          "detail": "Liyi Ke grew up in Wuhu, Anhui, whose educational resources lagged far behind Beijing and Shanghai (back then only 3 or 4 out of 10,000 Anhui examinees got into Tsinghua or Peking University). Her path to CS was entirely due to an outstanding local computer teacher named Jiang Tao—he had lost both hands in an accident during his studies, and after employment setbacks returned to his hometown to systematically run a proper informatics olympiad interest class. Liyi Ke enrolled at age 8 out of a playful desire to \"legitimately play computer games and draw with Logo,\" read the only paper programming textbook of her life (Middle Schoolers Learn C), fully internalized recursion through the story of \"wishing the genie for three more wishes,\" and—though she never even met Mr. Jiang—her life trajectory was rewritten.\nLesson: A single idealistic, systematic figure in grassroots education can erase vast regional resource gaps; for children, igniting curiosity through games and stories beats utilitarian drill far more.",
+          "timestamp": 1070,
+          "timestampLabel": "17:50"
+        },
+        {
+          "text": "Failing physics and chemistry in high school and refusing remedial work; abandoning gaokao for the love of Gu Long and Rainblood, and going abroad",
+          "detail": "At a brutally competitive competition-focused high school, Liyi Ke loved math and physics but couldn't muster interest in memorization-heavy biology and chemistry, refusing teachers' and parents' advice to \"fix weak subjects to reach Tsinghua/PKU\"—because \"I can't do things I don't believe in.\" Meanwhile, this girl who describes herself as having gone \"from crying over her buzz-cut mockery in elementary school to becoming the neighborhood's chief fighter\" became obsessed with the indie wuxia game Rainblood, struck by its intense, pure Gu Long-style aesthetics—and discovered its creator Soulframe (Liang Qiwei) was a Tsinghua graduate who went on to Yale. Seeing the competition route to a nearby USTC guarantee as \"too close to home,\" she decided in her second year to abandon China's gaokao, switched to studying abroad, cut her hair back to a buzz cut, and backpacked solo through Southeast Asia to study Indian religious architecture.\nLesson: True intrinsic drive comes from passion, not obedient patching of weak subjects; a vivid role model and the urge to explore a wider world often open new doors better than meticulous planning.",
+          "timestamp": 1647,
+          "timestampLabel": "27:27"
+        },
+        {
+          "text": "Using a high-school \"sold small software\" résumé to open lab doors in her second month of freshman year; publishing a first-author top-conference paper via game theory",
+          "detail": "Just two months into freshman year at a top US school, the campus's heavy career anxiety pushed Liyi Ke to blast out résumés online. With zero research credentials, she wrote up her high-school experience building small software with competition classmates for pocket money—and won over Bo Li, the senior schoolmate who later became a University of Chicago professor. Because she was studying economics and loved game theory, and Bo Li's research happened to be Adversarial Machine Learning, they clicked instantly—cutting into research with the intuition of \"counterfeiters vs. counterfeit-detecting police in an adversarial game,\" landing a first-author paper by sophomore/junior year and paving the way for PhD applications.\nLesson: Cross-disciplinary perspective and early hands-on track record of \"having actually built something\" opens top mentors' doors far better than a perfect transcript.",
+          "timestamp": 2481,
+          "timestampLabel": "41:21"
+        },
+        {
+          "text": "A bet with her traditional-school Indian mentor: building a \"chopstick robot\" from warehouse scrap, grinding on glass marbles",
+          "detail": "When she started her PhD at the University of Washington in 2017, her mentor was Sid Srinivasa, an Indian scholar from CMU's traditional full-stack school who had built bartender robots. While the whole lab used classical vision plus motion planning for wheelchair feeding robots, the data-driven Liyi Ke declared to her mentor: \"One pair of chopsticks can solve 90% of grasping problems.\" The mentor simply told her to hand-build one from scratch as proof, joking \"make it catch flies like in the movies and you can graduate.\" She scavenged discarded parts from the warehouse, spent 3 months getting it to move and 6 months finalizing the structure; knowing the DIY hardware had backlash error, she still used imitation learning in 2018–2019 to grasp tabletop balls, then—finding human teleoperation too slow and tiring—switched to reinforcement learning and trained the feat of precisely catching a swinging glass marble in mid-air, ultimately swinging the entire lab toward machine learning.\nLesson: When a new paradigm is marginalized and doubted, don't talk elegance in a simulator—pick a physically notoriously hard concrete task, accomplish it even with crude hardware, and that's the strongest persuasion.",
+          "timestamp": 4412,
+          "timestampLabel": "1:13:32"
+        },
+        {
+          "text": "Announcing a Cambridge professorship at her thesis defense—then quitting after a \"chat she didn't know was an interview\" to join PI",
+          "detail": "Nearing the end of her 7-year PhD, Liyi Ke—who longed for humanities-rich environments and dreaded writing grant applications (until ChatGPT gave her courage)—had secured a Cambridge faculty offer; even at her defense her mentor publicly announced \"she's becoming a professor.\" But Abhishek (Sergey Levine's student), her close \"junior boss,\" arranged a meeting with PI, which had been founded just a week earlier. Visiting with a \"let's hear why a big academic name went startup\" mindset, she flipped the script and grilled the team relentlessly: \"What exactly are you doing, and why do you think this way?\"—leaving the interviewer stressed. Yet the conversation struck her with the team's extreme \"truth-seeking\" pragmatism; contrasting UK academia's 3-year PhD cycle, scarce compute and hardware, and lone-wolf limits, she resigned from Cambridge at the last minute and joined PI in June 2024.\nLesson: Top researchers are drawn by \"truth-seeking density\" and \"problem scale\"; when academia's compute and hardware ceiling locks the problem's upper limit, cutting losses and pivoting to front-line industry is nothing to be ashamed of.",
+          "timestamp": 9457,
+          "timestampLabel": "2:37:37"
+        },
+        {
+          "text": "The lab's $500,000 Shadow Hand in 2017: PhD students who broke it dared not send it back for repair",
+          "detail": "Recalling hardware's absurd price tags when she entered the field in 2017, Liyi Ke retells a lab-wide legend: neighboring NLP star Yejin Choi's team spent $2,000 building a commonsense dataset and the whole department marveled \"never seen such an expensive project\"; meanwhile the lab next door in robotics paid $500K–$1M for a single Shadow Hand dexterous hand, and a three-fingered BarrettHand cost well over $100K. Whenever a hand broke, the mentor absolutely forbade factory repair—because service fees started around $100K—forcing PhD students to sit indoors and fix it themselves. Only when the ~$10K Franka became widespread and was acquired by a Chinese company, and today Chinese arms dropped to around $10K, did data-driven scaled experiments become truly feasible.\nLesson: Robotics' paradigm explosion wasn't just algorithmic breakthrough—hardware prices falling from millions to thousands of dollars, dramatically lowering trial-and-error costs, was the precondition for data-driven methods to spread.",
+          "timestamp": 3103,
+          "timestampLabel": "51:43"
+        },
+        {
+          "text": "Entering 100 cluttered Airbnb homes: validating `π0.5`'s open-world generalization inflection point",
+          "detail": "After `π0` proved a large model could fold laundry, fold boxes, and bus tables with dual arms, the team knew \"working only in our own lab and controlled offices\" meant nothing, so they launched the `π0.5` campaign centered on generalization. Researchers physically left the base, renting and entering roughly 100 real, chaotic Airbnb homes to collect everyday housework data, and ran ablation tests holding out some homes to measure zero-shot performance in new ones. Excitingly, results showed: as the number of training homes increased, the performance growth curve gradually flattened—suggesting robots may not need to collect data from every home on Earth; there exists a reachable distribution-size inflection point.\nLesson: The only touchstone for embodied generalization is real human environments beyond controlled lighting and rigging, and scale experiments provide the engineering reassurance that \"we don't need to collect all the world's data.\"",
+          "timestamp": 7051,
+          "timestampLabel": "1:57:31"
+        },
+        {
+          "text": "`π*0.6` and the \"Olympiad\": robots self-generating experience data to surpass human teleoperation limits",
+          "detail": "To break through the bottleneck of \"can do a bit of everything but does it half-baked,\" the reinforcement learning flagship `π*0.6` that Liyi Ke deeply participated in abandoned the pure pile-of-human-data approach. The team set a harsh yardstick—success throughput within fixed time—vowing to beat the skilled daily data collectors; starting from human teleoperation as an initialization, they let the model autonomously run massive rollouts on real coffee machines and laundry folding, used RL for action-step credit assignment, filtered the gems from garbage trajectories back into the training pool, and genuinely surpassed the best data collectors' speed and success rates. Meanwhile PI regularly runs its internal \"robot Olympics (Olympiad),\" where researchers and data collectors team up via teleoperation to tackle extreme moves like key-in-lock and door pushing—pushing boundaries to physical limits before handing them to large models to learn.\nLesson: Human demonstrations are only the cold-start starting line; surpassing human operational efficiency and fixing imitation learning's compounding errors requires agents to personally accumulate experience and do fine-grained credit assignment.",
+          "timestamp": 7171,
+          "timestampLabel": "1:59:31"
+        },
+        {
+          "text": "Swappable grippers born from a coffee machine: discovering the foundational necessity of \"pragmatic in-house hardware\"",
+          "detail": "Answering industry doubts that \"two-finger simple grippers will crush glass cups and can't handle complex motions,\" Liyi Ke reveals PI began in `π*0.6` using hardware the team optimized itself. To do tasks like brewing coffee well, they designed low-cost, quickly swappable dedicated grippers—just swap the fingertip for different scenarios, both stable and cheap. She stresses hardware isn't about \"compromising at 70%\" to please software, but hardware and software jointly evolving toward the final task's \"throughput and performance.\"\nLesson: Don't let the dogma of all-capable dexterous hands constrain today's deployment efficiency—modular low-cost end effectors often trade a sliver of hardware cleverness for an 80% cut in algorithmic complexity.",
+          "timestamp": 8218,
+          "timestampLabel": "2:16:58"
+        },
+        {
+          "text": "The CO2 alarm that lights up when 3+ people enter a meeting room, and the \"weekly homework-copying reading group\"",
+          "detail": "Despite PI's post-investment valuation exceeding $5 billion, the team still squeezes into the same humble old building from its founding, desks crammed with robots and hardware. Space is so tight the conference room has a dedicated CO2 detector—once more than three or four people meet, it quickly spikes red and everyone must keep the door open and keep talking. Company culture is extremely flat and self-organized: no clock-in; night owls can arrive at noon and work until 2–3 a.m.; every major project like `π0` must face two all-hands reading groups—before kickoff and before maturity—to absorb questioning and collision. Recently, with Claude Agents exploding, the reading group became \"whoever uses Claude Agent best presents their homework\"; after copying that homework, Liyi Ke rewrote her workflow within two weeks and says daily R&D output tripled or quadrupled.\nLesson: A top AI lab's firepower isn't built from elaborate KPIs and fancy buildings, but from high-density peer sparring, frictionless tool-sharing culture, and a hungry absorption of new productivity tools.",
+          "timestamp": 8899,
+          "timestampLabel": "2:28:19"
+        },
+        {
+          "text": "Chelsea Finn's 4 a.m. swims and \"SergeyGPT's\" weekly pre-dawn manuscripts",
+          "detail": "On the complementary chemistry of PI's two co-founders, Sergey Levine and Chelsea Finn, Liyi Ke knows every detail: Sergey brims with romance and narrative talent—PI's sci-fi novel epigraphs are all his, and his editing speed and quality feel like a cheat code; at Berkeley students long nicknamed him \"SergeyGPT.\" Chelsea, PI's gatekeeper of data collection, has astonishing self-discipline and animal-like intuition—she rises at 4 a.m. every day to swim for an hour, and when deciding whether to take on daring new tasks like laundry folding no one else dared, she can instantly rule \"this is doable, this data batch is valid.\"\nLesson: Frontier research founders need both the narrative power to turn abstract breakthroughs into industry lighthouses, and the hardcore intuition to make snap calls on data feel and task feasibility.",
+          "timestamp": 3667,
+          "timestampLabel": "1:01:07"
+        },
+        {
+          "text": "From 2017's Shakespeare that only produced \"zzzz\" to 2026's total surrender to Claude Agent",
+          "detail": "When she entered her PhD in 2017, Liyi Ke briefly dabbled in NLP, and the trained models disappointed her—asked to continue Shakespeare, probability prediction most easily output high-frequency function words, so the model just droned \"zzzz\" all day; when she heard someone wanted to use RL to train language models, she privately scoffed \"combining the hardest A with the hardest B is hopeless,\" and turned to robotics manipulation with clearer rewards. Only after large models erupted in 2019–2020—and especially in the past six months, once she herself became a heavy Claude Code user—did her bias against \"introverts not wanting to instruct via language\" fully reverse; she realized language interaction combined with massive-context search and reasoning opens a whole new dimension for robot VLA architectures.\nLesson: The biggest trap for technologists is using a failed prototype from three years ago to underestimate post-paradigm-shift explosive power; keeping hands-on with frontier tools can promptly correct outdated technical biases.",
+          "timestamp": 8372,
+          "timestampLabel": "2:19:32"
+        },
+        {
+          "text": "Marc Raibert, the rebellious old man in Hawaiian shirts, and Abhinav Gupta, the godfather of the $5 junk-picking grabber pole",
+          "detail": "Sketching the robot world's \"eccentrics,\" Liyi Ke paints two starkly contrasting portraits: Boston Dynamics founder Marc Raibert, who built the first backflipping robot, was criticized at academic conferences early on for dressing too casually—so he defiantly wore flowery shirts every day, even making them the uniform of the Boston Dynamics AI Institute; while CMU professor Abhinav Gupta, now co-founder of Skild AI, frustrated by limited data in his vision days, spent $5 at Amazon on a long trash-grabbing pole with an end gripper and had students collect manipulation data on the streets—an idea so wild it was laughable, yet it precisely foreshadowed the UMI data-collection school that later swept Silicon Valley.\nLesson: Pioneering research often emerges from \"wild intuition\" outside mainstream academic etiquette; those who dare validate core hypotheses with a $5 homemade method are usually the first to touch the new paradigm's door handle.",
+          "timestamp": 5729,
+          "timestampLabel": "1:35:29"
+        },
+        {
+          "text": "A climbing injury and medical saga, and \"the Theseus robot with the same serial number\"",
+          "detail": "Explaining why AI can't yet replace humans in taking responsibility, Liyi Ke recounts her recent rock-climbing injury and the drawn-out US medical ordeal—even though she fed all her test reports to an AI assistant, when it came to actual medical decisions she dared not fully trust it and had to have a human doctor make the call, because machines can't bear responsibility. Meanwhile, the pain of bedridden recovery deepened her yearning for the freedom of a \"robot species\": in PI's lab, many robots with fixed-asset serial numbers, after countless crashes, joint swaps, gripper changes, base upgrades, and new brain replacements, no longer contain a single original screw—only the serial number still bears the old name—prompting the team to joke that \"the future robot ethics committee will need to certify whether this machine is still the original one.\"\nLesson: Physical modularity and replaceability not only push past biological flesh's repair limits, but will directly rewrite the identity definition and ethical boundaries of future silicon-based agents.",
+          "timestamp": 885,
+          "timestampLabel": "14:45"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "The three-step evolution: establish \"capability\" first, then attack \"generalization,\" finally grind on \"performance\"",
+          "detail": "Building embodied foundation models should never aim for everything in one step: first prove on representative hard tasks that the model truly can succeed (capability), then enter real uncontrolled environments to test cross-scenario boundaries (generalization), finally use reinforcement learning and throughput metrics to polish past skilled workers (performance).",
+          "timestamp": 6904,
+          "timestampLabel": "1:55:04"
+        },
+        {
+          "text": "Use fixed-time success throughput as the ultimate real-robot evaluation yardstick",
+          "detail": "Don't settle for whether a single lab demo \"barely succeeds\"—align directly with real-business `throughput`: the quantity and quality of tasks completed within a defined time, and set beating top human teleoperators as the RL project's acceptance line.",
+          "timestamp": 7794,
+          "timestampLabel": "2:09:54"
+        },
+        {
+          "text": "The real-deployment rollout experience data + correction trajectory feedback loop rule",
+          "detail": "To solve imitation learning's pain of \"tiny errors snowballing off track,\" don't rely entirely on humans repeatedly staging error-correction data; let already-usable models autonomously roll out on real hardware to collect experience and correction trajectories, filter high-value segments back into the training pool.",
+          "timestamp": 7210,
+          "timestampLabel": "2:00:10"
+        },
+        {
+          "text": "The hard-task-pulls-hardware-and-algorithm-validation rule",
+          "detail": "When the team debates whether a new algorithm truly works, don't pick toy tasks like pushing blocks on a smooth table—pick an extreme task with low fault tolerance, unfriendly hardware, or one even humans find tricky (chopsticks catching a swinging glass marble, key-in-lock); pass that, and the rest is mostly engineering.",
+          "timestamp": 4544,
+          "timestampLabel": "1:15:44"
+        },
+        {
+          "text": "The four-dimension data-quality test rule (task, action quality, coverage, deep annotation)",
+          "detail": "Never judge a robot dataset by row count alone; examine four dimensions: is the task itself meaningful, are actions crisp and not wobbly, how broad is scene and object coverage, and have the trajectories' hidden state labels been fully mined and annotated.",
+          "timestamp": 10761,
+          "timestampLabel": "2:59:21"
+        },
+        {
+          "text": "Verifiable tasks over fragile scalar reward functions",
+          "detail": "When designing RL signals, whenever the goal can be converted into \"unit-test-like\" verifiable outcomes or explicit objective states, avoid complex weighted reward functions—strictly guard against agents gaming objectives like glitching video games for score.",
+          "timestamp": 10351,
+          "timestampLabel": "2:52:31"
+        },
+        {
+          "text": "For deformable/high-friction tasks, collect real-robot data first; reject simulation-only dogma",
+          "detail": "Given a fixed ~$100K data budget, make a pragmatic trade by task physics: rigid, known environments can use simulation to cut costs, but for soft fabric wrinkles, unknown friction, and damping properties, decisively invest in real-robot collection.",
+          "timestamp": 7471,
+          "timestampLabel": "2:04:31"
+        },
+        {
+          "text": "General foundation model companies must guard against premature vertical commercialization",
+          "detail": "If the team's ultimate goal is a foundation-level universal robot brain, avoid sinking heavy assets into one narrow vertical's delivery swamp before generalization crosses the threshold; when real commercial feedback is needed, empower already-deployed commercial partners via the `Partner` model.",
+          "timestamp": 11837,
+          "timestampLabel": "3:17:17"
+        },
+        {
+          "text": "Long-horizon tasks require high-low level semantic hierarchy (Hi Robot)",
+          "detail": "For complex multi-step jobs over 10 minutes, never let an end-to-end model brute-force straight through; split out a high-level policy for parsing language intent and stage subgoals, with a low-level policy focused on short-horizon precise motion execution.",
+          "timestamp": 7961,
+          "timestampLabel": "2:12:41"
+        },
+        {
+          "text": "The low-cost swappable gripper rule for dodging the expensive-dexterous-hand deadlock",
+          "detail": "For specific commercial or home scenarios (like coffee making), rather than waiting for perfect anthropomorphic five-finger dexterous hands to mature, design low-cost modular quickly-swappable dedicated grippers—light hardware adaptation instantly lowers control complexity.",
+          "timestamp": 8218,
+          "timestampLabel": "2:16:58"
+        },
+        {
+          "text": "Optimize action-space representation (FAST) first, then talk about scaling the large model",
+          "detail": "When diffusion policies bottleneck on predicting raw continuous actions, first research how to compress and re-encode high-frequency continuous action sequences (like `FAST`), letting the large model predict in a smoother, more compact space.",
+          "timestamp": 7895,
+          "timestampLabel": "2:11:35"
+        },
+        {
+          "text": "The all-hands \"homework-copying reading group\" rule for rolling out new productivity tools",
+          "detail": "When disruptive new tools like Claude Agent emerge in AI, don't just send documentation notices; at internal reading groups, directly pick whoever uses it best to demo the complete workflow live—conservative colleagues can achieve 3–4x gains within two weeks.",
+          "timestamp": 9057,
+          "timestampLabel": "2:30:57"
+        },
+        {
+          "text": "The non-humanoid pragmatic selection rule",
+          "detail": "Before bipedal control fully solves the manipulation coupling, if the goal is quickly raising the ceiling of household or tabletop manipulation, prefer stable dual arms plus mobile base and other non-humanoid forms, concentrating all compute and research bandwidth on pick-place and generalization itself.",
+          "timestamp": 6157,
+          "timestampLabel": "1:42:37"
+        },
+        {
+          "text": "The kickoff and mid-stage \"double reading-group stress test\" rule",
+          "detail": "Research teams starting new directions should hold two internal reading groups: at kickoff, map prior work's boundaries and core questions to ignite team consensus; at half-maturity, present again to absorb peers' sharp challenges and course corrections, preventing groupthink in isolation.",
+          "timestamp": 9008,
+          "timestampLabel": "2:30:08"
+        },
+        {
+          "text": "The personal-career \"dynamic programming, nine-tenths and save one\" rule",
+          "detail": "In highly homogenized elite competition, don't cling to the greedy strategy of scoring 100 at every step; preserving 10% exploration room and permitting timely pivots off tracks you don't believe in often makes it easier to walk an irreplaceable globally optimal path through cross-domain collisions.",
+          "timestamp": 13265,
+          "timestampLabel": "3:41:05"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "Prologue: The dual identity of web novelist and PI reinforcement learning researcher",
+          "detail": "00:00:02–00:07:57 · Zhang Xiaojun introduces guest Liyi Ke, exploring what writing sci-fi and teaching robots to work have in common, and how Claude Code is quietly changing interpersonal collaboration in Silicon Valley R&D.",
+          "timestamp": 2,
+          "timestampLabel": "0:02"
+        },
+        {
+          "text": "Lone-wolf player, cyber socializing, and rebutting the AI-doom thesis",
+          "detail": "00:07:57–00:17:19 · Imagining lone-wolf pastoral/alien life with robots and anime-style socializing, and rebutting current AI doomsday arguments via permissions, accountability, and the 3-year-old comparison.",
+          "timestamp": 477,
+          "timestampLabel": "7:57"
+        },
+        {
+          "text": "Wuhu, Anhui memories: Jiang Tao's olympiad class, the childhood fighter, and abandoning gaokao for Rainblood",
+          "detail": "00:17:19–00:36:22 · Recalling learning programming at 8 under teacher Jiang Tao, rising from buzz-cut mockery in elementary school, the sophomore obsession with Gu Long-style game Rainblood, skipping gaokao to study abroad, and a rebellious solo trip through Southeast Asia.",
+          "timestamp": 1039,
+          "timestampLabel": "17:19"
+        },
+        {
+          "text": "Two major switches and an academic launch: from psychology and economics to game theory AI",
+          "detail": "00:36:22–00:45:16 · Dissecting social mobility differences across the US, UK, and China; landing in Bo Li's lab in freshman year via a small-software résumé; publishing her first paper through game theory and adversarial machine learning.",
+          "timestamp": 2182,
+          "timestampLabel": "36:22"
+        },
+        {
+          "text": "2017's wild-west robotics prices: the $500K dexterous hand and a clash of two faiths",
+          "detail": "00:45:16–00:53:54 · Contrasting NLP's $2,000 datasets with sky-high hardware repair fees; explaining her belief in black-box end-to-end learning out of \"laziness,\" and the ideological clash with her CMU traditional full-stack mentor.",
+          "timestamp": 2716,
+          "timestampLabel": "45:16"
+        },
+        {
+          "text": "Robotics' 50-year academic genealogy: the CMU traditional school, Berkeley, and the Chinese giants",
+          "detail": "00:53:54–01:06:28 · Surveying the lineage from Matt Mason, Sid Srinivasa, Marc Raibert, Sangbae Kim, Andrew Ng→Pieter Abbeel→Sergey & Chelsea, Fei-Fei Li's school, and Shuran Song.",
+          "timestamp": 3234,
+          "timestampLabel": "53:54"
+        },
+        {
+          "text": "Why robot dogs went viral first, and the \"chopsticks catching marbles\" comeback bet",
+          "detail": "01:06:28–01:21:16 · Explaining the physical modeling difficulty gap between quadrupeds and arms, and recreating her story of hand-building a chopstick robot from scrap, moving from imitation learning into reinforcement learning to catch swinging glass marbles mid-air.",
+          "timestamp": 3988,
+          "timestampLabel": "1:06:28"
+        },
+        {
+          "text": "Silicon Valley's embodied startup landscape: PI, Skild, Figure, 1X, Dyna, and big-tech bets",
+          "detail": "01:21:16–01:41:20 · Mapping the exodus from Google's \"academy,\" comparing each company's technical origins and hardware bets, with anecdotes about the flowery-shirt old man Marc Raibert and the $5-pole godfather Abhinav.",
+          "timestamp": 4876,
+          "timestampLabel": "1:21:16"
+        },
+        {
+          "text": "Pragmatists and wild-stylers: why a universal brain needn't start as a bipedal humanoid?",
+          "detail": "01:41:20–01:54:35 · Clarifying PI's focus on cross-morphology universal brains and dual-arm pick-place, unpacking why robots still have no unified leaderboard, and explaining a robot arm's layered construction from motors to brain.",
+          "timestamp": 6080,
+          "timestampLabel": "1:41:20"
+        },
+        {
+          "text": "PI's three flagship generations in full: `π0` capability, `π0.5` generalization, and `π*0.6` performance",
+          "detail": "01:54:35–02:02:58 · Deep review of laundry folding/box folding/bussing, the 100-Airbnb-homes generalization inflection point, and the core mechanism by which `π*0.6` used real-robot rollout experience data to surpass human limits.",
+          "timestamp": 6875,
+          "timestampLabel": "1:54:35"
+        },
+        {
+          "text": "Real-robot data vs simulation data, and PI's hidden high-value side research",
+          "detail": "02:02:58–02:18:59 · Critiquing pure-simulation laundry folding's limits; detailed looks at `throughput` evaluation, `FAST`, `Hi Robot`, the `Olympiad`, the `Partner` program, and coffee-machine swappable gripper hardware.",
+          "timestamp": 7378,
+          "timestampLabel": "2:02:58"
+        },
+        {
+          "text": "The OpenAI benchmark path, scaling-law boundaries, and language's revival in VLAs",
+          "detail": "02:18:59–02:25:37 · Revisiting the 2017 NLP \"zzzz\" failure memory; dissecting robot commercialization splits, multimodal unified-brain conjectures, and the scaling patterns revealed by Airbnb-scale testing.",
+          "timestamp": 8339,
+          "timestampLabel": "2:18:59"
+        },
+        {
+          "text": "Inside PI's culture: the CO2-red-light meeting room and Claude Agent productivity gains",
+          "detail": "02:25:37–02:34:32 · Recreating the 70-person garage team's rhythms, CEO Karol Hausman's infrastructure cover, the reading-group homework-copying 3–4x gains, and a fondness for pet-companion robots.",
+          "timestamp": 8737,
+          "timestampLabel": "2:25:37"
+        },
+        {
+          "text": "Quitting Cambridge at the last minute: 7 years of PhD freedom and industry's truth-seeking pull",
+          "detail": "02:34:32–02:46:39 · Revealing the accidental, role-reversed \"interview\" via Abhishek, contrasting academia's 3-year constraints with Google's software paradise experience, and explaining the pivot to PI.",
+          "timestamp": 9272,
+          "timestampLabel": "2:34:32"
+        },
+        {
+          "text": "Reinforcement learning's deep waters: exploration, credit assignment, verifiable tasks, and the four-dimension data standard",
+          "detail": "02:46:39–03:04:53 · Unpacking the Super Mario reward-function exploit trap, the value of verifiable feedback, Chelsea's data intuition, and the symbiosis of zero-shot and single-task excellence.",
+          "timestamp": 9999,
+          "timestampLabel": "2:46:39"
+        },
+        {
+          "text": "2026 outlook and the US-China showdown: driving comparisons, home-entry thresholds, and the Unitree shock",
+          "detail": "03:04:53–03:24:56 · Comparing autonomous driving and large models' safety fault tolerance, highlighting China's manufacturing-chain generational lead over the US, and using Covariant as a caution against premature commercialization.",
+          "timestamp": 11093,
+          "timestampLabel": "3:04:53"
+        },
+        {
+          "text": "Robot species, self-replication, and love and death in sci-fi",
+          "detail": "03:24:56–03:36:11 · Exploring machine consciousness possibilities, self-assembly and reproduction, the Theseus-robot ethics of identical serial numbers, and countering nihilism through novels, games, and love after productivity liberation.",
+          "timestamp": 11696,
+          "timestampLabel": "3:14:56"
+        },
+        {
+          "text": "Final rapid-fire: Distinction, dynamic-programming philosophy, and the brain in a vat",
+          "detail": "03:36:11–03:47:50 · Sharing Distinction's critique of efficiency worship, the nine-tenths-and-save-one life algorithm, favorite city Edinburgh and physiological trivia—closing perfectly with \"the idealist simulator.\"",
+          "timestamp": 12971,
+          "timestampLabel": "3:36:11"
+        }
+      ]
+    }
+  ]
+}
