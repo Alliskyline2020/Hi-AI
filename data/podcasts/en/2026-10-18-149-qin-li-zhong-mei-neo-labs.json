@@ -1,0 +1,534 @@
+{
+  "title": "149. Front-Row Seat to the US-China Neo Lab Capital Frenzy: A Conversation with Tsinghua's Ziming Liu on AI for AI, Mechanistic Interpretability, and Max Tegmark",
+  "summary": "This episode features a conversation with Ziming Liu, Assistant Professor at Tsinghua University's Institute for AI, a PI at the Shanghai Qi Zhi Institute, and Chief Scientist of MetaRing Intelligence. A Peking University physics undergrad, MIT PhD (advised by Max Tegmark), Stanford postdoc, and first author of the KAN networks, Liu returned to China in March 2026 to start a company, witnessing firsthand the FOMO-driven frenzy in US and Chinese primary markets around world models and AutoResearch (AI for AI). Over this hundred-minute deep dive, he systematically analyzes the talent and paradigm forces behind Neo Labs emerging simultaneously in the US and China: as existing model paradigms converge into capital-intensive engineering competition, while visual abstraction and automated research still lack a clear path, top researchers refuse to be cogs in big tech and instead pursue a new organizational model—running as a lab for the first 6–12 months to explore core breakthroughs, then switching to company mode once they achieve a genuine 'Grok' moment.\n\nThe core thread running through Liu's academic career is an attempt to graft physics-style 'symbolism' onto and understand deep learning's 'connectionism.' After being beaten down early on by both theoretical and experimental physics, he entered AI through GANs, and during his PhD he defied the mathematical warnings of authorities that 'worst-case construction is impossible,' independently deriving Kolmogorov-Arnold Networks (KAN) from quantum physics' wave-particle duality and persuading his advisor with visualizations. From KAN's birth he pushed further—'how do we scale up the design of new architectures instead of relying on human intuition?'—and established the 'Physics of AI' research program across three dimensions: spatial micro-anatomy, temporal evolution dynamics, and controlled-variable sweeps to map out 'phase diagrams,' explaining black boxes and delineating the applicability boundaries of various algorithmic tricks.\n\nFacing today's bustling AI for AI space, Liu proposes an atypical path: 'AI for Physics of AI for AI.' He points out that the industry mainstream is to have Coding Agents directly automate code execution and mass-produce papers—but this 'harder-working' route ignores the fundamental difference between research and programming: 99% of papers omit the real chain of exploration thought, and AI simply hasn't seen enough structured research data. At MetaRing Intelligence and with his Tsinghua team, he is therefore building a 'Minecraft-for-research' data collection environment, using the OPHIS five-step framework (Observation, Problem, Hypothesis, Intervention, Speedup) to forcibly accumulate hundreds of research thought chains daily; meanwhile, drawing on his early-year 'human experiment'—60 days of seclusion personally playing a training-curve predictor—he is committed to building a 'Meta-Model' that predicts the training curves of any architecture (Next Curve), screening experiments with far higher hit rates and discovering the next architecture to surpass the Transformer.\n\nOn commercialization and the AGI endgame, Liu defines the ultimate product form of this underlying technology as 'Training Autopilot'—users only state their needs and budget (say, 100 RMB) and the system handles model design, training, and deployment end to end, ultimately achieving 'Vibe Training' (democratized model training) and incubating micro-OpenAIs across vertical domains. He also draws clear boundaries: achieving automated architecture discovery in a vertical domain and beating benchmarks by 10% suffices to validate AI for AI—but true AGI still requires AI to solve the challenges the human brain excels at: 'representational abstraction' and 'continual learning' from massive, complex information.",
+  "guest": "Ziming Liu (Assistant Professor, Tsinghua University; Chief Scientist, MetaRing Intelligence)",
+  "sections": [
+    {
+      "id": "summary-0",
+      "kind": "summary",
+      "title": "Overview",
+      "paragraphs": [
+        "This episode features a conversation with Ziming Liu, Assistant Professor at Tsinghua University's Institute for AI, a PI at the Shanghai Qi Zhi Institute, and Chief Scientist of MetaRing Intelligence. A Peking University physics undergrad, MIT PhD (advised by Max Tegmark), Stanford postdoc, and first author of the KAN networks, Liu returned to China in March 2026 to start a company, witnessing firsthand the FOMO-driven frenzy in US and Chinese primary markets around world models and AutoResearch (AI for AI). Over this hundred-minute deep dive, he systematically analyzes the talent and paradigm forces behind Neo Labs emerging simultaneously in the US and China: as existing model paradigms converge into capital-intensive engineering competition, while visual abstraction and automated research still lack a clear path, top researchers refuse to be cogs in big tech and instead pursue a new organizational model—running as a lab for the first 6–12 months to explore core breakthroughs, then switching to company mode once they achieve a genuine 'Grok' moment.",
+        "The core thread running through Liu's academic career is an attempt to graft physics-style 'symbolism' onto and understand deep learning's 'connectionism.' After being beaten down early on by both theoretical and experimental physics, he entered AI through GANs, and during his PhD he defied the mathematical warnings of authorities that 'worst-case construction is impossible,' independently deriving Kolmogorov-Arnold Networks (KAN) from quantum physics' wave-particle duality and persuading his advisor with visualizations. From KAN's birth he pushed further—'how do we scale up the design of new architectures instead of relying on human intuition?'—and established the 'Physics of AI' research program across three dimensions: spatial micro-anatomy, temporal evolution dynamics, and controlled-variable sweeps to map out 'phase diagrams,' explaining black boxes and delineating the applicability boundaries of various algorithmic tricks.",
+        "Facing today's bustling AI for AI space, Liu proposes an atypical path: 'AI for Physics of AI for AI.' He points out that the industry mainstream is to have Coding Agents directly automate code execution and mass-produce papers—but this 'harder-working' route ignores the fundamental difference between research and programming: 99% of papers omit the real chain of exploration thought, and AI simply hasn't seen enough structured research data. At MetaRing Intelligence and with his Tsinghua team, he is therefore building a 'Minecraft-for-research' data collection environment, using the OPHIS five-step framework (Observation, Problem, Hypothesis, Intervention, Speedup) to forcibly accumulate hundreds of research thought chains daily; meanwhile, drawing on his early-year 'human experiment'—60 days of seclusion personally playing a training-curve predictor—he is committed to building a 'Meta-Model' that predicts the training curves of any architecture (Next Curve), screening experiments with far higher hit rates and discovering the next architecture to surpass the Transformer.",
+        "On commercialization and the AGI endgame, Liu defines the ultimate product form of this underlying technology as 'Training Autopilot'—users only state their needs and budget (say, 100 RMB) and the system handles model design, training, and deployment end to end, ultimately achieving 'Vibe Training' (democratized model training) and incubating micro-OpenAIs across vertical domains. He also draws clear boundaries: achieving automated architecture discovery in a vertical domain and beating benchmarks by 10% suffices to validate AI for AI—but true AGI still requires AI to solve the challenges the human brain excels at: 'representational abstraction' and 'continual learning' from massive, complex information."
+      ]
+    },
+    {
+      "id": "contrarian-1",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "The Transformer's success lies not in architectural brilliance but in winning the 'GPU hardware lottery,' plus benefiting from natural language having been highly compressed over a million years of human evolution; on uncompressed modalities like vision and the physical world, this architecture is already struggling—and in the post-LLM era, model design will become more important again.",
+          "detail": "Consensus: The mainstream view holds that the Transformer, thanks to its irreplaceable algorithmic superiority, is the ultimate base architecture for general intelligence, and that the path to AGI is simply stacking more compute and multimodal data on existing architectures.",
+          "timestamp": 1095,
+          "timestampLabel": "18:15"
+        },
+        {
+          "text": "Mapped onto astronomy's 'Tycho–Kepler–Newton' three stages, AI is at best at stage 1.5—and pessimistically, only at stage 0.5—the industry has become obsessed too early with the Transformer constellation alone, and the 'Tycho era' of surveying the whole sky hasn't even truly arrived.",
+          "detail": "Consensus: The establishment of empirical laws like Scaling Laws and the maturation of engineering systems mean LLM development has moved past groping in the dark into a scientific, predictable industrial phase.",
+          "timestamp": 1511,
+          "timestampLabel": "25:11"
+        },
+        {
+          "text": "The mainstream oversimplifies AI for AI as using Coding Agents to write code and generate papers, skipping the most critical step; the real route should be 'AI for Physics of AI for AI'—first using AI to automate a structured understanding of AI's physical laws, which can then feed back into model design.",
+          "detail": "Consensus: AI for AI means having Coding Agents automate experiments, tune hyperparameters, and mass-produce research papers, replacing human researchers with end-to-end compute-driven iteration.",
+          "timestamp": 4207,
+          "timestampLabel": "1:10:07"
+        },
+        {
+          "text": "So-called 'research taste' and 'research intuition' are often a fig leaf—essentially, researchers are smart enough to generate ideas but not smart enough to articulate the underlying chain of thought in natural language; probe deeply enough and any 'eureka moment' can be structurally extracted.",
+          "detail": "Consensus: Top-tier AI research depends heavily on researchers' ineffable talent for aesthetics, alchemical intuition, and accidental flashes of insight, which cannot be decomposed or systematically taught.",
+          "timestamp": 5332,
+          "timestampLabel": "1:28:52"
+        },
+        {
+          "text": "Algorithms disproven by mathematical authorities in the 'worst case' (such as Tomaso Poggio's 1989 paper) can still be highly effective in the real physical and AI worlds; we live in a universe that is not the worst case, and real problems often possess elegant structure.",
+          "detail": "Consensus: Once a top mathematician or theoretical computer scientist produces a theoretical 'worst-case infeasible' negative result, investing in engineering prototypes along that direction is futile.",
+          "timestamp": 697,
+          "timestampLabel": "11:37"
+        },
+        {
+          "text": "Anthropic-style 'single neuron' mechanistic interpretability is not robust and reflects strong wishful thinking—change one random seed and the original explanation story may fall apart; the viable path is leveraging AutoResearch to advance meso- and macro-level Physics of AI.",
+          "detail": "Consensus: Using sparse autoencoders (SAEs) to decompose models down to individual neurons and atomic concepts is currently the only rigorous path to opening the LLM black box and ensuring AI safety.",
+          "timestamp": 4075,
+          "timestampLabel": "1:07:55"
+        },
+        {
+          "text": "Sutton's 'Bitter Lesson' only holds when data is extremely abundant; for the long near term (perhaps even a century), AI Research and world models lack structured data and must reintroduce symbolism, structural priors, and Agent Harnesses to constrain connectionism.",
+          "detail": "Consensus: Deep learning's history proves the 'Bitter Lesson' always wins—any human priors and symbolic structural constraints will eventually be crushed by larger-scale end-to-end connectionist compute.",
+          "timestamp": 3408,
+          "timestampLabel": "56:48"
+        },
+        {
+          "text": "Merely maintaining a good 'memory' of failures for automated research systems can actually mislead experiments—without understanding the underlying 'phase diagram,' a tuning lesson that failed in state A yesterday might be exactly the optimal move in state B today.",
+          "detail": "Consensus: If you let an AutoResearch Agent remember past experimental successes and failures and avoid repeating mistakes, it will steadily converge toward the optimal model recipe.",
+          "timestamp": 5287,
+          "timestampLabel": "1:28:07"
+        },
+        {
+          "text": "99% of AI papers are actually poor training material for AutoResearch—academia has long taken pride in dropping formulas (as if dreamed up) and taken shame in showing real reasoning processes, so the most valuable trial-and-error chains of thought in research are entirely erased from papers.",
+          "detail": "Consensus: The hundreds of thousands of public academic papers on arXiv are the best ready-made, high-quality corpus for training AI scientists and AutoResearch models.",
+          "timestamp": 3538,
+          "timestampLabel": "58:58"
+        },
+        {
+          "text": "In the AI for AI race, 'diligent' Coding Agents competing on throughput (1 hit in 100 tries) lose to building a 'smart' Meta-Model—by directly predicting training curves (Next Curve) to rank and filter experiments before running them, R&D efficiency can improve by an order of magnitude.",
+          "detail": "Consensus: The core moat in automated research lies in building multiple concurrent Coding Agents and abundant compute pools, replacing human scientists with high-throughput brute-force trial and error.",
+          "timestamp": 2824,
+          "timestampLabel": "47:04"
+        },
+        {
+          "text": "Returning to China to lead local 'young geniuses' at Tsinghua, Peking University, and the Qi Zhi Institute to do AutoResearch offers better odds than staying at MIT—based on firsthand comparison, the average Tsinghua/PKU undergraduate far outperforms the average MIT undergraduate.",
+          "detail": "Consensus: Cutting-edge foundational model research and Neo Lab entrepreneurship must be done at elite US universities or in Silicon Valley, where the irreplaceable density of top talent resides.",
+          "timestamp": 2762,
+          "timestampLabel": "46:02"
+        },
+        {
+          "text": "A Neo Lab is neither a pure academic lab nor a conventional startup focused on commercialization from day one—it is a dual-form organism that 'runs as a Lab for exploration in the first 6–12 months, then switches to company mode the moment it achieves a Grok breakthrough.'",
+          "detail": "Consensus: New AI labs either persist in pure basic research for years like early OpenAI without asking about returns, or operate like ordinary tech startups around revenue and productization from the very first day.",
+          "timestamp": 5545,
+          "timestampLabel": "1:32:25"
+        },
+        {
+          "text": "Until you produce your own 'GPT-3-level' result, big tech will surely think you're fooling around—and precisely this disbelief and lack of heavy investment from big tech is the Neo Lab's time window and moat.",
+          "detail": "Consensus: Early research labs should only pursue technology routes already validated by mainstream big tech and backed by strong capital consensus, to reduce trial-and-error risk in fierce competition.",
+          "timestamp": 4748,
+          "timestampLabel": "1:19:08"
+        },
+        {
+          "text": "AI being able to self-iterate through AutoResearch is not the same as achieving AGI—automated architecture discovery in vertical domains doesn't require 'continual learning' capability, but true AGI must first solve human-brain-level data abstraction and continual learning.",
+          "detail": "Consensus: Once AI gains the ability to improve and train the next generation of AI (AI for AI)—'lifting itself by its own bootstraps'—it has already crossed the singularity threshold of general intelligence.",
+          "timestamp": 4626,
+          "timestampLabel": "1:17:06"
+        },
+        {
+          "text": "The endgame of LLMs is not necessarily API monopoly by a few oligopolies; once AI physics drives down the cost of training recipes, 'Vibe Training' (Training Autopilot) will democratize training, letting any individual with a 100-RMB budget customize and train their own private vertical model.",
+          "detail": "Consensus: High pretraining costs dictate that model capabilities will concentrate in the hands of a few compute giants, leaving downstream players only standard APIs or lightweight prompt engineering.",
+          "timestamp": 4845,
+          "timestampLabel": "1:20:45"
+        }
+      ]
+    },
+    {
+      "id": "quotes-2",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "Physics is like a party where the feast is already over—not many opportunities left for young people; but AI is the opposite, a field with abundant opportunities left for our generation.",
+          "detail": "On his sophomore-year pivot, beaten down by both theoretical and experimental physics and drawn into AI by GANs. — Ziming Liu",
+          "timestamp": 209,
+          "timestampLabel": "3:29"
+        },
+        {
+          "text": "We humans can live in this universe, which proves it's not the worst-case universe mathematicians talk about; the physical world cares about generic cases with beautiful structure, not worst-case boundaries.",
+          "detail": "Explaining why he dared to ignore the 1989 authority's rejection of the Kolmogorov-Arnold theorem and pushed through the KAN prototype. — Ziming Liu",
+          "timestamp": 752,
+          "timestampLabel": "12:32"
+        },
+        {
+          "text": "I want to build a network that, like wave-particle duality in quantum physics, is simultaneously a neural network and a symbolic formula.",
+          "detail": "On his academic obsession since 2021—unifying connectionist AI and symbolic physics. — Ziming Liu",
+          "timestamp": 894,
+          "timestampLabel": "14:54"
+        },
+        {
+          "text": "Designing models should itself be a science, not something people bang out by intuition like Transformer, ResNet, or KAN; we shouldn't just scale compute and data—we should scale the design of AI models.",
+          "detail": "On why, after KAN's breakout, he refused to settle for publishing papers and chasing applications, turning instead to the Physics of AI and automated model design. — Ziming Liu",
+          "timestamp": 1004,
+          "timestampLabel": "16:44"
+        },
+        {
+          "text": "If AI is astronomy, Scaling Laws are at most like Kepler's empirical formulas—still far from Newton; and because everyone has sunk too early into the Transformer constellation, we haven't even reached the Tycho era of surveying the whole sky.",
+          "detail": "Using the Tycho-Kepler-Newton three stages to precisely locate where AI science truly stands today. — Ziming Liu",
+          "timestamp": 1544,
+          "timestampLabel": "25:44"
+        },
+        {
+          "text": "Understanding the physics of AI through old-school research, recruiting 10 or 100 students like a handcraft workshop, doesn't scale; I want to use AI for AI to scale insight.",
+          "detail": "On the deeper motivation behind his shift from MIT's pure-academic faith to Stanford and entrepreneurship. — Ziming Liu",
+          "timestamp": 1877,
+          "timestampLabel": "31:17"
+        },
+        {
+          "text": "Once something can be structured, standardized, and scaled, people stop mystifying it; that we haven't yet demystified AI research shows the research process hasn't been structured.",
+          "detail": "Comparing AI Coding (which has structured GitHub data) with AutoResearch. — Ziming Liu",
+          "timestamp": 2408,
+          "timestampLabel": "40:08"
+        },
+        {
+          "text": "As long as you can predict what happens next, you must possess some kind of world model; language models predict the Next Token, world models predict the Next State, and our meta-model predicts the Next Curve.",
+          "detail": "After his 60-day 'human experiment' of personally predicting training curves, summarizing the Meta-Model's underlying logic. — Ziming Liu",
+          "timestamp": 3060,
+          "timestampLabel": "51:00"
+        },
+        {
+          "text": "For a long time, academia treated showing your research chain of thought as shameful—you had to just drop the formula and make people think you dreamed it, so you'd look most impressive.",
+          "detail": "Analyzing why 99% of existing public papers cannot directly train AI models with research capability. — Ziming Liu",
+          "timestamp": 3571,
+          "timestampLabel": "59:31"
+        },
+        {
+          "text": "The first principle of research is expanding your own knowledge graph; papers are merely the byproduct of pouring things out when your brain can no longer hold them all.",
+          "detail": "On rethinking the meaning of publishing after becoming a 'paper machine' during his PhD. — Ziming Liu",
+          "timestamp": 3802,
+          "timestampLabel": "1:03:22"
+        },
+        {
+          "text": "When Kaiming He built ResNet, people used it not just because it was elegant but because it beat second place on ImageNet by 10%—either knock the enemy out with your fists, or you can only persuade them with words.",
+          "detail": "Defining AutoResearch's true milestone: automatically proposing a dominant new architecture 10 points ahead in a vertical domain. — Ziming Liu",
+          "timestamp": 4573,
+          "timestampLabel": "1:16:13"
+        },
+        {
+          "text": "Today everyone uses Vibe Coding; in the future there will surely be Vibe Training—you just state your needs and budget in natural language, and the system designs, trains, and deploys a model for you end to end.",
+          "detail": "Sketching the long-term vision of Training Autopilot, MetaRing Intelligence's ultimate product. — Ziming Liu",
+          "timestamp": 5041,
+          "timestampLabel": "1:24:01"
+        },
+        {
+          "text": "So-called research taste and intuition are often a fig leaf—you're smart enough to generate good ideas but not smart enough to replay in language how you came up with them.",
+          "detail": "Responding to 'how do you train eureka moments into models,' advocating deeply interrogating intuition to demystify it. — Ziming Liu",
+          "timestamp": 5359,
+          "timestampLabel": "1:29:19"
+        },
+        {
+          "text": "The greatest warriors achieve glory without spectacular feats—for top researchers, generating ideas is as easy as breathing; they can turn what others see as 'moments of genius' into a reusable system.",
+          "detail": "Further elaborating the possibility of systematizing top-tier research capability and distilling it into models. — Ziming Liu",
+          "timestamp": 5378,
+          "timestampLabel": "1:29:38"
+        },
+        {
+          "text": "It's called a Neo Lab precisely because it's neither a pure lab nor an ordinary company—the first 6 to 12 months run as a lab for exploration; once the breakthrough lands, it immediately switches to company mode.",
+          "detail": "Precisely defining how the new research-driven startup organizations of 2026 operate. — Ziming Liu",
+          "timestamp": 5545,
+          "timestampLabel": "1:32:25"
+        },
+        {
+          "text": "Only after reading Sapiens did I truly understand that human society is essentially story-driven—it's not just the technology itself that matters, but the narrative behind it as well.",
+          "detail": "In the rapid-fire round, sharing the book that shaped his worldview and its inspiration for research entrepreneurship. — Ziming Liu",
+          "timestamp": 5888,
+          "timestampLabel": "1:38:08"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "The Transformer merely won the GPU hardware lottery",
+          "detail": "Algorithmically it's not that brilliant; it just happened to fit GPUs and benefited from natural language's high compression. In a parallel universe, an entirely different model efficient at propagating context might have won.",
+          "timestamp": 1095,
+          "timestampLabel": "18:15"
+        },
+        {
+          "text": "By 2026, primary markets have entered full-blown FOMO over Neo Labs",
+          "detail": "Even without a clear product in research or world-model directions, investors probe each other for intel and race to invest—'seed round extension, extension of the extension, and another extension' can go on indefinitely.",
+          "timestamp": 2711,
+          "timestampLabel": "45:11"
+        },
+        {
+          "text": "His MIT classmates broadly thought everyone in the Bay Area building agents was a con artist",
+          "detail": "Until landing his Tsinghua faculty position in May 2025, Liu's MIT academic culture was deeply allergic to commercialization, believing five years of first-principles research could derive the optimal architecture—and disdaining big tech's pay-to-experiment approach.",
+          "timestamp": 1706,
+          "timestampLabel": "28:26"
+        },
+        {
+          "text": "Tsinghua and PKU undergraduates far outperform MIT students on average in research",
+          "detail": "From mentoring twenty to thirty MIT undergraduates: AutoResearch demands extreme talent and IQ density, and returning to China to gather 'young geniuses' at Tsinghua and PKU is actually more advantageous than staying in the US.",
+          "timestamp": 2762,
+          "timestampLabel": "46:02"
+        },
+        {
+          "text": "99% of AI papers conceal the real research chain of thought",
+          "detail": "Apart from a few works like Ze Yuan's Physics of LM that write out the 'observe–decide–experiment' reasoning chain, most papers only present polished results—feeding papers directly to AI to learn research works terribly.",
+          "timestamp": 3538,
+          "timestampLabel": "58:58"
+        },
+        {
+          "text": "Research taste and intuition are often a fig leaf for unarticulated logic",
+          "detail": "Attributing inspiration to ineffable 'taste' just means you haven't interrogated yourself to the point of articulating the reasoning process in language or diagrams; only what can be systematized into output counts as top-tier research capability.",
+          "timestamp": 5359,
+          "timestampLabel": "1:29:19"
+        },
+        {
+          "text": "Alchemical tricks without 'phase diagrams' and applicability conditions are pure mischief",
+          "detail": "By the No Free Lunch theorem, no architecture or hyperparameter trick wins everywhere; hyping a trick's effectiveness without stating which 'phase region' it fails in leaves today's research community in confusion.",
+          "timestamp": 4015,
+          "timestampLabel": "1:06:55"
+        },
+        {
+          "text": "Anthropic's single-neuron interpretability carries strong wishful thinking",
+          "detail": "After doing mechanistic interpretability hands-on in 2022–2024, he found microscopic neuron attribution extremely fragile—change the random seed and the 'swearing neuron' ceases to exist; micro-narratives may be no more reliable than the black box.",
+          "timestamp": 4380,
+          "timestampLabel": "1:13:00"
+        },
+        {
+          "text": "Most AI for AI teams are competing on 'diligence,' not 'intelligence'",
+          "detail": "Merely improving Coding Agents to run more experiments is the '1 hit in 100 ideas' diligence route—orthogonal to the Meta-Model approach of predicting training curves to hit '1 in 3 ideas.'",
+          "timestamp": 2824,
+          "timestampLabel": "47:04"
+        },
+        {
+          "text": "Chinese investors want you profitable the day you found the company",
+          "detail": "Contrast with his Stanford advisor's neuroscience Neo Lab, where investors promised 'no commercialization pressure for three years'—China's primary market shows vastly different patience and tolerance for early-stage research projects.",
+          "timestamp": 5505,
+          "timestampLabel": "1:31:45"
+        },
+        {
+          "text": "Until you produce your own GPT-3, big tech will surely think you're fooling around",
+          "detail": "In big tech's eyes, automatically exploring new architectures via AI physics is too risky to greenlight—but precisely this blind spot in big-tech consensus leaves room for Neo Labs to grow independently.",
+          "timestamp": 4748,
+          "timestampLabel": "1:19:08"
+        },
+        {
+          "text": "Keep understanding AI physics through 'old-school research' and you'll never see the finish line in your lifetime",
+          "detail": "Physics took over a thousand years from Aristotle to Newton; AI physics through workshop-style trial and error with a few dozen students can't scale either—only pivoting to AI for AI could yield breakthroughs within three to five years.",
+          "timestamp": 1815,
+          "timestampLabel": "30:15"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "Covered head to hand in ferrofluid, permanently driven away by experimental physics",
+          "detail": "As an undergraduate, Liu felt his theoretical physics talent couldn't match senior Shunyu Yao, who had published two PRL papers, so he tried experimental physics. In one ferrofluid research experiment, he not only failed to get the desired result but got the sticky ferrofluid all over his hands and face—entering the lab only made things worse. In the dispirited confusion of his sophomore year in 2017, he encountered GANs (Generative Adversarial Networks) and was instantly struck by their beauty without demanding deep mathematics, crossing over into AI.\nLesson: Admitting your weaknesses in certain tracks isn't retreat—it's the starting point of recalibrating your energy to the intersection where positive feedback is strongest.",
+          "timestamp": 266,
+          "timestampLabel": "4:26"
+        },
+        {
+          "text": "Winning over an MIT physics advisor with a personal homepage 'bagua diagram'",
+          "detail": "When applying for his MIT physics PhD in 2020, 'AI for Science' was still considered too distant a concept, and most physics faculty showed no interest in his research plan. Only Max Tegmark, who had advocated AI for Physics as early as 2012, took an immediate liking to Liu—one reason was a grid on Liu's personal website, resembling a 'bagua diagram,' mapping the structural connections between research interests across disciplines. Max, likewise a divergent-thinking 'bird-type' thinker, felt their mental modes were highly in sync and admitted him with special dispensation.\nLesson: The rarest ability of interdisciplinary talent is seeing structural similarities between fields and expressing them through intuitive visual maps.",
+          "timestamp": 483,
+          "timestampLabel": "8:03"
+        },
+        {
+          "text": "Hand-building KAN in two weeks against a 1989 authority's rejection paper, then winning over his advisor with visualizations",
+          "detail": "During his PhD, Liu wanted to try KAN as a side project; advisor Max immediately threw at him a 1989 paper by MIT luminary Tomaso Poggio, showing the Kolmogorov-Arnold theorem couldn't translate into a practical algorithm in the worst case. But Liu believed the physical world has good structure rather than worst cases—he went into seclusion for two weeks, hand-built a prototype and trained it successfully; facing Max's 'it's still a black box' objection, he spent another week hand-writing code to produce a visualized network structure diagram. Max, a visual thinker, was instantly won over: 'We can actually see what the network is thinking!'\nLesson: Don't be scared off by a theory's 'worst-case' boundary; when people question whether your new method is still a black box, one clear visualization beats a thousand words.",
+          "timestamp": 682,
+          "timestampLabel": "11:22"
+        },
+        {
+          "text": "Deriving the formula from 'wave-particle duality,' then discovering days later it matched a 1957 Soviet theorem",
+          "detail": "Since 2021, Liu had been troubled by the philosophical split between 'connectionist neural networks' and 'symbolic physics formulas.' Inspired by wave-particle duality in quantum mechanics, he tried to construct a unified representation that was 'both a network and a formula,' writing out the mathematical equations himself. Days later, during a literature review, he was stunned to find his intuitively derived equations exactly matched the universal approximation theorem written down by two Soviet mathematicians, Kolmogorov and Arnold, in 1957—giving KAN solid mathematical backing.\nLesson: Truly first-principles, aesthetically pure architectural intuitions often converge, from below, with classical mathematical theorems.",
+          "timestamp": 894,
+          "timestampLabel": "14:54"
+        },
+        {
+          "text": "Breaking down two weeks into his Stanford postdoc: close friends and pure-academic advisors all turning to entrepreneurship",
+          "detail": "Before receiving his Tsinghua faculty offer in 2025, Liu still held MIT's 'don't mix with industry' purity. But barely two weeks into his neuroscience postdoc at Stanford, his MIT best friend Wenhao Gao—whose style matched his own—suddenly announced over dinner in the Bay Area, 'I'm starting a company doing AI for Chemistry,' and even began teaching him how to start one. Soon after, Andreas Tolias, the lab advisor Liu regarded as a 'pure scientist,' driven by the expensive instruments needed for monkey- and mouse-brain experiments, completed the pivot from secret planning to officially announcing a Neo Lab within just a few months.\nLesson: What pushes someone out of their comfort zone is usually not grand reasoning, but seeing peers and role models who closely mirror your own temperament take that step.",
+          "timestamp": 1962,
+          "timestampLabel": "32:42"
+        },
+        {
+          "text": "Declining his advisor's recruitment to found independently, preserving the technology's original DNA",
+          "detail": "When Liu confessed his startup idea to Stanford advisor Andreas, the advisor, treasuring the talent, invited him to stay: 'Stop struggling—we want to do AI for AI at our company too. Come lead it directly.' Even though it would save countless from-zero hassles, Liu thought it over and politely declined—he refused the 'living under someone else's roof' position, insisting the early core R&D route and the technology's DNA must originate from his own native conception.\nLesson: The greatest drive of a research-founder is the desire for control and faith in the native technology route; the business model can be open, but the technological soul cannot be outsourced.",
+          "timestamp": 2122,
+          "timestampLabel": "35:22"
+        },
+        {
+          "text": "A 60-day seclusion playing the 'Meta-Model' personally; on day 45, a sudden cross-modal epiphany",
+          "detail": "In early 2026, Liu launched an almost ascetic 'human experiment': for two straight months, each day he randomly drew a dataset, a model, and an optimizer combination, and before running the experiment forced his brain to predict the training curve's shape, logging daily updates on his blog. For the first few dozen days his predictions were dreadful—he couldn't even guess the trend. But around day 45, he suddenly 'Grok'-ed: not only could he nail the current curve, but after days of doing language model experiments, he could suddenly guess visual experiment curves accurately too. This human experiment convinced him the 'Meta-Model' was genuinely feasible, and he decided to externalize it into an AI system that never sleeps.\nLesson: Before training an automated AI model, a founder first running the intuition loop through their own body as a 'human prototype' is the most efficient way to validate the problem's learnability.",
+          "timestamp": 2916,
+          "timestampLabel": "48:36"
+        },
+        {
+          "text": "Turning research into 'Minecraft': forcing a written conclusion at every step to collect 100,000 thought chains",
+          "detail": "Realizing 99% of papers erase the real trial-and-error process, Liu's team began building sandbox software that is both a data collector and a 'research edition of Minecraft.' This workflow system forces Liu and a dozen-plus students and staff at Tsinghua's Qi Zhi Institute to write an evaluation and conclusion on the previous step's results before unlocking the next experiment. At 10 entries per person per day and a 20-person team yielding 200 daily, two months accumulates roughly 100,000 high-purity research thought-chain entries, used to train the 'Ziming Liu model' that predicts the 'next action.'\nLesson: What AI research lacks for automation isn't compute or new models, but the infrastructure to forcibly structure and accumulate the implicit moves and thinking in the research process.",
+          "timestamp": 3622,
+          "timestampLabel": "1:00:22"
+        },
+        {
+          "text": "Experiencing the funding temperature gap: Silicon Valley's 'three years, no commercialization talk' vs. China's endless-extension FOMO",
+          "detail": "After returning to China in March 2026 and kicking off MetaRing Intelligence's fundraising in late May, Liu keenly felt two extremes in domestic and foreign primary markets: in Silicon Valley, at the neuroscience Neo Lab he witnessed firsthand, investors explicitly said, 'Spend the first three years comfortably raising monkeys and doing R&D—no need to think about commercialization.' In China, while capital was equally FOMO-driven and invests extremely fast—even producing the spectacle of 'seed round extension after extension'—Chinese investors practically demanded a profitability path the same day. The team ultimately settled with investors on a compromise rhythm: 'a research prototype within 6–12 months, productization beginning at the one-year mark.'\nLesson: A Neo Lab landing in China cannot copy Silicon Valley's endless-lab romanticism—it must establish a clear contract between the pure-research window and productization delivery within a year.",
+          "timestamp": 5505,
+          "timestampLabel": "1:31:45"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "The 'bird-type' cross-domain transfer rule",
+          "detail": "Like Freeman Dyson's 'bird' who surveys the whole landscape, deliberately seek structural similarities across disciplines—for example, porting quantum wave-particle duality, samplers, or astronomy's three stages into neural network design.",
+          "timestamp": 553,
+          "timestampLabel": "9:13"
+        },
+        {
+          "text": "Visualize before you argue",
+          "detail": "Facing peers' objection that a new architecture is 'just another black box,' don't indulge in verbal debate—spend a week drawing the model's internal mechanisms as a structure diagram; insight visible to the human eye is the most persuasive.",
+          "timestamp": 805,
+          "timestampLabel": "13:25"
+        },
+        {
+          "text": "The 'non-worst-case universe' optimistic assumption",
+          "detail": "When a mathematical theorem gives a 'worst-case infeasible' negative result, consider whether real physics and real data have beautiful structure, and dare to validate the 'generic case' with a two-week minimal prototype first.",
+          "timestamp": 735,
+          "timestampLabel": "12:15"
+        },
+        {
+          "text": "The OPHIS five-step research structuring method",
+          "detail": "Force messy, jumpy research inspiration into a structure of Observation, Problem, Hypothesis, Intervention, Speedup—thereby distilling a trainable 'language of research.'",
+          "timestamp": 2491,
+          "timestampLabel": "41:31"
+        },
+        {
+          "text": "The three-axis decomposition of the Physics of AI",
+          "detail": "Systematically opening a model's black box requires advancing along three orthogonal axes: anatomically dissecting internal neurons and representations in space, tracking training evolution in time, and sweeping out complete phase diagrams via controlled variables across parallel universes.",
+          "timestamp": 3857,
+          "timestampLabel": "1:04:17"
+        },
+        {
+          "text": "The phase-diagram boundary rule",
+          "detail": "Following the No Free Lunch theorem, when recording any hyperparameter trick or model architecture, always mark the boundaries of the 'phase region' where it works (data volume, hyperparameter range, modality), preventing blind generalization of experience.",
+          "timestamp": 3997,
+          "timestampLabel": "1:06:37"
+        },
+        {
+          "text": "Human-model blind-test calibration",
+          "detail": "Before building an automated prediction system, first have the human brain blind-test experiment outcomes daily for dozens of days and immediately check against training curves, to cheaply verify whether the mapping from input configuration to output performance has learnable regularities.",
+          "timestamp": 2916,
+          "timestampLabel": "48:36"
+        },
+        {
+          "text": "The mandatory research-thought-chain check-in mechanism",
+          "detail": "Set a hard gate in team experiment workflows: after an experiment, a written evaluation and inference must be submitted before the next round is allowed—preventing precious 'eureka and correction trajectories' from vanishing with memory.",
+          "timestamp": 3622,
+          "timestampLabel": "1:00:22"
+        },
+        {
+          "text": "The 10% dominant-margin benchmark rule",
+          "detail": "When introducing a new method or AutoResearch to the industry, don't settle for 1% leaderboard tweaks—aim for the 'heavy punch' of a 10-point absolute gap in a vertical track, replacing verbal persuasion with hard results.",
+          "timestamp": 4573,
+          "timestampLabel": "1:16:13"
+        },
+        {
+          "text": "Demystify intuition through deep self-questioning",
+          "detail": "Whenever a 'research inspiration' arises, don't stop at the emotional level—keep asking yourself 'which premises exactly did this idea derive from and how,' forcibly translating latent-space imagery into a natural-language chain of thought.",
+          "timestamp": 5407,
+          "timestampLabel": "1:30:07"
+        },
+        {
+          "text": "Add structure when data is scarce; go end-to-end when abundant",
+          "detail": "Apply Sutton's Bitter Lesson dialectically: when research thought-chain data is extremely scarce, constraints from symbolic frameworks and Agent Harnesses are necessary; once structured corpora explode, loosen up and go end-to-end at scale.",
+          "timestamp": 3408,
+          "timestampLabel": "56:48"
+        },
+        {
+          "text": "The Neo Lab 6–12 month dual-form switching rule",
+          "detail": "Research-driven startups must protect a 6–12 month pure R&D exploration window to avoid premature mediocre commercialization; once the core prototype and the 'Grok' breakthrough land, immediately bring in business and product co-founders to amplify impact at full force.",
+          "timestamp": 5545,
+          "timestampLabel": "1:32:25"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "Opening: the 2026 US-China Neo Lab frenzy and Ziming Liu's credentials",
+          "detail": "00:00:00–00:03:11 · Analyzing the current state of young researchers founding companies at valuations of hundreds of millions of dollars, introducing guest Ziming Liu's three roles.",
+          "timestamp": 0,
+          "timestampLabel": "0:00"
+        },
+        {
+          "text": "From physics to AI: driven out by experiments, switching via GANs, and getting into MIT",
+          "detail": "00:03:11–00:10:45 · Self-deprecating that his theory couldn't match Shunyu Yao and his experiments wrecked the ferrofluid, joining Max Tegmark's group with a 'bagua interest diagram.'",
+          "timestamp": 191,
+          "timestampLabel": "3:11"
+        },
+        {
+          "text": "The birth of KAN: defying authority's warnings and neural-symbolic 'wave-particle duality'",
+          "detail": "00:10:45–00:18:15 · Building KAN in two weeks against a 1989 rejection paper, winning over his advisor with visualizations, and unexpectedly matching a 1957 theorem.",
+          "timestamp": 645,
+          "timestampLabel": "10:45"
+        },
+        {
+          "text": "Post-LLM reflections: the Transformer's hardware lottery and the vision bottleneck",
+          "detail": "00:18:15–00:25:11 · Agreeing with Saining Xie's judgment on language, pointing out that vision and the physical world's lack of abstract compression is the opportunity for new architectures.",
+          "timestamp": 1095,
+          "timestampLabel": "18:15"
+        },
+        {
+          "text": "AI is at astronomy's stage 0.5: Tycho, Kepler, and Newton",
+          "detail": "00:25:11–00:28:10 · Locating today's research level via astronomy's three stages, criticizing the industry's premature convergence into a single architectural constellation.",
+          "timestamp": 1511,
+          "timestampLabel": "25:11"
+        },
+        {
+          "text": "Taking off the scholar's gown: MIT's academic purity and a half-year breakdown at Stanford",
+          "detail": "00:28:10–00:37:25 · Witnessing best friend Wenhao Gao announce his startup within two weeks and advisor Andreas's transformation, resolving to keep his native DNA in founding a company.",
+          "timestamp": 1690,
+          "timestampLabel": "28:10"
+        },
+        {
+          "text": "The rise of Neo Labs and OPHIS: structuring the research process into a new language",
+          "detail": "00:37:25–00:44:21 · Deconstructing why talent refuses to be cogs in big tech, and unveiling the five-step structured research framework OPHIS.",
+          "timestamp": 2245,
+          "timestampLabel": "37:25"
+        },
+        {
+          "text": "Founding at home and fundraising feel: primary-market FOMO and Tsinghua/PKU talent density",
+          "detail": "00:44:21–00:48:36 · Comparing Tsinghua/PKU and MIT undergraduates, analyzing the endless-extension funding craze and the similarities and differences with Yuandong Tian's route.",
+          "timestamp": 2661,
+          "timestampLabel": "44:21"
+        },
+        {
+          "text": "A 60-day ascetic epiphany: personally playing the 'Meta-Model' to predict the Next Curve",
+          "detail": "00:48:36–00:54:43 · Blind-guessing training curves daily and suddenly grokking on day 45, establishing the route of a training meta-model to filter ideas.",
+          "timestamp": 2916,
+          "timestampLabel": "48:36"
+        },
+        {
+          "text": "Building 'Minecraft for research': collecting 100,000 research thought chains",
+          "detail": "00:54:43–01:04:17 · Pointing out that 99% of papers hide their thought chains, using a workflow system to collect 200 data points daily and train the 'Ziming Liu model.'",
+          "timestamp": 3283,
+          "timestampLabel": "54:43"
+        },
+        {
+          "text": "The Physics of AI three-axis framework: spatial anatomy, temporal evolution, and phase-diagram experiments",
+          "detail": "01:04:17–01:12:29 · Using physics phase diagrams to explain where alchemical tricks fail, and discussing connectionism's swing back toward symbolism.",
+          "timestamp": 3857,
+          "timestampLabel": "1:04:17"
+        },
+        {
+          "text": "Reassessing mechanistic interpretability: Anthropic's microscopic dilemma and AGI milestones",
+          "detail": "01:12:29–01:19:51 · Analyzing the fragility of single-neuron attribution, proposing that beating existing architectures by 10% is the true AutoResearch milestone.",
+          "timestamp": 4349,
+          "timestampLabel": "1:12:29"
+        },
+        {
+          "text": "The ultimate product vision: Training Autopilot and Vibe Training democratization",
+          "detail": "01:19:51–01:26:41 · Envisioning a future of end-to-end private model customization on a 100-RMB budget, and the ecosystem where everyone can train models.",
+          "timestamp": 4791,
+          "timestampLabel": "1:19:51"
+        },
+        {
+          "text": "Mapping the AI for AI industry and thoroughly demystifying 'research intuition'",
+          "detail": "01:26:41–01:31:45 · Comparing Tianxiang Sun, Yongchao Chen, and RSI routes side by side, deconstructing the real mechanism of intuition as a 'fig leaf.'",
+          "timestamp": 5201,
+          "timestampLabel": "1:26:41"
+        },
+        {
+          "text": "Neo Lab dual-form survival rules, the investor temperature gap, and rapid-fire Q&A",
+          "detail": "01:31:45–01:40:04 · Insisting on 6–12 months of R&D before company mode, balancing professorship and entrepreneurship, and sharing hot dry noodles and Sapiens.",
+          "timestamp": 5505,
+          "timestampLabel": "1:31:45"
+        }
+      ]
+    }
+  ]
+}
