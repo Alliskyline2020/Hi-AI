@@ -1,0 +1,546 @@
+{
+  "title": "Building Claude Code with Boris Cherny",
+  "summary": "In this episode of The Pragmatic Engineer, host Gergely Orosz sits down with Boris Cherny, Technical Member at Anthropic and creator of Claude Code. Boris is the author of O'Reilly's first book on Programming TypeScript, led company-wide (Facebook, Instagram, WhatsApp, Messenger) code quality governance at Meta, and rose four levels in seven years there. At Anthropic, he got the most dramatic lesson of his career: his very first hand-written Pull Request was rejected outright by his onboarding mentor Adam Wolff—not because the code was bad, but because \"you wrote it by hand instead of using our internal tool, Clyde.\" That wake-up call was his first \"Feel the AGI\" moment, and it directly gave birth to Claude Code, the terminal Agent tool that has swept through developers worldwide.\n\nBoris reveals, systematically and for the first time, the technical decisions and counterintuitive insights behind Claude Code's evolution from a personal hacker script into an enterprise-grade productivity engine. Early on, following the academic fashion of the time, he built a local vector database in TypeScript for RAG retrieval—only to tear it all down when code edits went out of sync and enterprise permissions proved impossible to isolate cleanly. He ultimately discovered that \"letting the model do Agentic Search directly with glob and grep\" was not only radically simpler, it crushed every sophisticated retrieval approach. Guided by the core philosophy \"never put the model in a predefined box—give it standalone tools like Bash, as per the Bitter Lesson,\" the team fought a fierce internal debate over whether to release Claude Code publicly or keep it as an internal weapon for Anthropic. They shipped it, driven by the conviction that \"you must study safety in the real wild, not in a petri dish.\" As Sonnet 4/Opus 4 crossed an intelligence threshold in May 2025 and Opus 4.5 followed at year's end, Boris uninstalled his IDE and, while vacationing in Europe, shipped 10–20 PRs a day (20–30 on normal days) entirely via AI, zero hand-written code, introducing just 2 bugs in a month.\n\nIn engineering methodology and org design, the Claude Code team has upended nearly every convention of the traditional big-tech playbook: everyone at Anthropic carries the same title, \"Member of Technical Staff,\" deliberately erasing role boundaries—which, in practice, means \"data scientists, designers, engineering managers, even finance people are writing code in the terminal.\" They have abandoned PRDs and static Figma high-fidelity mocks entirely in favor of \"Show, don't write\": 20 interactive prototypes built in a day and a half for a to-do list feature, 30 prototypes for a streamlined file reading view, and over a hundred iterations by Daisy and others for \"Agent Teams.\" A Swarm even autonomously spawned hundreds of agents over one weekend, created 100 Asana task cards, and essentially wrote the Plugins feature itself. Meanwhile, enterprise reliability is guarded by \"Claude Code self-testing + `claude -p` in CI catching ~80% of bugs + `@Claude` auto-writing lint rules + Best-of-N parallel review with dedup + humans as the final gate,\" layered with a \"Swiss cheese\" defense stack (alignment, runtime classifiers, sub-agent redacted summaries, permission prompts, and VM sandboxes).\n\nThe second half of the interview widens the lens to tech history and the programmer's future. Faced with latent demand from non-technical employees (and hobbyist users pointing a camera at sprouting tomatoes or rescuing wedding photos from dead hard drives), Felix and a small team built Claude Cowork—a desktop product with a built-in VM and Chrome extension—using Claude Code in just 10 days. With Opus 4.6 unlocking \"Uncorrelated Context Windows,\" multi-agent collaboration is emerging as a new form of test-time compute. For programmers feeling a loss of self-worth in the face of AI, Boris offers a metaphor that cuts through the cycle: 15th-century printing. Scribes—less than 1% of Europe's population—once wrote letters for illiterate kings; printing slashed costs a hundredfold and multiplied output ten-thousandfold. The scribe profession vanished, but the explosion of the written-word market gave rise to \"writers and authors.\" In this \"year of the generalist\" and \"year of ADHD-style context switching,\" the wars over languages and frameworks are dying. What matters now is systematic hypothesis-driven thinking, curiosity across swim lanes, and the courage to keep a beginner's mindset and intellectual humility while models leap forward every few months.",
+  "guest": "Boris Cherny (Creator of Claude Code)",
+  "sections": [
+    {
+      "id": "summary-0",
+      "kind": "summary",
+      "title": "Overview",
+      "paragraphs": [
+        "In this episode of The Pragmatic Engineer, host Gergely Orosz sits down with Boris Cherny, Technical Member at Anthropic and creator of Claude Code. Boris is the author of O'Reilly's first book on Programming TypeScript, led company-wide (Facebook, Instagram, WhatsApp, Messenger) code quality governance at Meta, and rose four levels in seven years there. At Anthropic, he got the most dramatic lesson of his career: his very first hand-written Pull Request was rejected outright by his onboarding mentor Adam Wolff—not because the code was bad, but because \"you wrote it by hand instead of using our internal tool, Clyde.\" That wake-up call was his first \"Feel the AGI\" moment, and it directly gave birth to Claude Code, the terminal Agent tool that has swept through developers worldwide.",
+        "Boris reveals, systematically and for the first time, the technical decisions and counterintuitive insights behind Claude Code's evolution from a personal hacker script into an enterprise-grade productivity engine. Early on, following the academic fashion of the time, he built a local vector database in TypeScript for RAG retrieval—only to tear it all down when code edits went out of sync and enterprise permissions proved impossible to isolate cleanly. He ultimately discovered that \"letting the model do Agentic Search directly with glob and grep\" was not only radically simpler, it crushed every sophisticated retrieval approach. Guided by the core philosophy \"never put the model in a predefined box—give it standalone tools like Bash, as per the Bitter Lesson,\" the team fought a fierce internal debate over whether to release Claude Code publicly or keep it as an internal weapon for Anthropic. They shipped it, driven by the conviction that \"you must study safety in the real wild, not in a petri dish.\" As Sonnet 4/Opus 4 crossed an intelligence threshold in May 2025 and Opus 4.5 followed at year's end, Boris uninstalled his IDE and, while vacationing in Europe, shipped 10–20 PRs a day (20–30 on normal days) entirely via AI, zero hand-written code, introducing just 2 bugs in a month.",
+        "In engineering methodology and org design, the Claude Code team has upended nearly every convention of the traditional big-tech playbook: everyone at Anthropic carries the same title, \"Member of Technical Staff,\" deliberately erasing role boundaries—which, in practice, means \"data scientists, designers, engineering managers, even finance people are writing code in the terminal.\" They have abandoned PRDs and static Figma high-fidelity mocks entirely in favor of \"Show, don't write\": 20 interactive prototypes built in a day and a half for a to-do list feature, 30 prototypes for a streamlined file reading view, and over a hundred iterations by Daisy and others for \"Agent Teams.\" A Swarm even autonomously spawned hundreds of agents over one weekend, created 100 Asana task cards, and essentially wrote the Plugins feature itself. Meanwhile, enterprise reliability is guarded by \"Claude Code self-testing + `claude -p` in CI catching ~80% of bugs + `@Claude` auto-writing lint rules + Best-of-N parallel review with dedup + humans as the final gate,\" layered with a \"Swiss cheese\" defense stack (alignment, runtime classifiers, sub-agent redacted summaries, permission prompts, and VM sandboxes).",
+        "The second half of the interview widens the lens to tech history and the programmer's future. Faced with latent demand from non-technical employees (and hobbyist users pointing a camera at sprouting tomatoes or rescuing wedding photos from dead hard drives), Felix and a small team built Claude Cowork—a desktop product with a built-in VM and Chrome extension—using Claude Code in just 10 days. With Opus 4.6 unlocking \"Uncorrelated Context Windows,\" multi-agent collaboration is emerging as a new form of test-time compute. For programmers feeling a loss of self-worth in the face of AI, Boris offers a metaphor that cuts through the cycle: 15th-century printing. Scribes—less than 1% of Europe's population—once wrote letters for illiterate kings; printing slashed costs a hundredfold and multiplied output ten-thousandfold. The scribe profession vanished, but the explosion of the written-word market gave rise to \"writers and authors.\" In this \"year of the generalist\" and \"year of ADHD-style context switching,\" the wars over languages and frameworks are dying. What matters now is systematic hypothesis-driven thinking, curiosity across swim lanes, and the courage to keep a beginner's mindset and intellectual humility while models leap forward every few months."
+      ]
+    },
+    {
+      "id": "quotes-1",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "Don't put the model in a box and treat it like a module with a prescribed interface inside some big program. The right worldview is that the model is its own thing—hand it standalone tools like Bash and the file system, and let it decide how to run and write programs.",
+          "detail": "Boris's core epiphany after wiring a single Bash tool into a terminal chat app on Sonnet 3.5 and letting it write its own AppleScript to find the currently playing music—on the first try. — Boris Cherny",
+          "timestamp": 1582,
+          "timestampLabel": "26:22"
+        },
+        {
+          "text": "Statistically, almost all the code we write gets thrown away—just the little loading spinner in the Claude Code terminal went through roughly 100 iterations, and only 10 to 20 survived to ship.",
+          "detail": "On why in the AI era you can throw work away and start over without hesitation (including the local vector DB RAG): the marginal cost of writing code and trial-and-error has approached zero. — Boris Cherny",
+          "timestamp": 3008,
+          "timestampLabel": "50:08"
+        },
+        {
+          "text": "Agentic Search is honestly just a fancy-sounding term for letting the model use glob and grep itself—and it beat every other sophisticated retrieval approach we tried.",
+          "detail": "On abandoning local vector-store RAG—which went stale instantly and was a permissions nightmare—and instead passing the model his own low-tech habit of searching `functionName(` when Instagram's go-to-definition broke. — Boris Cherny",
+          "timestamp": 3111,
+          "timestampLabel": "51:51"
+        },
+        {
+          "text": "Security and permissions never have a single perfect silver bullet—it's always a \"Swiss cheese model.\" Stack enough defense layers together and each layer's leak probability compounds downward until you get the nines you want.",
+          "detail": "Breaking down Claude Code's three lines of defense against prompt injection (model alignment, runtime classifier interception, sub-agent summary isolation), plus static analysis and sandboxing at the command line. — Boris Cherny",
+          "timestamp": 2900,
+          "timestampLabel": "48:20"
+        },
+        {
+          "text": "If everyone's Slack title says \"Software Engineer,\" you'll reflexively only ask them to write code and hesitate to ask product questions. But when everyone is a \"Member of Technical Staff,\" it flips that interpersonal default completely—you assume everyone can do anything.",
+          "detail": "On how Anthropic's insistence on eliminating granular job titles bakes optimism and cross-disciplinary generalist culture into everyday collaboration at the org-structure level. — Boris Cherny",
+          "timestamp": 3375,
+          "timestampLabel": "56:15"
+        },
+        {
+          "text": "Building products used to be so expensive that you had to spend enormous time writing PRDs and refining prototypes to aim before firing, because once you missed, turning around was brutal. Now building things is nearly free—and we don't even know where the bullseye is. The only solution is to fire first and feel it with your own hands.",
+          "detail": "On why the Claude Code team scrapped PRDs entirely and built 20 interactive prototypes in a day and a half for a single to-do list feature. — Boris Cherny",
+          "timestamp": 3704,
+          "timestampLabel": "1:01:44"
+        },
+        {
+          "text": "Half my ideas are wrong, and a lot of them are just bad. The key is that until I actually build and try one, I have no idea which half is bad.",
+          "detail": "On why the deeper quality behind the high-frequency prototyping culture is intellectual humility—correcting constantly through personal use, internal dogfooding, and external GitHub feedback. — Boris Cherny",
+          "timestamp": 3735,
+          "timestampLabel": "1:02:15"
+        },
+        {
+          "text": "When you see users fighting their way past obstacles to use your product with tools that were never designed for them, that's the clearest \"latent demand\" signal in the product world—it's time to build something new just for them.",
+          "detail": "Looking back at discovering non-technical staff and internet users using the terminal to monitor tomato plants and rescue wedding photos—and how the team built Claude Cowork with Claude Code in 10 days. — Boris Cherny",
+          "timestamp": 3955,
+          "timestampLabel": "1:05:55"
+        },
+        {
+          "text": "In the old world, if an approach failed a few years ago and someone proposes it again today, the veteran usually shuts them down with \"we already tried that.\" But in a world where models leap forward every few months, re-running yesterday's failed ideas is actually the smartest move.",
+          "detail": "On the new muscle engineers must build as models improve exponentially—constantly holding a \"beginner's mind\" to question the limits of your past experience. — Boris Cherny",
+          "timestamp": 4795,
+          "timestampLabel": "1:19:55"
+        },
+        {
+          "text": "In the 15th century, printing cut costs 100x and multiplied output 10,000x. The scribes—the people who wrote letters for illiterate kings—did disappear. But a whole new class of \"writers and authors\" was born, because the market for literature and knowledge expanded to a scale nobody could have imagined.",
+          "detail": "Responding to Gergely on programmers' grief over losing their coding identity, drawing the parallel to today's \"product idea owners (kings)\" and \"software engineers (scribes)\" living through the same historical moment. — Boris Cherny",
+          "timestamp": 5155,
+          "timestampLabel": "1:25:55"
+        },
+        {
+          "text": "I can't wait to get past the endless arguments over programming languages and frameworks—in a world where a model can rewrite a system in any language at will, obsessing over stylistic preferences is meaningless.",
+          "detail": "On the old baggage engineers should drop decisively in the AI era—even though Boris wrote the TypeScript book and is a heavy Scala enthusiast. — Boris Cherny",
+          "timestamp": 5543,
+          "timestampLabel": "1:32:23"
+        },
+        {
+          "text": "Even if a short attention span (ADHD) was a weakness in the deep-work era, this year is largely rewarding short attention and multi-threaded switching—my day is no longer quiet deep dives, but high-speed direction-finding across five or six parallel Claudes.",
+          "detail": "On individual traits being repriced in the AI era, paired with a warning about the social cost of eroding human deep-thinking capacity. — Boris Cherny",
+          "timestamp": 5648,
+          "timestampLabel": "1:34:08"
+        },
+        {
+          "text": "In the past, leaving a framework migration half-finished in a codebase just made the new hires suffer. Today, that same half-done state makes a large model pick the wrong path among half-finished approaches X, Y, and Z—and humans still have to clean up the mess.",
+          "detail": "Arguing from his Meta-era causal evidence that code quality moved productivity by double digits, that \"finishing migrations completely\" is just as life-or-death in the AI era. — Boris Cherny",
+          "timestamp": 1157,
+          "timestampLabel": "19:17"
+        },
+        {
+          "text": "Task boards and coordination systems like Asana were all designed for humans. But today Daisy let an Agent Swarm spin up hundreds of agents over a weekend, create 100 Asana cards, and finish all of them and ship—those coordination systems now serve models too.",
+          "detail": "On how Claude Code's Plugins feature was almost entirely decomposed and delivered autonomously by an early multi-agent swarm over an unattended weekend. — Boris Cherny",
+          "timestamp": 3885,
+          "timestampLabel": "1:04:45"
+        },
+        {
+          "text": "We love using our software engineer identity as a moat. But reality looks like the illiterate medieval kings hiring scribes—business owners knew exactly what they wanted to build, yet had to hire a middleman to translate it into code. Once that friction disappears, nobody knows how big the new economy will grow.",
+          "detail": "Echoing Boris's printing-press metaphor: when CEOs and business folks can turn ideas directly into running software, the entire software supply side will be rebuilt from scratch. — Gergely Orosz",
+          "timestamp": 5308,
+          "timestampLabel": "1:28:28"
+        }
+      ]
+    },
+    {
+      "id": "contrarian-2",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "Outside of coding, Anthropic barely writes code by hand: Boris's first PR after joining was rejected for being hand-written; today roughly 80% of Anthropic's code is written by Claude Code on average, and Boris himself hits 100% zero hand-written with Opus 4.5, has uninstalled his IDE, and ships 10–20 PRs a day with only 2 bugs in a month (far below his estimate of ~20 bugs if he'd written it himself).",
+          "detail": "Consensus: Even amid the AI coding wave, core production code at top AI labs and among veteran architects is still mostly hand-written, with AI just doing autocomplete—and hand-written code will always have fewer bugs than AI.",
+          "timestamp": 1238,
+          "timestampLabel": "20:38"
+        },
+        {
+          "text": "Don't wrap the model as a component inside a tightly orchestrated software pipeline (stubbing out certain functions to call AI). Follow the corollary of the Bitter Lesson: treat the model as an independent agent, give it only low-level general tools like Bash and file editing, and let it decide how to write programs and call tools.",
+          "detail": "Consensus: Good AI application engineering requires carefully designed deterministic state machines and narrow interfaces, constraining LLMs tightly within controlled business modules to be stable.",
+          "timestamp": 1582,
+          "timestampLabel": "26:22"
+        },
+        {
+          "text": "For searching codebases, Claude Code abandoned the industry's hottest trend—local vector database RAG—and lets the model do Agentic Search with raw `glob` and `grep` instead, because vector indexes always lag behind freshly written code and enterprise permission isolation is extremely hard to get right, while the humblest command-line search wins on accuracy.",
+          "detail": "Consensus: Embeddings + a vector database RAG pipeline is the mandatory foundation for AI coding in large codebases—without it, the model can't find cross-file context.",
+          "timestamp": 2980,
+          "timestampLabel": "49:40"
+        },
+        {
+          "text": "Anthropic internally debated intensely whether to simply keep Claude Code hidden as a secret internal weapon. The decisive motive for releasing/open-sourcing it was not grabbing developer-tool market share but safety research—Evals run only inside an internal petri dish can't surface real risk; you must observe real human-model interaction in the wild.",
+          "detail": "Consensus: Claude Code was released and became a hit because Anthropic wanted to compete with Cursor and Copilot in the commercial developer-tools race.",
+          "timestamp": 1653,
+          "timestampLabel": "27:33"
+        },
+        {
+          "text": "Claude Code's launch was anything but overnight success—it started as a research preview many people couldn't figure out how to use, with a fairly flat growth curve. The exponential inflection only came months later (May 2025) with the Opus 4 and Sonnet 4 releases. Ironically, it was Cowork, aimed at non-programmers, that exploded on day one.",
+          "detail": "Consensus: Claude Code's elegant hacker-terminal design ignited the global developer community instantly—a textbook case of a peak-at-launch phenomenon.",
+          "timestamp": 4437,
+          "timestampLabel": "1:13:57"
+        },
+        {
+          "text": "\"Give all models one shared long context\" is not better the longer it gets. The real driver of multi-agent (Agent Teams / Swarms) gains is \"Uncorrelated Context Windows\"—sub-agents don't inherit the parent window's cluttered history, which amounts to a form of test-time compute that spends tokens on independent perspectives.",
+          "detail": "Consensus: The core technical challenge of multi-agent collaboration is perfectly syncing the orchestrator's full memory and context to every sub-agent to avoid information loss.",
+          "timestamp": 4532,
+          "timestampLabel": "1:15:32"
+        },
+        {
+          "text": "Product development doesn't need PRDs or Figma high-fidelity mocks—not even project boards are essential. Anthropic's approach is \"Show, don't write\": first build 20 to a hundred working prototypes at zero cost, use them yourself to find the feel, then align—because we honestly don't know where the bullseye is.",
+          "detail": "Consensus: Scaled Silicon Valley teams must first align through detailed PRDs, design reviews, and Jira/Asana task breakdowns to avoid wasting engineering resources.",
+          "timestamp": 3556,
+          "timestampLabel": "59:16"
+        },
+        {
+          "text": "When AI inflates PR velocity, code quality assurance isn't either/or—it's a two-layer stack of AI's probabilistic and deterministic strengths: run `claude -p` in CI as the first review pass (catching ~80% of bugs), then use Best-of-N parallel agents to dedupe findings, and finally have humans `@Claude` in GitHub PRs to harden recurring issues into deterministic lint rules.",
+          "detail": "Consensus: LLM outputs are inherently non-deterministic, so either give up on AI for serious code review, or rely solely on senior engineers eyeballing every line.",
+          "timestamp": 2571,
+          "timestampLabel": "42:51"
+        },
+        {
+          "text": "Although Claude Code supports—and even built native support for—the beloved `git worktree`, creator Boris himself rarely bothers with worktree directory juggling in the terminal. He just mindlessly checks out the same repo into 5 separate folders and polls across 5 terminal tabs, only leaning on worktrees once the desktop app made them invisible.",
+          "detail": "Consensus: Proper multi-agent parallel development demands mastering advanced Git techniques like command-line `git worktree`.",
+          "timestamp": 2023,
+          "timestampLabel": "33:43"
+        },
+        {
+          "text": "Eliminating granular titles and calling everyone \"Member of Technical Staff\" isn't about looking flat and cool—it's about institutionally killing \"role bias.\" When Slack can't tell whether you're frontend, ML, or PM, everyone defaults to assuming each person can do product, code, and research—spawning cross-boundary generalists company-wide.",
+          "detail": "Consensus: Big companies use granular titles like frontend, backend, SRE, and PM for clear accountability and specialization; removing titles only creates confusion.",
+          "timestamp": 3324,
+          "timestampLabel": "55:24"
+        },
+        {
+          "text": "Even a developer tool living in a black terminal box has startling latent demand from non-technical groups—everyone in Anthropic's finance team and half the sales team run Claude Code daily, and users have wired it to cameras to watch tomatoes sprout and rescued wedding photos from dead drives. This directly spawned Cowork, built in a frantic 10 days.",
+          "detail": "Consensus: Command-line (CLI) tools carry an inherently high cognitive barrier; non-technical staff and ordinary consumers will never use a terminal interface.",
+          "timestamp": 3955,
+          "timestampLabel": "1:05:55"
+        },
+        {
+          "text": "Claude Cowork may look like a pretty lightweight Electron shell around Claude Code, but the real engineering complexity hides in the invisible security layer: to keep a non-technical user from wiping the family photo album with one sentence, the team bundled an entire local VM, OS-level delete protection integrations, backend classifiers, and a browser-extension-linked permission system.",
+          "detail": "Consensus: A desktop app like Cowork that AI can write in 10 days is essentially just a simple front-end UI shell around a big model.",
+          "timestamp": 4087,
+          "timestampLabel": "1:08:07"
+        },
+        {
+          "text": "\"We tried it years ago and it failed, so don't try again\"—that golden rule of veteran engineers is now completely obsolete. In a world where model capability jumps a level every few months, periodically re-testing architectures or product ideas that failed six months ago often means they suddenly just work.",
+          "detail": "Consensus: Software architecture and engineering practice evolve slowly; a veteran's core value is remembering past pitfalls and stopping newcomers from repeating debunked attempts.",
+          "timestamp": 4734,
+          "timestampLabel": "1:18:54"
+        },
+        {
+          "text": "A codebase with \"half-finished technical migrations (partly framework X, partly Y and Z)\" used to just torture new human hires—in the AI era it's a lethal source of prompt pollution, because models also get lost choosing among multiple half-baked patterns. Clean, consistent, fully migrated codebases causally improve LLM productivity by double-digit percentages.",
+          "detail": "Consensus: Big models have huge context windows and can understand any code, so legacy tech debt and mixed frameworks in old codebases no longer matter in the AI era.",
+          "timestamp": 1150,
+          "timestampLabel": "19:10"
+        },
+        {
+          "text": "Engineers don't need to grind single-threaded flow like traditional \"Deep Work\" devotees—in the new workflow of managing 5–10 parallel agents, a \"short attention span\" and rapid context-switching (the Year of ADHD) have become a rare career advantage that's conspicuously rewarded.",
+          "detail": "Consensus: A top programmer's core competitive edge is always hours of uninterrupted immersive deep focus; frequent context switching is an efficiency killer.",
+          "timestamp": 5648,
+          "timestampLabel": "1:34:08"
+        },
+        {
+          "text": "Even though everyone assumes Claude Code has erased the barriers to programming and language choice no longer matters, Boris still strongly recommends in his book list a close read of Functional Programming in Scala and doing all the exercises three times—because even when AI writes all the code, learning to \"think in types and define type signatures first\" remains the supreme foundational mental training for steering models.",
+          "detail": "Consensus: In the AI era the model handles every language's syntax, so grinding functional programming and complex type-system exercises is a pointless dragon-slaying skill.",
+          "timestamp": 5123,
+          "timestampLabel": "1:25:23"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "At Anthropic, submitting a hand-written code PR gets rejected by your mentor.",
+          "detail": "Boris's first PR after joining was rejected by Adam Wolff purely for being hand-written, and he was told to rerun it with the early, crude script Clyde—a moment marking a complete paradigm shift at a frontier AI lab.",
+          "timestamp": 1238,
+          "timestampLabel": "20:38"
+        },
+        {
+          "text": "I uninstalled my IDE—and only noticed a month later that I hadn't opened it once.",
+          "detail": "During internal dogfooding of Opus 4.5, Boris found Claude Code in the terminal could handle 100% of his programming work; the IDE went from necessity to wasted disk space.",
+          "timestamp": 1892,
+          "timestampLabel": "31:32"
+        },
+        {
+          "text": "Today, the first thing I do after waking up is launch a few cloud Claude Code sessions from my phone's iOS app.",
+          "detail": "Six months ago he'd never have imagined writing code from a phone; now, via cloud environments and SessionStart hooks, orchestrating agents from mobile accounts for a third to nearly half of Boris's output.",
+          "timestamp": 2138,
+          "timestampLabel": "35:38"
+        },
+        {
+          "text": "The \"Product Requirements Document (PRD)\" simply does not exist on our team.",
+          "detail": "In an era where writing code is nearly free, instead of writing thousands of words to align, build 20 clickable, runnable prototypes in a day and a half—one second of hands-on use tells you whether it's good.",
+          "timestamp": 3556,
+          "timestampLabel": "59:16"
+        },
+        {
+          "text": "Don't build a RAG vector database—letting the model search code itself with `glob` and `grep` is stronger.",
+          "detail": "Local indexes go stale against newly edited code and carry gnarly enterprise permission-isolation holes; the humblest terminal command-line search beats every hot research keyword.",
+          "timestamp": 3049,
+          "timestampLabel": "50:49"
+        },
+        {
+          "text": "Even the finance person on our Claude Code team now writes code in the terminal every day.",
+          "detail": "It spread from a data scientist drawing terminal ASCII charts with Claude Code; now every engineer, PM, designer, manager, and finance person on the team uses it to edit code or run financial forecasts directly.",
+          "timestamp": 3500,
+          "timestampLabel": "58:20"
+        },
+        {
+          "text": "Never veto a new idea at work with \"we tried it before and it didn't work\"—retest every few months.",
+          "detail": "In the old world, technology moved slowly, so a veteran's veto was experience; in the new world, models swap brains every few months, and yesterday's dumb idea may be today's killer feature.",
+          "timestamp": 4795,
+          "timestampLabel": "1:19:55"
+        },
+        {
+          "text": "Programmers are living the fate of the 15th-century medieval scribe—but the next billion-dollar company may come from a single cross-boundary generalist.",
+          "detail": "The printing press didn't eliminate people who write; it transformed scribes into authors and enlarged the market ten-thousandfold. When \"kings\" no longer need a translator-middleman, solo builders or small teams combining engineering + business + design will boom.",
+          "timestamp": 5354,
+          "timestampLabel": "1:29:14"
+        },
+        {
+          "text": "I can't wait to bury the endless religious wars over programming languages and code style.",
+          "detail": "As long as type boundaries and architectural intent are clear, AI can implement in any framework and rewrite at a keystroke when you're unsatisfied—arguing over indentation and language superiority is officially over.",
+          "timestamp": 5543,
+          "timestampLabel": "1:32:23"
+        },
+        {
+          "text": "This is the year that short attention spans (ADHD) and multi-threaded context switching get richly rewarded.",
+          "detail": "The work shape has shifted from solo deep dives writing functions to watching five or six terminal windows and mobile Claudes report progress; people who can switch context at high frequency are capturing all the upside.",
+          "timestamp": 5648,
+          "timestampLabel": "1:34:08"
+        },
+        {
+          "text": "What truly worries me most is actually since joining Anthropic: AI safety is far more urgent than I imagined when I was reading science fiction.",
+          "detail": "He once followed safety as a sci-fi fan's curiosity; after seeing last year's emerging risks firsthand at a frontier lab, safety became the belief Boris revised most—and his top source of anxiety.",
+          "timestamp": 5476,
+          "timestampLabel": "1:31:16"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "Selling Pokémon cards at 13 on eBay with the `<blink>` tag, and the TI-83 calculator assembly cheating case",
+          "detail": "Boris's programming awakening came from two intensely pragmatic, scrappy paths: at 13, selling Pokémon cards on eBay, he discovered that adding an HTML `<blink>` tag could take a card from 49 cents to 99 cents. That same year in middle school math, he wrote BASIC programs on his TI-83 graphing calculator to store answers; when test questions changed the parameters, he rewrote a general-purpose solver, and when the problems got harder still, he dropped to assembly for speed—and bought a serial cable to share the programs with the whole class. The result: everyone got an A on the next exam, and the teacher caught on, warning him \"never again.\" \nLesson: The most effective way to learn programming has never been memorizing syntax—it's learning on the spot with a pragmatic goal like \"double the card price\" or \"solve this real problem in front of me.\"",
+          "timestamp": 132,
+          "timestampLabel": "2:12"
+        },
+        {
+          "text": "Riding a motorcycle to camp out at UCSF for two days, uncovering why doctors would never open the app in 5 minutes",
+          "detail": "Early at YC medical-software startup Actual Diagnosis, Boris built a cardiology clinical decision-tree app running in browser SVG for doctors—but after launch, DAU was dead silent. So he rode his motorcycle to UCSF Medical Center and shadowed doctors for two days, and instantly understood: between patients, a doctor had only a 5-minute walk to a computer; the hospital's ancient machines took 3 minutes to boot and 30 seconds to open IE6, and by the time they logged into the system, the 5 minutes were gone. The team rewrote an Android version overnight—doctors still didn't use it, because with a cohort of residents trailing behind, they didn't want to be seen heads-down on a phone, which undermined their authority. \nLesson: No matter how elegant the tech rendering, if it doesn't fit the user's physical time window and workplace social psychology, DAU is destined to hit zero—engineers must stake out the scene like detectives.",
+          "timestamp": 314,
+          "timestampLabel": "5:14"
+        },
+        {
+          "text": "Moving to rural Nara, Japan with his wife for remote work—getting \"forced\" by Instagram's awful stack into becoming Meta's company-wide code quality boss",
+          "detail": "In 2021, Boris's wife got a job in Nara, Japan's ancient capital, and he moved with her from California across time zones to rural Japan, joining Instagram's small Tokyo team doing exploratory Labs work. Accustomed to Facebook's world-class Hack/HHVM/GraphQL/React infrastructure, he was so tormented by Instagram's mangled Python/Django/Cython stack—type checks broken, go-to-definition broken—that he couldn't ship new products at all. So he paused the exploratory work to fix DevInfra and drive monorepo migrations—and that grew into owning code quality across Facebook, IG, WhatsApp, and Messenger, plus causal-inference proof that code quality directly contributed double-digit percentages to engineering productivity. \nLesson: Great engineers don't just complain about bad infrastructure—they turn \"fixing the toolchain and finishing half-done migrations\" into leverage that unlocks the whole company's biggest value.",
+          "timestamp": 828,
+          "timestampLabel": "13:48"
+        },
+        {
+          "text": "Rejected at Anthropic for a hand-written PR, then taming the \"crude Python script Clyde\" in half a day",
+          "detail": "After leaving Meta for Anthropic, Boris dutifully hand-wrote a Pull Request as usual. His onboarding mentor Adam Wolff rejected it outright with one line: \"You should use Clyde for this.\" Clyde—the internal precursor, then known as Clyde—was a research-grade Python hack that took 40 seconds just to start, had no agent loop, and required passing a pile of cryptic arguments. Boris spent half a day figuring out how to \"properly serve this tool\" and tuning the prompt—then Clyde one-shot a fully working PR. It was August–September 2024, and it was his first visceral \"Feel the AGI\" moment. \nLesson: When a new-paradigm tool shows up in your org, even a crude and clunky one, forcing yourself to abandon the old craft and grind on it for half a day is often exactly the threshold of a cognitive leap.",
+          "timestamp": 1194,
+          "timestampLabel": "19:54"
+        },
+        {
+          "text": "Asking the terminal \"what song am I listening to?\"—Sonnet 3.5 writes its own AppleScript to query the player",
+          "detail": "Boris originally wrote a small terminal chat tool just to learn how Anthropic's public API worked (he couldn't even be bothered to draw a UI at first). When Tool Use shipped, he casually wired in a single Bash tool and, on a whim, asked: \"What music is playing on my computer right now?\" The model didn't hesitate—it wrote a little sed/AppleScript program on the spot to open and query his music player, and reported the exact song title. That second AGI epiphany made it unmistakably clear: models naturally crave calling tools autonomously, and you should never cripple that with hard-coded interfaces. \nLesson: When designing AI agents, don't rush to pile on complex business wrappers—give a strong model a sufficiently general low-level execution environment (like Bash), and it will often detonate emergent capabilities beyond expectations.",
+          "timestamp": 1446,
+          "timestampLabel": "24:06"
+        },
+        {
+          "text": "One month of \"coding vacation\" in Europe: 10–20 PRs a day, zero hand-written lines, only 2 bugs",
+          "detail": "As Opus 4.5 dogfooding opened internally, Boris took his laptop to Europe in December to work remotely while traveling. For an entire month he casually shipped 10 to 20 PRs a day (20–30 on normal days) of varying complexity—from a few-line changes to thousand-line new features—all generated by Opus 4.5 and Claude Code, without typing a single line of code himself; he only realized afterward that he had uninstalled his IDE. In the month-end review, Opus had introduced roughly 2 bugs all month—whereas Boris reckoned writing that volume by hand himself would have planted at least 20. \nLesson: Once a model crosses the coding-reliability threshold, the engineer's bottleneck shifts completely from \"typing and fixing syntax errors\" to \"defining precisely what to change and reviewing in parallel.\"",
+          "timestamp": 1945,
+          "timestampLabel": "32:25"
+        },
+        {
+          "text": "From a spreadsheet notebook to `@Claude` in a PR one-shot generating lint rules",
+          "detail": "Back when he dodged all meetings from Japan across time zones, Boris was one of Meta's most prolific code reviewers. He had an obsessive habit: every time a review flagged \"terrible parameter naming\" or a \"React anti-pattern,\" he'd note it in a spreadsheet—and once the same line accumulated three or four hits, he'd immediately write a static lint rule to automate it shut. Now at Anthropic, when he spots a codifiable issue in a colleague's code, he doesn't open a spreadsheet or write AST himself—he just comments `@Claude please write a lint rule for this pattern and add it` in the GitHub PR, and it's handled on the spot. \nLesson: Instantly converting probabilistic model-review findings into deterministic static lint rules is the ultimate flywheel for snowballing an organization's engineering standards.",
+          "timestamp": 2465,
+          "timestampLabel": "41:05"
+        },
+        {
+          "text": "Letting Claude Code \"start itself\" in a subprocess for end-to-end self-checks, with CI intercepting 80% of bugs",
+          "detail": "How do you best test changes to Claude Code itself? The team never even hard-wrote this instruction—but starting from Opus 4/4.5, the model began spontaneously launching the new version of itself in a Bash subprocess to run end-to-end verification after editing Claude Code's source, muttering \"hey, do I still work?\" Combined with mounting `claude -p` (the Agent SDK) in CI as the first code-review pass, AI automatically intercepts ~80% of bugs and fixes on the spot what can be fixed, leaving human engineers to do the final safety and logic review. \nLesson: The strongest agent verification loop is making the software capable of \"bootstrapped self-testing,\" then coupling AI's first-pass filtering with human final review inside CI.",
+          "timestamp": 2537,
+          "timestampLabel": "42:17"
+        },
+        {
+          "text": "One weekend, a Swarm spawns hundreds of agents: writing its own spec, creating 100 Asana cards, delivering Plugins",
+          "detail": "Claude Code's \"Plugins\" feature was originally a big project. About three months ago, team member Daisy decided on a wild experiment with the then-very-early Swarm multi-agent prototype: she put Claude into the dangerous isolated-container mode with a single instruction—\"Your task is to build Plugins. First write the spec yourself, then create a board in Asana and break it into a task list, then dispatch the tasks to your sub-agents to complete.\" She let the system run for an entire weekend: Swarm autonomously hatched hundreds of agents, created roughly 100 Asana task cards, and implemented them one by one—and the Plugins that shipped was essentially that weekend's output. \nLesson: A multi-agent swarm combined with an external project board and an isolated sandbox can already compress \"requirements decomposition → parallel execution → delivery\" into an unattended weekend batch job.",
+          "timestamp": 3872,
+          "timestampLabel": "1:04:32"
+        },
+        {
+          "text": "Building the hit Claude Cowork in 10 days—born from watching tomatoes sprout, rescuing wedding photos, and finance people writing code",
+          "detail": "The Anthropic team had long sensed a strange \"latent demand\": someone on Twitter showed off wiring Claude Code to a camera to cheer daily as their tomatoes sprouted; someone used it to rescue wedding photos from a corrupted hard drive; internally, the finance team and half of sales were gritting their teeth using the command line. So Felix—who helped create Electron early on—took a few people, added a Cowork tab to the existing Claude desktop app, reused the underlying Agent SDK directly, and poured the real engineering effort into safeguarding non-technical users: a VM sandbox against repo-wiping accidents, backend classifiers, and Chrome-extension-linked permissions. From decision to launch took about 10 days, and its growth slope instantly outpaced Claude Code's own early days. \nLesson: Don't daydream about new product lanes in conference rooms—go observe which \"non-target users\" are stubbornly using your hacker tool to solve problems from other worlds.",
+          "timestamp": 3935,
+          "timestampLabel": "1:05:35"
+        },
+        {
+          "text": "The lazy hack behind the weekly team progress sheet: Cowork opens the spreadsheet and Slack simultaneously to nag engineers one by one",
+          "detail": "Boris personally uses no task board, but to aggregate the whole Claude Code team's weekly progress he maintains a high-level summary spreadsheet. During his weekly nagging routine, he just hands the job to Claude Cowork with its Chrome extension: \"Check which rows in this sheet still have no status, then DM the corresponding engineers on Slack to nudge them.\" Cowork automatically opens two browser tabs, cross-references the sheet's roster, and pings everyone precisely in Slack in one go (only one name got stuck on autocomplete), wiping out the weekly management chore in a single shot. \nLesson: The most powerful agent entry point for non-technical users isn't the CLI—it's a cross-app agent that can safely take over browser tabs and workplace messaging.",
+          "timestamp": 4217,
+          "timestampLabel": "1:10:17"
+        },
+        {
+          "text": "Stumbling onto the Japanese edition of his TypeScript book in a small-town Japanese bookstore—then forgetting the syntax but keeping the \"type thinking\"",
+          "detail": "After writing O'Reilly's first Programming TypeScript book, Boris moved to rural Nara, Japan. One day browsing a local bookstore, he found the Japanese translation of his own book on the shelf—an unbearably cool moment—even though, after two straight years of writing only Python, he had forgotten most of the TypeScript syntax himself. But he stresses that the habits forged running the world's largest TypeScript meetup in SF, learning conditional and literal types from Anders Hejlsberg, and doing the Functional Programming in Scala exercises three times over—\"always think about the type signature first\"—remain his core weapon when reviewing model-generated code. \nLesson: Any language's syntax will eventually be forgotten or taken over by AI, but the interface-abstraction intuition built through strong typing and functional training becomes architectural judgment that never depreciates.",
+          "timestamp": 5028,
+          "timestampLabel": "1:23:48"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "Always understand one layer below your working layer (Understand the layer under)",
+          "detail": "A decade ago, writing JavaScript meant knowing the V8 virtual machine and framework internals; today, building AI products requires getting your hands on RL, model capability boundaries, and public APIs—otherwise you miss debugging levers nobody else can see.",
+          "timestamp": 1400,
+          "timestampLabel": "23:20"
+        },
+        {
+          "text": "Build your code tools hackable—don't force everyone into the same workflow",
+          "detail": "No two engineers' workbenches or mental flows are identical. Rather than prescribing one best practice, expose hooks (like SessionStart), slash commands, multi-entry points, and permission allowlists so users can assemble their own.",
+          "timestamp": 2000,
+          "timestampLabel": "33:20"
+        },
+        {
+          "text": "Use `explanatory` mode for unfamiliar codebases; use `plan mode` with parallel sessions once you're fluent",
+          "detail": "When entering a new project, switch to `explanatory` or `learn` output mode via `/config` to build a mental model; once you know the structure, always hit `Shift+Tab` twice into Plan Mode, align on the plan repeatedly, then one-shot the implementation.",
+          "timestamp": 2232,
+          "timestampLabel": "37:12"
+        },
+        {
+          "text": "Build a self-evolving code defense with \"probabilistic AI detection + deterministic lint hardening\"",
+          "detail": "Run `claude -p` in CI as the first reviewer to catch ~80% of issues; whenever a repeatable bad pattern appears, `@Claude` in the PR to add a deterministic lint rule, then leave humans to do the final review.",
+          "timestamp": 2711,
+          "timestampLabel": "45:11"
+        },
+        {
+          "text": "Start with a single general-purpose tool and watch for emergence—don't wrap the model in complex architecture too early",
+          "detail": "In a new project's prototyping phase, don't reach for RAG vector stores or fine-tuning pipelines first; give a strong model the simplest `Bash`, `glob`, `grep`, and file I/O tools, and let \"Agentic Search\" and natural evolution prove necessity.",
+          "timestamp": 3100,
+          "timestampLabel": "51:40"
+        },
+        {
+          "text": "Design agent security with a \"Swiss cheese\" layered defense—never trust a single point of protection",
+          "detail": "WebFetch-style prompt injection defense requires three stacked layers: base-model alignment, runtime classifier interception, and sub-agent summary isolation—plus command-line static analysis, allowlists, and OS-level VM sandboxes as backstops.",
+          "timestamp": 2900,
+          "timestampLabel": "48:20"
+        },
+        {
+          "text": "Practice the brute-force prototyping of \"Show, don't write\"",
+          "detail": "Kill the long PRD; exploit zero marginal cost to build 20 to 100 runnable prototypes for the same key interaction (like a collapsible file view or multi-agent UX), filter them yourself, dogfood internally for a few weeks, then iterate on real user complaints.",
+          "timestamp": 3629,
+          "timestampLabel": "1:00:29"
+        },
+        {
+          "text": "Once a migration starts, finish it decisively—never leave \"three half-done frameworks\" in the codebase",
+          "detail": "A half-finished state drags on human newcomers (double-digit productivity loss) and makes large models frequently pick wrong among multiple coexisting legacy frameworks. Using AI tooling to sweep away historical migrations in one go is a high-ROI investment.",
+          "timestamp": 1157,
+          "timestampLabel": "19:17"
+        },
+        {
+          "text": "Use \"Uncorrelated Context Windows\" as test-time scaling",
+          "detail": "Cramming one window with history causes mutual pollution; when a complex task defeats a single agent, use Best-of-N parallelism or Agent Teams to dispatch sub-agents with fresh, zeroed contexts—trading tokens for a higher ceiling.",
+          "timestamp": 4532,
+          "timestampLabel": "1:15:32"
+        },
+        {
+          "text": "Track \"non-target users' workaround behavior\" to discover the next hit product",
+          "detail": "When non-technical people put up with friction to accomplish daily tasks through your hacker terminal, immediately pull a small team to ship a dedicated simplified version on the existing base plus safety guardrails (like a VM + browser extension).",
+          "timestamp": 3955,
+          "timestampLabel": "1:05:55"
+        },
+        {
+          "text": "Re-test \"ideas that were previously debunked\" every few months",
+          "detail": "Break the seniority arrogance of \"we tried it before and it failed.\" After each new model release, actively re-run the agent or multimodal ideas that didn't work six months ago—cultivating radical intellectual humility.",
+          "timestamp": 4766,
+          "timestampLabel": "1:19:26"
+        },
+        {
+          "text": "Design the \"type signature\" first, then let the model fill in the implementation",
+          "detail": "No matter how languages and frameworks evolve, clear data-structure boundaries and type contracts are the skeleton keeping complex systems from unraveling—and they set the quality floor for model-generated code.",
+          "timestamp": 5123,
+          "timestampLabel": "1:25:23"
+        },
+        {
+          "text": "Evolve toward \"systematic hypothesis-driven thinking + cross-swim-lane generalism\"—drop language dogma",
+          "detail": "Let go of code style and framework biases; keep the methodology of scientifically locating bugs and validating PMF hypotheses, while actively stepping outside the engineering swim lane to master product, design, finance, and business decisions.",
+          "timestamp": 5562,
+          "timestampLabel": "1:32:42"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "01 · Opening highlights and host's introduction",
+          "detail": "00:00:00–00:02:07 · Previewing Boris shipping 10–24 PRs a day with zero hand-written code, the printing-press metaphor, and the backstory of his first hand-written PR being rejected; Gergely Orosz introduces the guest and sponsors.",
+          "timestamp": 0,
+          "timestampLabel": "0:00"
+        },
+        {
+          "text": "02 · A hacker kid's pragmatic programming awakening",
+          "detail": "00:02:07–00:04:04 · At 13, doubling Pokémon card prices on eBay with the `<blink>` tag; in middle school, writing an assembly math solver on a TI-83 calculator and selling it to the whole class.",
+          "timestamp": 127,
+          "timestampLabel": "2:07"
+        },
+        {
+          "text": "03 · Early startups and riding a motorcycle to stake out UCSF",
+          "detail": "00:04:04–00:11:26 · Dropping out of economics for vertical review sites and early YC medical software; riding to the hospital to shadow doctors and discovering they physically couldn't open a webpage or phone app within their 5-minute windows.",
+          "timestamp": 244,
+          "timestampLabel": "4:04"
+        },
+        {
+          "text": "04 · Seven years and four promotions at Meta: from remote Nara to company-wide code quality",
+          "detail": "00:11:26–00:19:41 · The Facebook Groups attachment, moving to Nara, Japan in 2021 to work remotely across time zones with his wife, rescuing Instagram's broken stack, and proving via causal inference that code quality contributed double-digit productivity.",
+          "timestamp": 686,
+          "timestampLabel": "11:26"
+        },
+        {
+          "text": "05 · Anthropic onboarding shock: hand-written PR rejected and the first AGI epiphany",
+          "detail": "00:19:41–00:23:03 · Joining Anthropic driven by sci-fi and a safety mission; his first hand-written PR rejected by Adam Wolff; one-shotting a PR with the crude Clyde script—his first \"Feel the AGI\" moment.",
+          "timestamp": 1181,
+          "timestampLabel": "19:41"
+        },
+        {
+          "text": "06 · The birth of Claude Code: the Bash tool and the internal battle over releasing it",
+          "detail": "00:23:03–00:31:14 · The AppleScript music-lookup epiphany: \"don't put the model in a box\"; the debate over \"keep it as an internal weapon or release it into the wild to study safety,\" then shipping—and capturing 80% of internal code.",
+          "timestamp": 1383,
+          "timestampLabel": "23:03"
+        },
+        {
+          "text": "07 · The uninstalled-IDE workflow: 5 parallel terminals and launching tasks from bed on a phone",
+          "detail": "00:31:14–00:40:32 · The step-change from Opus 4.5 (a zero-hand-written month in Europe with 2 bugs), 5-folder parallel Plan Mode, desktop Worktree, and waking up to spin up cloud agents from iOS.",
+          "timestamp": 1874,
+          "timestampLabel": "31:14"
+        },
+        {
+          "text": "08 · Code review in the AI era: from spreadsheets to `@Claude` writing lint",
+          "detail": "00:40:32–00:47:07 · Claude spontaneously self-testing via child processes, CI's `claude -p` intercepting 80% of bugs, `@Claude` in PR comments auto-writing static lint rules, and Best-of-N deduplicated review.",
+          "timestamp": 2432,
+          "timestampLabel": "40:32"
+        },
+        {
+          "text": "09 · Minimal architecture, dropping RAG, and Swiss-cheese security defense",
+          "detail": "00:47:07–00:55:11 · The core query loop structure, three-layer prompt-injection protection and the origin of Bash permission prompts, plus why they threw out the local vector database for `glob` + `grep`.",
+          "timestamp": 2827,
+          "timestampLabel": "47:07"
+        },
+        {
+          "text": "10 · Org culture: no titles, no PRDs, everyone writes code, and brute-force prototyping",
+          "detail": "00:55:11–01:05:10 · How \"Member of Technical Staff\" erases role boundaries; data scientists and finance all in the terminal; 20 prototypes in a day and a half, and a Swarm building 100 Asana cards over a weekend to create Plugins.",
+          "timestamp": 3311,
+          "timestampLabel": "55:11"
+        },
+        {
+          "text": "11 · Building Claude Cowork in ten days: catching non-programmers' latent demand",
+          "detail": "01:05:10–01:14:51 · From the tomato-watching and hard-drive-rescue signals to Felix integrating a VM sandbox and Chrome extension in 10 days—unpacking the invisible security complexity and the steeper early growth than Claude Code's.",
+          "timestamp": 3910,
+          "timestampLabel": "1:05:10"
+        },
+        {
+          "text": "12 · Agent Teams and the test-time compute of \"Uncorrelated Context Windows\"",
+          "detail": "01:14:51–01:18:20 · Disentangling long context, auto-compaction, Skills, and sub-agent context isolation—and why Opus 4.6 finally made multi-agent Swarms qualitatively different.",
+          "timestamp": 4491,
+          "timestampLabel": "1:14:51"
+        },
+        {
+          "text": "13 · Intellectual humility, the loss of coding identity, and the 15th-century printing-press metaphor",
+          "detail": "01:18:20–01:30:11 · Responding to Karpathy-style falling-behind anxiety and programmers' \"grief period,\" and reshaping the industry's imagination through the story of medieval scribes becoming writers and authors after the printing press.",
+          "timestamp": 4700,
+          "timestampLabel": "1:18:20"
+        },
+        {
+          "text": "14 · The year of generalists, the year of ADHD, escalating safety anxiety, and the closing book list",
+          "detail": "01:30:11–01:38:00 · Abandoning language wars while keeping hypothesis-driven and type-first thinking; deeper AI safety worries from firsthand experience; plus recommendations including a Liu Cixin short story, Accelerando, and Functional Programming in Scala.",
+          "timestamp": 5411,
+          "timestampLabel": "1:30:11"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,564 @@
+{
+  "title": "132. A 3-Hour Conversation with Galbot Founder Gao Jiyang: The Catfish, Zeng Guofan, Waymo vs. Momenta's Two Sides, One Wolf, and Xu Huazhe's Departure",
+  "summary": "This three-hour deep-dive dissects the growth trajectory and engineering-pragmatist methodology of Gao Jiyang, founder of Xinghaitu (Galbot), a leading Chinese embodied AI company. Born in Shijiazhuang in 1992, Gao describes himself not as a天赋-style genius like Yang Zhilin, but someone who earned early admission to Tsinghua's EE department through physics olympiad via \"summarization patterns plus multiplied practice sets.\" A failed Stanford summer research stint his junior year left him without a strong recommendation letter and derailed his PhD applications; he rebuilt himself by rereading a biography of Zeng Guofan—abandoning the \"Confucian purist\" ideal in favor of a results-driven philosophy of \"how many people and resources you can mobilize to get things done.\" After meeting Tang Xiaoou in his senior year and training his first neural network as an intern at SenseTime, he was struck by the magic of \"AI summarizing patterns from data on its own\" and locked in on AI as his direction.\n\nAfter graduating early from USC in three and a half years with four to five top-conference papers, Gao worked at two culturally opposite autonomous-driving benchmarks: at Waymo, the \"engineers' paradise,\" he collaborated with Zhao Hang on VectorNet while spotting Waymo's lack of a strong founder, big-company malaise, and the heavy legacy of dozens of perception modules inherited from 2008; in early 2021 he returned to China and joined Momenta as a \"catfish,\" rotating across perception, localization, planning/control, and delivering highway NOA to SAIC, where blunt scolding from OEMs and a results-driven meritocracy transformed him from a \"technology R&D mindset\" to \"customer-centricity.\"\n\nIn late 2023, Gao walked away from nearly $10 million in Momenta equity options to co-found Xinghaitu with Tian Wei and Zhao Hang. The interview fully retraces the company's contrarian evolution: quickly killing its still-immature drone-delivery story in early 2024, establishing \"intelligence defines the body,\" launching the wheeled dual-arm R1, and following Crossing the Chasm's \"developer market pyramid\" toward productivity use cases; insisting on in-house robot development solely to build a real-world physical data loop; publicly calculating for the first time the industrial ledger of \"200–250 RMB per hour of real-robot data collection\"; dissecting the on-device latency constraints of a \"VLM + VLA dual-system\"; and laying out the \"demo in the wild\" validation ladder before landing warehouse bin-picking and automaker SPS kitting deployments.\n\nFacing a valuation that grew 30x in two years to over 10 billion RMB, a team of 200+, and the sensitive departure of co-founder Xu Huazhe, Gao candidly breaks down embodied AI's full-chain \"propagation cycles\" (robot supply chain 12–18 months, data 6–12 months, algorithms just 2–3 months), argues the core moat lies in pragmatic innovation and computed ROI, and explains deciding to support Xu's 2C home-market exploration as an investor while he himself holds the line on 10,000-unit productivity shipments. The whole conversation answers the opening question: long-chain, dirt-covered embodied AI has no room for pure technical romanticism—the founder must be a \"wolf that sticks its head into the soil.\"",
+  "guest": "Gao Jiyang (Founder & CEO of Xinghaitu/Galbot)",
+  "sections": [
+    {
+      "id": "summary-0",
+      "kind": "summary",
+      "title": "Overview",
+      "paragraphs": [
+        "This three-hour deep-dive dissects the growth trajectory and engineering-pragmatist methodology of Gao Jiyang, founder of Xinghaitu (Galbot), a leading Chinese embodied AI company. Born in Shijiazhuang in 1992, Gao describes himself not as a天赋-style genius like Yang Zhilin, but someone who earned early admission to Tsinghua's EE department through physics olympiad via \"summarization patterns plus multiplied practice sets.\" A failed Stanford summer research stint his junior year left him without a strong recommendation letter and derailed his PhD applications; he rebuilt himself by rereading a biography of Zeng Guofan—abandoning the \"Confucian purist\" ideal in favor of a results-driven philosophy of \"how many people and resources you can mobilize to get things done.\" After meeting Tang Xiaoou in his senior year and training his first neural network as an intern at SenseTime, he was struck by the magic of \"AI summarizing patterns from data on its own\" and locked in on AI as his direction.",
+        "After graduating early from USC in three and a half years with four to five top-conference papers, Gao worked at two culturally opposite autonomous-driving benchmarks: at Waymo, the \"engineers' paradise,\" he collaborated with Zhao Hang on VectorNet while spotting Waymo's lack of a strong founder, big-company malaise, and the heavy legacy of dozens of perception modules inherited from 2008; in early 2021 he returned to China and joined Momenta as a \"catfish,\" rotating across perception, localization, planning/control, and delivering highway NOA to SAIC, where blunt scolding from OEMs and a results-driven meritocracy transformed him from a \"technology R&D mindset\" to \"customer-centricity.\"",
+        "In late 2023, Gao walked away from nearly $10 million in Momenta equity options to co-found Xinghaitu with Tian Wei and Zhao Hang. The interview fully retraces the company's contrarian evolution: quickly killing its still-immature drone-delivery story in early 2024, establishing \"intelligence defines the body,\" launching the wheeled dual-arm R1, and following Crossing the Chasm's \"developer market pyramid\" toward productivity use cases; insisting on in-house robot development solely to build a real-world physical data loop; publicly calculating for the first time the industrial ledger of \"200–250 RMB per hour of real-robot data collection\"; dissecting the on-device latency constraints of a \"VLM + VLA dual-system\"; and laying out the \"demo in the wild\" validation ladder before landing warehouse bin-picking and automaker SPS kitting deployments.",
+        "Facing a valuation that grew 30x in two years to over 10 billion RMB, a team of 200+, and the sensitive departure of co-founder Xu Huazhe, Gao candidly breaks down embodied AI's full-chain \"propagation cycles\" (robot supply chain 12–18 months, data 6–12 months, algorithms just 2–3 months), argues the core moat lies in pragmatic innovation and computed ROI, and explains deciding to support Xu's 2C home-market exploration as an investor while he himself holds the line on 10,000-unit productivity shipments. The whole conversation answers the opening question: long-chain, dirt-covered embodied AI has no room for pure technical romanticism—the founder must be a \"wolf that sticks its head into the soil.\""
+      ]
+    },
+    {
+      "id": "quotes-1",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "Zeng Guofan went from a Confucian purist in his twenties to a man of great real-world achievement by forty. The one sentence that made me see the light: how many people and how many resources can you actually mobilize to get things done with you.",
+          "detail": "Reflecting on his low point after failing to secure a strong recommendation from his Stanford summer research mentor and watching elite-school applications fall through—and how historical biography rebuilt his sense of purpose. — Gao Jiyang",
+          "timestamp": 850,
+          "timestampLabel": "14:10"
+        },
+        {
+          "text": "What is engineering thinking? Decomposition plus measurement—break a complex problem down until it's lines of code, measure it down until it's unit tests.",
+          "detail": "Summarizing the foundational professional training from two years at Waymo, and stressing that this engineering methodology applies equally to full robot hardware. — Gao Jiyang",
+          "timestamp": 3179,
+          "timestampLabel": "52:59"
+        },
+        {
+          "text": "For an organization to succeed, mistakes are fine—but there must be someone strong enough to stand up and say \"we were wrong, we're changing.\" The most dangerous thing is dispersed power with no one able to correct course.",
+          "detail": "Contrasting Waymo's slow architectural transition due to the absence of a strong founder with Cao Xudong's decisive style at Momenta. — Gao Jiyang",
+          "timestamp": 2539,
+          "timestampLabel": "42:19"
+        },
+        {
+          "text": "Being customer-centric doesn't mean doing whatever customers say—it means helping them excavate their real needs. The opposite of customer-centricity is \"self-growth-centric\" or \"technical-superiority-centric,\" and both are wrong for running a company.",
+          "detail": "On the biggest mindset shift from leaving Momenta: even internal upstream-downstream teams must treat each other as customers. — Gao Jiyang",
+          "timestamp": 4916,
+          "timestampLabel": "1:21:56"
+        },
+        {
+          "text": "Real-world physical data costs \"1 yuan to buy and 5 to 10 yuan to train on.\" If the data quality is low, you're wasting all your massive compute money on training.",
+          "detail": "Breaking down the total cost structure of intelligence, and why Xinghaitu insists on high-quality real-robot data rather than blindly piling up low-quality data. — Gao Jiyang",
+          "timestamp": 7065,
+          "timestampLabel": "1:57:45"
+        },
+        {
+          "text": "The data pyramid is right—but who says the simulation base and the real-data apex must follow some fixed ratio? Everything should be defined by what problems the intelligence needs to solve.",
+          "detail": "Pushing back on the industry's mainstream claim that \"real data is too expensive and simulation must fill the gap,\" noting that data recipes come from experiments, not gut feeling. — Gao Jiyang",
+          "timestamp": 7354,
+          "timestampLabel": "2:02:34"
+        },
+        {
+          "text": "Bought data is usually garbage, because a supplier who doesn't understand foundation models has no idea how to define a data system; you must govern data collection with model understanding.",
+          "detail": "Explaining why a startup that owns the robot, the algorithms, and the collection loop actually beats overseas software-only giants on the data side. — Gao Jiyang",
+          "timestamp": 8708,
+          "timestampLabel": "2:25:08"
+        },
+        {
+          "text": "The propagation cycle for robot hardware and supply chain is 12 to 18 months, data systems add another 6 to 12 months, while in the open-source era algorithm innovation propagates in just two to three months.",
+          "detail": "Confronting skepticism about the importance of algorithms after co-founder Xu Huazhe's departure, using \"propagation cycles\" for the first time to calculate embodied AI's full-chain moat. — Gao Jiyang",
+          "timestamp": 9320,
+          "timestampLabel": "2:35:20"
+        },
+        {
+          "text": "Idealism cannot become fantasy. The foundation for realizing idealism is computing ROI every single day.",
+          "detail": "Explaining Xinghaitu's core value of \"pragmatic innovation\" and its step-by-step three-year rhythm of planning. — Gao Jiyang",
+          "timestamp": 9400,
+          "timestampLabel": "2:36:40"
+        },
+        {
+          "text": "At their root, values come down to two things: what you choose and refuse when facing trade-offs, and who you give benefits to and withhold them from.",
+          "detail": "On how Xu Huazhe's departure and early core-team adjustments ultimately strengthen the company's long-term strategic resolve. — Gao Jiyang",
+          "timestamp": 9455,
+          "timestampLabel": "2:37:35"
+        },
+        {
+          "text": "Language models can be romantic—going viral on a screen is fine. But robotics naturally requires sticking your head into the soil; no romance allowed, only pragmatism.",
+          "detail": "Answering Zhang Xiaojun's question about why the embodied AI world sees almost no Liang Wenfeng– or Yang Zhilin–style technical romantics. — Gao Jiyang",
+          "timestamp": 9695,
+          "timestampLabel": "2:41:35"
+        },
+        {
+          "text": "Robots in videos always look far better than in reality; please have some patience for real-world robots—but it will happen.",
+          "detail": "Revealing the enormous gap between public perception of robotics and frontline delivery reality. — Gao Jiyang",
+          "timestamp": 10972,
+          "timestampLabel": "3:02:52"
+        },
+        {
+          "text": "Don't look for opportunities in industries where \"things work fine without AI,\" like AI-plus labels or search advertising; find physical-world industries where AI is the absolute underlying variable and nothing works without it.",
+          "detail": "Reconstructing his methodology upon finishing his PhD, when he turned down SenseTime (outsourcing-heavy delivery), Google ads, and pure cloud APIs to choose autonomous driving. — Gao Jiyang",
+          "timestamp": 1810,
+          "timestampLabel": "30:10"
+        },
+        {
+          "text": "Fundraising has never been a positive signal for me. Every successful raise brings only the weight of responsibility—real positive feedback can only come from 10,000-unit-class shipments.",
+          "detail": "Looking back at the biggest sources of positive and negative feedback after reaching a 10-billion valuation, noting his low sensitivity to external mockery and doubt. — Gao Jiyang",
+          "timestamp": 10622,
+          "timestampLabel": "2:57:02"
+        },
+        {
+          "text": "Big tech's deadliest threat to a new business isn't talent or money—it's synergy with existing businesses. But embodied AI supply is entirely non-automotive legacy parts and demand spans thousands of industries, so big tech has no business-synergy advantage here.",
+          "detail": "Analyzing the real odds for independent embodied AI startups when giants like Li Auto, XPeng, and ByteDance enter robotics. — Gao Jiyang",
+          "timestamp": 8908,
+          "timestampLabel": "2:28:28"
+        },
+        {
+          "text": "Turn \"training robots\" into \"training human employees\"—a few demonstrations plus a few self-practice runs and it works stably and autonomously. That's the vision on page one of Xinghaitu's deck.",
+          "detail": "Laying out the endgame blueprint of foundation model + post-training tooling + the robot itself as a three-in-one product. — Gao Jiyang",
+          "timestamp": 9563,
+          "timestampLabel": "2:39:23"
+        }
+      ]
+    },
+    {
+      "id": "contrarian-2",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "For a large-model or AI-algorithm company entering embodied AI, the first move is not building a general-purpose \"brain\"—it's personally grinding through the most unfamiliar terrain: the robot itself and its supply chain. Without your own hardware platform, you get neither the physical-world data loop nor any sellable commercial product.",
+          "detail": "Consensus: A startup dense with AI talent should play to its strengths by building the general embodied \"brain\" and algorithm models, leaving hardware to mature robot manufacturers.",
+          "timestamp": 5745,
+          "timestampLabel": "1:35:45"
+        },
+        {
+          "text": "At the current stage, operation intelligence shouldn't blindly chase bipedal humanoids. Wheels plus a torso (the R1) isn't a compromise—it's \"intelligence defining the body\"—because joint control of bipedal gait and dual-arm manipulation (loco-manipulation) remains unsolved, and forcing bipedalism only drags down operation-model development.",
+          "detail": "Consensus: Bipedal humanoids are the ultimate form for general scenarios, and wheeled dual-arm platforms are merely a transitional compromise from immature technology.",
+          "timestamp": 6088,
+          "timestampLabel": "1:41:28"
+        },
+        {
+          "text": "Selling to universities and labs is not a stopgap for niche research budgets—it's a strategically mandatory step along Crossing the Chasm. The developer market itself is a tiered pyramid from academic giants and big-tech forward labs to second-tier developers; you must win the innovators first before moving to productivity mainstream.",
+          "detail": "Consensus: A developer business selling to academic research institutions has an extremely low ceiling and fragmented customers; truly valuable robotics companies should go straight after factories or homes.",
+          "timestamp": 6192,
+          "timestampLabel": "1:43:12"
+        },
+        {
+          "text": "Real-robot data collection isn't as \"unaffordable\" as outsiders calculate. Per frontline operating ledgers (3–4 hours of human reset support per hour, robots depreciated over a 1,000-hour actuator lifespan), fully-loaded cost is only 200–250 RMB per hour of real data. And buying 10,000 robots to build a centralized capture farm is a false proposition—real scenarios plus crowdsourced distribution is the scalable answer.",
+          "detail": "Consensus: Real-robot data collection costs hundreds of billions, with two shifts and four people per robot plus a 10,000-robot capture facility—the economics simply don't work, so simulation-generated data is mandatory.",
+          "timestamp": 7148,
+          "timestampLabel": "1:59:08"
+        },
+        {
+          "text": "The reason we don't blindly trust cheap simulation data to \"save collection costs\" is that the cost ratio of data collection to model training is roughly 1:5 to 1:10—training on low-quality data with a sim-to-real gap looks like saving money on collection but burns multiples more on compute.",
+          "detail": "Consensus: Simulation data has near-zero marginal cost, so you should deploy massive synthetic data and add only small amounts of real data during fine-tuning to cut costs.",
+          "timestamp": 7065,
+          "timestampLabel": "1:57:45"
+        },
+        {
+          "text": "There's no reversed causality where \"the business model requires selling robots to labs, so we tout real data as most effective.\" It's precisely because 99.9% of problems in autonomous driving could only be solved by real road-test data that we inferred the model: build robots first, serve developers first.",
+          "detail": "Consensus: Robot makers emphasizing \"real-robot data matters most\" are really just trying to sell their own data-collection robots to labs and capture centers.",
+          "timestamp": 7518,
+          "timestampLabel": "2:05:18"
+        },
+        {
+          "text": "Pure algorithm innovation currently offers the shortest moat in embodied AI: hardware and supply chain propagate over 12–18 months, the data loop adds 6–12 months, channels take 6 months minimum—while in an open-source environment, first-tier teams replicate top algorithms in 2–3 months. Enormous investment, minimal anti-copying barrier.",
+          "detail": "Consensus: The core, scarcest moat in embodied AI is cutting-edge algorithm and model-architecture innovation; hardware and engineering can be filled in later.",
+          "timestamp": 9320,
+          "timestampLabel": "2:35:20"
+        },
+        {
+          "text": "Split the brain into a dual system—a cloud-side VLM for high-level planning and an on-device millisecond VLA for execution—rather than forcing a single end-to-end model. Most industrial and commercial scenarios involve only twenty to thirty fixed action combos, so running a lightweight VLA on-device avoids cloud latency and doesn't need tens-to-hundreds-of-billions-parameter inference models.",
+          "detail": "Consensus: As compute improves, unified end-to-end multimodal large models (directly outputting actions) will replace hierarchical dual systems as the sole endgame.",
+          "timestamp": 8444,
+          "timestampLabel": "2:20:44"
+        },
+        {
+          "text": "Compared with Google DeepMind and other overseas giants, Chinese startups with robot-building capability actually hold the overall advantage in creating robotics foundation models—big tech has strong talent and compute, but lacks real-world physical data most of all, and outsourced purchased data is of dubious quality because suppliers don't understand models.",
+          "detail": "Consensus: Overseas giants and top labs own the underlying LLM foundation and massive compute clusters, so startups can hardly compete with them on embodied foundation models.",
+          "timestamp": 8553,
+          "timestampLabel": "2:22:33"
+        },
+        {
+          "text": "Automakers entering humanoid robotics don't have the \"business-synergy crushing advantage\" they had in LLMs or smart driving—automotive components barely carry over to embodied robots, and driving data can't solve fine hand manipulation. Everyone is back on the same starting line of organization and capital.",
+          "detail": "Consensus: Automakers like Li Auto, XPeng, and Tesla, holding massive vehicle-side data and mature supply chains, naturally form a dimensional advantage over startups in robotics.",
+          "timestamp": 8908,
+          "timestampLabel": "2:28:28"
+        },
+        {
+          "text": "Waymo isn't \"science-driven\" and Tesla isn't \"engineering-driven\"—Waymo inherited extremely strong engineering genes from Google, and both are top-tier at engineering. What really created the early gap was leadership's willpower to pursue AI-native restructuring and whether a founder existed who could make final calls and correct course.",
+          "detail": "Consensus: Waymo is the academic scientific route moving slowly, while Tesla is the pragmatic engineering route iterating brutally on fleet data.",
+          "timestamp": 2792,
+          "timestampLabel": "46:32"
+        },
+        {
+          "text": "Even at \"engineers' paradise\" Waymo—with world-class infrastructure, a gentle boss, and ample budget—aspiring founders actually grow faster at Momenta, \"directly scolded by Chinese OEM bosses and working weekends.\" The latter forces you to confront the brutal real world and commercial delivery.",
+          "detail": "Consensus: A Silicon Valley top-lab engineering environment provides the greatest technical vision and freedom, while high-pressure, overworking, hyper-competitive companies only drain creative talent.",
+          "timestamp": 4400,
+          "timestampLabel": "1:13:20"
+        },
+        {
+          "text": "Choosing jobs after a PhD shouldn't hinge on prestige and AI buzz—strip out industries that \"would exist without AI\" (like traditional search ads, where neural nets merely optimize), and bet fully on sectors where AI is the absolute variable and the industry wouldn't exist without it (physical-world AI).",
+          "detail": "Consensus: For AI PhD graduates, doing ads/recommendation algorithms at Google/Meta or generic AI enablement at big tech is the highest-paying, safest career choice.",
+          "timestamp": 1897,
+          "timestampLabel": "31:37"
+        },
+        {
+          "text": "Great robot deployment scenarios shouldn't prioritize China's local service industries first (like country-specific hotel or retail non-standard scenarios). Step one must be globally uniform industrial/commercial jobs with strong payment capacity in both the West and the US (like tilted-bin bin picking and automaker SPS kitting).",
+          "detail": "Consensus: China has the richest commercial service scenarios and labor-substitution demand, so robots should land in domestic hotels, restaurants, and stores first before going abroad.",
+          "timestamp": 7821,
+          "timestampLabel": "2:10:21"
+        },
+        {
+          "text": "Publishing top-conference papers isn't a matter of luck; it's a fully engineerable pipeline (three playbooks—\"build a new dataset / improve efficiency on an existing problem / cut cost and supervision\" plus labmates' shared bandwidth and doubled submissions). That's how you graduate precisely on time in three and a half years.",
+          "detail": "Consensus: Publishing at CVPR/ICCV depends heavily on research inspiration and reviewer luck, and PhDs typically need five to six years to graduate naturally.",
+          "timestamp": 1691,
+          "timestampLabel": "28:11"
+        },
+        {
+          "text": "Necessary \"pie-painting\" is a legal and essential driver of business—making employees, customers, investors, and suppliers believe the future is achievable itself mobilizes the resources to make it happen. The real test isn't whether you paint the pie, but whether you go all-out to deliver every pie you've promised.",
+          "detail": "Consensus: A credible hard-tech founder should talk less and do more, refuse all external \"vision-painting,\" and only speak up once the product is fully mature.",
+          "timestamp": 9823,
+          "timestampLabel": "2:43:43"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "Robots in videos always look far better than reality—the industry has no room for romanticism",
+          "detail": "Embodied AI's chain is extremely long and covered in dirt. Approach robots with the technical romanticism of LLMs, and the long delivery cycles and hardware wear will bring only immense suffering.",
+          "timestamp": 10972,
+          "timestampLabel": "3:02:52"
+        },
+        {
+          "text": "Outsourced, purchased robot data is probably garbage, because suppliers don't understand models",
+          "detail": "Everyone wants to buy ready-made data to feed large models, but without understanding a foundation model's feature boundaries and distribution needs, collection teams will produce massive volumes of useless samples—wasting 5 to 10x the training compute money.",
+          "timestamp": 8708,
+          "timestampLabel": "2:25:08"
+        },
+        {
+          "text": "Algorithm innovation is currently the lowest-ROI moat: huge investment, and rivals learn it in two or three months",
+          "detail": "In an era of full open-source and instant paper releases, pure algorithm leads hold a two-to-three-month window; what locks out rivals for 18+ months is robot supply chain, real-data loops, and offline channels.",
+          "timestamp": 9320,
+          "timestampLabel": "2:35:20"
+        },
+        {
+          "text": "Waymo's biggest disease isn't technology—it's the lack of a strong founder who can make final calls and correct course",
+          "detail": "Waymo has extremely high talent density and engineering rivaling Tesla, but with Google's founders not directly minding it, everything moved cautiously and the shift from 2008-era modularization to AI-native took years longer than it should.",
+          "timestamp": 2517,
+          "timestampLabel": "41:57"
+        },
+        {
+          "text": "Waymo is living comfortably in \"engineers' paradise\"; getting scolded at Momenta is how you see the real world",
+          "detail": "At Waymo you never face difficult B2B customers—everything is warm and democratic. But founders must sooner or later face a brutal market; Momenta's meritocracy of daily scolding from OEMs forged real kung fu.",
+          "timestamp": 4400,
+          "timestampLabel": "1:13:20"
+        },
+        {
+          "text": "\"Self-growth-centric\" or \"technical-superiority-centric\"—both are entirely wrong ways to run a company",
+          "detail": "Technology-driven teams most easily slide into becoming a closed-off giant research institute. Only \"customer-centricity\" forces the team through the test of real money, keeping them from betraying the founding mission.",
+          "timestamp": 4963,
+          "timestampLabel": "1:22:43"
+        },
+        {
+          "text": "Idealism without ROI is fantasy; idealism survives only by running the numbers daily",
+          "detail": "Gao Jiyang considers himself an idealist too, but argues a startup must first survive—every R&D spend and exploration must show its real contribution to short-term returns and long-term strategic optionality.",
+          "timestamp": 9400,
+          "timestampLabel": "2:36:40"
+        },
+        {
+          "text": "I like going where things don't work yet and making them work; XPeng's smart driving already worked, so I didn't go",
+          "detail": "Choosing his 2021 employer after returning to China, he evaluated NIO/XPeng/Li Auto, Huawei, and Momenta—deliberately picking the then-unfinished mass-production program and the department needing holes filled, throwing himself in as the \"catfish.\"",
+          "timestamp": 3405,
+          "timestampLabel": "56:45"
+        },
+        {
+          "text": "Nobody in embodied AI is less wolfish than anyone else—every company leading today is a wolf",
+          "detail": "Asked what animal Xinghaitu resembles, he first thought of a wolf, then admitted that in the trillion-dollar physical-world long march, every leading peer iterates relentlessly through weekends without rest.",
+          "timestamp": 10334,
+          "timestampLabel": "2:52:14"
+        },
+        {
+          "text": "Building a centralized capture farm with 10,000 robots is itself a false proposition",
+          "detail": "Refuting exaggerated outsider math like \"buy 10,000 robots for 1 billion+ and hire 40,000 people\"—the right answer is crowdsourced, distributed collection in real scenarios, not a closed centralized capture farm.",
+          "timestamp": 7225,
+          "timestampLabel": "2:00:25"
+        },
+        {
+          "text": "Traditional robot arms completely break down against thousands of non-standard SKUs—that's when VLA gets its turn",
+          "detail": "In warehouse tilted-bin picking and automaker SPS kitting, AGVs and traditional grippers solved transport but not generalized grasping across shapes—the real entry point for the new generation of end-to-end operation models.",
+          "timestamp": 8056,
+          "timestampLabel": "2:14:16"
+        },
+        {
+          "text": "In late 2023, with a business plan for \"autonomous delivery\" that reads like a joke, we still raised two rounds",
+          "detail": "The angel investors weren't buying the then-unreliable paper direction—they were buying the team itself: Gao Jiyang, Zhao Hang, and Tian Wei, this hardcore Tsinghua-plus-autonomous-driving lineup.",
+          "timestamp": 5101,
+          "timestampLabel": "1:25:01"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "Falling into a low after Stanford summer research, then reading Zeng Guofan to shift from \"purist to pragmatist\"",
+          "detail": "The summer of his junior year, Gao Jiyang went to Stanford for the UGVR research program on medical imaging, but inexplicably failed to get his mentor's strong recommendation—dooming all his dream schools and leaving offers only from USC, UCSD, and others whose letters that mentor hadn't written. Amid deep frustration he read history and biography voraciously, encountering how Zeng Guofan—twenties-era moralizing \"Confucian purist\"—was hammered by reality into the forty-year-old man who trained the Xiang Army and deeply understood \"mobilizing people and resources to get things done.\" In his senior year he seized a small-scale Tsinghua exchange with Tang Xiaoou to win a SenseTime internship; after hand-training his first neural network in the startup building, he had a bicycle-riding epiphany: \"AI will replace humans in summarizing patterns from data.\"\nLesson: The smooth path of elite education often obscures real purpose; unexpected setbacks can force a foundational mental rebuild—from chasing prestige to mastering real resource deployment and result delivery.",
+          "timestamp": 768,
+          "timestampLabel": "12:48"
+        },
+        {
+          "text": "Three paper playbooks plus shared inspiration bandwidth: PhD done on schedule in three and a half years",
+          "detail": "Entering USC's PhD lab, Gao immediately made clear his goal wasn't academia but early industry entrepreneurship—so he worked backward from a rigid schedule of \"graduate in four years = 4 to 5 top-conference papers (CVPR/ICCV),\" submitting by the end of year one. He distilled three playbooks for top papers (pioneer a new dataset, boost performance on an existing problem, cut cost and supervision), and when his research ideas outstripped his personal bandwidth, he proactively shared them with labmates for team collaboration, multiplying output. With his 70-something Indian advisor's blessing, he graduated early in just three and a half years, at the end of 2018.\nLesson: Even academic publishing, which seems heavily luck-dependent, can be made far more certain through engineered categorization and team-leverage.",
+          "timestamp": 1526,
+          "timestampLabel": "25:26"
+        },
+        {
+          "text": "Reading Waymo's entire historical codebase on weekends, writing VectorNet with Zhao Hang",
+          "detail": "Working on prediction at Waymo, the industry norm rendered HD maps into images fed into CNNs—limited receptive fields badly distorted long-range road information. While Zhao Hang preferred deriving approaches from first principles, Gao spent weekends reading Waymo's entire historical codebase to trace its engineering evolution. Combining their strengths, they represented the map directly with vectors and a self-attention-based graph neural network, publishing and shipping VectorNet, which the whole industry later cited widely.\nLesson: Reading historical code reveals a complex system's real compromises and evolution logic better than reading papers alone; a \"supply-side principle thinker\" paired with a \"demand-side problem thinker\" is the optimal R&D combo.",
+          "timestamp": 2898,
+          "timestampLabel": "48:18"
+        },
+        {
+          "text": "Being Momenta's \"catfish,\" delivering SAIC's IM amid blunt scolding from OEMs",
+          "detail": "In early 2021 Gao returned to China to join Momenta with a resolve to \"do mass production, get close to customers,\" right as the company won the SAIC IM project and painfully transformed from research institute to product-delivery company (with Ren Shaoqing departing around the same time). Cao Xudong and Sun Gang deployed Gao as a flexible firefighting \"catfish\"—moving him from perception to rebuilding localization and planning from rule-based to deep learning, and finally to owning the highway NOA mass-production delivery to SAIC. The team churned constantly, slogged to midnight six days a week, and took face-to-face rebukes from OEM clients like \"fail and you're out—Cao Xudong can come explain.\"\nLesson: Leaping from Silicon Valley's comfort zone into China's B2B mud, though painful short-term, trains technical talent in high-frequency hard battles to rapidly parachute into unfamiliar modules, decompose problems, and deliver results.",
+          "timestamp": 3779,
+          "timestampLabel": "1:02:59"
+        },
+        {
+          "text": "Tearing down competitors' robots with \"image search,\" starting from a gifted little toolbox",
+          "detail": "When the three pure-AI-software PhDs started the company in late 2023, they knew nothing about hardware—didn't even know how to disassemble the robots they'd bought. Gao could only photograph unfamiliar parts and search Taobao by image for sellers. A later hire, who became structural lead, visited the office, saw them dismantling machines with such crude gear that he found it \"truly pitiful,\" and gifted Gao a toolbox full of screwdrivers, hammers, tweezers, and pliers.\nLesson: There's no dignified shortcut for a software-bred hard-tech team to learn hardware—dropping the elite-school and big-tech halo and starting from Taobao part searches is the real first act of sticking your head into the soil.",
+          "timestamp": 5338,
+          "timestampLabel": "1:28:58"
+        },
+        {
+          "text": "Two trips to Shenzhen to recruit Yang Zeyi, the 1997-born robotics-training entrepreneur from SUSTech",
+          "detail": "As hardware fumbling worsened, an investor from 5Y Capital (which hadn't invested in Xinghaitu) introduced Yang Zeyi—born in 1997, a SUSTech graduate then running a robotics training startup for middle and high schoolers. One conversation left Gao astonished: in a field where Gao knew nothing about mechanics, Yang articulated with clear frameworks and deep insight how a robot's mechatronic system should be built. Gao flew to Shenzhen twice to court him, and in January 2024 brought him in as partner and chief mechatronics engineer, leading all of Xinghaitu's core robot architecture design since.\nLesson: The best test for recruiting a partner who fills your weaknesses is: in the domain most alien to you, who can explain it in a structured 1-2-3 and hit the essence.",
+          "timestamp": 5480,
+          "timestampLabel": "1:31:20"
+        },
+        {
+          "text": "In early 2024, killing \"autonomous delivery\" the moment the first robot shipped, and retelling the story",
+          "detail": "Xinghaitu's initial fundraising rested on the story of \"reusing autonomous driving for last-mile delivery plus door-opening and elevator-pressing,\" which secured early rounds from IDG, Baidu Ventures, and See Fund. But in February–March 2024, as first-generation hardware just got going, Gao sharply realized that \"the robot, supply chain, intelligence, and customers were all immature\"—forcing last-mile delivery would die without a burial ground. He decisively pivoted, killing the delivery direction and re-anchoring on \"wheeled dual-arm focused on manipulation + entering the developer market first.\"\nLesson: Don't grind a doomed strategy with tactical diligence just because a story raised money. Decisively refuting yourself as the product first emerges and rebuilding the path takes more courage than blind persistence.",
+          "timestamp": 6515,
+          "timestampLabel": "1:48:35"
+        },
+        {
+          "text": "Zhu Xiaohu exits, IDG backs against the wind: a 30-million angel bet in a cold market",
+          "detail": "In 2023, embodied AI was far from today's consensus darling—many couldn't even distinguish humanoid robots from embodied AI. Through Tsinghua classmate Li Yikang, Gao was introduced to IDG's Shao Hui and Li Xiaojun. While Zhu Xiaohu of GSR exited mid-process over doubts about robotics, IDG still led and Baidu Ventures followed with a 30-million-RMB angel round (pre/post-money around 200 million RMB). IDG told them outright: \"the delivery you're planning definitely won't work—go back and rethink it\"—yet still paid for the people and the potential.\nLesson: True early-stage angel investing buys not the inevitably flawed current deck, but the team's rate of correction and capacity to evolve after hitting reality.",
+          "timestamp": 5150,
+          "timestampLabel": "1:25:50"
+        },
+        {
+          "text": "\"Demo in the wild\": grabbing whatever customers pull from their pockets in Singapore and the US",
+          "detail": "To break out of the robotics industry's limits—edited \"demo in video\" or \"demo in the office\" on a controlled desk under specific lighting—Xinghaitu trained its VLA on self-collected high-quality real-robot data, open-sourced its dataset and the G0 model globally in August 2025, and launched the out-of-the-box G0 Plus integrated with R1 Lite in early 2026. At customer sites in Singapore, Korea, and the US and at investor annual meetings, Gao invited audiences to pull whatever they liked from their pockets—masks, earphones, gum—and place them on the table; the robot grabbed them all zero-shot, no fine-tuning.\nLesson: Whether technology has truly crossed the threshold shows in whether it can escape the controlled greenhouse and perform \"demo in the wild\" at unfamiliar sites—the mandatory exam on the road to productivity commercialization.",
+          "timestamp": 8362,
+          "timestampLabel": "2:19:22"
+        },
+        {
+          "text": "Zhao Hang's month of weekend-less grinding before G0 Plus launched—pragmatic wolfishness embodied",
+          "detail": "After August 2025, when co-founder Zhao Hang took unified charge of the foundation model team, he had to deliver the world's first integrated robot-plus-foundation-model out-of-the-box release by January 2026. Zhao Hang led the intelligence team in lockstep with the hardware team through a month of weekend-less, high-intensity joint debugging. Gao admits he is often \"very pushy and hot-tempered\" about progress, but the remarkably even-keeled Zhao Hang absorbed the pressure with immense tenacity and shipped on time.\nLesson: A startup team's wolfishness isn't slogans—it's tech and hardware teams advancing in parallel before self-imposed deadlines, sacrificing weekends to honor every external promise.",
+          "timestamp": 10372,
+          "timestampLabel": "2:52:52"
+        },
+        {
+          "text": "A graceful split and a values trade-off: addressing co-founder Xu Huazhe's departure",
+          "detail": "The interview was recorded as co-founder and Tsinghua professor Xu Huazhe was about to leave. Gao didn't dodge: both shared the long-term vision but differed on emphasis—\"compute ROI now and pragmatically serve productivity customers\" versus \"exploring ahead of the curve in 2C home applications.\" A smooth handoff was completed internally back in August 2025, with Zhao Hang taking over the full foundation model team. Xinghaitu not only gracefully supported Xu's 2C exploration but committed to invest in the first round of his new company.\nLesson: When partners split over stage priorities and values trade-offs, completing the internal separation of duties early on principles of \"earned merit and fact-based honesty,\" while continuing support as an investor, is the most mature win-win.",
+          "timestamp": 9090,
+          "timestampLabel": "2:31:30"
+        },
+        {
+          "text": "Valuation up 30x in two years to 10 billion; re-forming the org every 3–5 months",
+          "detail": "From a scrappy dozen-person team valued around 300 million RMB at the first round in January 2024, to a new financing closing above 10 billion in 2026 (bringing in Geely, BAIC, Zhengxin, Jinding, plus six existing investors following/oversubscribing), the team grew more than 20x past two hundred people. Gao treats the company as \"a five-year, twenty-fold continuous startup run,\" built an open \"big-hexagon partner intake mechanism,\" successively bringing in Yang Zeyi, Yu Lei, and CFO Tian Qi—of formidable finance pedigree, who led the 10-billion round—and proactively makes partial organizational adjustments every three to five months.\nLesson: A surging valuation doesn't destroy companies; organizational complexity falling behind business expansion does. Quarter-level micro-adjustments to structure and generous equity-sharing with top outside talent prevent high-speed growth from spiraling out of control.",
+          "timestamp": 9953,
+          "timestampLabel": "2:45:53"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "Screen startups and careers by \"does the industry exist without AI?\"",
+          "detail": "Don't be fooled by \"AI-plus\" buzzwords. If traditional statistical models or manual rules already ran the industry (like search advertising), AI is just icing on the cake; commit only to new tracks that absolutely cannot exist without AI.",
+          "timestamp": 1897,
+          "timestampLabel": "31:37"
+        },
+        {
+          "text": "Master any unfamiliar complex system with a \"decompose + measure\" loop",
+          "detail": "Whether writing software algorithms or building robot mechatronics, the way into any unfamiliar domain is always the same: decompose the big system into minimal testable units, and use unit tests and process monitoring feedback to expand effective actions and shrink ineffective ones.",
+          "timestamp": 3179,
+          "timestampLabel": "52:59"
+        },
+        {
+          "text": "Use a \"big-hexagon partner mechanism\" to cover the founder's weaknesses",
+          "detail": "On a track where the five-year goal is 10–20x growth, don't fantasize about being an all-around superhuman—generously split meaningful equity percentages at each key stage and keep recruiting partners significantly stronger than you in their domain.",
+          "timestamp": 5622,
+          "timestampLabel": "1:33:42"
+        },
+        {
+          "text": "Allocate R&D and capital budgets by \"moat propagation cycle\"",
+          "detail": "Before deciding where to commit your main forces, calculate how many months rivals need to learn each layer: supply chain (12–18 months) and the data loop (+6–12 months) deserve far heavier asset-backed early investment than pure open-source algorithms (2–3 months).",
+          "timestamp": 9272,
+          "timestampLabel": "2:34:32"
+        },
+        {
+          "text": "Do the data math with \"cost per hour × training amplification factor\"",
+          "detail": "Evaluate collection schemes not just by the per-sample sticker price but by the 1:5–1:10 training-compute amplification factor—prefer regulated real-robot collection at 200–250 RMB/hour over low-quality simulation data that wastes ten times the compute.",
+          "timestamp": 7065,
+          "timestampLabel": "1:57:45"
+        },
+        {
+          "text": "Let \"intelligence requirements\" drive \"body design\" and the \"data pyramid\"",
+          "detail": "Never pre-commit to \"must be bipedal humanoid\" or \"the pyramid must be 1:10:100.\" Every hardware DOF decision and per-modality data ratio (UMI / real-robot teleop / POV) must serve the generalization and measured ROI of the target intelligence task.",
+          "timestamp": 6088,
+          "timestampLabel": "1:41:28"
+        },
+        {
+          "text": "Cross the tech-product chasm along the \"developer pyramid\"",
+          "detail": "Before end-user productivity matures, commercialize level by level along the five-tier pyramid \"academic titans — big-tech frontier labs — enterprise second-tier developers — system integrators — end users,\" collecting real money and feedback without chasing fake demand.",
+          "timestamp": 6318,
+          "timestampLabel": "1:45:18"
+        },
+        {
+          "text": "Use a pragmatic \"cloud VLM + on-device VLA\" decoupling for model selection",
+          "detail": "Facing industrial/commercial scenarios that often need only twenty to thirty fixed action combos, plus brutal on-device compute and latency limits, don't force a 100B-parameter inference model on board—keeping action execution in a lightweight on-device VLA offers the best deployment economics.",
+          "timestamp": 8444,
+          "timestampLabel": "2:20:44"
+        },
+        {
+          "text": "Filter first deployment scenarios through \"four hard checks\"",
+          "detail": "A quality early-stage robot business scenario must simultaneously satisfy: operation speed requirements below 80–90% of humans, precision at centimeter not millimeter level, tolerably low cost of failure, and globally uniform industrial/commercial formats (with strong payment capacity in the West and the US).",
+          "timestamp": 7764,
+          "timestampLabel": "2:09:24"
+        },
+        {
+          "text": "Scale real-robot data via \"real scenarios + crowdsourced distribution\"",
+          "detail": "Never build an asset-heavy, closed-island \"centralized 10,000-robot capture factory.\" Use external commercial and government resources to distribute low-cost capture devices into real worksites across thousands of industries, crowdsourcing highly diverse genuine data.",
+          "timestamp": 7586,
+          "timestampLabel": "2:06:26"
+        },
+        {
+          "text": "Stay customer-centric; guard against the \"giant research institute\" mindset",
+          "detail": "Establish upstream-downstream customer relationships even between internal R&D and platform teams. The moment a team takes pride in \"how many top papers we published, how advanced our tech\" instead of \"whose real pain point we solved,\" the organization is already on the edge of danger.",
+          "timestamp": 4916,
+          "timestampLabel": "1:21:56"
+        },
+        {
+          "text": "Allocate strategic focus on a three-year rolling rhythm; refuse to run many fronts at full load",
+          "detail": "For long-chain, asset-heavy tracks, grind only one or two core contradictions per year (year one: robot supply chain; year two: data loop and model open-sourcing; year three: full assault on use cases), avoiding spreading resources thin and harvesting nothing.",
+          "timestamp": 6699,
+          "timestampLabel": "1:51:39"
+        },
+        {
+          "text": "The product-verification ladder: from video to the \"wild\"",
+          "detail": "Don't judge real progress by polished videos or controlled lab desk demos—check whether the team dares to run \"demo in the wild\" zero-shot at an unfamiliar customer's live event with randomly drawn, never-seen objects.",
+          "timestamp": 8362,
+          "timestampLabel": "2:19:22"
+        },
+        {
+          "text": "Tell real pie-painting from fake with \"promises one year ago vs. results today\"",
+          "detail": "Evaluating a hard-tech startup takes more than one roadshow: stretch the window to one or two years and cross-check the founder's claims from two years ago, the holes actually filled in the past year, and the real delivery progress today.",
+          "timestamp": 9786,
+          "timestampLabel": "2:43:06"
+        },
+        {
+          "text": "When the product gets flak, the founder goes on-site: solving one problem builds one system",
+          "detail": "When a customer complains or a delivery fails, no excuses—the first responsible person must rush to the customer site to put out the fire, then distill each field demining into a quality and R&D process of \"solving one problem to solve a whole class of problems.\"",
+          "timestamp": 10727,
+          "timestampLabel": "2:58:47"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "Opening: why embodied AI has no \"technical romanticism\"",
+          "detail": "00:00:00–00:02:37 · Using Xu Huazhe's departure and the long, muddy hardware chain to introduce Gao Jiyang—epitomizing extreme engineering decomposition and pragmatism—and his maturity beyond his years.",
+          "timestamp": 0,
+          "timestampLabel": "0:00"
+        },
+        {
+          "text": "Early years: Shijiazhuang olympiad, early admission to Tsinghua, and the Zeng Guofan turn",
+          "detail": "00:02:37–00:23:38 · Physics olympiad to early admission at Tsinghua EE; the failed Stanford summer research plunge; reading Zeng Guofan and abandoning purism for pragmatism; meeting Tang Xiaoou in senior year and training his first neural network at SenseTime.",
+          "timestamp": 157,
+          "timestampLabel": "2:37"
+        },
+        {
+          "text": "USC PhD: engineering top papers, graduating in 3.5 years, and job-selection criteria",
+          "detail": "00:23:38–00:33:45 · Distilling three top-conference playbooks for early graduation, proposing \"AI must be the industry's absolute underlying variable,\" and decisively rejecting advertising, outsourcing-style AI, and pure cloud APIs in favor of physical-world AI.",
+          "timestamp": 1418,
+          "timestampLabel": "23:38"
+        },
+        {
+          "text": "Two years at Waymo: engineers' paradise, VectorNet, and the missing founder",
+          "detail": "00:33:45–00:54:17 · Retracing autonomous driving's decade from rule-based modularization to AI-native; dissecting Waymo's engineering strength but lack of a strong corrective founder; developing VectorNet with Zhao Hang and solidifying decompose-and-measure thinking.",
+          "timestamp": 2025,
+          "timestampLabel": "33:45"
+        },
+        {
+          "text": "Two years at Momenta: parachuting in as the \"catfish\" and facing OEM scolding head-on",
+          "detail": "00:54:17–01:22:43 · Returning to China in 2021 to grind out SAIC IM's mass-production delivery; painfully transforming from \"engineer self-satisfaction\" to \"customer-centricity\"; contrasting US-China workplaces and Cao Xudong's strategic resolve.",
+          "timestamp": 3257,
+          "timestampLabel": "54:17"
+        },
+        {
+          "text": "Xinghaitu's birth: forgoing $10M in options, angel fundraising, and the hardware crash course",
+          "detail": "01:22:43–01:35:26 · Leaving to found the company in late 2023; securing IDG/Baidu Ventures/See Fund on the strength of the early team; dismantling robots via Taobao image search; two Shenzhen trips to recruit the 1997-born genius Yang Zeyi; establishing the hexagon partner mechanism.",
+          "timestamp": 4963,
+          "timestampLabel": "1:22:43"
+        },
+        {
+          "text": "Strategic swerve: why build the robot first, choose wheels over legs with the R1, and target the developer market",
+          "detail": "01:35:26–01:51:39 · Explaining \"hardware is the physical-world data carrier and today's sellable product\"; decisively killing autonomous delivery in 2024; proposing \"intelligence defines the body\" with the wheeled dual-arm and the five-tier developer pyramid from Crossing the Chasm.",
+          "timestamp": 5726,
+          "timestampLabel": "1:35:26"
+        },
+        {
+          "text": "The real-robot data ledger: 250 RMB/hour and the 1:10 training amplification",
+          "detail": "01:51:39–02:08:29 · Publicly revealing for the first time the hourly cost ledger of real-robot teleoperation and actuator depreciation math; debunking the 10,000-robot centralized capture farm myth; explaining the sim-to-real gap and the \"real scenarios + crowdsourced distribution\" scaling path.",
+          "timestamp": 6699,
+          "timestampLabel": "1:51:39"
+        },
+        {
+          "text": "Commercial deployment screening: three metrics—speed, precision, generalization—and the bin-picking entry point",
+          "detail": "02:08:29–02:16:26 · Proposing global-uniformity scenario + centimeter precision + low failure-cost fourfold filtering, locking in high-SKU warehouse tilted-bin picking and automaker SPS kitting as first deployments.",
+          "timestamp": 7709,
+          "timestampLabel": "2:08:29"
+        },
+        {
+          "text": "Dual-system brain and the big-tech game: demo in the wild and the data-loop advantage",
+          "detail": "02:16:26–02:29:36 · Dissecting the cloud VLM + on-device VLA dual-system architecture; revealing the live \"grab anything\" validation ladder; arguing Chinese robot-building startups' unique position versus overseas foundation-model giants and traditional automakers.",
+          "timestamp": 8186,
+          "timestampLabel": "2:16:26"
+        },
+        {
+          "text": "Frankly addressing Xu Huazhe's exit and the full-chain \"propagation cycle\" math",
+          "detail": "02:29:36–02:42:31 · Reviewing customer-value culture and values trade-offs (investing in Xu's 2C home exploration); quantifying propagation cycles across supply chain/data/algorithms; establishing \"pragmatic idealism with ROI calculated.\"",
+          "timestamp": 8976,
+          "timestampLabel": "2:29:36"
+        },
+        {
+          "text": "A 10-billion valuation and a 200-person org: pie-painting philosophy, quarterly re-formations, and peer benchmarks",
+          "detail": "02:42:31–02:53:57 · Dissecting the discipline-versus-innovation tension behind a 30x valuation jump; bringing in CFO Tian Qi to close the 10-billion round; openly benchmarking Unitree on vertical integration, PI on models, and Agibot on IP and organization.",
+          "timestamp": 9751,
+          "timestampLabel": "2:42:31"
+        },
+        {
+          "text": "Cultural bedrock and rapid-fire: Lü Simian's Three Kingdoms, 10,000-unit shipments, and the wolf in the soil",
+          "detail": "02:53:57–03:04:21 · Recommending Lü Simian's Three Kingdoms history for step-by-step wisdom amid chaos; sharing the on-site firefighting rule and resonance with Li Yifan's podcast; closing with the claim that embodied AI founders must be pragmatic wolves that \"stick their heads into the soil.\"",
+          "timestamp": 10437,
+          "timestampLabel": "2:53:57"
+        }
+      ]
+    }
+  ]
+}
