@@ -1,0 +1,525 @@
+{
+  "title": "Cursor Team: Future of Programming with AI | Lex Fridman Podcast #447",
+  "summary": "This episode features Cursor's four founders—Michael Truell, Sualeh Asif, Arvid Lunnemark, and Aman Sanger—starting from scaling laws and the GPT-4 wow moment, revisiting why in 2022 they decided to fork VS Code and build an AI-native editor from scratch. Their core judgment: AI will completely transform how software is built, and bolting a plugin onto existing editors can't control the full experience—only a brand-new environment could carry the revolution.\n\nOn the technical side, the show dissects Cursor's two pillars: Cursor Tab (zero-entropy completion that predicts your next edit and jumps across lines and files) and Apply (the model drafts changes, then a specialized model lands them as precise diffs). Aman explains inference acceleration in depth—MoE architectures, speculative edits, KV cache, cache warming, MLA—plus the methodology of training small models with RL to beat larger ones, showcasing a hybrid engine of in-house small models plus frontier large models.\n\nOn industry hot topics, the team offers restrained, non-consensus judgments: agents aren't practical yet, o1 hasn't found an irreplaceable use case, public benchmarks like SWE-Bench are contaminated by training data—so they rely more on qualitative 'vibe check' human evaluations. They also propose a three-way taxonomy of synthetic data (distillation, reverse generation, verifiable generation), the idea of training bug-injection models, and an audacious vision of replacing unit tests with formal verification.\n\nLooking ahead, Michael stresses that 'humans stay in the driver's seat': programming won't become pure natural-language conversation—people need precise control over the codebase, fast iteration, and room for taste. All four founders agree this is the best era to build software: AI amplifies the speed and joy of creation, and the best products always belong to continuous innovators. In a track with such a high ceiling, stopping innovation means losing.",
+  "guest": "Cursor founding team: Michael Truell (CEO), Sualeh Asif, Arvid Lunnemark, Aman Sanger (four MIT dropouts who built Cursor, the AI code editor based on VS Code)",
+  "sections": [
+    {
+      "id": "summary",
+      "kind": "summary",
+      "title": "Overview",
+      "paragraphs": [
+        "This episode features Cursor's four founders—Michael Truell, Sualeh Asif, Arvid Lunnemark, and Aman Sanger—starting from scaling laws and the GPT-4 wow moment, revisiting why in 2022 they decided to fork VS Code and build an AI-native editor from scratch. Their core judgment: AI will completely transform how software is built, and bolting a plugin onto existing editors can't control the full experience—only a brand-new environment could carry the revolution.",
+        "On the technical side, the show dissects Cursor's two pillars: Cursor Tab (zero-entropy completion that predicts your next edit and jumps across lines and files) and Apply (the model drafts changes, then a specialized model lands them as precise diffs). Aman explains inference acceleration in depth—MoE architectures, speculative edits, KV cache, cache warming, MLA—plus the methodology of training small models with RL to beat larger ones, showcasing a hybrid engine of in-house small models plus frontier large models.",
+        "On industry hot topics, the team offers restrained, non-consensus judgments: agents aren't practical yet, o1 hasn't found an irreplaceable use case, public benchmarks like SWE-Bench are contaminated by training data—so they rely more on qualitative 'vibe check' human evaluations. They also propose a three-way taxonomy of synthetic data (distillation, reverse generation, verifiable generation), the idea of training bug-injection models, and an audacious vision of replacing unit tests with formal verification.",
+        "Looking ahead, Michael stresses that 'humans stay in the driver's seat': programming won't become pure natural-language conversation—people need precise control over the codebase, fast iteration, and room for taste. All four founders agree this is the best era to build software: AI amplifies the speed and joy of creation, and the best products always belong to continuous innovators. In a track with such a high ceiling, stopping innovation means losing."
+      ]
+    },
+    {
+      "id": "quotes",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "Fast is fun.",
+          "detail": "Arvid explains that 'fun' is a key criterion Cursor uses to decide which features to keep—and speed is the core of fun.",
+          "timestamp": 162
+        },
+        {
+          "text": "As long as you can keep hitting Tab, the feature is right.",
+          "detail": "The team's internal competition is 'how many consecutive Tabs can it earn from users'—Sualeh describes the design philosophy behind the Tab key.",
+          "timestamp": 1074
+        },
+        {
+          "text": "Once intent has been fully expressed, every zero-entropy keystroke should be Tabbed away.",
+          "detail": "Sualeh sums up Tab's abstract goal: the model reads your mind and automates all mechanical input that requires no new information.",
+          "timestamp": 1122
+        },
+        {
+          "text": "Cursor a year from now must make today's Cursor look outdated.",
+          "detail": "Aman on the key to a startup competing with Microsoft: every leap in model capability unlocks a new round of features.",
+          "timestamp": 740
+        },
+        {
+          "text": "If you stop innovating on the product, you lose.",
+          "detail": "Michael responds to skeptics asking if Cursor is doomed—there's no moat in this space, only relentless iteration.",
+          "timestamp": 7121
+        },
+        {
+          "text": "Programming is concentrated fun with all the drudgery squeezed out.",
+          "detail": "Michael on why now is the best time to write software—boilerplate and Googling are disappearing.",
+          "timestamp": 8464
+        },
+        {
+          "text": "The best programmers are those who, when sad, say 'I just need to write code.'",
+          "detail": "Aman describes teammates obsessed with programming who hack on side projects until 3 a.m.",
+          "timestamp": 8789
+        },
+        {
+          "text": "Hitting Tab is continuously injecting intent: sometimes accept, sometimes reject, sometimes type a few more characters.",
+          "detail": "Arvid answers the question of what programmers have left once Tab succeeds.",
+          "timestamp": 8805
+        },
+        {
+          "text": "The bandwidth between humans and computers keeps rising—typing is just a low-bandwidth way of expressing intent.",
+          "detail": "Sualeh describes the essence of future programming: high-speed intent transmission replaces mechanical typing.",
+          "timestamp": 8847
+        },
+        {
+          "text": "Aravind says people should be made as lazy as possible, but with programmers you can ask for much more.",
+          "detail": "Lex contrasts the Perplexity CEO's philosophy with Cursor's expectation of deep thinking from programmers.",
+          "timestamp": 2876
+        },
+        {
+          "text": "Code review itself is bad—you could do far better than it.",
+          "detail": "Aman argues traditional PR review catches few bugs, and language models can completely redesign the verification experience.",
+          "timestamp": 1783
+        },
+        {
+          "text": "It's hard to overstate how hard avoiding bugs is—the compute behind what you do is disgusting, and chips are messy.",
+          "detail": "Sualeh notes that infrastructure-level bugs are nearly unavoidable when discussing model quality fluctuations.",
+          "timestamp": 2594
+        },
+        {
+          "text": "Until formal verification is widespread, people will forget that one line of code can sink the whole Titanic.",
+          "detail": "Arvid explains why they write 'DANGEROUS' on every line of hazardous code.",
+          "timestamp": 4638
+        },
+        {
+          "text": "The more code AI builds, the more critical the ability to verify AI becomes—otherwise nothing is sustainable.",
+          "detail": "Michael argues bug-finding models are a prerequisite for AI programming to reach its heights.",
+          "timestamp": 4844
+        },
+        {
+          "text": "The scariest scenario isn't a runaway model—it's all the world's information flowing through two or three plaintext nodes.",
+          "detail": "Arvid argues for homomorphic-encryption inference, warning of centralized surveillance in the AI era.",
+          "timestamp": 6018
+        },
+        {
+          "text": "Nothing is more permanent than a working temporary solution.",
+          "detail": "Lex closes by sharing a programmer's proverb from Reddit.",
+          "timestamp": 8909
+        }
+      ]
+    },
+    {
+      "id": "contrarian",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "You can't build an editor as just a plugin: plugins have extremely limited control over the editor, so you must fork all of VS Code to handle AI's fundamental transformation.",
+          "detail": "Consensus: Building a VS Code extension like Copilot is the low-risk, high-ROI path.",
+          "timestamp": 693
+        },
+        {
+          "text": "Natural language won't become most people's primary way of programming—sometimes dragging, drawing, or writing sample code directly is the most efficient way to communicate with AI.",
+          "detail": "Consensus: The future of programming is everyone generating software via natural-language conversation.",
+          "timestamp": 1880
+        },
+        {
+          "text": "Agents aren't yet practical for most programming tasks, because much of programming's value lies in iteration—you don't know what you want until you've seen the first version.",
+          "detail": "Consensus: AI agents will take over all programming work.",
+          "timestamp": 3122
+        },
+        {
+          "text": "Public benchmarks are badly contaminated: without the repo as context, models can still hallucinate the correct file paths and function names on SWE-Bench.",
+          "detail": "Consensus: Leaderboards like SWE-Bench are reliable measures of coding ability.",
+          "timestamp": 2428
+        },
+        {
+          "text": "Claude Sonnet is better than o1 for everyday programming, because o1 excels at reasoning puzzles but mishandles your rough intent.",
+          "detail": "Consensus: The strongest reasoning model is the best coding model.",
+          "timestamp": 2318
+        },
+        {
+          "text": "The code-review experience should be completely redesigned around the reviewer—when the model writes the code, the author's experience doesn't matter at all.",
+          "detail": "Consensus: Verification in the AI era just means keeping the human code-review process.",
+          "timestamp": 1783
+        },
+        {
+          "text": "o1 has not been integrated into Cursor's default experience—the team still hasn't found a scenario where you'd want it every hour.",
+          "detail": "Consensus: Test-time compute (o1-style models) will immediately replace all traditional usage.",
+          "timestamp": 7000
+        },
+        {
+          "text": "Programming won't be replaced by conversational AI, because engineering is fundamentally millions of tiny design decisions and trade-offs—outsourcing decisions to a chatbot is giving up control.",
+          "detail": "Consensus: Engineering is just translating a finished spec into code and can be fully handed to AI.",
+          "timestamp": 8299
+        },
+        {
+          "text": "Future verification won't be writing tests—it will be models proposing formal specs and reasoning models deriving proofs. Most functions won't need tests.",
+          "detail": "Consensus: Unit tests are the ultimate safeguard of code quality.",
+          "timestamp": 4664
+        },
+        {
+          "text": "Local models have no future in coding: users always want the strongest model, and MoE giants won't even fit on a MacBook.",
+          "detail": "Consensus: Privacy needs will drive local and open-source models to spread in coding.",
+          "timestamp": 5931
+        },
+        {
+          "text": "You don't need to rush into new ideas—while scaling still works, picking the low-hanging fruit and pushing GPT-4.25 all the way up is the right strategy.",
+          "detail": "Consensus: You must invest in new architectures early to break through scaling limits.",
+          "timestamp": 8127
+        },
+        {
+          "text": "The bottleneck is often engineering, not ideas: even with ten trillion dollars, few people can truly change the outcome—CUDA-level engineering is what matters.",
+          "detail": "Consensus: Once compute and money are in place, AGI arrives automatically.",
+          "timestamp": 8083
+        },
+        {
+          "text": "Introducing money signals (tips, paying per bug) might make a product less fun—payment models may be better kept separate in subscriptions.",
+          "detail": "Consensus: Pay-per-result and bug bounties better incentivize and filter AI output.",
+          "timestamp": 5073
+        },
+        {
+          "text": "AI's textbook benchmark scores versus poor real-task performance show models are still mappings of the pretraining distribution, not truly generalizing to code understanding.",
+          "detail": "Consensus: High benchmark scores represent a model's real coding ability.",
+          "timestamp": 4311
+        },
+        {
+          "text": "Claude suddenly getting dumber may not be mysticism: AWS's in-house chips use different numerical precision and quantization than Nvidia GPUs—it could be a real bug.",
+          "detail": "Consensus: 'Models getting dumber' is just user perception or random fluctuation.",
+          "timestamp": 2554
+        },
+        {
+          "text": "In verifiable mathematics, AI might win a Fields Medal before AGI—because it's a closed system you can formally verify.",
+          "detail": "Consensus: AGI will arrive before top-level mathematical breakthroughs.",
+          "timestamp": 7679
+        }
+      ]
+    },
+    {
+      "id": "hotTakes",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "Cursor a year from now must make today's Cursor look outdated, or it has failed.",
+          "detail": "Aman sets self-obsolescence as a hard product metric.",
+          "timestamp": 740
+        },
+        {
+          "text": "Code review catches few bugs and wastes huge amounts of time—it should be wholly replaced by model-guided intelligent verification.",
+          "detail": "Aman directly rejects the sacred, untouchable culture of code review in software development.",
+          "timestamp": 1783
+        },
+        {
+          "text": "SWE-Bench is a contaminated benchmark—models can guess right without the repo.",
+          "detail": "Michael publicly questions the credibility of the industry's most popular agent benchmark.",
+          "timestamp": 2428
+        },
+        {
+          "text": "Future programming might look like: you browse and edit the whole codebase at pseudocode abstraction, and editing pseudocode automatically changes the underlying code.",
+          "detail": "Michael sketches a programming environment with adjustable abstraction levels, admitting it's still a fuzzy idea.",
+          "timestamp": 8366
+        },
+        {
+          "text": "For a long time after Copilot, there were no alpha features at all—model ceilings kept rising while the product stood still.",
+          "detail": "Sualeh explains Cursor's founding anger: big companies failed to turn model progress into new experiences.",
+          "timestamp": 839
+        },
+        {
+          "text": "Train a model that 'injects bugs,' then use it to generate synthetic data for a reverse bug-finding model.",
+          "detail": "Arvid reveals the team's controversial internal proposal for the bug-model training path.",
+          "timestamp": 4912
+        },
+        {
+          "text": "Willing to pay $50 to find one bug: compute can be smashed onto a specific bug like a Zerg rush.",
+          "detail": "Michael proposes on-demand recomputation: dump brute-force compute after a problem is spotted.",
+          "timestamp": 4992
+        },
+        {
+          "text": "The whole filesystem needs branching—git-style branching will eventually spread to databases, filesystems, and all state.",
+          "detail": "Sualeh extrapolates from PlanetScale's database branching to argue everything must be branchable in the agent era.",
+          "timestamp": 5290
+        },
+        {
+          "text": "OpenAI hiding chain-of-thought is probably not for safety—it's to prevent distillation of key capabilities.",
+          "detail": "Michael cites the removal of the logprobs API as precedent for this commercial motive.",
+          "timestamp": 6921
+        },
+        {
+          "text": "The day we prove language-model alignment is the day we solve both AI safety and code bugs.",
+          "detail": "Arvid's dream: turn alignment itself into a formally provable proposition.",
+          "timestamp": 4820
+        },
+        {
+          "text": "The strongest person on the team is the one who opens Cursor after work to build side projects until 3 a.m., and when sad says 'I need to write code.'",
+          "detail": "Aman's portrait of a top programmer: obsession itself is the qualification.",
+          "timestamp": 8789
+        },
+        {
+          "text": "Might as well shut Cursor down—facing Copilot integrating o1, the team responds with self-deprecating humor and zero fear.",
+          "detail": "Arvid reacts to 'Cursor is doomed' takes online, before Michael gives the no-moat answer head-on.",
+          "timestamp": 7116
+        }
+      ]
+    },
+    {
+      "id": "stories",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "All four defected from pure Vim to VS Code",
+          "detail": "In 2021, Aman abandoned years of a pure Vim workflow just to try Copilot, and the other three likewise migrated to VS Code because of the Copilot experience. The experience delta of a great product is enough to make people abandon muscle memory.\nLesson: To disrupt developer tools, you don't need to beat old habits—if the new experience's delta is big enough, migration happens on its own.",
+          "timestamp": 220
+        },
+        {
+          "text": "Aman's IMO gold medal bet",
+          "detail": "In June 2022, Aman bet his roommate, IMO gold medalist Shengtong, that a model would win an IMO gold by 2024. Sualeh thought he was delusional; DeepMind came within one point of delivering it.\nLesson: People who bet on exponential trends are often mocked as delusional, but keeping the habit of optimistic bets can yield the most prescient judgments.",
+          "timestamp": 511
+        },
+        {
+          "text": "Aman went through the 'five stages of scaling'",
+          "detail": "When Michael asked 'why isn't scaling everything,' Aman traveled the full emotional arc from anger and denial to acceptance, then became a committed optimist—he even owns a T-shirt printed with the scaling curve.\nLesson: When facing disruptive evidence, actively working through your psychological denial is more valuable long-term than clinging to the old paradigm.",
+          "timestamp": 568
+        },
+        {
+          "text": "Early GPT-4 access lit up the big vision",
+          "detail": "In late 2022 the team got early GPT-4 access. Until then they had only dabbled in point solutions like Jupyter finance tools and static analysis. This capability leap confirmed that 'all programming will flow through these models,' so they dropped the side projects and went all-in on the editor.\nLesson: When a new paradigm's signal appears, decisively abandon point solutions and bet on infrastructure-level products.",
+          "timestamp": 449
+        },
+        {
+          "text": "Four iterations of the sidebar diff",
+          "detail": "Tab suggestions went through multiple failed displays: first Google Docs-style strikethrough (too intrusive), then red-green highlights, then suggestions shown only while holding Option (unintuitive), finally evolving into today's small floating window—and the team admits it's still not final.\nLesson: Good AI interaction has no one-shot answer; it demands high-frequency experiments and calmly accepting that every design is temporary.",
+          "timestamp": 1455
+        },
+        {
+          "text": "Lex wanted to tip for three functions",
+          "detail": "Lex used Cursor to generate three perfect functions interacting with the YouTube API—correct subtitle localization code he couldn't find after long Googling—so he wanted a '$5 tip' button, both as thanks and as a stronger positive-feedback signal than acceptance.\nLesson: Users grade AI output satisfaction very finely; tipping-style signals could become a stronger source of alignment data than likes.",
+          "timestamp": 5033
+        },
+        {
+          "text": "The five-day migration will become a ten-minute one",
+          "detail": "Arvid spent five days migrating Node.js's AsyncLocalStorage to context objects across the whole codebase. The future he envisions: give a few examples, AI applies them everywhere, asks when it hits new patterns—all in ten minutes.\nLesson: When big migrations cost ten minutes, programmers no longer need to over-engineer at the whiteboard—they can try first, then change.",
+          "timestamp": 8535
+        },
+        {
+          "text": "The 'DANGEROUS' comment culture",
+          "detail": "Arvid advocates repeating DANGEROUS in caps on every line of dangerous functions. Sualeh finds it ugly but admits it works—colleagues skim code and always miss docstrings, while explicit warnings stop changes that could crash servers, and models pay more attention to those regions too.\nLesson: Redundant annotation designed for human forgetting and model attention is low-cost, high-return engineering culture.",
+          "timestamp": 4520
+        },
+        {
+          "text": "The Command+C-broken input box bug in the company",
+          "detail": "Arvid defines the ideal agent with a real example: the chat input box sometimes can't copy-paste. He wants to describe it in two sentences, the agent reproduces, locates, fixes, and verifies it itself, and he reviews the next day.\nLesson: The right entry point for agents is narrow tasks with 'extremely clear specs and a complete verification loop,' not generalized takeover of programming.",
+          "timestamp": 3122
+        },
+        {
+          "text": "Merkle trees to sync massive codebase indexes",
+          "detail": "To keep client and server code indexes in sync, Sualeh's team first considered downloading all file hashes every minute—then realized it would read nearly 20TB from the database per second. They switched to a Merkle tree that drills down level by level only on root-hash mismatch, storing no code on the server, only vectors and embeddings cached by chunk hash. The Nth person at the company indexes almost instantly.\nLesson: Start with the dumbest solution to expose the real bottleneck, then bring in classic data structures—the most pragmatic path to scale.",
+          "timestamp": 5517
+        },
+        {
+          "text": "AWS's 'painful but always up' faith",
+          "detail": "Arvid complains AWS's configuration flow is hell, but stresses its extreme reliability: if something breaks, it's almost certainly your fault. That certainty is why startups bet their entire architecture on it.\nLesson: The core of infrastructure choice isn't elegant UIs—it's the certainty that you can rule out the platform itself when things fail.",
+          "timestamp": 5325
+        },
+        {
+          "text": "Preempt: rendering prompts with React ideas",
+          "detail": "Inspired by responsive web design, Arvid made prompts component-based: the cursor's line has highest priority, decreasing line by line; declarative components describe intent, and the 'Preempt rendering engine' auto-adapts to context window size—old prompt data can even be reused to debug rendering changes.\nLesson: Porting mature design patterns from other domains (responsive layout) to prompt engineering turns fragile hand-assembled strings into a debuggable system.",
+          "timestamp": 2756
+        },
+        {
+          "text": "Shadow Workspace: giving AI an invisible sandbox",
+          "detail": "Arvid built a hidden Cursor window where AI can freely edit code without touching disk, using a filesystem mirror on Linux to get linter and go-to-definition feedback, iterating before handing conclusions back to the foreground; Mac/Windows need more convoluted schemes like 'save locks.'\nLesson: Giving the model an isolated environment for repeated trial and error is the key step from 'can write code' to 'can write code with verification.'",
+          "timestamp": 4084
+        },
+        {
+          "text": "Cross-domain resonance of speculation",
+          "detail": "Sualeh points out speculation isn't just an LLM inference trick: CPUs have branch prediction, databases have speculative execution. They generalized speculative edits—using original code as draft tokens—into a product design philosophy: stream output while letting users start reviewing.\nLesson: Ideas that recur across mature systems (speculation, caching, branching) are worth deliberately migrating into new systems.",
+          "timestamp": 2214
+        }
+      ]
+    },
+    {
+      "id": "heuristics",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "Zero-entropy principle: once intent is set, keystrokes requiring no new information go to the model.",
+          "detail": "To judge which edits to automate: anything where the user needn't provide new bits of information should be Tabbed away; hand back to the human only when new intent is needed.",
+          "timestamp": 1122
+        },
+        {
+          "text": "Fast is fun—treat it as a one-vote veto in product decisions.",
+          "detail": "Cursor culls features based on whether they're fun, and fun's main ingredient is low latency. Before evaluating any AI feature, first ask whether latency is low enough.",
+          "timestamp": 162
+        },
+        {
+          "text": "Design prompts for caching: long-input, short-output tasks must be cache-aware.",
+          "detail": "Tab models have huge inputs and tiny outputs; not reusing the KV cache hurts latency and overwhelms GPUs. When designing prompts, actively plan for prefix reuse.",
+          "timestamp": 1264
+        },
+        {
+          "text": "Use MoE + speculative edits to solve the 'long prefill, short generation' latency problem.",
+          "detail": "Sparse models excel at very long contexts; feeding original code blocks as draft tokens in parallel suits code editing better than traditional speculative decoding.",
+          "timestamp": 1220
+        },
+        {
+          "text": "Cache warming + speculative pre-generation: compute before the user finishes typing.",
+          "detail": "Prefill the current file into cache while the user types; even assume the suggestion will be accepted and pre-cache the next Tab, so pressing it is zero-wait.",
+          "timestamp": 3330
+        },
+        {
+          "text": "Small models + RL can match big models: specialization on narrow tasks beats stacking parameters.",
+          "detail": "Cursor Tab uses RLHF (only 50–100 human preference examples to tune the prior) to train a small model that beats frontier models on its specific task—while saving inference cost.",
+          "timestamp": 3600
+        },
+        {
+          "text": "Verification beats generation: when building systems, always ask 'which side is easier to verify.'",
+          "detail": "Injecting bugs is easier than finding them; judging a math proof is easier than producing one. Prioritize data and processes that make verification easy—like exploiting pass@k curves.",
+          "timestamp": 7545
+        },
+        {
+          "text": "The three-way taxonomy of synthetic data: distillation, reverse generation, verifiable generation.",
+          "detail": "Distillation cuts cost and speeds up; reverse generation (write bugs, then learn to find them) creates scarce data; verifiable generation (math/LeetCode) produces genuinely new capabilities—the third has the most potential.",
+          "timestamp": 7210
+        },
+        {
+          "text": "Redundantly annotate dangerous code: write DANGEROUS on every line.",
+          "detail": "Humans skim docstrings and model attention is limited—only line-by-line repeated explicit warnings stop accidents, while also giving future bug-finding models a signal.",
+          "timestamp": 4520
+        },
+        {
+          "text": "Build the dumbest version first at scale, expose the bottleneck, then optimize.",
+          "detail": "Index syncing first tried 'full hash comparison every minute'; only after discovering an absurd 20TB/second cost did they introduce Merkle trees. Don't design clever solutions too early.",
+          "timestamp": 5517
+        },
+        {
+          "text": "Evaluate models with vibe checks plus private evals—don't trust public leaderboards.",
+          "detail": "Public benchmarks are contaminated and climbed; the team relies on internal qualitative human feedback plus private eval sets. Ordinary users can test models on real chores instead of benchmarks.",
+          "timestamp": 2516
+        },
+        {
+          "text": "Three traits of a good agent task: clear specs, reproducible, auto-verifiable.",
+          "detail": "Bugs like 'the input box broke copy-paste' can be handed to an agent overnight; creative work needing look-and-adjust intuition should still be iterated in real time.",
+          "timestamp": 3122
+        },
+        {
+          "text": "More context isn't better: set high thresholds for precision and relevance.",
+          "detail": "More context = slower, costlier, more confused models. Before auto-including context, assess its accuracy—prefer precision over volume, and use better retrieval and reranking instead of piling on material.",
+          "timestamp": 6288
+        },
+        {
+          "text": "Declarative prompts: declare priorities like writing React, let the engine do the layout.",
+          "detail": "Declare with components that 'this line matters most'; the renderer auto-fits the context window. Once data and rendering are separated, changes can be regression-tested on historical eval sets.",
+          "timestamp": 2756
+        },
+        {
+          "text": "While scaling still works, pick the low-hanging fruit—don't switch architectures to show off.",
+          "detail": "When a clear improvement path exists (like scaling on to GPT-4.25), squeeze the current paradigm dry first. Validate new ideas with small experiments when actually needed—maybe the Fields Medal arrives before AGI.",
+          "timestamp": 8127
+        },
+        {
+          "text": "Position privacy tech early for the AI era's data centralization.",
+          "detail": "Follow directions like homomorphic-encryption inference: when all the world's plaintext flows through two or three model vendors, the surveillance slide is only a matter of time. Privacy-preserving ML is a long-term hedge worth investing in.",
+          "timestamp": 6018
+        }
+      ]
+    },
+    {
+      "id": "chapters",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "The meaning of a code editor",
+          "detail": "Starting from 'the programmer's super word processor': syntax highlighting, go-to-definition, error correction, and the prediction that editor form will change dramatically within a decade.",
+          "timestamp": 70
+        },
+        {
+          "text": "The journey from Vim to VS Code",
+          "detail": "All four were pure Vim users drawn to VS Code by the magic of Copilot—LLMs' first killer app.",
+          "timestamp": 213
+        },
+        {
+          "text": "Cursor's origin story",
+          "detail": "Three moments: the 2020 scaling laws paper, the 2021 Copilot beta, and late-2022 early GPT-4 access—plus Aman's IMO gold medal bet.",
+          "timestamp": 334
+        },
+        {
+          "text": "Why fork VS Code",
+          "detail": "The control ceiling of the plugin form dictated building a standalone editor; the startup fights Microsoft with speed and innovation.",
+          "timestamp": 693
+        },
+        {
+          "text": "Cursor Tab: zero-entropy completion",
+          "detail": "The philosophy of predicting the next edit and jump location, the twin technical pillars of MoE and speculative edits, and cache-aware prompt design.",
+          "timestamp": 953
+        },
+        {
+          "text": "Diff UIs and the verification problem",
+          "detail": "The iteration history of four or five diff UI generations; stronger models mean bigger changes and heavier human verification loads—requiring a review experience with intelligent highlighting of key regions.",
+          "timestamp": 1412
+        },
+        {
+          "text": "The limits of natural-language programming",
+          "detail": "Sometimes language is most efficient; sometimes examples, drag-and-drop, or drawing are better—natural language won't become the mainstream way to program.",
+          "timestamp": 1812
+        },
+        {
+          "text": "Apply and the custom model stack",
+          "detail": "Frontier models draft well but can't count lines, so a specialized Apply model does the landing; the division between planning and implementation will keep deepening.",
+          "timestamp": 1891
+        },
+        {
+          "text": "The benchmark problem and vibe checks",
+          "detail": "Real programming vs. interview questions, SWE-Bench data contamination, benchmarks being climbed—the team relies on qualitative human evaluation and private evals.",
+          "timestamp": 2329
+        },
+        {
+          "text": "Prompt design and the Preempt system",
+          "detail": "Declarative, component-based prompts inspired by React's responsive design, a priority rendering engine, and file recommendations that help users complete context.",
+          "timestamp": 2630
+        },
+        {
+          "text": "Agents' realistic positioning",
+          "detail": "Agents are cool but not yet practical; they suit clear-spec overnight tasks, while mainstream programming remains real-time iteration—plus the idea of background agents.",
+          "timestamp": 3059
+        },
+        {
+          "text": "The alchemy of speed",
+          "detail": "How KV cache, cache warming, speculative pre-generation, and attention compression techniques like GQA/MQA/MLA translate into perceived speed.",
+          "timestamp": 3289
+        },
+        {
+          "text": "Shadow Workspace",
+          "detail": "A sandbox giving AI linter feedback in a hidden window and in-memory filesystem; Linux vs. Mac implementation differences and the save-lock scheme.",
+          "timestamp": 3898
+        },
+        {
+          "text": "Bug finding and formal verification",
+          "detail": "Why models are poorly calibrated at finding bugs, training a bug model on reverse synthetic data, and the vision of formal verification replacing tests—plus the spec problem.",
+          "timestamp": 4300
+        },
+        {
+          "text": "Terminals, databases, and branching everything",
+          "detail": "Runtime feedback loops, database write-ahead log branching, and the dream of branching filesystems.",
+          "timestamp": 5169
+        },
+        {
+          "text": "Infrastructure and index scaling",
+          "detail": "AWS's reliability faith, Merkle tree syncing of semantic indexes, embedding cache dedup, and why they don't build local models.",
+          "timestamp": 5325
+        },
+        {
+          "text": "Privacy and the fear of centralization",
+          "detail": "The homomorphic-encryption vision, the surveillance slide of world information flowing through few plaintext nodes, and Anthropic safety levels versus surveillance dilemmas.",
+          "timestamp": 5860
+        },
+        {
+          "text": "o1, test-time compute, and synthetic data",
+          "detail": "The paradigm meaning of test-time compute, process reward models and tree search, the synthetic data taxonomy, model routing challenges, and speculation on hidden chain-of-thought motives.",
+          "timestamp": 6527
+        },
+        {
+          "text": "Scaling laws and the future of programming",
+          "detail": "The potential of distilled small models, how to spend ten trillion dollars, engineer scarcity; humans in the driver's seat, adjustable abstraction levels, and career advice.",
+          "timestamp": 7714
+        }
+      ]
+    }
+  ]
+}
