@@ -1,0 +1,552 @@
+{
+  "title": "154. A 3-Hour Conversation with Lindon, Founder of Dyna: Fog, Divides, and Decisions in Robotics, Mind-Training, Meditations, and Wang Yangming",
+  "summary": "This episode is a nearly three-hour deep conversation between Zhang Xiaojun's Business Interview series and Lindon, the American serial entrepreneur and founder & CEO of Dyna Robotics. Lindon moved to the US at age 11, made his first pot of gold at 14 building a gaming-asset trading platform, ran a jewelry B2B import business in college, switched from pre-med to finance at NYU, spent two years in investment banking, then embarked on a serial-entrepreneurship journey. He opens by sharply dissecting the strategic divide between Chinese and American embodied AI: Silicon Valley broadly believes in the 'brain camp' (hardware will solve itself), while China leans toward the 'body camp' (supply chain is king), and Dyna has been committed to the 'full-stack camp' from day one. He also revisits the bruising six-year early days of his previous company Caper (smart shopping carts): in the 2017 cashierless-retail bubble he visited 150 supermarket owners and was rejected by all of them; having seen that in-store retrofits had zero ROI, he pivoted to shopping carts. He joined YC under Sam Altman and Jeff Ralston yet ranked near the bottom of his batch in fundraising, raising only $300K; four co-founders lived together burning $7,000 a month for two and a half grueling years; after blasting over 1,000 cold emails he converted only two angel checks, and after being turned away by a hundred-plus institutions he called his team 'cockroaches'—before selling to Instacart in 2021 at age 30 for $350 million and staying three years to 'make up the class in managing 300 people.'\n\nAddressing the misconception that Dyna is 'just a deployment-focused company,' Lindon clarified that 80–90% of the company's R&D capacity goes into agent research—the difference is they take a 'Product Research' route, testing the boundaries of model intelligence through real business loops. In early 2025, Dyna-1 went viral at CoRL for folding napkins at a 99% success rate over 24 hours and won orders from more than ten customers. He chose 'washing laundry/folding napkins' against consensus because soft fabrics combine an extremely high commercial fault tolerance (a ruined fold can simply be redone at no cost) with an extreme test of physical generalization. But real-world store deployments from June to September dealt him a blow: even with single-action success, once the robot grabbed two napkins at once it needed two minutes to untangle, dragging daily output from 1,300 napkins down to 850; worse, after folding 100 napkins the robot would just sit dumbly waiting for staff to set phone alarms and swap in new material—'robots need human nannies,' which is not a complete commercial product at all. So in late 2025 he decisively halted scaling of the tabletop version, overcame painful internal division within the team, and launched the 'One Employee' strategy and the semi-humanoid wheeled Dyna-2: a complete workflow spanning material pickup, navigation, folding, and basket-loading for display. Built on System 2 (embodied reasoning) — System 1 (world action model) — System 0 (high-speed, silky motion-control RL), it now produces in 20 hours more than an American worker does in 8.\n\nOn the technology and hardware foundations, Lindon shared two key cognitive upheavals. First, a complete about-face on pretraining data: early ablation experiments had made the team dogmatically believe in 'going all in on high-quality teleoperation data,' but after tackling long-horizon workflows he realized that blindly purifying data before crossing an internet-scale threshold is not a first-principles approach; the only data form that can survive five to ten years is human first-person and third-person video (egocentric/exocentric), and Dyna has already clearly observed a Scaling Law on 1 million hours of egocentric data. Second, hardware and supply-chain doctrine: he rejects the mainstream claim that 'the brain sets the ceiling, the body sets the floor,' arguing instead that 'the brain sets the floor of what's possible, while the body and motion control set the ceiling of how fast and how well'; his research team directly specifies camera frame rate, shutter, and viewpoint, and the company built a 40–50-person supply chain in China early, along with a hundred-unit-scale production team, because hardware convergence and deployment (observability and maintenance) also require two to three years of ramp-up. He expects the industry to converge on architecture and data within one to two years.\n\nThe final third of the interview turns to this disciplined founder's 'journey of mind-training.' Lindon, who developed ankylosing spondylitis at 18 and woke up in pain every night, treated his illness as a 'ten-year body experiment,' adjusting sleep and diet until he forged an athlete's discipline of 5 a.m. workouts—and learned to reshape the filter through which he sees the world by 'shifting his mindset.' In late 2025, a period of strategic confusion dragged him into massive internal friction—burdened by 'having succeeded once, I can't afford to fail, I must prove I'm not a flash in the pan' and by his people-pleasing personality, he was pulled off course by market hot topics. After truly absorbing Meditations, Wang Yangming, and the book Life Is About One Thing, and with the full support of his family and co-founders, he completely let go of the obsession with self-justification, seeing the robotics race as a star-studded 'World Cup,' savoring pure passion and every inch of progress in a fog-shrouded long run with no visible finish line.",
+  "guest": "Lindon (Founder & CEO, Dyna Robotics)",
+  "sections": [
+    {
+      "id": "summary-0",
+      "kind": "summary",
+      "title": "Overview",
+      "paragraphs": [
+        "This episode is a nearly three-hour deep conversation between Zhang Xiaojun's Business Interview series and Lindon, the American serial entrepreneur and founder & CEO of Dyna Robotics. Lindon moved to the US at age 11, made his first pot of gold at 14 building a gaming-asset trading platform, ran a jewelry B2B import business in college, switched from pre-med to finance at NYU, spent two years in investment banking, then embarked on a serial-entrepreneurship journey. He opens by sharply dissecting the strategic divide between Chinese and American embodied AI: Silicon Valley broadly believes in the 'brain camp' (hardware will solve itself), while China leans toward the 'body camp' (supply chain is king), and Dyna has been committed to the 'full-stack camp' from day one. He also revisits the bruising six-year early days of his previous company Caper (smart shopping carts): in the 2017 cashierless-retail bubble he visited 150 supermarket owners and was rejected by all of them; having seen that in-store retrofits had zero ROI, he pivoted to shopping carts. He joined YC under Sam Altman and Jeff Ralston yet ranked near the bottom of his batch in fundraising, raising only $300K; four co-founders lived together burning $7,000 a month for two and a half grueling years; after blasting over 1,000 cold emails he converted only two angel checks, and after being turned away by a hundred-plus institutions he called his team 'cockroaches'—before selling to Instacart in 2021 at age 30 for $350 million and staying three years to 'make up the class in managing 300 people.'",
+        "Addressing the misconception that Dyna is 'just a deployment-focused company,' Lindon clarified that 80–90% of the company's R&D capacity goes into agent research—the difference is they take a 'Product Research' route, testing the boundaries of model intelligence through real business loops. In early 2025, Dyna-1 went viral at CoRL for folding napkins at a 99% success rate over 24 hours and won orders from more than ten customers. He chose 'washing laundry/folding napkins' against consensus because soft fabrics combine an extremely high commercial fault tolerance (a ruined fold can simply be redone at no cost) with an extreme test of physical generalization. But real-world store deployments from June to September dealt him a blow: even with single-action success, once the robot grabbed two napkins at once it needed two minutes to untangle, dragging daily output from 1,300 napkins down to 850; worse, after folding 100 napkins the robot would just sit dumbly waiting for staff to set phone alarms and swap in new material—'robots need human nannies,' which is not a complete commercial product at all. So in late 2025 he decisively halted scaling of the tabletop version, overcame painful internal division within the team, and launched the 'One Employee' strategy and the semi-humanoid wheeled Dyna-2: a complete workflow spanning material pickup, navigation, folding, and basket-loading for display. Built on System 2 (embodied reasoning) — System 1 (world action model) — System 0 (high-speed, silky motion-control RL), it now produces in 20 hours more than an American worker does in 8.",
+        "On the technology and hardware foundations, Lindon shared two key cognitive upheavals. First, a complete about-face on pretraining data: early ablation experiments had made the team dogmatically believe in 'going all in on high-quality teleoperation data,' but after tackling long-horizon workflows he realized that blindly purifying data before crossing an internet-scale threshold is not a first-principles approach; the only data form that can survive five to ten years is human first-person and third-person video (egocentric/exocentric), and Dyna has already clearly observed a Scaling Law on 1 million hours of egocentric data. Second, hardware and supply-chain doctrine: he rejects the mainstream claim that 'the brain sets the ceiling, the body sets the floor,' arguing instead that 'the brain sets the floor of what's possible, while the body and motion control set the ceiling of how fast and how well'; his research team directly specifies camera frame rate, shutter, and viewpoint, and the company built a 40–50-person supply chain in China early, along with a hundred-unit-scale production team, because hardware convergence and deployment (observability and maintenance) also require two to three years of ramp-up. He expects the industry to converge on architecture and data within one to two years.",
+        "The final third of the interview turns to this disciplined founder's 'journey of mind-training.' Lindon, who developed ankylosing spondylitis at 18 and woke up in pain every night, treated his illness as a 'ten-year body experiment,' adjusting sleep and diet until he forged an athlete's discipline of 5 a.m. workouts—and learned to reshape the filter through which he sees the world by 'shifting his mindset.' In late 2025, a period of strategic confusion dragged him into massive internal friction—burdened by 'having succeeded once, I can't afford to fail, I must prove I'm not a flash in the pan' and by his people-pleasing personality, he was pulled off course by market hot topics. After truly absorbing Meditations, Wang Yangming, and the book Life Is About One Thing, and with the full support of his family and co-founders, he completely let go of the obsession with self-justification, seeing the robotics race as a star-studded 'World Cup,' savoring pure passion and every inch of progress in a fog-shrouded long run with no visible finish line."
+      ]
+    },
+    {
+      "id": "quotes-1",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "Silicon Valley thinks the brain is the only problem and the body will solve itself; China thinks the supply chain is the only problem and the brain will solve itself eventually—we belong to the full-stack camp.",
+          "detail": "A single line capturing the sharply different resource endowments and strategic convictions between the US and China in embodied AI. — Lindon",
+          "timestamp": 110,
+          "timestampLabel": "1:50"
+        },
+        {
+          "text": "At the time we had only ten or twenty thousand dollars left in the account and had been rejected over a hundred times by institutions, so I told the team: we are cockroaches—we cannot die.",
+          "detail": "Recalling Caper's darkest survival moment: 1,000 cold emails yielded just two $50K angel checks. — Lindon",
+          "timestamp": 1765,
+          "timestampLabel": "29:25"
+        },
+        {
+          "text": "The most dangerous trap for product managers and founders is 'a hammer looking for a nail.' In hardware robotics, if the ROI doesn't hold, it's not a product, and there is no real PMF.",
+          "detail": "Lessons from being rejected by 150 supermarket owners and pivoting to shopping carts, plus seeing through some robots' fake PMF. — Lindon",
+          "timestamp": 1419,
+          "timestampLabel": "23:39"
+        },
+        {
+          "text": "I didn't come into robotics to make money—my dream is the stars and the sea—but the path must be grounded. Being able to 'smell money' is just one road to survival and validation.",
+          "detail": "Responding to whether commercial instinct conflicts with technical idealism, positioning himself as a 'pragmatic idealist.' — Lindon",
+          "timestamp": 2276,
+          "timestampLabel": "37:56"
+        },
+        {
+          "text": "A founder is essentially a mental athlete; without an athlete's schedule and body management, you can't make high-quality directional decisions amid chaos.",
+          "detail": "The logic behind his decade-long habit of waking at 5 a.m., exercising at 6, and eating low-carb dinners. — Lindon",
+          "timestamp": 1544,
+          "timestampLabel": "25:44"
+        },
+        {
+          "text": "To judge a research partner's taste, look at whether they wrote flashy, show-offy papers in their first two years of grad school, and then wrote simpler and cleaner ones later, with razor-sharp core concepts.",
+          "detail": "The hiring bar behind his 20+ researcher interviews in Silicon Valley that landed RT-1 co-author Jason as a co-founder. — Lindon",
+          "timestamp": 2344,
+          "timestampLabel": "39:04"
+        },
+        {
+          "text": "If a robot folds 100 napkins every half hour and then stops, waiting for store staff to set phone alarms to reload—such a 'needing a human nanny' robot must never be scaled.",
+          "detail": "Why Dyna halted mass production despite a dozen-plus major customer orders, pivoting to the full workflow. — Lindon",
+          "timestamp": 3584,
+          "timestampLabel": "59:44"
+        },
+        {
+          "text": "Under current hardware and model constraints, robots can hardly beat human hands in speed; so the core of commercial ROI is not 'faster than humans,' but 'more output in 24 hours than a human does in 8.'",
+          "detail": "The first-principles arithmetic formula for B2B embodied products replacing labor—already at 20 hours beating a human 8-hour shift. — Lindon",
+          "timestamp": 4262,
+          "timestampLabel": "1:11:02"
+        },
+        {
+          "text": "Don't define markets with industry labels like 'industrial, commercial, home'—unlock them by the 'workflow complexity ladder (Level 1 to Level 5)' instead.",
+          "detail": "Why cracking the hotel laundry workflow equals running through the underlying data system that generalizes to hundreds of other workflows. — Lindon",
+          "timestamp": 5061,
+          "timestampLabel": "1:24:21"
+        },
+        {
+          "text": "Contrary to most people's belief: the brain sets the robot's floor—whether it can do something at all—while the body's hardware and motion control set the ceiling of how fast and how well it can do it.",
+          "detail": "Why Dyna has its research team define camera frame rate and viewpoint, and built a 50-person team in China to develop hundred-unit-scale production hardware in-house. — Lindon",
+          "timestamp": 7713,
+          "timestampLabel": "2:08:33"
+        },
+        {
+          "text": "Deployment itself takes two to three years to get right. If you wait until the agent is fully done before starting deployment, you're already two to three years behind.",
+          "detail": "Drawing on Caper's supermarket rollouts and Dyna's napkin-machine output swings, stressing the long moat of observability and operations. — Lindon",
+          "timestamp": 7082,
+          "timestampLabel": "1:58:02"
+        },
+        {
+          "text": "A decision made 'to avoid mistakes' is itself not a good decision.",
+          "detail": "Reflecting on late 2025, when carrying the burden of 'having succeeded once, I must prove I'm not a flash in the pan' kept leading him astray. — Lindon",
+          "timestamp": 9519,
+          "timestampLabel": "2:38:39"
+        },
+        {
+          "text": "Actually, the person in this world who cares most about how you look and how you perform is yourself. Everyone else swipes away two minutes after watching your video.",
+          "detail": "On overcoming the mental exhaustion of a people-pleasing personality and stopping the pursuit of external validation. — Lindon",
+          "timestamp": 9001,
+          "timestampLabel": "2:30:01"
+        },
+        {
+          "text": "True freedom is walking out of worldly judgment—from seeing 'mountains are not mountains'—choosing to do what you truly want, and not caring what others think.",
+          "detail": "Using the Adam-and-Eve 'fruit of knowledge' metaphor to describe his fourth startup's shift from proving self-worth to pure passion. — Lindon",
+          "timestamp": 9085,
+          "timestampLabel": "2:31:25"
+        },
+        {
+          "text": "Facing life's and entrepreneurship's hurdles there are only two paths: some pass by changing the outside world, but the ones where the outside cannot be changed are all your own—surmountable only through mind-training.",
+          "detail": "His distilled life philosophy after ankylosing spondylitis and a period of strategic confusion, following Meditations and Wang Yangming. — Lindon",
+          "timestamp": 9408,
+          "timestampLabel": "2:36:48"
+        },
+        {
+          "text": "Life is not a drudgery of staring at the finish line; if you keep staring at the endpoint, you can never enjoy the process—at every point it's just a Checkpoint, not a Goal.",
+          "detail": "Responding to 'what if this startup is less successful than the $350M exit,' likening the industry to a 'World Cup' to be played to the fullest. — Lindon",
+          "timestamp": 10080,
+          "timestampLabel": "2:48:00"
+        }
+      ]
+    },
+    {
+      "id": "contrarian-2",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "Silicon Valley's 'brain camp' and China's 'body camp' are both one-sided bets—without owning the camera placement, proprioception, and motion-control algorithms, relying on off-the-shelf hardware to build a software brain simply cannot meet the quality and speed required in real B2B settings.",
+          "detail": "Consensus: Embodied AI should, like Microsoft with the PC, only build the general-purpose brain software, while hardware bodies and supply chains will naturally be solved by third parties.",
+          "timestamp": 110,
+          "timestampLabel": "1:50"
+        },
+        {
+          "text": "Completely contrary to industry orthodoxy: the brain only determines the robot's 'floor' (whether a task is doable at all), while the physical body and motion control determine the 'ceiling' (how fast, how stable, how good).",
+          "detail": "Consensus: Hardware is merely a shell and actuator; the 'brain's' intelligence level determines the robot product's ceiling, while hardware is the floor.",
+          "timestamp": 7713,
+          "timestampLabel": "2:08:33"
+        },
+        {
+          "text": "Outsiders think Dyna is an engineering-deployment company, but 80–90% of its resources go into agent Research; the only difference from a pure academic lab is using a Product Research loop to calibrate where the next generation of research should aim.",
+          "detail": "Consensus: A robotics company folding napkins and deploying in hotels is a delivery-heavy engineering firm lacking fundamental large-model research capability.",
+          "timestamp": 6616,
+          "timestampLabel": "1:50:16"
+        },
+        {
+          "text": "Early-stage robotics should not fetishize 'big markets and big production lines' but seek scenarios with 'extremely high fault tolerance + high difficulty in soft-object manipulation'—a botched napkin can be refolded at zero loss, which fits the current stage of Technology-Market Fit better than making coffee that's ruined the moment it spills.",
+          "detail": "Consensus: The first stop of robot commercialization should be the biggest market—automotive assembly or logistics sorting—while laundry is too niche to be interesting.",
+          "timestamp": 2862,
+          "timestampLabel": "47:42"
+        },
+        {
+          "text": "'Signing paying customers and hitting a 99% single-step success rate' still isn't true PMF: as long as the robot must wait for human staff to load material after each batch (needing a human nanny), the product isn't established, and scaling prematurely only creates a heavy burden.",
+          "detail": "Consensus: If the robot achieves 99% success on a single skill and signs a dozen-plus top paying customers, PMF is proven and it's time to scale immediately.",
+          "timestamp": 3535,
+          "timestampLabel": "58:55"
+        },
+        {
+          "text": "Commercial deployment doesn't require robots to move faster than humans; within current model and hardware limits, as long as 24 hours (or 20 hours) of cumulative output exceeds one human worker's 8-hour shift, the ROI loop immediately closes.",
+          "detail": "Consensus: A robot's mechanical speed must match or exceed skilled human workers, or commercial customers will see no replacement value.",
+          "timestamp": 4262,
+          "timestampLabel": "1:11:02"
+        },
+        {
+          "text": "Total B2B demand for general-purpose robots will far exceed the B2C home market—households are capped by the number of people and homes, but once machines replace labor and drive down production costs, humanity's infinitely expanding consumer appetite will unleash endless robot demand on the enterprise side.",
+          "detail": "Consensus: Consumer home robots (like cars or phones) are the trillion-dollar ultimate crown, and B2B is merely a limited transitional market.",
+          "timestamp": 4584,
+          "timestampLabel": "1:16:24"
+        },
+        {
+          "text": "Even if generalization is cracked in 30–50 years, that doesn't automatically make home robots good products—just as families often clash with housekeepers over personality and tidying habits, the consumer side's highly subjective experience, speed expectations, and safety tolerance thresholds go far beyond raw generalization.",
+          "detail": "Consensus: Once physical AGI is solved and the brain is general enough, humanoid robots will sweep into every household as quickly as Ford's Model T.",
+          "timestamp": 4372,
+          "timestampLabel": "1:12:52"
+        },
+        {
+          "text": "The endgame of the product isn't necessarily a bipedal humanoid—whether to add two legs is purely a cold ROI arithmetic question, and the ultimate factor in robot adoption is not what the hardware looks like but 'the product interaction form of how humans use robots.'",
+          "detail": "Consensus: Human environments are designed for humans, so the ultimate form of the robot product must be a bipedal, two-armed humanoid.",
+          "timestamp": 6477,
+          "timestampLabel": "1:47:57"
+        },
+        {
+          "text": "There is no real 'real-robot camp vs. simulation camp' divide in robotics—real-robot teleoperation, UMI, and simulation are all stage-specific tools; the only ultimate data form worth a long-term bet is human first-/third-person video (egocentric/exocentric).",
+          "detail": "Consensus: Embodied data collection has only two irreconcilable paths: capital-heavy real-robot teleoperation, or NVIDIA-scale physics simulation synthesis.",
+          "timestamp": 5518,
+          "timestampLabel": "1:31:58"
+        },
+        {
+          "text": "Before reaching internet-scale data volumes, obsessing over 'high-quality teleoperation data' is not a first-principles principle—Lindon openly overturns his own early 'all in on high-quality data' decision, having validated a strong Scaling Law on 1 million hours of broad-spectrum egocentric data.",
+          "detail": "Consensus: Robot data is extremely scarce and can't match language models in volume; only by perfecting the precision and quality of a small amount of teleoperation data can you get good models.",
+          "timestamp": 5336,
+          "timestampLabel": "1:28:56"
+        },
+        {
+          "text": "Don't pin all hopes on 'getting the brain sorted first': deployment's observability, long-tail operations, and hardware iteration also need two to three years of grinding; skip full-stack deployment now and you'll still be two to three years behind the market once the brain breaks through.",
+          "detail": "Consensus: Once foundation-model brains fully converge and mature, buying hardware and doing on-site deployment will be trivial; investing heavily in hardware and deployment now is premature optimization.",
+          "timestamp": 7082,
+          "timestampLabel": "1:58:02"
+        },
+        {
+          "text": "Long-tail corner cases like 'occasionally grabbing two napkins tanking the whole day's output' won't naturally vanish by mindlessly scaling pretraining compute—you must explicitly split 'pretraining for generalization and language following' from 'post-training RL/systems engineering for long tails.'",
+          "detail": "Consensus: If pretraining scales big enough, every long-tail anomaly in robot workflows will resolve itself with emergent intelligence.",
+          "timestamp": 6166,
+          "timestampLabel": "1:42:46"
+        },
+        {
+          "text": "After the explosion of AI coding tools, engineering that once required 1,000 people and heavy management layers can today be done by a flat 100–200-person team of all-ICs at several times the iteration speed; the more people on the team, the harder it is to 'beat as one heart' and enter flow.",
+          "detail": "Consensus: Hard-tech startups aiming to grow big and strong must emulate traditional giants by rapidly expanding to a thousand-person R&D and middle-management structure.",
+          "timestamp": 8417,
+          "timestampLabel": "2:20:17"
+        },
+        {
+          "text": "For a serial entrepreneur who has succeeded once, the psychological burden of 'I can't make mistakes, I must prove I'm not a flash in the pan' is more dangerous than inexperience—a decision made to avoid mistakes is itself the worst decision.",
+          "detail": "Consensus: Serial entrepreneurs with hundred-million-dollar exits carry high prestige and tolerance for error, and won't fall into self-doubt like novices.",
+          "timestamp": 9519,
+          "timestampLabel": "2:38:39"
+        },
+        {
+          "text": "Dividing robot products by 'industry scenario' is a false problem; they should be divided by 'workflow complexity (Level 1–5)'—once you truly build a foundational system where data in produces new workflows, the difference between 1 workflow and 100 workflows is just 100 sets of data.",
+          "detail": "Consensus: Entering hotel laundry means the company becomes a 'hotel-vertical robot company,' and switching to healthcare or manufacturing means starting over.",
+          "timestamp": 5938,
+          "timestampLabel": "1:38:58"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "Robotics entrepreneurship is frenetic in both the US and China—releases every day, everyone competing on fundraising.",
+          "detail": "Lindon, who shuttles between Silicon Valley and Shanghai, says both places superficially brim with eye-catching demos and funding noise daily, but their underlying routes are each stuck at one extreme—Silicon Valley worships the omnipotent brain; China worships the omnipotent supply chain.",
+          "timestamp": 110,
+          "timestampLabel": "1:50"
+        },
+        {
+          "text": "Back then, 150 supermarket owners wouldn't take it even for free—it shattered my fantasy about tech black boxes.",
+          "detail": "In 2017, chasing the Amazon Go cashierless-store trend, he assumed saving labor was a hard need, but after the 150 owners ran the renovation and maintenance numbers and saw no ROI, they refused even for free—permanently establishing 'business logic before black tech.'",
+          "timestamp": 647,
+          "timestampLabel": "10:47"
+        },
+        {
+          "text": "We won a dozen-plus major customer orders and then halted production—because I refuse to scale a 'robot nanny.'",
+          "detail": "Dyna-1 hit 99% accuracy folding napkins and won over a dozen big customers, but as long as staff had to set alarms to swap material, it was a half-finished product; blindly rolling out an incomplete product would only become a crushing burden.",
+          "timestamp": 3535,
+          "timestampLabel": "58:55"
+        },
+        {
+          "text": "B2B is the real crown of general-purpose robots; the B2C home ceiling is actually lower than the enterprise side.",
+          "detail": "With America's average three-person households, home robots max out at roughly 100 million units nationwide, whereas once machines replace labor and drive down consumer prices—stimulating infinite consumption—enterprise production, hotel, and service scenarios will absorb far more robots than homes.",
+          "timestamp": 4584,
+          "timestampLabel": "1:16:24"
+        },
+        {
+          "text": "China's rigid split of robots into 'real-robot camp' and 'simulation camp' is worshipping tools as faith.",
+          "detail": "Lindon finds China's 'teleoperation vs. simulation' route wars baffling—teleoperation, UMI, and simulation are all interim collection methods that technological evolution will render obsolete; means should never be treated as ultimate dogma.",
+          "timestamp": 5606,
+          "timestampLabel": "1:33:26"
+        },
+        {
+          "text": "A robot's hands don't need to be faster than humans—doing 8 hours of human work in 24 hours wins.",
+          "detail": "Chasing human-grade finger dexterity and peak speed is inefficient under current hardware and compute, whereas tireless 24-hour continuous operation beating a human day shift's total output is what makes B2B customers pay immediately.",
+          "timestamp": 4262,
+          "timestampLabel": "1:11:02"
+        },
+        {
+          "text": "Hardware isn't the body that sets the floor—it's the product's ceiling; a software-brain-only approach can never deliver commercial-grade performance.",
+          "detail": "Without owning camera frame rate, shutter type, proprioceptive feedback, and low-level motion control, data captured by different control algorithms trains wildly different models; third-party generic hardware can never achieve the extreme reliability demanded in B2B deployments.",
+          "timestamp": 7713,
+          "timestampLabel": "2:08:33"
+        },
+        {
+          "text": "Even starting hardware three years late leaves you three years behind in deployment and mass production.",
+          "detail": "He believes waiting for large models to mature before adding hardware and field deployment is wishful thinking—three generations of hardware mass production plus field observability and maintenance form an unskippable three-year moat.",
+          "timestamp": 7082,
+          "timestampLabel": "1:58:02"
+        },
+        {
+          "text": "Insisting today that 'robots must ultimately be bipedal humanoids' completely violates first principles.",
+          "detail": "Whether to give robots two legs has exactly one criterion: whether the commercial value created by two legs far exceeds their hardware cost, energy consumption, and stability penalties—not looking human.",
+          "timestamp": 6531,
+          "timestampLabel": "1:48:51"
+        },
+        {
+          "text": "I used to believe in 'going all in on high-quality data'; only after building long workflows did I realize I was wrong.",
+          "detail": "Before reaching internet-scale data volume, trimming low-quality data via ablation experiments in pursuit of so-called 'high quality' actually uses a local optimum to mask a generalization deficit—millions of hours of broad human egocentric data is the right path.",
+          "timestamp": 5385,
+          "timestampLabel": "1:29:45"
+        },
+        {
+          "text": "Making 'never making mistakes' the CEO's decision criterion is the fastest poison for leading a company astray.",
+          "detail": "The hidden curse of serially successful founders is cherishing their reputation too much and fearing the 'flash in the pan' label—a defensive mindset that kills every bold first-principles leap.",
+          "timestamp": 9519,
+          "timestampLabel": "2:38:39"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "Built a game-trading platform at 14 for his first pot of gold; pivoted to B2B jewelry supply in sophomore year",
+          "detail": "Lindon, who moved to the US at 11, grew up steeped in a business-driven environment: at 14, in middle school, he saw demand for trading game items and accounts, built his own marketplace, and earned over ten thousand dollars—his first pot of gold—then kept hustling selling shoes and software. In his sophomore year he discovered jewelry inventories in various places about to be melted for recycling metals, so he bought them and resold them on eBay. Finding daily packing and customer replies for retail buyers exhausting while juggling an internship and studies, he decisively shifted to B2B—connecting Chinese jewelry supply chains directly to American independent designers who couldn't find quality factories, for commission, with family running it and steadily profiting for over a decade.\nLesson: Real commercial instinct often comes from early hands-on trial and error; restructuring a labor-heavy retail business into a sticky supply-chain B2B middle layer is leveraged thinking he honed in college.",
+          "timestamp": 194,
+          "timestampLabel": "3:14"
+        },
+        {
+          "text": "150 supermarket owners wouldn't take it even free—giving birth to Caper, the $350M smart shopping cart",
+          "detail": "In 2017, when the Amazon Go cashierless-store concept ignited competition among fifty to sixty startups worldwide, everyone was scheming to strip out shelves and install sensors and ceiling cameras. Lindon instead first visited 150 real supermarket owners, and the feedback stunned him: not only did no one buy, they wouldn't install it even free—because hundreds of thousands of dollars in renovation and maintenance bought only the removal of a few cashiers who also stocked shelves, making the ROI outright negative. He turned the ship around immediately, stuffing visual recognition and sensors into a mobile 'shopping cart,' avoiding renovation while planting cross-selling recommendations and ads on the cart screen to significantly raise the average basket size.\nLesson: The origin of business is not how dazzling the tech is, but calculating the customer's ROI; the same technology solving 'who pays, for what' can be resurrected simply by switching to a carrier that requires no retrofit of existing infrastructure.",
+          "timestamp": 615,
+          "timestampLabel": "10:15"
+        },
+        {
+          "text": "The YC fundraising-bottom 'cockroach gang': four co-founders in one room burning $7K/month, a thousand cold emails, and a $350M exit",
+          "detail": "After entering YC with their deeply contrarian 'shopping cart' concept under Sam Altman and Jeff Ralston, Caper still ranked near the bottom of its batch in fundraising—investors hated hardware, and they raised only $300K in total. Lindon candidly told his three co-founders he couldn't pay salaries, offering only rent, gas, and home-cooked meals; four co-founders plus one or two early employees squeezed into one house, burning a mere $7,000 a month for two and a half grueling years. With only $10–20K left and near death, he cold-emailed 1,000+ angel investors and converted two checks of $50K each; then he met 100+ institutions and nearly all passed (only First Round Capital invested), and the Series A was rejected 60+ times before finding Lux Capital. Eventually holding two term sheets at Series B, he sold to Instacart for $350 million at age 30.\nLesson: Contrarian hard-tech projects inevitably face cold capital early on; a 'cockroach-style' low burn rate that survives until real commercial data bubbles up matters a hundred times more than telling stories under media spotlights.",
+          "timestamp": 755,
+          "timestampLabel": "12:35"
+        },
+        {
+          "text": "Sold the company at 30, in no rush to restart—spent three years at Instacart 'learning to manage 300 people'",
+          "detail": "Though his first three startups were scrappy guerrilla ventures, when selling Caper Lindon was clear-eyed about two blind spots: large-organization management and systematic product methodology. So he deliberately stayed at acquirer Instacart for three years as a VP, directly and indirectly managing 300+ people, closely observing top executives from Google, Facebook, and Uber dissecting the business, and fully learning 'how to uncover a CEO's underlying motivations to align resources.' Only after absorbing the fabric of large organizations into his bones—and confirming he innately prefers entrepreneurship, like a craftsman polishing ceramics—did he turn to fight again.\nLesson: After modest financial success, proactively 'resetting to zero and joining a big company to fill gaps' lets you observe governance boundaries of 100-plus-person organizations at minimal trial cost, avoiding paying expensive tuition again in the next venture.",
+          "timestamp": 1709,
+          "timestampLabel": "28:29"
+        },
+        {
+          "text": "Interviewed 20+ Silicon Valley researchers: chose co-founder Jason because his papers got simpler",
+          "detail": "After deciding to do robotics in 2024, he and York, a technical genius he'd worked with for a decade, spent six to eight months rejecting AR, quantum, and nuclear before firmly betting on full-stack embodied intelligence. To fill his large-model research gap, the two interviewed more than 20 top researchers across Silicon Valley. Lindon's first hiring criterion wasn't how many sophisticated, flashy papers the candidate had published, but their evolution curve—Jason (one of the core RT-1 authors) also wrote fancy papers in his first two years of grad school, but his papers grew simpler and cleaner over time with razor-sharp core concepts, combined with an intense desire to see technology land in real products (land impact).\nLesson: True top-tier research taste isn't complicating simple problems, but converging sprawling phenomena into minimalist first principles as understanding deepens.",
+          "timestamp": 2313,
+          "timestampLabel": "38:33"
+        },
+        {
+          "text": "Fame at CoRL via 'napkin folding': a contrarian starting point combining fault tolerance and generalization difficulty",
+          "detail": "At the end of 2024 when the venture began, investors kept asking why he insisted on 'washing laundry' instead of massive factory logistics or latte-making. Lindon's math was crystal clear: a spilled latte means not only losing a coffee but inconveniencing the customer; folding napkins or T-shirts in a hotel or laundry costs nothing when botched—fault tolerance is extremely high—and America's 100,000 hotels have a real labor pain point (during the pandemic, hotel owners were even forced to wash and fold themselves), while multi-step continuous folding of soft fabrics severely tests model generalization—the team cracked the zero-shot generalization recipe using a dozen scenes and different-fabric T-shirts, and Dyna-1 ran at a 99% success rate over 24 hours, winning commercial orders.\nLesson: When the technology is still climbing, the first commercial stop should be a wedge with 'extremely low cost of commercial failure but extremely high physics-driven technical value'—securing cash flow while pushing the model's ceiling.",
+          "timestamp": 2862,
+          "timestampLabel": "47:42"
+        },
+        {
+          "text": "2025 deployment landmines: output stuck at 850 napkins/day and staff setting phone alarms as 'robot nannies'",
+          "detail": "After the Dyna-1 demo went viral, from June to September 2025 the team deployed for real at large restaurant and hotel customers—and hit a string of brutal realities: first they agreed with customers to do only 4 of the 5 folding steps and leave the last to the server, but loose napkins drew constant complaints; after finally nailing the full process, customers needed 1,300 napkins a day while Dyna-1 could fold only 850 in 24 hours; once speed improved, the robot frequently grabbed two napkins at once—the model could untangle itself but each took 2 minutes (a normal fold takes 20 seconds), and a 10% double-grab rate wrecked the whole day's metrics; most fatally, after folding 100 napkins every half hour to an hour, the robot would freeze in place, forcing staff to set phone alarms and run over to reload! Customers complained it was 'too slow,' and backend data revealed the robot often sat idle for half an hour with no one feeding it. Lindon immediately halted further scaling beyond the ten-plus existing customers.\nLesson: Lab demos are judged on success rates; real commercial loops are judged on around-the-clock, unattended output of complete workflows. Forcing a 'needs-a-human-nanny' half-finished product into scale-up is commercial suicide.",
+          "timestamp": 3210,
+          "timestampLabel": "53:30"
+        },
+        {
+          "text": "Late-2025 strategic confusion and team split: the decisive battle over 'product or research'",
+          "detail": "After halting the tabletop-folding scale-up, in late 2025 Dyna sank into its most painful period of confusion since founding: team identity split into two camps—the engineering camp shouting 'find a sellable product and ship fast,' the research camp insisting 'we should focus on deep Research.' Meanwhile market hot topics kept switching, and Lindon himself, too afraid of making mistakes, was dragged along by the outside world. Ultimately Lindon lengthened the strategic timeline and put forth the 'One Employee' strategy, powerfully fusing the two camps—the research team had to crack System 2/1/0 reasoning, cross-workflow language instructions, and wheeled whole-body control (Dyna-2), while the engineering team had to deliver observability and the full workflow of material pickup, folding, and display—ultimately truly producing in 20 hours more than an American worker's 8-hour shift.\nLesson: The engineering-research conflict usually stems from too short a goal horizon; a long-term anchor that both forces large-model breakthroughs and naturally constitutes complete commercial value can reunite the whole team as 'one heart.'",
+          "timestamp": 2434,
+          "timestampLabel": "40:34"
+        },
+        {
+          "text": "Overturning his own 'all in on high-quality teleoperation data' stance, hitting a Scaling Law on a million hours of egocentric data",
+          "detail": "When building Dyna-1 in 2025, ablation experiments repeatedly showed 'only the highest-quality data trains the best models,' and Lindon一度 decided company-wide 'Need to go all in on high quality data,' even selectively listening only to large-model peers who agreed. Not until he hit a data generalization bottleneck while pushing complex workflows did he suddenly awaken: prematurely purifying data before reaching internet-scale abundance is just local optimization; over a five-to-ten-year horizon, only human first-/third-person video (egocentric/exocentric) can expand infinitely without assuming how the robot's hands are designed. The team decisively pivoted to go all in on egocentric data, becoming the first to demonstrate a stunning Scaling Law at the 1-million-hour scale.\nLesson: Even a CEO must guard against 'confirmation bias (hearing only the conclusions he wants)'; as the technical stage crosses a threshold, you must dare to overturn your own iron laws of yesterday with your own hands.",
+          "timestamp": 5336,
+          "timestampLabel": "1:28:56"
+        },
+        {
+          "text": "Treating ankylosing spondylitis from age 18 as a 'ten-year body experiment'—from resenting the world to total self-discipline",
+          "detail": "Few know that this visibly fit and disciplined serial entrepreneur was diagnosed with ankylosing spondylitis—an immune attack on the spine (the same condition Jay Chou has)—at eighteen or nineteen. Initially the pain was unbearable every night at bedtime; even sneezing hurt sharply, leaving him resenting fate all day. Then one day he suddenly 'shifted his mindset'—treating his body as a scientific experiment field, meticulously recording for over a decade how sleep schedule, early rising, exercise, and low-carb eating affected inflammatory pain, ultimately taming the chronic illness that tormented him, and forging from it a steel routine of waking at 5 a.m. and working out at 6.\nLesson: When you stop asking 'why did this happen to me' and instead reframe uncontrollable misfortune as a system experiment with iterable parameters, pain itself becomes the strong person's training ground.",
+          "timestamp": 8749,
+          "timestampLabel": "2:25:49"
+        },
+        {
+          "text": "Dropping the CEO's 'prove I'm not a flash in the pan' burden, reading Meditations and Wang Yangming deep into the night and shedding grateful tears",
+          "detail": "The confusion of late 2025 stung so deeply because Lindon had long carried two invisible burdens: first, proving he wasn't a 'flash in the pan' after the $350M exit; second, a people-pleasing personality hyper-sensitive to external judgment—he would internally churn even over a half-second pause in a recorded talk. When he forced himself to drop these burdens, blocked out the noise of the outside world's relentless demo releases, and turned inward through Meditations, Wang Yangming, and the book Life Is About One Thing, everything suddenly became clear—he realized his two co-founders and his wife and kids had backed him to the end even as he repeatedly veered off course in his fear of 'making mistakes'; the feeling rising in his heart in that moment was no longer anxiety, but surging gratitude.\nLesson: What truly breaks serial entrepreneurs is rarely insufficient compute or fierce competition, but the obsession with proving self-worth to the world; only after emptying the ego do first principles truly begin to emerge clearly.",
+          "timestamp": 9461,
+          "timestampLabel": "2:37:41"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "The Product Research two-way flywheel rule",
+          "detail": "Don't seek direction through purely academic divergence, nor build moat-less custom outsourcing for short-term revenue; first define a clear target product loop, then use the intelligence bottlenecks exposed by real deployment to reverse-calibrate research priorities and pretraining direction.",
+          "timestamp": 2579,
+          "timestampLabel": "42:59"
+        },
+        {
+          "text": "The three-screen 'Technology-Market Fit' rule for embodied scenarios",
+          "detail": "When choosing a commercial wedge while models are not yet omnipotent, prioritize three criteria: ① high fault tolerance where single-step failure costs almost nothing (redoable); ② an isolatable task space with an extremely strong customer labor pain point; ③ enough physical difficulty to feed back into the model's generalization ceiling.",
+          "timestamp": 2862,
+          "timestampLabel": "47:42"
+        },
+        {
+          "text": "The compound probability and 'de-nanny-fication' workflow rule",
+          "detail": "If a workflow chains multiple steps, total success decays exponentially at 0.9×0.9×0.9; a commercial product must take as its minimum delivery unit a complete workflow—'no human nanny,' including loading/unloading and closed-loop transport—never blindly scaling a single-point task.",
+          "timestamp": 3891,
+          "timestampLabel": "1:04:51"
+        },
+        {
+          "text": "The B2B labor-replacement '24h vs 8h' output-ROI rule",
+          "detail": "Don't compete with humans on single-step peak motion speed; fixate on per-shift total-output ROI: as long as the robot's total output across 20–24 hours of continuous stable operation exceeds one worker's 8-hour workload, the commercial replacement math closes immediately.",
+          "timestamp": 4262,
+          "timestampLabel": "1:11:02"
+        },
+        {
+          "text": "The workflow complexity ladder (Level 1–5) unlocking rule",
+          "detail": "Abandon rigid vertical-industry divisions; abstract tasks into a difficulty ladder from short single steps (Level 1–2), cross-station long-horizon washing and folding (Level 3–4), to whole-house cleaning (Level 5); each tier of foundational intelligence unlocked opens the corresponding tier of workflow market.",
+          "timestamp": 5061,
+          "timestampLabel": "1:24:21"
+        },
+        {
+          "text": "The System 2 / System 1 / System 0 layered evolution architecture rule",
+          "detail": "System 2 handles embodied world semantics and physical common-sense reasoning, issuing language instructions; System 1 is the world action model that converts instructions into motion plans; System 0 uses reinforcement learning to execute fast, silky, precise low-level hardware trajectories.",
+          "timestamp": 4080,
+          "timestampLabel": "1:08:00"
+        },
+        {
+          "text": "The 'breadth before refinement' million-hour egocentric data rule",
+          "detail": "Before reaching internet-scale total diversity of experience, prematurely purifying data via ablation experiments harms generalization; first push scaling volume with hardware-agnostic egocentric/exocentric data, then refine and distill.",
+          "timestamp": 5385,
+          "timestampLabel": "1:29:45"
+        },
+        {
+          "text": "The 'brain defines the body' software-hardware full-stack co-design rule",
+          "detail": "Never build the hardware first and then fit algorithms around it; the Research team should define camera FPS, shutter type, viewpoint, and proprioceptive sensor configuration top-down; meanwhile lay out the supply chain and multi-generation production ramp-up in China early, avoiding later two-to-three-year hard deficiencies.",
+          "timestamp": 7821,
+          "timestampLabel": "2:10:21"
+        },
+        {
+          "text": "The 'observability' deployment-first rule",
+          "detail": "Models in the field often show unexplained throughput drops (e.g., daily output suddenly falling from 1,300 to 800); from the very first generation of deployment, build a complete closed loop of sensors, model, and operations monitoring, and abstract deployment so that 'non-R&D data-collection staff can directly train new tasks.'",
+          "timestamp": 7082,
+          "timestampLabel": "1:58:02"
+        },
+        {
+          "text": "The all-IC flat 'hundred-person flow' organization rule",
+          "detail": "In an era where AI coding slashes engineering implementation costs, discard the dozen-plus-layer big-company hierarchy; pay top talent with managerial vision who are willing to work as frontline ICs (individual contributors), and field a dense 100–200-person unit that goes straight into battle and beats as one heart.",
+          "timestamp": 8464,
+          "timestampLabel": "2:21:04"
+        },
+        {
+          "text": "The 'from complexity to simplicity' taste rule for vetting research partners",
+          "detail": "When interviewing top research talent, review the evolution of their papers from their first years of grad school to now: a researcher with true top-level intuition will undergo a transformation from piling up flashy techniques to extreme simplicity and cleanliness, with core ideas hitting the nail on the head.",
+          "timestamp": 2344,
+          "timestampLabel": "39:04"
+        },
+        {
+          "text": "The mindset rule of countering uncontrollable adversity through 'high-caliber experiments and mindset shifts'",
+          "detail": "When hit by setbacks, distinguish 'external hurdles that can be changed' from 'hurdles only transcended through an internal shift': reframe illness, a hundred rejections, and strategic confusion as long-term experiments with tunable parameters; block out external noise and drop the self-justification burden to keep decision-making clear.",
+          "timestamp": 8809,
+          "timestampLabel": "2:26:49"
+        },
+        {
+          "text": "The mindshare-saving rule of 'athlete-grade physical and mental discipline'",
+          "detail": "Solidify early sleep and early rising (5 a.m. to 11 p.m.), regular workouts, and scientific diet into 'atomic habits' that require no daily deliberation, freeing precious cognitive bandwidth to focus solely on strategic direction—the CEO's single most core concern.",
+          "timestamp": 1502,
+          "timestampLabel": "25:02"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "Opening and the US-China robotics divide: brain camp, body camp, and Dyna's full-stack camp",
+          "detail": "00:00:00–00:02:42 · Opening with the frenetic contrast between Silicon Valley and Shanghai, highlighting the cognitive gulf—America brain-first, China supply-chain-first—and Dyna's full-stack stance.",
+          "timestamp": 0,
+          "timestampLabel": "0:00"
+        },
+        {
+          "text": "A scrappy growth story: reselling game items at 14, college jewelry B2B, and the pivot to investment banking",
+          "detail": "00:02:42–00:09:37 · The business-environment enlightenment after moving to the US at 11, shifting from C-end jewelry sales to supplying American designers, and switching from pre-med to finance at NYU for two years in investment banking.",
+          "timestamp": 162,
+          "timestampLabel": "2:42"
+        },
+        {
+          "text": "Caper's six bloody years: rejected by 150 supermarket owners, the 'cockroach gang' fundraising, and the $350M sale",
+          "detail": "00:09:37–00:24:11 · Reviewing the pivot from cashierless-store retrofits to smart shopping carts, four co-founders burning $7,000/month, cold-emailing 1,000 angels, rejection by 100+ institutions, and the $350M sale to Instacart.",
+          "timestamp": 577,
+          "timestampLabel": "9:37"
+        },
+        {
+          "text": "Three years of 'big-company remedial classes' at Instacart and athlete-grade discipline",
+          "detail": "00:24:11–00:33:23 · Revealing Sam Altman's daily emphasis on 'Launch,' staying at Instacart at 30 to manage 300 people and gain large-organization experience, plus the 5 a.m.–11 p.m. energy-management doctrine.",
+          "timestamp": 1451,
+          "timestampLabel": "24:11"
+        },
+        {
+          "text": "Choosing robotics for the second act: finding York and Jason through 'research taste'",
+          "detail": "00:33:23–00:40:08 · Rejecting AR, quantum, and nuclear before locking in full-stack embodied intelligence; unpacking his 10-year opportunity-sniffing instinct, the 'from complexity to simplicity' partner profile, and his idealist core.",
+          "timestamp": 2003,
+          "timestampLabel": "33:23"
+        },
+        {
+          "text": "Breaking the Product Research deadlock: opening the first loop by folding fabric",
+          "detail": "00:40:08–00:52:43 · Analyzing the differences among deployment-focused, divergent-research, and Product Research approaches; revealing why he chose high-fault-tolerance, high-generalization-difficulty napkin/T-shirt folding, and the CoRL fame at 99% accuracy.",
+          "timestamp": 2408,
+          "timestampLabel": "40:08"
+        },
+        {
+          "text": "Hitting the wall in field deployment: the 850-napkins-a-day bottleneck and the 'human nanny' pain point",
+          "detail": "00:52:43–01:06:34 · Revisiting the brutal June–September 2025 deployment details (2-minute double-grab untangles, staff setting alarms to reload), decisively killing the tabletop version's scale-up, and resolving to upgrade to the full workflow.",
+          "timestamp": 3163,
+          "timestampLabel": "52:43"
+        },
+        {
+          "text": "From task to workflow (Dyna-2): '20 hours beats 8 hours' and the B2B crown thesis",
+          "detail": "01:06:34–01:26:12 · Dissecting the System 2/1/0 architecture, the 24h-vs-8h labor-replacement arithmetic, the deep logic of why B2B demand exceeds home B2C, and the Level 1–5 workflow ladder.",
+          "timestamp": 3994,
+          "timestampLabel": "1:06:34"
+        },
+        {
+          "text": "Overturning the 'high-quality data' dogma: a million hours of egocentric data hits a Scaling Law",
+          "detail": "01:26:12–01:35:24 · Analyzing the inflection where pretraining massively outweighs post-training, critiquing China's 'real robot vs. simulation' means-based debates, and betting on massive human egocentric video to achieve strong scaling.",
+          "timestamp": 5172,
+          "timestampLabel": "1:26:12"
+        },
+        {
+          "text": "Thinking about the product's endgame and clearing up the 'not merely a deployment company' misconception",
+          "detail": "01:35:24–01:55:40 · Predicting workflow PMF within 1–2 years, invoking GPT-3 to ChatGPT to stress that interaction form beats hardware appearance (questioning bipedal humanoid ROI), and revealing the 'One Employee' strategic pivot that united the team.",
+          "timestamp": 5724,
+          "timestampLabel": "1:35:24"
+        },
+        {
+          "text": "Deployment's two-to-three-year moat, the 50-person China supply chain, and takes on Unitree and Agibot",
+          "detail": "01:55:40–02:08:12 · Revealing observability and maintenance challenges and why he went quiet for the past half year building up big moves; detailing China's hundred-unit-scale in-house supply chain, plus candid takes on Unitree (small System ID) and Agibot.",
+          "timestamp": 6940,
+          "timestampLabel": "1:55:40"
+        },
+        {
+          "text": "The brain sets the floor, the body sets the ceiling: full-stack hardware definition rights and the 2.0 generalist ambition",
+          "detail": "02:08:12–02:17:54 · Upending the 'brain is the ceiling' orthodoxy, arguing the research team should define camera sensor parameters, and detailing Dyna 1.0's leap toward 2.0's cross-vertical generalist workflow system.",
+          "timestamp": 7692,
+          "timestampLabel": "2:08:12"
+        },
+        {
+          "text": "The all-IC hundred-person organization revolution and AI-coding-accelerated iteration",
+          "detail": "02:17:54–02:24:51 · Expounding the 'rock-band pure team' and all-IC flat structure, predicting the AI coding era no longer needs bloated thousand-person companies—100–200-person flow teams iterate twice as fast.",
+          "timestamp": 8274,
+          "timestampLabel": "2:17:54"
+        },
+        {
+          "text": "The mind-training deep dive: ankylosing spondylitis, dropping the 'no mistakes' burden, and understanding Wang Yangming",
+          "detail": "02:24:51–02:48:55 · From the illness at 18 and the body-experiment mindset shift, to dissecting late-2025's fear of mistakes and people-pleasing internal friction; after Meditations and Wang Yangming, returning to gratitude and pure freedom, viewing entrepreneurship as playing a 'World Cup' to the fullest.",
+          "timestamp": 8691,
+          "timestampLabel": "2:24:51"
+        },
+        {
+          "text": "Rapid-fire close: Fuzhou noodle dish, three daughters, and Life Is About One Thing",
+          "detail": "02:48:55–02:51:40 · Rapid-fire answers reveal his favorite hometown food, his family harbor, the book that changed his life, and his RT-1 paper connection, closing on the resonance of 'perceiving the world through language and vision.'",
+          "timestamp": 10135,
+          "timestampLabel": "2:48:55"
+        }
+      ]
+    }
+  ]
+}
