@@ -1,0 +1,558 @@
+{
+  "title": "102. Zhang Xiangyu on the Struggles of Multimodal Research and Two 'GPT-4 Moments' in the Next Two Years",
+  "summary": "This episode marks the first co-hosted show of 'Zhang Xiaojun Business Interviews,' welcoming co-host Li Guangmi for a deep conversation with Zhang Xiangyu, Chief Scientist at StepFun, co-author of ResNet, and an AI scientist with over 370,000 paper citations—his first-ever public interview. From a firsthand perspective, Zhang recounts his decade-plus research arc: from 2012–2016 at Microsoft Research Asia, where he picked up the torch from AlexNet and, via MSRA Init and ResNet, pushed network depth from a dozen layers to a thousand—essentially solving visual Model Scaling—to joining Megvii to work on on-device small models like ShuffleNet and SPOS automated architecture search, and then the painful 2019–2022 grind on visual self-supervised learning that repeatedly hit walls. He sharply points out that contrastive learning and MAE/MIM lack Scaling Laws because they learn artificially hardcoded invariances (via data augmentation or masking) rather than data-driven knowledge. The more fundamental gap: natural language is inherently a self-contained loop combining 'generation, understanding, and human alignment,' while static images come from nature, where the three are naturally split—so pure static imagery can never on its own produce a CV version of the GPT moment.\n\nZhang then candidly dissects two major post-startup stumbles and the underlying epiphanies on multimodal large models and trillion-parameter bases. First, StepFun's 2023 Step-1, pre-trained from scratch on interleaved image-text data, achieved excellent image-text compatibility and visual understanding—but bolting on a Diffusion module yielded terrible generation controllability. Through most of 2024, they spent over half a year trying a 'understanding-labels ↔ generation-feedback' iterative loop without achieving 1+1>2, and joint training's noisy gradients actually damaged the language model's abilities. Second, the team spent over nine months training Step-2, a trillion-parameter, 200B+ activated behemoth—only to hit a counterintuitive phenomenon rarely seen in industry: as the model grew, EQ, humanities knowledge, and general knowledge kept improving, but mathematical and other local reasoning followed an inverted-U curve—rising, plateauing, then declining, even underperforming a 7B small model. Zhang traces the root cause to the fundamental contradiction of Next Token Prediction: maximum compression does not equal maximum computational precision. Large models, with abundant capacity, precisely fit humanity's 'step-skipping' habits in written material; once they lazily 'answer in one go' during long-chain reasoning, 90% single-step accuracy compounds into catastrophe.\n\nThe key that unlocked Zhang's global understanding of multimodality and language was the paradigm shift brought by OpenAI's o1. He deconstructs the underlying mechanism of o1's success: the decisive factor is not specific RL algorithms like PPO or GRPO, but 'Pattern is all you need'—pre-training has already compressed a vast action space of tens of thousands of tokens down to fewer than 10 critical fork points, but when facing complex constructed problems, a Transformer with single-step O(N) computational complexity cannot evaluate branch quality within a single token; 'reflection,' as meta-CoT (the CoT of CoT), adds the reversible backward edge. Using examples—a pure-math model zero-shot generalizing to meter-and-rhyme classical Chinese poetry, yet making beginner errors on Dou Dizhu minimax endgames—he argues o1's powerful generalization comes from activating natural error-correction processes scattered across domains in pre-training corpora (like high-voted derivations on MathOverflow/Stack Overflow). This also explains why StepFun's six months of synthetically annotated visual reasoning ('circling and marking on images') failed to generalize, losing instead to o3's simple Crop/Resize, which matches the pre-trained image-text distribution. He concludes that Diffusion denoising is not reasoning—multimodal generation is two generations behind language. The key to unlocking the deadlock of 'reasoning depends on generation, generation depends on reasoning' is to first tackle instruction-following, highly controllable generation that requires no reasoning, using high-purity clean data, then embed it into interleaved image-text CoT—bringing a multimodal reasoning 'GPT-4 moment' within a year.\n\nIn the latter half, Zhang turns his edge toward today's hottest topics—long context and RLVR—offering architecture and algorithm predictions for the next two years. He flatly states that stacking million-scale long context without compression and grinding on 'needle-in-a-haystack' retrieval benchmarks is a regression of intelligence: it violates the brain's hierarchical 'short-term—hippocampal mid-term—long-term' memory, and causes attention diffusion and context interference. The real solution is multiple small-context models collaborating via division of labor, simulating human book-flipping and episodic isolation, with RL training an O(log N) search structure akin to 'brain compartmentalization' end-to-end. Further, he notes that RLVR (represented by math and coding) will soon hit an Environment Scaling bottleneck, and scalar rewards completely discard the multi-dimensional information of natural-language human feedback. He predicts a second 'GPT-4 moment' within two years—the dawn of the true Agent era (OpenAI L3), built on 'intrinsic rewards + natural-language feedback + online self-learning'—and that world models, autonomous driving, and embodied AI, which jumped the gun early, will ultimately converge with this end-to-end multimodal self-learning mainline.",
+  "guest": "Zhang Xiangyu (Chief Scientist, StepFun)",
+  "sections": [
+    {
+      "id": "summary-0",
+      "kind": "summary",
+      "title": "Overview",
+      "paragraphs": [
+        "This episode marks the first co-hosted show of 'Zhang Xiaojun Business Interviews,' welcoming co-host Li Guangmi for a deep conversation with Zhang Xiangyu, Chief Scientist at StepFun, co-author of ResNet, and an AI scientist with over 370,000 paper citations—his first-ever public interview. From a firsthand perspective, Zhang recounts his decade-plus research arc: from 2012–2016 at Microsoft Research Asia, where he picked up the torch from AlexNet and, via MSRA Init and ResNet, pushed network depth from a dozen layers to a thousand—essentially solving visual Model Scaling—to joining Megvii to work on on-device small models like ShuffleNet and SPOS automated architecture search, and then the painful 2019–2022 grind on visual self-supervised learning that repeatedly hit walls. He sharply points out that contrastive learning and MAE/MIM lack Scaling Laws because they learn artificially hardcoded invariances (via data augmentation or masking) rather than data-driven knowledge. The more fundamental gap: natural language is inherently a self-contained loop combining 'generation, understanding, and human alignment,' while static images come from nature, where the three are naturally split—so pure static imagery can never on its own produce a CV version of the GPT moment.",
+        "Zhang then candidly dissects two major post-startup stumbles and the underlying epiphanies on multimodal large models and trillion-parameter bases. First, StepFun's 2023 Step-1, pre-trained from scratch on interleaved image-text data, achieved excellent image-text compatibility and visual understanding—but bolting on a Diffusion module yielded terrible generation controllability. Through most of 2024, they spent over half a year trying a 'understanding-labels ↔ generation-feedback' iterative loop without achieving 1+1>2, and joint training's noisy gradients actually damaged the language model's abilities. Second, the team spent over nine months training Step-2, a trillion-parameter, 200B+ activated behemoth—only to hit a counterintuitive phenomenon rarely seen in industry: as the model grew, EQ, humanities knowledge, and general knowledge kept improving, but mathematical and other local reasoning followed an inverted-U curve—rising, plateauing, then declining, even underperforming a 7B small model. Zhang traces the root cause to the fundamental contradiction of Next Token Prediction: maximum compression does not equal maximum computational precision. Large models, with abundant capacity, precisely fit humanity's 'step-skipping' habits in written material; once they lazily 'answer in one go' during long-chain reasoning, 90% single-step accuracy compounds into catastrophe.",
+        "The key that unlocked Zhang's global understanding of multimodality and language was the paradigm shift brought by OpenAI's o1. He deconstructs the underlying mechanism of o1's success: the decisive factor is not specific RL algorithms like PPO or GRPO, but 'Pattern is all you need'—pre-training has already compressed a vast action space of tens of thousands of tokens down to fewer than 10 critical fork points, but when facing complex constructed problems, a Transformer with single-step O(N) computational complexity cannot evaluate branch quality within a single token; 'reflection,' as meta-CoT (the CoT of CoT), adds the reversible backward edge. Using examples—a pure-math model zero-shot generalizing to meter-and-rhyme classical Chinese poetry, yet making beginner errors on Dou Dizhu minimax endgames—he argues o1's powerful generalization comes from activating natural error-correction processes scattered across domains in pre-training corpora (like high-voted derivations on MathOverflow/Stack Overflow). This also explains why StepFun's six months of synthetically annotated visual reasoning ('circling and marking on images') failed to generalize, losing instead to o3's simple Crop/Resize, which matches the pre-trained image-text distribution. He concludes that Diffusion denoising is not reasoning—multimodal generation is two generations behind language. The key to unlocking the deadlock of 'reasoning depends on generation, generation depends on reasoning' is to first tackle instruction-following, highly controllable generation that requires no reasoning, using high-purity clean data, then embed it into interleaved image-text CoT—bringing a multimodal reasoning 'GPT-4 moment' within a year.",
+        "In the latter half, Zhang turns his edge toward today's hottest topics—long context and RLVR—offering architecture and algorithm predictions for the next two years. He flatly states that stacking million-scale long context without compression and grinding on 'needle-in-a-haystack' retrieval benchmarks is a regression of intelligence: it violates the brain's hierarchical 'short-term—hippocampal mid-term—long-term' memory, and causes attention diffusion and context interference. The real solution is multiple small-context models collaborating via division of labor, simulating human book-flipping and episodic isolation, with RL training an O(log N) search structure akin to 'brain compartmentalization' end-to-end. Further, he notes that RLVR (represented by math and coding) will soon hit an Environment Scaling bottleneck, and scalar rewards completely discard the multi-dimensional information of natural-language human feedback. He predicts a second 'GPT-4 moment' within two years—the dawn of the true Agent era (OpenAI L3), built on 'intrinsic rewards + natural-language feedback + online self-learning'—and that world models, autonomous driving, and embodied AI, which jumped the gun early, will ultimately converge with this end-to-end multimodal self-learning mainline."
+      ]
+    },
+    {
+      "id": "quotes-1",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "For large models, architecture design is often useless—as long as the big direction is right, how layers connect barely matters; but once the compute budget is squeezed down for on-device deployment, architecture details become critically important.",
+          "detail": "Reflecting on the mindset shift from building large-scale ResNet at MSRA to on-device ShuffleNet at Megvii. — Zhang Xiangyu",
+          "timestamp": 410,
+          "timestampLabel": "6:50"
+        },
+        {
+          "text": "Images are created by nature; no matter how humans interpret them, they just exist there—that is the root of why static images inherently split generation, understanding, and human alignment.",
+          "detail": "Explaining why natural language is a natural three-in-one self-contained loop, while pure static images can never on their own produce a CV version of the GPT moment. — Zhang Xiangyu",
+          "timestamp": 1324,
+          "timestampLabel": "22:04"
+        },
+        {
+          "text": "Greater compression does not necessarily mean greater computational precision—this is the fundamental flaw of Next Token Prediction.",
+          "detail": "Dissecting the thought experiment of a trillion-parameter Step-2 underperforming a 7B model in math: fitting humanity's step-skipping corpus achieves higher compression but ruins long-chain reasoning precision. — Zhang Xiangyu",
+          "timestamp": 2694,
+          "timestampLabel": "44:54"
+        },
+        {
+          "text": "The large model thinks it's got it and starts being lazy, blurting out the answer in one go—90% of the time it's right, but that 10% of errors is fatal in long-chain reasoning.",
+          "detail": "Breaking down the micro-mechanism of how models 'skipping steps' in math problems drives long-chain error rates soaring. — Zhang Xiangyu",
+          "timestamp": 2889,
+          "timestampLabel": "48:09"
+        },
+        {
+          "text": "Building o1 or a thinking model comes down to the essence: Pattern is all you need; whether the RL algorithm is PPO, GRPO, or REINFORCE++ makes no fundamental difference.",
+          "detail": "Pointing out that o1's decisive leap over early rule-based RL lies not in algorithms but in the organizational pattern of chains of thought. — Zhang Xiangyu",
+          "timestamp": 3193,
+          "timestampLabel": "53:13"
+        },
+        {
+          "text": "In a 4,000–5,000-token solution sequence, no more than 10 critical tokens determine success or failure; pre-training has already compressed the search space enormously.",
+          "detail": "Explaining why RL on large models doesn't need MCTS or heavy PRMs like traditional board games—even random rollouts succeed at high rates. — Zhang Xiangyu",
+          "timestamp": 3434,
+          "timestampLabel": "57:14"
+        },
+        {
+          "text": "o1's essence is meta-CoT—CoT of CoT. When you can't see which branch is right within a single token's O(N) compute, introducing reflection lets you try one path first and backtrack along a reverse edge if it's wrong.",
+          "detail": "Defining the mathematical meaning of reflection tokens in reasoning models from the limits of computational complexity. — Zhang Xiangyu",
+          "timestamp": 4098,
+          "timestampLabel": "1:08:18"
+        },
+        {
+          "text": "Whether Autoregressive or Diffusion, image generation today remains stuck in the language model's most primitive 'answer in one go' era—it's been left two generations behind by language models, with no meta-CoT, not even CoT.",
+          "detail": "Refuting the illusion that 'Diffusion's multi-step denoising equals reasoning,' and pinpointing the root of poor visual generation controllability. — Zhang Xiangyu",
+          "timestamp": 4417,
+          "timestampLabel": "1:13:37"
+        },
+        {
+          "text": "o1's most fascinating quality isn't domain generalization from one math problem type to another, but pattern generalization—transferring the whole way of thinking about 'verification, backtracking, starting over' to classical poetry.",
+          "detail": "Sharing the stunning experiment of an o1 model trained purely on math writing strictly metered classical poetry zero-shot. — Zhang Xiangyu",
+          "timestamp": 4836,
+          "timestampLabel": "1:20:36"
+        },
+        {
+          "text": "Domestic forums love writing 'notice that...'—stripping away the scaffolding of thinking to show off. Feeding the model too much of that corpus is a disaster.",
+          "detail": "Comparing Chinese problem solutions with high-voted MathOverflow/Stack Overflow answers that preserve trial-and-error and correction processes, explaining how pre-training data determines the capacity for reflective generalization. — Zhang Xiangyu",
+          "timestamp": 5067,
+          "timestampLabel": "1:24:27"
+        },
+        {
+          "text": "One-sidedly pursuing lossless memory and needle-in-a-haystack retrieval isn't a sign of intelligence—it's a regression of intelligence. Compression produces intelligence.",
+          "detail": "Critiquing how mainstream Transformers' infinitely extended contexts remove the incentive to compress and cause attention to diffuse. — Zhang Xiangyu",
+          "timestamp": 6801,
+          "timestampLabel": "1:53:21"
+        },
+        {
+          "text": "Architecture doesn't matter—architecture always serves algorithms and systems.",
+          "detail": "Responding to the industry's obsession with modifying Attention architectures to solve long context, citing Hinton's Forward-Forward algorithm as supporting evidence. — Zhang Xiangyu",
+          "timestamp": 7586,
+          "timestampLabel": "2:06:26"
+        },
+        {
+          "text": "Humans don't do everything in service of a KPI—they need self-awareness and intrinsic rewards. Following today's RLVR path, we'll soon smash into a new wall called Environment Scaling.",
+          "detail": "Revealing the non-scalability of reinforcement learning that relies on engineers hand-building Docker environments and test cases. — Zhang Xiangyu",
+          "timestamp": 7880,
+          "timestampLabel": "2:11:20"
+        },
+        {
+          "text": "Your teacher critiqued your essay along four dimensions—structure, rhetoric, transitions, typos—but today's RL compresses it into a bare '3 points,' making the model guess which paragraph lost marks.",
+          "detail": "Vividly depicting the fundamental dilemma of scalar reward mechanisms discarding the multi-dimensional information in natural-language feedback. — Zhang Xiangyu",
+          "timestamp": 8023,
+          "timestampLabel": "2:13:43"
+        },
+        {
+          "text": "Only by perfecting the previous paradigm can you truly understand its boundaries and problems—whether the next generation is incremental or disruptive, you must first do the previous one well.",
+          "detail": "His research methodology answer to 'if self-learning breaks through, will today's foundation model bases become obsolete?' — Zhang Xiangyu",
+          "timestamp": 8356,
+          "timestampLabel": "2:19:16"
+        },
+        {
+          "text": "Humans have no visual generation organ, but we do have a world model that can imagine the future in our minds; we choose the generative route today only because it's the most convenient in terms of corpus access and supervision signals.",
+          "detail": "Assessing the similarities, differences, and ultimate convergence of LeCun and Fei-Fei Li's world-model route versus StepFun's multimodal generation route. — Zhang Xiangyu",
+          "timestamp": 8656,
+          "timestampLabel": "2:24:16"
+        }
+      ]
+    },
+    {
+      "id": "contrarian-2",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "For large models, network architecture details are often nearly useless: as long as the big direction is right, how layers connect makes negligible difference. What truly drove the NLP explosion wasn't the Transformer architecture itself, but unlabeled self-supervised optimization methods. Only when on-device compute budgets are severely constrained do hardware-specific architecture details become the decisive factor.",
+          "detail": "Consensus: Model architecture innovation (Transformer replacing CNNs, attention variants, residual-connection details) is the core engine of large-model performance leaps, warranting heavy investment in base architecture fine-tuning.",
+          "timestamp": 410,
+          "timestampLabel": "6:50"
+        },
+        {
+          "text": "Contrastive learning (SimCLR etc.) and masked image modeling (MAE/MIM) have no true Scaling Laws in vision—they learn not data-driven world knowledge but artificially hardcoded invariances (augmentation invariance, occlusion invariance). These artificial invariances can be learned from little data; piling on more data yields almost no information gain.",
+          "detail": "Consensus: MAE, contrastive learning, and other visual self-supervised paradigms are computer vision's 'BERT moment'—scaling unlabeled images will produce emergent general visual intelligence just like large language models.",
+          "timestamp": 806,
+          "timestampLabel": "13:26"
+        },
+        {
+          "text": "The pure static-image domain can never produce a 'CV version of the GPT moment' on its own. Natural language's generation, understanding, and human alignment form a natural three-in-one loop under joint probability modeling, but static images come from nature rather than human expression—even perfectly modeling the joint pixel distribution won't automatically yield understanding and alignment matching human semantics.",
+          "detail": "Consensus: Just as with language models, self-supervised generation or pixel/patch prediction on massive static images will replicate GPT's intelligence emergence within the pure visual modality.",
+          "timestamp": 1136,
+          "timestampLabel": "18:56"
+        },
+        {
+          "text": "The dismal results of the 2021 wave of domestic and international 10-billion to trillion-parameter models weren't chiefly an architecture problem—the core disease was the industry's massive underestimation of data's share in Scaling Laws. Blindly imitating GPT-3's hundreds of billions of parameters with only a few hundred B tokens left models severely undertrained (today, the same scale needs at least 10–30+ T tokens).",
+          "detail": "Consensus: Early 10B–1T parameter models underperformed mainly due to lack of RLHF alignment or insufficient parameter scale.",
+          "timestamp": 1616,
+          "timestampLabel": "26:56"
+        },
+        {
+          "text": "Forcing image generation and understanding into one end-to-end framework not only fails to achieve 1+1>2 naturally (removing the generation branch doesn't hurt understanding, and understanding can't control physical distortions in generation)—it even drags down text IQ—because Diffusion's denoising steps mostly just fill in details with noisy gradients, and Autoregressive single-step generation exceeds complexity limits and backpropagates confused gradients.",
+          "detail": "Consensus: Jointly pre-training image generation and text understanding in one end-to-end model achieves native multimodal unification—'generation promotes understanding, understanding empowers generation'—while lifting the language scaling curve.",
+          "timestamp": 1930,
+          "timestampLabel": "32:10"
+        },
+        {
+          "text": "Scaling parameters and data together does not produce all-around intelligence growth: general conversation, EQ, and knowledge do improve monotonically, but mathematical and other rigorous local reasoning follows an inverted-U curve—rising, plateauing, then declining as scale grows. The trillion-parameter behemoth's math even underperforms a 7B model.",
+          "detail": "Consensus: Large models follow a monotonic Scaling Law—scaling compute, parameters, and data makes the model uniformly stronger across humanities, sciences, logic, and math.",
+          "timestamp": 2432,
+          "timestampLabel": "40:32"
+        },
+        {
+          "text": "Next Token Prediction has a rarely discussed fundamental contradiction: 'maximizing compression' and 'maximizing computational precision' diverge. Small models, due to mode collapse, dutifully fit corpora with complete step-by-step solutions, while large models have enough capacity to fit humanity's 'step-skipping peak'—they start lazily answering in one go. Ninety percent single-step accuracy rapidly accumulates into high error rates under long-chain reasoning.",
+          "detail": "Consensus: Next Token Prediction's main flaw is merely exposure-bias-induced OOD hallucination; more capacity and lower cross-entropy loss (higher compression) should mean higher reasoning accuracy.",
+          "timestamp": 2644,
+          "timestampLabel": "44:04"
+        },
+        {
+          "text": "The real watershed of the o1 paradigm is decidedly not RL algorithm innovation (PPO, GRPO, or REINFORCE++ make no essential difference)—it's the organizational pattern of chains of thought (Pattern is all you need). And RL on language models differs fundamentally from the traditional game-RL worldview: pre-training has already compressed ten-thousand-token sequences down to fewer than 10 critical fork points, so traditional RL's MCTS and PRMs often yield little here.",
+          "detail": "Consensus: o1's reasoning leap came from more advanced reinforcement learning algorithms (elaborate process reward models PRMs or Monte Carlo Tree Search MCTS) solving the sparse-reward long-sequence problem.",
+          "timestamp": 3157,
+          "timestampLabel": "52:37"
+        },
+        {
+          "text": "o1's stunning cross-domain generalization (pure math training generalizing to metered classical poetry) works because RL didn't create something from nothing—it reactivated natural reflection patterns scattered thinly across domains in pre-training corpora (e.g., trial-and-error threads on technical forums). Conversely, artificially synthesized 'circling and annotating on images' data is completely absent from natural pre-training corpora—however scientifically designed, it can only fit itself, with zero generalization.",
+          "detail": "Consensus: Artificially designing a logically rigorous, elegant set of synthetic chain-of-thought data for visual or reasoning tasks and reinforcing it with RL will achieve o1-like universal cross-task generalization.",
+          "timestamp": 5067,
+          "timestampLabel": "1:24:27"
+        },
+        {
+          "text": "Diffusion models' multi-step denoising is absolutely not visual reasoning—it merely uses a stochastic process for convenient distribution fitting. High-level semantics are fixed at some step; everything else is detail-filling, fundamentally unlike a human painter's strongly semantic process of composing a draft first, then refining each object. In essence, Diffusion, like Autoregressive generation, remains stuck in the 'answer in one go' era, a full two generations behind language models.",
+          "detail": "Consensus: Autoregressive generation is one-shot with no take-backs, while Diffusion iterates through dozens of denoising steps, naturally possessing reasoning-like multi-step thinking and progressive correction.",
+          "timestamp": 4271,
+          "timestampLabel": "1:11:11"
+        },
+        {
+          "text": "Blindly extending Transformer context to millions or tens of millions of tokens and validating with 'needle-in-a-haystack' lossless-retrieval benchmarks isn't progress in intelligence—it's regression. Transformer memory capacity grows linearly with input, stripping the model of any incentive to compress information; this violates the brain's hierarchical 'short-term—hippocampal mid-term—long-term' memory and causes severe attention diffusion and context interference on long tasks.",
+          "detail": "Consensus: Endlessly lengthening a single model's context window to million-token lossless memory, passing needle-in-a-haystack benchmarks, is the essential path to stronger general intelligence and complex applications.",
+          "timestamp": 6378,
+          "timestampLabel": "1:46:18"
+        },
+        {
+          "text": "Solving ultra-long context and million-token reasoning doesn't require brute-forcing giant Transformers or Jamba-style hybrid architectures—instead, simulate human 'book-flipping' and brain compartmentalization: tiny-context standard models paired with infinite-sequence models, or Plan + Execute dual models with active episodic context clearing, then jointly trained with RL end-to-end. This is not the academically scorned 'agent gluing'—it's a more powerful end-to-end system than a single model stuffed with everything.",
+          "detail": "Consensus: Multi-model collaboration or agent orchestration is a mere engineering stopgap, forever inferior to unified processing in a single end-to-end ultra-long-context model.",
+          "timestamp": 6893,
+          "timestampLabel": "1:54:53"
+        },
+        {
+          "text": "Today's fashionable RLVR (reinforcement learning with verifiable rewards) is far from the endgame and will soon hit a new 'Environment Scaling' ceiling—having swarms of engineers hand-build Docker environments and test cases per coding task is extremely inefficient; and compressing multi-dimensional evaluation into a single scalar score completely discards the most valuable targeted correction information in natural-language human feedback.",
+          "detail": "Consensus: Continuously scaling verifiable tasks and automated evaluation environments along the RLVR route, as with math and code, leads smoothly toward fully autonomous AGI.",
+          "timestamp": 7832,
+          "timestampLabel": "2:10:32"
+        },
+        {
+          "text": "The Agent applications the industry is hyping today are not L3 Agents in OpenAI's five-level taxonomy: the LangChain era was hand-orchestrated NTP (an L1 artifact), and today's RL-trained on-demand tool-calling agents are still extensions of the L2 Reasoning era. The subtext of OpenAI's levels is that each generation requires a brand-new underlying algorithm—a true L3 Agent must be built on 'online self-learning with intrinsic rewards.'",
+          "detail": "Consensus: Modern Agent products that autonomously plan workflows, call external tools, and complete end-to-end commercial tasks already mark the industry's entry into OpenAI's L3 Agent era.",
+          "timestamp": 8406,
+          "timestampLabel": "2:20:06"
+        },
+        {
+          "text": "Visual generation is not an absolute prerequisite for spatial intelligence or AGI—LeCun is entirely right that 'the human brain has no visual generation organ, yet can imagine the future.' Choosing the generative training route today is merely the most realistic option given internet-corpus access and self-supervised signal engineering—not the sole ultimate form of intelligence itself.",
+          "detail": "Consensus: World models and general multimodal intelligence must have pixel-level image/video generation capability, or the model can't truly understand physical laws.",
+          "timestamp": 8656,
+          "timestampLabel": "2:24:16"
+        },
+        {
+          "text": "Autonomous driving and embodied robots are not currently ahead of general AI—they are 'jumping the gun': exploiting the window period of lower control dimensionality and relatively constrained scenarios while general visual reasoning and self-learning remain immature, achieving partial deployment via rules and modular assembly. But as they evolve end-to-end, they will ultimately converge with general multimodal AGI.",
+          "detail": "Consensus: Autonomous driving and embodied robots, with their distinct physical-interaction paradigms and tech stacks, are an independent evolutionary track parallel to large language models and multimodal foundation models.",
+          "timestamp": 8757,
+          "timestampLabel": "2:25:57"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "For large models, architecture design is often useless.",
+          "detail": "Drawing on ResNet and NLP's evolution, Zhang states bluntly that as long as the big direction is right, internal network wiring barely affects large-model performance—what determines breakthroughs are optimization methods and scaling. Architecture fine-tuning only shines for compute-constrained on-device small models.",
+          "timestamp": 410,
+          "timestampLabel": "6:50"
+        },
+        {
+          "text": "MIM (masked image modeling) is actually useless—there's no true Scaling Law.",
+          "detail": "As early as early 2022, braving community criticism, he publicly asserted that MAE/MIM only learns artificially defined occlusion invariance from small data, and that scaling data won't yield emergent capabilities—a route that has indeed gone cold.",
+          "timestamp": 994,
+          "timestampLabel": "16:34"
+        },
+        {
+          "text": "Jamming generation into multimodal understanding yields, at best, nothing—and at worst, wrecks the language model.",
+          "detail": "Until visual CoT and single-step complexity limits are solved, Diffusion's noisy detail-filling gradients and AR's one-step confused signals will pollute language representations. Forced unification is form without substance.",
+          "timestamp": 5530,
+          "timestampLabel": "1:32:10"
+        },
+        {
+          "text": "We trained a trillion-parameter model, and its math loses to a 7B small model.",
+          "detail": "The shocking anomaly discovered after nine months training Step-2 (200B+ activated): large models fit humanity's step-skipping corpus distribution and lazily blurt out answers in multi-step math, causing science performance to follow an inverted-U decline.",
+          "timestamp": 2432,
+          "timestampLabel": "40:32"
+        },
+        {
+          "text": "The core of RL on large models isn't RL algorithms at all—Pattern is all you need.",
+          "detail": "He argues PPO, GRPO, and REINFORCE++ differ in no essential way; traditional game-RL tools like MCTS and PRM mostly fail on large models too. The decisive factor is the chain-of-thought organizational pattern that introduces reflection.",
+          "timestamp": 3193,
+          "timestampLabel": "53:13"
+        },
+        {
+          "text": "Domestic technical forums love writing 'notice that...'—feeding the model too much of that corpus is a disaster.",
+          "detail": "High-voted domestic problem solutions habitually strip away thinking scaffolding with a single magical construction, hiding all trial-and-error. After pre-training on such data, the model's thinking becomes wildly jumpy, utterly losing the genes for reflection and self-correction.",
+          "timestamp": 5067,
+          "timestampLabel": "1:24:27"
+        },
+        {
+          "text": "Visual generation has been left two full generations behind by language models—still stuck in the 'answer in one go' era.",
+          "detail": "Language models have evolved from one-shot answers to CoT to o1's meta-CoT; but whether Autoregressive or Diffusion, image generation is essentially a single non-reasoning output, lacking even first-generation CoT.",
+          "timestamp": 4417,
+          "timestampLabel": "1:13:37"
+        },
+        {
+          "text": "The vast majority of internet video data is garbage from a model-training perspective.",
+          "detail": "While instructional videos contain rich visual thinking and sketching processes, internet video is generally verbose, low in information density, and lacks high-quality text tightly aligned with visuals—cleaning and alignment are far harder than for image-text data.",
+          "timestamp": 5813,
+          "timestampLabel": "1:36:53"
+        },
+        {
+          "text": "Grinding on million-scale lossless long context and 'needle-in-a-haystack' is a regression of intelligence.",
+          "detail": "Uncapped linear memory removes the model's incentive to compress information—unlike the human brain's active forgetting and prioritization—and causes attention diffusion and performance collapse on long-horizon tasks via context interference.",
+          "timestamp": 6801,
+          "timestampLabel": "1:53:21"
+        },
+        {
+          "text": "Doing RLVR with engineers hand-building Docker environments and writing test cases will soon smash into a non-scalable wall.",
+          "detail": "After Model Scaling and Data Scaling, reinforcement learning now faces an Environment Scaling dilemma: building a full environment yields just one training datum—utterly alien to how humans self-directedly read docs and set up environments to learn.",
+          "timestamp": 7908,
+          "timestampLabel": "2:11:48"
+        },
+        {
+          "text": "The Agents hyped in the market today are not OpenAI's L3 Agents at all.",
+          "detail": "Whether LangChain-style hand orchestration or today's models calling tools on demand, these are essentially products of the L1 chat and L2 reasoning eras. Without new algorithms for autonomous goal-setting and online self-evolution, it isn't a true Agent era.",
+          "timestamp": 8406,
+          "timestampLabel": "2:20:06"
+        },
+        {
+          "text": "Autonomous driving and embodied robots are 'jumping the gun'—their endgame will inevitably converge with general AGI.",
+          "detail": "Both exploit constrained scenarios and low-dimensional control to deploy with rules and 'little brain' assembly while general visual intelligence is immature; once they go fully end-to-end with multimodal reasoning, they arrive at exactly the same destination as AGI.",
+          "timestamp": 8757,
+          "timestampLabel": "2:25:57"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "Experiencing the endgame of Model Scaling during his PhD at MSRA: from AlexNet to thousand-layer ResNet",
+          "detail": "In 2012, as Zhang Xiangyu began his PhD, three historic elements converged: ImageNet (2009) solved the data bottleneck, CUDA solved the compute bottleneck, and AlexNet—expanding a few-MB network to over 700MB in one leap—ignited deep learning. Under Kaiming He and Jian Sun's guidance, Zhang spent 2012–2016 attacking Model Scaling across width, resolution, and depth: first cracking the gradient explosion/vanishing caused by width scaling with MSRA Init, then co-proposing ResNet, breaking the curse that performance plummeted past a dozen layers and pushing depth to dozens, hundreds, even a thousand layers.\nLesson: Major technical breakthroughs are born at the switch points of the compute-data-model bottleneck triad. Identifying the single current choke point and concentrating force there is far more effective than blind innovation.",
+          "timestamp": 213,
+          "timestampLabel": "3:33"
+        },
+        {
+          "text": "Moving to Megvii's on-device small models: from hand-crafted ShuffleNet to automated search with SPOS",
+          "detail": "After graduating and joining Megvii in 2016–2017, with the large-model dividend paused by data and compute bottlenecks, Zhang pivoted to on-device small models. Completely opposite to 'architecture details don't matter for large models,' he found that with compressed compute budgets, execution efficiency on different phone chips was extremely sensitive to network topology—ShuffleNet consumed enormous manual expertise. So in 2017–2018 he launched a neural architecture search (NAS) project, proposing SPOS in 2019, which could automatically search out optimal small models for specific hardware and target datasets at minimal cost, greatly freeing up labor.\nLesson: When resources are abundant, compete on big direction and scaling; when resources are constrained, compete on hardware-specific fine-grained architecture optimization—and once manual tuning hits diminishing returns, decisively replace labor with automated tools.",
+          "timestamp": 410,
+          "timestampLabel": "6:50"
+        },
+        {
+          "text": "Bucking the tide in 2022 to denounce MAE/MIM, then quitting pure vision after reading two NLP papers",
+          "detail": "In 2020–2021, ViT and MAE set the CV community ablaze, and the whole industry rushed into masked image modeling (MIM) and contrastive learning. But testing large models, Zhang keenly sensed they lacked scaling properties, and in early 2022 publicly stated MIM had no clear Scaling Law—drawing considerable criticism. That same year, he read two NLP papers on chain-of-thought (CoT) and emergence and was deeply shaken—his peers were already studying reasoning while he remained stuck at representation. Realizing that static images inherently split 'generation, understanding, human alignment,' he resolutely stopped pure static-image representation research and turned to interleaved image-text and multimodal large models.\nLesson: When a hot subfield repeatedly fails to reproduce scaling curves, don't stay addicted to small-model leaderboards—step outside your discipline and examine the modality's physical and informational limits from first principles.",
+          "timestamp": 941,
+          "timestampLabel": "15:41"
+        },
+        {
+          "text": "Step-1's from-scratch interleaved image-text pre-training: delight and a cold shower—great compatibility, uncontrolled generation",
+          "detail": "After founding the startup in 2023, Zhang's team launched Step-1, a 100B+ parameter first-generation multimodal model. Unlike the academic mainstream of 'train language first, then attach vision,' they organized all data as interleaved image-text streams from the very first step of pre-training: predicting text for text, and predicting images via an attached pre-trained Diffusion module. The result: the model's text ability was undamaged, and its visual understanding and image-text compatibility were superb—asking questions with text written on an image performed nearly identically to OCR-then-ask. But generation was dismal: language almost couldn't control image generation, and even cutting the generation branch mid-training left understanding completely unmoved.\nLesson: Piecing two modules together at the architecture level isn't true capability fusion—if removing a branch has zero effect on the trunk, it means gradients never produced effective cross-modal semantic synergy.",
+          "timestamp": 1755,
+          "timestampLabel": "29:15"
+        },
+        {
+          "text": "Grinding through most of 2024 on a 'understanding-labels ↔ generation-feedback' loop, stuck in confused deadlock",
+          "detail": "After seeing that GPT-4V's bolted-on DALL-E and Gemini alike failed to achieve true generation-understanding integration, Zhang split the two tracks in 2024 but refused to give up, attempting a 'spiral approach' to bridge the gap: use the latest understanding model to finely annotate image-text data, train a stronger generation model; then attach the generation model back to the understanding model for gradient feedback—iterating for over half a year. Each got stronger on its own, but combined they remained a mechanical stack of two models with no 1+1>2 effect; generated videos showed severe limb distortions and physics violations that their own understanding model could spot instantly—yet they couldn't control the drawing errors at all.\nLesson: When an abyss of computational complexity separates 'being able to see the error' from 'being able to draw it right,' mutual data laundering and iterative coupling can't bridge it—a new reasoning paradigm is needed to break the deadlock.",
+          "timestamp": 2097,
+          "timestampLabel": "34:57"
+        },
+        {
+          "text": "Nine months training the trillion-parameter behemoth Step-2, and the baffling case of 'humanities brilliant, math worse than 7B'",
+          "detail": "In early 2024, StepFun launched Step-2, a trillion-parameter model with 200B+ activated. Since parameter-and-data scaling together quadratically explodes compute, the team fought for over nine months to reach satisfaction. But evaluation produced a head-scratching anomaly: Step-2's writing, humanities, and EQ were superb, yet its math and science underperformed even a 7B model. Initially suspecting data or undertraining, they rigorously re-trained across 1B, 7B, 30B, and 70B to investigate—ultimately confirming the inverted-U curve for science reasoning, and tracing the culprit: the large model is overconfident, refusing to work through even three-digit addition step by step, skipping straight to a one-shot answer—one wrong step ruins everything.\nLesson: When facing metrics that defy industry intuition, never lazily blame 'dirty data' or 'undertrained'; run strict cross-scale controlled experiments—often they unearth core flaws in the underlying algorithmic paradigm.",
+          "timestamp": 2342,
+          "timestampLabel": "39:02"
+        },
+        {
+          "text": "The controlled experiment: a pure-math o1 model writing metered classical poetry vs. failing spectacularly at Dou Dizhu endgames",
+          "detail": "To map the boundaries of o1's generalization, Zhang ran an extreme controlled experiment: deliberately training an o1-like model on pure math data with no literary corpus whatsoever, then testing it on strictly rhyming, meter-compliant classical poetry. Astonishingly, the model automatically transferred mathematical problem-solving thinking—drafting first, checking meter and character count word by word, overturning a whole couplet when a substitution failed, even restarting the entire poem in a big loop. But when he gave the same model revealed-hands Dou Dizhu endgames (e.g., holding two aces and two jacks, how should the second player play to win), it failed utterly—miscounting cards, still calculating defenses after the opponent had finished. Post-mortem: Dou Dizhu requires minimax adversarial game thinking, absent from pure math problems—but adding a small amount of synthetic game problems activated it immediately.\nLesson: A reasoning model's generalization is essentially the transfer of 'meta-thinking patterns,' not accumulation of domain knowledge; to break through on a new class of tasks, the key is supplying that class's unique underlying thinking paradigm.",
+          "timestamp": 4746,
+          "timestampLabel": "1:19:06"
+        },
+        {
+          "text": "The quiet war between Chinese and foreign technical forum corpora: domestic 'notice that...' vs. Stack/MathOverflow's error-correction process",
+          "detail": "While investigating why o1 could ignite all-domain generalization from sparse cold-start, Zhang's team found the source in pre-training corpora. Comparing Chinese and foreign technical communities, he found domestic forum answerers love writing 'notice that...' and dropping in a divine construction with all trial-and-error scaffolding stripped away to show off—while high-voted Stack Overflow and MathOverflow answers faithfully record the full mental journey: attempting a solution, midway writing 'Wait, I missed a factor,' discovering the original approach fails and struggling, then switching paths, starting over, and re-checking. Precisely these sparse yet intricately interwoven real error-correction processes across disciplines in pre-training planted the seed of o1's integrated mastery.\nLesson: The gold standard for high-quality reasoning corpora is not 'pristine final answers,' but complete, authentic thinking processes preserving traces of trial, hesitation, overturning, and verification.",
+          "timestamp": 5067,
+          "timestampLabel": "1:24:27"
+        },
+        {
+          "text": "Six months grinding on visual 'circling-and-annotating' slow thinking failed—overshadowed by o3's crude Crop/Resize",
+          "detail": "In mid-2024, Zhang launched a project on 'true visual-spatial CoT': mimicking human counting-with-dots and maze-solving with pencil lines erased at dead ends, synthesizing large amounts of program-generated circling-and-annotating data on original images, reinforced with rule-based RL. After half a year of grinding, the model could solve the synthetic problem types but had zero cross-task generalization. By contrast, OpenAI o3's visual chain of thought looked far cruder—only cropping and resizing the original image—yet its generalization success rate was far higher. Zhang instantly saw the truth: internet image-text corpora contain no step-by-step maze-drawing sequences, but crop/resize corpora—like electronics repair forums' 'upload full-board photo → zoom into the burnt capacitor → text explanation'—are everywhere.\nLesson: Post-training action-space design must not pursue formal elegance alone—it must respect the natural distribution of pre-training corpora. 'Crude actions' aligned with pre-trained priors generalize far better than distribution-remote 'elegant synthesis.'",
+          "timestamp": 4511,
+          "timestampLabel": "1:15:11"
+        },
+        {
+          "text": "Doing 200 math problems in a row without clearing context: performance collapses off a cliff from attention diffusion",
+          "detail": "To verify long context's true effect on intelligence, Zhang cites a pointed experiment: give the model a math test with one to two hundred problems. If context is cleared after each problem, the model holds a stable high score; but if it works from the first problem to the last without clearing history, the first few are fine while accuracy falls off a cliff further along. Inspecting attention weights makes it obvious: with context stuffed with highly similar old math problems, the model's attention is constantly tugged by previous content while solving new problems, burning enormous capacity fighting context interference.\nLesson: Cramming irrelevant history into one window doesn't make the model smarter—it creates noise interference. Learning to actively forget and isolate context by episode, like the human brain, is the key to long-horizon reasoning.",
+          "timestamp": 6714,
+          "timestampLabel": "1:51:54"
+        },
+        {
+          "text": "A teacher critiques an essay on four dimensions, yet RL compresses it into a bare '3 points'",
+          "detail": "Illustrating the prerequisite challenges of next-generation self-learning, Zhang uses essay writing: the teacher says 'the first paragraph is good, the second overuses rhetoric, the third has poor transitions, the fourth has typos, and overall it's a bit dry and short'—giving extremely rich coordinates for revision. But today's RL systems can only forcibly weight each dimension (0.1, 0.5), kneading it into a scalar '3 points' fed to the model. The model neither knows how the 3 points were computed nor whether marks were lost in paragraph one or in overall logic—it can only blindly guess the scoring rules through massive inefficient rollouts.\nLesson: Scalar rewards are an extremely lossy information bottleneck. Whoever first cracks the algorithm letting models directly update policies from unstructured natural-language criticism holds the key to self-learning.",
+          "timestamp": 7973,
+          "timestampLabel": "2:12:53"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "The rotating bottleneck locator (Model → Data → Compute → Environment)",
+          "detail": "When identifying the breakthrough lever for AI research and engineering, first identify which scaling dimension is the current choke point: 2012–2016 was Model Scaling, 2019–2023 Data Scaling, and post-2025 RLVR's Environment Scaling. Commit heavy resources only to the current scarce bottleneck; never compete within saturated dimensions.",
+          "timestamp": 258,
+          "timestampLabel": "4:18"
+        },
+        {
+          "text": "The dichotomy rule: optimization for the big direction, architecture detail only on-device",
+          "detail": "For cloud foundation models, prioritize betting on optimization objectives, training paradigms, and data mixes—don't fetishize fine-grained architecture tweaks. Only when the compute budget is strictly capped on edge chips should you invest heavy labor or NAS tools in hardware-specific architecture detail.",
+          "timestamp": 410,
+          "timestampLabel": "6:50"
+        },
+        {
+          "text": "The 'non-artificial invariance' test for self-supervised validity",
+          "detail": "To assess whether an unsupervised/self-supervised method has a Scaling Law, just ask: are the learned representations driven by the data's own complex distribution, or hardcoded by artificially designed augmentation/masking rules? If the latter, a small amount of data hits the ceiling—no amount of extra data can produce emergent high-level intelligence.",
+          "timestamp": 857,
+          "timestampLabel": "14:17"
+        },
+        {
+          "text": "The optimization principle of decoupling 'compression rate' from 'task precision'",
+          "detail": "When the target task (rigorous mathematical derivation, long-chain logic) tolerates zero imprecision while internet corpora are full of jumps and omissions, fitting the data distribution via Next Token Prediction necessarily conflicts with the task objective—switch as early as possible to reinforcement learning objectives that directly target final results.",
+          "timestamp": 2993,
+          "timestampLabel": "49:53"
+        },
+        {
+          "text": "The reasoning design rule of focusing on critical tokens and reflective backward edges",
+          "detail": "Improving long-chain reasoning doesn't require blindly running heavy tree search (MCTS) or process scoring (PRM) over the full tens-of-thousands-token space—grab the fewer than 10 critical fork points. When single-step decision complexity exceeds the Transformer's O(N) limit, expand the action space with reflection patterns that allow backtracking, verification, and big-loop restarts.",
+          "timestamp": 3481,
+          "timestampLabel": "58:01"
+        },
+        {
+          "text": "Post-training action spaces must align with pre-trained prior distributions",
+          "detail": "When designing cold-start CoT or multimodal tool actions, never invent 'refined workflows' entirely absent from pre-training corpora. Prefer operations that look crude but are widespread in natural image-text/community corpora (like crop/resize or forum-style error correction)—only then can the interwoven pre-training network be leveraged for all-domain generalization.",
+          "timestamp": 5193,
+          "timestampLabel": "1:26:33"
+        },
+        {
+          "text": "The pre-training data rule: strictly prevent 'no-process, one-shot-answer' question stuffing",
+          "detail": "When injecting math problems, aptitude questions, or image-text generation pairs into pre-training data, never provide only the problem and final answer (or high-difficulty memes) without derivations. Forcing supervision on single steps that can't be computed in one shot leads strong models to rote overfit and weak models to learn absurd biases like 'pick the longest option when stuck.'",
+          "timestamp": 5564,
+          "timestampLabel": "1:32:44"
+        },
+        {
+          "text": "The deadlock-breaking rule: instruction-type clean data first",
+          "detail": "Facing the circular deadlock of 'visual reasoning needs generation, generation needs reasoning,' first narrow the problem domain: remove irrelevant image-text pairs and complex samples requiring deep reasoning; use high-purity cleaned data to first solidify instruction-following, highly controllable generation that requires no thinking (like drawing auxiliary lines or local movement), then use it as action primitives in interleaved image-text CoT.",
+          "timestamp": 5971,
+          "timestampLabel": "1:39:31"
+        },
+        {
+          "text": "Multimodal reasoning prioritizes semantic fidelity over aesthetic perfection",
+          "detail": "If multimodal generation's ultimate goal is serving spatial imagination, drafting, and AGI reasoning, evaluation and iteration should lock onto scene structure and instruction fidelity (connect auxiliary lines accurately, get relative positions right)—don't obsess over facial aesthetics or render quality. Once semantics land, later chain-of-thought steps can keep correcting.",
+          "timestamp": 6134,
+          "timestampLabel": "1:42:14"
+        },
+        {
+          "text": "The 'small window + active clearing' rule mimicking hierarchical brain memory",
+          "detail": "Don't stuff all conversation history and long documents into one big window. Design a hierarchical mechanism like the brain's 'precise short-term working memory + mid-term forgetting-and-distillation + long-term parameter consolidation,' and introduce book-flipping on-demand retrieval and episodic isolation to prevent similar contexts from causing attention diffusion.",
+          "timestamp": 6466,
+          "timestampLabel": "1:47:46"
+        },
+        {
+          "text": "The Plan + Execute dual-model O(log N) tree-search rule",
+          "detail": "To run million- or ten-million-token ultra-long-horizon reasoning within limited context (e.g., 128K), split the system into a Plan model handling global planning and recording path summaries, and an Execute model receiving only the current branch's necessary information and clearing context after computing—jointly trained with RL end-to-end to develop an autonomous communication protocol.",
+          "timestamp": 7230,
+          "timestampLabel": "2:00:30"
+        },
+        {
+          "text": "The selection criterion of preserving process traces in high-quality reasoning corpora",
+          "detail": "When building reasoning and multimodal chain-of-thought corpora, actively filter out 'scaffolding-stripped, single-magical-construction' result-style solutions; heavily collect natural process data containing attempts, doubts, discovered omissions, restarts, and verification (like high-voted technical discussion threads and teachers' draw-while-teaching instructional videos).",
+          "timestamp": 5067,
+          "timestampLabel": "1:24:27"
+        },
+        {
+          "text": "The paradigm-shift prerequisite rule: 'the previous generation must be mastered first'",
+          "detail": "Whether the next breakthrough (like autonomous online learning) is a disruptive architecture change or merely a different loss function, the team must first perfect the current generation of foundation models and reasoning paradigms—only by touching the previous generation's boundary limits firsthand do you gain the exclusive know-how to discover and define the next generation's core problems.",
+          "timestamp": 8356,
+          "timestampLabel": "2:19:16"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "Opening introductions and the purpose of the interview",
+          "detail": "00:00:00–00:03:33 · Zhang Xiaojun introduces first-time co-host Li Guangmi and Zhang Xiangyu, StepFun's Chief Scientist with over 370,000 citations, and the motivation to champion fundamental research culture.",
+          "timestamp": 0,
+          "timestampLabel": "0:00"
+        },
+        {
+          "text": "PhD years and Megvii: Model Scaling and the on-device small-model breakthrough",
+          "detail": "00:03:33–00:08:50 · Looking back from 2012's AlexNet, MSRA Init, and ResNet's thousand-layer networks, to ShuffleNet and SPOS automated architecture search at Megvii—the thesis that 'architecture details don't matter for large models; only on-device small models demand architectural precision.'",
+          "timestamp": 213,
+          "timestampLabel": "3:33"
+        },
+        {
+          "text": "A decade of visual self-supervision struggles: why contrastive learning and MAE lack Scaling Laws",
+          "detail": "00:08:50–00:17:19 · Revisiting CV's 2019–2022 quest for a BERT/GPT moment, sharply dissecting how contrastive learning and MAE/MIM learn artificially hardcoded invariances rather than data-driven knowledge.",
+          "timestamp": 530,
+          "timestampLabel": "8:50"
+        },
+        {
+          "text": "First-principles epiphany: natural language's three-in-one loop vs. static images' fragmentation",
+          "detail": "00:17:19–00:28:36 · Shaken by two papers on CoT and emergence, arguing that static images come from nature, splitting generation, understanding, and human alignment—plus the truth behind domestic large models' cold 2021 reception: severe undertraining.",
+          "timestamp": 1039,
+          "timestampLabel": "17:19"
+        },
+        {
+          "text": "Startup stumbles: Step-1's interleaved pre-training and the generation-understanding integration deadlock",
+          "detail": "00:28:36–00:38:11 · Detailing how Step-1's from-scratch interleaved image-text pre-training achieved superb compatibility but uncontrolled generation, and how over half of 2024 trying a labeling-feedback loop still couldn't deliver 1+1>2.",
+          "timestamp": 1716,
+          "timestampLabel": "28:36"
+        },
+        {
+          "text": "The trillion-parameter Step-2 mystery: the inverted-U science curve and the NTP compression paradox",
+          "detail": "00:38:11–00:50:27 · Revealing the stunning finding that the trillion-parameter model's math loses to 7B; using the multi-digit addition thought experiment to dissect 'mode collapse' and 'large-model step-skipping,' pointing straight at Next Token Prediction's compression-vs-precision contradiction.",
+          "timestamp": 2291,
+          "timestampLabel": "38:11"
+        },
+        {
+          "text": "Deeply deconstructing o1: Pattern is all you need and the mathematical essence of meta-CoT",
+          "detail": "00:50:27–01:09:38 · Explaining that pre-training has compressed the action space to fewer than 10 critical tokens; why MCTS/PRM fail and RL algorithm choice barely matters; and how reflection tokens use meta-CoT to break through the single-step O(N) complexity ceiling.",
+          "timestamp": 3027,
+          "timestampLabel": "50:27"
+        },
+        {
+          "text": "Reassessing visual generation's plight: Diffusion isn't reasoning—it's two generations behind language",
+          "detail": "01:09:38–01:15:11 · Using the 'solving chicken-rabbit problems on a blackboard' thought experiment to expose AR's no-take-backs and Diffusion's non-semantic denoising limitations—visual generation remains stuck in the primitive 'one-shot answer' stage, missing even CoT.",
+          "timestamp": 4178,
+          "timestampLabel": "1:09:38"
+        },
+        {
+          "text": "Testing o1's generalization boundaries: poetry from math, Dou Dizhu defeat, and the Chinese-vs-foreign corpus gap",
+          "detail": "01:15:11–01:30:32 · Reviewing the pure-math model generalizing to poetry yet losing to Dou Dizhu's minimax game play; revealing pre-training's sparse error-correction corpora's decisive role, and reflecting on why six months of self-developed visual annotation lost to o3's simple Crop/Resize.",
+          "timestamp": 4511,
+          "timestampLabel": "1:15:11"
+        },
+        {
+          "text": "Does multimodal data drag down text IQ? Noisy gradients and the harm of 'no-process question stuffing'",
+          "detail": "01:30:32–01:35:13 · Explaining why Diffusion's denoising gradients and AR's single-step hard images backpropagate confused signals that harm language models, analogized to no-process question stuffing causing strong models to overfit and weak models to learn absurd biases.",
+          "timestamp": 5432,
+          "timestampLabel": "1:30:32"
+        },
+        {
+          "text": "Unlocking the multimodal deadlock and the first 'GPT-4 moment' within a year",
+          "detail": "01:35:13–01:46:18 · Proposing the dual-track breakthrough of instructional-video mining and first conquering reasoning-free instruction-following controllable generation, sketching the path of embedding free generation into interleaved image-text CoT, and predicting the multimodal reasoning GPT moment arrives within a year.",
+          "timestamp": 5713,
+          "timestampLabel": "1:35:13"
+        },
+        {
+          "text": "Critiquing uncompressed long context: the brain's hierarchical memory and the attention-diffusion experiment",
+          "detail": "01:46:18–01:55:39 · Analogizing human short-term, hippocampal mid-term, and long-term memory, and using the 200-problem performance collapse experiment to slam the obsession with million-token lossless context and needle-in-a-haystack benchmarks as 'a regression of intelligence.'",
+          "timestamp": 6378,
+          "timestampLabel": "1:46:18"
+        },
+        {
+          "text": "Brain-compartmentalized architecture: book-flipping, dual-model O(log N) search, and end-to-end RL",
+          "detail": "01:55:39–02:07:19 · Proposing small windows plus infinite-sequence models, and a Plan/Execute dual-model end-to-end RL collaboration with active context clearing—reaffirming that 'architecture serves algorithms,' with a nod to Hinton's Forward-Forward algorithm.",
+          "timestamp": 6939,
+          "timestampLabel": "1:55:39"
+        },
+        {
+          "text": "RLVR's new wall and the second 'GPT-4 moment' within two years: autonomous online learning",
+          "detail": "02:07:19–02:20:06 · Mapping evolution along the 'algorithm × modality' dual axes, exposing RLVR's Environment Scaling bottleneck and scalar scoring's loss of natural-language feedback, and predicting the breakthrough of intrinsic rewards and online self-learning within two years.",
+          "timestamp": 7639,
+          "timestampLabel": "2:07:19"
+        },
+        {
+          "text": "Clarifying true L3 Agents, evaluating world models, and embodied/autonomous driving's convergent endgame",
+          "detail": "02:20:06–02:27:56 · Distinguishing the algorithmic-generation logic behind OpenAI's five levels, affirming LeCun's insight that 'humans have no visual generation organ,' and predicting that early-mover autonomous driving and embodied robots will ultimately converge with multimodal AGI.",
+          "timestamp": 8406,
+          "timestampLabel": "2:20:06"
+        }
+      ]
+    }
+  ]
+}
