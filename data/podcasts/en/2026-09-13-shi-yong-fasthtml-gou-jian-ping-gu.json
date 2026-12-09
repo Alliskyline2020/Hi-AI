@@ -1,0 +1,402 @@
+{
+  "title": "Building Evaluation Tools with FastHTML",
+  "summary": "This guest lecture in the AI evaluation course, hosted by lead instructor Hamel Husain, features Isaac Flath—core FastHTML contributor and creator of MonsterUI—focusing on one of the highest-leverage engineering moves an AI product team can make: building your own data labeling and evaluation apps for a specific business. Rather than staying at the toy-example level, the session fully dissects a real, revenue-generating case: the retrieval evaluation system for AnkiHub, a medical flashcard platform. When medical students study for exams, they might type in ultra-short terms like \"purine\" or \"Coenzyme Q,\" or upload a 50-page PDF or an entire textbook chapter plus slides—yet the system returns hundreds or thousands of atomic flashcards containing just one or two sentences each. This inverted retrieval pattern of \"long query paired with short documents plus strict precision matching on specialized terminology\" means no off-the-shelf generic labeling tool can fit the business needs.\n\nWhile walking through the evolution of AnkiHub's real labeling system, Isaac and Hamel repeatedly stressed: the core value of custom labeling tools is encoding domain-specific workflows directly into the interface. To help medical-student annotators rapidly scan the 400 flashcards returned per query, the team partnered with Brazilian software studio Labcodes to add a full set of keyboard shortcuts and a clean, aligned \"Good / Bad / Clear\" layout. Only after early chaos—multiple annotators duplicating work and leaving tasks half-finished—did they add a status board and a two-person adjudication (Finalized) mechanism: disputed items don't get averaged; they enter a dedicated adjudication screen where annotators are forced to write down their reasoning, helping the team refine the rubric while labeling. Annotators don't just judge whether flashcards are relevant—they also rate the queries themselves from real user production logs, flagging overly vague queries like \"heart\" that should trigger a follow-up intent question, then sync results to the open-source observability platform Phoenix with one click.\n\nIsaac then demonstrated how to build a minimal viable version (MVP) of this labeling app in roughly 70–80 lines of pure Python using FastHTML + MonsterUI + FastLite. Unlike highly abstract frameworks such as Streamlit or Gradio that are hard to fine-tune, FastHTML maps HTML tags directly to Python functions (swapping angle brackets for parentheses) and natively integrates HTMX for partial refreshes: any change in an input field silently POSTs an update to the database, and clicking \"Good / Bad\" only swaps the two button containers and toggles primary/secondary colors. This eliminates the mental cost of constantly switching between Python, HTML, CSS, and JavaScript while preserving fine-grained layout control with Tailwind and native HTML—and the whole thing deploys to Railway or Modal as a single file.\n\nIn the Q&A, Hamel raised the question every developer cares about: AI coding assistants know Next.js/React much better—is using the relatively niche FastHTML \"swimming against the current\"? Isaac offered a highly practical middle path: both completely avoiding AI and pure Vibe Coding without ever reading code are extremes. When he tried Next.js Vibe Coding, hitting a bug the AI couldn't fix was agonizing; instead, staying in the Python stack he knows well, paired with carefully written Cursor Rules that feed the model ample contextual examples, lets him leverage AI for speed while staying in control of all 80 lines. This commercial labeling app—with two-person adjudication, database logic, and state transitions—took only about three days of scattered time (roughly 5 hours of focused development), proving the iron rule of evaluation engineering: \"get a minimal version running first, see real data, then iterate.\"",
+  "guest": "Isaac Flath (FastHTML Contributor, Creator of MonsterUI)",
+  "sections": [
+    {
+      "id": "summary-0",
+      "kind": "summary",
+      "title": "Overview",
+      "paragraphs": [
+        "This guest lecture in the AI evaluation course, hosted by lead instructor Hamel Husain, features Isaac Flath—core FastHTML contributor and creator of MonsterUI—focusing on one of the highest-leverage engineering moves an AI product team can make: building your own data labeling and evaluation apps for a specific business. Rather than staying at the toy-example level, the session fully dissects a real, revenue-generating case: the retrieval evaluation system for AnkiHub, a medical flashcard platform. When medical students study for exams, they might type in ultra-short terms like \"purine\" or \"Coenzyme Q,\" or upload a 50-page PDF or an entire textbook chapter plus slides—yet the system returns hundreds or thousands of atomic flashcards containing just one or two sentences each. This inverted retrieval pattern of \"long query paired with short documents plus strict precision matching on specialized terminology\" means no off-the-shelf generic labeling tool can fit the business needs.",
+        "While walking through the evolution of AnkiHub's real labeling system, Isaac and Hamel repeatedly stressed: the core value of custom labeling tools is encoding domain-specific workflows directly into the interface. To help medical-student annotators rapidly scan the 400 flashcards returned per query, the team partnered with Brazilian software studio Labcodes to add a full set of keyboard shortcuts and a clean, aligned \"Good / Bad / Clear\" layout. Only after early chaos—multiple annotators duplicating work and leaving tasks half-finished—did they add a status board and a two-person adjudication (Finalized) mechanism: disputed items don't get averaged; they enter a dedicated adjudication screen where annotators are forced to write down their reasoning, helping the team refine the rubric while labeling. Annotators don't just judge whether flashcards are relevant—they also rate the queries themselves from real user production logs, flagging overly vague queries like \"heart\" that should trigger a follow-up intent question, then sync results to the open-source observability platform Phoenix with one click.",
+        "Isaac then demonstrated how to build a minimal viable version (MVP) of this labeling app in roughly 70–80 lines of pure Python using FastHTML + MonsterUI + FastLite. Unlike highly abstract frameworks such as Streamlit or Gradio that are hard to fine-tune, FastHTML maps HTML tags directly to Python functions (swapping angle brackets for parentheses) and natively integrates HTMX for partial refreshes: any change in an input field silently POSTs an update to the database, and clicking \"Good / Bad\" only swaps the two button containers and toggles primary/secondary colors. This eliminates the mental cost of constantly switching between Python, HTML, CSS, and JavaScript while preserving fine-grained layout control with Tailwind and native HTML—and the whole thing deploys to Railway or Modal as a single file.",
+        "In the Q&A, Hamel raised the question every developer cares about: AI coding assistants know Next.js/React much better—is using the relatively niche FastHTML \"swimming against the current\"? Isaac offered a highly practical middle path: both completely avoiding AI and pure Vibe Coding without ever reading code are extremes. When he tried Next.js Vibe Coding, hitting a bug the AI couldn't fix was agonizing; instead, staying in the Python stack he knows well, paired with carefully written Cursor Rules that feed the model ample contextual examples, lets him leverage AI for speed while staying in control of all 80 lines. This commercial labeling app—with two-person adjudication, database logic, and state transitions—took only about three days of scattered time (roughly 5 hours of focused development), proving the iron rule of evaluation engineering: \"get a minimal version running first, see real data, then iterate.\""
+      ]
+    },
+    {
+      "id": "quotes-1",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "One of the highest-leverage things you can do is build your own data labeling app by hand—especially in the AI era, when AI is remarkably good at helping you write these tools.",
+          "detail": "Opening remarks stating the core premise of the entire guest lecture, explaining why he and Shreya keep advocating for building your own labeling tools. — Hamel Husain",
+          "timestamp": 16,
+          "timestampLabel": "0:16"
+        },
+        {
+          "text": "Like every product with real value: if it were plug-and-play with just any off-the-shelf tool, it wouldn't have any product value in the first place.",
+          "detail": "A reflection while dissecting AnkiHub's unique medical flashcard retrieval challenge of \"long queries with short documents and strict terminology matching.\" — Isaac Flath",
+          "timestamp": 394,
+          "timestampLabel": "6:34"
+        },
+        {
+          "text": "The key to building labeling tools is shipping a simple, usable version fast, then fixing whatever causes chaos one issue at a time—not spending one to three weeks crafting some supposedly perfect solution.",
+          "detail": "Explaining that the team only added the status-tracking board after real labeling chaos—duplicate annotations, unfinished tasks—actually happened. — Isaac Flath",
+          "timestamp": 486,
+          "timestampLabel": "8:06"
+        },
+        {
+          "text": "Medical retrieval results that a software or AI engineer thinks look \"fine\" are not your product standard at all—you have to have real domain experts look at the data.",
+          "detail": "Stressing that AnkiHub insists on medical students as annotators working closely with the product manager, rather than programmers doing it themselves. — Isaac Flath",
+          "timestamp": 570,
+          "timestampLabel": "9:30"
+        },
+        {
+          "text": "It's fine if the labeling tool looks a bit crude—as long as the layout lets people fly through 400 results and make good/bad judgments, functional efficiency always beats flashy looks.",
+          "detail": "Explaining why they abandoned more polished visual design in favor of a neatly aligned, minimalist Good / Bad / Clear layout. — Isaac Flath",
+          "timestamp": 721,
+          "timestampLabel": "12:01"
+        },
+        {
+          "text": "At this stage they're not computing annotator agreement for statistics—they want disagreements to spark discussion, because they're still in the middle of refining their rubric.",
+          "detail": "Analyzing the deeper reason behind AnkiHub's custom \"adjudication with written justification\" workflow, showing why generic tools can't substitute. — Hamel Husain",
+          "timestamp": 788,
+          "timestampLabel": "13:08"
+        },
+        {
+          "text": "The tool itself isn't the most important thing: FastAPI, Streamlit, and Shiny are all fine options—what matters is whether you can build a business-fitting labeling app fast enough.",
+          "detail": "Before introducing FastHTML, he dispels tool superstition, stressing that the mindset and workflow transfer across tech stacks. — Isaac Flath",
+          "timestamp": 1015,
+          "timestampLabel": "16:55"
+        },
+        {
+          "text": "FastHTML doesn't wrap web pages in a black-box mega-abstraction—it strips HTML's angle brackets and swaps in Python parentheses, letting you stay in Python with all the flexibility of native HTML.",
+          "detail": "Contrasting FastHTML's essence against Gradio and Streamlit. — Isaac Flath",
+          "timestamp": 1358,
+          "timestampLabel": "22:38"
+        },
+        {
+          "text": "Not using AI to write code at all is a bad idea, but 100% Vibe Coding without ever looking at the code is just as bad.",
+          "detail": "Responding to Hamel's pointed question about whether using FastHTML is swimming upstream when AI knows Next.js better. — Isaac Flath",
+          "timestamp": 2076,
+          "timestampLabel": "34:36"
+        },
+        {
+          "text": "With Next.js Vibe Coding, the moment I hit a bug the AI can't fix, I'm forced to dig into a pile of framework tooling I don't understand at all—an incredibly painful experience.",
+          "detail": "Explaining why he'd rather stay within 80 lines of Python he can read and refactor than blindly follow the mainstream frontend stack. — Isaac Flath",
+          "timestamp": 2121,
+          "timestampLabel": "35:21"
+        },
+        {
+          "text": "The sweet spot is using the tech stack you truly understand; even if it's slightly off the mainstream, as long as you feed the model good enough Cursor Rules, AI can still perform excellently.",
+          "detail": "Summarizing Isaac's AI coding workflow, noting that context rules can close the gap in a framework's training data. — Hamel Husain",
+          "timestamp": 2242,
+          "timestampLabel": "37:22"
+        },
+        {
+          "text": "Never sit down and design all the workflows and fields upfront—you'll almost certainly build a bunch of the wrong things; many requirements that seem obvious in hindsight never occur to you until you've actually seen the data.",
+          "detail": "Reflecting on how AnkiHub only realized it needed open coding of user queries themselves after labeling actually began. — Isaac Flath",
+          "timestamp": 2378,
+          "timestampLabel": "39:38"
+        }
+      ]
+    },
+    {
+      "id": "contrarian-2",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "Don't expect off-the-shelf labeling platforms to solve your core evaluation problems—high-value AI products should instead build lightweight, custom labeling apps themselves.",
+          "detail": "Consensus: the market already offers many mature labeling and evaluation SaaS platforms, so engineering teams should just buy and integrate them, saving development effort for model tuning; building labeling tools is reinventing the wheel.",
+          "timestamp": 394,
+          "timestampLabel": "6:34"
+        },
+        {
+          "text": "Real commercial retrieval scenarios are often the exact opposite of the classic RAG pattern: the query can be a 50-page PDF, and the returned documents are only a sentence or two each.",
+          "detail": "Consensus: the default shape of retrieval is Google-search-style \"a few keyword queries → long documents or large text chunks,\" and a standard retrieval evaluation suite covers most businesses.",
+          "timestamp": 340,
+          "timestampLabel": "5:40"
+        },
+        {
+          "text": "When evaluating retrieval systems, don't just score the returned results—you must also label whether \"the user query itself is reasonable.\"",
+          "detail": "Consensus: retrieval evaluation only needs to judge whether retrieved documents are relevant to the query; the user's query is treated as a given input and needs no quality assessment or open coding of its own.",
+          "timestamp": 648,
+          "timestampLabel": "10:48"
+        },
+        {
+          "text": "When early two-person annotations disagree, the point isn't mechanically computing agreement scores or majority rule—it's using disagreement to force discussion and iterate on the rubric.",
+          "detail": "Consensus: multi-annotator labeling exists to eliminate subjective bias and produce a high IAA (inter-annotator agreement) metric; on disagreement you just add a third vote or discard the item.",
+          "timestamp": 788,
+          "timestampLabel": "13:08"
+        },
+        {
+          "text": "In high-frequency, short-text labeling scenarios, \"crude but alignment-optimized for scanning plus full keyboard shortcuts\" is far more productive than a beautiful UI.",
+          "detail": "Consensus: internal tools just need to be clickable with a mouse and look modern; there's no need to optimize interaction details specifically for keyboard navigation and minimal row layouts.",
+          "timestamp": 611,
+          "timestampLabel": "10:11"
+        },
+        {
+          "text": "AI engineers and software engineers should not personally serve as judges for vertical product evaluations—only true domain experts understand the business standards.",
+          "detail": "Consensus: engineers building AI systems understand model capabilities and prompt details best, so casually glancing at a few dozen bad cases is enough to judge retrieval and generation quality.",
+          "timestamp": 570,
+          "timestampLabel": "9:30"
+        },
+        {
+          "text": "In the AI coding era, abandoning the Python stack you excel at just to cater to models that know Next.js better may actually cost you more during debugging.",
+          "detail": "Consensus: since LLMs have the most training data on TypeScript, React, and Next.js, Vibe Coding frontends should default to Next.js without question—using a niche Python web framework means swimming upstream.",
+          "timestamp": 2076,
+          "timestampLabel": "34:36"
+        },
+        {
+          "text": "Writing a Cursor Rules file rich with code examples for a niche framework can largely erase the LLM's knowledge gap on cold tech stacks.",
+          "detail": "Consensus: an LLM's framework capabilities are locked entirely in pretrained weights; faced with a new framework or niche library, it's doomed to hallucinate and can't help development effectively.",
+          "timestamp": 2173,
+          "timestampLabel": "36:13"
+        },
+        {
+          "text": "Don't try to fully design the labeling workflow, adjudication steps, and fields before starting work—premature over-design almost guarantees you'll build the wrong things.",
+          "detail": "Consensus: before building a team-wide data labeling system, you should first write a complete PRD, defining all role permissions, workflow states, and scoring dimensions in one go before developing.",
+          "timestamp": 2378,
+          "timestampLabel": "39:38"
+        },
+        {
+          "text": "Labeling apps and observability platforms like Phoenix aren't either-or substitutes—the best architecture is \"minimal custom frontend interaction + one-click push to the observability database.\"",
+          "detail": "Consensus: once you've adopted evaluation observability platforms like Phoenix or Braintrust with built-in datasets and labeling features, all human labeling workflows should happen inside the platform—no need to bolt on a custom app.",
+          "timestamp": 843,
+          "timestampLabel": "14:03"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "If an AI scenario can be solved by plugging in an off-the-shelf tool, it probably has little product value to begin with.",
+          "detail": "Isaac says outright that AI vertical products that actually make money tend to have non-standard inputs, specialized terminology barriers, or unusual evaluation workflows—which also means their evaluation and labeling tools can't just be plug-and-play generic SaaS.",
+          "timestamp": 394,
+          "timestampLabel": "6:34"
+        },
+        {
+          "text": "Let programmers judge whether medical retrieval results are good, and what you get is not the product you want.",
+          "detail": "However curious engineers are to look at the data themselves, in highly specialized vertical domains their intuition for \"relevance\" is worlds apart from real users—evaluation must be led by domain experts.",
+          "timestamp": 570,
+          "timestampLabel": "9:30"
+        },
+        {
+          "text": "100% Vibe Coding without reading any code is just as foolish as completely refusing AI and writing everything by hand.",
+          "detail": "Isaac ranks both as terrible extremes: pure Vibe Coding turns catastrophic the moment you hit a bug the AI can't solve in an unfamiliar framework—instant loss of control.",
+          "timestamp": 2076,
+          "timestampLabel": "34:36"
+        },
+        {
+          "text": "A complete commercial two-person labeling and adjudication app takes just 5 hours of focused writing.",
+          "detail": "A real commercial project including login, status board, two-person labeling, disagreement adjudication, database storage, and Phoenix push took only three days of scattered time—demolishing the excuse that \"building tools in-house is too heavy and slow.\"",
+          "timestamp": 2365,
+          "timestampLabel": "39:25"
+        },
+        {
+          "text": "Gradio and Streamlit are too rigidly abstract—building a labeling tool that actually feels right requires something close to HTML.",
+          "detail": "When you need custom keyboard shortcuts, partial button state toggling, or complex table rendering, high-level black-box abstractions fight you at every turn, while FastHTML's direct mapping to native HTML elements gives you freedom instead.",
+          "timestamp": 1358,
+          "timestampLabel": "22:38"
+        },
+        {
+          "text": "Faced with real data, labeling workflows meticulously designed in advance are almost guaranteed to misbuild a bunch of things.",
+          "detail": "For instance, the AnkiHub team never initially thought to evaluate the quality of user queries themselves—until they saw words like \"heart\" in production logs returning 6,000 cards.",
+          "timestamp": 2404,
+          "timestampLabel": "40:04"
+        },
+        {
+          "text": "Tool choice doesn't really matter—FastHTML is just the hammer I happen to reach for.",
+          "detail": "Even as a core FastHTML contributor, Isaac openly notes that FastAPI + React, Streamlit, and Shiny can all do the job, and even helpfully provides a FastAPI + React comparison version in the companion repo.",
+          "timestamp": 1015,
+          "timestampLabel": "16:55"
+        },
+        {
+          "text": "A single evaluation can be written in just 70–80 lines of code; readable and controllable matters far more than chasing trendy frameworks.",
+          "detail": "Compressing the entire labeling MVP into 80 lines of pure Python means you can frequently call AI to generate it while reading every line at a glance and refactoring anytime.",
+          "timestamp": 2140,
+          "timestampLabel": "35:40"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "AnkiHub's medical flashcard \"inverted retrieval\" problem",
+          "detail": "AnkiHub is a commercial company serving medical students preparing for exams, and its users' search habits vary wildly: some type just a few words like \"purine\" or \"Coenzyme Q,\" while others upload an entire textbook chapter or 50-page PDF of slides. Yet the documents in the retrieval corpus are flashcards containing just one or two sentences each, each tied to a single exam point—and medical terminology demands strict precise matching (e.g., the coagulation-related Von Willebrand factor and the cellular-energy-related Coenzyme Q must never be lumped together as \"semantically close medical terms\").\nLesson: the core moat of vertical AI products often hides in non-standard data shapes and strict semantic requirements—evaluation tools must be custom-tailored to these unique constraints.",
+          "timestamp": 231,
+          "timestampLabel": "3:51"
+        },
+        {
+          "text": "Labeling chaos in the field forces a status board and two-person adjudication flow",
+          "detail": "After the initial minimal version launched, the team required each query to be independently labeled by 2 medical students—and the first batch of tasks quickly descended into chaos: some queries got labeled by more than 2 people redundantly, others were left half-finished. Instead of daydreaming about complex permissions upfront, the team immediately added a task-progress status board in response; next they designed an adjudication page with mandatory written justification for the flow where two-person agreement auto-passes and conflicts route to Finalized, requiring annotators to state whether it was a misclick or a genuine difference in domain understanding.\nLesson: a labeling system's workflow isn't drawn on a whiteboard—it grows out of the friction and chaos of the first batch of real annotators.",
+          "timestamp": 471,
+          "timestampLabel": "7:51"
+        },
+        {
+          "text": "When a \"heart\" query hits 6,000 flashcards: forced to start evaluating the query itself",
+          "detail": "All queries under evaluation came straight from AnkiHub users' real production logs. The medical-student annotators suddenly got stuck: a user had entered only the word \"heart,\" and the medical question bank contained 6,000 flashcards related to the heart—return all of them? No student could possibly study 6,000 cards in one sitting. This jolted the team into realizing they'd never considered open coding the queries themselves, so they quickly added a \"is the query reasonable/too broad\" feedback field to the labeling page—which in turn sparked a new product idea about adding a user-intent follow-up mechanism.\nLesson: seriously examining real production data and labeling feedback doesn't just fix retrieval quality—it frequently exposes fundamental gaps at the product interaction layer in reverse.",
+          "timestamp": 658,
+          "timestampLabel": "10:58"
+        },
+        {
+          "text": "400 flashcards per query and the keyboard-shortcut noise-reduction overhaul",
+          "detail": "Because each flashcard is extremely short, even a query as brief as \"Coenzyme Q\" yields a candidate list of up to 400 items. If annotators had to move the mouse, click buttons, and hit save for every single card, medical-student annotators would burn out fast. Isaac partnered with Brazilian studio Labcodes to add full keyboard navigation shortcuts to the list, and rebuilt the notes input so any change silently triggers `update_notes` via HTMX to auto-save, simplifying the options into a neatly arranged Good / Bad / Clear.\nLesson: a labeling tool's interaction design depends on the review cadence per sample—keyboard shortcuts are irrelevant when you spend minutes reading a long conversation, but when scanning hundreds of short results at high frequency, every mouse click saved is a multiplied efficiency dividend.",
+          "timestamp": 591,
+          "timestampLabel": "9:51"
+        },
+        {
+          "text": "Connecting the custom frontend to Phoenix: eliminating export/import drudgery",
+          "detail": "The team uses the open-source platform Phoenix as their AI experiment database, centrally managing traces, labeled datasets, prompts, and versioned experiments. If every labeling round required manually exporting a CSV and re-uploading to Phoenix—or shuttling data back and forth just to add new queries—the iteration cadence would collapse. So Isaac added a minimal admin panel to the FastHTML app that pushes adjudicated queries to Phoenix with one click, and can add, remove, or pull pending tasks at any time.\nLesson: custom labeling tools and observability platforms each do their own job—the former delivers an ultra-tailored domain interaction experience, the latter preserves data assets and experiment versions—and a single lightweight button connecting the two is the optimal solution.",
+          "timestamp": 843,
+          "timestampLabel": "14:03"
+        },
+        {
+          "text": "Three days of scattered time, roughly 5 hours of focused work, delivering a commercial-grade evaluation tool",
+          "detail": "When Hamel asked how much effort AnkiHub's commercial labeling app—with login auth, status tracking, two-person labeling, disagreement adjudication, database reads/writes, and Phoenix integration—actually took, Isaac recalled it spanned about 3 days, none of them full days; sitting down and focusing in one stretch, it would take roughly 5 hours total. And the fully runnable MVP demoed in the lecture was compressed into just 70–80 lines of Python.\nLesson: with lightweight frameworks and AI assistance, building a labeling tool tightly fitted to your business costs astonishingly little—it's not an engineering burden at all.",
+          "timestamp": 2341,
+          "timestampLabel": "39:01"
+        },
+        {
+          "text": "Next.js Vibe Coding hitting a wall, and Cursor Rules rescuing a niche framework",
+          "detail": "Isaac admits he too covets Next.js and has tried Vibe Coding brainstorming with it and React—but every time, halfway through, he'd hit a bug the AI couldn't fix no matter the prompting, forcing him to grind through a frontend toolchain he didn't know, an excruciating experience. Back in Python and FastHTML, even though LLMs know this newer framework less well than Next.js, he maintains a carefully curated Cursor Rules file in the repo packed with usage examples, feeding the model exactly the context it needs—achieving efficient human-AI collaboration within 80 lines of code he fully controls.\nLesson: rather than gambling on Vibe Coding in an unfamiliar stack, arm the AI with high-quality Cursor Rules inside a stack you can read and refactor.",
+          "timestamp": 2097,
+          "timestampLabel": "34:57"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "Ship minimal first; add features only when chaos appears",
+          "detail": "Don't spend weeks designing the \"perfect labeling system\" upfront. Launch in a few hours an MVP with only query display and Good/Bad tagging, then add the board, adjudication flow, and new fields only after real annotators surface actual pain points like duplicate labeling, unclear progress, or ambiguous queries.",
+          "timestamp": 486,
+          "timestampLabel": "8:06"
+        },
+        {
+          "text": "Domain experts lead the evaluation",
+          "detail": "In vertical AI products for medicine, law, finance, and the like, never let software or AI engineers unilaterally decide retrieval and generation quality. Real domain experts (e.g., medical students) must personally enter the labeling tool to annotate, continuously aligning standards with the product manager.",
+          "timestamp": 570,
+          "timestampLabel": "9:30"
+        },
+        {
+          "text": "High-frequency short samples demand keyboard shortcuts",
+          "detail": "Match interaction optimization to sample granularity: if each sample is a long conversation needing 2–3 minutes of study, mouse clicking suffices; if a single query requires rapidly screening hundreds of short texts or flashcards, ship keyboard shortcuts and a vertically aligned scanning layout from day one.",
+          "timestamp": 611,
+          "timestampLabel": "10:11"
+        },
+        {
+          "text": "Label both results and queries on two dimensions",
+          "detail": "For retrieval evaluations drawing from real production logs, don't just label whether each returned document is relevant—also provide a separate feedback channel for the quality of the query itself, to catch overly broad, ambiguous, or vague queries that should trigger multi-turn follow-ups.",
+          "timestamp": 648,
+          "timestampLabel": "10:48"
+        },
+        {
+          "text": "Disagreement drives rubric evolution",
+          "detail": "In the early stages before the evaluation system has stabilized, don't simply hide or average away two-person labeling disagreements. Send conflicting samples into a dedicated adjudication screen where annotators see each other's judgments and write justifications—continuously refining a clear, actionable rubric.",
+          "timestamp": 788,
+          "timestampLabel": "13:08"
+        },
+        {
+          "text": "Silent auto-save + HTMX partial refresh",
+          "detail": "The labeling interface should eliminate any \"now find the save button\" extra step. Use HTMX's change-triggered POST to silently persist notes to the database, and use `hx-target` to replace only the Good/Bad button containers and toggle highlight colors—zero flicker, no complex frontend state management.",
+          "timestamp": 1685,
+          "timestampLabel": "28:05"
+        },
+        {
+          "text": "Decouple the custom frontend from asset storage",
+          "detail": "Separate agile customization of the labeling UI from experiment data preservation: write the frontend interactions with a lightweight framework like FastHTML fitted to the business, while building in one-click Push/Pull admin pages to connect to open-source observability platforms like Phoenix for unified dataset, trace, and prompt version management.",
+          "timestamp": 843,
+          "timestampLabel": "14:03"
+        },
+        {
+          "text": "The AI-collaboration middle path: a controllable code footprint",
+          "detail": "Reject both extremes—\"write everything by hand\" and \"100% Vibe Coding without reading code.\" Keep the core labeling app within a few dozen to a few hundred lines you can fully read and refactor anytime, calling AI to generate at high frequency while keeping human review.",
+          "timestamp": 2076,
+          "timestampLabel": "34:36"
+        },
+        {
+          "text": "Cursor Rules close the niche-stack context gap",
+          "detail": "When choosing a relatively niche but handy framework like FastHTML, maintain a Cursor Rules file in the repo containing standard idioms and high-frequency component examples, injecting precise context into every conversation—this brings AI coding quality close to what mainstream frameworks enjoy.",
+          "timestamp": 2173,
+          "timestampLabel": "36:13"
+        },
+        {
+          "text": "FastHTML vs FastAPI: the selection trade-off",
+          "detail": "Choose FastHTML for pure-Python speed, minimal line counts, and single-file web delivery; choose FastAPI with a separate frontend if the team relies heavily on exposing core functionality as standard JSON APIs, needs repeated calls from Jupyter notebooks, or requires strict frontend/backend decoupling.",
+          "timestamp": 2278,
+          "timestampLabel": "37:58"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "Opening introduction: why AI teams must build their own data labeling apps",
+          "detail": "00:00:00–00:01:40 · Hamel Husain introduces his longtime collaborator Isaac Flath, highlighting the pain points and high-leverage value of Python developers building high-fidelity data labeling tools.",
+          "timestamp": 0,
+          "timestampLabel": "0:00"
+        },
+        {
+          "text": "Companion repo tour and lecture agenda",
+          "detail": "00:01:40–00:03:31 · Isaac introduces the Cursor Rules, the minimal version of the app, the FastAPI + React comparison version built with Wade's help, and learning resources in the companion GitHub repo.",
+          "timestamp": 100,
+          "timestampLabel": "1:40"
+        },
+        {
+          "text": "Real commercial case: AnkiHub's medical flashcard inverted-retrieval problem",
+          "detail": "00:03:31–00:06:51 · Dissecting the uniqueness of AnkiHub's medical retrieval scenario—\"ultra-long queries with ultra-short flashcards plus strict terminology matching\"—and why off-the-shelf tools can't be reused.",
+          "timestamp": 211,
+          "timestampLabel": "3:31"
+        },
+        {
+          "text": "Dissecting the commercial labeling app: status board, two-person adjudication, and query feedback",
+          "detail": "00:06:51–00:14:03 · Demo of login, progress board, keyboard-shortcut review of 400 flashcards, query quality labeling, and two-person disagreement adjudication, with Hamel adding behind-the-scenes context on refining the rubric.",
+          "timestamp": 411,
+          "timestampLabel": "6:51"
+        },
+        {
+          "text": "Connecting to the open-source observability platform Phoenix: closing the experiment data loop",
+          "detail": "00:14:03–00:15:58 · Showing how the admin panel pushes labeled data to Phoenix in one click, with Hamel teasing the dedicated Phoenix guest lecture that follows.",
+          "timestamp": 843,
+          "timestampLabel": "14:03"
+        },
+        {
+          "text": "FastHTML's core philosophy and the minimal Python database FastLite",
+          "detail": "00:15:58–00:19:11 · Explaining how FastHTML reduces cross-language switching and why tool choice deserves no superstition, plus a demo of defining single-table schemas quickly with Answer.AI's FastLite.",
+          "timestamp": 958,
+          "timestampLabel": "15:58"
+        },
+        {
+          "text": "Code walkthrough (part 1): route decorators and native HTML mapping",
+          "detail": "00:19:11–00:23:19 · Line-by-line dissection of the homepage's `@rt` auto-routing and the truth behind `TableFromDicts`, clarifying FastHTML's flexibility advantages over Gradio/Streamlit.",
+          "timestamp": 1151,
+          "timestampLabel": "19:11"
+        },
+        {
+          "text": "Code walkthrough (part 2): HTMX partial refresh, silent persistence, and button state toggling",
+          "detail": "00:23:19–00:32:39 · Detailed look at how the evaluation page renders cards with `render_md`, uses HTMX to auto-save note changes, and uses `hx-target` for partial refresh of Good/Bad button colors.",
+          "timestamp": 1399,
+          "timestampLabel": "23:19"
+        },
+        {
+          "text": "Deployment and Q&A (part 1): niche frameworks, Vibe Coding, and Cursor Rules",
+          "detail": "00:32:39–00:37:36 · Covering Railway, Answer.AI hosting, and Modal deployment, plus a deep dive into the FastHTML vs Next.js trade-off in the AI era and hands-on Cursor Rules techniques.",
+          "timestamp": 1959,
+          "timestampLabel": "32:39"
+        },
+        {
+          "text": "Q&A (part 2): FastHTML vs FastAPI trade-offs and the 5-hour delivery mindset",
+          "detail": "00:37:36–00:41:20 · Comparing pure-Python solutions against JSON-API frontend/backend decoupling, revealing the 5-hour development time, and reiterating \"see real data first, then iterate—avoid premature over-design.\"",
+          "timestamp": 2256,
+          "timestampLabel": "37:36"
+        }
+      ]
+    }
+  ]
+}

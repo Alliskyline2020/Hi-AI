@@ -1,0 +1,468 @@
+{
+  "title": "From Novice to Automated Evals in One Week (as a Product Manager), with Teresa Torres",
+  "summary": "This episode is an alum debrief from the first cohort of the AI Evals course taught by Hamel Husain and Shreya Shankar, featuring Teresa Torres, who has trained over 70,000 product managers and authored Continuous Discovery Habits. Starting from a baseline of 'no systematic coding in 15 years, never used an IDE, no Python, no idea what an Eval is,' she spent the months recovering from ankle surgery in bed building an automated, human-label-aligned evaluation system for her 'Interview Coach' product — going from initial 'vibe checks' with a Claude Project that trapped her in a whack-a-mole anxiety loop, to having a full quantified eval pipeline up and running within four days of starting the course (Sunday to Thursday), aided by Airtable, Jupyter Notebook, and ChatGPT.\n\nIn operationalizing her eval methodology, Teresa showed a strong 'product discovery scientific method' instinct and sharp cost-benefit judgment: instead of immediately buying into expensive third-party Eval platforms, she first used the familiar Airtable interface to quickly label 35 real interview traces — shattering the illusion that 'my coach was performing well.' She then split her giant prompt into structured extraction helper functions and narrow-context evaluators, saving money and time while improving LLM-as-a-Judge alignment accuracy. Most importantly, drawing on years of teaching customer interviews, she solved the high-frequency catastrophic error of 'coach suggesting vague questions' with a 'red-flag keyword code-based assertion' — zero false positives, catching nearly every error.\n\nAs usage and workflow complexity grew (from a single prompt to 5–9 LLM calls, integrated into the commercial product Vistaly in production), Teresa gradually moved to VS Code, standalone analysis notebooks, and pair programming with Claude Code, running her core eval logic as live guardrails on production traffic. Facing a thorny new bug — 'four eval dimensions repeatedly citing the same excerpt and contradicting each other' (an 81% occurrence rate) — she struggled for a day and a half with a classifier approach, then had a flash of insight on a walk: pass a 'list of already-used excerpts' through the context. Within three days she wrote a new evaluator, ran an A/B test, and cut the error rate from 81% to 3%.\n\nIn the post-course discussion and Q&A, she distilled the core principles for non-full-time engineers wielding AI coding and evals: firmly refuse 'vibe coding' that blindly generates thousands of lines of code, and stick to Andrej Karpathy-style 'review 4-line diffs step by step + have Claude Code write READMEs to restore your context.' She only trusts vibe coding for 'throwaway internal labeling tools,' keeping tight control over production code and data analysis. She concludes that cross-functional collaboration in the AI era is no longer about outsourcing evals to pure engineers — product people with deep domain insight, armed with 'high agency + asking the LLM dumb questions,' can become genuinely first-class AI engineers.",
+  "guest": "Teresa Torres (Product Discovery Coach, author of Continuous Discovery Habits)",
+  "sections": [
+    {
+      "id": "summary-0",
+      "kind": "summary",
+      "title": "Overview",
+      "paragraphs": [
+        "This episode is an alum debrief from the first cohort of the AI Evals course taught by Hamel Husain and Shreya Shankar, featuring Teresa Torres, who has trained over 70,000 product managers and authored Continuous Discovery Habits. Starting from a baseline of 'no systematic coding in 15 years, never used an IDE, no Python, no idea what an Eval is,' she spent the months recovering from ankle surgery in bed building an automated, human-label-aligned evaluation system for her 'Interview Coach' product — going from initial 'vibe checks' with a Claude Project that trapped her in a whack-a-mole anxiety loop, to having a full quantified eval pipeline up and running within four days of starting the course (Sunday to Thursday), aided by Airtable, Jupyter Notebook, and ChatGPT.",
+        "In operationalizing her eval methodology, Teresa showed a strong 'product discovery scientific method' instinct and sharp cost-benefit judgment: instead of immediately buying into expensive third-party Eval platforms, she first used the familiar Airtable interface to quickly label 35 real interview traces — shattering the illusion that 'my coach was performing well.' She then split her giant prompt into structured extraction helper functions and narrow-context evaluators, saving money and time while improving LLM-as-a-Judge alignment accuracy. Most importantly, drawing on years of teaching customer interviews, she solved the high-frequency catastrophic error of 'coach suggesting vague questions' with a 'red-flag keyword code-based assertion' — zero false positives, catching nearly every error.",
+        "As usage and workflow complexity grew (from a single prompt to 5–9 LLM calls, integrated into the commercial product Vistaly in production), Teresa gradually moved to VS Code, standalone analysis notebooks, and pair programming with Claude Code, running her core eval logic as live guardrails on production traffic. Facing a thorny new bug — 'four eval dimensions repeatedly citing the same excerpt and contradicting each other' (an 81% occurrence rate) — she struggled for a day and a half with a classifier approach, then had a flash of insight on a walk: pass a 'list of already-used excerpts' through the context. Within three days she wrote a new evaluator, ran an A/B test, and cut the error rate from 81% to 3%.",
+        "In the post-course discussion and Q&A, she distilled the core principles for non-full-time engineers wielding AI coding and evals: firmly refuse 'vibe coding' that blindly generates thousands of lines of code, and stick to Andrej Karpathy-style 'review 4-line diffs step by step + have Claude Code write READMEs to restore your context.' She only trusts vibe coding for 'throwaway internal labeling tools,' keeping tight control over production code and data analysis. She concludes that cross-functional collaboration in the AI era is no longer about outsourcing evals to pure engineers — product people with deep domain insight, armed with 'high agency + asking the LLM dumb questions,' can become genuinely first-class AI engineers."
+      ]
+    },
+    {
+      "id": "quotes-1",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "During vibe checks I thought my AI coach was already pretty good; it wasn't until I put 35 traces into Airtable and labeled error patterns one by one that I was shocked to discover: my product was actually terrible.",
+          "detail": "Reflecting on the shock of her first systematic look at the data after the first eval lesson — proving that 'if you don't look at the data, you never know the real failure rate.' — Teresa Torres",
+          "timestamp": 722,
+          "timestampLabel": "12:02"
+        },
+        {
+          "text": "I pair program with Claude Code, not blind vibe coding — if I'm going to run the code, I have to understand every line.",
+          "detail": "Stressing that the deadliest trap for non-full-time engineers in production and data analysis is letting AI dump out thousands of lines of code you don't understand. — Teresa Torres",
+          "timestamp": 1887,
+          "timestampLabel": "31:27"
+        },
+        {
+          "text": "As Andrej Karpathy said in his Software 3.0 talk: optimize for '4-line diffs,' not '1000-line diffs.'",
+          "detail": "Summarizing the granularity principle behind her efficient collaboration with Claude Code, avoiding turning her product into an unmaintainable black-box monster. — Teresa Torres",
+          "timestamp": 2366,
+          "timestampLabel": "39:26"
+        },
+        {
+          "text": "Stop being intimidated by 'prompt engineering' theology — in a chat window, what matters most is having high agency and daring to throw the dumbest beginner questions at the LLM until you fully understand.",
+          "detail": "Contrasting her college experience of being too afraid to ask questions for fear of TA mockery, illustrating the disruptive value of LLMs as zero-shame mentors. — Teresa Torres",
+          "timestamp": 2984,
+          "timestampLabel": "49:44"
+        },
+        {
+          "text": "Don't swallow a whole complex Eval SaaS tool at the start; run things first in the Airtable or spreadsheet you already know, and limit yourself to learning one new thing per step.",
+          "detail": "Explaining why, as a complete beginner, she used Airtable as the labeling interface, trading minimal cognitive load for extremely fast implementation. — Teresa Torres",
+          "timestamp": 631,
+          "timestampLabel": "10:31"
+        },
+        {
+          "text": "Engineering and domain knowledge must never be siloed: if I hadn't taught customer interviews for years, a pure engineer would never think a 'few red-flag keyword code assertions' could catch vague questions at zero cost — they'd insist on stacking an expensive LLM Judge.",
+          "detail": "Revealing why product managers and domain experts must be deeply involved in eval design, not just hand metrics to engineering. — Teresa Torres · Hamel Husain",
+          "timestamp": 1181,
+          "timestampLabel": "19:41"
+        },
+        {
+          "text": "To write a rigorous code-based evaluator, I was forced to make my vague evaluation criteria fully precise — and surprisingly, the code-written criteria turned out more accurate than my own off-the-cuff human labels.",
+          "detail": "While reviewing the 'Setting the Scene overly greedy' eval item, she found that clarifying the rules unexpectedly fixed inconsistencies in her own human labeling. — Teresa Torres",
+          "timestamp": 1614,
+          "timestampLabel": "26:54"
+        },
+        {
+          "text": "As someone who teaches 'fast feedback loops,' being able to personally turn a stochastic, non-deterministic AI product into a measurable scientific system feels almost like magic.",
+          "detail": "Describing the sense of control from seeing metric tradeoffs instantly on the Dev Set comparison table with every prompt, temperature, or workflow change. — Teresa Torres",
+          "timestamp": 1849,
+          "timestampLabel": "30:49"
+        },
+        {
+          "text": "In AI products, there is almost no magic change that improves all metrics at once; every modification makes some evals better and others worse — you must make tradeoff judgments based on real data.",
+          "detail": "Highlighting the routine of making product tradeoffs against the A/B eval matrix before launch. — Teresa Torres",
+          "timestamp": 1825,
+          "timestampLabel": "30:25"
+        },
+        {
+          "text": "If you want humans to keep labeling data long-term, it has to be effortless — the moment I think something would be a bit faster while labeling my fourth trace, I immediately stop and have Claude fix the tool in two minutes.",
+          "detail": "Sharing her approach of using AI to rapidly build five or six custom labelers with keyboard shortcuts, colored highlights, and error-label pills. — Teresa Torres",
+          "timestamp": 4015,
+          "timestampLabel": "1:06:55"
+        },
+        {
+          "text": "Don't label every single LLM call in isolation until the end of time — start by looking at the complete end-to-end trace of what the customer actually receives, or you'll waste your life on non-fatal minor flaws.",
+          "detail": "Recounting how, after splitting her workflow into multiple steps, she resolved the priority dilemma of 'evaluate per dimension or per full chain.' — Teresa Torres",
+          "timestamp": 3916,
+          "timestampLabel": "1:05:16"
+        },
+        {
+          "text": "Synthetic data dimensions shouldn't be conjured out of thin air — they should come directly from the customer needs and pain-point scenarios genuinely discovered through user exploration.",
+          "detail": "Connecting traditional product discovery to AI synthetic eval set construction, from first-hand methodology. — Teresa Torres",
+          "timestamp": 3370,
+          "timestampLabel": "56:10"
+        },
+        {
+          "text": "This has been the most fun stretch of my career — right now feels like the birth of the internet in the 90s, everyone geeking out and sharing everything openly.",
+          "detail": "Reflecting on how AI super-empowers product managers to ship real production-grade products end-to-end on their own. — Teresa Torres",
+          "timestamp": 4135,
+          "timestampLabel": "1:08:55"
+        }
+      ]
+    },
+    {
+      "id": "contrarian-2",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "A product manager who can't write Python can hand-build an entire automated eval suite in four days — and 'assembling it yourself with the humblest Airtable + notebook' is often better than buying a professional eval platform up front.",
+          "detail": "Consensus: AI evals are the exclusive territory of senior machine learning engineers, and beginners should first shop for a full-featured commercial eval platform and click through its dashboards. Teresa proves that learning one minimal tool at a time, starting from familiar Airtable and building the pipeline yourself, lets you deeply internalize the underlying logic without being constrained by black-box tools.",
+          "timestamp": 631,
+          "timestampLabel": "10:31"
+        },
+        {
+          "text": "If an eval can be solved with a simple 'red-flag keyword code assertion,' never reach for LLM-as-a-Judge — the former is not only cheaper and 100x faster, it has zero false positives and extremely high alignment.",
+          "detail": "Consensus: Evaluating the quality and pedagogical relevance of natural-language output requires a powerful large model as judge (LLM-as-a-Judge). In fact, with deep domain intuition (e.g., words like 'typical' always signal vague questions), minimal rule-based code crushes a complex prompt judge.",
+          "timestamp": 1124,
+          "timestampLabel": "18:44"
+        },
+        {
+          "text": "When human labels and automated evals disagree, it isn't always 'the code has a bug' — sometimes rigorous automated evals expose the arbitrariness and inconsistency of the human labeling standard itself.",
+          "detail": "Consensus: Human labels are the absolute ground truth, and automated evals exist merely to rigidly fit human scores. While debugging false positives, Teresa found that the crisp definitions she wrote for code rules were more consistent and accurate than her gut-feel labeling.",
+          "timestamp": 1614,
+          "timestampLabel": "26:54"
+        },
+        {
+          "text": "Stuffing the entire multi-page raw transcript into an LLM judge is the dumbest approach — extract key passages with helper functions first (context engineering), saving huge token costs and raising accuracy.",
+          "detail": "Consensus: For an LLM judge to score accurately, you must feed it the complete context so nothing is lost. Extracting coach suggestions in code first, then extracting question lists with caching, cut eval costs from dimes to nearly free while eliminating noise from irrelevant context.",
+          "timestamp": 1353,
+          "timestampLabel": "22:33"
+        },
+        {
+          "text": "Core production code and data analysis must never be 'vibe coded'; the only scenario truly suited to fully eyes-closed vibe coding is a tiny internal throwaway labeling UI tool.",
+          "detail": "Consensus: Either fully embrace vibe coding where AI generates all the code, or completely reject letting AI write code. Teresa draws a clear boundary: production code and statistical analysis must be reviewed line by line in 4-line diffs; but a labeling webpage with keyboard shortcuts generated in two minutes for current labeling needs only needs its inputs and outputs tested.",
+          "timestamp": 2442,
+          "timestampLabel": "40:42"
+        },
+        {
+          "text": "'Prompt engineering' barely matters in interactive learning and engineering exploration — multi-turn back-and-forth with the model ('what do you mean by that?') beats memorizing any universal template.",
+          "detail": "Consensus: To get ChatGPT or Claude to teach you programming, you must first master a set of structured, advanced prompt incantations. Teresa started with the blunt opener 'I'm a complete macOS beginner, what is Jupyter Notebook?' and, through 4,000 small follow-up questions, shipped a production app independently in four months.",
+          "timestamp": 2984,
+          "timestampLabel": "49:44"
+        },
+        {
+          "text": "Splitting one big prompt into multiple stepwise LLM calls does raise average quality, but it almost inevitably introduces 'new cross-step coordination failures' that never existed before (like different dimensions citing the same sentence redundantly).",
+          "detail": "Consensus: Once a complex monolithic prompt is split into a modular workflow, the system only gets better and each piece manages its own affairs. Splitting tends to create local blind spots (e.g., 'setting the scene' and 'structuring the timeline' fighting each other), so you must be ready to A/B eval the entire workflow.",
+          "timestamp": 3847,
+          "timestampLabel": "1:04:07"
+        },
+        {
+          "text": "When facing complex problems like 'cross-step duplicate excerpts,' don't rush to add another AI classifier on top — often stepping back to a dead-simple logic (pass used excerpts to the next step as banned) crushes the error rate from 81% to 3%.",
+          "detail": "Consensus: The standard engineering fix for multi-stage reasoning conflicts is adding an upstream router or ML classifier to pre-sort the tasks. Teresa ground on a classifier for a day and a half and got completely stuck; after a walk and dinner she switched to a blacklist of previously-used excerpts and finished in three days.",
+          "timestamp": 2620,
+          "timestampLabel": "43:40"
+        },
+        {
+          "text": "For multi-step agents/workflows, starting with 'label and eval each sub-step separately' is actually an efficiency trap that drowns you in a flood of irrelevant minor errors.",
+          "detail": "Consensus: Scientific modular engineering should first build complete label sets and evaluators for each independent module in the pipeline. Only by starting from user experience — labeling and ranking the full end-to-end trace — can you focus energy on the fatal failures that truly affect users.",
+          "timestamp": 3916,
+          "timestampLabel": "1:05:16"
+        },
+        {
+          "text": "Eval and analysis notebooks must be decoupled from eval-execution code as soon as possible — evaluators should live in the official codebase and run as live guardrails, while notebooks keep only invocation, analysis, and visualization duties.",
+          "detail": "Consensus: Jupyter notebooks are pure scratch experiment zones; eval scripts written there and the official engineering repo live separate lives. Once production-grade evals are extracted into the main repo and sampled against production traffic, analysis notebooks can directly reuse the latest production logic without two codebases drifting apart.",
+          "timestamp": 2111,
+          "timestampLabel": "35:11"
+        },
+        {
+          "text": "'Writing detailed Markdown docs and READMEs for your eval code' in the AI era isn't vanity work — it's hard infrastructure preventing both humans and AI from losing context after many iterations.",
+          "detail": "Consensus: Since AI wrote the code and it runs, skip the docs and comments. Having Claude Code immediately write the conversation's conclusions into a README after each hard-won problem is the secret to smoothly continuing iterations when you return next week.",
+          "timestamp": 2268,
+          "timestampLabel": "37:48"
+        },
+        {
+          "text": "Don't blindly trust an LLM to 'read all your traces and summarize all the problems' — attempting fully automated evals before you've personally seen enough raw data will fail completely.",
+          "detail": "Consensus: Since large models are so smart, just dump a few hundred logs in and let it discover error patterns and write the evaluators itself. As the course and Teresa's practice prove, a domain-aware human must first look at the data and distill real pain points before AI can help scale.",
+          "timestamp": 2056,
+          "timestampLabel": "34:16"
+        },
+        {
+          "text": "For product managers, learning some programming fundamentals (even without writing production core) remains extremely valuable — not to 'save a few outsourcing fees,' but to build the mental model of decomposing big problems into debuggable micro-steps.",
+          "detail": "Consensus: In the era of one-click AI code generation, product managers and non-technical people no longer need to learn any programming thinking at all. The decomposition skills, detail sensitivity, and debugging mindset from coding training are precisely the core competencies for wielding Claude Code without crashing.",
+          "timestamp": 3512,
+          "timestampLabel": "58:32"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "Let's be honest: vibe checks fool only yourself — the moment you build an Airtable labeling panel, you'll discover your AI app is terrible.",
+          "detail": "Almost all early developers ship after sampling a few traces that 'feel fine'; once you pull dozens of real traces and label them cell by cell, 20%+ serious teaching errors immediately surface.",
+          "timestamp": 722,
+          "timestampLabel": "12:02"
+        },
+        {
+          "text": "Letting Claude Code blast out a mountain of code you never read is genuinely terrifying.",
+          "detail": "Teresa notes that even Sonnet frequently cuts corners and errs in data-analysis scripts; once human oversight of 4-line-diff granularity is lost, systems spiral out of control fast.",
+          "timestamp": 1887,
+          "timestampLabel": "31:27"
+        },
+        {
+          "text": "Forget all the mystical 'prompt engineering' tutorials — none of it applies in a chat window.",
+          "detail": "In a web conversation flow you can fully iterate through dozens of blunt follow-up questions and pasted error messages; what blocks most people isn't inability to write prompts, but unwillingness to ask beginner questions.",
+          "timestamp": 2984,
+          "timestampLabel": "49:44"
+        },
+        {
+          "text": "Hamel said it himself: Teresa's interview coach may be the best-evaluated AI product in production he has ever seen.",
+          "detail": "The course instructor directly praised this product coach who 'hadn't coded in 15 years' as living proof of the ideal standard every AI engineer should aspire to.",
+          "timestamp": 2560,
+          "timestampLabel": "42:40"
+        },
+        {
+          "text": "A pure engineer without domain knowledge will, 100% of the time, brute-force an eval with an expensive LLM Judge that a few lines of keywords could handle.",
+          "detail": "Hamel asserted on the spot: only experts who truly understand the business know when a zero-cost code assertion can replace an LLM judge.",
+          "timestamp": 1216,
+          "timestampLabel": "20:16"
+        },
+        {
+          "text": "Synthesizing interview transcripts for testing? Try it and you'll see how bad it is — it simply doesn't work.",
+          "detail": "Early on she tried following OpenAI's advice to bootstrap with synthetic data, only to find the synthesized human dialogues wildly unrealistic; 35 real recordings from students and alumni proved far more useful.",
+          "timestamp": 550,
+          "timestampLabel": "9:10"
+        },
+        {
+          "text": "Having taken this course, when I look at professional commercial eval platforms, I still find them more complex than my homegrown stack — and not better.",
+          "detail": "After personally building a lightweight, fully-understood eval pipeline from scratch, she became completely disillusioned with heavy commercial eval tools.",
+          "timestamp": 2098,
+          "timestampLabel": "34:58"
+        },
+        {
+          "text": "My husband jokes that I'm about to break up with him over Claude Code.",
+          "detail": "Building a production-grade product end-to-end alone with AI is that addictive — she has to rely on watch reminders to leave the computer for meals and walks.",
+          "timestamp": 4118,
+          "timestampLabel": "1:08:38"
+        },
+        {
+          "text": "Writing JSON eval code in Apple Notes auto-converts quotes into smart curly quotes — enough to drive you insane.",
+          "detail": "A true portrait of a total beginner's hardcore pitfalls on a Sunday night — and the direct trigger for her husband suggesting she go ask ChatGPT 'what is Jupyter Notebook.'",
+          "timestamp": 842,
+          "timestampLabel": "14:02"
+        },
+        {
+          "text": "The 'write a classifier first, then dispatch' approach: a day and a half of work that not only failed but got worse — one dinner and a changed approach, and three days later it was fully solved.",
+          "detail": "Dropping from an 81% cross-call duplicate-excerpt failure rate to 3% proves that simple, direct engineering constraints vastly outperform complex upstream classifier models.",
+          "timestamp": 2620,
+          "timestampLabel": "43:40"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "Inspiration from bedridden ankle surgery: from a single-prompt Claude Project to a nine-step workflow",
+          "detail": "After ankle surgery in March, Teresa had to recover on the couch for months, and she pondered what generative AI could unlock for her 'Continuous Interviewing course.' In class, students practicing customer interviews on each other couldn't give high-quality feedback without an expert's eye. So she stuffed the course rubric (4 dimensions: opening story questions, setting the scene, structuring the timeline, correcting general answers) and lecture notes into a Claude Project, creating the first-gen 'Interview Coach.' Soon the single giant prompt started cross-wiring the four dimensions' judgment criteria, and she broke it into a multi-step workflow with 5–9 dynamically triggered LLM calls based on content and corrections.\nLesson: The best starting point for an AI product isn't chasing flashy concepts, but using your existing course standards to solve a hard bottleneck — scarce expert feedback — in an old scenario; when a single prompt starts cross-contaminating, splitting into a workflow is the inevitable path.",
+          "timestamp": 150,
+          "timestampLabel": "2:30"
+        },
+        {
+          "text": "Zero-basics Sunday on the balcony: driven mad by curly quotes in Apple Notes, then meeting Jupyter Notebook",
+          "detail": "After the first week of the course, Teresa decided to write her first automated evals on her balcony on a Sunday night. Having not seriously coded in 15 years, she opened her habitual Apple Notes and hand-wrote JSON — and was tormented to the brink by auto-replaced smart curly quotes. Her husband, working at his computer nearby, casually asked, 'Why not use Jupyter Notebook?' Never having heard the term, she immediately opened ChatGPT as her patient tutor, starting from 'I'm a complete beginner on Mac, how do I install Notebook,' writing pseudocode in Markdown and comparing three implementation approaches side by side. Within four days she produced her first full eval matrix across all 35 traces in a language she'd never touched.\nLesson: Switching to a new tool doesn't require 'finishing a whole language course first'; bringing the specific problem that's currently stuck to an LLM as a personal guide means even a total beginner can stand up a data science pipeline within a week.",
+          "timestamp": 751,
+          "timestampLabel": "12:31"
+        },
+        {
+          "text": "Birth of the two core evals: one LLM-based for 'leading questions,' one keyword-code-based for 'vague questions'",
+          "detail": "After analyzing the 35 labeled traces, Teresa locked onto the two most pedagogically fatal failures: coach suggestions that were 'leading questions,' and suggestions like 'tell me about your typical morning routine' — 'general questions.' For leading questions, she wrote an LLM-as-a-Judge and tested whether reviewing all questions at once or one at a time aligned better. For the general questions that drove her crazy, she suddenly realized nearly all of them couldn't escape red-flag keywords like 'usually' and 'typical,' so she wrote a pure code assertion — which, in production to date, has virtually zero false positives and extremely high capture rates.\nLesson: Never dump every subjective judgment wholesale onto an LLM judge; first ask yourself, with domain experience, whether there's a stable linguistic handle — if a few lines of code can do it, never use an LLM.",
+          "timestamp": 916,
+          "timestampLabel": "15:16"
+        },
+        {
+          "text": "Context engineering via helper functions: cheaper and more accurate — and it unexpectedly exposed flaws in her own labeling standard",
+          "detail": "After discovering her evals consumed massive input tokens, Teresa wrote two layers of helper extraction functions: first pure code stripped each suggestion out of the coach's JSON response, then a lightweight LLM call extracted the questions contained in each suggestion. Downstream, the LLM judge only saw precisely trimmed snippets of a few dozen words — hugely cheaper, cacheable for rapid re-testing (no re-running the full 30-minute interview transcript), and no longer distracted. More dramatically, when she first viewed the eval table, the 'setting the scene' column was glaringly red. Digging in, she found the eval wasn't wrong: her code defined 'differentiate by question phase' crisply, while her human labeling had been subjective and sloppy — the code's judgment was actually more consistent than the human's.\nLesson: Cache expensive extraction steps and feed evaluators only the minimal necessary context — a win-win for cost and speed; and treat evals as a mirror that calibrates your own fuzzy standards.",
+          "timestamp": 1353,
+          "timestampLabel": "22:33"
+        },
+        {
+          "text": "Half a dozen custom labelers in two minutes each with AI: 'error-label pills' for every phase",
+          "detail": "After labeling 35 records in Airtable, Teresa moved into higher-frequency iteration on cross-dimension and per-dimension evals. Finding generic tools clumsy and long texts exhausting to label, she had Claude Code hand-craft dedicated labeling tools to the course rubric: top progress bars, color-coded highlighting per interview segment, full keyboard shortcuts. One morning before a talk, at only her fourth trace, she thought, 'if the already-created error-label pills displayed right up top, I wouldn't have to scroll back to recall their names' — she stopped immediately and had Claude Code add it in two minutes. While labeling a hundred single-question classification records, she simply had Claude Code emit one at a time in the terminal and replied verbally with the error type — 100 records done in 10 minutes.\nLesson: Data labeling is the primary productive force of AI iteration; never tolerate clunky interactions draining your patience — use AI to tweak the labeling interface to zero friction at any moment, so you actually look at enough first-hand data.",
+          "timestamp": 3999,
+          "timestampLabel": "1:06:39"
+        },
+        {
+          "text": "From an 81% cross-call duplication failure to 3%: a walk and one dinner rescue a day and a half of dead-end grinding",
+          "detail": "After opening two student cohorts in July, a flood of new traces exposed a bizarre new bug: the same interview excerpt would be praised as a good question in the 'setting the scene' dimension, then slammed as a bad question in 'structuring the timeline' — independent LLM calls had no idea which passages the others had cited. Teresa spent a full day and a half trying to build an upstream 'question classifier' to route excerpts to dimensions, growing more frustrated amid rampant ambiguity. Finally she shut her laptop for dinner and a walk; chatting with her husband, inspiration struck: 'why not just pass the list of excerpts the previous step already used to the next LLM call and forbid reuse?' She first wrote a new eval detecting semantically similar duplicates — measuring an 81% incident rate — then shipped the workflow change and ran an A/B test, crushing the failure rate to 3% within three days.\nLesson: Write the new evaluator that reliably catches the anomaly before changing the system; when stuck in a complex classification dead end, stepping back to a simple negative constraint is often a tenfold simpler solution.",
+          "timestamp": 2577,
+          "timestampLabel": "42:57"
+        },
+        {
+          "text": "The nail-biting night before launch: 72 hours rebuilding around an uncaught AWS Step Functions exception",
+          "detail": "As students began uploading real commercial customer interviews to the coach tool, Airtable — without SOC 2 compliance — made Teresa deeply uneasy. She decided to partner with the compliant product discovery software Vistaly to ship the coach as a beta feature — meaning she, who hadn't touched an IDE two weeks earlier, had to deliver production-grade code. On the Tuesday before launch, integration testing caught an uncaught error: she'd assumed that if the child Step Function included an error field in its return payload, the parent flow could handle it — only to discover JSON Path errors in Step Functions can be neither caught nor retried; a real exception must be thrown. After the panic, she steadied herself: in 'Planning Mode,' she had Opus and o3 compare three or four architecture patterns and produce a detailed refactor plan, forbidding Claude from touching code during discussion. Wednesday through Friday she rebuilt all error handling and shipped smoothly Monday morning — then got high marks stress-testing with the newly released GPT-5.\nLesson: The most critical guardrail for AI-written production code is 'align on the architecture in planning mode first, execute stepwise second' — even the bottomless pitfalls of unfamiliar infrastructure can be rebuilt steadily, precisely, and fast.",
+          "timestamp": 3093,
+          "timestampLabel": "51:33"
+        },
+        {
+          "text": "Fighting long-horizon memory loss with READMEs and 'have Claude summarize what we just learned'",
+          "detail": "In her first three or four weeks with Claude Code — even as collaborative pair development — much of the concrete syntax was written by Claude, and Teresa worried she'd return days later with no idea 'which cells this notebook must run first, or how the caching mechanism triggers.' So she built a strong habit: whenever she understood a piece of logic in the notebook, she'd update the Markdown notes on the spot; and every time she and Claude Code conquered a hard conversational problem, she'd end with 'summarize the architecture decisions and pitfalls we just discussed into the README.' This let her retrace her steps and gave the AI in the next fresh session complete context instantly.\nLesson: In pair programming with AI, the most fragile thing is 'context amnesia' — automating doc updates into the tail end of your workflow is buying memory insurance for both yourself and future agents.",
+          "timestamp": 2287,
+          "timestampLabel": "38:07"
+        },
+        {
+          "text": "Cross-disciplinary roots paying off: how Stanford 'Symbolic Systems' forged her AI-era eval intuition",
+          "detail": "Asked by listeners whether one could replicate her success without a CS background, Teresa revealed her hidden foundation: at Stanford she majored in the interdisciplinary 'Symbolic Systems' — simultaneously studying computer science, formal linguistics, philosophy of mind, and cognitive psychology — and early in her career did native frontend development in the frameworkless era. Back in college, stuck on assignments, she was too shy to ask TAs and star classmates 'dumb questions' and scraped by on theory grades; today, facing a model that never mocks, she fully unleashes the problem-decomposition power and critical thinking forged by her four-discipline undergraduate education.\nLesson: What's scarce in the AI era is no longer memorized syntax minutiae, but the interdisciplinary meta-cognition of defining problems, decomposing submodules, and verifying logic.",
+          "timestamp": 3512,
+          "timestampLabel": "58:32"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "Eval onboarding, 'minimal cognitive load principle': start with tools you already know",
+          "detail": "When bootstrapping evals from zero, don't wrestle with complex open-source frameworks or SaaS dashboards first — build a labeling view in the Airtable or spreadsheet you know best, export CSV into a notebook, and only introduce one new variable per step.",
+          "timestamp": 631,
+          "timestampLabel": "10:31"
+        },
+        {
+          "text": "Evaluator selection ladder: if a code assertion works, never use an LLM as judge",
+          "detail": "First use domain knowledge to check whether the anomaly has stable lexical or structural signatures (e.g., words like 'typical' signaling vague questions); if a deterministic code assertion can solve it, don't spend money and time stacking an LLM-as-a-Judge.",
+          "timestamp": 1124,
+          "timestampLabel": "18:44"
+        },
+        {
+          "text": "Evaluator context engineering: extract first, cache second, score on narrow context last",
+          "detail": "Use upstream helper functions to extract target fields from long raw traces and cache them locally, so downstream judges see only necessary snippets — slashing cost and latency while reducing noise interference.",
+          "timestamp": 1353,
+          "timestampLabel": "22:33"
+        },
+        {
+          "text": "'Measure first' iteration loop: never touch a prompt before you've measured a baseline failure rate",
+          "detail": "After discovering a new failure (like 81% cross-call duplication), first write an eval that reliably reproduces and measures it, then implement changes and confirm the new metric's gains and side-effect tradeoffs on the Dev Set comparison table.",
+          "timestamp": 2669,
+          "timestampLabel": "44:29"
+        },
+        {
+          "text": "Multi-step workflow debugging priority: start from the end-to-end trace",
+          "detail": "Don't dive into each sub-LLM call in isolation picking nits; first tally and rank error patterns on the complete trace the end user sees, and fix the fatal trunk paths first.",
+          "timestamp": 3916,
+          "timestampLabel": "1:05:16"
+        },
+        {
+          "text": "Draw a hard line between 'pair programming' and 'hands-off vibe coding'",
+          "detail": "For production system code and core data-analysis scripts, insist on 4-line diff reviews and understanding every line; only internal one-off labeling UI tools are appropriate for AI to generate in two minutes with just input/output testing.",
+          "timestamp": 1887,
+          "timestampLabel": "31:27"
+        },
+        {
+          "text": "Lock the codebase in 'Planning Mode' before discussing architectural refactors",
+          "detail": "Facing complex architectural bugs (like an error-handling rebuild), first enable read-only planning mode to have top reasoning models (Opus/o3) compare multiple approaches and produce a step list; only start coding after decisions are made.",
+          "timestamp": 3176,
+          "timestampLabel": "52:56"
+        },
+        {
+          "text": "Make 'distill the conversation into a README' the mandatory close of every coding session",
+          "detail": "Every time AI solves complex logic or you finish debugging a notebook, immediately have it write key mechanisms, dependency order, and decision context into docs or a Markdown cell — curing amnesia for both you and the AI.",
+          "timestamp": 2287,
+          "timestampLabel": "38:07"
+        },
+        {
+          "text": "Drive labeling-tool friction to zero: if it doesn't feel smooth, have AI fix the UI on the spot",
+          "detail": "The moment long-text labeling feels slow or you keep forgetting error-label names, stop and have Claude Code add shortcuts, colored segmentation, or reusable label pills — or even do fast single-record interactive labeling right in the CLI.",
+          "timestamp": 4015,
+          "timestampLabel": "1:06:55"
+        },
+        {
+          "text": "Graduate mature evals from experiment notebooks into the production codebase as guardrails",
+          "detail": "Once an evaluator proves stable, extract the eval logic into the official project repo and run sampled checks on live traffic; notebooks return to being pure data-analysis and diagnostic cockpits.",
+          "timestamp": 2111,
+          "timestampLabel": "35:11"
+        },
+        {
+          "text": "Define synthetic data coverage dimensions from real customer discovery pain points",
+          "detail": "Before building large synthetic test sets, distill need scenarios and edge variants from real user interviews — avoid fabricating unrealistic test dimensions from armchair imagination.",
+          "timestamp": 3370,
+          "timestampLabel": "56:10"
+        },
+        {
+          "text": "When stuck on a complex bottleneck past half a day, force yourself off-screen for a walk",
+          "detail": "Rather than grinding away at a complex 'upstream intent classifier,' leave the computer for a meal and a walk; the tenfold-simpler solution — 'pass down a banned-list of used items' — often pops out of nowhere.",
+          "timestamp": 2635,
+          "timestampLabel": "43:55"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "Opening introduction: the product discovery queen's zero-to-hero AI eval challenge",
+          "detail": "00:00:00–00:02:30 · Hamel introduces guest Teresa Torres and her book Continuous Discovery Habits, noting that she's not a professional coder yet has run a uniquely efficient eval workflow.",
+          "timestamp": 0,
+          "timestampLabel": "0:00"
+        },
+        {
+          "text": "Product backstory: the AI customer-interview coach born from unprofessional peer practice",
+          "detail": "00:02:30–00:08:13 · Teresa recounts how, during surgical recovery, she built the first-gen interview coach from the course's four-dimension rubric in a Claude Project, which evolved into a 5–9-call workflow.",
+          "timestamp": 150,
+          "timestampLabel": "2:30"
+        },
+        {
+          "text": "Breaking the vibe-check illusion: first data labeling with familiar Airtable",
+          "detail": "00:08:13–00:12:31 · Looking back at being rebuffed by synthetic data, then turning to scientific method: after labeling 35 real interviews in Airtable, she was shocked to find 'thought it was good, actually terrible.'",
+          "timestamp": 493,
+          "timestampLabel": "8:13"
+        },
+        {
+          "text": "Sunday night on the balcony: first encounter with Jupyter Notebook and the first two eval types",
+          "detail": "00:12:31–00:21:05 · From curly-quote pitfalls in Apple Notes to learning Python notebooks from ChatGPT: an LLM-as-a-Judge for leading questions, and a keyword code assertion with zero false positives for vague questions.",
+          "timestamp": 751,
+          "timestampLabel": "12:31"
+        },
+        {
+          "text": "Context engineering and data detective: the four-day comparison matrix that also corrected human labels",
+          "detail": "00:21:05–00:31:05 · Breaking down cost-cutting tricks — helper functions extracting question lists for narrow-context evals and caching — and showing how the first 5×35 eval table caught a function bug and, in turn, refined the human rubric.",
+          "timestamp": 1265,
+          "timestampLabel": "21:05"
+        },
+        {
+          "text": "Leveling up the workflow: VS Code, pair programming with Claude Code, and the iron rule of 4-line diffs",
+          "detail": "00:31:05–00:39:45 · Showing eval code graduating from notebooks into the production repo as guardrails, insisting on no blind vibe coding, and using READMEs to solve memory loss.",
+          "timestamp": 1865,
+          "timestampLabel": "31:05"
+        },
+        {
+          "text": "Custom tooling and commercialization: labelers hand-built in two minutes, integration with Vistaly",
+          "detail": "00:39:45–00:42:57 · Sharing how she had AI iterate half a dozen shortcut-equipped custom labelers on demand, and how customer privacy compliance drove the partnership with Vistaly to bring the coach into real production.",
+          "timestamp": 2385,
+          "timestampLabel": "39:45"
+        },
+        {
+          "text": "Battle debrief: crushing the 81% cross-call duplication failure to 3% in three days",
+          "detail": "00:42:57–00:46:02 · Detailing the bizarre bug of dimensions contradicting each other, abandoning the complex classifier for a banned-list constraint, and completing the full AI-engineer loop of measure—A/B test—ship.",
+          "timestamp": 2577,
+          "timestampLabel": "42:57"
+        },
+        {
+          "text": "Deep discussion (part 1): high-agency learning and the 72-hour Step Functions nail-biter refactor",
+          "detail": "00:46:02–00:55:14 · Unpacking the secret of ignoring prompt mysticism and self-teaching by asking the LLM dumb questions, plus the pre-launch drama of refactoring AWS error handling with Opus and o3 in planning mode.",
+          "timestamp": 2762,
+          "timestampLabel": "46:02"
+        },
+        {
+          "text": "Deep discussion (part 2): user-loop labeling, Symbolic Systems background, and cross-functional collaboration challenges",
+          "detail": "00:55:14–01:03:12 · Exploring how to derive synthetic data from discovery pain points, capture finer-grained user corrections, and how product managers should divide eval responsibilities with engineers.",
+          "timestamp": 3314,
+          "timestampLabel": "55:14"
+        },
+        {
+          "text": "Micro-decisions recap and closing: rank from the full trace, explore freely in AI's '90s'",
+          "detail": "01:03:12–01:10:11 · Recapping the shift from 'labeling per dimension' to 'ranking by full trace,' the trick of blazing through 100 labels in the terminal in 10 minutes, and closing with timed walk reminders and a call for open sharing.",
+          "timestamp": 3792,
+          "timestampLabel": "1:03:12"
+        }
+      ]
+    }
+  ]
+}

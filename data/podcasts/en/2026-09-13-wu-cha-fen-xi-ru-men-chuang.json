@@ -1,0 +1,432 @@
+{
+  "title": "Intro to Error Analysis: Building a Custom Data Labeling App (4K Edition)",
+  "summary": "This lightning course, co-taught by Hamel Husain (former early research lead on GitHub Copilot) and Shreya Shankar (UC Berkeley EECS PhD student and former senior MLOps engineer), fully breaks down the highest-ROI yet most overlooked method for building AI products: Error Analysis. Against the industry's common pathologies—obsessing over which RAG vector store or agent framework to pick before anything else, and once results go wrong, blindly tweaking prompts in a game of whack-a-mole—the two instructors pinpoint the root cause: nearly every stuck team has simply never actually looked at its own data. In the generative AI era, with no explicit loss function and no mountains of pre-existing labels, personally examining inputs and outputs and recording real failures is the only reliable foundation for building product-specific evaluation suites (Evals) from scratch.\n\nThe course runs hands-on through an \"AI Recruiter\" case study: using Llama 3 70B to write personalized recruiting outreach emails for real Kaggle resumes. Facing the dilemma that the generated results \"feel off\" yet are hard to articulate, Shreya doesn't wrestle with raw text blocks in Excel. Instead, she opens Cursor on the spot, enables Claude 3.7 Sonnet's thinking mode, and in just a few minutes of vibe-coding builds a custom lightweight Flask + HTML data labeling app: candidate resume on the left, output rendered as a real email in the middle, an open-ended feedback box on the right, arrow-key shortcuts for fast navigation, and a persistent feedback log at the bottom—completely eliminating the interface friction of manually reviewing data.\n\nOver the next 15 minutes of live manual labeling, the two demonstrate the counterintuitive discipline of proper error analysis: in the early stage, write only free-form observation notes (coding), never pre-assign category labels, and don't rush off to debug RAG or prompts as root causes—just faithfully record \"what feels wrong\" (e.g., an opening that reads like a rejection letter—\"While your background is mostly in...\", the recipient and sender roles swapped, a fabricated quantum physics background, boilerplate language that makes you cringe). Along the way, they capture new feature needs on the spot (search within resumes, side-by-side job descriptions) as well as the \"Criteria Drift\" phenomenon Shreya has long researched: after reading enough samples, your eyes' standards for what makes a good answer evolve dynamically.\n\nIn the closing phase, Shreya pastes her chronological free-form notes into ChatGPT and lets the model cluster them into failure modes like \"redundant and verbose,\" \"fabricated interests,\" and \"swapped roles,\" then uses a pivot table to count failure frequencies—instantly revealing the bottlenecks most worth the engineering team's priority. Hamel rails against the generic off-the-shelf metrics flooding today's evaluation tools—\"helpfulness, conciseness, toxicity\"—calling them meaningless and harmful; he also lays out the stopping rule of \"look at 20 to 30 examples until 5 to 10 in a row reveal nothing new,\" and warns that if the first 20 examples are riddled with problems, teams should immediately go back and fix their prompt before investing in heavyweight evals.",
+  "guest": "Hamel Husain (Former Early Research Lead, GitHub Copilot) & Shreya Shankar (PhD Student in EECS, UC Berkeley; Former Senior MLOps Engineer)",
+  "sections": [
+    {
+      "id": "summary-0",
+      "kind": "summary",
+      "title": "Overview",
+      "paragraphs": [
+        "This lightning course, co-taught by Hamel Husain (former early research lead on GitHub Copilot) and Shreya Shankar (UC Berkeley EECS PhD student and former senior MLOps engineer), fully breaks down the highest-ROI yet most overlooked method for building AI products: Error Analysis. Against the industry's common pathologies—obsessing over which RAG vector store or agent framework to pick before anything else, and once results go wrong, blindly tweaking prompts in a game of whack-a-mole—the two instructors pinpoint the root cause: nearly every stuck team has simply never actually looked at its own data. In the generative AI era, with no explicit loss function and no mountains of pre-existing labels, personally examining inputs and outputs and recording real failures is the only reliable foundation for building product-specific evaluation suites (Evals) from scratch.",
+        "The course runs hands-on through an \"AI Recruiter\" case study: using Llama 3 70B to write personalized recruiting outreach emails for real Kaggle resumes. Facing the dilemma that the generated results \"feel off\" yet are hard to articulate, Shreya doesn't wrestle with raw text blocks in Excel. Instead, she opens Cursor on the spot, enables Claude 3.7 Sonnet's thinking mode, and in just a few minutes of vibe-coding builds a custom lightweight Flask + HTML data labeling app: candidate resume on the left, output rendered as a real email in the middle, an open-ended feedback box on the right, arrow-key shortcuts for fast navigation, and a persistent feedback log at the bottom—completely eliminating the interface friction of manually reviewing data.",
+        "Over the next 15 minutes of live manual labeling, the two demonstrate the counterintuitive discipline of proper error analysis: in the early stage, write only free-form observation notes (coding), never pre-assign category labels, and don't rush off to debug RAG or prompts as root causes—just faithfully record \"what feels wrong\" (e.g., an opening that reads like a rejection letter—\"While your background is mostly in...\", the recipient and sender roles swapped, a fabricated quantum physics background, boilerplate language that makes you cringe). Along the way, they capture new feature needs on the spot (search within resumes, side-by-side job descriptions) as well as the \"Criteria Drift\" phenomenon Shreya has long researched: after reading enough samples, your eyes' standards for what makes a good answer evolve dynamically.",
+        "In the closing phase, Shreya pastes her chronological free-form notes into ChatGPT and lets the model cluster them into failure modes like \"redundant and verbose,\" \"fabricated interests,\" and \"swapped roles,\" then uses a pivot table to count failure frequencies—instantly revealing the bottlenecks most worth the engineering team's priority. Hamel rails against the generic off-the-shelf metrics flooding today's evaluation tools—\"helpfulness, conciseness, toxicity\"—calling them meaningless and harmful; he also lays out the stopping rule of \"look at 20 to 30 examples until 5 to 10 in a row reveal nothing new,\" and warns that if the first 20 examples are riddled with problems, teams should immediately go back and fix their prompt before investing in heavyweight evals."
+      ]
+    },
+    {
+      "id": "quotes-1",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "Manually inspecting your data is not only the highest value-per-effort and highest-prestige activity in machine learning; it is the single highest-ROI activity in building any AI product, bar none.",
+          "detail": "Quoting Greg Brockman's famous line and then raising the stakes, noting that looking at data seems like drudgery but compounds fastest. — Hamel Husain",
+          "timestamp": 118,
+          "timestampLabel": "1:58"
+        },
+        {
+          "text": "Without an eval system—especially without looking at your data—you're playing an endless game of whack-a-mole: fix one problem and you often break another.",
+          "detail": "Using a whack-a-mole meme from friend Greg Saccarelli to explain why blind prompt engineering goes in circles. — Hamel Husain",
+          "timestamp": 433,
+          "timestampLabel": "7:13"
+        },
+        {
+          "text": "The real reason people get stuck is never picking the wrong RAG database or using an agent framework that isn't new enough—it's never looking at their actual data.",
+          "detail": "Summarizing the most common blind spot discovered while coaching many AI product teams as an independent consultant. — Hamel Husain",
+          "timestamp": 93,
+          "timestampLabel": "1:33"
+        },
+        {
+          "text": "Generic metrics—helpfulness scores, conciseness scores, toxicity scores—are frankly all bullshit; applying them most of the time actually hurts you.",
+          "detail": "Criticizing the practice of slapping on the default scorers from third-party eval platforms, divorced from your product's actual failure modes. — Hamel Husain",
+          "timestamp": 2293,
+          "timestampLabel": "38:13"
+        },
+        {
+          "text": "Never let an LLM look at your data and give feedback first; once you've seen the LLM's judgments, your thinking gets anchored and completely led astray.",
+          "detail": "A strong warning in response to an audience question about pre-labeling with a large model and then fine-tuning manually. — Hamel Husain",
+          "timestamp": 1844,
+          "timestampLabel": "30:44"
+        },
+        {
+          "text": "In the AI era, building a custom data viewer takes just 5 to 10 minutes; when text is rendered in a UI as a real email instead of a string in an Excel cell, you immediately spot the problems.",
+          "detail": "Explaining why they didn't just use Excel or the generic tool Label Studio, but vibe-coded a dedicated interface live. — Hamel Husain & Shreya Shankar",
+          "timestamp": 1112,
+          "timestampLabel": "18:32"
+        },
+        {
+          "text": "Early in error analysis, the cardinal sin is assigning category labels upfront, and don't rush into root-cause analysis either—the only thing to do is slow down and take free-form observation notes like a qualitative researcher.",
+          "detail": "Emphasizing the discipline of early labeling: only describe what went wrong; don't rush to attribute it to RAG or prompt issues. — Hamel Husain & Shreya Shankar",
+          "timestamp": 1421,
+          "timestampLabel": "23:41"
+        },
+        {
+          "text": "\"Look at the first 20\" is like a Jedi mind trick—it's just there to force you to take the first step; once you actually dive in, you'll most likely find yourself unable to stop at 30, and even get hooked.",
+          "detail": "Sharing practical experience and the psychology behind \"how many examples from a big dataset is enough.\" — Shreya Shankar & Hamel Husain",
+          "timestamp": 2397,
+          "timestampLabel": "39:57"
+        },
+        {
+          "text": "If you don't genuinely enjoy hand-sifting through your own real data, you're probably in the wrong line of work.",
+          "detail": "Setting the mindset bar for engineers and product people who truly want to polish AI products. — Hamel Husain",
+          "timestamp": 2419,
+          "timestampLabel": "40:19"
+        },
+        {
+          "text": "Your judgment standards drift dynamically as you read more samples (Criteria Drift)—keeping notes in chronological order ensures that, at aggregation time, your later, more mature judgments override your early gut reactions.",
+          "detail": "Sharing the core phenomenon observed in her HCI and evaluation research, plus the prompting technique to handle it. — Shreya Shankar",
+          "timestamp": 1938,
+          "timestampLabel": "32:18"
+        },
+        {
+          "text": "Any recruiting outreach email that opens with \"While your background is mostly in...\" reads like a polite rejection letter, not an invitation to apply.",
+          "detail": "Using a concrete bad sample to show that even before formal metrics are defined, human intuition already pins down bad vibes precisely. — Shreya Shankar & Hamel Husain",
+          "timestamp": 578,
+          "timestampLabel": "9:38"
+        },
+        {
+          "text": "You don't need to nitpick every output and find every flaw; once you catch the \"smoking gun\" (e.g., too verbose to even want to read), just write it down and move on.",
+          "detail": "Lowering the psychological burden and time cost for teams doing manual data audits. — Hamel Husain",
+          "timestamp": 1918,
+          "timestampLabel": "31:58"
+        },
+        {
+          "text": "We trust that we can recognize \"off\" outputs, even before we can articulate what rules constitute those bad vibes.",
+          "detail": "Explaining why you shouldn't wait for a perfect requirements doc before evaluating—instead, make implicit intuition explicit by looking at samples. — Shreya Shankar",
+          "timestamp": 656,
+          "timestampLabel": "10:56"
+        }
+      ]
+    },
+    {
+      "id": "contrarian-2",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "Before building an AI product, don't buy an eval platform or fiddle with RAG and agent frameworks first. The most worthwhile, highest-ROI action is the seemingly most primitive one—manually reading your data one example at a time—which not only determines what to measure but directly generates your product roadmap.",
+          "detail": "Consensus: Manually checking logs one by one is inefficient grunt work; modern AI engineering should prioritize selecting the most advanced frameworks, vector stores, and automated eval pipelines.",
+          "timestamp": 93,
+          "timestampLabel": "1:33"
+        },
+        {
+          "text": "Don't make do with generic labeling tools like Excel, Google Sheets, or even Label Studio to view data; spending 5–10 minutes having AI write a dedicated viewer that renders outputs in their real business form (emails, rendered charts, code) multiplies your sensitivity to problems.",
+          "detail": "Consensus: Teams shouldn't waste time building internal mini-tools and \"reinventing the wheel\"—just import the CSV into Excel with a few comment columns, or use an existing general-purpose open-source labeling platform.",
+          "timestamp": 1112,
+          "timestampLabel": "18:32"
+        },
+        {
+          "text": "When starting error analysis, never apply pre-set error taxonomy labels first, and don't dig into technical root causes while reading; keep taking open-ended free-form notes, record everything that \"looks off,\" and save classification and pivot-table counting for step two.",
+          "detail": "Consensus: For tidy data and easy statistics, the first step of labeling should be a team meeting to define a complete error taxonomy before tagging anything.",
+          "timestamp": 1421,
+          "timestampLabel": "23:41"
+        },
+        {
+          "text": "Absolutely forbid having an LLM act as an assistant providing preliminary judgments before you have personally read at least 10–20 samples—once you've seen the model's comments first, your attention and judgment standards get completely misled and anchored.",
+          "detail": "Consensus: Having a strong model (e.g., GPT-4/Claude) run an initial screening pass with scores and commentary, with humans reviewing and correcting on top, is the most time-saving human-in-the-loop workflow.",
+          "timestamp": 1844,
+          "timestampLabel": "30:44"
+        },
+        {
+          "text": "Off-the-shelf generic eval metrics (helpfulness, conciseness, toxicity scores, etc.) aren't just useless—in most business contexts they're actively harmful, because they mask the truly fatal domain-specific failures in your product (like treating the candidate as the sender).",
+          "detail": "Consensus: Once any AI product ships, plugging into standardized dashboards for Helpfulness, Conciseness, Toxicity, and the like is the industry-standard safety baseline.",
+          "timestamp": 2293,
+          "timestampLabel": "38:13"
+        },
+        {
+          "text": "Manual data review doesn't require listing every flaw in every example like grading an essay; just catch the \"smoking gun\" that makes you give up reading at a glance (e.g., excessive length), note it, and move to the next one—that's how you keep the audit cadence going.",
+          "detail": "Consensus: If you're investing effort in high-quality manual audits, you must comprehensively and exhaustively score each sample's grammar, format, facts, and tone.",
+          "timestamp": 1918,
+          "timestampLabel": "31:58"
+        },
+        {
+          "text": "Human judgment standards drifting while continuously reviewing data (Criteria Drift) isn't operator error—it's an inevitable law; even for the same category of \"irrelevant content,\" you may see it as hallucination in the first half, then realize that as a postscript it actually adds warmth.",
+          "detail": "Consensus: A competent annotator must maintain mechanically consistent, static scoring standards from example one through example one hundred; any change in standards means the earlier labels are all void.",
+          "timestamp": 1938,
+          "timestampLabel": "32:18"
+        },
+        {
+          "text": "In the earliest stages of building an eval system, you don't need to force \"balance between praise and criticism\"—focus on writing critical negative feedback and skip good outputs entirely; only later, when fine-tuning an LLM-as-a-Judge, do you need to add positive examples.",
+          "detail": "Consensus: Data feedback and eval set construction should collect positive and negative samples in balance from day one—record what went wrong, but also flag what was written well.",
+          "timestamp": 2059,
+          "timestampLabel": "34:19"
+        },
+        {
+          "text": "Manual error analysis uses neither a fixed percentage of the dataset nor an absolute sample-count threshold; the real stopping criterion is \"reviewing 5–10 more in a row reveals no new failure modes you haven't seen before.\"",
+          "detail": "Consensus: Facing thousands of production examples, you must sample by statistical proportions (e.g., 5% or 10%) or a fixed quota of several hundred to be representative.",
+          "timestamp": 2381,
+          "timestampLabel": "39:41"
+        },
+        {
+          "text": "After finishing error analysis on 20–30 examples, if the screen is full of low-level failure modes, don't rush to write complex automated eval code or an LLM Judge next—immediately step back to basic prompt engineering and fix the obvious errors first.",
+          "detail": "Consensus: Once failure modes are categorized and counted, the standard engineering workflow is to immediately turn every category into automated CI/CD eval scripts.",
+          "timestamp": 2441,
+          "timestampLabel": "40:41"
+        },
+        {
+          "text": "For engineers who hate typing feedback, you don't even need to type in the labeling UI—dictating your gripes with voice-to-text tools (like MacWhisper / Wispr Flow) while reviewing is the secret to sustainably getting through thousands of examples.",
+          "detail": "Consensus: Serious data labeling and quality review require sitting upright at a keyboard and writing polished prose so downstream LLMs can process it easily.",
+          "timestamp": 2008,
+          "timestampLabel": "33:28"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "Generic eval metrics—helpfulness, conciseness, toxicity scores—are frankly all bullshit.",
+          "detail": "Not only do they fail to catch the model swapping the recruiter's and applicant's roles; their false passing scores anesthetize the team. Applying them usually hurts the product.",
+          "timestamp": 2293,
+          "timestampLabel": "38:13"
+        },
+        {
+          "text": "If even looking at your own product data feels painful, you're probably in the wrong line of work.",
+          "detail": "AI products lack traditional software's deterministic error messages. If you don't enjoy hand-sifting real conversations and outputs, you can never build intuition for model behavior.",
+          "timestamp": 2419,
+          "timestampLabel": "40:19"
+        },
+        {
+          "text": "Tuning RAG or swapping frameworks without looking at data is pure whack-a-mole.",
+          "detail": "You see one surface symptom and tweak the prompt; fix this spot and something else explodes elsewhere, because you have no idea which errors dominate your overall data or whether you're improving.",
+          "timestamp": 445,
+          "timestampLabel": "7:25"
+        },
+        {
+          "text": "In the AI era, reading text outputs in Excel cells is self-inflicted cognitive impairment.",
+          "detail": "Reading a string in a cell and mentally reconstructing the email or chart is pure wasted brainpower; have Claude write a properly rendered web page in 5 minutes and your intuition goes full throttle.",
+          "timestamp": 1120,
+          "timestampLabel": "18:40"
+        },
+        {
+          "text": "Letting an LLM pre-assess your data first is handing over your brain to be led astray.",
+          "detail": "Before you've seen even a dozen samples and formed independent taste, the model's commentary creates false agreement and makes you completely miss your product's unique vibes.",
+          "timestamp": 1844,
+          "timestampLabel": "30:44"
+        },
+        {
+          "text": "\"Look at 20 samples\" is just a Jedi mind trick to lure people through the door.",
+          "detail": "The instructors deliberately quote the specific number 20 only to dispel the fear of getting started; once the UI is built, shortcuts are set, and you're actually reading, everyone voluntarily goes past 30.",
+          "timestamp": 2419,
+          "timestampLabel": "40:19"
+        },
+        {
+          "text": "If every output among the first 20 feels off, skip the debate and go fix your prompt.",
+          "detail": "Building a complex LLM-as-a-Judge eval system while the system is still blatantly outputting garbage is a waste of time—solve the visibly big problems before talking about automated evals.",
+          "timestamp": 2441,
+          "timestampLabel": "40:41"
+        },
+        {
+          "text": "Many LLM boilerplate phrases in recruiting emails read like PTSD from a thousand headhunters.",
+          "detail": "\"Impressed by your background\" and \"While you're mainly in management\"—this cookie-cutter tone is a default model pathology; without reading real samples you never realize how off-putting it is.",
+          "timestamp": 1665,
+          "timestampLabel": "27:45"
+        },
+        {
+          "text": "Hand-auditing data is like spending your first week treating the company as the product—an hour a day is never a loss.",
+          "detail": "Even just half an hour to an hour of slowing down to carefully read the first few samples yields cognitive returns that far outweigh a week of blind parameter tuning.",
+          "timestamp": 1463,
+          "timestampLabel": "24:23"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "The AI Recruiter's \"rejection-style invitation\": how Llama 3 70B turned an invite into a rejection",
+          "detail": "The instructors built a minimal AI recruiting assistant on a real Kaggle HR resume dataset with Llama 3 70B, aiming to write emails inviting candidates to apply for a university administrative/HR coordinator role. But reading the generated output felt physically uncomfortable: it inexplicably zeroed in on a flight attendant stint from the resume, and the very first sentence was \"Although your background is mostly in management...\" Hamel laughed that any email opening like that reads as a rejection letter. There were also absurd errors like addressing \"Dear HR Manager\" instead of the candidate's name, and completely swapping the roles of \"recruiter writing to candidate\" and \"candidate applying.\"\nLesson: Before you personally read the concrete generated text, the team can only sense a vague \"off vibe\"; once you lay out actual samples, real failures like role reversal and rejection-letter tone are instantly exposed.",
+          "timestamp": 376,
+          "timestampLabel": "6:16"
+        },
+        {
+          "text": "5 minutes of live vibe coding: ditching Excel on the spot for a custom email labeling console",
+          "detail": "Around the 12-minute mark, Shreya first tried opening the generated resume-email table in Numbers/Excel, only to find that stuffing whole paragraphs into spreadsheet cells made it impossible to see the email's real layout and tone at a glance. So she opened Cursor, selected Claude 3.7 Sonnet thinking mode, and with a single clear, conversational prompt—requesting a Flask + HTML static page with resume in the left column, email in the middle, open-ended feedback box on the right, arrow-key navigation, and a persistent feedback log with export button—got a superbly handy dedicated data viewer running in under 10 minutes, live on stream.\nLesson: The era of being forced to settle for generic spreadsheet tools because of high development costs is over; with AI coding, spending a few minutes custom-building a friction-free viewer for each specific evaluation task is now standard practice.",
+          "timestamp": 744,
+          "timestampLabel": "12:24"
+        },
+        {
+          "text": "Arrow keys and voice-to-text: reducing the physical pain of a thousand reviews to zero",
+          "detail": "Demoing the freshly generated web app, Shreya pressed the left/right arrow keys to instantly jump to the next email while saving the previous note, and Hamel immediately marveled, \"Hotkeys are huge.\" He explained that when you're reviewing hundreds or thousands of outputs a day, every mouse click, page scroll, and form switch accumulates enormous physical irritation; he then suggested not even typing in the text box—just use voice input tools like MacWhisper or Wispr Flow and speak your gripes while watching the screen.\nLesson: What determines whether a team can sustain the highest-ROI activity of \"looking at data\" long-term is usually not willpower, but how low the operational friction is—hotkeys, real-time rendering, voice input, and other small engineering details.",
+          "timestamp": 1351,
+          "timestampLabel": "22:31"
+        },
+        {
+          "text": "Adding features mid-labeling: discovering at sample #5 that \"resume search\" and \"side-by-side JD\" are must-haves",
+          "detail": "When Shreya read an email praising an HR director for being \"proficient in data analysis and software development,\" she instinctively wanted to check whether those words actually appeared in the dozens-of-lines-long original resume—only to realize she'd forgotten to add a search box to the UI. Then, reading the next email that extracted oddball \"conflict management\" capabilities, she realized that without the job description displayed side by side, there was no way to judge at a glance whether the email matched the role. Hamel immediately noted: this happens almost every time—only after you start looking at real data do you discover what views the interface is missing, and vibe coding lets you loop back and add them in seconds.\nLesson: The ideal data review tool can never be designed perfectly in one shot before looking at data; you must run the agile loop of \"read 5 examples → discover blind spots → immediately iterate the viewer.\"",
+          "timestamp": 1483,
+          "timestampLabel": "24:43"
+        },
+        {
+          "text": "Caught red-handed! Shreya can't resist suspecting the RAG and gets stopped by Hamel on the spot",
+          "detail": "While reviewing the outrageous sample where the AI decided out of thin air that the HR director knew software development, Shreya instinctively began diagnosing aloud: \"Why did it think that? Is the prompt constructed wrong, or did RAG retrieval fail?\" Hamel gently stopped her: \"Don't rush to find root cause right now—we're only recording what went wrong.\" Seconds later, on the next example, Shreya nearly lapsed again into failure triage out of habit, laughing, \"Sorry, I was just committing the exact mistake you warned about.\"\nLesson: An engineer's troubleshooting instinct easily derails the rhythm of error analysis; in the initial phase, forcibly splitting \"observe and record phenomena\" from \"engineer-style root-cause hunting\" into two separate stages prevents the accidental guesses from the first few samples from leading you astray.",
+          "timestamp": 1515,
+          "timestampLabel": "25:15"
+        },
+        {
+          "text": "A blacksmithing plot twist: catching \"Criteria Drift\" live",
+          "detail": "While reviewing the earlier emails, Shreya was deeply annoyed at the model pulling out resume content like \"quantum physics\" that had nothing to do with HR, repeatedly noting \"horribly irrelevant.\" But at sample #12, an email suddenly ended with a postscript: \"PS: I'm also interested in blacksmithing.\" Shreya's eyes lit up: if the hiring manager genuinely shared the candidate's niche hobby, this actually reads warm and personal—far better than the cookie-cutter \"impressed by your experience\"! She excitedly pointed out that this is exactly the \"Criteria Drift\" she has studied academically—the more deeply you read samples, the more your judgment evolves from crude one-size-fits-all into subtle granularity.\nLesson: Don't fear your judgment standards changing mid-review; it's precisely by confronting real cases that the team's taste for what's \"good or bad\" matures from vague to precise.",
+          "timestamp": 1938,
+          "timestampLabel": "32:18"
+        },
+        {
+          "text": "Gemma 3 vs OpenAI: role-reversal differences exposed within the same batch of data",
+          "detail": "Discussing how models often swap the roles of recruiter-sending and candidate-applying, Hamel shared a field comparison off the cuff: in his hands-on testing, OpenAI's models frequently mixed up recipient and sender in similar scenarios, while Gemma 3, which he had recently tried, was noticeably more stable at distinguishing the two roles. The two immediately recorded \"switching roles\" as the case study's highest-risk failure mode worth tracking closely.\nLesson: Only by doing fine-grained error-category comparisons on real business data can you uncover hidden weaknesses in specific task logic across models—things generic leaderboard scores never show.",
+          "timestamp": 641,
+          "timestampLabel": "10:41"
+        },
+        {
+          "text": "Feeding chronological notes into ChatGPT for \"qualitative coding\" and pivot-table ranking",
+          "detail": "In the final five minutes, Shreya copy-pasted the accumulated stream of free-form notes from the right column straight into ChatGPT, with an instruction borrowed from social science \"qualitative coding\"—explicitly telling the model \"these feedback notes are in chronological order; later notes represent my updated, latest judgments\"—to extract the most common failure modes. The screen instantly produced clean categories like \"redundant and verbose\" and \"distorting interests.\" Hamel then demonstrated how to use the list to re-classify all samples and build a pivot table counting frequencies, making it obvious at a glance which problems were most frequent and whether to fix the prompt or the retrieval first.\nLesson: Free-form notes aren't meant for humans to slowly read—they're meant to be handed to an LLM for clustering and frequency counting. Humans handle sensitive discovery of the \"qualitative\"; large models handle low-cost aggregation of the \"quantitative.\"",
+          "timestamp": 2122,
+          "timestampLabel": "35:22"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "Spend 5 minutes vibe-coding a dedicated data viewer; retire Excel and generic tools",
+          "detail": "Use a coding model like Claude 3.7 to build a lightweight single-screen web app showing \"input + output rendered in its true form + open feedback box + hotkey navigation + persistent exportable log,\" minimizing the cognitive friction of looking at data.",
+          "timestamp": 796,
+          "timestampLabel": "13:16"
+        },
+        {
+          "text": "Strictly follow the four-step sequence: record phenomena → cluster and categorize → count with a pivot table → fix",
+          "detail": "Never pre-assign labels or jump into code changes while reading your first few samples; accumulate free-form notes first, then have an LLM derive categories and count failure frequencies, and finally prioritize development and prompt fixes by high-frequency pain points.",
+          "timestamp": 281,
+          "timestampLabel": "4:41"
+        },
+        {
+          "text": "Look at 10–20 examples yourself before enlisting LLM help; guard against being anchored by the model",
+          "detail": "Never let a large model draft judgments on outputs before you've judged with your own eyes; humans must first independently establish the business vibes and the floor of acceptable behavior, then use LLM-as-a-Judge to scale those rules.",
+          "timestamp": 1844,
+          "timestampLabel": "30:44"
+        },
+        {
+          "text": "For each sample, catch only the deadliest \"smoking gun\"—don't nitpick",
+          "detail": "When you hit a blatantly bad sample—too long, roles swapped, completely off-topic—note the single fatal flaw and move on; keep a smooth audit throughput rather than grading every sample like an essay.",
+          "timestamp": 1918,
+          "timestampLabel": "31:58"
+        },
+        {
+          "text": "Feed notes to the LLM as \"chronologically sorted, latest standards take precedence\" for clustering",
+          "detail": "Because your standards drift during review, when exporting free-form notes to ChatGPT for failure-mode induction, always preserve the chronological order and prompt the model to treat later feedback as the updated final criteria.",
+          "timestamp": 2142,
+          "timestampLabel": "35:42"
+        },
+        {
+          "text": "Use \"5–10 consecutive examples with no new failure modes\" as the audit stopping rule",
+          "detail": "Use \"look at 20–30\" to force yourself to start, then don't obsess over what percentage of the total you've sampled; when 5 to 10 consecutive new examples show only old problems, it's time to stop and move to the next round of fixes.",
+          "timestamp": 2340,
+          "timestampLabel": "39:00"
+        },
+        {
+          "text": "Early in the audit, record only critical negative feedback; skip good outputs entirely",
+          "detail": "When first hunting for system flaws, don't force yourself to write positive affirmations; concentrate all effort on catching errors, and only backfill positive examples later when you need contrast examples for an LLM-as-a-Judge.",
+          "timestamp": 2059,
+          "timestampLabel": "34:19"
+        },
+        {
+          "text": "Eliminate input fatigue with hotkeys + voice-to-text (MacWhisper/Wispr Flow)",
+          "detail": "Bind page-turning to the left/right arrow keys and replace typing with dictated voice for open-ended diagnostic notes; this multiplies audit speed several times over and makes it easy to sustain reviewing hundreds of samples.",
+          "timestamp": 1351,
+          "timestampLabel": "22:31"
+        },
+        {
+          "text": "Throw out generic eval scores; build metrics only around your top-ranked real failures",
+          "detail": "Don't worship off-the-shelf conciseness, relevance, or toxicity scorers; only concrete checks that grow out of your own pivot table (like whether sender and recipient roles were swapped) are metrics that genuinely move the product forward.",
+          "timestamp": 2293,
+          "timestampLabel": "38:13"
+        },
+        {
+          "text": "When the first 20 examples are full of low-level errors, go back to the prompt before attempting complex evals",
+          "detail": "If nearly every one of your first few dozen samples is riddled with flaws, don't rush to harden those bad rules into an automated eval pipeline—immediately iterate the base prompt and clean up the obvious problems first.",
+          "timestamp": 2441,
+          "timestampLabel": "40:41"
+        },
+        {
+          "text": "Continuously iterate the viewer's own context puzzle throughout error analysis",
+          "detail": "Whenever looking at samples reveals you need to search the original text or compare against the job description, don't suffer through window-switching—stop immediately and have AI add a search box or a side-by-side reference column to the viewer.",
+          "timestamp": 1581,
+          "timestampLabel": "26:21"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "Instructor intros and course motivation: why everyone gets stuck at \"not looking at data\"",
+          "detail": "00:00:00–00:02:45 · Hamel and Shreya introduce themselves, invoke Greg Brockman's famous quote, and set the tone: manually inspecting data is the highest-ROI activity in building any AI product.",
+          "timestamp": 0,
+          "timestampLabel": "0:00"
+        },
+        {
+          "text": "The error analysis landscape and escaping the whack-a-mole trap",
+          "detail": "00:02:45–00:06:16 · Breaking down the four-stage loop—\"look at data and take notes → categorize → count with a pivot table → iterate and fix\"—and warning against blind parameter tuning without data audits.",
+          "timestamp": 165,
+          "timestampLabel": "2:45"
+        },
+        {
+          "text": "Case study: Llama 3 70B AI Recruiter's eerie \"rejection-letter vibe\"",
+          "detail": "00:06:16–00:12:24 · Showing bad samples of recruiting outreach emails generated from Kaggle resumes—\"while your background is mostly in management,\" \"Dear HR Manager,\" and swapped sender/recipient roles.",
+          "timestamp": 376,
+          "timestampLabel": "6:16"
+        },
+        {
+          "text": "5 minutes of live vibe coding: building a Flask labeling app with Claude 3.7",
+          "detail": "00:12:24–00:18:32 · Ditching spreadsheets, generating live in Cursor from a conversational prompt a dedicated tool with resume on the left, email in the middle, notes on the right, hotkeys, and export.",
+          "timestamp": 744,
+          "timestampLabel": "12:24"
+        },
+        {
+          "text": "Q&A debate: why a dedicated HTML viewer crushes Label Studio and Excel",
+          "detail": "00:18:32–00:20:02 · Answering why not just use Label Studio, Gradio, or spreadsheets—the core point being that a truly rendered interface removes the mental burden of reconstructing layout in your head.",
+          "timestamp": 1112,
+          "timestampLabel": "18:32"
+        },
+        {
+          "text": "Live labeling demo (part 1): hotkey navigation, role reversal, and rejection-letter phrasing",
+          "detail": "00:20:02–00:24:10 · Running the freshly built tool, catching placeholder leaks and swapped roles one by one, and establishing the free-form note discipline of \"no premature categorization, no rushed labels.\"",
+          "timestamp": 1202,
+          "timestampLabel": "20:02"
+        },
+        {
+          "text": "The art of slowing down: record phenomena without guessing root causes, and upgrade tools on the fly",
+          "detail": "00:24:10–00:30:10 · Spotting quantum-physics hallucinations and LLM boilerplate PTSD; Hamel stops Shreya from prematurely hunting RAG root causes, and highlights the value of adding resume search and a JD column mid-review.",
+          "timestamp": 1450,
+          "timestampLabel": "24:10"
+        },
+        {
+          "text": "Four frequent questions: guarding against LLM-induced bias, criteria drift, and voice dictation",
+          "detail": "00:30:10–00:35:03 · Warning against letting a large model pre-assess, catching only \"smoking guns\" instead of nitpicking, demonstrating \"Criteria Drift\" live, and recommending voice input plus early focus on negative feedback.",
+          "timestamp": 1810,
+          "timestampLabel": "30:10"
+        },
+        {
+          "text": "Qualitative coding and pivot tables: a broadside against generic off-the-shelf eval metrics",
+          "detail": "00:35:03–00:38:33 · Importing chronological notes into ChatGPT to auto-cluster failure modes, using pivot-table counts to set priorities, and declaring that helpfulness, conciseness, and toxicity metrics are all bullshit.",
+          "timestamp": 2103,
+          "timestampLabel": "35:03"
+        },
+        {
+          "text": "Course wrap-up: five iron rules, the \"look at 20\" stopping rule, and next steps",
+          "detail": "00:38:33–00:41:19 · Recapping the five key takeaways and laying out the practical path of \"stop after 5–10 consecutive examples reveal nothing new\" and \"go fix obvious low-level prompt errors before writing automated evals.\"",
+          "timestamp": 2313,
+          "timestampLabel": "38:33"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,390 @@
+{
+  "title": "ML Test Score (Part 2) - Testing and Deployment - Full Stack Deep Learning",
+  "summary": "This segment is the second part of Full Stack Deep Learning's \"Testing and Deployment\" course, where co-founder Sergey Karayev gives a deep breakdown of Google's classic paper \"The ML Test Score.\" He starts by pinpointing the fundamental reason ML systems are harder to test than traditional software: traditional software follows a \"code → deploy → monitor availability\" pipeline, where unit and integration tests cover most needs. In ML, your code doesn't produce the final system—it produces a model training process jointly driven by \"code + data,\" and once the trained model is deployed, it must continuously withstand a stream of new external data. Testing therefore necessarily expands beyond software code into data testing, data skew testing, prediction monitoring, and broader integration tests, mapping onto four layers: the data itself, the training system (infrastructure tests), the prediction system (model tests), and the serving system (monitoring).\n\nSergey then walks through all 28 checks in the ML Test Score across data, model, infrastructure, and monitoring—including feature schemas, benefit/cost audits, privacy controls, offline/online metric alignment, hyperparameter tuning, comparison against simple baselines, quality on important data slices, bias and inclusivity testing, training reproducibility, canary releases with one-click rollback, dependency change alerts, and numerical stability. The most eye-opening data comes from the scoring rubric and survey results: on a 0–5 scale (0 for research projects, 5+ for a very high level of automated testing), the paper's authors interviewed 36 Google teams already running ML in production—and every team averaged less than 1 point on every dimension. This shows the checklist is essentially an idealized \"north star\" the whole industry aspires to, not a baseline that even big companies have fully implemented.\n\nThe second half of the lecture is a dense live Q&A threading through the thorniest architecture and collaboration problems in ML engineering. On privacy controls, he recommends dropping sensitive columns like usernames before anything enters the model, or mapping them to non-deanonymizable IDs. On code organization, he firmly prefers Google-style monorepos—putting training, model, and even mobile code in one repository—because different tech stacks and dependencies evolve at different speeds, and split repos trap you in an inefficient loop of \"file an issue across repos → pin versions → nag for upgrades.\" He also agrees with a student's addition: a single repo doesn't mean one giant build artifact, and if you truly must split repos, the thing most worth isolating is the training system, which can be reused across models. He also clarifies numerical instability (tiny input changes causing computation to overflow) and the Model Spec (an input/output contract across teams), and admits this checklist—rooted in the era of traditional feature engineering and logistic regression—isn't literally applicable to every deep learning team.\n\nThe most actionable takeaway of the whole lecture is Sergey's answer to \"how to prioritize when resources are constrained.\" He gives three non-negotiable lines of defense: first, \"training reproducibility\"—if you can't get back to a previous state, you're not doing software engineering at all; second, \"production monitoring\"—beware the illusion that you're done once the model is trained and deployed, or when an upstream team changes input image resolution from 600×800 to 1200×1600, your model will silently break and you'll have no idea; third, \"model quality on important data slices.\" He sharply criticizes engineers from academia for obsessing over a single aggregate metric going from 83% to 84% on COCO, when real user experience depends on never failing in basic, critical scenarios (a self-driving car must never hit pedestrians). Such fatal cases must be explicitly extracted into standalone \"functionality tests,\" never allowed to hide behind an average metric.",
+  "guest": "",
+  "sections": [
+    {
+      "id": "summary-0",
+      "kind": "summary",
+      "title": "Overview",
+      "paragraphs": [
+        "This segment is the second part of Full Stack Deep Learning's \"Testing and Deployment\" course, where co-founder Sergey Karayev gives a deep breakdown of Google's classic paper \"The ML Test Score.\" He starts by pinpointing the fundamental reason ML systems are harder to test than traditional software: traditional software follows a \"code → deploy → monitor availability\" pipeline, where unit and integration tests cover most needs. In ML, your code doesn't produce the final system—it produces a model training process jointly driven by \"code + data,\" and once the trained model is deployed, it must continuously withstand a stream of new external data. Testing therefore necessarily expands beyond software code into data testing, data skew testing, prediction monitoring, and broader integration tests, mapping onto four layers: the data itself, the training system (infrastructure tests), the prediction system (model tests), and the serving system (monitoring).",
+        "Sergey then walks through all 28 checks in the ML Test Score across data, model, infrastructure, and monitoring—including feature schemas, benefit/cost audits, privacy controls, offline/online metric alignment, hyperparameter tuning, comparison against simple baselines, quality on important data slices, bias and inclusivity testing, training reproducibility, canary releases with one-click rollback, dependency change alerts, and numerical stability. The most eye-opening data comes from the scoring rubric and survey results: on a 0–5 scale (0 for research projects, 5+ for a very high level of automated testing), the paper's authors interviewed 36 Google teams already running ML in production—and every team averaged less than 1 point on every dimension. This shows the checklist is essentially an idealized \"north star\" the whole industry aspires to, not a baseline that even big companies have fully implemented.",
+        "The second half of the lecture is a dense live Q&A threading through the thorniest architecture and collaboration problems in ML engineering. On privacy controls, he recommends dropping sensitive columns like usernames before anything enters the model, or mapping them to non-deanonymizable IDs. On code organization, he firmly prefers Google-style monorepos—putting training, model, and even mobile code in one repository—because different tech stacks and dependencies evolve at different speeds, and split repos trap you in an inefficient loop of \"file an issue across repos → pin versions → nag for upgrades.\" He also agrees with a student's addition: a single repo doesn't mean one giant build artifact, and if you truly must split repos, the thing most worth isolating is the training system, which can be reused across models. He also clarifies numerical instability (tiny input changes causing computation to overflow) and the Model Spec (an input/output contract across teams), and admits this checklist—rooted in the era of traditional feature engineering and logistic regression—isn't literally applicable to every deep learning team.",
+        "The most actionable takeaway of the whole lecture is Sergey's answer to \"how to prioritize when resources are constrained.\" He gives three non-negotiable lines of defense: first, \"training reproducibility\"—if you can't get back to a previous state, you're not doing software engineering at all; second, \"production monitoring\"—beware the illusion that you're done once the model is trained and deployed, or when an upstream team changes input image resolution from 600×800 to 1200×1600, your model will silently break and you'll have no idea; third, \"model quality on important data slices.\" He sharply criticizes engineers from academia for obsessing over a single aggregate metric going from 83% to 84% on COCO, when real user experience depends on never failing in basic, critical scenarios (a self-driving car must never hit pedestrians). Such fatal cases must be explicitly extracted into standalone \"functionality tests,\" never allowed to hide behind an average metric."
+      ]
+    },
+    {
+      "id": "quotes-1",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "In an ML software system, your code doesn't output the final running system—it outputs a process: model training, which is a joint product of code and data.",
+          "detail": "A one-line explanation of the structural reason ML systems are far harder to test than traditional software. — Sergey Karayev",
+          "timestamp": 52,
+          "timestampLabel": "0:52"
+        },
+        {
+          "text": "The paper's authors interviewed 36 Google teams running production ML systems and scored them against this standard; every team averaged less than 1 point on almost every dimension.",
+          "detail": "Real internal Google data that shatters any fantasy of a perfect engineering system. — Sergey Karayev",
+          "timestamp": 258,
+          "timestampLabel": "4:18"
+        },
+        {
+          "text": "This rubric is not the reality every Google team meticulously follows—it's an idealized standard we should all think hard about and aspire to.",
+          "detail": "The right way to use the ML Test Score: as an industry north star, not an anxiety generator. — Sergey Karayev",
+          "timestamp": 278,
+          "timestampLabel": "4:38"
+        },
+        {
+          "text": "If different teams work in their own repos, they can only communicate through extremely rigid version management; in a single repo, when one team breaks another's stuff, it surfaces immediately—and iteration actually gets faster.",
+          "detail": "Analyzing the core advantage of monorepos through dependency evolution speed and cross-team feedback loops. — Sergey Karayev",
+          "timestamp": 528,
+          "timestampLabel": "8:48"
+        },
+        {
+          "text": "If you must split into multiple repos, the most sensible thing to pull out is the training system, because the same training pipeline can be reused for many different models.",
+          "detail": "The most engineering-sound boundary for splitting a multi-repo architecture. — Sergey Karayev",
+          "timestamp": 580,
+          "timestampLabel": "9:40"
+        },
+        {
+          "text": "The Model Spec is essentially a contract between teams: I tell you what I expect from input features, and I promise you what outputs I'll produce.",
+          "detail": "How production models sandwiched between upstream and downstream teams establish clear interface boundaries. — Sergey Karayev",
+          "timestamp": 682,
+          "timestampLabel": "11:22"
+        },
+        {
+          "text": "Of all the tests, training reproducibility must come first—if you can't even get back to a previous state, you're not doing software engineering at all.",
+          "detail": "The bottom-line capability you must never cut when resources are constrained. — Sergey Karayev",
+          "timestamp": 725,
+          "timestampLabel": "12:05"
+        },
+        {
+          "text": "The biggest danger is thinking you're done once the model is trained and deployed, then stopping paying attention—while the way data enters production can change at any time, beyond your control.",
+          "detail": "Why production monitoring ranks second on the resource-constrained list. — Sergey Karayev",
+          "timestamp": 745,
+          "timestampLabel": "12:25"
+        },
+        {
+          "text": "Images were 600×800 during training, but in production another team suddenly switched to 1200×1600—your model is completely broken and you have no idea, because you'd never even assume such a thing could happen.",
+          "detail": "A vivid, real-world failure scenario revealing the silent-failure risk of ML systems. — Sergey Karayev",
+          "timestamp": 761,
+          "timestampLabel": "12:41"
+        },
+        {
+          "text": "In academia, a metric going from 83% to 84% on COCO is a victory; in the real world, good user experience usually means never making mistakes on basic scenarios.",
+          "detail": "The biggest mental blind spot for academically trained engineers evaluating production models. — Sergey Karayev",
+          "timestamp": 848,
+          "timestampLabel": "14:08"
+        },
+        {
+          "text": "Explicitly freeze the critical cases that absolutely must be right into a set of \"functionality tests,\" rather than burying them in a validation set where their real performance gets masked by a single aggregate metric.",
+          "detail": "Turning the \"important data slices\" idea into an actionable engineering testing method. — Sergey Karayev",
+          "timestamp": 894,
+          "timestampLabel": "14:54"
+        }
+      ]
+    },
+    {
+      "id": "contrarian-2",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "Even at Google, the paper's birthplace, the average score across all ML Test Score dimensions for 36 production ML teams was below 1 out of 5—this checklist is an idealized direction of progress, not a minimum admission bar even big companies have met.",
+          "detail": "Consensus: Google's ML engineering standards represent the baseline that big tech has widely implemented, so a low score on your own team means your engineering is seriously deficient.",
+          "timestamp": 258,
+          "timestampLabel": "4:18"
+        },
+        {
+          "text": "The testing complexity of ML systems fundamentally comes from the extra intermediate artifact—\"code + data → training process\"—plus the feedback loop of being continuously hit by new external data after launch; it can never be solved by just adding more unit tests to model code.",
+          "detail": "Consensus: ML systems are just software systems, so traditional unit tests, integration tests, and downtime monitoring are enough to guarantee stability.",
+          "timestamp": 52,
+          "timestampLabel": "0:52"
+        },
+        {
+          "text": "The ML Test Score bears the strong imprint of the traditional feature engineering and logistic regression era (many clauses revolve around manual feature audits); deep learning teams shouldn't blindly adopt every item, but filter for what fits their paradigm.",
+          "detail": "Consensus: ML engineering checklists distilled by top companies are universally applicable, and every deep learning project should follow them item by item.",
+          "timestamp": 659,
+          "timestampLabel": "10:59"
+        },
+        {
+          "text": "Deploying a model isn't the end of the project—it's the start of the highest-risk period; as long as upstream data pipelines can change without notice (e.g., image resolution doubling), models will silently break with no error raised.",
+          "detail": "Consensus: The hard part of ML is offline training and tuning; once validation metrics pass and the model ships, maintenance cost is low and the job is basically done.",
+          "timestamp": 745,
+          "timestampLabel": "12:25"
+        },
+        {
+          "text": "A steadily rising overall validation metric (e.g., from 83% to 84%) is not equivalent to improved user experience; users don't care how impressively the model handles exotic edge cases—only that high-frequency basic scenarios never break.",
+          "detail": "Consensus: As long as the model's aggregate metrics on standard benchmarks (like area under the PR curve or accuracy) keep hitting new highs, product experience improves in lockstep.",
+          "timestamp": 832,
+          "timestampLabel": "13:52"
+        },
+        {
+          "text": "The make-or-break cases must be pulled out into hard-gate \"functionality tests\"; once mixed into a large validation set and averaged, fatal weaknesses get thoroughly diluted and hidden by the mass of ordinary samples.",
+          "detail": "Consensus: Putting critical samples into the global validation set for unified evaluation is convenient and objectively reflects the model's overall generalization.",
+          "timestamp": 894,
+          "timestampLabel": "14:54"
+        },
+        {
+          "text": "Mobile code and ML model/training code, though seemingly worlds apart, are more efficient in one monorepo than split apart—when a mobile OS upgrade breaks the model, unified CI pinpoints and fixes it on the spot, avoiding repeated cross-repo issue-filing and release nagging.",
+          "detail": "Consensus: Mobile apps and ML models are entirely different tech stacks owned by different teams, so they belong in separate code repositories for decoupling.",
+          "timestamp": 396,
+          "timestampLabel": "6:36"
+        },
+        {
+          "text": "A monorepo doesn't force you into one giant bloated binary—repository organization and build artifact splitting are two different things; a single repo can still produce separate artifacts for mobile and server.",
+          "detail": "Consensus: Cramming all code into one big repo inevitably leads to bloated, coupled build artifacts, forcing mobile and server to ship together.",
+          "timestamp": 482,
+          "timestampLabel": "8:02"
+        },
+        {
+          "text": "When resources are stretched thin, the top priority is neither more model tuning nor more data tests, but ensuring \"training reproducibility\"—a system that can't return to past states hasn't even crossed the threshold of software engineering.",
+          "detail": "Consensus: When a small team is short-handed, prioritize improving model accuracy and shipping features fast; infrastructure like reproducibility can wait.",
+          "timestamp": 725,
+          "timestampLabel": "12:05"
+        },
+        {
+          "text": "\"Confirm a simpler model isn't better\" and \"no feature costs too much to maintain\" must become routine checks that force complex models and new features to continuously prove their marginal value—complexity and feature count are not automatically progress.",
+          "detail": "Consensus: In industrial ML iteration, piling on new features and switching to more complex model architectures is the most reliable path to better results.",
+          "timestamp": 114,
+          "timestampLabel": "1:54"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "If training isn't reproducible, you're not doing software engineering at all.",
+          "detail": "Sergey ranks \"training reproducibility\" absolutely first among all tests. In his view, an ML workflow that can't roll back to a known prior state is still artisanal experimentation, with no claim to engineering reliability.",
+          "timestamp": 725,
+          "timestampLabel": "12:05"
+        },
+        {
+          "text": "36 Google production ML teams—all of them failed the test score.",
+          "detail": "Under Google's own 0–5 ML Test Score standard, the 36 internal teams already running ML in production averaged less than 1 point across all dimensions—puncturing the myth that big tech has long achieved perfect automated ML testing.",
+          "timestamp": 278,
+          "timestampLabel": "4:38"
+        },
+        {
+          "text": "A deployed model scoring zero on every test is, at heart, still a research project.",
+          "detail": "Even a model serving predictions in production, if it scores 0 on all four dimensions—data, model, infrastructure, monitoring—doesn't deserve to be called a production system; it can spiral out of control at any moment from external changes.",
+          "timestamp": 239,
+          "timestampLabel": "3:59"
+        },
+        {
+          "text": "Think training and deploying is the end? Your model will die silently right under your nose.",
+          "detail": "Traditional software usually crashes loudly with errors; an ML model whose input distribution or dimensions were quietly changed upstream keeps serving wrong predictions without batting an eye. Without monitoring, you're completely blind.",
+          "timestamp": 745,
+          "timestampLabel": "12:25"
+        },
+        {
+          "text": "A 1% academic metric gain doesn't improve real user experience one bit.",
+          "detail": "Pushing a segmentation metric on COCO from 83% to 84% is paper-worthy celebration, but in a real product users don't reward hard-mode performance—the moment you fumble an obvious basic scenario, trust collapses.",
+          "timestamp": 848,
+          "timestampLabel": "14:08"
+        },
+        {
+          "text": "Splitting mobile and model into separate repos and filing issues back and forth is pure self-inflicted pain.",
+          "detail": "Once an OS upgrade breaks the model, multi-repo teams must shuttle issues, code changes, and version bumps between two repos. Sergey says this communication tax is never worth it—put it in one monorepo and let unified CI expose breakage in seconds.",
+          "timestamp": 446,
+          "timestampLabel": "7:26"
+        },
+        {
+          "text": "Burying life-or-death cases inside an average metric is covering for fatal flaws.",
+          "detail": "\"Never hit pedestrians\" and \"measure lane width accurately\" are in entirely different leagues of importance. Mixing critical slices into the validation set and reading one aggregate score means personally hiding the boundary failures that must never happen.",
+          "timestamp": 894,
+          "timestampLabel": "14:54"
+        },
+        {
+          "text": "A feature that costs too much should be blocked by audit—even if it helps a little.",
+          "detail": "The ML Test Score's data tests explicitly require that \"every feature has a benefit\" and \"no feature costs too much.\" A feature with huge maintenance overhead and high technical-debt risk is a losing trade in production, even for a marginal gain.",
+          "timestamp": 114,
+          "timestampLabel": "1:54"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "Google's sweep of 36 production ML teams: \"average below 1 point\"",
+          "detail": "The Google team behind the ML Test Score paper (heavily overlapping with the authors of \"Hidden Technical Debt in Machine Learning Systems\" and \"Rules of Machine Learning\") interviewed 36 internal teams running ML in production and scored each on a 0–5 rubric spanning data, model, infrastructure, and monitoring (0 = research project, 2–4 = some testing but could be more automated, 5+ = excellent automation). The result stunned everyone: every team averaged below 1 point on nearly every dimension.\nLesson: Even top tech companies' real engineering maturity falls far short of textbook perfection. Faced with a massive MLOps best-practices list, teams shouldn't sink into perfectionist anxiety about getting everything right at once—treat it as an incremental roadmap.",
+          "timestamp": 258,
+          "timestampLabel": "4:18"
+        },
+        {
+          "text": "The silent disaster of image resolution changing from 600×800 to 1200×1600",
+          "detail": "Sergey gives a highly representative production failure scenario: you're doing image prediction, your model was trained at 600×800 resolution, and everything looks calm after deployment. Then one day, another team on the production pipeline unilaterally decides to upgrade input images to 1200×1600. Your model instantly collapses and prediction quality plummets—but the system throws no loud outage alert, and you have no idea, because from a modeler's intuition you'd never assume upstream resolution would change out of nowhere.\nLesson: Data pipelines in production are never static. You must set up upstream dependency change notifications, input data invariant checks (like tensor shape validation), or training/serving distribution skew detection, to stop a silent failure before it becomes a business incident.",
+          "timestamp": 761,
+          "timestampLabel": "12:41"
+        },
+        {
+          "text": "The cross-repo tug-of-war after a mobile OS upgrade breaks the model",
+          "detail": "When an ML model ultimately ships inside a mobile app, it involves mobile code, model code, and training code. Sergey sketches the classic multi-repo nightmare: one day the team upgrades the supported mobile OS version, which breaks the model—but the fix belongs in model code, not mobile code. With two separate repos, the mobile team must first file an issue against the model repo; after the model team fixes it and ships a new version, someone must file an issue back at the mobile repo to nag for a version bump. In a single monorepo with shared CI, the breakage surfaces immediately and gets fixed on the spot.\nLesson: Repo-splitting strategy is fundamentally a trade-off between cross-team dependency evolution speed and monorepo test overhead. When upstream and downstream are tightly coupled and easily break each other, a unified repo with zero-latency integration feedback beats rigid cross-repo version relay.",
+          "timestamp": 396,
+          "timestampLabel": "6:36"
+        },
+        {
+          "text": "Microsoft COCO: 83% to 84%, still losing to real users",
+          "detail": "Sergey dissects the lesson academically trained engineers hit most often in industry: in academia, everyone competes on the same public benchmark (like Microsoft COCO), ranked by a single number—area under the PR curve for segmentation. Hitting 83% this year and 84% next year is an undisputed victory. But in a real product, users never feel that extra 1% on hard examples—and they deeply resent the model's dumb mistakes on obvious, basic scenarios.\nLesson: Industry model evaluation can't fixate on a global average score. Escape leaderboard thinking and define \"the basic experience that must never fail\" from the end user's real perception.",
+          "timestamp": 832,
+          "timestampLabel": "13:52"
+        },
+        {
+          "text": "Self-driving: \"never hit pedestrians\" vs. \"single-lane width\"",
+          "detail": "To make the abstract idea of \"important data slices\" concrete, Sergey contrasts two cases in self-driving: for samples a perception system faces, different slices carry vastly different weight—ensuring the vehicle never hits a pedestrian is a red line of survival, while precisely measuring the exact position or width of a lane line on a single-lane road matters far less. If all samples are mixed into one validation set for an aggregate metric, a fatal pedestrian-strike failure could be washed out by high scores across masses of ordinary road conditions.\nLesson: Grade data slices by business consequence severity, and freeze life-critical samples into must-pass \"functionality tests\" that every model release must clear one by one.",
+          "timestamp": 873,
+          "timestampLabel": "14:33"
+        },
+        {
+          "text": "Sanitizing \"user name\" and \"site behavior\" in the same database table",
+          "detail": "A student asks how to handle privacy controls in a data pipeline, and Sergey gives an example close to everyday development: in raw databases, tables, or logs, users' sensitive fields (real names, usernames) are often mixed in the same records as the non-sensitive signals the model actually needs (clicks and behavior on the site). Feed the whole table straight into training and sensitive data silently leaks into the model and intermediate artifacts. The safest engineering move is to drop the username column before anything enters the model, or map it to a random ID that can't be deanonymized.\nLesson: Privacy compliance isn't a patch applied after launch—it's mandatory field pruning and irreversible anonymization enforced at the entrance of the data pipeline.",
+          "timestamp": 316,
+          "timestampLabel": "5:16"
+        },
+        {
+          "text": "How a model sandwiched between teams signs contracts via a Model Spec",
+          "detail": "Asked \"what is a Model Spec and why unit-test it?\", Sergey zooms out to real multi-team collaboration at big companies: the model you maintain usually neither produces raw data nor faces the final UI—it sits in the middle, with upstream teams continuously producing feature data and a downstream team consuming your model's outputs to drive their own models or apps. The Model Spec is the formal contract among the three parties, stating in writing \"what I require of input features\" and \"what outputs I guarantee, in what format and meaning,\" enforced through review and unit tests so the contract can't be quietly violated.\nLesson: In multi-team ML pipelines, the model interface contract (Model Spec) matters as much as code unit tests—it makes implicit verbal assumptions explicit and testable.",
+          "timestamp": 682,
+          "timestampLabel": "11:22"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "The three-step stopgap for constrained resources (reproducibility → monitoring → critical slices)",
+          "detail": "When time and headcount can't cover all 28 tests, hold the line in this exact order: ① ensure training is fully reproducible; ② deploy production monitoring to catch silent failures from data changes; ③ guard model quality on important data slices—fill in the rest as the team matures.",
+          "timestamp": 725,
+          "timestampLabel": "12:05"
+        },
+        {
+          "text": "Mapping the four test categories onto system modules",
+          "detail": "When planning your ML testing system, anchor each category to its subsystem: data tests govern the data itself, infrastructure tests the training system, model tests the prediction system, and data-skew/prediction monitoring the online serving system—leaving no risk surface uncovered.",
+          "timestamp": 88,
+          "timestampLabel": "1:28"
+        },
+        {
+          "text": "The 0–5 production maturity self-assessment scale",
+          "detail": "Give your live ML system a check-up on a uniform scale: 0 means still a research project, 2–4 means basic testing with room for more automation, 5+ means excellent automated testing and monitoring—quantifying progress on every engineering initiative.",
+          "timestamp": 239,
+          "timestampLabel": "3:59"
+        },
+        {
+          "text": "Dual gating with feature schemas and cost/benefit audits",
+          "detail": "Lock feature expectations explicitly with schemas at the data ingestion layer, and audit all features regularly: verify each delivers positive benefit, check for any whose maintenance cost is too high, honor business-level meta-requirements, and write tests for all feature code.",
+          "timestamp": 114,
+          "timestampLabel": "1:54"
+        },
+        {
+          "text": "Least-privilege sanitization for data pipelines",
+          "detail": "Whenever raw logs or tables mix sensitive info (usernames) with non-sensitive business features (user behavior), enforce \"delete if possible, anonymize if necessary\" before the model: drop sensitive columns outright, or map them to non-deanonymizable IDs, cutting privacy leakage off at the source.",
+          "timestamp": 316,
+          "timestampLabel": "5:16"
+        },
+        {
+          "text": "Safety net of canary releases and one-click rollback",
+          "detail": "Before any new model takes full traffic, run it through canarying—letting only a small slice of real production traffic or prediction jobs hit it. If monitoring shows metric regressions or anomalies, the blast radius stays locked to a tiny fraction of users, and you can always safely roll back to the old version.",
+          "timestamp": 182,
+          "timestampLabel": "3:02"
+        },
+        {
+          "text": "The \"freeze critical cases as functionality tests\" rule",
+          "detail": "Don't bury make-or-break scenarios in the regular validation set and read the average. Explicitly pull out the core samples the business absolutely cannot afford to get wrong (important data slices) into a standalone functionality test set—a hard gate every release must fully pass.",
+          "timestamp": 894,
+          "timestampLabel": "14:54"
+        },
+        {
+          "text": "Proactive alerting for upstream dependency changes and data invariants",
+          "detail": "Never assume upstream teams will verbally notify you before changing data. In production monitoring, deploy one or more of three lines of defense: automated dependency change notifications, input data invariant checks (e.g., alerts on image size/tensor shape anomalies), and training/serving distribution skew detection.",
+          "timestamp": 792,
+          "timestampLabel": "13:12"
+        },
+        {
+          "text": "Default to monorepo; prioritize an independent training system when splitting",
+          "detail": "Put as much code as possible (models and callers included) in one repo with unified CI to cut cross-team version friction, using multi-artifact builds to avoid a giant monolithic binary. If repo size or test speed forces a split, pull out the training system first—it's reusable across multiple models.",
+          "timestamp": 580,
+          "timestampLabel": "9:40"
+        },
+        {
+          "text": "Contract-driven Model Specs and numerical overflow defenses",
+          "detail": "When a model sits mid-pipeline across teams, write expected inputs and promised outputs into a reviewed, unit-tested Model Spec contract; and watch numerical stability in monitoring, so tiny input perturbations don't trigger computation overflow or wildly distorted results.",
+          "timestamp": 634,
+          "timestampLabel": "10:34"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "Root causes of ML system complexity and the four-dimension test mapping",
+          "detail": "00:00:00–00:01:54 · Starting from Google's classic technical-debt and ML-rules papers, analyzing why \"code + data → training process → post-deployment exposure to new data\" expands the testing surface, and mapping four test categories onto their subsystems.",
+          "timestamp": 0,
+          "timestampLabel": "0:00"
+        },
+        {
+          "text": "The ML Test Score, part 1: data tests and model tests",
+          "detail": "00:01:54–00:02:46 · Walking through the 7 data tests (schema, cost/benefit, privacy, etc.) and 7 model tests (specs, offline/online correlation, simple baselines, important slices, inclusivity and bias, etc.).",
+          "timestamp": 114,
+          "timestampLabel": "1:54"
+        },
+        {
+          "text": "The ML Test Score, part 2: infrastructure and production monitoring",
+          "detail": "00:02:46–00:03:54 · Walking through the 7 infrastructure tests (reproducibility, canarying, one-click rollback, etc.) and 7 monitoring tests (dependency alerts, data skew, numerical stability, and computational performance, etc.).",
+          "timestamp": 166,
+          "timestampLabel": "2:46"
+        },
+        {
+          "text": "The 0–5 scale and the truth from Google's 36 teams",
+          "detail": "00:03:54–00:05:02 · Explaining what 0, 2–4, and 5+ mean, revealing the survey finding that 36 Google production ML teams averaged below 1 point on every dimension, and framing the checklist as an \"idealized standard.\"",
+          "timestamp": 234,
+          "timestampLabel": "3:54"
+        },
+        {
+          "text": "Q&A (1): Hands-on privacy controls in data pipelines",
+          "detail": "00:05:02–00:05:54 · Using the example of user names and on-site behavior stored in the same table, explaining how to drop sensitive columns or map them to non-deanonymizable IDs.",
+          "timestamp": 302,
+          "timestampLabel": "5:02"
+        },
+        {
+          "text": "Q&A (2): Monorepo vs. multi-repo, and where to split",
+          "detail": "00:05:54–00:09:54 · Weighing single-repo vs. multi-repo through mobile deployment and OS-upgrade war stories—dependency evolution speed and multi-artifact builds—and arguing that if you must split, the training system should go independent first.",
+          "timestamp": 354,
+          "timestampLabel": "5:54"
+        },
+        {
+          "text": "Q&A (3): Numerical stability and the Model Spec contract",
+          "detail": "00:09:54–00:11:55 · Explaining computation-overflow risk from tiny input changes and the essence of the Model Spec as a contract between upstream and downstream teams—while noting the framework isn't fully applicable to deep learning workflows.",
+          "timestamp": 594,
+          "timestampLabel": "9:54"
+        },
+        {
+          "text": "Q&A (4): The top two life-or-death priorities under constrained resources",
+          "detail": "00:11:55–00:13:30 · Establishing first priority \"training reproducibility\" and second priority \"production monitoring,\" with the 600×800 → 1200×1600 upstream change as a warning about silent failure.",
+          "timestamp": 715,
+          "timestampLabel": "11:55"
+        },
+        {
+          "text": "Q&A (5): Important data slices and functionality tests to wrap up",
+          "detail": "00:13:30–00:15:46 · Establishing third priority \"quality on important data slices,\" deriving the \"functionality tests\" methodology from the COCO vs. self-driving contrast, and closing the segment with the three core priorities.",
+          "timestamp": 810,
+          "timestampLabel": "13:30"
+        }
+      ]
+    }
+  ]
+}

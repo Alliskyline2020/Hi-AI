@@ -1,0 +1,390 @@
+{
+  "title": "Error Analysis: The Highest-ROI Technique in AI Engineering",
+  "summary": "This episode, hosted by AI evaluation expert Hamel Husain, features Jacob Carter, founder of Nurture Boss—an AI startup serving the apartment and multifamily housing industry—for a deep dive into his hands-on experience implementing error analysis. Nurture Boss built an OpenAI-powered virtual leasing assistant spanning three channels (phone voice, email, and SMS), handling prospective resident inquiries, tour scheduling, pricing and amenity questions, follow-up conversion, as well as post-move-in rent collection reminders, online review improvement, and maintenance coordination on behalf of on-site apartment teams. Hamel opens by stating that error analysis is the highest-ROI technique in AI product building, yet most practitioners without machine learning or data science backgrounds don't even know it exists.\n\nJacob admits that when the product first launched, it was a complete 'giant black box' for the team—they had no idea whether live interactions were going well or poorly. Trying to learn his way out, he read Hamel's blog and sought mentorship, but felt frustrated by the repeated instruction to 'go look at your own data,' wondering what secret technique lay hidden behind it. Only after actually reading through thousands of voice, email, and SMS conversations did Jacob—with 15 years of engineering and product background—become a true convert: facing real data directly not only skips the tedious traditional discovery process, effectively 'auto-generating a product roadmap' for the team, but also exposes the huge gap between users' real mental expectations of the product and what the designers assumed. Moreover, repeatedly observing how the model responds to the same types of questions lets engineers 'get inside the model's head,' directly informing future tool design, RAG, and prompt engineering.\n\nFor implementation, Jacob didn't just adopt an off-the-shelf monitoring platform; instead, he built a minimal internal data viewer that fully displays, for every SMS exchange, what the human said, what the AI replied, which tool was called, and what parameters the tool returned—with one-click good/bad labeling and space for quick diagnostic notes. He then used an LLM to automatically cluster and count these negative notes, instantly pinpointing the two most frequent fatal failure types—tour booking and rescheduling errors, and failure to trigger the expected 'handoff' to a human. With this list in hand, as product owner he could immediately break down bug tickets and feature tickets for the engineering team, without waiting for elaborate eval infrastructure. For the thorniest issue—'the LLM doesn't understand relative dates and years'—the team imported error samples into Braintrust Playground, built diverse date test cases for targeted iteration, and ultimately raised date parsing success from 33% to 100%.\n\nIn the second half, the two take aim at the 'generic metric worship' currently fashionable in AI evaluation circles. Hamel bluntly dismisses off-the-shelf metrics like conciseness scores and hallucination scores as 'nonsense,' pointing out that evaluation detached from real business pain becomes a self-indulgent 'academic exercise.' Jacob piles on from his own architecture: apartment leasing conversations aren't self-contained sessions with clear start and end points—they are 'Evergreen Threads' spanning the entire lifecycle from touring, leasing, and living through renewal, which means many generic eval tools simply don't work out of the box. Wrapping up, Hamel distills the case into two immediately replicable principles: first, build your own frictionless data viewer, presenting data in the view that makes the most business sense; second, start right away with the simplest four-step error analysis method—look at data, write notes on problems, categorize, count the most frequent.",
+  "guest": "Jacob Carter (Founder, Nurture Boss)",
+  "sections": [
+    {
+      "id": "summary-0",
+      "kind": "summary",
+      "title": "Overview",
+      "paragraphs": [
+        "This episode, hosted by AI evaluation expert Hamel Husain, features Jacob Carter, founder of Nurture Boss—an AI startup serving the apartment and multifamily housing industry—for a deep dive into his hands-on experience implementing error analysis. Nurture Boss built an OpenAI-powered virtual leasing assistant spanning three channels (phone voice, email, and SMS), handling prospective resident inquiries, tour scheduling, pricing and amenity questions, follow-up conversion, as well as post-move-in rent collection reminders, online review improvement, and maintenance coordination on behalf of on-site apartment teams. Hamel opens by stating that error analysis is the highest-ROI technique in AI product building, yet most practitioners without machine learning or data science backgrounds don't even know it exists.",
+        "Jacob admits that when the product first launched, it was a complete 'giant black box' for the team—they had no idea whether live interactions were going well or poorly. Trying to learn his way out, he read Hamel's blog and sought mentorship, but felt frustrated by the repeated instruction to 'go look at your own data,' wondering what secret technique lay hidden behind it. Only after actually reading through thousands of voice, email, and SMS conversations did Jacob—with 15 years of engineering and product background—become a true convert: facing real data directly not only skips the tedious traditional discovery process, effectively 'auto-generating a product roadmap' for the team, but also exposes the huge gap between users' real mental expectations of the product and what the designers assumed. Moreover, repeatedly observing how the model responds to the same types of questions lets engineers 'get inside the model's head,' directly informing future tool design, RAG, and prompt engineering.",
+        "For implementation, Jacob didn't just adopt an off-the-shelf monitoring platform; instead, he built a minimal internal data viewer that fully displays, for every SMS exchange, what the human said, what the AI replied, which tool was called, and what parameters the tool returned—with one-click good/bad labeling and space for quick diagnostic notes. He then used an LLM to automatically cluster and count these negative notes, instantly pinpointing the two most frequent fatal failure types—tour booking and rescheduling errors, and failure to trigger the expected 'handoff' to a human. With this list in hand, as product owner he could immediately break down bug tickets and feature tickets for the engineering team, without waiting for elaborate eval infrastructure. For the thorniest issue—'the LLM doesn't understand relative dates and years'—the team imported error samples into Braintrust Playground, built diverse date test cases for targeted iteration, and ultimately raised date parsing success from 33% to 100%.",
+        "In the second half, the two take aim at the 'generic metric worship' currently fashionable in AI evaluation circles. Hamel bluntly dismisses off-the-shelf metrics like conciseness scores and hallucination scores as 'nonsense,' pointing out that evaluation detached from real business pain becomes a self-indulgent 'academic exercise.' Jacob piles on from his own architecture: apartment leasing conversations aren't self-contained sessions with clear start and end points—they are 'Evergreen Threads' spanning the entire lifecycle from touring, leasing, and living through renewal, which means many generic eval tools simply don't work out of the box. Wrapping up, Hamel distills the case into two immediately replicable principles: first, build your own frictionless data viewer, presenting data in the view that makes the most business sense; second, start right away with the simplest four-step error analysis method—look at data, write notes on problems, categorize, count the most frequent."
+      ]
+    },
+    {
+      "id": "contrarian-1",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "The highest-ROI technique in AI engineering isn't sophisticated fine-tuning or advanced prompt tricks—it's the humblest practice of all: 'error analysis,' patiently reading your own real production data line by line.",
+          "detail": "Consensus: When AI products underperform, teams rush to find advanced prompt secrets, swap in stronger base models, or adopt heavyweight eval frameworks, considering manual review of conversation logs too primitive and unscalable.",
+          "timestamp": 147,
+          "timestampLabel": "2:27"
+        },
+        {
+          "text": "Most software engineers without ML or data science backgrounds don't even know error analysis exists, leaving AI products as giant black boxes after launch.",
+          "detail": "Consensus: As long as you wire the OpenAI API into your existing workflows and get a demo working, a seasoned traditional software engineer can iterate on AI products as smoothly as maintaining ordinary SaaS.",
+          "timestamp": 23,
+          "timestampLabel": "0:23"
+        },
+        {
+          "text": "Systematically reading real live conversations can effectively 'auto-generate your product roadmap,' more efficiently and accurately than user interviews, beta tests, or journey maps.",
+          "detail": "Consensus: Deciding what to build next requires following the standard product discovery playbook—customer surveys, journey maps, and organized betas to derive requirement priorities.",
+          "timestamp": 208,
+          "timestampLabel": "3:28"
+        },
+        {
+          "text": "Users' assumptions about how your AI product works will never match the developer's assumptions—and this inevitable misalignment is precisely the highest-value bug list and redesign guide.",
+          "detail": "Consensus: With clear product positioning and onboarding copy, users will follow the interaction paths the team designed; off-script behavior is just a handful of edge cases.",
+          "timestamp": 242,
+          "timestampLabel": "4:02"
+        },
+        {
+          "text": "The value of repeatedly reading real conversations goes far beyond debugging—it helps you 'get inside the LLM's head,' intuitively guiding later tool calling, RAG, and prompt architecture design.",
+          "detail": "Consensus: Reviewing production logs is a reactive ops troubleshooting activity, done only when customers complain or systems error out, with little connection to forward-looking feature architecture.",
+          "timestamp": 270,
+          "timestampLabel": "4:30"
+        },
+        {
+          "text": "Generic off-the-shelf metrics like 'conciseness score' and 'hallucination score' are essentially nonsense—blindly chasing them traps teams in unproductive academic evaluation exercises.",
+          "detail": "Consensus: The standard starting point for AI evaluation is plugging into a mainstream eval platform, enabling ready-made scorers for conciseness, relevance, and hallucination rate, and monitoring model quality via composite score curves.",
+          "timestamp": 462,
+          "timestampLabel": "7:42"
+        },
+        {
+          "text": "Don't expect generic eval tools to fit your business out of the box—teams often must first build their own minimal data viewer shaped to their data structures and interaction views.",
+          "detail": "Consensus: To save engineering effort and follow best practices, you should buy mature third-party AI observability and evaluation tools, avoiding 'reinventing the wheel' with internal utilities.",
+          "timestamp": 546,
+          "timestampLabel": "9:06"
+        },
+        {
+          "text": "Many real-world AI interactions aren't self-contained sessions at all—they're never-ending 'Evergreen Threads' spanning the customer's entire lifecycle, which breaks standard session-based evaluation assumptions.",
+          "detail": "Consensus: Conversational AI records naturally split into discrete sessions with clear start and end points, ready to be batch-imported into standard eval pipelines for end-to-end scoring.",
+          "timestamp": 570,
+          "timestampLabel": "9:30"
+        },
+        {
+          "text": "LLMs easily fumble seemingly basic date reasoning—'what day is two weeks from now'—but with targeted test-case iteration, you can push success from 33% to 100%.",
+          "detail": "Consensus: Frontier LLMs already handle complex reasoning and expert Q&A; everyday time calculations like 'two weeks out' or 'March 1st' in a leasing conversation should be trivial and need no special safeguards.",
+          "timestamp": 403,
+          "timestampLabel": "6:43"
+        },
+        {
+          "text": "No need to wait for a full automated eval pipeline—manual labeling notes plus LLM clustering and counting is enough to immediately drive real business gains from product and engineering teams.",
+          "detail": "Consensus: Evaluation requires a fully automated regression suite and CI/CD gates first; otherwise manual spot checks are a stopgap that can't generate real engineering momentum.",
+          "timestamp": 329,
+          "timestampLabel": "5:29"
+        }
+      ]
+    },
+    {
+      "id": "quotes-2",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "Error analysis is my favorite technique so far for building AI products, because its impact and ROI are just so high.",
+          "detail": "Hamel frames the episode's core theme in his opening, defining error analysis as the highest-leverage practice in AI engineering. — Hamel Husain",
+          "timestamp": 1,
+          "timestampLabel": "0:01"
+        },
+        {
+          "text": "The really fascinating thing is that many people—arguably most people—simply don't know error analysis exists, especially those who don't come from machine learning or data science backgrounds.",
+          "detail": "Highlights the most widespread and hidden methodology gap when traditional software engineers move into AI engineering. — Hamel Husain",
+          "timestamp": 23,
+          "timestampLabel": "0:23"
+        },
+        {
+          "text": "Honestly, when you kept telling me to go look at the data, I was actually pretty frustrated, thinking, what's the secret here? Only when I actually dug in did I realize how insightful and how important this was.",
+          "detail": "Jacob candidly traces his mental shift from skepticism and resistance to being completely won over by 'looking at data.' — Jacob Carter",
+          "timestamp": 147,
+          "timestampLabel": "2:27"
+        },
+        {
+          "text": "Seeing every day what users are actually asking and where things go unresolved—it practically writes your product roadmap for you.",
+          "detail": "Drawing on 15 years of engineering and product experience, Jacob contrasts traditional discovery with directly reading AI conversation logs. — Jacob Carter",
+          "timestamp": 231,
+          "timestampLabel": "3:51"
+        },
+        {
+          "text": "Users' assumptions about how your product works will never match the assumptions you think they have.",
+          "detail": "Explains why design-by-imagination alone is never enough—expectation gaps in real conversations are the iteration goldmine. — Jacob Carter",
+          "timestamp": 242,
+          "timestampLabel": "4:02"
+        },
+        {
+          "text": "When you see the model's responses to the same class of questions over and over, you can genuinely put yourself in the model's head, which then guides future tool design, RAG, and prompt engineering.",
+          "detail": "Shows how continuously looking at data doesn't just find errors—it builds an engineer's intuition for LLM behavioral boundaries. — Jacob Carter",
+          "timestamp": 270,
+          "timestampLabel": "4:30"
+        },
+        {
+          "text": "We're not talking about generic nonsense like conciseness scores or hallucination scores, but the real pain points Jacob personally dug up—he's making real progress, not running an academic exercise.",
+          "detail": "After hearing date parsing success went from 33% to 100%, Hamel sharply criticizes context-free generic eval metrics. — Hamel Husain",
+          "timestamp": 462,
+          "timestampLabel": "7:42"
+        },
+        {
+          "text": "It sounds so simple it's almost silly, but I can't stress it enough: just going to look at the data and understanding what actually happened in the conversations has a shockingly big impact.",
+          "detail": "Jacob reflects on how actionable improvements started flowing from day one of looking at data. — Jacob Carter",
+          "timestamp": 510,
+          "timestampLabel": "8:30"
+        },
+        {
+          "text": "These conversations don't start and then end—they're 'Evergreen Threads' spanning a person's entire lifecycle of searching, leasing, living, and renewing. You never know when one ends.",
+          "detail": "Jacob uses his apartment leasing data structure to explain why generic eval frameworks fail out of the box. — Jacob Carter",
+          "timestamp": 587,
+          "timestampLabel": "9:47"
+        },
+        {
+          "text": "Building your own data viewer is crucial, because it removes all friction from looking at data, letting you render the data in the way that's most meaningful to you.",
+          "detail": "Hamel summarizes the key engineering lever behind Jacob's ability to keep reviewing thousands of conversations. — Hamel Husain",
+          "timestamp": 641,
+          "timestampLabel": "10:41"
+        },
+        {
+          "text": "The simplest error analysis process is: look at the data, write detailed notes on the problems you find, categorize the notes, and count which errors occur most—that's my recommended starting point.",
+          "detail": "Hamel closes by defining the minimal error analysis workflow anyone can start immediately. — Hamel Husain",
+          "timestamp": 661,
+          "timestampLabel": "11:01"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "Generic metrics like conciseness scores and hallucination scores are all nonsense.",
+          "detail": "Hamel flatly rejects the most common off-the-shelf generic scorers, arguing they're detached from concrete business pain—neither guiding fixes nor measuring whether the product is making real progress on core tasks.",
+          "timestamp": 462,
+          "timestampLabel": "7:42"
+        },
+        {
+          "text": "Most AI engineers without ML backgrounds don't even know error analysis exists.",
+          "detail": "Despite being the highest-ROI technique for building AI products, Hamel says the vast majority of traditional software and product teams moving into AI have never even heard of the method—they've been groping in the dark.",
+          "timestamp": 23,
+          "timestampLabel": "0:23"
+        },
+        {
+          "text": "For many teams, AI evaluation is essentially an academic exercise.",
+          "detail": "Many people building evals obsess over polished scoring systems detached from the business, producing dashboards that don't move the product forward; only relentlessly tracking real error logs and shipping fixes counts as real progress.",
+          "timestamp": 493,
+          "timestampLabel": "8:13"
+        },
+        {
+          "text": "Generic eval tools out of the box almost never survive contact with real systems.",
+          "detail": "Jacob notes every real product's architecture and interaction shape is unique (e.g., evergreen conversation threads spanning multi-year lifecycles); forcing off-the-shelf tools onto data you haven't studied deeply inevitably distorts results.",
+          "timestamp": 546,
+          "timestampLabel": "9:06"
+        },
+        {
+          "text": "Users' assumptions about your product will always contradict what you assumed.",
+          "detail": "Even with 15 years of engineering and product experience, after reading thousands of real conversations Jacob asserts: developer imagination of user behavior never matches reality—only conversation logs puncture that illusion.",
+          "timestamp": 242,
+          "timestampLabel": "4:02"
+        },
+        {
+          "text": "Nobody expected LLMs to be this bad at 'what day is two weeks from now.'",
+          "detail": "Every team hits this and no one anticipates it: LLMs are extremely weak on the current date and past/future concepts—asked to book a tour two weeks out, one rambled about February 29 in a leap year and even checked March 2022 availability.",
+          "timestamp": 403,
+          "timestampLabel": "6:43"
+        },
+        {
+          "text": "Real conversation logs write your roadmap better than traditional discovery research.",
+          "detail": "Traditional software teams painstakingly piece together requirements from customer interviews, betas, and journey maps; in AI products, the real natural-language questions flooding in daily expose capability gaps directly, growing a product roadmap automatically.",
+          "timestamp": 208,
+          "timestampLabel": "3:28"
+        },
+        {
+          "text": "Without reading your own production conversations, running an AI product means operating a black box.",
+          "detail": "Nurture Boss early on ran voice, email, and SMS entirely on OpenAI; the moment the product shipped, the team was completely blind—unable even to tell whether the service worked—until forcing themselves to look at data broke the black box.",
+          "timestamp": 114,
+          "timestampLabel": "1:54"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "From 'giant black box' to skeptically looking at the data",
+          "detail": "After Nurture Boss launched its OpenAI-powered apartment virtual leasing assistant across voice, email, and SMS, the team immediately fell into black-box anxiety—having no idea whether things were going well live. Founder Jacob Carter found Hamel's blog while self-teaching online and reached out for mentorship, only to receive one core piece of advice over and over: 'go look at your own data.' Jacob even felt defeated at the time, wondering what profound secret was hiding underneath. Only after gritting his teeth and reading conversations line by line did he discover that all the key insights lay naked in the real conversations.\nLesson: The most dangerous cognitive bias in AI engineering is assuming some mysterious silver-bullet technique exists; the first step to breaking the black box is, counterintuitively, simple—drop the obsession with 'secrets' and go read your real user data yourself.",
+          "timestamp": 114,
+          "timestampLabel": "1:54"
+        },
+        {
+          "text": "A 15-year veteran has his product roadmap rewritten by thousands of real conversations",
+          "detail": "Jacob has roughly 15 years of software engineering plus years of product experience; he used to plan features through the standard discovery process—user interviews, beta tests, journey maps. But after reading thousands of voice, email, and SMS conversations with prospective and current apartment residents, he found that what users asked the AI every day plainly exposed capability gaps the product couldn't answer, and how differently users understood the product than the team assumed. That trove of first-hand patterns wrote his product roadmap for him, and gradually taught him how the LLM thinks about recurring question types.\nLesson: Conversational AI comes with a naturally dense deposit of user intent; making error analysis a routine product-discovery mechanism yields feature planning, a bug list, and model intuition at extremely low cost, all at once.",
+          "timestamp": 180,
+          "timestampLabel": "3:00"
+        },
+        {
+          "text": "Building a minimal internal data viewer for a full view of the tool-calling chain",
+          "detail": "To review massive conversation volume frequently and frictionlessly, Jacob didn't force-fit a heavyweight platform—he built a bespoke internal data viewer tailored to his business. The interface reconstructs every SMS conversation's full chain in the most intuitive order: what the human said, what the AI replied, which tool the AI called, and exactly what the tool returned. Alongside sit one-click good/bad buttons and a quick note box, letting him record failure causes while skimming.\nLesson: Whether a team can sustain error analysis long-term hinges on reducing the friction of 'looking at data' to zero—a cheap, custom view showing full tool-call inputs and outputs pays off far more than complex generic dashboards.",
+          "timestamp": 296,
+          "timestampLabel": "4:56"
+        },
+        {
+          "text": "Manual notes + one-click LLM clustering uncovers two high-frequency fatal failures",
+          "detail": "After accumulating a batch of 'bad conversation' notes with detailed cause explanations in his custom tool, Jacob added lightweight LLM automation: one click on 'classify and summarize all negative SMS outcomes' and the system automatically clustered and counted each error type's frequency. The leaderboard was unmistakable—at the top sat tour booking errors (plus mergeable rescheduling errors), followed by 'handoff not triggered,' i.e., the AI failed to call in on-site human staff when it should have. With this ranking, Jacob could immediately write prioritized bug tickets and feature tickets for engineering.\nLesson: Don't pit manual data review against automation—humans own the qualitative notes, then an LLM handles clustering and counting; together they form a lightweight, immediately effective error analysis flywheel.",
+          "timestamp": 329,
+          "timestampLabel": "5:29"
+        },
+        {
+          "text": "Absurd date hallucinations: two weeks out becomes a leap year, March 1st time-travels to 2022",
+          "detail": "While combing conversation logs, Jacob hit a ridiculous bug nearly every team encounters yet nobody anticipates: LLMs are terrible at understanding dates, today's date, and past/future relationships. When a renter said 'I'd like to book a tour two weeks from now,' the AI would answer earnestly, 'Sure, two weeks out is February 28—or February 29 in a leap year, or March 1'—anything but the actual date two weeks later. Someone else asked to book March 1st, and the AI went and searched the system for available slots on March 1, 2022.\nLesson: Never preset an LLM's capability baseline based on human common sense; the more 'obvious' the basic logic (like relative time and year calculations), the more likely it is to cause catastrophic experience failures in production.",
+          "timestamp": 403,
+          "timestampLabel": "6:43"
+        },
+        {
+          "text": "Targeted push in Braintrust Playground: date parsing rockets from 33% to 100%",
+          "detail": "Having locked onto 'date confusion' as a specific high-frequency pain point, Jacob's team connected error analysis seamlessly to automated testing: they organized the wild variety of real-world date expressions into a batch of test cases, loaded them into Braintrust's Playground, checked one by one how the model parsed and output these dates, and iterated continuously against this targeted set. After one focused polishing round, the system's date handling success rate climbed from a dismal 33% to 100%.\nLesson: Truly valuable automated evals are never imagined from thin air—they grow precisely out of error analysis as 'targeted regression tests'; solving one pain point delivers instant, visible quality gains.",
+          "timestamp": 435,
+          "timestampLabel": "7:15"
+        },
+        {
+          "text": "Discovering the 'Evergreen Threads' truth: perpetual conversations from house-hunting to renewal",
+          "detail": "When the team tried to borrow off-the-shelf eval tools, deep inspection of their own data revealed a key architectural trait: Nurture Boss's renter conversations are not short sessions with clear start/end points—they're 'Evergreen Threads.' A single communication thread starts with a prospect's inquiry, continues through signing, move-in services, maintenance, rent chasing, and even renewal years later—there's no fixed endpoint where a conversation is 'done.' Only by seeing this clearly did the team understand why generic tools didn't fit, and how to build or adapt tooling accordingly.\nLesson\":\"Any evaluation system must obey the data topology of the business itself; only by sinking into the raw data to see your system's uniqueness can you decide whether to build in-house or heavily modify existing tools.",
+          "timestamp": 570,
+          "timestampLabel": "9:30"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "The minimal four-step error analysis loop",
+          "detail": "When starting AI quality improvement, rigorously execute the simplest four steps: personally review raw data → write specific diagnostic notes on each problem → categorize notes into error patterns → count and rank by frequency, attacking the top high-frequency failures first.",
+          "timestamp": 661,
+          "timestampLabel": "11:01"
+        },
+        {
+          "text": "The zero-friction, build-your-own data viewer rule",
+          "detail": "Don't be deterred by clunky generic dashboards—invest a small amount of time in an internal viewer that fits your business intuition. It must show user input, AI reply, tool-call parameters, and tool return results on one screen, with one-click labeling and a note box.",
+          "timestamp": 296,
+          "timestampLabel": "4:56"
+        },
+        {
+          "text": "The human-judgment + LLM-clustering rule",
+          "detail": "First-hand judgment and note-taking must be done personally by the business owner to build intuition; then use an LLM to batch-classify and aggregate-count all negative notes, combining deep insight with summarization efficiency.",
+          "timestamp": 329,
+          "timestampLabel": "5:29"
+        },
+        {
+          "text": "The conversations-as-roadmap rule",
+          "detail": "Make regular review of production conversations a core product-discovery ritual, focused on 'questions users asked that the AI couldn't answer' and misalignments between user assumptions and product design—convert them directly into high-priority roadmap items.",
+          "timestamp": 208,
+          "timestampLabel": "3:28"
+        },
+        {
+          "text": "The reject-generic-scores, build-targeted-evals rule",
+          "detail": "Firmly skip context-free generic scores like conciseness and hallucination rate; write unit tests or Playground regression sets only for real high-frequency pain points confirmed via error analysis, so every evaluation maps directly to business metric improvement.",
+          "timestamp": 462,
+          "timestampLabel": "7:42"
+        },
+        {
+          "text": "The file-tickets-first, automate-later rule",
+          "detail": "Don't wait for a full automated eval pipeline before fixing the product: once error analysis locks onto a high-frequency problem (like handoffs not triggering), the product owner should immediately file bug and feature tickets to drive engineering fixes, then gradually codify them into regression tests.",
+          "timestamp": 371,
+          "timestampLabel": "6:11"
+        },
+        {
+          "text": "The model-mental-model rule",
+          "detail": "Don't rush to tweak prompts after a single error; keep batch-reading the model's repeated responses to the same class of questions until you can predict how it will behave in similar scenarios, then design tools, RAG, and prompts holistically.",
+          "timestamp": 270,
+          "timestampLabel": "4:30"
+        },
+        {
+          "text": "The date-and-time-boundary defense rule",
+          "detail": "For any AI app involving scheduling, bookings, or time reasoning, never assume the LLM has common-sense time computation; build dedicated test cases for relative time ('two weeks out'), year boundaries, and leap years, and drive pass rates to 100%.",
+          "timestamp": 403,
+          "timestampLabel": "6:43"
+        },
+        {
+          "text": "The session-topology-tailored-eval rule",
+          "detail": "Before selecting or building eval tooling, look at your data first to determine whether your interactions are one-shot short sessions or lifecycle-spanning 'Evergreen Threads,' avoiding wholesale eval distortion from wrong session-splitting assumptions.",
+          "timestamp": 570,
+          "timestampLabel": "9:30"
+        },
+        {
+          "text": "The channel-differentiated-review rule",
+          "detail": "When your AI assistant runs across voice, SMS, and email simultaneously, never lump everything into aggregate metrics; each channel has different interaction rhythms and failure modes, so review conversations per channel and tailor improvement strategies.",
+          "timestamp": 97,
+          "timestampLabel": "1:37"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "Opening: Why error analysis is the highest-ROI technique in AI engineering",
+          "detail": "00:00:01–00:00:53 · Hamel introduces guest Jacob Carter and notes that error analysis pays off enormously yet is overlooked by most teams without ML backgrounds.",
+          "timestamp": 1,
+          "timestampLabel": "0:01"
+        },
+        {
+          "text": "Business context: Nurture Boss's multi-channel apartment virtual leasing assistant",
+          "detail": "00:00:53–00:01:54 · Jacob describes the company's voice, email, and SMS AI assistant for the apartment industry and its full-lifecycle use cases.",
+          "timestamp": 53,
+          "timestampLabel": "0:53"
+        },
+        {
+          "text": "Breaking the black box: from resisting 'look at the data' to being stunned by thousands of conversations",
+          "detail": "00:01:54–00:03:14 · Revisiting the post-launch black-box predicament and Jacob's shift from doubting Hamel's advice to being completely converted by real data.",
+          "timestamp": 114,
+          "timestampLabel": "1:54"
+        },
+        {
+          "text": "Data-driven roadmap: spotting user-assumption misalignment and entering the model's mind",
+          "detail": "00:03:14–00:04:56 · How reading conversations replaces traditional research to auto-generate a roadmap, exposes expectation gaps, and guides tool, RAG, and prompt design.",
+          "timestamp": 194,
+          "timestampLabel": "3:14"
+        },
+        {
+          "text": "Live walkthrough: the custom data viewer plus LLM-assisted error clustering and counting",
+          "detail": "00:04:56–00:06:23 · Demonstrating how the internal tool shows the full tool-calling chain, and how manual notes plus LLM clustering surface high-frequency booking and handoff failures.",
+          "timestamp": 296,
+          "timestampLabel": "4:56"
+        },
+        {
+          "text": "Targeted case study: taking date parsing from 33% to 100% with Braintrust",
+          "detail": "00:06:23–00:07:42 · The LLM's absurd date and year failures, and how purpose-built Playground tests solved them completely.",
+          "timestamp": 383,
+          "timestampLabel": "6:23"
+        },
+        {
+          "text": "Critiquing generic metrics: rejecting conciseness scores and academic-style evaluation",
+          "detail": "00:07:42–00:09:06 · Hamel and Jacob jointly condemn context-free generic scoring, stressing the real value of shipping actionable improvements from day one.",
+          "timestamp": 462,
+          "timestampLabel": "7:42"
+        },
+        {
+          "text": "Architectural deep water: why 'Evergreen Threads' break generic eval tools",
+          "detail": "00:09:06–00:10:24 · Dissecting how apartment leasing conversations span house-hunting to renewal without end, proving tooling must be tailored to your business data's uniqueness.",
+          "timestamp": 546,
+          "timestampLabel": "9:06"
+        },
+        {
+          "text": "Closing takeaways: the four-step error analysis method and the custom viewer",
+          "detail": "00:10:24–00:12:04 · Hamel distills the episode's two core lessons and the simplest starting path: look at data—write notes—categorize—count.",
+          "timestamp": 624,
+          "timestampLabel": "10:24"
+        }
+      ]
+    }
+  ]
+}
