@@ -177,7 +177,7 @@ function Reader({ episode, backQuery }: { episode: Episode; backQuery: string })
             <div className="sec-h">
               <span className="num">{String(sectionIndex + 1).padStart(2, "0")}</span>
               <h2>{copy.transcript}</h2>
-              <span className="en">Full Transcript</span>
+              {lang === "zh" ? <span className="en">Full Transcript</span> : null}
             </div>
             <p className="lead">{hasVideo ? copy.transcriptLeadVideo : copy.transcriptLeadAudio}</p>
             {lang === "en" && chineseSource ? <p className="lead">{copy.chineseOriginalNote}</p> : null}

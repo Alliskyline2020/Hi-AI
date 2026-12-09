@@ -8,6 +8,26 @@ export type EpisodeEn = { title?: string; summary?: string; guest?: string; sect
 
 export const MANUS_SLUG = "2026-11-22-manus-zhangtao-pku-ai-course";
 
+const SHELF_EN: Record<string, string> = {
+  "AI 访谈与研究": "AI Interviews & Research",
+  "科技媒体与长访谈": "Tech Media & Longform",
+  "创投与宏观": "Venture & Macro",
+  "军事与地缘": "Defense & Geopolitics",
+  "单场演讲与公开课": "Standalone Lectures & Talks",
+};
+
+const SECTION_TITLE_EN: Record<string, string> = {
+  summary: "Overview",
+  quotes: "Pull Quotes",
+  contrarian: "Contrarian",
+  hotTakes: "Sharp Takes",
+  stories: "Stories",
+  heuristics: "Playbook",
+  chapters: "Chapters",
+  viewpoints: "Key Viewpoints",
+  takeaways: "Takeaways",
+};
+
 function text(en: string | undefined, zh: string): string {
   const value = en?.trim();
   return value ? value : zh;
@@ -19,24 +39,27 @@ export function localizeNews(item: NewsItem, en: NewsEn | undefined, lang: Lang)
 }
 
 export function localizeShow(show: ShowRecord, en: ShowEn | undefined, lang: Lang): ShowRecord {
-  if (lang !== "en" || !en) return show;
+  if (lang !== "en") return show;
+  const shelf = text(en?.shelf, SHELF_EN[show.shelf] ?? show.shelf);
+  if (!en) return { ...show, shelf };
   return {
     ...show,
     name: text(en.name, show.name),
     host: text(en.host, show.host),
     publisher: text(en.publisher, show.publisher),
-    shelf: text(en.shelf, show.shelf),
+    shelf,
     blurb: text(en.blurb, show.blurb),
   };
 }
 
 export function localizeEpisodeIndex(item: EpisodeIndex, en: IndexEn | undefined, show: ShowEn | undefined, lang: Lang): EpisodeIndex {
   if (lang !== "en") return item;
-  const title = text(en?.englishTitle, item.displayTitle);
+  const fallbackTitle = text(item.englishTitle, item.displayTitle);
+  const title = text(en?.englishTitle, fallbackTitle);
   return {
     ...item,
     displayTitle: title,
-    title: text(en?.englishTitle, item.title),
+    title: text(en?.englishTitle, text(item.englishTitle, item.title)),
     summary: text(en?.summary, item.summary),
     guest: text(en?.guest, item.guest),
     showName: text(show?.name, text(en?.show, item.showName || item.show)),
@@ -45,14 +68,27 @@ export function localizeEpisodeIndex(item: EpisodeIndex, en: IndexEn | undefined
 }
 
 export function localizeEpisode(episode: Episode, en: EpisodeEn | null | undefined, lang: Lang): Episode {
-  if (lang !== "en" || !en) return episode;
+  if (lang !== "en") return episode;
+  const fallbackTitle = text(episode.englishTitle, episode.displayTitle);
+  const baseSections = episode.sections.map((section) => ({
+    ...section,
+    title: SECTION_TITLE_EN[section.kind] ?? section.title,
+  }));
+  if (!en) {
+    return {
+      ...episode,
+      displayTitle: fallbackTitle,
+      title: text(episode.englishTitle, episode.title),
+      sections: baseSections,
+    };
+  }
   return {
     ...episode,
-    displayTitle: text(en.title, episode.displayTitle),
-    title: text(en.title, episode.title),
+    displayTitle: text(en.title, fallbackTitle),
+    title: text(en.title, text(episode.englishTitle, episode.title)),
     summary: text(en.summary, episode.summary),
     guest: text(en.guest, episode.guest),
-    sections: mergeSections(episode.sections, en.sections),
+    sections: mergeSections(baseSections, en.sections),
   };
 }
 
