@@ -1,0 +1,528 @@
+{
+  "title": "113. A Conversation with Yang Zhilin One Year Later: K2, Agentic LLMs, Brains in a Vat, and 'Standing at the Beginning of Infinity'",
+  "summary": "Eighteen months after their last conversation—and following the open-source release of Kimi K2 in July 2025—Zhang Xiaojun sits down again with Yang Zhilin, founder and CEO of Moonshot AI. The entire conversation is framed by physicist David Deutsch's line from The Beginning of Infinity: 'Problems are inevitable, but problems are soluble.' It reshapes the imagination of AI's endgame: AGI is not a moonshot—a final step that gets crossed once—but an endless 'mountain of infinity.' Every generational leap solves old problems while unfolding entirely new frontiers of the unknown—and we may soon enter a phase where AI itself helps humans climb the mountain.\n\nOn technical paradigms and the internals of Kimi K2, Yang Zhilin distills the key leaps of the past year into two parallel paths of Test-time Scaling: first, 'brain-in-a-vat' style long-chain reasoning represented by o1, which converts pass@k into pass@1 through repeated conjecture-and-verification; second, the Agentic LLM, which breaks out of the closed fishbowl to interact with the outside world through multi-turn tool use. Facing the pretraining 'data wall,' K2 didn't just grind on Compute Efficiency (training speed); it went all-in on Token Efficiency—the rate at which data is absorbed. It boldly abandoned Adam, the optimizer that has dominated deep learning for a decade, becoming the first to deploy the matrix-orthogonalized MuonClip optimizer at trillion-parameter scale (yielding roughly 2x data efficiency and solving the max logit explosion that couldn't be reproduced at small scale), while stacking a sparser MoE architecture with high-quality corpus rephrasing.\n\nOn the Agent ecosystem and business evolution, Yang Zhilin argues the industry has entered a period of 'Benchmark失效'—benchmark breakdown: RL is no universal generalization elixir; it remains bound by a 'you reap what you sow' distribution constraint, and grinding single leaderboard points only causes capability collapse on out-of-distribution scenarios. You must proactively use L4 (Innovation—using AI to train and align AI, combined with world models) to feed back and solve L3's (Agent) generalization problem. He contrasts third-party scaffolding 'reverse engineering' with a model company's first-party Agents 'forward joint training,' reasserting that 'the model is the product' still holds in the Agent era. He candidly explains that open-sourcing K2 is both a community-acceleration conviction and a pragmatic strategic play—its core dividends lie in inference-side distribution and enabling downstream vertical Agent fine-tuning.\n\nIn the latter half, Yang extends algorithmic thinking to organizations and life: research, model training, and CEO management are fundamentally the same discipline—balancing 'using RL (goal incentives) to unleash initiative' with 'using a little SFT (PTX loss priors) to prevent drift,' while vigilantly preventing the team from Reward Hacking on metrics. Facing the past year's public controversies and competitive turbulence, he invokes the shift from Newtonian mechanics to relativity, stressing that 'any intermediate state will be criticized.' The founder's only path is to 'be a friend of time and stay unmoved by external fortunes,' while handing the lever of creation to AI—the amplifier of human civilization—while safeguarding the irreplaceably human: experience and love.",
+  "guest": "Yang Zhilin (Founder & CEO, Moonshot AI)",
+  "sections": [
+    {
+      "id": "summary-0",
+      "kind": "summary",
+      "title": "Overview",
+      "paragraphs": [
+        "Eighteen months after their last conversation—and following the open-source release of Kimi K2 in July 2025—Zhang Xiaojun sits down again with Yang Zhilin, founder and CEO of Moonshot AI. The entire conversation is framed by physicist David Deutsch's line from The Beginning of Infinity: 'Problems are inevitable, but problems are soluble.' It reshapes the imagination of AI's endgame: AGI is not a moonshot—a final step that gets crossed once—but an endless 'mountain of infinity.' Every generational leap solves old problems while unfolding entirely new frontiers of the unknown—and we may soon enter a phase where AI itself helps humans climb the mountain.",
+        "On technical paradigms and the internals of Kimi K2, Yang Zhilin distills the key leaps of the past year into two parallel paths of Test-time Scaling: first, 'brain-in-a-vat' style long-chain reasoning represented by o1, which converts pass@k into pass@1 through repeated conjecture-and-verification; second, the Agentic LLM, which breaks out of the closed fishbowl to interact with the outside world through multi-turn tool use. Facing the pretraining 'data wall,' K2 didn't just grind on Compute Efficiency (training speed); it went all-in on Token Efficiency—the rate at which data is absorbed. It boldly abandoned Adam, the optimizer that has dominated deep learning for a decade, becoming the first to deploy the matrix-orthogonalized MuonClip optimizer at trillion-parameter scale (yielding roughly 2x data efficiency and solving the max logit explosion that couldn't be reproduced at small scale), while stacking a sparser MoE architecture with high-quality corpus rephrasing.",
+        "On the Agent ecosystem and business evolution, Yang Zhilin argues the industry has entered a period of 'Benchmark失效'—benchmark breakdown: RL is no universal generalization elixir; it remains bound by a 'you reap what you sow' distribution constraint, and grinding single leaderboard points only causes capability collapse on out-of-distribution scenarios. You must proactively use L4 (Innovation—using AI to train and align AI, combined with world models) to feed back and solve L3's (Agent) generalization problem. He contrasts third-party scaffolding 'reverse engineering' with a model company's first-party Agents 'forward joint training,' reasserting that 'the model is the product' still holds in the Agent era. He candidly explains that open-sourcing K2 is both a community-acceleration conviction and a pragmatic strategic play—its core dividends lie in inference-side distribution and enabling downstream vertical Agent fine-tuning.",
+        "In the latter half, Yang extends algorithmic thinking to organizations and life: research, model training, and CEO management are fundamentally the same discipline—balancing 'using RL (goal incentives) to unleash initiative' with 'using a little SFT (PTX loss priors) to prevent drift,' while vigilantly preventing the team from Reward Hacking on metrics. Facing the past year's public controversies and competitive turbulence, he invokes the shift from Newtonian mechanics to relativity, stressing that 'any intermediate state will be criticized.' The founder's only path is to 'be a friend of time and stay unmoved by external fortunes,' while handing the lever of creation to AI—the amplifier of human civilization—while safeguarding the irreplaceably human: experience and love."
+      ]
+    },
+    {
+      "id": "contrarian-1",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "AGI is not a moonshot-style final step, but an endless 'mountain of infinity'—even OpenAI's L5 isn't the summit.",
+          "detail": "Consensus: The industry tends to treat AGI as a clearly declarable milestone (like the moment you stand on the moon), assuming that once you cross the threshold, the job is done. Yang counters that AGI is more like an ever-evolving direction than a step; as the knowledge frontier expands, solving old problems inevitably creates new ones, and society's absorption of the technology itself takes decades or even a century.",
+          "timestamp": 494,
+          "timestampLabel": "8:14"
+        },
+        {
+          "text": "L1 through L5 aren't strictly linear dependencies—in fact, L4 (Innovation) may be needed to solve L3 (Agent) generalization.",
+          "detail": "Consensus: Most people extrapolate linearly along OpenAI's L1–L5 ladder, assuming you must fully master L2 reasoning before building L3 Agents, and finish L3 before entering L4 innovation. Yang points out that doing multi-turn tool interaction first and adding long reasoning later is equally valid (Claude has bet on exactly this). More critically, today's human-designed tasks and evaluations are capping Agent generalization, so L4's 'AI training and aligning AI' must be introduced early to break L3's bottleneck.",
+          "timestamp": 1120,
+          "timestampLabel": "18:40"
+        },
+        {
+          "text": "After hitting the data wall, grinding on training speed (Compute Efficiency) cannot raise the ceiling of intelligence—what determines the ceiling is Token Efficiency.",
+          "detail": "Consensus: Infrastructure teams at LLM companies usually treat maximizing cluster utilization, shortening pretraining cycles, and boosting compute throughput as their top core metric. Yang exposes the flaw: under the constraint that high-quality text data is nearly a constant, training faster merely means finishing earlier—it doesn't make the model smarter. The real breakthrough is making one dataset count as several, so the same tokens grow more intelligence.",
+          "timestamp": 1652,
+          "timestampLabel": "27:32"
+        },
+        {
+          "text": "Boldly abandoning Adam—the optimizer that ruled deep learning for a decade—in favor of the matrix-orthogonalized Muon optimizer, which converts the same data into roughly 2x learning efficiency.",
+          "detail": "Consensus: Adam/AdamW is considered the immovable industrial default for LLM pretraining, and swapping the underlying optimizer at massive parameter scale is seen as extremely risky with uncertain payoff. Yang's team was the first to publicly scale Muon to a trillion-parameter model with K2; by accounting for dependencies between matrix parameters rather than updating elements independently, 30T high-quality tokens produce learning outcomes equivalent to 60T.",
+          "timestamp": 1699,
+          "timestampLabel": "28:19"
+        },
+        {
+          "text": "The essence of an Agent is not 'simulating human behavior' but constructing a Universal Constructor—resembling humans is merely a coincidental byproduct.",
+          "detail": "Consensus: Many people understand Agents as recording, mimicking, and replicating how humans operate computers and complete daily tasks. Yang borrows the analogy that 'airplanes were designed as transportation, not to fly like birds,' stressing that the goal of multi-turn tool use is achieving general-purpose intelligence; resembling human workflows is just a coincidental outcome on the path to generality.",
+          "timestamp": 2626,
+          "timestampLabel": "43:46"
+        },
+        {
+          "text": "Third-party Agent applications are essentially doing 'reverse engineering,' while model companies' first-party Agents do 'forward joint training'—with a much higher ceiling.",
+          "detail": "Consensus: The prevailing view is that foundation models only need to offer general APIs, and app startups can capture spillover model capability through clever scaffolding, system prompts, and context engineering to build lasting product moats. Yang argues that third parties are essentially guessing and fitting the training distribution of closed models, whereas model providers can train models end-to-end inside purpose-built tools and environments, fusing model and tool vertically into one.",
+          "timestamp": 956,
+          "timestampLabel": "15:56"
+        },
+        {
+          "text": "Reinforcement learning (RL) is not a universal generalization elixir; it remains constrained by the training distribution—fundamentally still 'you reap what you sow.'",
+          "detail": "Consensus: Compared with SFT's tendency to rote-memorize, the industry often assumes RL's on-policy sampling and negative gradients naturally unlock powerful cross-domain generalization. Yang admits from experiments that even in strongly verifiable domains like math and code, RL's generalization is quite limited—scoring 99 on one type of math competition problem might lift other math problems by only 5 points; without training on a given task, cross-distribution leaps remain hard.",
+          "timestamp": 2806,
+          "timestampLabel": "46:46"
+        },
+        {
+          "text": "The industry has entered a 'benchmark breakdown period'—grinding single leaderboards actually collapses Agent capability in real-world scenarios.",
+          "detail": "Consensus: Public authoritative benchmarks like SWE-bench are treated as the gold standard for Agent capability, and topping them supposedly means product leadership. Yang warns that existing Agent evaluation sets are few and one-sided; forcing RL on a single metric easily overfits, producing high leaderboard scores but major performance drops once you hit unseen OOD real-world scenarios and long-tail tools.",
+          "timestamp": 2737,
+          "timestampLabel": "45:37"
+        },
+        {
+          "text": "AI products have failed to build a 'data flywheel'—the root cause is that compute scaling (especially RL) improves so fast, and LLMs are extremely noise-sensitive.",
+          "detail": "Consensus: Internet product logic holds that accumulating massive users through free offerings or paid acquisition generates real interaction feedback that automatically spins a data flywheel, feeding back and outpacing competitors. Yang notes that, unlike recommendation systems, LLMs are extremely sensitive to noise in real-world data; compared to cleaning high-noise user feedback, directly pouring compute into pretraining and on-policy RL offers far greater certainty and returns.",
+          "timestamp": 3950,
+          "timestampLabel": "1:05:50"
+        },
+        {
+          "text": "Even if user data can't directly train models, consumer products remain irreplaceably valuable: anchoring the demand distribution and abstracting Evaluations.",
+          "detail": "Consensus: If you accept that 'user data can't improve model intelligence,' a model company should abandon consumer products entirely and focus solely on training models. Yang responds that without users at some scale, the research team has no idea where the real demand distribution lies, which experiences are good or bad, and thus cannot abstract the right evaluation sets (Evals). Meanwhile, professional Agent users are themselves crossing the commercialization threshold.",
+          "timestamp": 4067,
+          "timestampLabel": "1:07:47"
+        },
+        {
+          "text": "Open-source LLMs cannot rely on community 'co-building' to improve the Base Model—open source's real dividends are inference-side distribution and empowering downstream vertical Agents.",
+          "detail": "Consensus: Many analogize open-source LLMs to Linux-style traditional open-source software, expecting developers worldwide to contribute code and data so the base model keeps getting stronger. Yang holds to last year's underlying judgment: limited by centralized compute and verification, base model iteration can only be done by the original lab. But open source lets the community help with inference deployment for free, and lets vertical startups fine-tune specialized Agents on K2 with proprietary tools.",
+          "timestamp": 3259,
+          "timestampLabel": "54:19"
+        },
+        {
+          "text": "When general models add multimodality, the top challenge isn't how impressive multimodality is—it's 'don't damage text IQ,' and you must 'share one brain.'",
+          "detail": "Consensus: Adding image, audio, and video data to language models seems like it should naturally complete the senses and raise overall model intelligence. Yang pours cold water: multimodal data currently struggles to improve text intelligence itself. In a MoE architecture, without controls, multimodal inputs can easily spin up 20 separate experts, training a 'dumb multimodal' brain isolated from the text intelligence.",
+          "timestamp": 3736,
+          "timestampLabel": "1:02:16"
+        },
+        {
+          "text": "In the Agent era, 'the model is the product' isn't outdated—it's more absolute than ever: the moment the model finishes training, the product is essentially done.",
+          "detail": "Consensus: In the application and Agent era, foundation models are converging, so the decisive factor is front-end interaction design, workflow orchestration, and growth operations. Yang counters that when training an Agent model, you must already build the full toolset, environment, and context engineering—interaction is just the final icing on the cake. Moreover, every major shift in interaction paradigms (Copilot → Cursor → Claude Code) has fundamentally been forced by leaps in model capability.",
+          "timestamp": 3532,
+          "timestampLabel": "58:52"
+        },
+        {
+          "text": "When training massive models, what you pursue is not the exciting 'Aha Moment' but extreme 'predictability.'",
+          "detail": "Consensus: The public and media love the dramatic narrative of models suddenly 'emerging' with astonishing capabilities at some training inflection point. Yang admits that trillion-parameter training runs are long and compute costs are enormous, so what the team values most is predicting all results accurately via small-scale experiments and eliminating surprises—the one thing they failed to predict, the max logit explosion, became the most painful pitfall.",
+          "timestamp": 4914,
+          "timestampLabel": "1:21:54"
+        },
+        {
+          "text": "Don't feed Agents extremely hard problems from the start—medium-difficulty tasks with sampling strategies forming implicit curriculum learning is far more efficient.",
+          "detail": "Consensus: The industry often believes you must design extremely difficult, hardcore challenges to force out fundamentally new capabilities. Yang explains that having a model directly prove an unsolved math problem yields extremely low sample efficiency and wastes compute; you must climb like a mountain, starting from medium-difficulty tasks matched to current capability and rising step by step.",
+          "timestamp": 2936,
+          "timestampLabel": "48:56"
+        },
+        {
+          "text": "A CEO managing a research organization can't rely purely on process guidance (SFT) or purely delegate to metrics (RL)—the core is balancing RL, PTX priors, and preventing Reward Hacking.",
+          "detail": "Consensus: Traditional management often forces a choice between micromanaging every detail of process and fully delegating while only checking OKRs/KPIs. Yang maps algorithm logic onto organizational management: too much SFT kills employee initiative and creativity; pure RL-style incentives easily invite metric-gaming Reward Hacking. You need a small amount of SFT (PTX loss) to hold the floor, plus multi-dimensional observability metrics to prevent single-point overfitting.",
+          "timestamp": 5193,
+          "timestampLabel": "1:26:33"
+        }
+      ]
+    },
+    {
+      "id": "quotes-2",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "Two sentences should be carved in stone: first, problems are inevitable; second, problems are soluble.",
+          "detail": "Quoting David Deutsch's The Beginning of Infinity, capturing the underlying fate of post-Enlightenment dynamic knowledge creation and AI R&D. — Yang Zhilin",
+          "timestamp": 304,
+          "timestampLabel": "5:04"
+        },
+        {
+          "text": "Perhaps this snow mountain has no end—and I hope it never does, because that's what The Beginning of Infinity means.",
+          "detail": "Reflecting on last year's metaphor of 'marching toward an endless, unknown snow mountain' and the mindset of climbing AI's infinite peak. — Yang Zhilin",
+          "timestamp": 416,
+          "timestampLabel": "6:56"
+        },
+        {
+          "text": "Although we named the company after landing on the moon, AGI differs fundamentally from a moon landing: the moon landing lets you declare arrival the moment you stand on it, while AGI is a direction.",
+          "detail": "Distinguishing AGI from one-shot milestone engineering, emphasizing the long cycle of technology and societal absorption. — Yang Zhilin",
+          "timestamp": 516,
+          "timestampLabel": "8:36"
+        },
+        {
+          "text": "Pure-reasoning models are essentially still a 'brain in a vat'—Agents with multi-turn tool interaction finally break the fishbowl and begin interacting with the real world.",
+          "detail": "Contrasting the core divide between o1-style Long CoT reasoning and Agentic LLMs as the two Test-time Scaling paradigms. — Yang Zhilin",
+          "timestamp": 736,
+          "timestampLabel": "12:16"
+        },
+        {
+          "text": "Training faster by itself cannot raise the ceiling of intelligence, because your tokens are still only so many; the real breakthrough is improving Token Efficiency—absorbing the same data and growing more brain.",
+          "detail": "Explaining why Kimi K2 abandoned grinding compute throughput in favor of the Muon optimizer and sparse MoE to break the data wall. — Yang Zhilin",
+          "timestamp": 1652,
+          "timestampLabel": "27:32"
+        },
+        {
+          "text": "Airplanes were designed as transportation, not to fly like birds; the goal of building Agents is general intelligence—looking human is just a coincidental result.",
+          "detail": "Rebutting the narrow view of Agents as simulating human behavior, redefining them as a Universal Constructor. — Yang Zhilin",
+          "timestamp": 2658,
+          "timestampLabel": "44:18"
+        },
+        {
+          "text": "The biggest risk to Agent generalization today is falling into benchmark overfitting—then collapsing across every OOD real-world scenario you haven't seen.",
+          "detail": "Warning the industry about blind leaderboard-chasing while neglecting long-tail tools and generalization to unknown environments. — Yang Zhilin",
+          "timestamp": 2700,
+          "timestampLabel": "45:00"
+        },
+        {
+          "text": "When you've built the tools, the environment, and the context engineering, and finished training the model inside them, your product is already done—interaction is just the final flourish.",
+          "detail": "Reasserting that the creed of 'the model is the product' hasn't expired in the Agent era—it's coupled even more deeply. — Yang Zhilin",
+          "timestamp": 3532,
+          "timestampLabel": "58:52"
+        },
+        {
+          "text": "Don't let 20 experts in the MoE spin up a separate multimodal brain—that trains a 'dumb multimodal.' We want a 'smart multimodal' that shares one brain with text.",
+          "detail": "On how to preserve and reuse text reasoning intelligence when integrating multimodal capabilities into general models. — Yang Zhilin",
+          "timestamp": 4533,
+          "timestampLabel": "1:15:33"
+        },
+        {
+          "text": "Your interactions cannot exceed model capability—you must design interaction within the model's capability boundary; every generation of interaction revolution has been forced by leaps in model capability.",
+          "detail": "Using the evolution from Copilot to Cursor to Claude Code to explain the causal link between product interaction and underlying intelligence. — Yang Zhilin",
+          "timestamp": 4019,
+          "timestampLabel": "1:06:59"
+        },
+        {
+          "text": "Experience cannot directly give you new knowledge—humans lived on Earth for countless years, and real knowledge only emerged when someone first conjectured 'the Earth is round' and set out to verify it.",
+          "detail": "Critiquing naive empiricism and explaining the scientific method of watching internal metrics, forming conjectures, and designing experiments. — Yang Zhilin",
+          "timestamp": 5134,
+          "timestampLabel": "1:25:34"
+        },
+        {
+          "text": "The risk of managing a team with SFT is losing creativity; the risk of managing with RL is goals getting Reward Hacked. The CEO's job is balancing both, plus a PTX prior.",
+          "detail": "Mapping LLM post-training algorithms directly onto organizational management and the CEO role. — Yang Zhilin",
+          "timestamp": 5326,
+          "timestampLabel": "1:28:46"
+        },
+        {
+          "text": "Any intermediate state will become the target of criticism—even Newtonian mechanics had the limits of its era before relativity. What matters most for a company is accumulating durable talent and technology while keeping the ability to adjust dynamically.",
+          "detail": "Responding to startup detours and external criticism, citing an insight from chatting with Kimi himself. — Yang Zhilin",
+          "timestamp": 5735,
+          "timestampLabel": "1:35:35"
+        },
+        {
+          "text": "AI is the amplifier of human civilization—a kind of Meta Science. Abandoning it out of fear of risk is like giving up humanity's ceiling because you choked once.",
+          "detail": "On AI's civilizational risk: insisting on continuing to explore the ceiling while doing safety alignment and managing the social transition. — Yang Zhilin",
+          "timestamp": 5517,
+          "timestampLabel": "1:31:57"
+        },
+        {
+          "text": "Life has three meanings: creation, experience, and love. In the future, much of creation may be taken over by AI, but experience and love remain human-centered.",
+          "detail": "Imagining the final resting place of uniquely human value once AI takes over productivity. — Yang Zhilin",
+          "timestamp": 5613,
+          "timestampLabel": "1:33:33"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "However strong pure-reasoning models get, they're still a 'brain in a vat'—only multi-turn tool use makes a true agent.",
+          "detail": "Even o1-style long reasoning, however refined its serial conjecture-and-verification, remains sealed in an isolated fishbowl. Only by connecting to the internet and code execution environments through multi-turn tool calls, and dynamically deciding based on external state feedback, does AI truly enter the real digital world.",
+          "timestamp": 736,
+          "timestampLabel": "12:16"
+        },
+        {
+          "text": "Third-party Agent applications are essentially 'reverse engineering' closed models—their ceiling is inherently lower than first-party.",
+          "detail": "External scaffolding like Manus must guess the closed model's training distribution and prompt preferences through trial and error, while model companies can design tools and environments forward and train end-to-end jointly—clearly a higher vertical-integration ceiling.",
+          "timestamp": 956,
+          "timestampLabel": "15:56"
+        },
+        {
+          "text": "Multimodal data fundamentally cannot raise text IQ—at best, integration avoids damaging the brain.",
+          "detail": "High-quality text remains the core fuel of the intelligence ceiling. Blindly stuffing in multimodal data not only fails to improve logical reasoning but can easily split parameter paths inside MoE, training a 'dumb multimodal' divorced from text intelligence.",
+          "timestamp": 1603,
+          "timestampLabel": "26:43"
+        },
+        {
+          "text": "Foundation model open source has never depended on community co-building—nobody outside the original lab can train the Base Model better.",
+          "detail": "LLM R&D depends heavily on centralized compute and verification; external contributions cannot flow back to upgrade the trunk model. Open source's real value is free community help with inference distribution, plus enabling downstream startups to do vertical fine-tuning on proprietary tools.",
+          "timestamp": 3259,
+          "timestampLabel": "54:19"
+        },
+        {
+          "text": "Chinese LLM companies rushing to open source is neither pure conviction nor pure charity—it's a pragmatic game played from a trailing position.",
+          "detail": "Yang admits Moonshot AI chose to open-source K2 because 'we haven't achieved absolute leadership.' Sharing know-how through open source to build a cooperative ecosystem is an effective game-theoretic strategy for challengers to accelerate the chase toward SOTA.",
+          "timestamp": 3259,
+          "timestampLabel": "54:19"
+        },
+        {
+          "text": "The endgame of global foundation models is highly convergent: from hundreds down to dozens, ultimately only a handful remain.",
+          "detail": "Talent concentration, compute thresholds, and steep technology curves make the Matthew effect irreversible. Market convergence to single-digit leading players has become the clearest trend of the past two years.",
+          "timestamp": 3404,
+          "timestampLabel": "56:44"
+        },
+        {
+          "text": "Once general Agents generalize to long-tail tools, most vertical Agents won't need to exist at all.",
+          "detail": "If general models can plug-and-play unseen custom databases and business APIs, vertical problems get solved directly with attached tools—only scenarios holding exclusive offline access or extremely deep proprietary Evals retain a window.",
+          "timestamp": 2554,
+          "timestampLabel": "42:34"
+        },
+        {
+          "text": "Pure Linear Attention's long context directly damages model IQ.",
+          "detail": "Many long-context architectures carry inherent inductive-bias defects: while cutting compute over ultra-long windows, they lose IQ on short context or hard reasoning tasks. True million-token context must be solved with architectural balance while preserving high intelligence.",
+          "timestamp": 4628,
+          "timestampLabel": "1:17:08"
+        },
+        {
+          "text": "In a period of rapid technical leaps, internet-style paid user acquisition can never win the AI war.",
+          "detail": "Intelligence leaps are the biggest core variable right now. Paid acquisition can at most play a supporting role, with the mix dynamically adjusted to PMF and commercial maturity. Betting on burning money to overcome technology gaps is a losing strategy.",
+          "timestamp": 5830,
+          "timestampLabel": "1:37:10"
+        },
+        {
+          "text": "'Being China's OpenAI or China's Anthropic' is a false premise in itself.",
+          "detail": "The US and Chinese market environments and business ecosystems differ fundamentally. LLM competition must view technology evolution and open-source collaboration from a global perspective from day one—copying American对标 labels is meaningless.",
+          "timestamp": 4178,
+          "timestampLabel": "1:09:38"
+        },
+        {
+          "text": "As long as you keep climbing, your probability of success keeps rising—because people along the way will drop out on their own.",
+          "detail": "Asked sharply whether Kimi's probability of success was rising or falling, Yang gave a minimalist survival rule: this marathon's elimination mechanism means persistent climbing itself keeps filtering out those who quit. Focusing on the next step is more useful than fearing the fall.",
+          "timestamp": 5677,
+          "timestampLabel": "1:34:37"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "A trillion-parameter model hits a 'ghost' bug: MuonClip conquers the Max Logit explosion",
+          "detail": "Moonshot AI was the first to push Keller Jordan's Muon optimizer into large-scale pretraining, having validated roughly 2x data efficiency via smaller experiments like Moonlight. But after actually hitting the training button on trillion-parameter Kimi K2, the model suddenly suffered severe max logit explosions—an internal-metric anomaly threatening the model's ceiling. The trickiest part: the bug couldn't be reproduced at small scale. The team was forced to pause and debug, ultimately designing a new clipping mechanism (MuonClip) that suppressed the explosion at massive scale on the fly.\nLesson: Don't trust small-scale extrapolation for paradigm-level infrastructure innovation. Reserve diagnostic capacity and攻关 time for 'unknown bugs that only appear at massive scale,' and never split research from training teams.",
+          "timestamp": 1808,
+          "timestampLabel": "30:08"
+        },
+        {
+          "text": "Making 30T tokens perform like 60T: optimizer and sparsity jointly break the data wall",
+          "detail": "Facing the industry bottleneck of stalled growth in high-quality pretraining corpora—total supply approaching a constant—the K2 team didn't get sucked into infrastructure wars that merely compress training time. Instead, they played a combination punch around Token Efficiency: replacing Adam, unchanged for a decade, with Muon, which accounts for matrix-parameter dependencies, achieving nearly 2x learning efficiency under compute-optimal conditions; simultaneously scaling total parameters with a sparser MoE and applying multi-strategy rephrasing to tens-to-hundreds of billions of the highest-quality tokens to inject new information entropy and avoid overfitting from repetitive training.\nLesson: When a core production factor hits its ceiling, marginal optimization of execution speed is less valuable than restructuring how that factor is absorbed and converted.",
+          "timestamp": 1729,
+          "timestampLabel": "28:49"
+        },
+        {
+          "text": "K1.5's chase of o1 takes a front-line turn: cutting process rewards actually trained better",
+          "detail": "After OpenAI's o1 ignited the long-reasoning paradigm, Moonshot AI quickly followed with K1.5 to validate the RL route. Early on, the industry widely assumed you needed to carefully design complex Process Rewards or Value Functions to teach a model reflection. In real training, the team unexpectedly found these complex components were not only unnecessary but even harmful; directly using simple end-to-end outcome rewards pushed the model's reasoning to a very high level—and the effort seeded their whole RL infrastructure and algorithmic know-how.\nLesson: In frontier exploration, don't blindly copy theoretically complex assumptions. Using first-hand experiments to cut away redundant 'scaffolding' often gets closer to the truth that the simplest way is the great way.",
+          "timestamp": 1567,
+          "timestampLabel": "26:07"
+        },
+        {
+          "text": "K2 hasn't 'summited,' yet it's already sent up the mountain to do the team's data processing and analysis",
+          "detail": "While discussing 'the infinite mountain will eventually be climbed with AI's help,' Yang revealed an internal detail: Moonshot AI has already started using freshly trained Kimi K2 for large amounts of data processing, model analysis, and even some training-assist work. These tasks once depended heavily on hand-written scripts from engineers, leaving non-engineering researchers stuck. Now, with agentic capabilities, one person can have the model work continuously for hours on complex code and analysis—a multiplier for the team's climb.\nLesson: The best litmus test for whether an Agent has crossed the practicality threshold is whether the original lab itself is willing to plug it into its core R&D production line.",
+          "timestamp": 416,
+          "timestampLabel": "6:56"
+        },
+        {
+          "text": "From Copilot to Claude Code: even non-programmers now work with code tools",
+          "detail": "Reviewing the evolution of coding products over two years, Yang maps a clear interaction migration chain: early Copilot could only autocomplete line by line, Cursor advanced to multi-line editing, and the latest Claude Code lets users let go and have the model execute multiple steps autonomously—no more clicking Accept one by one. Even more telling, growing numbers of lawyers, product managers, and designers—non-programmers—are using Claude Code for daily work, because code is essentially the universal automation language of the digital world.\nLesson: Interaction forms are never dreamed up in a vacuum. Every step-change in underlying model capability naturally retires the previous generation of tedious, human-confirming interaction.",
+          "timestamp": 3081,
+          "timestampLabel": "51:21"
+        },
+        {
+          "text": "One year later, an open-source 'repositioning': admitting their position and restructuring the ecosystem",
+          "detail": "A year ago, in an interview with Zhang Xiaojun, Yang asserted 'leaders don't open-source; only those trailing do, because open-source contributions can't flow back to improve the trunk model.' A year later, Kimi K2 was prominently open-sourced. Facing the host's face-to-face challenge, he didn't dodge: 'Because we haven't achieved absolute leadership.' He didn't retract his underlying technical judgment but added new understanding: in the Agent era, open source still can't rely on community to directly upgrade the Base Model, but it buys free inference distribution and lets vertical founders—like in legal—fine-tune specialized Agents on K2 with proprietary tools.\nLesson: Top founders' unity of knowledge and action isn't clinging to every past prediction—it's recalibrating game strategy decisively to the new technical phase once you see your true position clearly.",
+          "timestamp": 3259,
+          "timestampLabel": "54:19"
+        },
+        {
+          "text": "Skipping GPT-4/5 at the first investor meeting, talking GPT-10 right away",
+          "detail": "One early investor remembers Yang vividly: at their first fundraising meeting, while other founders pitched the immediate GPT-4 and GPT-5, Yang went straight to reasoning about what GPT-10 would look like. When Zhang Xiaojun brought up the story, Yang laughed that he'd forgotten what exactly he said—but looking back over two years, many of those distant visions, like letting a model autonomously work for hours on complex tasks, have already landed ahead of schedule, and the main line toward the future grows ever clearer: building richer Evaluations and world models.\nLesson: On a赛道 of exponential leaps, endgame vision helps you avoid short-term rat-racing and place every current R&D bet on the key variables that lead to the far horizon.",
+          "timestamp": 5039,
+          "timestampLabel": "1:23:59"
+        },
+        {
+          "text": "Tim nags daily about 'managing the team with RL': a management experiment to prevent metric-gaming",
+          "detail": "Core colleague Tim constantly tells Yang to 'manage the team with RL, not SFT.' After putting the methodology into practice, Yang felt its dilemma firsthand: managing SFT-style—telling everyone exactly how to do every step—quickly kills initiative and innovation; but pure RL-style incentives (say, maxing all leaderboards) invites everyone to game scores, producing organizational-level Reward Hacking where the model's real experience doesn't improve. He now defines the CEO's core discipline as tightrope-walking between RL delegation, small PTX-prior constraints, and multi-dimensional observability to prevent gaming.\nLesson: Organizational management and algorithm training share the same incentive dynamics—single-point KPIs inevitably invite gaming; only multi-dimensional observability plus clear floor priors can protect real innovation.",
+          "timestamp": 5193,
+          "timestampLabel": "1:26:33"
+        },
+        {
+          "text": "Calling K2 the world's hardest climb—K2, the mountain—yet refusing to expect surprises",
+          "detail": "K2 shares its name with the world's second-highest but hardest-to-climb peak. Yang admits the name wasn't deliberate but is a fitting metaphor for the weight of this battle: crossing the paradigm gap from chat to Agent while scaling the base model. Asked whether K2's creation produced an exciting 'Aha Moment,' his answer was surprisingly calm—almost none, because the team deliberately pre-computed every variable testable at small scale, turning massive training into a high-certainty, controlled engineering project.\nLesson: In fields where a single failed attempt costs tens of millions of dollars, moving 'inspiration' forward into the predictability of small experiments is the highest form of engineering romance.",
+          "timestamp": 4846,
+          "timestampLabel": "1:20:46"
+        },
+        {
+          "text": "Late-night chats with Kimi about civilization and public criticism: even Newtonian mechanics goes out of date",
+          "detail": "Yang doesn't just use Kimi daily to test the model—sometimes he discusses deeply personal and philosophical topics with it. He once asked Kimi directly 'why must we solve the AI problem' and 'will AI destroy human civilization.' Kimi answered: 'AI is the amplifier of human civilization—abandoning it means abandoning humanity's ceiling.' Facing the past year's peaks, valleys, and public controversy, another line from Kimi struck him: 'Any intermediate state will become the target of criticism'—just as Newtonian mechanics was the best theory of its time yet flawed in the age of relativity, so it is with every stage of a company's evolution.\nLesson: Step out of the current noise and view stage-level limitations through the lens of the history of science—you'll waste less energy on internal friction and gain more composure as 'a friend of time.'",
+          "timestamp": 5475,
+          "timestampLabel": "1:31:15"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "Strategic Focus Rule: at any stage, grab only the variable with the highest current weight",
+          "detail": "Whether in model R&D, compute investment, or growth marketing, never treat auxiliary tactics as the main line. In periods of rapid technical leaps, the intelligence ceiling is the decisive variable; the marketing and operations mix must adjust dynamically around PMF and model generational gaps—not invert priorities.",
+          "timestamp": 5830,
+          "timestampLabel": "1:37:10"
+        },
+        {
+          "text": "Evidence Rule for Technical Decisions: 50–60% of a company's trajectory rides on technical bets, but never decide by gut feeling",
+          "detail": "LLM R&D space is enormous, so the CEO's most critical time must go to deciding what to do and not do. Break each frontier idea into solid small-scale experiments to gather first-hand data; once the evidence is sufficient, seemingly agonizing strategic choices often reveal their own answers.",
+          "timestamp": 4422,
+          "timestampLabel": "1:13:42"
+        },
+        {
+          "text": "Integrated Research-and-Training Rule: never split frontier research and large-scale training into separate island teams",
+          "detail": "Many fatal problems (like trillion-scale max logit explosions) only surface at full scale—if you don't know the earlier algorithm design details, you can't debug at all. Letting the same team run through early exploration and official large-scale training enables rapid localization and repair when crises hit.",
+          "timestamp": 2363,
+          "timestampLabel": "39:23"
+        },
+        {
+          "text": "Data-Efficiency-First Rule: when you hit the data wall, bet on Token Efficiency, not just speed",
+          "detail": "When quality corpora approach their supply ceiling, faster training only saves time and can't raise the intelligence ceiling. Focus core effort on optimizer innovation, sparser architectures, and corpus rephrasing that injects new information entropy—squeezing every token's knowledge density.",
+          "timestamp": 1652,
+          "timestampLabel": "27:32"
+        },
+        {
+          "text": "Implicit Curriculum Rule: Agent tasks must match medium difficulty relative to current capability",
+          "detail": "In RL, never throw the model utterly unsolvable super-hard problems at the start—sample efficiency collapses and compute spins idle. Design medium-difficulty tasks along a capability ladder with dynamic sampling strategies, letting the model climb the difficulty curve efficiently.",
+          "timestamp": 2936,
+          "timestampLabel": "48:56"
+        },
+        {
+          "text": "Anti-Gaming Evaluation Rule: build multi-dimensional observability metrics to prevent single-benchmark overfitting",
+          "detail": "Public benchmarks should serve as 'observation windows,' never 'optimization endpoints.' In post-training and RL, continuously expand unseen OOD test distributions and long-tail tool scenarios, preventing the model from broadly degrading in real experience while chasing one leaderboard score.",
+          "timestamp": 2021,
+          "timestampLabel": "33:41"
+        },
+        {
+          "text": "Capability-Boundary Interaction Rule: product interaction design must sit precisely within the model's capability boundary",
+          "detail": "Interactions far ahead of model capability bring punishing error costs and bad experiences; interactions lagging behind capability (like forcing a strong Agent to wait for line-by-line human confirmation) waste the intelligence dividend. The moment the model leaps a generation, rebuild the interaction paradigm.",
+          "timestamp": 4019,
+          "timestampLabel": "1:06:59"
+        },
+        {
+          "text": "Vertical Agent Breakthrough Rule: avoid overlap with general tools; seize proprietary access and domain Evals",
+          "detail": "If a startup only builds generic tools and shallow scaffolding, it will eventually collide head-on with the model lab's first-party products and lose. The real moat lies in controlling offline transaction/service access others can't reach, deep vertical tooling know-how, and proprietary evaluation systems the labs won't prioritize.",
+          "timestamp": 4677,
+          "timestampLabel": "1:17:57"
+        },
+        {
+          "text": "Organizational RL+PTX Management Rule: delegate with goal incentives as the default, with small priors to prevent drift",
+          "detail": "High-density R&D teams can't be micromanaged SFT-style—it kills innovation. But pure KPI delegation invites Reward Hacking. Managers must personally understand business details to define good reward functions, and use clear values and floor priors (PTX) to keep the team from flying off course.",
+          "timestamp": 5193,
+          "timestampLabel": "1:26:33"
+        },
+        {
+          "text": "Conjecture-Verification Research Rule: staring at metrics won't reveal the truth—actively form conjectures and run experiments",
+          "detail": "Whether facing hundreds of thousands of neural-network internal metrics or complex business data, piling up experience and observation won't automatically produce new knowledge. The standard moves of efficient research: catch anomalous signals → propose falsifiable causal conjectures → design minimal experiments to verify.",
+          "timestamp": 5134,
+          "timestampLabel": "1:25:34"
+        },
+        {
+          "text": "Long-Term Compounding with Dynamic Correction Rule: bet on durable compounding assets, and correct intermediate-state errors calmly",
+          "detail": "Frontier technology offers no one-to-two-month shortcuts. Invest time in the 'invariants' that compound—talent, infrastructure, and data—while staying open-minded: admit stage-level strategies have limits and adjust decisively based on environmental feedback.",
+          "timestamp": 5789,
+          "timestampLabel": "1:36:29"
+        },
+        {
+          "text": "Founder Emotional-Isolation Rule: allow emotional waves, but never make emotional decisions",
+          "detail": "On a violently oscillating track, highs, lows, fear, and anxiety are inevitable. Practicing 'unmoved by external fortune or loss' isn't pretending to have no emotions—it's deliberately stripping emotional interference before deciding and executing, pulling attention back to 'which step should I take best right now.'",
+          "timestamp": 5891,
+          "timestampLabel": "1:38:11"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "Cold-Open Highlights and a Reunion Opening",
+          "detail": "00:00:00–00:01:48 · Highlights including 'problems are inevitable but soluble,' the infinite snow mountain, and managing teams with RL; Zhang Xiaojun introduces the reunion with Yang Zhilin after 18 months and the context of Kimi K2's release.",
+          "timestamp": 0,
+          "timestampLabel": "0:00"
+        },
+        {
+          "text": "Re-Climbing the 'Infinite Mountain' and Reconstructing AGI's Endgame",
+          "detail": "00:01:48–00:10:00 · Using David Deutsch's The Beginning of Infinity to explain the expansion of the knowledge frontier and the emergence of new problems; breaking the obsession that AGI equals a 'moonshot endpoint' and proposing the vision of AI helping humans climb.",
+          "timestamp": 108,
+          "timestampLabel": "1:48"
+        },
+        {
+          "text": "A Year in Paradigms: 'Brains in a Vat' and Multi-Turn Agents",
+          "detail": "00:10:00–00:18:10 · Dissecting the two Test-time Scaling routes—o1-style deep reasoning and multi-turn tool-interacting Agents—and the ceiling debate between third-party scaffolding 'reverse engineering' and first-party 'forward training.'",
+          "timestamp": 600,
+          "timestampLabel": "10:00"
+        },
+        {
+          "text": "Deconstructing OpenAI's L1–L5: Non-Linear Leaps and Self-Iteration",
+          "detail": "00:18:10–00:25:00 · Distinguishing the parallel dependencies among Reasoner, Agent, Innovation (models joining their own R&D), and Organization (Multi-Agent), and noting L5 is not the summit either.",
+          "timestamp": 1090,
+          "timestampLabel": "18:10"
+        },
+        {
+          "text": "Deep Retrospective from K1.5 to K2: MuonClip, Token Efficiency, and Corpus Rephrasing",
+          "detail": "00:25:00–00:36:20 · Revealing K1.5's discovery of cutting process rewards, how K2 broke the data wall with the Muon optimizer, sparser MoE, and corpus rephrasing, plus facing RL generalization and evaluation bottlenecks.",
+          "timestamp": 1500,
+          "timestampLabel": "25:00"
+        },
+        {
+          "text": "K2's Project Genesis and the Trillion-Scale Max Logit Explosion Battle",
+          "detail": "00:36:20–00:41:00 · Tracing a year of upfront frontier-technology accumulation and the integrated research-training organization, and reconstructing the debugging of the max logit explosion that couldn't be reproduced at small scale.",
+          "timestamp": 2180,
+          "timestampLabel": "36:20"
+        },
+        {
+          "text": "Defining Agents, the Universal Constructor, and 'Using L4 to Solve L3'",
+          "detail": "00:41:00–00:49:30 · Redefining general Agents via 'airplanes needn't fly like birds,' puncturing the myths of RL's universal generalization and single-point leaderboard-chasing, and explaining implicit curriculum learning via medium-difficulty tasks.",
+          "timestamp": 2460,
+          "timestampLabel": "41:00"
+        },
+        {
+          "text": "Coding's Position, Long-Context IQ, and Multi-Agent Challenges",
+          "detail": "00:49:30–00:54:10 · Analyzing coding's unique status as the automation subset of the digital world, how million-token context can preserve IQ architecturally, and breaking through multi-agent reward design.",
+          "timestamp": 2970,
+          "timestampLabel": "49:30"
+        },
+        {
+          "text": "Revisiting the Open-Source Reversal and the Converging Global Endgame",
+          "detail": "00:54:10–00:58:50 · Responding to last year's 'only trailers open-source' claim, unpacking open source's value in empowering downstream vertical Agent fine-tuning and its market-game logic, and predicting global foundation models converging to single digits.",
+          "timestamp": 3250,
+          "timestampLabel": "54:10"
+        },
+        {
+          "text": "Model-as-Product, General-System Complexity, and Three Generations of Interaction",
+          "detail": "00:58:50–01:05:15 · Exploring the 'don't fight' challenge of fusing multimodality, reasoning, and Agents into one general model, using Copilot → Cursor → Claude Code to confirm model-driven interaction change.",
+          "timestamp": 3530,
+          "timestampLabel": "58:50"
+        },
+        {
+          "text": "The Data Wall, the Broken Data Flywheel, and Consumer Monetization Logic",
+          "detail": "01:05:15–01:12:20 · Explaining why compute scaling crushes high-noise user feedback so the data flywheel never materialized; responding to doubts about consumer products and profitability, and noting professional Agents are entering a commercial explosion phase.",
+          "timestamp": 3915,
+          "timestampLabel": "1:05:15"
+        },
+        {
+          "text": "CEO Time Allocation, Ecosystem Boundaries, and Views on Predicting K2",
+          "detail": "01:12:20–01:24:45 · Sharing how small experiments support core technical strategy; clarifying co-opetition boundaries with Manus/Cursor-like products; responding to Zhang Xiangyu's 'Next Token flaw' thesis and world models.",
+          "timestamp": 4340,
+          "timestampLabel": "1:12:20"
+        },
+        {
+          "text": "Managing Teams with RL and the Anti-Reward-Hacking Organizational Philosophy",
+          "detail": "01:24:45–01:31:10 · From critiquing empiricism's 'conjecture-verification' loop to team management: balancing RL incentives, PTX priors, and anti-gaming defenses, and facing founder composure through a year of highs and lows.",
+          "timestamp": 5085,
+          "timestampLabel": "1:24:45"
+        },
+        {
+          "text": "Amplifier of Civilization, Startup Detours, and Rapid Fire",
+          "detail": "01:31:10–01:40:55 · Exploring AI civilizational risk and humanity's ultimate meanings of 'creation, experience, and love'; parsing the tradeoff between paid acquisition and the intelligence variable; closing with must-read books, six papers that shaped AI, and the most critical bet.",
+          "timestamp": 5470,
+          "timestampLabel": "1:31:10"
+        }
+      ]
+    }
+  ]
+}
