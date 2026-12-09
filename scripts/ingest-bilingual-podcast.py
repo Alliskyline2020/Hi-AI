@@ -28,13 +28,16 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import io
 import json
 import os
 import re
+import shutil
 import sys
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -43,12 +46,14 @@ from json_repair import repair_json
 ROOT = Path(__file__).resolve().parent.parent
 POD_DIR = ROOT / "data" / "podcasts"
 EN_DIR = POD_DIR / "en"
+COVER_DIR = ROOT / "public" / "covers"
 SYNC_DIR = ROOT / ".sync"
 CACHE_DIR = SYNC_DIR / "bilingual-cache"
 KEY_FILE = SYNC_DIR / ".glm_key"
 
 GLM_URL = "https://open.bigmodel.cn/api/paas/v4/chat/completions"
 GLM_MODEL = "glm-5.3-flash"
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 API_SEM = threading.Semaphore(2)
 CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 
@@ -319,6 +324,187 @@ def generate_bilingual_digests(slug: str, meta: dict, bilingual_segs: list[dict]
     return zh_dig, en_dig
 
 
+def infer_source_label(url: str) -> str:
+    if not url:
+        return ""
+    if "youtube.com" in url or "youtu.be" in url:
+        return "YouTube"
+    if "bilibili.com" in url:
+        return "Bilibili"
+    if "xiaoyuzhoufm.com" in url:
+        return "小宇宙"
+    if "podcasts.apple.com" in url:
+        return "Apple Podcasts"
+    try:
+        host = urllib.parse.urlparse(url).netloc.lower()
+        return host[4:] if host.startswith("www.") else host
+    except Exception:
+        return ""
+
+
+def save_cover(slug: str, cover_src: str) -> str | None:
+    if not cover_src:
+        return None
+    COVER_DIR.mkdir(parents=True, exist_ok=True)
+    dest = COVER_DIR / f"pod-{slug}.jpg"
+    try:
+        if cover_src.startswith(("http://", "https://")):
+            req = urllib.request.Request(cover_src, headers={"User-Agent": UA})
+            raw = urllib.request.urlopen(req, timeout=15).read(8_000_000)
+        else:
+            p = Path(cover_src)
+            if not p.exists():
+                return None
+            raw = p.read_bytes()
+        if len(raw) < 2000:
+            return None
+        try:
+            from PIL import Image
+            im = Image.open(io.BytesIO(raw)).convert("RGB")
+            w, h = im.size
+            if w < 120 or h < 120:
+                return None
+            max_edge = 1200
+            if max(w, h) > max_edge:
+                im.thumbnail((max_edge, max_edge), Image.Resampling.LANCZOS)
+            im.save(dest, "JPEG", quality=80, optimize=True, progressive=True)
+        except ImportError:
+            dest.write_bytes(raw)
+        return f"/covers/pod-{slug}.jpg"
+    except Exception as e:
+        print(f"[bilingual] Cover skip for {slug}: {e}", flush=True)
+        return None
+
+
+def update_shows_stats(idx: list[dict]) -> None:
+    shows_path = POD_DIR / "shows.json"
+    shows = json.loads(shows_path.read_text())
+    counts: dict[str, int] = {}
+    latest: dict[str, str] = {}
+    for ep in idx:
+        sid = ep.get("showId")
+        if not sid:
+            continue
+        counts[sid] = counts.get(sid, 0) + 1
+        d = ep.get("date", "")
+        if d > latest.get(sid, ""):
+            latest[sid] = d
+    for sh in shows:
+        sid = sh["showId"]
+        if sid in counts:
+            sh["episodeCount"] = counts[sid]
+            sh["latestDate"] = latest[sid]
+    shows_path.write_text(json.dumps(shows, ensure_ascii=False, indent=2) + "\n")
+
+
+def ingest_episode(
+    *,
+    raw_segs: list[dict],
+    slug: str,
+    title: str,
+    show_id: str,
+    date: str,
+    guest: str = "",
+    source_url: str = "",
+    youtube_url: str = "",
+    cover: str = "",
+    source_label: str = "",
+    api_key: str | None = None,
+) -> dict:
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    EN_DIR.mkdir(parents=True, exist_ok=True)
+    key = api_key or get_api_key()
+
+    src_lang = detect_source_lang(raw_segs)
+    (CACHE_DIR / f"{slug}.raw.json").write_text(
+        json.dumps({"slug": slug, "sourceLang": src_lang, "segments": raw_segs}, ensure_ascii=False, indent=2)
+    )
+    print(f"[bilingual] {slug}: detected sourceLang={src_lang} ({len(raw_segs)} segments)", flush=True)
+
+    bilingual_segs = translate_all_segments(slug, raw_segs, src_lang, key)
+    meta = {
+        "slug": slug,
+        "title": title,
+        "show_id": show_id,
+        "date": date,
+        "guest": guest,
+        "source_url": source_url,
+        "youtube_url": youtube_url,
+    }
+    zh_dig, en_dig = generate_bilingual_digests(slug, meta, bilingual_segs, key)
+
+    shows = json.loads((POD_DIR / "shows.json").read_text())
+    shows_en = json.loads((POD_DIR / "shows.en.json").read_text()) if (POD_DIR / "shows.en.json").exists() else {}
+    show_rec = next((s for s in shows if s["showId"] == show_id), None)
+    show_name = show_rec["name"] if show_rec else show_id
+    show_host = show_rec.get("host", "") if show_rec else ""
+
+    summ_zh = next((s for s in (zh_dig.get("sections") or []) if s.get("kind") == "summary"), {})
+    en_title = title if src_lang == "en" else (en_dig.get("title") or title)
+    if src_lang == "en" and title:
+        en_dig["title"] = title
+
+    cover_path = save_cover(slug, cover)
+    lbl = source_label or infer_source_label(source_url or youtube_url)
+
+    disp_title = zh_dig.get("displayTitle") or title
+    cat = zh_dig.get("category")
+    if cat not in CAT_EN:
+        cat = "AI 前沿"
+    sections = zh_dig.get("sections") or []
+
+    ep_obj = {
+        "slug": slug,
+        "title": disp_title,
+        "displayTitle": disp_title,
+        "englishTitle": en_title,
+        "show": show_name,
+        "showId": show_id,
+        "showName": show_name,
+        "showRaw": show_name,
+        "host": show_host,
+        "publisher": show_rec.get("publisher", show_name) if show_rec else show_name,
+        "shelf": show_rec.get("shelf", "") if show_rec else "",
+        "guest": zh_dig.get("guest") or guest,
+        "date": date,
+        "category": cat,
+        "sourceLang": src_lang,
+        "summary": "\n\n".join(summ_zh.get("paragraphs") or []),
+        "sourceUrl": source_url,
+        "sourceLabel": lbl,
+        "youtubeUrl": youtube_url,
+        "sections": sections,
+        "transcript": bilingual_segs,
+    }
+    if cover_path:
+        ep_obj["cover"] = cover_path
+
+    (POD_DIR / f"{slug}.json").write_text(json.dumps(ep_obj, ensure_ascii=False, indent=2) + "\n")
+    (EN_DIR / f"{slug}.json").write_text(json.dumps(en_dig, ensure_ascii=False, indent=2) + "\n")
+
+    # Update index.json, shows.json & index.en.json
+    idx_path = POD_DIR / "index.json"
+    idx = [e for e in json.loads(idx_path.read_text()) if e["slug"] != slug]
+    idx.append({k: v for k, v in ep_obj.items() if k not in ("sections", "transcript")})
+    idx.sort(key=lambda e: (e.get("date", ""), e.get("slug", "")), reverse=True)
+    idx_path.write_text(json.dumps(idx, ensure_ascii=False, indent=2) + "\n")
+    update_shows_stats(idx)
+
+    idx_en_path = POD_DIR / "index.en.json"
+    idx_en = json.loads(idx_en_path.read_text()) if idx_en_path.exists() else {}
+    show_en_name = (shows_en.get(show_id) or {}).get("name") or show_name
+    idx_en[slug] = {
+        "englishTitle": en_title,
+        "summary": (en_dig.get("summary") or "").split("\n\n")[0][:360],
+        "category": CAT_EN.get(ep_obj["category"], ep_obj["category"]),
+        "guest": en_dig.get("guest") or ep_obj["guest"],
+        "show": show_en_name,
+    }
+    idx_en_path.write_text(json.dumps(idx_en, ensure_ascii=False, indent=2) + "\n")
+    print(f"[bilingual] Saved ZH + EN episode & index overlays for {slug}!", flush=True)
+    return ep_obj
+
+
 def main():
     ap = argparse.ArgumentParser(description="Bilingual-first podcast ingest (auto ZH<->EN transcript + ZH & EN digests)")
     ap.add_argument("--input", required=True, help="Path to raw ASR transcript (.json/.txt)")
@@ -329,73 +515,25 @@ def main():
     ap.add_argument("--guest", default="")
     ap.add_argument("--source-url", default="")
     ap.add_argument("--youtube-url", default="")
+    ap.add_argument("--cover", default="", help="Optional cover image URL or local path")
+    ap.add_argument("--source-label", default="", help="Optional source domain/label")
     args = ap.parse_args()
 
-    CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    EN_DIR.mkdir(parents=True, exist_ok=True)
-    api_key = get_api_key()
-
     raw_segs = parse_input_segments(Path(args.input))
-    src_lang = detect_source_lang(raw_segs)
-    (CACHE_DIR / f"{args.slug}.raw.json").write_text(
-        json.dumps({"slug": args.slug, "sourceLang": src_lang, "segments": raw_segs}, ensure_ascii=False, indent=2)
+    ingest_episode(
+        raw_segs=raw_segs,
+        slug=args.slug,
+        title=args.title,
+        show_id=args.show_id,
+        date=args.date,
+        guest=args.guest,
+        source_url=args.source_url,
+        youtube_url=args.youtube_url,
+        cover=args.cover,
+        source_label=args.source_label,
     )
-    print(f"[bilingual] {args.slug}: detected sourceLang={src_lang} ({len(raw_segs)} segments)", flush=True)
-
-    bilingual_segs = translate_all_segments(args.slug, raw_segs, src_lang, api_key)
-    zh_dig, en_dig = generate_bilingual_digests(args.slug, vars(args), bilingual_segs, api_key)
-
-    shows = json.loads((POD_DIR / "shows.json").read_text())
-    shows_en = json.loads((POD_DIR / "shows.en.json").read_text())
-    show_rec = next((s for s in shows if s["showId"] == args.show_id), None)
-    show_name = show_rec["name"] if show_rec else args.show_id
-    show_host = show_rec.get("host", "") if show_rec else ""
-
-    summ_zh = next((s for s in zh_dig["sections"] if s["kind"] == "summary"), {})
-    ep_obj = {
-        "slug": args.slug,
-        "title": zh_dig["displayTitle"],
-        "displayTitle": zh_dig["displayTitle"],
-        "englishTitle": en_dig.get("title") or args.title,
-        "show": show_name,
-        "showId": args.show_id,
-        "showName": show_name,
-        "showRaw": show_name,
-        "host": show_host,
-        "publisher": show_rec.get("publisher", show_name) if show_rec else show_name,
-        "guest": zh_dig.get("guest") or args.guest,
-        "date": args.date,
-        "category": zh_dig.get("category") or "AI 前沿",
-        "sourceLang": src_lang,
-        "summary": "\n\n".join(summ_zh.get("paragraphs") or []),
-        "sourceUrl": args.source_url,
-        "youtubeUrl": args.youtube_url,
-        "sections": zh_dig["sections"],
-        "transcript": bilingual_segs,
-    }
-    (POD_DIR / f"{args.slug}.json").write_text(json.dumps(ep_obj, ensure_ascii=False, indent=2) + "\n")
-    (EN_DIR / f"{args.slug}.json").write_text(json.dumps(en_dig, ensure_ascii=False, indent=2) + "\n")
-
-    # Update index.json & index.en.json
-    idx_path = POD_DIR / "index.json"
-    idx = [e for e in json.loads(idx_path.read_text()) if e["slug"] != args.slug]
-    idx.append({k: v for k, v in ep_obj.items() if k not in ("sections", "transcript")})
-    idx.sort(key=lambda e: (e.get("date", ""), e.get("slug", "")), reverse=True)
-    idx_path.write_text(json.dumps(idx, ensure_ascii=False, indent=2) + "\n")
-
-    idx_en_path = POD_DIR / "index.en.json"
-    idx_en = json.loads(idx_en_path.read_text())
-    show_en_name = (shows_en.get(args.show_id) or {}).get("name") or show_name
-    idx_en[args.slug] = {
-        "englishTitle": en_dig.get("title") or ep_obj["englishTitle"],
-        "summary": (en_dig.get("summary") or "").split("\n\n")[0][:360],
-        "category": CAT_EN.get(ep_obj["category"], ep_obj["category"]),
-        "guest": en_dig.get("guest") or ep_obj["guest"],
-        "show": show_en_name,
-    }
-    idx_en_path.write_text(json.dumps(idx_en, ensure_ascii=False, indent=2) + "\n")
-    print(f"[bilingual] Saved ZH + EN episode & index overlays for {args.slug}!", flush=True)
 
 
 if __name__ == "__main__":
     main()
+
