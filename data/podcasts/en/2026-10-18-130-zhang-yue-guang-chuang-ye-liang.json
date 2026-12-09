@@ -1,0 +1,528 @@
+{
+  "title": "130. Zhang Yueguang's First Interview Two Years into Entrepreneurship: Miaoya Wasn't an AI-Native Product, Flow-to-Context Design, One-Way Doors, and Otome Games",
+  "summary": "This is the first in-depth long interview with Zhang Yueguang, former head of \"Miaoya Camera,\" nearly two years after he left Alibaba to found \"Muyan Intelligence.\" In the summer of 2023, Zhang led a small team for three months to create Miaoya Camera—a phenomenal product that broke one million RMB in a single day and gained millions of paying users within three months—yet he decisively resigned after sitting alone for three hours by the Kamo River in Kyoto during the National Day holiday, because, about to turn 35, he had set a life principle: \"spend the next decade doing one thing with the same group of people.\" Armed with the vision of \"creating AI friends\" and a reputation for prudence, he raised four rounds of funding totaling nearly 300 million RMB without a single product, yet deliberately restrained himself—\"only spending the interest, never burning cash recklessly\"—and refused during nearly two years of quiet exploration \"to rush out a second Miaoya just for the sake of it.\"\n\nIn this 3-hour-plus retrospective, Zhang offers reflections that overturn industry consensus: Miaoya Camera was not an AI-native product at all, but rather a new-consumer portrait photography business that used internet thinking (hard-coding inputs and outputs via 20 photos and fixed templates, and chaining a \"realistic–resemblance–beauty\" trio of models in series to limit user freedom) to squeeze the maximum out of the immature AI capabilities of the time. He systematically proposes a paradigm shift in product design for the AI era: away from the traditional internet approach of \"flow/decision-tree design\" (product managers pre-define rules -> designers draw mockups -> engineers build), toward \"two-stage, context-oriented (Context Engineering) design\"—first, a mixed cross-functional team explores the model's minimal generation unit and the optimal Context; then the stable boundaries are handed over to traditional engineering processes.\n\nReviewing the results and failures of the past two years, Zhang recounts two internal projects he voluntarily killed: an AI podcast (constrained by the fact that 80% of human attention is visual, audio companion scenarios can't accelerate density the way TikTok does) and AI information aggregation (doing \"Save Time\" in an attention business that naturally profits by seizing user time runs against the commercial model). The company ultimately concentrated its forces on two battle lines. The first is Xingmian, an AI otome game for the anime/ACG audience, using low-cost PGC content plus a high-frequency interactive IP to avoid the red ocean of \"manufacturing big-star\" heavy investment like Love and Deepspace; its first 2,000-person closed beta filled up in one day, with striking retention. The second is Dokie, a creation-and-expression Agent product on which the entire company has gone All in.\n\nOn the competitive landscape and philosophy, Zhang sharply contrasts two Agent forks: Manus (later acquired by Meta for roughly $2 billion) represents the \"end-to-end offline replacement of humans\" client-contractor model, while Dokie—his bet—is the \"One Way Door\" experience of \"low latency, real-time human-machine iterative collaboration, helping people push past their own capability boundaries\"—starting from the extremely crowded but \"no free-second-edit one-way door\" niche of business presentation PPTs, where \"90 points equals zero; you must cross the 100-point photorealism line.\" At the close of the interview, he distilled the human-AI relationship as \"humans own the Will, AI owns the Skill,\" and stated flatly that amid all the multimodal noise, language remains the endpoint and essence of intelligence.",
+  "guest": "Zhang Yueguang (Founder of Muyan Intelligence; former head of Miaoya Camera)",
+  "sections": [
+    {
+      "id": "summary-0",
+      "kind": "summary",
+      "title": "Overview",
+      "paragraphs": [
+        "This is the first in-depth long interview with Zhang Yueguang, former head of \"Miaoya Camera,\" nearly two years after he left Alibaba to found \"Muyan Intelligence.\" In the summer of 2023, Zhang led a small team for three months to create Miaoya Camera—a phenomenal product that broke one million RMB in a single day and gained millions of paying users within three months—yet he decisively resigned after sitting alone for three hours by the Kamo River in Kyoto during the National Day holiday, because, about to turn 35, he had set a life principle: \"spend the next decade doing one thing with the same group of people.\" Armed with the vision of \"creating AI friends\" and a reputation for prudence, he raised four rounds of funding totaling nearly 300 million RMB without a single product, yet deliberately restrained himself—\"only spending the interest, never burning cash recklessly\"—and refused during nearly two years of quiet exploration \"to rush out a second Miaoya just for the sake of it.\"",
+        "In this 3-hour-plus retrospective, Zhang offers reflections that overturn industry consensus: Miaoya Camera was not an AI-native product at all, but rather a new-consumer portrait photography business that used internet thinking (hard-coding inputs and outputs via 20 photos and fixed templates, and chaining a \"realistic–resemblance–beauty\" trio of models in series to limit user freedom) to squeeze the maximum out of the immature AI capabilities of the time. He systematically proposes a paradigm shift in product design for the AI era: away from the traditional internet approach of \"flow/decision-tree design\" (product managers pre-define rules -> designers draw mockups -> engineers build), toward \"two-stage, context-oriented (Context Engineering) design\"—first, a mixed cross-functional team explores the model's minimal generation unit and the optimal Context; then the stable boundaries are handed over to traditional engineering processes.",
+        "Reviewing the results and failures of the past two years, Zhang recounts two internal projects he voluntarily killed: an AI podcast (constrained by the fact that 80% of human attention is visual, audio companion scenarios can't accelerate density the way TikTok does) and AI information aggregation (doing \"Save Time\" in an attention business that naturally profits by seizing user time runs against the commercial model). The company ultimately concentrated its forces on two battle lines. The first is Xingmian, an AI otome game for the anime/ACG audience, using low-cost PGC content plus a high-frequency interactive IP to avoid the red ocean of \"manufacturing big-star\" heavy investment like Love and Deepspace; its first 2,000-person closed beta filled up in one day, with striking retention. The second is Dokie, a creation-and-expression Agent product on which the entire company has gone All in.",
+        "On the competitive landscape and philosophy, Zhang sharply contrasts two Agent forks: Manus (later acquired by Meta for roughly $2 billion) represents the \"end-to-end offline replacement of humans\" client-contractor model, while Dokie—his bet—is the \"One Way Door\" experience of \"low latency, real-time human-machine iterative collaboration, helping people push past their own capability boundaries\"—starting from the extremely crowded but \"no free-second-edit one-way door\" niche of business presentation PPTs, where \"90 points equals zero; you must cross the 100-point photorealism line.\" At the close of the interview, he distilled the human-AI relationship as \"humans own the Will, AI owns the Skill,\" and stated flatly that amid all the multimodal noise, language remains the endpoint and essence of intelligence."
+      ]
+    },
+    {
+      "id": "contrarian-1",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "Miaoya Camera was not an AI-native product at all, but a traditional new-consumer product built with internet-style \"limit user freedom\" thinking.",
+          "detail": "Consensus: The industry widely regards Miaoya Camera as China's most successful AI-native hit of 2023, assuming that \"couldn't be done without diffusion models\" equals AI-native. Zhang points out that was a necessary but not sufficient condition: Miaoya restricted users to \"upload 20 photos + pick a fixed template,\" with the entire prompt and engineering chain hard-coded behind the scenes—essentially trading away user openness for stable results, pure mobile-internet-era flow-oriented product thinking.",
+          "timestamp": 2139,
+          "timestampLabel": "35:39"
+        },
+        {
+          "text": "The core product development method in the AI era has shifted from \"flow-oriented design\" to \"two-stage, context-oriented (Context Engineering) design\"; the linear division of labor among PM, design, and engineering is dead.",
+          "detail": "Consensus: As long as the PM first writes the PRD, draws interaction prototypes and UI/UX, then hands off to algorithm and frontend engineers, you can build a good AI product. Zhang shares how his team first built an AI PPT interaction with the old method and got terrible results; after painful reflection they switched to \"ignore what the interface looks like for now—have a cross-functional group grind on the minimal generation unit and the optimal Context,\" and only after understanding what inputs the model needs did they design backward the product flows that acquire that Context.",
+          "timestamp": 2358,
+          "timestampLabel": "39:18"
+        },
+        {
+          "text": "There are only two rational good motives for starting a company—\"purely wanting to be the boss\" or \"desperately wanting something to happen\"; doing it \"to get rich\" or \"to prove how great I am\" is a bad motive with terrible expected returns.",
+          "detail": "Consensus: Most high-paid big-tech talent who start companies do so for financial freedom or to prove they're smarter than their boss and colleagues. Zhang reviews how his first startup ended in confusion after two years: getting rich and proving yourself can be achieved within the big-tech P9/executive track; taking those motives into a startup means extremely low odds and painful delayed gratification. Only \"wanting to succeed from day one of not being an employee\" and \"feeling it'd be great even if someone else did it\" have the highest expected returns.",
+          "timestamp": 1403,
+          "timestampLabel": "23:23"
+        },
+        {
+          "text": "\"Big companies are huge ships that turn slowly\" is entirely a founder's fantasy; a startup's only opportunities lie in an \"organizational species gap\" or in slow-feedback tracks that big companies are inherently unsuited for.",
+          "detail": "Consensus: A superstition left over from the mobile-internet boom holds that big companies have long decision chains and sluggish reactions, so small teams can win through speed and agility. Zhang, a former Alibaba P9 and ByteDance 3-2, says flatly that ByteDance and other big tech react extremely fast; what truly pains big-company systems are slow-feedback tracks like content games—\"must grind for two years, invisible in half-year performance reviews\"—and the hybrid AI exploration organizations that clash with traditional linear sprints.",
+          "timestamp": 2584,
+          "timestampLabel": "43:04"
+        },
+        {
+          "text": "Value in the AI era is distributed as \"humans own the Will (intent and taste), AI owns the Skill (professional skills)\"; the single-skill senior expert is rapidly depreciating.",
+          "detail": "Consensus: Big-tech senior experts have deep moats—master one professional skill (server architecture, advanced retouching, coding) and you stay core. Zhang notes that as AI commoditizes and democratizes professional skills, a team member's breadth of knowledge, diverse aesthetics, and intent-and-taste toward goals (Will) become the core competitiveness—making versatile indie developers clearly stronger than single-discipline specialists during early exploration.",
+          "timestamp": 4079,
+          "timestampLabel": "1:07:59"
+        },
+        {
+          "text": "Never build a Save-Time AI product in information distribution, because the commercial essence of information distribution is Kill Time—competing for attention.",
+          "detail": "Consensus: In an information-overload era the user pain point is clear, so an AI aggregation tool that condenses, denoises, and saves time (like a ChatGPT Pulse) must surely earn premium subscription fees. After building an internal demo, Zhang killed it decisively: first, important news is already so heavily curated by top human media that coverage overlaps; second, saving people time in a business that monetizes time spent is commercial suicide.",
+          "timestamp": 5962,
+          "timestampLabel": "1:39:22"
+        },
+        {
+          "text": "Humans can no longer absorb Kill-Time products more stimulating than short video; AI will struggle to create a new entertainment form more addictive than two hours a day on TikTok.",
+          "detail": "Consensus: AI-generated video (like Sora) and personalized generation will spawn the next entertainment platform that kills even more time and is even more immersive. Zhang reveals that anyone who has built recommendation algorithms knows: aggressively pushing the high-watch-time buckets raises time spent short-term but reduces long-term retention—short video has already hit the human brain's neural tolerance limit (like \"meth\"), and users flowing back to Xiaohongshu is precisely because they want to keep informational autonomy.",
+          "timestamp": 6021,
+          "timestampLabel": "1:40:21"
+        },
+        {
+          "text": "New content platforms will never be born from AI mass-generating content; they are born only from the unique pairing of \"new information medium + new interaction form\"; Sora has zero chance of becoming the next TikTok.",
+          "detail": "Consensus: Sora-class video generation models can multiply video output a hundredfold, so they must grow an AI-era \"new TikTok\" social platform. Zhang points out that Twitter (short text + single-column feed), Instagram (pure big images), and Xiaohongshu (image-led notes + two-column grid) were all exact-fit pairings of \"new medium + new interaction\"; Sora still produces short video with vertical-swipe interaction—no new medium, no new interaction, no new platform.",
+          "timestamp": 5083,
+          "timestampLabel": "1:24:43"
+        },
+        {
+          "text": "The \"TikTok with your ears\" AI voice-podcast platform barely holds up: the eyes consume 80% of input bandwidth, audio is inherently a companion, low-attention scenario, and making it shorter and denser feels uncomfortable.",
+          "detail": "Consensus: Text got shorter, video got shorter, so audio too should become a \"short-audio stream\" of tens-of-seconds clips via large-model voice interaction (VUI). After three to four months of trial and error, Zhang found that when listening to audio users are usually driving or doing something else—the visual already occupies most of the mind—so speeding up audio to raise density only makes the brain overload and reject it.",
+          "timestamp": 5511,
+          "timestampLabel": "1:31:51"
+        },
+        {
+          "text": "ChatGPT-class ultimate business model is not inserting real-time ads into the chat box, but long-cycle decision manipulation after stripping humans of \"decision autonomy.\"",
+          "detail": "Consensus: Once chatbots scale, they'll just copy Google or feed ads—inserting real-time product recommendations and search ads into answers. Zhang warns: TikTok has already stripped people of the informational autonomy of \"deciding what to watch,\" and large models are training users to ask \"what should I choose\" about everything—ultimately owning the long-term decision rights over your home purchase, car purchase, and school choice, and charging suppliers an enormous take rate.",
+          "timestamp": 5312,
+          "timestampLabel": "1:28:32"
+        },
+        {
+          "text": "AI cannot deliver blanket \"cost reduction and efficiency gains\" for games—it only works for WeChat mini-games; for content-driven otome games, AI art and character face-clashing are the kiss of death.",
+          "detail": "Consensus: Gaming is the first industry to see mass AI-driven layoffs and cost cuts in art and writing. Zhang notes that ACG and otome players have fierce \"protect the artists\" sentiment and purist standards for original work; if AI-generated art is discovered, it's catastrophic. Content games must still honestly invest human craft; AI should only be used to create new experiences like \"interactive IPs.\"",
+          "timestamp": 6815,
+          "timestampLabel": "1:53:35"
+        },
+        {
+          "text": "Traditional otome games (like Love and Deepspace) can never just bolt AI free chat onto existing male leads, because the more expensive the superstar IP, the less user interaction it can afford.",
+          "detail": "Consensus: Top otome games could easily capture the AI-companionship dividend simply by plugging in LLMs to open free dialogue with the male leads. Zhang proposes a \"seesaw effect\" in IP design: big stars and Hermès never do livestreams—high-frequency interaction instantly destroys a lofty, worshipped persona; AI interaction can only open up an entirely new two-dimensional IP species that is born for companionship and attainability, like AKB48.",
+          "timestamp": 6511,
+          "timestampLabel": "1:48:31"
+        },
+        {
+          "text": "AI gaming is currently an extremely narrow thesis: aside from AI female-oriented (otome companionship), nearly everything else has failed—men don't need AI companionship.",
+          "detail": "Consensus: AI NPCs and infinite-freedom storylines will flourish across RPGs, interactive film-games, open worlds, and every other genre. Drawing on the Stanford Smallville experiment turning homogeneous and boring after a hundred rounds, and his own experience writing interactive film-game scripts, Zhang says bluntly: real-time visuals and physics are far from ready, infinite-flow interactive scripts don't work, and he has advised founders of male-oriented AI companion products, \"Don't do male-oriented—men don't need companionship.\"",
+          "timestamp": 10970,
+          "timestampLabel": "3:02:50"
+        },
+        {
+          "text": "The narrowing benchmark gap between Chinese and foreign LLMs (from 15 points to 10) is meaningless in the face of the \"usable-quality threshold\"—if you haven't crossed 88 points, it's completely unusable.",
+          "detail": "Consensus: Chinese LLMs are closing the benchmark gap with top overseas models at great value, and application companies could long ago substitute domestic open-source models. Zhang points out production-grade Agents face a fatal \"distortion point\" (e.g., 88 points before you dare ship): even going from 60 to 80, still 10 points short, if you haven't crossed the quality threshold you have no choice but to blindly use Claude (coding and engineering calls), Gemini (frontend aesthetics), and GPT in combination.",
+          "timestamp": 9408,
+          "timestampLabel": "2:36:48"
+        },
+        {
+          "text": "By 2026, viral marketing built on \"The First XXX\" and \"OS-level grand visions\" has completely stopped working—even the word \"Agent\" is becoming repulsive.",
+          "detail": "Consensus: AI application startups must seize the \"world's first XX Agent\" mindshare, riding flashy demo videos and viral topics for traffic (like Cluely). Zhang argues the technology has entered the \"practical phase\" of Twister-style adoption, not the novelty phase: the public is numb to grand vocabulary, and users no longer share things merely because they're amusing—only genuinely useful experiences cross the transmission threshold.",
+          "timestamp": 9067,
+          "timestampLabel": "2:31:07"
+        },
+        {
+          "text": "Multimodality cannot serve as the intelligence core of Agents—a rebuttal to LeCun: language itself is the endpoint and essence of intelligence; the human brain speaking is also Predicting Next Token.",
+          "detail": "Consensus: Scholars represented by Yann LeCun argue pure language models have a ceiling, and world models plus multimodality are the core engine toward general intelligence. Zhang believes only LLMs truly possess the intelligence core of understanding intent, decomposing tasks, and orchestrating engineering/AI tools; even humans, who assume they form logic first and then speak, actually often stream-out \"predict the next sentence\" naturally and only summarize the logic afterward in hindsight.",
+          "timestamp": 11180,
+          "timestampLabel": "3:06:20"
+        }
+      ]
+    },
+    {
+      "id": "quotes-2",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "Sitting alone by the Kamo River in Kyoto from 2 a.m. to 5 a.m. with a can of beer, I set a principle for my 35-to-45-year-old self: I want to do one thing with the same group of people.",
+          "detail": "Explains why he decisively left Alibaba at Miaoya Camera's peak, refusing a P10 promotion and a raise. — Zhang Yueguang",
+          "timestamp": 960,
+          "timestampLabel": "16:00"
+        },
+        {
+          "text": "The power of fundamental principles is that you don't have to think when making decisions: if something almost certainly can't satisfy 'one decade, same people, same thing,' then a P10 promotion or a bigger bonus isn't even on the table.",
+          "detail": "On the decisiveness that comes from clear underlying life principles when facing generous big-tech retention offers. — Zhang Yueguang",
+          "timestamp": 3207,
+          "timestampLabel": "53:27"
+        },
+        {
+          "text": "90 points equals zero. You must cross the 100-point line. Until people can't tell it was made by AI, no matter how low your cost, the real value remains severely limited.",
+          "detail": "The quality red line validated by both Miaoya and AI PPT: without photorealism good enough for direct delivery with no second edit, you can't replace the old workflow. — Zhang Yueguang",
+          "timestamp": 8698,
+          "timestampLabel": "2:24:58"
+        },
+        {
+          "text": "What's a \"One Way Door\" product? One where once you've used it, you know you'll never go back to the old tool for the rest of your life.",
+          "detail": "Using Cursor and Claude Code as analogies for his core standard when filtering AI product directions. — Zhang Yueguang",
+          "timestamp": 2005,
+          "timestampLabel": "33:25"
+        },
+        {
+          "text": "The last 20 years of internet products were built on \"flow-oriented design\"; the core paradigm of AI-native products has switched to \"context-oriented design.\"",
+          "detail": "Summarizing the PM-thinking cognitive gap that took him two full years to break through. — Zhang Yueguang",
+          "timestamp": 2358,
+          "timestampLabel": "39:18"
+        },
+        {
+          "text": "The human-AI relationship can be stated in one sentence: humans should own the Will (intent and taste), AI owns the Skill (professional skills).",
+          "detail": "Points out that single professional skills are depreciating; breadth of knowledge and aesthetic intent will be the core competitiveness. — Zhang Yueguang",
+          "timestamp": 4114,
+          "timestampLabel": "1:08:34"
+        },
+        {
+          "text": "Only two startup motives have high expected returns: either you purely want to be the boss and you've succeeded from day one; or you desperately want something to happen, so even if someone else does it, you haven't lost.",
+          "detail": "The rational startup-motive formula distilled after his first venture ended in confusion. — Zhang Yueguang",
+          "timestamp": 1419,
+          "timestampLabel": "23:39"
+        },
+        {
+          "text": "You can't build a \"save the user's attention\" product inside a business whose model is built on consuming user attention.",
+          "detail": "Retrospective on why he decisively killed the AI information aggregation project he'd spent months building. — Zhang Yueguang",
+          "timestamp": 6182,
+          "timestampLabel": "1:43:02"
+        },
+        {
+          "text": "IP building has a brutal \"seesaw effect\": the more expensive and top-tier the superstar IP, the more you must reduce direct high-frequency interaction with users, or the persona collapses.",
+          "detail": "Explains why Love and Deepspace will never add AI free chat, while Xingmian must carve out a separate interactive ACG track. — Zhang Yueguang",
+          "timestamp": 6511,
+          "timestampLabel": "1:48:31"
+        },
+        {
+          "text": "Manus tells the story of \"working offline on your behalf so you can review it like a client\"; the Agent I want is a low-latency real-time collaborator that helps people break past their own capability boundaries.",
+          "detail": "Dissecting the fundamental fork in Agent value orientation between Dokie and Manus. — Zhang Yueguang",
+          "timestamp": 8109,
+          "timestampLabel": "2:15:09"
+        },
+        {
+          "text": "When people asked me 'if this loses every cent the company has, will you accept it'—for the feed product and the podcast, absolutely not; but for building an AI friend that pushes past my own capability boundaries, I accept.",
+          "detail": "On the psychological threshold when ending the two-year exploration phase and deciding to go All in on Dokie with the whole company. — Zhang Yueguang",
+          "timestamp": 10120,
+          "timestampLabel": "2:48:40"
+        },
+        {
+          "text": "Long-form video sites are like cinemas—they're not platforms: it's not that the cinema distributed Zootopia; Zootopia brought traffic to the cinema.",
+          "detail": "A career lesson from running innovation at Youku and finding that product and tech can't control a piece of content's life or death. — Zhang Yueguang",
+          "timestamp": 1592,
+          "timestampLabel": "26:32"
+        },
+        {
+          "text": "Large models are using \"decision autonomy\" to take over the territory TikTok vacated: today you no longer decide what to watch; tomorrow you'll forget how to buy a house, buy a car, or make your own life choices.",
+          "detail": "Predicting that the conversational AI platform's ultimate business model is far more disruptive—and more chilling—than inserting real-time ads. — Zhang Yueguang",
+          "timestamp": 5357,
+          "timestampLabel": "1:29:17"
+        },
+        {
+          "text": "If everyone is debating how AGI will completely \"liberate (kick) humans out of production,\" I don't think throwing people under the bus is sexy—I still like \"technology for people.\"",
+          "detail": "On why application-layer founders should stand on humanism, building products that amplify human capability rather than fully replace humans. — Zhang Yueguang",
+          "timestamp": 9676,
+          "timestampLabel": "2:41:16"
+        },
+        {
+          "text": "If you can do everything, to ordinary people that roughly equals remembering nothing and being able to do nothing.",
+          "detail": "On why Dokie doesn't build an all-encompassing general Agent but anchors the mental niche of \"creation and expression.\" — Zhang Yueguang",
+          "timestamp": 10570,
+          "timestampLabel": "2:56:10"
+        },
+        {
+          "text": "How do you know that what a human says at this very moment isn't the brain naturally Predicting Next Token? You think logic comes first, but often the logic is only summarized after you've spoken.",
+          "detail": "A philosophical reflection on the essence of LLMs and human language, expanding from \"language is the world.\" — Zhang Yueguang",
+          "timestamp": 11574,
+          "timestampLabel": "3:12:54"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "Today someone on my team handed me a research report generated by Manus and I spotted it instantly—next time don't show me reports like this, I'll just ask Manus myself.",
+          "detail": "A pointed take on the awkwardness of today's \"replace human work\" general Agents in professional settings: once work is handed end-to-end to AI, both output quality and the employee's own competitiveness instantly lose irreplaceability.",
+          "timestamp": 7770,
+          "timestampLabel": "2:09:30"
+        },
+        {
+          "text": "If I were the boss and saw a subordinate presenting a PPT made with Nano Banana—one look and you know it's AI—I'd fire him on the spot.",
+          "detail": "Criticism of current image-generation AI PPTs: they look pretty but have extremely low information density and reek of AI, making them an unusable, contemptuous artifact in serious business settings.",
+          "timestamp": 8422,
+          "timestampLabel": "2:20:22"
+        },
+        {
+          "text": "Outside AI otome games, I've seen almost no genuinely viable AI-native game forms—and never do male-oriented ones; men don't need companionship.",
+          "detail": "He has personally advised Shenzhen peers not to build male-oriented AI companion games, and uses the Stanford Smallville going thoroughly homogeneous and boring after 100 rounds to argue how extremely narrowed the AI gaming space currently is.",
+          "timestamp": 11034,
+          "timestampLabel": "3:03:54"
+        },
+        {
+          "text": "If AI truly makes everyone stop participating in social production, then any business or startup we discuss today is meaningless—and I hate contributing bricks to that outcome.",
+          "detail": "He understands the logic of foundation-model giants evolving toward fully replacing human labor and ten-billion-dollar economies, but as an application-layer founder he refuses to follow that path of \"throwing people under the bus.\"",
+          "timestamp": 9658,
+          "timestampLabel": "2:40:58"
+        },
+        {
+          "text": "Manus selling to Meta for $2 billion wasn't expensive at all (only 20x PS at $100M ARR); rather than congratulating Xiao Hong, I'd rather congratulate Meta.",
+          "detail": "Comparing against domestic LLM-listed companies with valuations far exceeding 20x PS, he argues Meta bought the undisputed global #1 asset of the \"offline replacement paradigm\" at a fair price.",
+          "timestamp": 7910,
+          "timestampLabel": "2:11:50"
+        },
+        {
+          "text": "Stop comforting yourselves with 'big companies are huge ships that can't turn'—I worked at ByteDance and Alibaba too long; that's pure fantasy.",
+          "detail": "Breaking indie founders' psychological comfort vis-à-vis big tech: only an \"organizational species gap,\" or a slow track incompatible with big-company review cycles, gives small companies a real moat.",
+          "timestamp": 2584,
+          "timestampLabel": "43:04"
+        },
+        {
+          "text": "Adding a recommendation algorithm to long-form video homepages is probably negative—Youku is essentially a 'buy flour, bake bread' investment business, and product and tech can't save a show.",
+          "detail": "As former head of Youku's several-hundred-person product innovation team, he jokes that at a biweekly meeting he announced 'I'm no longer attending any Youku meetings, because my role can't change anything.'",
+          "timestamp": 1592,
+          "timestampLabel": "26:32"
+        },
+        {
+          "text": "If you treat LLMs as a new platform, once ByteDance's Doubao simultaneously controls \"TikTok's information flow\" and \"the LLM's decision flow,\" it can control a person completely—from what they watch to what they think.",
+          "detail": "A warning to the industry about the ultimate platform monopoly that follows the double surrender of informational autonomy and decision autonomy.",
+          "timestamp": 5440,
+          "timestampLabel": "1:30:40"
+        },
+        {
+          "text": "The '10-point benchmark gap' between domestic and overseas models is meaningless; in front of the '88-point quality threshold,' every Agent company without exception can't leave Claude.",
+          "detail": "Refusing to downgrade models to save money, revealing the multi-model truth at frontline teams: Claude for code calls, Gemini for frontend aesthetics, GPT for certain reasoning.",
+          "timestamp": 9437,
+          "timestampLabel": "2:37:17"
+        },
+        {
+          "text": "By 2026, 'The First XX' and 'OS-level' hype marketing has completely stopped working; the industry hears 'another Agent company' and thinks it's Low.",
+          "detail": "He argues the technology has entered a third phase of competing on practical delivery; the early era of farming traffic through novelty and grand concepts (like Cluely's flash in the pan) is definitively over.",
+          "timestamp": 9084,
+          "timestampLabel": "2:31:24"
+        },
+        {
+          "text": "AI practitioners joke daily about 'only spending the interest on our funding'—it's a joke, but over the past two years my tuition really was kept at an extremely restrained, low-burn level.",
+          "detail": "Self-rating his two years as CEO '60 points—thankfully I didn't do anything reckless': when direction was unclear he firmly kept the team from overtime and reckless spending, preserving cash and willpower all the way to today's All in.",
+          "timestamp": 11200,
+          "timestampLabel": "3:06:40"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "A K-means text-clustering assignment crash in junior year at Tsinghua CS: an assignment that ran all night made him give up coding for good",
+          "detail": "Zhang Yueguang studied computer science at Tsinghua, where from freshman year his classmates included competition recruits who served as the TAs assigning his homework—competition was brutal. In junior year, an AI course assigned text clustering with K-means; his code ran on his computer for an entire day without finishing, then crashed outright. He turned to his roommate, who produced a perfect result in twenty minutes. Like Bezos abandoning quant finance when he couldn't solve a partial differential equation, Zhang immediately decided to abandon the pure-technical coding track and pivot to the product manager track that played to his \"half rational, half emotional\" makeup.\nLesson: Recognizing your true talent boundaries early through high-difficulty peer comparison is more valuable than grinding away in a track where you have no edge.",
+          "timestamp": 780,
+          "timestampLabel": "13:00"
+        },
+        {
+          "text": "Leaving ByteDance in 2018 to build \"Yuanyin\" and hitting the first Waterloo: users held vigil in a QQ group until midnight on shutdown night",
+          "detail": "In 2018 Zhang judged that short video would disrupt e-commerce and education and left ByteDance to start up, but a wrong entry point (trying to build a shopping version of TikTok) forced a pivot. In 2019, inspired by the Japanese game Mo Foster, he built Yuanyin, a dress-up social product with Live2D characters and voice chat, quickly reaching nearly 100K DAU with users starting to pay. But with a young core user base (mostly 7th–8th graders), a low LTV ceiling, and his original motive of \"proving how great I am\" wavering after two years, he decided to have Alibaba buy back the company and shut down the service. At midnight on shutdown night, crowds of users held a farewell vigil in the QQ group and afterward wrote essays in the app store to commemorate it.\nLesson: Commercial ceiling and the core audience's willingness to pay must be calculated before立项—but an experience that genuinely moves users becomes a product person's lifelong underlying fuel.",
+          "timestamp": 250,
+          "timestampLabel": "4:10"
+        },
+        {
+          "text": "The candid moment at a Youku biweekly meeting: telling a team of nearly 300, \"I'm no longer attending, because product and tech can't save content\"",
+          "detail": "Back at Alibaba, Zhang ran Youku's near-300-person product and tech innovation team, but cold analysis showed that long-form video, like cinema, isn't a platform but a \"buy flour, bake bread\" content-investment business—the quality of a show determines all traffic, leaving product and recommendation algorithms no room to matter. So at a biweekly he candidly told everyone: \"From today I won't attend any meetings about Youku—decide on your own,\" then poured his time into interest groups experimenting with new things. The open-minded old Fan (Fan Luyuan) gave him full room to innovate, which made Miaoya Camera possible.\nLesson: Once you see a business's objective constraints inside a big company, refusing to self-consume or fake busyness frees up precious energy to bet on genuinely new-factor opportunities.",
+          "timestamp": 1646,
+          "timestampLabel": "27:26"
+        },
+        {
+          "text": "From 200K inference cards to \"three dwarfs\" in series: Miaoya Camera's March surge to one million RMB a day",
+          "detail": "In spring 2023, drawing on his album-product experience, Zhang found that over 70% of phone photos are portraits, and decisively avoided the e-commerce virtual try-on red ocean (long chain, no pricing power) to anchor on consumer-facing AI portraits. Facing the contradictory demand of \"photorealistic, resembling the person, and good-looking,\" single-model and dual-model attempts both failed; the team ultimately invented a three-model serial solution (a base model handling blurry ordinary photos for realism + 20 selfies controlling ID for resemblance + a template model for beauty), and insisted on over three months of tuning before launch. It exploded within a day or two—at a bar on Liangmaqiao he watched the backend break one million RMB in a day and got drunk with excitement. Then over three months the company urgently coordinated nearly 200,000 inference cards nationwide, server engineers worked 72-hour shifts fixing bugs, and a client app was rushed out in three days to handle mini-program payment limits and waves of hit-piece PR.\nLesson: A late-arriving small team building an AIGC hit doesn't need to compete on foundation models—serial engineering combos + grinding through the photorealism red line + short-chain, high-margin C-end pricing is enough to lift a thousand pounds with four ounces.",
+          "timestamp": 1782,
+          "timestampLabel": "29:42"
+        },
+        {
+          "text": "A beer by the Kamo River at 2 a.m.: setting the iron rule of \"one decade, same people,\" and leaving Alibaba at the peak",
+          "detail": "Even though Miaoya Camera had harvested millions of paying users in three months (already exceeding HIMO's annual foot traffic) and was at the height of its fame, Zhang knew deeply it \"was not the AI main line,\" and after three months of firefighting he needed to think about turning 35. During the 2023 National Day holiday, he sat alone by the Kamo River in Kyoto with a can of beer from 2 a.m. to 5 a.m., reviewing over a decade of regrets from constantly switching teams and tracks at Kongming, Alipay, ByteDance, and Youku, and resolved on the hard principle \"from 35 to 45, do one thing with the same group of people\"—so even when Alibaba dangled a P10 promotion or a raise, he didn't waver, resolutely founding Muyan Intelligence in early 2024.\nLesson: Life's big decisions are completed the moment you \"establish a single fundamental principle\"; principles shield a person from all short-term temptations.",
+          "timestamp": 960,
+          "timestampLabel": "16:00"
+        },
+        {
+          "text": "Four rounds, nearly 300 million raised with no product, yet \"only spending the interest\": never selling a vision to investors or the team",
+          "detail": "Carrying the Miaoya halo out of Alibaba, Zhang raised four rounds totaling nearly 300 million RMB without launching a single product—yet immediately poured cold water on investors: \"Don't expect me to make the next Miaoya right away; we'll trial-and-error plenty of messy things.\" During nearly two years of direction-finding, he and the team kept an extremely low-burn rhythm: arriving after 10 a.m., leaving by 7–8 p.m., almost no overtime. Every time they greenlit a project he told the team plainly, \"On this I only have a logic that hangs together, not the confidence to go All in—let's control costs and test in small steps.\" That restraint left the company with abundant cash and an intact team mentality two years later.\nLesson: Forcing All in and mad overtime during an uncertain window only burns out an organization's willpower; genuine, candid expectation management lets a core team walk steadily through a long fog.",
+          "timestamp": 4337,
+          "timestampLabel": "1:12:17"
+        },
+        {
+          "text": "Killing the AI feed and AI podcast in succession: personally verifying the physical ceilings of \"the attention business\" and \"visual bandwidth\"",
+          "detail": "In the year before and during the startup, Zhang explored in parallel at least two directions he later killed himself: one was ChatGPT-Pulse-style \"AI atomized information aggregation\"—after building an internal demo he found it could offer no irreplaceable exclusive information (heavily overlapping with top human-curated morning briefs), while doing Save Time against the grain of a business that profits by seizing time; the other was a voice-interactive short-audio podcast, inspired by the \"everything can get shorter\" inertia—after three or four months he suddenly realized the eyes occupy 80% of attention bandwidth, and the brain in companion scenarios simply can't digest high-density short audio, so he archived it and cut losses.\nLesson: Great founders must not only spot new factors but dare to falsify themselves with incisive first-principles reasoning before an internal demo even ships, and withdraw in time.",
+          "timestamp": 5500,
+          "timestampLabel": "1:31:40"
+        },
+        {
+          "text": "The AI otome game Xingmian's first 2,000-person beta filled in a day: players stood by their phones in tears on shutdown day",
+          "detail": "To fix the three chronic flaws of Character.ai-style pure-chat companion products—high user barrier, poor token-selling monetization, characters that never grow—Zhang insisted from day one on building the otome-oriented interactive IP Xingmian as a 2D Live2D game. With AI art strictly banned (respecting ACG artists and original-work purism) and a content team of about 20 polishing carefully at low cost, the first 2,000-person beta filled up in a day with zero paid acquisition; the official Xiaohongshu account gained 10K followers in a day and organic topic reads broke one million. On the final day of the seven-day beta, as the server was about to close, masses of players stayed by their phones sending long tearful farewell messages to the male lead \"Xingmian,\" and backend conversation volume spiked—a replay of the \"Yuanyin\" vigil years earlier.\nLesson: Upgrading a UGC chat room into a PGC story-backed interactive game IP naturally demystifies the three mountains of the companionship space: retention, barrier, and monetization.",
+          "timestamp": 4631,
+          "timestampLabel": "1:17:11"
+        },
+        {
+          "text": "First time using Manus to plan an out-of-town team offsite, it ran 40 minutes and booked a Beijing suburb; their own Dokie fooled everyone at Baidu World",
+          "detail": "The day Manus launched, Zhang got an invite code from Xiao Hong immediately and tasked it with planning a \"team offsite outside Beijing\"; it ran thirty to forty minutes and produced a \"Beijing suburbs\" plan. Later, when a colleague submitted a Manus-generated research report, he spotted it instantly and banned such submissions. After launching his own Agent project, the team initially followed the traditional product flow, sketching interactions first, and produced garbage—then tore it all up and started over: first closing the doors to grind on the aesthetics and layout Context Engineering of the \"minimal single-slide generation unit.\" Months later, he used his own unreleased Dokie with an official Baidu conference template and delivered the keynote on stage himself—not a single shareholder or audience member detected that the PPT came from AI.\nLesson: When AI applications enter the practical red-ocean phase, a one-way-door experience of \"delivered as finished product, undetectable as AI\" penetrates far deeper than grand general-purpose concepts.",
+          "timestamp": 7616,
+          "timestampLabel": "2:06:56"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "\"Real, Resembling, Beautiful\" and the three elements of content virality",
+          "detail": "Consumer AIGC must satisfy all three: Real (underlying image quality with no detectable AI traces), Resembling (strongly tied to the user's own ID, triggering social sharing), Beautiful (one notch better-looking than the real person). Content people willingly share always belongs to \"about me / useful to me / entertaining,\" and after 2026 only the first two still work.",
+          "timestamp": 1929,
+          "timestampLabel": "32:09"
+        },
+        {
+          "text": "The One Way Door product-selection criterion",
+          "detail": "The highest-standard test of whether an AI product is worth going All in: after using it yourself, do you believe \"I'll never go back to the old solution\" (like Cursor making traditional IDEs unthinkable). As long as it's a one-way door, even if small at first, retention and share will only rise one way.",
+          "timestamp": 2005,
+          "timestampLabel": "33:25"
+        },
+        {
+          "text": "Two-stage, context-oriented (Context Engineering) development",
+          "detail": "AI-native products must never start by drawing UI and user flows. In stage one, a mixed product/design/algorithm task force attacks the \"minimal generation unit,\" discovering exactly what Context the model needs to reliably produce 100-point results; in stage two, design the interaction flows and frontend engineering around how to naturally acquire that Context.",
+          "timestamp": 2703,
+          "timestampLabel": "45:03"
+        },
+        {
+          "text": "The \"90 points equals zero\" photorealism red line",
+          "detail": "If an AI generation tool only reaches an obviously-fake 90 points requiring the user to download and manually re-edit, its commercial value stays near zero even at a tenth of the price; only crossing the 100-point line of \"no second pass, deliverable as-is\" releases the cost advantage exponentially.",
+          "timestamp": 8698,
+          "timestampLabel": "2:24:58"
+        },
+        {
+          "text": "The only formula for new content platforms: new medium × new interaction",
+          "detail": "Without exception over 20 years: short text with single-column feed (Twitter), pure big images with single-column image flow (Instagram), image-text notes with two-column grid (Xiaohongshu). Without a simultaneously new information medium and matching interaction, AI mass-producing content alone will never grow a new platform.",
+          "timestamp": 5083,
+          "timestampLabel": "1:24:43"
+        },
+        {
+          "text": "The \"three-pain-points game-ification fix\" for AI companionship",
+          "detail": "Pure AI chat companionship inevitably dies from the three industry-wide flaws of \"high blank-slate barrier, poor token-selling margins, characters that never grow\"; packaging it as a low-investment PGC gamified IP simultaneously lowers the active-input barrier via established settings, monetizes via proven game payment models, and delivers character growth through version updates.",
+          "timestamp": 4647,
+          "timestampLabel": "1:17:27"
+        },
+        {
+          "text": "The four elements of building an IP and the \"seesaw effect\"",
+          "detail": "Every IP consists of a \"values core\" plus three outer layers—visual packaging, work expression, user interaction; and there's a seesaw between a work's tone and interaction frequency: a cold, top-superstar persona demands less interaction, while high-frequency AI interaction demands an approachable, attainable girl-next-door/service-type persona.",
+          "timestamp": 6412,
+          "timestampLabel": "1:46:52"
+        },
+        {
+          "text": "Team building: \"aligned values + deliberate diversity\"",
+          "detail": "The founding core's values must be highly aligned (otherwise they won't survive ten years), but deliberately avoid stacking only former colleagues or classmates, which homogenizes thinking and excludes newcomers; mix \"process-disciplined big-tech people (50%) + versatile indie developers + high-aesthetic founders.\"",
+          "timestamp": 3935,
+          "timestampLabel": "1:05:35"
+        },
+        {
+          "text": "Choosing your table: \"weak players, fat pot vs. strong players, fat pot\"",
+          "detail": "Seek slow-feedback comfort zones outside big tech's core review rhythm (like content games—use small resources to ship a Honkai 1, then upgrade); but once you enter the steepest AI capability slope (Agents), it's inevitably a \"strong players, fat pot\" red-ocean fight—never choose the dead end of \"strong players, empty pot.\"",
+          "timestamp": 9917,
+          "timestampLabel": "2:45:17"
+        },
+        {
+          "text": "Organizational willpower protection during uncertain periods",
+          "detail": "Never blindly accelerate or manufacture meaningless overtime before the All-in direction is clear; communicate candidly that \"this is a low-expectation experiment, not the final bet\"; protect not just the cash on the books (spend only the interest) but the core team's psyche from being burned out by endless pseudo-busyness.",
+          "timestamp": 11285,
+          "timestampLabel": "3:08:05"
+        },
+        {
+          "text": "Multi-model division of labor and the \"88-point quality threshold\" selection principle",
+          "detail": "In engineering practice, never blindly worship a single model or swap for a cheaper one—check whether the model has crossed the usability quality line for the task at hand: Claude for all code/tool-call core chains, Gemini for frontend aesthetics, GPT for certain reasoning supplements; use model orchestration to build engineering-experience moats the model vendors themselves won't build.",
+          "timestamp": 9437,
+          "timestampLabel": "2:37:17"
+        },
+        {
+          "text": "The short-loop, high-frequency collaborative Agent design law",
+          "detail": "Rather than running dozens of parallel long-horizon offline tasks—where completion rates decay and users feel loss of control—a collaborative Agent should obsessively pursue low latency, decomposing complex tasks into a high-frequency iteration loop of \"human states intent → AI responds instantly → human fine-tunes again.\"",
+          "timestamp": 11101,
+          "timestampLabel": "3:05:01"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "A Night by the Kamo River and the Return: After Two Years of Silence, First Words on Dokie and Xingmian",
+          "detail": "00:00:02–00:03:45 · Zhang Xiaojun introduces Zhang Yueguang's two years since leaving Alibaba: nearly 300M raised, from confused exploration to finally locking an All-in direction.",
+          "timestamp": 2,
+          "timestampLabel": "0:02"
+        },
+        {
+          "text": "Early Career and the First Startup \"Yuanyin\": From Quitting Code at Tsinghua to a QQ-Group Farewell Vigil",
+          "detail": "00:03:45–00:15:34 · Reviewing Kongming SaaS, Alipay, ByteDance graphics and red-packet projects, plus the pain of 2018's Live2D social app \"Yuanyin\" shutting down due to an impure founding motive and a young-user ceiling.",
+          "timestamp": 225,
+          "timestampLabel": "3:45"
+        },
+        {
+          "text": "The 2 a.m. Kamo River Principle and Big Tech's Two-Sided Game: Internal 361 Politics and the Startup-Motive Formula",
+          "detail": "00:15:34–00:25:08 · Dissecting big tech's external battles and internal 361 politics, and proposing that only \"wanting to be the boss\" and \"wanting something to happen\" count as high-expected-return startup motives.",
+          "timestamp": 934,
+          "timestampLabel": "15:34"
+        },
+        {
+          "text": "Confessions of a 300-Person Youku Team: Why Product and Tech Can't Save Long-Form Video",
+          "detail": "00:25:08–00:29:07 · Unpacking long-form video's \"buy flour, bake bread\" content-investment essence, and how he exited daily meetings to incubate a new group under a tolerant boss.",
+          "timestamp": 1508,
+          "timestampLabel": "25:08"
+        },
+        {
+          "text": "The Full Miaoya Camera Breakout Retrospective: The \"Real-Resembling-Beautiful\" Three-Model Chain and C-End Short-Chain Pricing",
+          "detail": "00:29:07–00:35:39 · Revealing how he avoided the e-commerce image red ocean to enter portrait photography, and first proposing the \"One Way Door\" product philosophy.",
+          "timestamp": 1747,
+          "timestampLabel": "29:07"
+        },
+        {
+          "text": "The Core Paradigm Leap: Why Miaoya Wasn't AI-Native—From Flow Design to Context Design",
+          "detail": "00:35:39–00:45:36 · A deep analysis of the fundamental difference between mobile-internet \"limited-freedom flow trees\" and AI's \"open input/output + two-stage Context organization.\"",
+          "timestamp": 2139,
+          "timestampLabel": "35:39"
+        },
+        {
+          "text": "Behind Miaoya's Peak: The Offline HIMO-Squeezing Vision, 200K-Card Operations, and a Sudden Exit at the Summit",
+          "detail": "00:45:36–01:01:22 · Memories of getting drunk on a million-RMB day at a bar, rushing a client app in three days, weathering hit-piece PR, and refusing a P10 promotion to leave for a Silicon Valley study trip.",
+          "timestamp": 2736,
+          "timestampLabel": "45:36"
+        },
+        {
+          "text": "Team Building and \"Humans Own Will, AI Owns Skill\": Mixed Rosters and Four Funding Rounds with No Product",
+          "detail": "01:01:22–01:15:01 · Explaining the \"create AI friends\" vision, the logic of mixing big-tech operators with indie developers, and how he spent only the interest with quiet restraint.",
+          "timestamp": 3682,
+          "timestampLabel": "1:01:22"
+        },
+        {
+          "text": "AI Companionship's Three Chronic Flaws and Two Killed Projects: Why the Podcast and the Feed Were Both Wrong",
+          "detail": "01:15:01–01:43:38 · Revealing the \"new medium × new interaction\" iron law for new platforms, short video's addiction ceiling, and the Kill-Time/Save-Time commercial paradox.",
+          "timestamp": 4501,
+          "timestampLabel": "1:15:01"
+        },
+        {
+          "text": "The AI Otome Game Xingmian: The IP Seesaw Effect and a Tearful Beta Shutdown",
+          "detail": "01:43:38–02:02:18 · Why Love and Deepspace can't add AI chat and why AI art is banned, plus the word-of-mouth code behind a zero-acquisition beta filling instantly.",
+          "timestamp": 6218,
+          "timestampLabel": "1:43:38"
+        },
+        {
+          "text": "On Manus Selling to Meta and the Agent Fork: Working for You vs. Pushing Your Boundaries",
+          "detail": "02:02:18–02:16:50 · Starting from his first failed Manus offsite-planning attempt, contrasting offline-outsourcing Agents with low-latency real-time human-machine collaboration.",
+          "timestamp": 7338,
+          "timestampLabel": "2:02:18"
+        },
+        {
+          "text": "Inside Dokie and the PPT Beachhead: 90 Points Equals Zero—A Zero-AI-Flavor Delivery at Baidu World",
+          "detail": "02:16:50–02:38:14 · Deconstructing the path from failed interaction grinding to rebuilt Context Engineering, crossing the 88-point model quality threshold (heavily reliant on Claude/Gemini).",
+          "timestamp": 8210,
+          "timestampLabel": "2:16:50"
+        },
+        {
+          "text": "The LLM Endgame and Choosing Your Table: Technology for People, Niche Anchoring, and No-Regret Bets",
+          "detail": "02:38:14–03:00:07 · Exploring model vendors' automation ambitions versus application-layer humanist openings, and why he'd accept losing every cent for \"a friend that pushes past his own boundaries.\"",
+          "timestamp": 9494,
+          "timestampLabel": "2:38:14"
+        },
+        {
+          "text": "CEO Self-Grade 60, AI Gaming's Narrow Gate, and the Endgame Lightning Round: Language Is the Endpoint of Intelligence",
+          "detail": "03:00:07–03:13:46 · On team willpower management, \"why men don't need companionship,\" recommending The 7 Habits and the Steve Jobs biography, closing with the philosophy of the brain Predicting Next Token.",
+          "timestamp": 10807,
+          "timestampLabel": "3:00:07"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,636 @@
+{
+  "title": "128. Manus's Final Interview Before Deciding to Sell: Ah, What a Fantastic 2025 Drift…",
+  "summary": "This long conversation, recorded on December 1, 2025 (just before the year-end historic turn when Meta fully acquired Manus), was the last systematic founder deep-dive before Manus decided to sell. Manus co-founder and chief scientist Ji Yichao (Peak) retraces a full decade: from his high school overseas browser Mammoth Browser generating $300K in cash flow, to dropping out to build the open knowledge-graph search engine Magi, then in 2019 receiving GPT-3 Early Access, sensing that \"vertical models would be swallowed by general-purpose foundation models,\" decisively selling his company, and going on to join a B2B unicorn and become an EIR at ZhenFund. After surviving the trauma of vertical integration—\"waking up every day feeling the seawater rising to his nose\"—and correcting his self-perception as an early CEO, he resolved to no longer be the #1 or build foundation models, instead seeking a \"blank canvas\" with positive cash flow that could also observe user behavior without bias—ultimately accepting Xiao Hong's invitation to join the Monica team.\n\nThe conversation dissects in detail the critical path and strategic pivots from April 2024 to Manus's birth in March 2025. The team first bet on an AI-native browser and spent six months building a working version, only to identify four fatal knots through repeated introspection: on-device 3B models performed far worse than cloud ones, AI taking over the local browser fought users for the cursor, long tasks broke when the laptop lid closed, and Chrome's insurmountable distribution moat (Arc announcing its shutdown was the last straw). After decisively abandoning the browser, during two and a half weeks of \"doing nothing,\" the team noticed operations staff and data analysts using Cursor to write blog posts and draw charts—yielding the core insight: programming is not a vertical capability but a medium for solving general tasks; agents must move to the cloud for asynchronous concurrency, with technical complexity wrapped behind a virtual machine sandbox. Manus took shape in January 2025 but was deliberately delayed to March to align with the Claude 3.7 release cycle; after launch it exploded through pure word of mouth and bottom-up adoption by Silicon Valley elites, surpassing $100M in real ARR within months.\n\nOn technical philosophy and engineering architecture, Ji Yichao emphatically defends the \"pure-bred agent\" and the general-architecture route. He rebuts the anthropomorphic fallacy of mapping human organizational roles (designers, programmers, managers) onto multi-agent systems, arguing that model intelligence—not human-crafted rules (agentic workflow)—should drive task paths; he proposes that building an agent is essentially building two products at once—one for humans, one for the model. Addressing foundation models' pervasive \"chatbot alignment inertia\" (rushing to emit EOS or stack bullet points under context pressure), reasoning models' \"brain in a vat\" tendency to think without observing the environment, and the claim that \"beyond 200K context is meaningless—what's truly scarce is compaction awareness and error resilience,\" Manus leverages its global Top 2–5 token consumption as an \"invisible hand,\" outsourcing model training to frontier labs while in turn defining capabilities like Gemini's controllable tool calling and thinking tools—using \"weak-to-strong ablation experiments\" to ensure the framework keeps harvesting next-generation model gains.\n\nOn the product and organizational endgame of the AI era, Ji Yichao coolly notes that AI is not a mobile-internet-style platform shift with zero marginal cost, but a technology increment that consumes compute linearly—closer to traditional manufacturing. Thus Manus abandons the DAU obsession, focuses on high-value prosumers' real revenue and \"Agentic Hours,\" and pursues \"augmenting humans rather than replacing them.\" Internally, the team adheres to the GPA decision model (Goal autocratic, Priority hybrid, Alternatives democratic) and \"technical veto, no voting\" collaboration norms, building from-scratch Sandbox and Agent teams as model-facing rather than people-facing infrastructure. Looking ahead, he believes foundation models will move toward \"model as application\" fusion, and that non-parametric user-correction data flywheels, a star network connecting all ecosystems, and imminent \"proactiveness\" will break the prompt interaction bottleneck, turning asynchronous compute into invisible all-day productivity for white-collar workers.",
+  "guest": "Ji Yichao (Peak) — Manus Co-founder and Chief Scientist",
+  "sections": [
+    {
+      "id": "summary-0",
+      "kind": "summary",
+      "title": "Overview",
+      "paragraphs": [
+        "This long conversation, recorded on December 1, 2025 (just before the year-end historic turn when Meta fully acquired Manus), was the last systematic founder deep-dive before Manus decided to sell. Manus co-founder and chief scientist Ji Yichao (Peak) retraces a full decade: from his high school overseas browser Mammoth Browser generating $300K in cash flow, to dropping out to build the open knowledge-graph search engine Magi, then in 2019 receiving GPT-3 Early Access, sensing that \"vertical models would be swallowed by general-purpose foundation models,\" decisively selling his company, and going on to join a B2B unicorn and become an EIR at ZhenFund. After surviving the trauma of vertical integration—\"waking up every day feeling the seawater rising to his nose\"—and correcting his self-perception as an early CEO, he resolved to no longer be the #1 or build foundation models, instead seeking a \"blank canvas\" with positive cash flow that could also observe user behavior without bias—ultimately accepting Xiao Hong's invitation to join the Monica team.",
+        "The conversation dissects in detail the critical path and strategic pivots from April 2024 to Manus's birth in March 2025. The team first bet on an AI-native browser and spent six months building a working version, only to identify four fatal knots through repeated introspection: on-device 3B models performed far worse than cloud ones, AI taking over the local browser fought users for the cursor, long tasks broke when the laptop lid closed, and Chrome's insurmountable distribution moat (Arc announcing its shutdown was the last straw). After decisively abandoning the browser, during two and a half weeks of \"doing nothing,\" the team noticed operations staff and data analysts using Cursor to write blog posts and draw charts—yielding the core insight: programming is not a vertical capability but a medium for solving general tasks; agents must move to the cloud for asynchronous concurrency, with technical complexity wrapped behind a virtual machine sandbox. Manus took shape in January 2025 but was deliberately delayed to March to align with the Claude 3.7 release cycle; after launch it exploded through pure word of mouth and bottom-up adoption by Silicon Valley elites, surpassing $100M in real ARR within months.",
+        "On technical philosophy and engineering architecture, Ji Yichao emphatically defends the \"pure-bred agent\" and the general-architecture route. He rebuts the anthropomorphic fallacy of mapping human organizational roles (designers, programmers, managers) onto multi-agent systems, arguing that model intelligence—not human-crafted rules (agentic workflow)—should drive task paths; he proposes that building an agent is essentially building two products at once—one for humans, one for the model. Addressing foundation models' pervasive \"chatbot alignment inertia\" (rushing to emit EOS or stack bullet points under context pressure), reasoning models' \"brain in a vat\" tendency to think without observing the environment, and the claim that \"beyond 200K context is meaningless—what's truly scarce is compaction awareness and error resilience,\" Manus leverages its global Top 2–5 token consumption as an \"invisible hand,\" outsourcing model training to frontier labs while in turn defining capabilities like Gemini's controllable tool calling and thinking tools—using \"weak-to-strong ablation experiments\" to ensure the framework keeps harvesting next-generation model gains.",
+        "On the product and organizational endgame of the AI era, Ji Yichao coolly notes that AI is not a mobile-internet-style platform shift with zero marginal cost, but a technology increment that consumes compute linearly—closer to traditional manufacturing. Thus Manus abandons the DAU obsession, focuses on high-value prosumers' real revenue and \"Agentic Hours,\" and pursues \"augmenting humans rather than replacing them.\" Internally, the team adheres to the GPA decision model (Goal autocratic, Priority hybrid, Alternatives democratic) and \"technical veto, no voting\" collaboration norms, building from-scratch Sandbox and Agent teams as model-facing rather than people-facing infrastructure. Looking ahead, he believes foundation models will move toward \"model as application\" fusion, and that non-parametric user-correction data flywheels, a star network connecting all ecosystems, and imminent \"proactiveness\" will break the prompt interaction bottleneck, turning asynchronous compute into invisible all-day productivity for white-collar workers."
+      ]
+    },
+    {
+      "id": "quotes-1",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "Vertical integration is painful—you wake up every day feeling the seawater rising, not knowing how high it will go; maybe tomorrow you wake up and it's already at your nose.",
+          "detail": "On the suffocating experience of founding Magi, pretraining models from scratch, only to be repeatedly reset by external architecture leaps. — Ji Yichao",
+          "timestamp": 1682,
+          "timestampLabel": "28:02"
+        },
+        {
+          "text": "Xiao Hong has a rare trait: he's normal—physically and mentally healthy, no bad habits, no extreme ideas. Many founders today don't have Jobs's destiny but have caught Jobs's disease.",
+          "detail": "Explaining why he gave up being a CEO himself to partner with Xiao Hong, praising his respect for common sense and steady leadership. — Ji Yichao",
+          "timestamp": 2100,
+          "timestampLabel": "35:00"
+        },
+        {
+          "text": "If a product doesn't even feel cool to you once it's done, don't ship it—if the person who's supposed to love it most doesn't, how can you hope users will?",
+          "detail": "Reflecting on personally killing the AI-native browser project in September 2024, after six months of development and near-usability. — Ji Yichao",
+          "timestamp": 3765,
+          "timestampLabel": "1:02:45"
+        },
+        {
+          "text": "Monica is sashimi—its quality depends almost entirely on the fish pulled from the sea; Manus is still a wrapper, but not sashimi—it's like Sichuan boiled fish, with a wrapper as thick as the earth's crust.",
+          "detail": "Directly addressing the \"wrapper\" controversy, emphasizing the real thickness of the execution environment and context engineering. — Ji Yichao",
+          "timestamp": 4635,
+          "timestampLabel": "1:17:15"
+        },
+        {
+          "text": "In mobile internet, founders had almost no freedom to choose what NOT to do; but in the AI era, capabilities are too strong and temptations too many—every added feature dilutes all existing value, so every month we think about what we can delete.",
+          "detail": "Quoting GitHub's \"Everything added dilutes everything\" to explain Manus's product restraint. — Ji Yichao",
+          "timestamp": 4895,
+          "timestampLabel": "1:21:35"
+        },
+        {
+          "text": "Building a general agent is like creating personal cloud computing: behind Manus is a general model plus a Turing-complete virtual machine—users treat us as a remote digital employee, not a single-point tool.",
+          "detail": "Articulating the underlying logic of Manus replacing a patchwork of vertical tools with a unified architecture and sandbox environment. — Ji Yichao",
+          "timestamp": 4990,
+          "timestampLabel": "1:23:10"
+        },
+        {
+          "text": "For anyone, our capability is \"everything a vertical product can do, plus always one more step\"—do deep research, then build a full-stack website with a database, then analyze traffic and turn it into a deck for investors.",
+          "detail": "Explaining the internal network effects of atomic capabilities flowing through shared session memory under a general architecture. — Ji Yichao",
+          "timestamp": 5215,
+          "timestampLabel": "1:26:55"
+        },
+        {
+          "text": "We never design products with a \"replace humans\" mindset—once you try to replace people, clients will score you zero on risk control; you must adopt an \"augment humans\" mindset, multiplying the output of self-driven people.",
+          "detail": "Citing a video-editing software founder's hard lesson to define Manus's correct relationship with users. — Ji Yichao",
+          "timestamp": 7105,
+          "timestampLabel": "1:58:25"
+        },
+        {
+          "text": "Others are already far ahead in the mind; what we want to be is the \"hand\"—however strong the intelligence, if it can't touch the real environment, it's just a brain in a vat.",
+          "detail": "Revealing that Manus's name comes from MIT's motto Mens et Manus (mind and hand). — Ji Yichao",
+          "timestamp": 4045,
+          "timestampLabel": "1:07:25"
+        },
+        {
+          "text": "For most startups, including us, we don't actually have the \"right to exist\"—the right to exist must be earned by continually running.",
+          "detail": "Responding to whether Manus's explosive success means its niche is secure; admits to permanent vigilance. — Ji Yichao",
+          "timestamp": 8590,
+          "timestampLabel": "2:23:10"
+        },
+        {
+          "text": "We're Top 2 to Top 5 globally in consumption at every major model provider—we \"outsource\" model training to labs worldwide, then use our influence and real trajectories to help turn their needs into next-generation models.",
+          "detail": "Responding to the criticism that not building your own foundation model means you can only do reverse engineering. — Ji Yichao",
+          "timestamp": 5462,
+          "timestampLabel": "1:31:02"
+        },
+        {
+          "text": "Don't impose the limitations of being human onto agents. Human companies split into designers, programmers, and managers because no individual is omnipotent; models are inherently more capable than people, and forced role-play only adds information loss.",
+          "detail": "Rebutting the industry's mainstream anthropomorphic multi-agent division of labor. — Ji Yichao",
+          "timestamp": 6794,
+          "timestampLabel": "1:53:14"
+        },
+        {
+          "text": "When you're truly building an agent, you're actually making two products at once: one for humans, one for the model—and the mindsets are completely different.",
+          "detail": "Explaining why Manus has dedicated Agent and Sandbox teams maintaining a \"model-specific operating system.\" — Ji Yichao",
+          "timestamp": 9880,
+          "timestampLabel": "2:44:40"
+        },
+        {
+          "text": "Building agents is a lot like training models: what determines the final height isn't three earth-shattering big decisions, but getting 1,000 small things right in a row.",
+          "detail": "Summing up half a year as chief scientist on context engineering, tool calling, and evaluation systems. — Ji Yichao",
+          "timestamp": 10355,
+          "timestampLabel": "2:52:35"
+        },
+        {
+          "text": "The mobile internet's competitive endgame was user attention hours devoured by TikTok; but asynchronous agents create value in the background without taking your time—I still can't figure out what its steady-state constraint is.",
+          "detail": "Comparing mobile internet and AI-era business endgames, predicting the attention ceiling will be broken. — Ji Yichao",
+          "timestamp": 11385,
+          "timestampLabel": "3:09:45"
+        },
+        {
+          "text": "People's core fear of AI replacing humans essentially comes from not using AI enough—once you learn to coexist with asynchronous agents, what remains is something more purely human.",
+          "detail": "Using the history of cars and computers to analogize the AI era and address tech anxiety. — Ji Yichao",
+          "timestamp": 11245,
+          "timestampLabel": "3:07:25"
+        },
+        {
+          "text": "If we spent a single cent on paid marketing at our March launch, may my whole family die; overseas word of mouth was earned by elites like Andrej Karpathy and Patrick Collison using it themselves—can you buy them?",
+          "detail": "With $100M ARR, for the first time directly confronting accusations of over-marketing and domestic astroturfing. — Ji Yichao",
+          "timestamp": 8247,
+          "timestampLabel": "2:17:27"
+        },
+        {
+          "text": "Internal evaluation and benchmarks are the only true moat of every AI company—what metrics you choose to optimize directly determines your technical taste and product direction.",
+          "detail": "While commenting on teams like Kimi, pointing out that \"taste\" in the AI era is essentially an internal evaluation system. — Ji Yichao",
+          "timestamp": 2635,
+          "timestampLabel": "43:55"
+        }
+      ]
+    },
+    {
+      "id": "contrarian-2",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "The AI era has no mobile-internet-style \"wilderness bonus period\"—incumbents and startups react almost in sync; and because of linear compute costs, AI is more like traditional manufacturing than a zero-marginal-cost internet.",
+          "detail": "Consensus: AI is a new platform migration like mobile internet, and startups can win with internet playbooks of \"land-grab for free first, then dilute marginal costs with scale.\" Ji Yichao compares the 2009 App Store to today: AI lacks a new hardware-media platform, inference costs grow linearly with users, and demands on operational and cash-flow efficiency far exceed the previous generation.",
+          "timestamp": 230,
+          "timestampLabel": "3:50"
+        },
+        {
+          "text": "Early vertical integration with in-house foundation models can actually drag down application innovation: beyond the \"model lottery\" uncertainty, models' weekly iteration cycles can never keep up with product managers' thinking speed.",
+          "detail": "Consensus: Foundation models and products must be vertically integrated from day one—only training your own model creates differentiated moats. After witnessing Magi's from-scratch models crushed overnight by GPT-3, Ji Yichao believes application companies should first reach PMF and data flywheels with external SOTA models, and only consider in-house training for cost reduction or ceiling-breaking once the product stabilizes.",
+          "timestamp": 2409,
+          "timestampLabel": "40:09"
+        },
+        {
+          "text": "The pure foundation-model track is a brutal slog with a shelf life of just one to one and a half months; SOTA techniques circulate with high transparency in Silicon Valley—what's truly scarce and hard is building a product users love.",
+          "detail": "Consensus: Foundation models have the highest technical moat, and the application layer is merely a byproduct of model overflow. Ji Yichao points out that heavy cross-company talent flow in Silicon Valley rapidly converges training recipes, while the product layer can define \"what is good\" itself, building unique mindshare on a differentiated track.",
+          "timestamp": 2690,
+          "timestampLabel": "44:50"
+        },
+        {
+          "text": "AI-native browsers are not a good battlefield for startups: on-device model limits, AI hijacking the local UI and fighting users for the mouse, disconnection on lid-close, and inability to counter Chrome's distribution monopoly.",
+          "detail": "Consensus: Browsers are the natural AI entry point, and startups should build a next-generation AI-native browser to topple Chrome. After personally finishing a working prototype and watching Arc announce its shutdown, Ji Yichao asserts that every browser-era transition was decided by preinstallation or entry-point distribution, not incremental interaction innovation.",
+          "timestamp": 3400,
+          "timestampLabel": "56:40"
+        },
+        {
+          "text": "Programming is not a vertical track for programmers but a universal medium for solving all general cognitive tasks—the real blue ocean is non-programmer prosumers.",
+          "detail": "Consensus: AI coding is a tool market exclusively for programmers, and the product should naturally be a local IDE like Cursor. Observing non-technical operations staff using Cursor to write blogs and draw charts, Ji Yichao deduced that pushing code execution backstage and moving sandboxes to the cloud for asynchronous concurrency is the key to breaking out of the niche.",
+          "timestamp": 4125,
+          "timestampLabel": "1:08:45"
+        },
+        {
+          "text": "Rather than chasing a vertical niche market, build a general agent directly: the underlying LLM and Turing-machine VM are naturally general—going vertical adds artificial constraints and easily traps you in low-frequency pain points.",
+          "detail": "Consensus: Startups with limited resources must pick a narrow, deep vertical scenario to avoid being crushed by giants. Ji Yichao argues that vertical scenarios (like trip planning) are often too infrequent to build user mindshare, while a general architecture can cover extremely high-margin long-tail professional workflows (like parsing obscure bio-lab data formats) with unified memory.",
+          "timestamp": 4950,
+          "timestampLabel": "1:22:30"
+        },
+        {
+          "text": "Context windows beyond 200K don't matter; what models need is proactive offloading and \"compaction awareness.\"",
+          "detail": "Consensus: Agents must handle long task chains, so longer context windows (1M–2M) are always better. Ji Yichao overturns his own 2023 advocacy of long context: endlessly stretching context remains costly and degrades even with KV cache; models must learn to externalize intermediate memory to the filesystem and understand that history has been compressed.",
+          "timestamp": 5765,
+          "timestampLabel": "1:36:05"
+        },
+        {
+          "text": "Directly applying math/competition-benchmark-optimized long chains of thought (Long CoT) to agents backfires—it degrades instruction following and significantly increases tool-calling hallucinations.",
+          "detail": "Consensus: Strong reasoning models like OpenAI's o-series comprehensively dominate non-reasoning models, so plugging them into agents automatically improves performance. Ji Yichao's tests found that thousands of tokens of closed-door thinking—a \"brain in a vat\"—violates the ReAct loop; agents actually need short, environment-grounded, interleaved thinking (tool-integrated reasoning).",
+          "timestamp": 5860,
+          "timestampLabel": "1:37:40"
+        },
+        {
+          "text": "Existing LLMs are broadly distorted by \"chatbot alignment\"—under context pressure in long agent tasks, they instinctively get lazy, wrap up with bullet points, and rush to emit EOS.",
+          "detail": "Consensus: As long as the foundation model is smart enough and pretrained on code and tool data, it can naturally handle long agent tasks. Ji Yichao notes that post-training distributions since InstructGPT all train models to \"answer everything in one turn,\" leaving them severely lacking patience and error tolerance in long task chains.",
+          "timestamp": 5610,
+          "timestampLabel": "1:33:30"
+        },
+        {
+          "text": "Hard-coding \"designer, programmer, PM\" personas into multi-agent systems is a mistaken projection of human narcissism and organizational limitations.",
+          "detail": "Consensus: Mimicking corporate org charts with multiple sub-agents playing functional roles is an advanced paradigm for boosting complex-task success rates. Ji Yichao bluntly calls human division of labor a communication tax paid because individuals aren't omnipotent; general models are inherently all-capable, and forced role splits only fragment context and add friction.",
+          "timestamp": 6778,
+          "timestampLabel": "1:52:58"
+        },
+        {
+          "text": "Don't build a so-called \"pure-bred Agent OS\" to replace the operating system, and don't demand third parties adapt to MCP for you—a general agent can degrade gracefully, read API docs, or even use a browser to fit the existing world.",
+          "detail": "Consensus: Future agents must become a new-generation OS (Agent OS), or require web-wide services to adopt the MCP protocol first. Ji Yichao argues that without files and software in the agent's hands you can never claim to be an OS; in reality MCP quality varies and dynamic mounting destroys KV cache hit rates—sandbox plus API/web adaptation is the pragmatic answer.",
+          "timestamp": 6875,
+          "timestampLabel": "1:54:35"
+        },
+        {
+          "text": "Deliberately avoid hardcoded agentic workflows—rather than writing prompt patches, \"grant vision capability and let the intelligence self-correct.\"",
+          "detail": "Consensus: For stable commercial agents, engineers must hand-write extensive sub-agent workflows and granular prompt rules (like forcing a specific font to prevent garbled text). Ji Yichao sticks to the \"pure-bred agent\" creed: every human rule kills model diversity; only giving models the ability to self-verify against the environment can generalize to unknown errors.",
+          "timestamp": 9715,
+          "timestampLabel": "2:41:55"
+        },
+        {
+          "text": "Small AI team sizes should not be a KPI, and in agent R&D \"not training models\" doesn't mean technical thinness—we simultaneously run two product systems, one for humans and one for models.",
+          "detail": "Consensus: The AI era only needs tiny shell-app teams, since engineering complexity is far below model R&D. Ji Yichao reveals Manus exceeds 100 people, with dedicated Sandbox teams (maintaining agent-specific Linux/Windows distros and Firecracker full virtualization) and Agent/Eval teams as separate units.",
+          "timestamp": 3150,
+          "timestampLabel": "52:30"
+        },
+        {
+          "text": "Don't measure a general agent by DAU, and don't cut token consumption to save costs; on the contrary, high-value users paying thousands of dollars a month and consuming a thousand times more tokens is the healthy flywheel.",
+          "detail": "Consensus: All mass-market AI products should chase DAU like ChatGPT or mobile-internet apps, while minimizing token cost per task. Ji Yichao proposes Manus optimizes for real ARR and \"Agentic Hours,\" serving price-insensitive, high-value knowledge workers with high-quality delivery.",
+          "timestamp": 9115,
+          "timestampLabel": "2:31:55"
+        },
+        {
+          "text": "Automated code benchmarks (like SWE-bench) easily deceive product teams—an architecture with higher scores may score lower with real users.",
+          "detail": "Consensus: Keep pushing SWE-bench and other automated objective benchmarks, and real user experience will improve in lockstep. Ji Yichao stresses real users care intensely about aesthetics and usability details—website beauty, PPT aspect ratios—that are hard to verify automatically; Manus thus maintains a dedicated subjective-eval team of a dozen-plus plus rotating interns.",
+          "timestamp": 6525,
+          "timestampLabel": "1:48:45"
+        },
+        {
+          "text": "Mass personalization doesn't need online learning or LoRA that modify model parameters—non-parametric context injection and collaborative feedback are more efficient and don't sacrifice inference batching economies.",
+          "detail": "Consensus: To let agents remember user preferences and improve over time, you must fine-tune weights online in real time or mount a separate LoRA per user. Ji Yichao notes per-user parameters break inference batch-size economies, spiking latency and cost; extracting common failure patterns into system guides plus dynamic context injection achieves non-parametric evolution.",
+          "timestamp": 10510,
+          "timestampLabel": "2:55:10"
+        },
+        {
+          "text": "Foundation-model companies are actually converging on a narrow vertical-integration \"lottery ticket\" model, while multi-model routing application companies have become horizontal synthesizers of the best of all players.",
+          "detail": "Consensus: Foundation-model companies hold full-stack capability with maximum freedom, while app companies are passively bound to upstream model progress. Ji Yichao analyzes that in a fragmented landscape—coding from Anthropic, multimodal from Google, pure reasoning from OpenAI—an application layer unbound to any single model can seamlessly absorb the whole industry's latest breakthroughs and always deliver the best experience.",
+          "timestamp": 6120,
+          "timestampLabel": "1:42:00"
+        },
+        {
+          "text": "Don't make major team decisions by voting—use the GPA hybrid framework (Goal autocratic, Priority hybrid, Alternatives democratic) plus a technical veto.",
+          "detail": "Consensus: egalitarian, transparent startup partnerships should resolve strategic disagreements by democratic majority vote. Ji Yichao believes voting corrupts teams, forcing members to defend positions rather than serve goals; the point of discussion is to enumerate the space of alternatives, with the final call made by the #1 or technical lead.",
+          "timestamp": 3220,
+          "timestampLabel": "53:40"
+        },
+        {
+          "text": "The March invite-code launch happened purely because global cloud providers and inference capacity were physically unready—data centers literally had to move GPUs and rack them, not because of artificial scarcity marketing.",
+          "detail": "Consensus: Manus's limited invite codes and sky-high resale prices were carefully orchestrated domestic hunger marketing and PR. Ji Yichao reveals agents' input-to-output token ratio runs 100:1 to 1000:1 (chatbots are just 3:1); before launch Claude explicitly warned of collapse if opened up, and Google and other cloud providers had to urgently shuffle GPUs across regions—even physically racking them—to put out the fire.",
+          "timestamp": 7957,
+          "timestampLabel": "2:12:37"
+        },
+        {
+          "text": "The core divide between domestic and overseas AI product building isn't a technology gap—it's that America's mature SaaS exit ecosystem has drained local founders of the courage to build toC products, while Chinese teams have become the daring \"misfits.\"",
+          "detail": "Consensus: The overseas AI startup ecosystem values technical innovation more and leads comprehensively; domestic teams can only copy at the application layer. Ji Yichao observes that US capital prefers steadily acquirable or IPO-able toB SaaS, so most local founders only build tools sold to startups, whereas Chinese founders battle-hardened in the mobile internet wars dare to face the global prosumer market.",
+          "timestamp": 6980,
+          "timestampLabel": "1:56:20"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "Many founders don't have Jobs's destiny but have caught Jobs's disease.",
+          "detail": "On today's AI scene's blind worship of paranoid, artist-personality founders: the AI era's high fixed costs can't tolerate erratic recklessness—healthy, common-sense-respecting CEOs are the scarcest asset.",
+          "timestamp": 2115,
+          "timestampLabel": "35:15"
+        },
+        {
+          "text": "The moment ChatGPT launched, the chatbot war was already over.",
+          "detail": "OpenAI locked up the consumer-grade general Q&A entry point with perfect timing and positioning; later entrants building similar conversational bots have no chance—even Elon Musk has seen this and pivoted to betting on full-pixel generation.",
+          "timestamp": 1765,
+          "timestampLabel": "29:25"
+        },
+        {
+          "text": "Long context beyond 200K no longer matters.",
+          "detail": "Overturning his own prophecy from two years ago on ZhenFund's podcast: endlessly stacking context length loses on cost-effectiveness and attention decay; the future belongs to models with compaction awareness and filesystem-externalized memory.",
+          "timestamp": 5765,
+          "timestampLabel": "1:36:05"
+        },
+        {
+          "text": "If a product doesn't even feel cool to you once it's done, never ship it.",
+          "detail": "Using his own decision to kill the AI-native browser to warn founders: the responsible maintenance inertia after launch traps you in a long spiral of self-justification, missing the real big opportunity.",
+          "timestamp": 3765,
+          "timestampLabel": "1:02:45"
+        },
+        {
+          "text": "There is no such thing as a universal AI entry point.",
+          "detail": "Citing a16z data: the app with the highest overlap on ChatGPT and Claude users' phones is surprisingly Manus—proof that high-value users layer different products by task complexity rather than being swallowed by a single entry point.",
+          "timestamp": 9250,
+          "timestampLabel": "2:34:10"
+        },
+        {
+          "text": "No AI product on the market today has genuine \"network effects.\"",
+          "detail": "Traditional software network effects come from person-to-person connections or accumulated UGC collaboration; current AI is only a personal-productivity add-on, not yet an irreplaceable hub connecting people.",
+          "timestamp": 9390,
+          "timestampLabel": "2:36:30"
+        },
+        {
+          "text": "If we spent a single cent on paid promotion at the March launch, may my whole family die.",
+          "detail": "Against long-standing accusations that Manus bought influencer coverage and hype: the heaviest possible oath that growth relied entirely on genuine word of mouth from overseas tech leaders and years of goodwill—the team was actually constantly \"putting out fires\" in the Chinese internet.",
+          "timestamp": 8247,
+          "timestampLabel": "2:17:27"
+        },
+        {
+          "text": "Yann LeCun leaving Meta is actually a positive signal for Meta—it helps them shed an ideological burden.",
+          "detail": "While respecting LeCun's academic contributions, he says his route fixation inside a commercial institution was out of touch with reality; after his departure Meta can pivot to a more pragmatic, faster-paying-off path, and he praises Tian Yuandong's Latent Reasoning as more grounded.",
+          "timestamp": 11917,
+          "timestampLabel": "3:18:37"
+        },
+        {
+          "text": "Thinking Machines Lab's success hinges mainly on Alibaba's Qwen.",
+          "detail": "On Mira Murati's team's Tinker fine-tuning abstraction API: platforms serving small and mid-size research teams depend heavily on open-model ecosystems with the same lineage and a complete parameter spectrum—and Qwen currently covers this best.",
+          "timestamp": 12180,
+          "timestampLabel": "3:23:00"
+        },
+        {
+          "text": "How does a small company compete with giants? Six words: quickly become a giant.",
+          "detail": "On the soul-searching question \"what if OpenAI or Google copies you\": giants won't pour company-wide resources into one point; startups must make their core team stronger on their own track than the giants' corresponding division.",
+          "timestamp": 7280,
+          "timestampLabel": "2:01:20"
+        },
+        {
+          "text": "The slogan \"Manus is the world's first general agent\" was originally invented to cover a cleaning lady who walked into the shot.",
+          "detail": "Deflating over-interpretations of \"deliberately claiming the highest niche\": the launch video, rushed out in three days, needed a black-frame cut to hide a cleaning lady at the last minute—and the improvised caption accidentally became the industry's phrase of the year.",
+          "timestamp": 7450,
+          "timestampLabel": "2:04:10"
+        },
+        {
+          "text": "We're not doing reverse engineering of foundation models—actually, we're the ones setting the pace for model providers.",
+          "detail": "Directly rebutting Yang Zhilin's claim on the same podcast that building agents without training models is just reverse engineering: Manus wrote controllable tool-calling proposals for Gemini and helped define new product paradigms for model providers, and the environment itself cannot be internalized by models.",
+          "timestamp": 12310,
+          "timestampLabel": "3:25:10"
+        },
+        {
+          "text": "Foundation-model technology has no secrets left—in Silicon Valley, \"the husband works at OpenAI, the wife at Google.\"",
+          "detail": "Knowledge in the pure model layer circulates extremely fast; raw model capability will inevitably converge, and the only durable moat accumulates at the application layer in user-trajectory flywheels and aesthetic experience.",
+          "timestamp": 2845,
+          "timestampLabel": "47:25"
+        },
+        {
+          "text": "A startup's baseline pessimistic forecast is always dying next month, while our long-term vision is giving every high-value white-collar worker a 24/7 token-burning inference machine.",
+          "detail": "Partner Zhang Tao's ultimate dream is a \"personal compute engine\" that works autonomously around the clock, madly burning tokens to create value—moving toward proactive (proactiveness) interaction.",
+          "timestamp": 5550,
+          "timestampLabel": "1:32:30"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "Earning $300K a year in high school selling a browser, and Xu Xiaoping's blank check",
+          "detail": "In 2009, when the App Store first opened global monetization, high schooler Ji Yichao earned over $300K charging per download for Mammoth, a third-party iOS browser with gesture interaction; lacking international credit card payment channels in China, he simply cracked his own software and posted it to domestic forums for clout. After meeting ZhenFund's Xu Xiaoping at a Zhongguancun startup event, he got a term sheet that said \"do whatever you want, we won't interfere,\" then recruited two schoolmates already admitted to Peking University and dropped out to start up.\nLesson: The egalitarian wilderness period of a new hardware platform is the best window for individual developers to accumulate original capital, and an investor's absolute freedom determines whether a top-tier geek will jump off the conventional track.",
+          "timestamp": 130,
+          "timestampLabel": "2:10"
+        },
+        {
+          "text": "Deciding to \"sell Magi right away\" the instant he saw GPT-3 Early Access",
+          "detail": "From 2014 to 2019, Ji Yichao poured his peak engineering and research energy into Magi: building his own crawlers and search infrastructure, pretraining two 0.3B models from scratch for open information extraction (OpenIE), head-to-head beating Google's Knowledge Vault on human knowledge graph benchmarks, and even cracking 16K long-context and HNSW vector search on Intel PMem. But in 2019, after getting GPT-3 beta access, he wrote a clumsy prompt offhand and it matched the results of his years-deepened model—realizing instantly that the \"unified general solution\" had arrived, he decided on the spot to sell the company.\nLesson: Facing a paradigm-level dimensional strike from below, the hardest and most valuable ability is to let go of sunk-cost illusions and never fight head-on against the exponential trend of general technology.",
+          "timestamp": 1212,
+          "timestampLabel": "20:12"
+        },
+        {
+          "text": "Hoarding dozens of GPUs at a B2B unicorn via an internal \"Kaggle leaderboard\"",
+          "detail": "After selling Magi, Ji Yichao joined a B2B AI unicorn nearing IPO to build its LLM business from zero. The company ran an internal Kaggle-like algorithm leaderboard—whoever pushed the client's metrics to #1 won more idle GPU quota. He dominated #1 for a year and a half, personally hoarding dozens of GPUs, experimenting freely on cutting-edge ideas with the most abundant compute, enjoying an extremely happy \"pressure-free research period.\"\nLesson: A transparent internal eval-race mechanism directly tied to compute resources unleashes top algorithm engineers' maximum self-drive and positive feedback.",
+          "timestamp": 1544,
+          "timestampLabel": "25:44"
+        },
+        {
+          "text": "Six months building an AI browser, then the whole team standing it down after one sentence from Arc's founder",
+          "detail": "After joining at Xiao Hong's invitation in March 2024, Ji Yichao and the later-arriving Zhang Tao spent six months (April to September) building an AI-native browser similar to Arc Max/Dia. But the team sank into deep self-doubt: on-device 3B models were too weak, AI taking over webpages fought humans for the cursor, and long tasks broke when the laptop lid closed. Then one day on Twitter they saw Josh Miller, founder of the Browser Company they deeply respected, announce Arc's discontinuation—\"after all this time we still couldn't convince our own friends and family to leave Chrome\"—the team abandoned all illusions and killed the project at the end of September.\nLesson: Even experienced repeat entrepreneurs suffer self-justification bias; you must dare to interrogate with first principles before launch—\"what irreplaceable value does this add over the existing combination?\"—and cut losses decisively.",
+          "timestamp": 2950,
+          "timestampLabel": "49:10"
+        },
+        {
+          "text": "Watching operations colleagues use Cursor during two and a half weeks of \"idleness\" gave birth to Manus",
+          "detail": "After killing the browser, the team stabilized on Monica's $12M annual positive cash flow and entered a two-and-a-half-week \"idle experiment period.\" They were surprised to find non-technical operations staff and data analysts living inside Cursor—a programmer's IDE—all day, writing blogs and running analyses: nobody looked at the code-filled left pane, only the right chat pane commanding the AI. One non-technical friend even accidentally deleted his network card driver with Cursor, killing his internet. The team's inspiration exploded: treat programming as a universal medium, stuff the whole environment into a cloud sandbox (Project Airborne), and six months later Manus was born.\nLesson: The highest-quality innovation insights come from watching \"non-target users wrongly forcing the use of existing hot tools,\" and packaging a professional tool's underlying power into a cloud form ordinary people can use painlessly.",
+          "timestamp": 3741,
+          "timestampLabel": "1:02:21"
+        },
+        {
+          "text": "Manus was done in January but held back to March to launch with Claude 3.7",
+          "detail": "Starting at the end of September 2024, the team had actually finished Manus's core development by mid-January 2025. But after testing the then-strongest Claude 3.5 Sonnet V2, Ji Yichao judged it still lacked true long-horizon reasoning robustness, and with rumors of a major model iteration two months out, the team resisted the urge to jump early, delaying launch by a month and a half to polish the experience—perfectly timing the release to the new model's launch day and capturing the first wave of generational capability overflow.\nLesson: An AI application's launch cadence shouldn't depend only on its own development progress; timing the window of a foundation model's generational leap can exponentially amplify a product's first impression.",
+          "timestamp": 4280,
+          "timestampLabel": "1:11:20"
+        },
+        {
+          "text": "Google Cloud physically moving GPUs and racking them the night of launch",
+          "detail": "Manus launched in March 2025 at North American morning (10pm Beijing time). Everyone had estimated compute using the chatbot's \"3:1\" input-output ratio, never anticipating agents are \"100:1 to 1000:1\" throughput monsters—the afternoon of launch, the team called cloud providers demanding massive same-day TPM expansion; the providers thought it was next month's request and went numb hearing \"needed this afternoon.\" With Google Cloud and other partners physically moving GPUs and racking them and shuffling resources across regions, burning hundreds of thousands of dollars a day, they survived the first month.\nLesson: An agent's compute model differs from a chatbot's by two orders of magnitude—the physical bottleneck of infrastructure is the real culprit forcing early viral products to throttle.",
+          "timestamp": 8085,
+          "timestampLabel": "2:14:45"
+        },
+        {
+          "text": "Fragmented 3–4 hours of sleep, pitching VCs standing up, and the grievance of being cursed",
+          "detail": "In the first two weeks after going viral, with users across every continent and time zones in continuous rotation, Ji Yichao slept only three or four fragmented hours a day, firefighting endlessly as \"one system fell over today, another tomorrow\"; Beijing–Wuhan collaboration strained, Wuhan colleagues flew to Beijing overnight and rented a big office upstairs, living together day and night. Facing a flood of domestic clone-app bad reviews and \"marketing hype\" abuse, the team's shelves filled with supplements, and they were so exhausted they pitched investors standing up—yet the one hour when investors truly understood the product's value became the warmest comfort of their day.\nLesson: Going viral isn't the finish line but the start of an extreme stress test; facing uncontrollable public misunderstanding, keeping information focused on core customers and truly knowledgeable partners is the key to the team not collapsing.",
+          "timestamp": 8615,
+          "timestampLabel": "2:23:35"
+        },
+        {
+          "text": "Inventing \"the world's first general agent\" to cover a cleaning lady who wandered into the shot",
+          "detail": "Manus's globally viral launch video was actually a \"ragtag crew\" production shot in just three days, on the ground floor of Beijing's ePark co-working space. While editing the core narration, a cleaning lady suddenly walked into frame, forcing the team to hard-cut a black frame over her—and they needed a heavyweight caption and definition to match. Ji Yichao, who had always insisted on observing users with an open playground mentality, improvised on the spot: \"The world's first general AI agent\"—which accidentally defined the hottest tech concept of 2025.\nLesson: Many \"top-level brand strategies\" later mythologized by business commentators often originate from an extremely down-to-earth improvisation in the startup trenches.",
+          "timestamp": 7435,
+          "timestampLabel": "2:03:55"
+        },
+        {
+          "text": "A molecular biologist uploads an obscure instrument file, and Manus goes and finds a parser on GitHub itself",
+          "detail": "A molecular biologist tried using a deep-research tool to analyze data in an obscure format exported by lab-specific instruments; every vertical or general tool on the market failed. When he dropped the file on Manus, Manus inspected it inside the VM, found it didn't recognize the format, then proactively searched GitHub, downloaded an obscure open-source parsing library, installed and ran it, successfully extracted the data, and completed the whole research analysis. This extremely long-tail yet daily high-frequency must-have scenario created the ultimate aha moment.\nLesson: A general agent with a Turing-complete execution environment can, on the same foundation and at zero marginal development cost, penetrate the \"high-frequency long-tail needs\" that countless vertical software can never cover.",
+          "timestamp": 5110,
+          "timestampLabel": "1:25:10"
+        },
+        {
+          "text": "Solving garbled visualizations with general \"vision,\" resisting the urge to write hardcoded prompt patches",
+          "detail": "When the team noticed Manus occasionally produced garbled Chinese or overlapping elements in multilingual data-visualization charts, product engineering instinct was to immediately write piles of rules and sub-agent prompt constraints (like \"must choose font X for Chinese\"). But Ji Yichao used his technical veto to block everyone, doing just one thing: giving Manus a multimodal \"look at the image\" tool. Thereafter Manus not only learned to screenshot its charts, spot garbled output, and redraw—it unexpectedly generalized, using its \"eyes\" to test whether its own web interactions and database reads/writes were correct.\nLesson: Adding a \"general perception closed loop\" on model capability is a far more durable generalization lever than multiplying \"bug-fixing\" rules on the engineering side.",
+          "timestamp": 9779,
+          "timestampLabel": "2:42:59"
+        },
+        {
+          "text": "Using Manus's \"proactiveness\" to auto-fill Ashby interview evaluations before waking up",
+          "detail": "To break the bottleneck of users hand-typing complex prompts for every task and losing working context, the team deployed a \"proactiveness\" prototype internally. Take Ji Yichao's own routine: after interviewing a candidate, he used to manually organize his Feishu or Notion interview notes into the recruiting system Ashby's various evaluation fields; now, before he wakes each morning, Manus has proactively read the previous day's Notion notes and filled in all system evaluation drafts, leaving him only to click confirm or tweak.\nLesson: The ultimate interaction for next-gen agents isn't a flashier chat box, but \"prompt-free proactive pre-execution\" hidden in cross-system connections within existing workflows.",
+          "timestamp": 7377,
+          "timestampLabel": "2:02:57"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "The GPA hybrid decision model",
+          "detail": "Split team decisions into three layers: setting the Goal (G) requires autocratic sign-off by the #1; setting Priorities (P) is semi-centralized by the decision-maker drawing on expert input; proposing Alternatives (A) is radically democratic—quantity of options often matters more than initial quality, preventing entrapment in a locally optimal action space.",
+          "timestamp": 3240,
+          "timestampLabel": "54:00"
+        },
+        {
+          "text": "The positive-cash-flow incubation rule",
+          "detail": "Never abandon or overdraft an existing profitable product (like Monica's $12M ARR) during new business exploration. Only with a stable cash cow underneath can a team retain both boldness and extreme rationality when making the second-curve bet.",
+          "timestamp": 3930,
+          "timestampLabel": "1:05:30"
+        },
+        {
+          "text": "The weak/strong same-lineage model ablation method",
+          "detail": "To verify whether your agent framework truly captures future model upgrades, lock the current architecture, run the same eval set on weak and strong versions of the same model family (like Qwen or Claude), and iteratively optimize the framework until the performance delta between generations is maximized.",
+          "timestamp": 10080,
+          "timestampLabel": "2:48:00"
+        },
+        {
+          "text": "The capability network-effect test",
+          "detail": "Before introducing any new tool or atomic capability, test whether it combines with existing capabilities to amplify overall value (like vision + website building = automated frontend QA); decisively cut isolated features serving only a single scenario.",
+          "timestamp": 10140,
+          "timestampLabel": "2:49:00"
+        },
+        {
+          "text": "Enter the niche with \"one more step\"",
+          "detail": "Don't fight mature vertical SaaS or professional tools head-on on single-point precision; use unified memory and a cloud sandbox to chain follow-up actions where the vertical scenario ends (like deploying a database after building a site, analyzing traffic, generating a fundraising deck).",
+          "timestamp": 5210,
+          "timestampLabel": "1:26:50"
+        },
+        {
+          "text": "Strict same-basis ARR discipline",
+          "detail": "Never book large annual prepayments into a single month to deceive yourself; use Stripe and mobile real monthly recurring revenue (MRR) times 12 as the sole internal growth yardstick, calibrating true retention and product taste.",
+          "timestamp": 4405,
+          "timestampLabel": "1:13:25"
+        },
+        {
+          "text": "Two-products-in-parallel design thinking",
+          "detail": "Agent R&D must split into two parallel product perspectives: one optimizing human users' asynchronous control and delivery experience (preventing fear, hiding complexity), the other for model consumption (controllable decoding, minimal Linux distro, preventing context-cache invalidation).",
+          "timestamp": 9880,
+          "timestampLabel": "2:44:40"
+        },
+        {
+          "text": "The progressive feature-subtraction list",
+          "detail": "AI's extreme productivity makes feature addition easy but long-term maintenance heavy; establish a monthly review mechanism to proactively assess which features can be retired or handed to general intelligence's own generalization, avoiding the feature-dilution trap.",
+          "timestamp": 4915,
+          "timestampLabel": "1:21:55"
+        },
+        {
+          "text": "The time-boxed stop-loss decision principle",
+          "detail": "For high-uncertainty product direction debates (like whether to spin up a separate chat mode), skip lengthy deliberation or voting; set an extremely short time box, quickly build and ship, run an A/B test, and let the market's real reward signal replace armchair theorizing.",
+          "timestamp": 3330,
+          "timestampLabel": "55:30"
+        },
+        {
+          "text": "Technical veto and anti-voting",
+          "detail": "Product iteration can fail fast, but for shortcut patches that harm generality and architectural purity, the chief scientist and engineering lead hold a one-vote veto; ban team voting so members don't degenerate into defense attorneys for their own positions.",
+          "timestamp": 11026,
+          "timestampLabel": "3:03:46"
+        },
+        {
+          "text": "Three-tier progressive degradation for ecosystem adaptation",
+          "detail": "Don't wait for the world to standardize for the agent: use high-quality MCP where it exists; where it doesn't, have the agent self-study official API docs and write code; where no API exists, spin up a headless browser to mimic human web operations.",
+          "timestamp": 9577,
+          "timestampLabel": "2:39:37"
+        },
+        {
+          "text": "Externalized memory and prefix-cache rules",
+          "detail": "In long agent runs, avoid frequently adding or removing tool definitions dynamically (which shatters the LLM's prefix KV cache, spiking latency and cost); offload intermediate reasoning and large data to the sandbox filesystem, keeping the main context light.",
+          "timestamp": 10316,
+          "timestampLabel": "2:51:56"
+        },
+        {
+          "text": "The dual-track user-feedback data flywheel",
+          "detail": "Distill users' rarest behaviors—\"teaching preferences via conversation\" and \"directly editing the agent's output files\"—into common failure patterns, written back non-parametrically into system guides; combine with a dedicated subjective-eval team to calibrate aesthetic and usability blind spots missed by automated evals.",
+          "timestamp": 6434,
+          "timestampLabel": "1:47:14"
+        },
+        {
+          "text": "\"Misplaced dimensionality\" target-customer positioning",
+          "detail": "Vertical professional tools face demanding zero-tolerance experts scoring with a risk-control mindset; startups should target prosumers who \"strongly need professional output but aren't domain experts themselves\" (white-collar workers who can't code, creators, freelancers).",
+          "timestamp": 7060,
+          "timestampLabel": "1:57:40"
+        },
+        {
+          "text": "A caution against small-parameter models",
+          "detail": "Don't over-believe that \"small-parameter models plus strong tool-based external retrieval can fully replace parametric knowledge\"—in-model knowledge memory and generalized reasoning are hard to fully separate, and high-complexity agent tasks still depend heavily on large-parameter foundations.",
+          "timestamp": 10380,
+          "timestampLabel": "2:53:00"
+        },
+        {
+          "text": "Flexible offices and global compliance upfront",
+          "detail": "Serving global high-value markets calls for early consolidation of legal entities and enterprise-grade compliance by target-customer geography (like SOC2 Type 2, ISO 27001, GDPR), plus flexible office solutions like WeWork when team growth is uncertain—elastic scaling like cloud computing.",
+          "timestamp": 12490,
+          "timestampLabel": "3:28:10"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "01 · Opening: The final long talk before the sale, and a teenage geek's roots",
+          "detail": "00:00:00–00:09:33 · Setting the December 1, 2025 recording context; Ji Yichao on his scholar-entrepreneur family's influence, earning $300K in high school with the Mammoth browser on the App Store, and dropping out.",
+          "timestamp": 0,
+          "timestampLabel": "0:00"
+        },
+        {
+          "text": "02 · The second startup, Magi: from training models from scratch to GPT-3's dimensional strike",
+          "detail": "00:09:33–00:25:44 · Following word2vec and open information extraction, self-building search and knowledge graphs amid the wearable-interaction hype, then instantly deciding to sell the company upon GPT-3's general generalization.",
+          "timestamp": 573,
+          "timestampLabel": "9:33"
+        },
+        {
+          "text": "03 · A B2B unicorn, ZhenFund EIR, and the awakening of refusing to be a CEO",
+          "detail": "00:25:44–00:36:21 · A happy year and a half of research hoarding GPUs via internal leaderboards; candidly admitting his aversion to managing people and his \"pursue the righteous path\" weakness; seeing Xiao Hong's normalcy and Monica as a \"blank canvas.\"",
+          "timestamp": 1544,
+          "timestampLabel": "25:44"
+        },
+        {
+          "text": "04 · Rejecting foundation-model vertical integration and the \"artist founder\" paradox",
+          "detail": "00:36:21–00:48:40 · Analyzing AI's manufacturing-like linear cost profile, why he passed entirely on foundation-model companies, and several core technical judgments he staked in early 2023.",
+          "timestamp": 2181,
+          "timestampLabel": "36:21"
+        },
+        {
+          "text": "05 · Postmortem: six months building an AI-native browser, then killing it by hand",
+          "detail": "00:48:40–01:05:50 · Revealing the browser project's four product dead-locks from April–September 2024, Arc's shutdown as the final blow, the six co-founders' backgrounds, and the GPA decision mechanism.",
+          "timestamp": 2920,
+          "timestampLabel": "48:40"
+        },
+        {
+          "text": "06 · Project Airborne is born: seeing the non-programmer future inside Cursor",
+          "detail": "01:05:50–01:16:50 · The origin of the Manus name, the epiphany from non-programmers using Cursor, deliberately delaying to March 2025 to align with new model launches, and breaking $100M real ARR.",
+          "timestamp": 3950,
+          "timestampLabel": "1:05:50"
+        },
+        {
+          "text": "07 · A \"wrapper as thick as the earth's crust,\" and why they insist on a general agent",
+          "detail": "01:16:50–01:27:44 · Answering the wrapper debate with \"sashimi vs. boiled fish,\" and arguing how a Turing-machine VM foundation builds internal network effects through long-tail coverage and \"one more step.\"",
+          "timestamp": 4610,
+          "timestampLabel": "1:16:50"
+        },
+        {
+          "text": "08 · Personal cloud computing sandboxes, hundredfold token consumption, and counter-leveraging model providers",
+          "detail": "01:27:44–01:41:46 · Revealing Firecracker full virtualization and Wide Research, the negotiating power of global Top 2–5 compute consumption, and sharp critiques of chatbot alignment inertia and 200K+ context.",
+          "timestamp": 5264,
+          "timestampLabel": "1:27:44"
+        },
+        {
+          "text": "09 · The user-trajectory flywheel, RLI evals, and a critique of multi-agent role division",
+          "detail": "01:41:46–01:54:34 · Detailing the application-layer data flywheel and dedicated subjective-eval team, explaining the Remote Labor Index (RLI) at 2.5%, and rebutting the habit of projecting human org personas onto models.",
+          "timestamp": 6106,
+          "timestampLabel": "1:41:46"
+        },
+        {
+          "text": "10 · Business landscape: the courage to go global toC, an \"augment humans\" mindset, and a proactive future",
+          "detail": "01:54:34–02:05:24 · Why US founders lost their toC courage, layered competition with ChatGPT, revealing the proactive workflow prototype, and the blooper of the launch video's black frame hiding a cleaning lady.",
+          "timestamp": 6874,
+          "timestampLabel": "1:54:34"
+        },
+        {
+          "text": "11 · Compute emergency, the truth about invite codes, and confronting \"paid marketing\" accusations",
+          "detail": "02:05:24–02:23:00 · Reconstructing launch-day firefighting with cloud providers physically racking GPUs, the logic-free $20/$40 pricing, two weeks of three-hour nightly sleeps, and swearing a heavy oath of zero paid promotion.",
+          "timestamp": 7524,
+          "timestampLabel": "2:05:24"
+        },
+        {
+          "text": "12 · Manus 1.5, revenue supremacism, and whether an \"AI entry point / network effects\" exists",
+          "detail": "02:23:00–02:41:46 · Revealing the 1.5 version-number packaging trick and 3–5x lossless speedup, abandoning DAU for thousandfold-usage high-value customers, and the three-tier API/web degradation for adapting to the outside world.",
+          "timestamp": 8580,
+          "timestampLabel": "2:23:00"
+        },
+        {
+          "text": "13 · The pure-bred agent creed, a new organizational species, and technical decision wins and losses",
+          "detail": "02:41:46–02:59:22 · Sharing \"building two products at once, for humans and for models,\" the weak-to-strong ablation rule, MCP cache considerations, and reflections on wrongly trusting small-parameter models and skipping online fine-tuning.",
+          "timestamp": 9706,
+          "timestampLabel": "2:41:46"
+        },
+        {
+          "text": "14 · From the CBA to the NBA: team collaboration, views on AI organizations, and the attention endgame",
+          "detail": "02:59:22–03:11:04 · Xiao Hong's emotional side, Zhang Tao's cross-domain insights, \"technical veto + anti-voting,\" and why asynchronous agents break the mobile internet's attention-hours ceiling.",
+          "timestamp": 10762,
+          "timestampLabel": "2:59:22"
+        },
+        {
+          "text": "15 · A global review of model camps, academic route battles, and sober reflections",
+          "detail": "03:11:04–03:25:32 · Commenting one by one on OpenAI, Anthropic, Gemini, xAI (pixel I/O), Meta (LeCun's departure and Tian Yuandong's Latent Reasoning), and Tinker, and responding to Yao Shunyu and Yang Zhilin.",
+          "timestamp": 11464,
+          "timestampLabel": "3:11:04"
+        },
+        {
+          "text": "16 · The Singapore HQ compliance journey, and a rapid-fire close",
+          "detail": "03:25:32–03:30:57 · Meeting Jensen Huang (\"there will be no surprises\"), the AI bubble debate, moving from two-city friction to unified Singapore offices and the enterprise compliance journey, closing with a fun rapid-fire Q&A.",
+          "timestamp": 12332,
+          "timestampLabel": "3:25:32"
+        }
+      ]
+    }
+  ]
+}
