@@ -1,0 +1,564 @@
+{
+  "title": "106. Wang He on Embodied AI: An Academic Backwater's Rise and the Man-Made Chaos After the Capital Frenzy",
+  "summary": "This two-and-a-half-hour deep interview traces the academic and entrepreneurial journey of Wang He—Assistant Professor at Peking University and Founder & CTO of Galbot—reconstructing the full arc of how \"Embodied AI\" went from an academic branch of computer vision to a capital-market darling. Wang He points out that Embodied AI was not initiated by traditional mechanical control or industrial robotics scholars. Instead, between 2019 and 2020, the computer vision community, seeking to break through the ceiling of \"Passive Perception\" and static internet data, proposed the new narrative of the \"Perception-Action Loop,\" which then gradually absorbed reinforcement learning and robot control schools. He also systematically dissects the essential relationship between vision, language, and intelligence: language is a low-dimensional compression tool and long-horizon planning crutch evolved by higher-order intelligence, not intelligence itself. The reason VLMs lag significantly behind LLMs lies in a fundamental bottleneck: internet image-text data covers a far smaller fraction of real human visual experience than internet text covers of human language.\n\nThe interview details Wang He's winding personal path from semiconductor physics to embodied AI.admitted to Tsinghua's microelectronics program through a physics Olympiad, he went to Stanford for an EE PhD, but after repeatedly dropping chips into hydrofluoric acid in the cleanroom, he decisively quit and joined Leo Guibas's lab, winning one of two coveted slots against eight other competitors (many top-ranked from Tsinghua and SJTU) thanks to his physics-modeling mindset. Two core PhD projects laid the technical foundation for everything that followed: a three-year effort—eventually Eurographics Best Paper nominee—on \"learning multi-step interactions from human videos\" plus an \"autonomous-driving smart cup\"; and the NOCS category-level 6D pose estimation work, which pioneered the mixed-reality synthetic data paradigm by carrying an RGB-D camera through Bay Area IKEAs to capture real tabletop backgrounds and fusing them with 3D renders. In 2020 he declined Kai-Fu Lee's advice to \"do autonomous driving,\" ignored the \"household robots are 50 years away\" cold water and the allure of big-tech螺丝钉 jobs, and returned to China to join Peking University. Alongside Ce Wu (Lu Cewu) at Shanghai Jiao Tong, the two formed a lone north-south vanguard for embodied AI, and in late 2022 Wang He established China's first Embodied AI Research Center at BAAI.\n\nOn industrial deployment, Wang He offers a highly pragmatic engineering and business methodology. On hardware, Galbot chose wheeled bases plus mature 7-DOF harmonic collaborative arms, deliberately avoiding dual-leg platforms, planetary roller screws, and cable-driven solutions that have yet to reach mass production—adopting a \"no high-failure-rate parts unless necessary\" selection principle to first crack 20-hour high-intensity unattended pharmacies and retail/industrial sorting. On data and models, Wang He confronts the industry's biggest pain point: a 10,000-robot teleoperation data factory would cost hundreds of millions to a billion RMB per month, with monthly hardware iterations rendering collected data obsolete. Hence real data makes up just 1% or less of Galbot's training data; 99% is powered by its in-house physics-simulation synthetic data pipeline, supplemented by real-robot data flyback and reinforcement learning to close the final 2% long-tail error.\n\nFacing the capital frenzy ignited by ChatGPT and PaLM-E, Wang He sharply criticizes industry chaos in both China and the US: some companies sell robots incapable of real work and make customers build their own data-collection facilities, even hiding teleoperation in public demos—\"destroying the industry's rice bowl.\" He proposes a hard standard of \"productivity is the product\": robots must complete closed-loop work with efficiency no worse than humans, and warns that if US and Chinese leaders cannot achieve 10,000-unit-scale autonomous productivity within five years, the entire track will be falsified as \"all bubble,\" repeating the industrial-vision plight of only a few hundred million RMB in revenue after a decade. Against the grand backdrop of China's deep aging and labor cliff, he candidly acknowledges that biomimetic central nervous control still has decades of exploration ahead and calls for taming short-term fantasies, while stressing that every job a robot replaces creates rigid economic value of roughly 200,000–300,000 RMB per year. He also shares behind-the-scenes details of eating boiled pork slices at the same table as Jensen Huang and showing him synthetic-data progress.",
+  "guest": "Wang He (Assistant Professor at Peking University; Founder & CTO of Galbot)",
+  "sections": [
+    {
+      "id": "summary-0",
+      "kind": "summary",
+      "title": "Overview",
+      "paragraphs": [
+        "This two-and-a-half-hour deep interview traces the academic and entrepreneurial journey of Wang He—Assistant Professor at Peking University and Founder & CTO of Galbot—reconstructing the full arc of how \"Embodied AI\" went from an academic branch of computer vision to a capital-market darling. Wang He points out that Embodied AI was not initiated by traditional mechanical control or industrial robotics scholars. Instead, between 2019 and 2020, the computer vision community, seeking to break through the ceiling of \"Passive Perception\" and static internet data, proposed the new narrative of the \"Perception-Action Loop,\" which then gradually absorbed reinforcement learning and robot control schools. He also systematically dissects the essential relationship between vision, language, and intelligence: language is a low-dimensional compression tool and long-horizon planning crutch evolved by higher-order intelligence, not intelligence itself. The reason VLMs lag significantly behind LLMs lies in a fundamental bottleneck: internet image-text data covers a far smaller fraction of real human visual experience than internet text covers of human language.",
+        "The interview details Wang He's winding personal path from semiconductor physics to embodied AI.admitted to Tsinghua's microelectronics program through a physics Olympiad, he went to Stanford for an EE PhD, but after repeatedly dropping chips into hydrofluoric acid in the cleanroom, he decisively quit and joined Leo Guibas's lab, winning one of two coveted slots against eight other competitors (many top-ranked from Tsinghua and SJTU) thanks to his physics-modeling mindset. Two core PhD projects laid the technical foundation for everything that followed: a three-year effort—eventually Eurographics Best Paper nominee—on \"learning multi-step interactions from human videos\" plus an \"autonomous-driving smart cup\"; and the NOCS category-level 6D pose estimation work, which pioneered the mixed-reality synthetic data paradigm by carrying an RGB-D camera through Bay Area IKEAs to capture real tabletop backgrounds and fusing them with 3D renders. In 2020 he declined Kai-Fu Lee's advice to \"do autonomous driving,\" ignored the \"household robots are 50 years away\" cold water and the allure of big-tech螺丝钉 jobs, and returned to China to join Peking University. Alongside Ce Wu (Lu Cewu) at Shanghai Jiao Tong, the two formed a lone north-south vanguard for embodied AI, and in late 2022 Wang He established China's first Embodied AI Research Center at BAAI.",
+        "On industrial deployment, Wang He offers a highly pragmatic engineering and business methodology. On hardware, Galbot chose wheeled bases plus mature 7-DOF harmonic collaborative arms, deliberately avoiding dual-leg platforms, planetary roller screws, and cable-driven solutions that have yet to reach mass production—adopting a \"no high-failure-rate parts unless necessary\" selection principle to first crack 20-hour high-intensity unattended pharmacies and retail/industrial sorting. On data and models, Wang He confronts the industry's biggest pain point: a 10,000-robot teleoperation data factory would cost hundreds of millions to a billion RMB per month, with monthly hardware iterations rendering collected data obsolete. Hence real data makes up just 1% or less of Galbot's training data; 99% is powered by its in-house physics-simulation synthetic data pipeline, supplemented by real-robot data flyback and reinforcement learning to close the final 2% long-tail error.",
+        "Facing the capital frenzy ignited by ChatGPT and PaLM-E, Wang He sharply criticizes industry chaos in both China and the US: some companies sell robots incapable of real work and make customers build their own data-collection facilities, even hiding teleoperation in public demos—\"destroying the industry's rice bowl.\" He proposes a hard standard of \"productivity is the product\": robots must complete closed-loop work with efficiency no worse than humans, and warns that if US and Chinese leaders cannot achieve 10,000-unit-scale autonomous productivity within five years, the entire track will be falsified as \"all bubble,\" repeating the industrial-vision plight of only a few hundred million RMB in revenue after a decade. Against the grand backdrop of China's deep aging and labor cliff, he candidly acknowledges that biomimetic central nervous control still has decades of exploration ahead and calls for taming short-term fantasies, while stressing that every job a robot replaces creates rigid economic value of roughly 200,000–300,000 RMB per year. He also shares behind-the-scenes details of eating boiled pork slices at the same table as Jensen Huang and showing him synthetic-data progress."
+      ]
+    },
+    {
+      "id": "quotes-1",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "\"If within five years we can't achieve 10,000-unit-scale productivity, our field is falsified—bubble, all bubble.\"",
+          "detail": "On the commercial life-or-death line after the embodied-AI capital frenzy: the industry must deliver proof of real work. — Wang He",
+          "timestamp": 8418,
+          "timestampLabel": "2:20:18"
+        },
+        {
+          "text": "\"Large-model people say 'intelligence is the product.' I believe the key to healthy humanoid robot development today is 'productivity is the product.'\"",
+          "detail": "Defining the core commercial deliverable for embodied AI: success is judged not by flashy demos or research shells sold, but by new productivity created per unit of time. — Wang He",
+          "timestamp": 7915,
+          "timestampLabel": "2:11:55"
+        },
+        {
+          "text": "\"The essence of intelligence is the ability to react to circumstances and achieve goals when facing different challenges and demands in your environment; language is not the essence of intelligence—it's a compressed communication method that only extremely advanced intelligence evolved.\"",
+          "detail": "Rebutting the view that \"language is intelligence and vision doesn't produce intelligence,\" citing foraging, predator-evading flying insects and pure visual-motor biological models. — Wang He",
+          "timestamp": 1158,
+          "timestampLabel": "19:18"
+        },
+        {
+          "text": "\"In the Internet AI era, the vision community realized we only had perception, no action—you give me an image, I say it's a cat, and that's the end of it.\"",
+          "detail": "Capturing in one line why the computer vision community launched the Embodied AI movement: the perception-action loop had to be built. — Wang He",
+          "timestamp": 1595,
+          "timestampLabel": "26:35"
+        },
+        {
+          "text": "\"A robot is worth more than a car but comes in volumes bigger than a smartphone. More expensive than cars, higher volume than phones—if that works, it's the world's number one industry.\"",
+          "detail": "Explaining why capital flooded into embodied AI overnight after PaLM-E proposed a general-purpose robot paradigm. — Wang He",
+          "timestamp": 5212,
+          "timestampLabel": "1:26:52"
+        },
+        {
+          "text": "\"Doing real work means 'don't add unreliable or unnecessary parts unless required.' To-B customers only care whether you're more reliable than humans and work longer—they don't care if you have legs or wheels.\"",
+          "detail": "Responding to skepticism about Galbot's wheeled dual-arm rather than bipedal humanoid choice: pragmatic commercial delivery trumps form-factor obsession. — Wang He",
+          "timestamp": 5845,
+          "timestampLabel": "1:37:25"
+        },
+        {
+          "text": "\"If a VLM can understand the real world, can it really not follow a Donald Duck or Mickey Mouse cartoon? The gap between physics rendering and the real world must be smaller than the gap between Mickey Mouse and reality.\"",
+          "detail": "A vivid analogy demolishing the popular bias that \"once you add the visual modality, sim-to-real becomes impossible.\" — Wang He",
+          "timestamp": 7548,
+          "timestampLabel": "2:05:48"
+        },
+        {
+          "text": "\"Why do so many people oppose synthetic data? The core reason is simple—they're selling machines. 'I don't believe in synthetic data, so buy my robots first and teleoperate; teleoperate enough and skills will emerge.'\"",
+          "detail": "Exposing the real commercial motive behind denying synthetic data and advocating pure real-data collection. — Wang He",
+          "timestamp": 7755,
+          "timestampLabel": "2:09:15"
+        },
+        {
+          "text": "\"Promising people 'if you collect data you can train it, if you build a factory you'll get skills, I sell the robots, you collect and train, and tomorrow they're your employees'—these models are terrifying. They're smashing the industry's rice bowl.\"",
+          "detail": "Attacking the short-term squeeze of selling work-incapable robots as \"productivity\" so customers collect data. — Wang He",
+          "timestamp": 8580,
+          "timestampLabel": "2:23:00"
+        },
+        {
+          "text": "\"Some people in China are extremely bold—they dare not tell people they're teleoperating when in fact they are. A fully teleop-free public live demonstration should be only the first hurdle.\"",
+          "detail": "Proposing two hard thresholds for distinguishing real from fake embodied AI companies: hurdle one, a public teleop-free live demo; hurdle two, on-site normalized operations data reports. — Wang He",
+          "timestamp": 8197,
+          "timestampLabel": "2:16:37"
+        },
+        {
+          "text": "\"Don't think humanoid robots lack economic value just because they aren't general enough yet—every job one can do fills 200,000–300,000 RMB of rigid labor value per year; ten thousand robots is nearly a ten-billion economic scale.\"",
+          "detail": "Contrasting LLM monetization difficulty with robots' direct labor-replacement output, revealing the solid foundation of embodied AI's commercial viability. — Wang He",
+          "timestamp": 9040,
+          "timestampLabel": "2:30:40"
+        },
+        {
+          "text": "\"Japan lacks labor, and nearby China, Vietnam, and Cambodia can patch it up and keep things running. But if China lacks 100 million workers, who in the world will supply us 100 million workers?\"",
+          "detail": "From China's deep aging and declining birthrate, on why embodied AI must not become a bubble—it's a matter of national and social urgency. — Wang He",
+          "timestamp": 8525,
+          "timestampLabel": "2:22:05"
+        },
+        {
+          "text": "\"In a big company you're just a cog: a decent salary, but no power to decide what to do. Building my own team back home, I feel far more ownership.\"",
+          "detail": "Reflecting on his choice in late 2020 to forgo big-tech interviews in Silicon Valley and return to Peking University to build an embodied AI lab from scratch. — Wang He",
+          "timestamp": 4950,
+          "timestampLabel": "1:22:30"
+        },
+        {
+          "text": "\"We should keep the radiance of Zhuge Liang-style idealism, but in solving problems blend in some Cao Cao—combining strategic positioning and resource orchestration while never losing the original heart of serving humanity.\"",
+          "detail": "Recommending Romance of the Three Kingdoms, on his fused understanding of entrepreneurial leadership and founding purpose. — Wang He",
+          "timestamp": 9295,
+          "timestampLabel": "2:34:55"
+        },
+        {
+          "text": "\"I'm not a pure academic chasing dozens of CVPR/ICCV papers a year. When you focus all your energy on the one or two things that truly need breakthroughs, time is actually enough.\"",
+          "detail": "Answering whether he has enough research time while both founding a company and serving as a PKU professor, criticizing padded-publication academic rat races. — Wang He",
+          "timestamp": 9435,
+          "timestampLabel": "2:37:15"
+        },
+        {
+          "text": "\"Intelligence in the physical world necessarily requires a body, and that data doesn't exist on the internet. Every real-world application that involves hands-on work needs this kind of intelligence and data—so we should start immediately.\"",
+          "detail": "Recounting the underlying reasoning when he led the case for and founded China's first Embodied AI Research Center at BAAI in 2022. — Wang He",
+          "timestamp": 360,
+          "timestampLabel": "6:00"
+        }
+      ]
+    },
+    {
+      "id": "contrarian-2",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "Embodied AI did not grow out of traditional robotics; it was a new academic narrative invented by computer vision scholars to break through the ceiling of \"passive perception of static images,\" with traditional mechanics and control scholars not involved at the start.",
+          "detail": "Consensus: Embodied AI is simply traditional robotics plus AI under a new name, evolved and led by mechanical, control, and robotics departments.",
+          "timestamp": 605,
+          "timestampLabel": "10:05"
+        },
+        {
+          "text": "Language is by no means the essence of intelligence; it is a one-dimensional, low-dimensional compression and long-horizon planning tool evolved only by humanity's extremely high-order intelligence. Language-less creatures possess pure visual and motor-control intelligence far exceeding today's VLAs.",
+          "detail": "Consensus: \"Language is intelligence\" is an iron law in AI; language is a more fundamental modality than vision, and without language models there's no real intelligence.",
+          "timestamp": 1068,
+          "timestampLabel": "17:48"
+        },
+        {
+          "text": "The root cause of VLMs underperforming LLMs is not weak model architecture but that digitized images and videos on the internet cover only a sliver of real human visual experience—far less than internet text covers of human language.",
+          "detail": "Consensus: The internet already has massive image and video data; VLM lag is mainly due to immature vision encoders or cross-modal alignment algorithms.",
+          "timestamp": 6020,
+          "timestampLabel": "1:40:20"
+        },
+        {
+          "text": "Building a \"fully general VLA that can do everything\" within a year or two is impossible; the only viable path today is \"restricted atomic skills (locomotion, grasping, placement), with strong generalization across objects, materials, and cross-brand stores.\"",
+          "detail": "Consensus: Embodied AI should directly mirror ChatGPT's general paradigm—build a universal brain in one step that understands any instruction and performs any physical operation.",
+          "timestamp": 6125,
+          "timestampLabel": "1:42:05"
+        },
+        {
+          "text": "The first step of humanoid robot commercialization shouldn't grind on un-mass-produced hardware like bipedal legs, planetary roller screws, or cable drives; a mature wheeled base plus 7-DOF harmonic collaborative arms already covers commercial and industrial scenarios at the million-to-ten-million unit scale globally.",
+          "detail": "Consensus: To build humanoid robots you must go straight to full humanoids with legs, equipped with screws, cable drives, and other cutting-edge mechanics—or it doesn't count as a real humanoid.",
+          "timestamp": 5495,
+          "timestampLabel": "1:31:35"
+        },
+        {
+          "text": "Counterintuitively, the embodied AI industry has a strong winner-take-all head effect: full-stack hardware-software complexity is too high and the early market too small for mid- and tail players to catch the productization gap forged by well-funded leaders—the head may swallow most of a market of several hundred thousand units.",
+          "detail": "Consensus: Robot application scenarios are fragmented and, like EVs, bloom in diversity—every vertical will host many competitors and can't be monopolized by a few leaders.",
+          "timestamp": 6649,
+          "timestampLabel": "1:50:49"
+        },
+        {
+          "text": "The pure real-data route of bulk-buying real robots and hiring teleoperators is a false proposition that can't pencil out before commercial closure: 10,000 full-size humanoids cost over a billion RMB in hardware alone; with two-shift teleoperation plus annotation and QC, monthly upkeep runs into hundreds of millions—and monthly hardware iterations rapidly obsolete historical data.",
+          "detail": "Consensus: Like Tesla's autonomous driving, just flooding the market with real-robot collection centers and piling up massive human-teleoperated real data will get embodied AI over the line fastest via real-data scale effects.",
+          "timestamp": 6958,
+          "timestampLabel": "1:55:58"
+        },
+        {
+          "text": "\"Adding the visual modality makes sim-to-real impossible\" is flatly wrong: in the small-model era, physical rendering already cracked grasping transparent broken glass; in the VLM-based VLA era, a large model that can follow Mickey Mouse cartoons simply doesn't care about the minor visual differences between renders and real footage.",
+          "detail": "Consensus: Simulator physics and visuals both have unbridgeable sim-to-real gaps—Unitree can walk via simulation only because it uses proprioceptive joint states; add vision for manipulation and you must collect real-robot data.",
+          "timestamp": 7473,
+          "timestampLabel": "2:04:33"
+        },
+        {
+          "text": "The industry's loud claims that \"synthetic data is useless, you must use real data\" often stem not from academic disagreement but commercial arbitrage—only by denying synthetic data can you sell work-incapable robots to customers who then build data-collection plants.",
+          "detail": "Consensus: Robot companies' \"synthetic vs. real data\" debates are purely differences in technical conviction and academic路线.",
+          "timestamp": 7180,
+          "timestampLabel": "1:59:40"
+        },
+        {
+          "text": "Embodied AI today runs on \"productivity is the product,\" not \"intelligence is the product\"—no demand for a fully autonomous end-to-end solution out of the gate; even with human-in-zone fallback, as long as the robot's per-hour work efficiency and duration in its own zone match humans, it's a real product.",
+          "detail": "Consensus: Robot products must first achieve human-like fully unattended end-to-end general intelligence—or as long as the model demo is flashy enough to sell to research institutions, that counts as commercial success.",
+          "timestamp": 7915,
+          "timestampLabel": "2:11:55"
+        },
+        {
+          "text": "Though embodied AI's generality is far below LLMs, its per-unit commercial monetization is actually more solid than pure LLMs—non-big-tech domestic LLMs generally see modest annual revenue, while each job a robot replaces directly generates rigid labor economic value of 200,000–300,000 RMB per year.",
+          "detail": "Consensus: LLMs are more general with near-zero software marginal cost, making them easier to monetize than hardware- and scenario-constrained embodied robots.",
+          "timestamp": 9003,
+          "timestampLabel": "2:30:03"
+        },
+        {
+          "text": "Today's biggest embodied AI bubble—the storytelling furthest divorced from real work ability—is not in China but among America's star companies: valuations soaring to $30–40 billion, possibly having shipped only a dozen or twenty units with no normalized autonomous operation yet.",
+          "detail": "Consensus: Silicon Valley leaders like Figure and Pi represent the hardest-core technical frontier; the bubble and hype are concentrated among China's follower startups.",
+          "timestamp": 8030,
+          "timestampLabel": "2:13:50"
+        },
+        {
+          "text": "If within five years neither US nor Chinese leaders achieve 10,000-unit annual-scale autonomous productivity, the embodied AI track will be falsified by capital and industry as \"all bubble,\" repeating industrial vision's fate of only a few hundred million RMB revenue after a decade.",
+          "detail": "Consensus: Embodied AI is a decade-long deep-snow slope like AI; even if the first five years see little commercialization, capital will keep unconditionally funding it as it did large models.",
+          "timestamp": 8360,
+          "timestampLabel": "2:19:20"
+        },
+        {
+          "text": "\"Learning entirely from human videos + world models\" is theoretically alluring, but from an engineering standpoint it is not the most critical key to making embodied AI work today—physics-simulation synthetic data pipelines are the most pragmatic breakthrough point.",
+          "detail": "Consensus: Training world models directly on massive internet human-manipulation videos is the ultimate shortcut around robot data scarcity for igniting general embodied intelligence fastest.",
+          "timestamp": 3852,
+          "timestampLabel": "1:04:12"
+        },
+        {
+          "text": "Human understanding of biomimetic central motor-neural control is still very primitive—and counterintuitive: e.g., the cerebellum has more neurons than the cerebrum; action generation relies on the cerebrum while the cerebellum handles fine control. Embodied AI has decades of long exploration ahead.",
+          "detail": "Consensus: Current \"large-model-plus-small-model\" or end-to-end VLA architectures have already touched embodied AI's ultimate form; with enough compute and data, the grand finale arrives in three to five years.",
+          "timestamp": 8915,
+          "timestampLabel": "2:28:35"
+        },
+        {
+          "text": "High-volume paper output (dozens of CVPR/ICCV papers a year) is not how top research should be done; rather, carrying real industry problems and grinding on one or two genuinely important breakthroughs makes entrepreneurship and academic research both compatible and efficient.",
+          "detail": "Consensus: Once a professor starts a company, energy is inevitably drained by company affairs, making high-level frontier research impossible.",
+          "timestamp": 9435,
+          "timestampLabel": "2:37:15"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "If we can't hit 10,000-unit-scale productivity in five years, the industry is falsified—bubble, all bubble.",
+          "detail": "Wang He draws a deadline for the entire embodied AI track: if US and Chinese leaders can't prove 10,000-unit annual autonomous work capacity within five years, capital enthusiasm will recede rapidly, and the field will repeat industrial vision's decade-long plight of a few hundred million RMB—or enter an ice age.",
+          "timestamp": 8418,
+          "timestampLabel": "2:20:18"
+        },
+        {
+          "text": "Selling functionless robots and telling customers to collect data and build training factories themselves is smashing the whole industry's rice bowl.",
+          "detail": "A blistering critique of vendors using \"collect data and you'll train an employee\" as a hook to sell unproductive hardware for short-term arbitrage—warning that the backlash will drag down all leaders genuinely trying to build products.",
+          "timestamp": 8580,
+          "timestampLabel": "2:23:00"
+        },
+        {
+          "text": "Some people in China are extremely bold—they'll hide that they're teleoperating in public demos.",
+          "detail": "Contrasting with US companies that at least default to or admit teleoperation, Wang He lambastes domestic peers who conceal background teleoperation and fake autonomy in public—demanding \"no teleop on-site\" as the first authenticity test.",
+          "timestamp": 8197,
+          "timestampLabel": "2:16:37"
+        },
+        {
+          "text": "The biggest embodied AI bubble and wildest storytelling is actually among American companies.",
+          "detail": "Using Figure—valuations racing toward $30–40 billion—to unpack both logics: the bull case is trillions if they truly work in factories; the bear case is a few dozen units shipped with no normalized operation, making the entire valuation a悬浮 story.",
+          "timestamp": 8030,
+          "timestampLabel": "2:13:50"
+        },
+        {
+          "text": "This industry has an extremely strong head effect—me taking the entire several-hundred-thousand-unit market is entirely possible.",
+          "detail": "He argues embodied robots' integrated hardware-software complexity is extreme and immature; the product-level moat forged by well-funded leaders is unbridgeable for mid/tail players—unlike mature-stage autos, where traffic and brand suffice for a slice.",
+          "timestamp": 6880,
+          "timestampLabel": "1:54:40"
+        },
+        {
+          "text": "\"Without vision, simulate proprioception only; with vision, sim-to-real is impossible\"—that statement is completely wrong.",
+          "detail": "A direct rebuttal of simulation doomerism: over 99% of Galbot's training data comes from its in-house physics synthesis pipeline, which already cracked transparent broken-glass grasping with small models—and in the VLA era, the VLM base is natively able to cross the render-vs-real visual gap.",
+          "timestamp": 7485,
+          "timestampLabel": "2:04:45"
+        },
+        {
+          "text": "In 2023 I tested every wheeled and legged mobile manipulation hardware on the market—all garbage, couldn't even execute.",
+          "detail": "Recounting the painful experience of buying market hardware during the BAAI Embodied AI Center's founding (some vendors have since gone bankrupt)—the core reason he initially refused investors' startup invitations until partnering with ABB-veteran Yao Tengzhou.",
+          "timestamp": 5355,
+          "timestampLabel": "1:29:15"
+        },
+        {
+          "text": "Some mid-sized domestic autonomous-driving companies' internal synthetic simulation pipelines are basically child's play.",
+          "detail": "Using autonomous driving to analogize embodied AI's route debate: building a truly deployable synthetic-simulation data pipeline demands enormous investment and long accumulation—many companies built only R&D POCs that frontline deployment teams never use.",
+          "timestamp": 8305,
+          "timestampLabel": "2:18:25"
+        },
+        {
+          "text": "Being a researcher at a US big tech firm makes you a cog, and the American workplace is not friendly to Asian men.",
+          "detail": "Based on nine months interning at Google, three at FAIR, and senior classmates' full-time experiences, he refused to take a big-tech salary writing code with no say in research direction—and returned straight to a PKU professorship without even sitting the interviews.",
+          "timestamp": 4950,
+          "timestampLabel": "1:22:30"
+        },
+        {
+          "text": "Collecting real data with 10,000 humanoids alone costs hundreds of millions to a billion per month in maintenance—nobody in the world can afford it.",
+          "detail": "A hard-nosed breakdown of the pure-real-teleop ledger: 100,000+ RMB per-unit manufacturing cost plus two-shift labor, annotation, and QC—until a ten-billion-revenue giant emerges, no company can burn billions a year on pure real collection.",
+          "timestamp": 7008,
+          "timestampLabel": "1:56:48"
+        },
+        {
+          "text": "Many industrial-vision companies have worked a decade, redoing templates for every new factory—frankly not profitable, all grunt work.",
+          "detail": "A warning that embodied AI must avoid two dead ends: \"perpetual floating storytelling\" and \"non-replicable project-based grunt work\"—the former survives on US capital tolerance, the latter caps out at a few hundred million RMB.",
+          "timestamp": 6515,
+          "timestampLabel": "1:48:35"
+        },
+        {
+          "text": "Robotics has no independent scientific questions of its own—it stuffs everything from every discipline inside.",
+          "detail": "Citing Stanford's lack of a standalone robotics department (scattered across ME, CS, EE, Aero/Astro), exposing the long-standing disciplinary rift between hardware-and-precision-control-focused traditional robotics and data-driven AI paradigms.",
+          "timestamp": 815,
+          "timestampLabel": "13:35"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "Dropping Chips into Hydrofluoric Acid in the Cleanroom: A Decisive Turn After Seven-to-Eight Years of Physics",
+          "detail": "Wang He entered Tsinghua microelectronics via a physics Olympiad guaranteed admission, then went to Stanford for an EE PhD in 2015, joining an Indian professor's semiconductor group—spending his days in the cleanroom doing lithography, ion-beam etching, and germanium transistors. Semiconductor devices were \"too dirty\" with impurities and defect states, so his advisor forbade mathematical modeling and demanded pure experimental trial and error: one idea took a month of fabrication before electrical properties could be measured. Worse, wearing acid-proof gloves, he had to hold tweezers gripping sub-centimeter chips, etching in lethally toxic hydrofluoric acid for precisely 15 seconds—one tremor and the chip dropped into the acid, unrecoverable, and over-etched silicon oxide scrapped the entire wafer. After a year of struggle, he decisively abandoned seven-to-eight years of semiconductor physics and moved to Leo Guibas's lab to pivot to AI.\nLesson: When a research or career path's validation cycle becomes absurdly long and its core skills badly mismatch your thinking strengths, cut losses and switch tracks decisively—no matter the sunk cost.",
+          "timestamp": 2786,
+          "timestampLabel": "46:26"
+        },
+        {
+          "text": "Stanford's Leo Lab \"Nine-in-Two\" Survival Battle: Winning Through Problem Definition Over Top-Ranked Rivals",
+          "detail": "In 2016 deep learning exploded, and Stanford ran a brutal free two-way flow between advisors and students—students could switch labs anytime, advisors could dismiss anyone anytime. When Wang He joined Leo Guibas's group, nine students (many ranked first in their CS classes at Tsinghua and SJTU) competed for only two PhD slots. Knowing his coding chops couldn't beat class valedictorians, Wang He took on an exploration project nobody knew how to define—like science fiction: learning hand-object interaction from human videos to generate 3D animation, using the notoriously difficult early framework Caffe. He single-handedly built category-level detectors, object-state classifiers, video segmentation, and temporal causal LSTMs, and even before knowing the term \"perception-action loop,\" drew his advisor a State→Action→Change World→State dynamics loop. His top-tier problem abstraction and modeling intuition won Leo over and secured his slot.\nLesson: In the most cutthroat elite competition, pure execution speed rarely wins; the ability to abstract vague requirements into clear mathematical/physical problem frameworks is the true irreplaceability.",
+          "timestamp": 3344,
+          "timestampLabel": "55:44"
+        },
+        {
+          "text": "Three Years Sharpening One Sword: The \"Autonomous-Driving Smart Cup\" That Rejected Twice at SIGGRAPH Before a Best Paper Nomination",
+          "detail": "Wang He's first AI PhD project took over a year to complete and another year-plus of submissions—rejected twice at graphics flagship SIGGRAPH, with reviewers arguing traditional action-grammar finite-state-machine rules could do the same, so why bother with deep learning. He once despaired of ever publishing his first paper. Beyond generating 3D animation—and unable to afford a robot arm back then—he simply mounted motors under a cup, creating a smart cup that could \"autonomously drive\" across a tabletop: when the model saw you grabbing a full bottle of water, the cup whirred over to catch the pour; if the bottle was empty or you held a book, the cup stayed put. In 2019, the paper—three years in the making—unexpectedly earned a Eurographics Best Paper nomination, after which his academic career hit full throttle.\nLesson: Work truly ahead of its paradigm often loses to mature rule-based methods early; surviving the long trough of doubt and rejection forces the deepest thinking about a field's essence.",
+          "timestamp": 3681,
+          "timestampLabel": "1:01:21"
+        },
+        {
+          "text": "Storming Bay Area IKEAs with an RGB-D Camera: Pioneering the NOCS Synthetic Data Subfield",
+          "detail": "In early 2018, Wang He undertook his second solo-first-author project, \"category-level 6D pose estimation (NOCS)\"—letting a robot understand the orientation and position of any unfamiliar mug without pre-scanning a specific cup's 3D model. The biggest problem: no data existed. There are infinite varieties of mugs in the world; no one person could photograph and annotate them all. So he carried an RGB-D depth camera into Bay Area IKEAs, got permission to \"shoot freely, no copyright issues,\" captured massive real bed and table surfaces, extracted tabletops from depth data, then used graphics to render tens of thousands of digital 3D mugs onto IKEA's real backgrounds—creating hundreds of thousands of mixed-reality images (\"real background + fake foreground\") with automatically precise 6D pose annotations. The work won a CVPR 2019 Oral and by 2021 had spawned an independent CVPR submission subfield.\nLesson: When real-world data collection hits physical or cost bottlenecks, \"real background + virtual foreground\" mixed synthetic data can break the chicken-and-egg deadlock and open an entirely new technical paradigm.",
+          "timestamp": 4135,
+          "timestampLabel": "1:08:55"
+        },
+        {
+          "text": "A Ritz-Carlton Brunch: Kai-Fu Lee's 0.1-Second Rejection of \"Household Robots\"",
+          "detail": "In January 2020, on the eve of the pandemic, Kai-Fu Lee hosted a brunch at a Bay Area Ritz-Carlton for a group of mid-career Chinese PhDs and scholars to discuss entrepreneurship. Lee, impressed by Wang He's 3D vision and NOCS pose-estimation work, urged him to do autonomous driving perception. Wang He replied on the spot that autonomous driving was essentially just \"obstacle avoidance\" with overly simple interaction; what he wanted was household robots with richer hand-object interaction. Lee blurted out in 0.1 seconds: \"Household robots are 50 years away—we don't invest in things that can't be realized now.\" Wang He wasn't swayed into chasing the hot trend; instead, relieved, he chose to return to academia and bide his time.\nLesson: Investors look at capital cycles realizable today; top researchers must anchor to the ultimate technical direction they believe in—never distort a long-term vision just to raise money.",
+          "timestamp": 4439,
+          "timestampLabel": "1:13:59"
+        },
+        {
+          "text": "Returning to China in 2021 as a \"North-South Lone Army\": Pushing Embodied AI Past Elders' Objections, Together with Lu Cewu",
+          "detail": "In late 2020, Wang He gave up Silicon Valley big-tech salaries and returned to PKU's Center on Frontiers of Computing Studies to build a lab, directly naming it the Embodied Perception and Interaction Lab—mainland China's first lab with \"embodied\" in its name. Searching \"embodied AI\" in Chinese then yielded nearly nothing; at PKU strategy meetings, senior colleagues unanimously opposed going all-in on robotics, advising him to \"keep at least half your effort on 3D vision.\" Wang He didn't argue aloud—but in action ignored it completely, and led a team to win the first ICRA ManiSkill Challenge global championship. His only \"ally\" in all of Chinese academia was his senior labmate Lu Cewu at Shanghai Jiao Tong, who had returned in 2016. The two, one north and one south, published alone and co-drafted the CCF's embodied AI entry—until late 2022, when Wang He founded China's first Embodied AI Research Center at BAAI, just in time to catch the historic wave ignited by ChatGPT and PaLM-E.\nLesson: Only those who dare to stake everything on building cognition and team accumulation during a niche's fringe era will hold an unreplicable first-mover position when the paradigm shift arrives.",
+          "timestamp": 4601,
+          "timestampLabel": "1:16:41"
+        },
+        {
+          "text": "From BAAI's \"All Market Hardware Is Garbage\" Lesson to Founding Galbot with an ABB Veteran",
+          "detail": "In early 2023, after PaLM-E's release, a wave of sharp-eyed investors—including IDG Managing Partner Li Xiaojun, who visited PKU's Jingyuan courtyard—came urging Wang He to found a company. He refused them all at first; his biggest concern was that at the BAAI Embodied AI Center he had tested many wheeled and legged mobile-manipulation products (some vendors now bankrupt) and found \"the hardware is total garbage—forget intelligence, it can't even execute\"—while he himself didn't understand hardware mass production. Then he met old acquaintance Yao Tengzhou, who had long led industrial robot mass production at ABB and consumer desktop robots at a startup. Software-algorithm and hardware-engineering strengths perfectly complemented each other, and Galbot formally launched in May 2023, quickly surpassing a $1 billion valuation.\nLesson: Hard-tech startups can never run on a single academic strength; facing your own shortcomings head-on and recruiting hardware partners battle-tested by real mass production is how you cross the chasm from lab demo to product delivery.",
+          "timestamp": 5301,
+          "timestampLabel": "1:28:21"
+        },
+        {
+          "text": "The Bitter Lesson of Commercial Cleaning Robots: A 2,000-Person Team Against \"Rolling Down Escalators\" and \"Tripping on Cords\"",
+          "detail": "Wang He cites the experience of Galbot engineering director Dr. Shi Xuesong at Gausium Robotics to warn against underestimating the physical world's complexity: even shipping only 10,000–20,000 units a year in a whole industry worth just a billion RMB, Gausium needed nearly 2,000 staff at its peak—because robots in Wanda malls would lose localization mid-run and tumble down escalators, shattering and leaking; or a decorative caution banner outside a store would be misread, and the robot would charge straight in, trip on the cords, and spill water everywhere. Any robot employed as a worker requires immediate on-site human fallback the moment it breaks.\nLesson: The physical world's long-tail corner cases are brutal; without a thousand-person engineering and ops organization grinding for years, no seemingly simple mobile robot can reach commercial-grade reliability.",
+          "timestamp": 6701,
+          "timestampLabel": "1:51:41"
+        },
+        {
+          "text": "24-Hour Unattended Pharmacies Running Real Orders, and the BAAI Conference's \"No Teleop\" Live Showdown",
+          "detail": "Against the industry's unspoken rules—\"only dare post edited videos, avoid public demos, secretly teleoperate on-site\"—Galbot placed its wheeled dual-arm robot in 24-hour unattended pharmacies, enduring 20+ hours of daily high-intensity operation and hundreds of certified daily orders; meanwhile, before tens of thousands of spectators at the BAAI Conference, it ran a continuous live, fully teleop-free VLA shelf-grasping demo. Even facing daily new sparkling waters, coffees, and gummies at 7-Eleven, FamilyMart, Lawson, or pharmacies, the robot works reliably on the cross-store, cross-SKU generalization of its \"move + grasp + place\" atomic skills.\nLesson: In a bubble-flying track, the most lethal brand credibility isn't polished PR videos—it's normalized productivity that survives teleop-free livestreams before ten thousand eyes and third-party-certified order data.",
+          "timestamp": 7084,
+          "timestampLabel": "1:58:04"
+        },
+        {
+          "text": "99% Synthetic Data Cracking Transparent Broken-Glass Grasping and Flexible Clothes Folding/Hanging",
+          "detail": "Against the claim that \"simulation can only learn walking—add vision and object manipulation and it fails,\" Wang He's team built on eight years of synthetic-data accumulation since his 2017 NOCS work, constructing a systematic physics-rendering and simulation pipeline: in 2023 they released the world's first grasping solution fully generalized across materials—achieving sim-to-real grasping of optically treacherous transparent glass shards purely from synthetic data; they then extended to dexterous-hand manipulation and flexible-object clothes folding and hanging, with under 1% real data supporting the core capabilities of VLA retail and shelf deployment.\nLesson: Synthetic data is never just buying a simulator and running a demo—it's a long-term engineering moat requiring systematic diagnosis and itemized repair of four gaps: visual, physics, content, and hardware-module.",
+          "timestamp": 7490,
+          "timestampLabel": "2:04:50"
+        },
+        {
+          "text": "Eating Boiled Pork Slices at Jensen Huang's Table: Inspecting Synthetic Data on a Phone and Toasting Every Table",
+          "detail": "At NVIDIA's late-2024 appreciation banquet in China, the company deliberately seated Wang He right next to Jensen Huang. NVIDIA's robotics VP and Huang's son had already visited Galbot multiple times, drawn by Galbot's position as the world's most committed synthetic-data company outside NVIDIA itself—because synthetic data uses GPUs for render-simulation and training, fitting NVIDIA's \"with GPUs you solve everything\" ecosystem core. At dinner, Wang He pulled out his phone and showed Huang the latest pure-synthetic-data results; equally striking was Huang's warmth and workhorse spirit: unafraid of spicy boiled pork slices, enthusiastically cooperating with the face-changing performer, and leaving the head table to toast and take photos at every single table.\nLesson: Top ecosystem giants choose partners based on deep resonance in underlying technical routes—and leaders who truly take companies to the world's summit combine sharp technical instinct with extreme personal warmth.",
+          "timestamp": 8700,
+          "timestampLabel": "2:25:00"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "The \"Two Hard Thresholds\" for Testing Embodied AI Authenticity",
+          "detail": "Don't trust polished promo videos or strategic cooperation agreements. Threshold one: can the company run continuous demos \"publicly, on-site, fully teleop-free\" before tens of thousands of spectators? Threshold two: has it actually entered factories/stores, and can it produce third-party-platform-certified daily order volumes and normalized operation reports?",
+          "timestamp": 8154,
+          "timestampLabel": "2:15:54"
+        },
+        {
+          "text": "Hardware Selection Rule: \"No Un-Mass-Produced Parts Unless Necessary\"",
+          "detail": "A robot is a serial chain of thousands of components—any single failure paralyzes the machine. First-generation commercial bodies must prioritize mature components proven at 10,000+ unit mass-production scale (wheeled bases, harmonic collaborative arms); never introduce un-proven screws, cable drives, or bipedal structures for looks at the cost of commercial pace.",
+          "timestamp": 5775,
+          "timestampLabel": "1:36:15"
+        },
+        {
+          "text": "Commercialization Pitfall Rule: Avoid \"Perpetual Floating\" and \"Project-Based Grunt Work\"",
+          "detail": "Evaluate robot business models against two dead ends: the \"floating\" type with no real deployment, staging demos and telling stories indefinitely; and the \"project-based grunt\" type that re-models and re-tunes for every new factory with undiminishing marginal cost (capped at a few hundred million RMB). You must grind toward cross-SKU, cross-store replicable generalization within a single scenario.",
+          "timestamp": 6406,
+          "timestampLabel": "1:46:46"
+        },
+        {
+          "text": "The \"Restricted Atomic Skills + Broad Object/Environment Generalization\" Progressive Deployment Method",
+          "detail": "Don't fantasize about an all-capable household robot in one bite. First lock onto high-frequency,刚需 scenarios like retail and industrial transport/sorting that require only three atomic skills—move, grasp, place—then push their generalization across massive SKUs and diverse stores to the extreme, deferring non-essential skills like unwrapping or shoe-tying to later expansion or human fallback.",
+          "timestamp": 6180,
+          "timestampLabel": "1:43:00"
+        },
+        {
+          "text": "The Data Flywheel: \"99% Synthetic + 1% Real → Data Flyback + RL to Close the Final 2%\"",
+          "detail": "Before robots reach 10,000-unit mass production, don't bet everything on capital-heavy teleoperation. Use in-house physics-simulation synthetic data (99%+) plus a sliver of real teleop data to push task success to 98%, then combine reinforcement learning with error data flowing back from real commercial deployments to precisely close the final 2% long-tail gap.",
+          "timestamp": 7805,
+          "timestampLabel": "2:10:05"
+        },
+        {
+          "text": "The \"Three Preconditions\" Checklist for Pure Real-Robot Teleoperation Economics",
+          "detail": "Only when all three hold does large-scale real-robot collection pencil out: (1) hardware design has stabilized, no longer changing dynamics structures monthly; (2) mass production has flattened manufacturing costs; (3) collection pipeline operations are mature and labor costs have fallen sharply (and a ten-billion-revenue giant exists that can afford billions a year in collection costs).",
+          "timestamp": 7311,
+          "timestampLabel": "2:01:51"
+        },
+        {
+          "text": "The \"Four-Layer Gap Systematic Diagnosis\" for Conquering Sim-to-Real",
+          "detail": "Synthetic data isn't solved by buying a simulator—you must diagnose and fix four bias layers like a systems engineer: the visual rendering gap, the physics contact-and-dynamics gap, the scene-asset content gap, and the real characteristics of the robot's own control and hardware modules.",
+          "timestamp": 7760,
+          "timestampLabel": "2:09:20"
+        },
+        {
+          "text": "The Productivity Bar and the \"Human-Machine Zoned Collaboration\" Transition Strategy",
+          "detail": "Judge whether a robot is a real product by whether its per-hour efficiency and sustained duration match humans (much slower than humans is backwards productivity). Early on, don't demand replacing every task in a whole facility—first delineate robot zones and human fallback zones, and let human-machine collaboration generate real output.",
+          "timestamp": 7935,
+          "timestampLabel": "2:12:15"
+        },
+        {
+          "text": "In the VLM Era, Exploit \"Cross-Modal Semantic Invariance\" to Reduce Rendering Anxiety",
+          "detail": "When building VLAs on VLM foundations, don't over-pursue photorealistic textures and lighting—VLMs already possess strong cartoon-to-reality semantic transfer from pretraining. The simulation pipeline's first priority is strict correctness of physical causality and dynamics for grasping and placement.",
+          "timestamp": 7558,
+          "timestampLabel": "2:05:58"
+        },
+        {
+          "text": "The \"Problem Formulation First\" Rule for Research and Innovation Breakthroughs",
+          "detail": "Grinding leaderboard tuning races rewards engineering hand-speed poorly; what truly sets the ceiling is, like physics from first principles (ab initio), abstracting messy real-world needs into clear state, action, and causal dynamics models—defining a new problem, even a new subfield.",
+          "timestamp": 3440,
+          "timestampLabel": "57:20"
+        },
+        {
+          "text": "The \"Cao Cao's Strategic Means + Zhuge Liang's Idealist Heart\" Entrepreneurial Leadership Rule",
+          "detail": "Long-cycle hard-tech entrepreneurship demands neither a resource-starved tragic idealist nor losing your founding purpose while chasing scale: orchestrate strategy and consolidate resources like Cao Cao, while holding the long-term heart like Zhuge Liang—filling the labor gap, serving society rather than creating opposition.",
+          "timestamp": 9290,
+          "timestampLabel": "2:34:50"
+        },
+        {
+          "text": "The \"Focus on One or Two Big Things\" Time-Management Rule",
+          "detail": "Even as a top-university advisor and unicorn CTO, high-quality research remains possible: the secret is flatly refusing to package non-working minor inventions for dozens of flagship-paper publications, and committing all bandwidth to one or two hardcore breakthroughs that truly change the industry paradigm.",
+          "timestamp": 9435,
+          "timestampLabel": "2:37:15"
+        },
+        {
+          "text": "The \"Light Work + Heavy Companionship → Heavy Work\" Roadmap for Household Robot Timing",
+          "detail": "Don't measure Home Robot deployment against \"kneeling to scrub toilets or unclogging drains.\" In the next three to five years, expect small-batch pilot products of \"light work (e.g., fetching drinks from the fridge) + heavy entertainment companionship,\" then progressively tackling complex chores as hardware and manipulation skill libraries expand.",
+          "timestamp": 8645,
+          "timestampLabel": "2:24:05"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "Cold-Open Highlights and Show Intro",
+          "detail": "00:00:00–00:03:24 · Preview: blasting teleop chaos, the five-year 10,000-unit deadline, and boiled pork slices with Jensen Huang; introducing PKU assistant professor and Galbot founder Wang He plus rapid-fire Q&A (33 years old, ENTJ, valuation over $1 billion).",
+          "timestamp": 0,
+          "timestampLabel": "0:00"
+        },
+        {
+          "text": "Embodied AI's Academic Origins: The CV Camp's Breakout and Disciplinary Rift",
+          "detail": "00:03:24–00:17:10 · Tracing Embodied AI's 2019–2021 birth in the US vision community, unpacking \"Internet AI vs Embodied AI,\" and revealing the origin gap between computer vision scholars and traditional mechanical-control scholars.",
+          "timestamp": 204,
+          "timestampLabel": "3:24"
+        },
+        {
+          "text": "Vision, Language, and the Essence of Intelligence",
+          "detail": "00:17:10–00:24:59 · Rebutting \"language is intelligence,\" arguing intelligence's essence is interactive response to environment, and language is a one-dimensional compression tool and long-horizon planning crutch evolved by high-order intelligence.",
+          "timestamp": 1030,
+          "timestampLabel": "17:10"
+        },
+        {
+          "text": "The Perception-Action Loop and Embodied AI's Task Evolution",
+          "detail": "00:24:59–00:36:57 · Why navigation (Habitat, Object-Goal Navigation)—not open-loop grasping—became the first embodied task, and how CoRL's founding plus Li Fei-Fei and Jensen Huang's endorsement absorbed the Robot Learning camp.",
+          "timestamp": 1499,
+          "timestampLabel": "24:59"
+        },
+        {
+          "text": "FAIR Internship Memories and Deepak Pathak's Curiosity-Driven Exploration",
+          "detail": "00:36:57–00:41:05 · Recalling his 2019 FAIR robotics internship and how Skild founder Deepak Pathak rode the era's wave from Mario curiosity-driven RL to quadrupeds and humanoids.",
+          "timestamp": 2217,
+          "timestampLabel": "36:57"
+        },
+        {
+          "text": "Quitting Physics for AI: The Cleanroom Hydrofluoric Acid Disaster and Leo Lab's \"Nine-in-Two\"",
+          "detail": "00:41:05–01:03:28 · From Tsinghua microelectronics to Stanford's semiconductor cleanroom and repeated dropped chips, winning Leo Guibas's nine-in-two competition with physics modeling, and three years building the autonomous smart cup to a Best Paper nomination.",
+          "timestamp": 2465,
+          "timestampLabel": "41:05"
+        },
+        {
+          "text": "IKEA Field Shoots and NOCS: Pioneering Category-Level Pose Estimation and Synthetic Data",
+          "detail": "01:03:28–01:13:32 · Why \"videos + world models\" struggle to land today; carrying an RGB-D camera through Bay Area IKEAs for free tabletop backgrounds, winning a CVPR Oral with mixed-reality synthetic data and opening a new subfield.",
+          "timestamp": 3808,
+          "timestampLabel": "1:03:28"
+        },
+        {
+          "text": "Declining Kai-Fu Lee and Silicon Valley: Returning to China as a \"North-South Lone Army\"",
+          "detail": "01:13:32–01:24:50 · Kai-Fu Lee's 0.1-second rejection of household robots in 2020; refusing to be a Google cog and building a lab at PKU; evangelizing embodied AI alongside SJTU's Lu Cewu and founding the first research center at BAAI.",
+          "timestamp": 4412,
+          "timestampLabel": "1:13:32"
+        },
+        {
+          "text": "ChatGPT and PaLM-E Ignite the Frenzy: From Hardware Pitfalls to Founding Galbot",
+          "detail": "01:24:50–01:31:00 · How PaLM-E's general-robot paradigm detonated capital mania, and the story of finding market hardware \"all garbage\" before partnering with ABB mass-production veteran Yao Tengzhou to found Galbot.",
+          "timestamp": 5090,
+          "timestampLabel": "1:24:50"
+        },
+        {
+          "text": "Hardware Pragmatism: Why Wheeled Dual-Arms Over Bipedal Legs and Screws",
+          "detail": "01:31:00–01:39:34 · Arguing \"no un-mass-produced parts unless necessary\"; contrasting industrial arms' hundred-billion total output with commercial cleaning's 10,000-unit annual sales, and the logic of running 20-hour unattended pharmacies on mature wheeled hardware ahead of this year's thousand-unit production.",
+          "timestamp": 5460,
+          "timestampLabel": "1:31:00"
+        },
+        {
+          "text": "Why VLMs Lag LLMs: The Data Truth, and the \"Atomic Skill Generalization\" Business Loop",
+          "detail": "01:39:34–01:54:50 · VLM lag stems from extremely low visual-data coverage; \"move + grasp + place\" cross-store, cross-SKU generalization avoids floating and project-based traps; Gausium's 2,000-person experience proves the industry's winner-take-all head effect.",
+          "timestamp": 5974,
+          "timestampLabel": "1:39:34"
+        },
+        {
+          "text": "The Data-Route Battle: Demolishing the Pure-Teleop Billion Bill and the 99% Synthetic-Data Moat",
+          "detail": "01:54:50–02:11:00 · Precisely calculating the unsolvable cost of 10,000-robot teleop at hundreds of millions per month; using Mickey Mouse and transparent-glass grasping to smash sim-to-real bias; revealing the flywheel of 99% synthetic data plus flyback RL closing the final 2%.",
+          "timestamp": 6890,
+          "timestampLabel": "1:54:50"
+        },
+        {
+          "text": "Productivity Is the Product, and Exposing Industry Chaos in China and the US",
+          "detail": "02:11:00–02:18:58 · Defining \"productivity is the product\" and the human-machine zoned transition; dissecting Figure's valuation bubble and domestic teleop concealment; setting the two tests: public teleop-free demos and on-site operation reports.",
+          "timestamp": 7860,
+          "timestampLabel": "2:11:00"
+        },
+        {
+          "text": "The Five-Year 10,000-Unit Deadline, China's Aging Destiny, and the Household Robot Timeline",
+          "detail": "02:18:58–02:25:00 · Warning the whole industry is falsified as bubble without 10,000-unit productivity in five years; condemning selling shells and outsourcing data collection; comparing Japan on China's 100-million labor gap; predicting Home Robot light-work pilots within three to five years.",
+          "timestamp": 8338,
+          "timestampLabel": "2:18:58"
+        },
+        {
+          "text": "At Jensen Huang's Table: Boiled Pork Slices, a Phone Demo of Synthetic Data, and Toasting Every Table",
+          "detail": "02:25:00–02:27:59 · Why NVIDIA deliberately seated him beside Huang—the synthetic-data route consensus—and vivid details of Huang eating spicy pork, loving the face-changing show, and toasting every table.",
+          "timestamp": 8700,
+          "timestampLabel": "2:25:00"
+        },
+        {
+          "text": "Rapid-Fire Q&A: Cerebellum Secrets, Robot Output Value, and Cao Cao vs Zhuge Liang",
+          "detail": "02:27:59–02:38:34 · Favorite lamb hotpot and European vacations; the cerebellum-holds-more-neurons biomimetic secret and robots' ten-billion output-value formula; recommending A Brief History of Time and Romance of the Three Kingdoms; the focused path of research.",
+          "timestamp": 8879,
+          "timestampLabel": "2:27:59"
+        }
+      ]
+    }
+  ]
+}
