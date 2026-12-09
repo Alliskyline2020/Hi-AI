@@ -80,6 +80,10 @@ def http_get(url: str, timeout: int = 25) -> bytes:
     raise RuntimeError("unreachable")
 
 
+class ContentFilterError(RuntimeError):
+    pass
+
+
 def call_glm(messages, *, max_tokens: int = 16384, temperature: float = 0.2, json_mode: bool = True, api_key: str) -> str:
     payload = {
         "model": MODEL,
@@ -110,6 +114,11 @@ def call_glm(messages, *, max_tokens: int = 16384, temperature: float = 0.2, jso
                         if not line.startswith("data: ") or line == "data: [DONE]":
                             continue
                         ev = json.loads(line[6:])
+                        if ev.get("error"):
+                            err_s = json.dumps(ev["error"], ensure_ascii=False)
+                            if '"1301"' in err_s or "敏感" in err_s:
+                                raise ContentFilterError(err_s)
+                            raise RuntimeError(err_s)
                         delta = (ev.get("choices") or [{}])[0].get("delta", {})
                         if delta.get("content"):
                             chunks.append(delta["content"])
@@ -117,8 +126,12 @@ def call_glm(messages, *, max_tokens: int = 16384, temperature: float = 0.2, jso
                 if not content:
                     raise ValueError("Empty streamed content")
                 return content
+            except ContentFilterError:
+                raise
             except urllib.error.HTTPError as e:
                 err_txt = e.read().decode("utf-8", "ignore")[:300]
+                if '"1301"' in err_txt or "敏感" in err_txt:
+                    raise ContentFilterError(err_txt)
                 last_err = f"HTTP {e.code}: {err_txt}"
                 wait = min(60, 4 * (2 ** attempt)) if e.code in (429, 500, 502, 503, 504) else 3
                 log(f"  GLM retry {attempt+1}/6 ({last_err}), sleep {wait}s")
@@ -299,6 +312,8 @@ def translate_segments(raw_ep: dict, api_key: str) -> list[dict]:
         tr_lock = threading.Lock()
 
         def run_batch(batch):
+            if DEADLINE and time.time() >= DEADLINE:
+                return
             blocks_in = "\n\n".join(f"<<<SEG {i}>>>\n{s['original']}" for i, s in batch)
             prompt = (
                 "你是专业中英播客译者。请把下面每个 <<<SEG 序号>>> 后的英文播客逐字稿精准、自然地翻译成简体中文。\n"
@@ -311,13 +326,27 @@ def translate_segments(raw_ep: dict, api_key: str) -> list[dict]:
                 + blocks_in
             )
             for retry in range(3):
-                raw_out = call_glm(
-                    [{"role": "user", "content": prompt}],
-                    max_tokens=16384,
-                    temperature=0.15,
-                    json_mode=False,
-                    api_key=api_key,
-                )
+                try:
+                    raw_out = call_glm(
+                        [{"role": "user", "content": prompt}],
+                        max_tokens=16384,
+                        temperature=0.15,
+                        json_mode=False,
+                        api_key=api_key,
+                    )
+                except ContentFilterError:
+                    if len(batch) > 1:
+                        mid = len(batch) // 2
+                        log(f"    content filter 1301 on batch({len(batch)}), bisecting into {mid}+{len(batch)-mid}")
+                        run_batch(batch[:mid])
+                        run_batch(batch[mid:])
+                        return
+                    i, s = batch[0]
+                    log(f"    content filter 1301 on single seg {i}, keeping original English")
+                    with tr_lock:
+                        translated[str(i)] = s["original"]
+                        tr_path.write_text(json.dumps(translated, ensure_ascii=False))
+                    return
                 got = {}
                 for m in re.finditer(r"<<<SEG\s+(\d+)>>>\s*([\s\S]*?)(?=<<<SEG\s+\d+>>>|\Z)", raw_out):
                     txt = m.group(2).strip()
@@ -331,10 +360,14 @@ def translate_segments(raw_ep: dict, api_key: str) -> list[dict]:
                 log(f"    batch tag parse retry {retry+1}: got {len(got)}/{len(batch)}")
             # Fallback: translate remaining individually if batch failed
             for i, s in batch:
-                if str(i) in translated:
+                if str(i) in translated or (DEADLINE and time.time() >= DEADLINE):
                     continue
                 p2 = f"把下面英文播客片段准确翻译成简体中文，只输出译文，不要任何解释：\n\n{s['original']}"
-                zh = call_glm([{"role": "user", "content": p2}], max_tokens=4096, temperature=0.15, json_mode=False, api_key=api_key).strip()
+                try:
+                    zh = call_glm([{"role": "user", "content": p2}], max_tokens=4096, temperature=0.15, json_mode=False, api_key=api_key).strip()
+                except ContentFilterError:
+                    log(f"    content filter 1301 on single seg {i}, keeping original English")
+                    zh = s["original"]
                 if zh:
                     with tr_lock:
                         translated[str(i)] = zh
@@ -344,6 +377,11 @@ def translate_segments(raw_ep: dict, api_key: str) -> list[dict]:
             futs = [pool.submit(run_batch, b) for b in batches]
             for f in concurrent.futures.as_completed(futs):
                 f.result()
+
+    if DEADLINE and time.time() >= DEADLINE:
+        missing = sum(1 for i in range(len(segs)) if str(i) not in translated)
+        if missing > 0:
+            raise TimeoutError(f"Time budget reached with {missing}/{len(segs)} segs remaining (cached)")
 
     # Fill any tiny stragglers if missing
     out_segs = []
@@ -653,14 +691,20 @@ def process_one(raw_ep: dict, cover: str | None, api_key: str) -> dict:
     return {"slug": slug, "tx_slug": raw_ep["tx_slug"], "ep_num": ep_num, "contra": contra_n, "segs": len(transcript)}
 
 
+DEADLINE: float = 0.0
+
+
 def main():
+    global DEADLINE
     import queue
 
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0, help="Max episodes to process (0 = all)")
     ap.add_argument("--batch-push", type=int, default=3, help="Commit & push every N episodes (0 = no push)")
+    ap.add_argument("--max-minutes", type=float, default=0, help="Graceful stop after N minutes (0 = unlimited)")
     ap.add_argument("--skip-existing", action="store_true", default=True)
     args = ap.parse_args()
+    DEADLINE = time.time() + args.max_minutes * 60 if args.max_minutes > 0 else 0.0
 
     api_key = get_api_key()
     SYNC_DIR.mkdir(parents=True, exist_ok=True)
@@ -725,10 +769,14 @@ def main():
     # Stage 2: 2 concurrent episode workers sharing API_SEM(2) so both GLM slots stay 100% saturated
     def worker():
         while True:
+            if DEADLINE and time.time() >= DEADLINE:
+                return
             entry = ready_q.get()
             if entry is SENTINEL:
                 return
             raw_ep, cover = entry
+            if DEADLINE and time.time() >= DEADLINE:
+                return
             try:
                 res = process_one(raw_ep, cover, api_key)
                 to_push = None
@@ -746,6 +794,9 @@ def main():
                         batch_slugs.clear()
                 if to_push:
                     pub_futs.append(pub_pool.submit(git_publish, len(to_push), to_push))
+            except TimeoutError as e:
+                log(f"Paused {raw_ep['tx_slug']} cleanly: {e}")
+                return
             except Exception as e:
                 log(f"ERROR on {raw_ep['tx_slug']}: {e}")
                 with state_lock:
@@ -757,13 +808,14 @@ def main():
         for f in wfuts:
             f.result()
 
-    pf_thread.join()
+    if not (DEADLINE and time.time() >= DEADLINE):
+        pf_thread.join(timeout=5)
     if args.batch_push > 0 and batch_slugs:
         pub_futs.append(pub_pool.submit(git_publish, len(batch_slugs), list(batch_slugs)))
     for f in pub_futs:
         f.result()
     pub_pool.shutdown(wait=True)
-    log("All Lex Fridman episodes completed!")
+    log("Wave complete!" if (DEADLINE and time.time() >= DEADLINE) else "All Lex Fridman episodes completed!")
 
 
 if __name__ == "__main__":
