@@ -1,0 +1,607 @@
+{
+  "title": "91. A Paper-by-Paper Walkthrough of DeepSeek's 9 Key Papers and Innovations — 'A Game for the Brave'",
+  "summary": "In this episode, Zhang Xiaojun sits down for a deep interview with Junxian He, Assistant Professor of Computer Science at HKUST and co-founder of the C-Eval benchmark for Chinese LLMs (who also released a small-scale R1 reproduction just five days after DeepSeek-R1's launch). Over 3 hours and 20 minutes, they closely read DeepSeek's 9 key papers along dual threads: a chronological timeline and technical evolution. He opens by stripping away the 'mysterious Eastern power' mystique: back in late 2022, when quant firm High-Flyer advertised 5,000 A100 GPUs and offered its self-built 'Firefly Cluster' scheduler free to universities, he tried it himself and was impressed by the supercomputing engineering prowess of this 100-person team; when High-Flyer incubated an LLM effort in early 2023, few outsiders believed in it. But once the first paper landed in January 2024, DeepSeek won enormous academic respect for its university-lab ethos — no hype, exhaustive technical disclosure.\n\nOn the 'foundation model evolution' thread, He traces the four-part arc of DeepSeek LLM → DeepSeekMoE → DeepSeek-V2 → DeepSeek-V3, revealing a consistent cost-crushing logic. The debut DeepSeek LLM reproduced Llama 2 (7B/67B), but sharply corrected Chinchilla Scaling Law's rough estimates that ignored attention compute costs, proposed hyperparameter extrapolation rules, showed that data quality shifts optimal ratios, and — via a controlled experiment — publicly exposed the industry's dirty trick of inflating multiple-choice benchmark scores by 20+ points. DeepSeekMoE then pioneered refining the traditional 8–16 experts into 64 routed experts + 2 shared experts, matching a 7B dense model with only 40% of the compute. DeepSeek-V2 (236B total / 21B activated) boldly deployed its self-invented Multi-head Latent Attention (MLA) at the tens-of-billions scale, using low-rank compression to slash the KV cache by 93.3% and speed up generation 5.76x — triggering a domestic API price war and earning the nickname 'the Pinduoduo of LLMs'. Finally, DeepSeek-V3 (671B total / 37B activated) stacked lossless load balancing, Multi-Token Prediction (MTP), and FP8 mixed-precision training — run at scale for the first time — training on 14.8T tokens with just 2,048 H800s, ~$5.576M, and zero loss spikes end to end, with deployment costs an order of magnitude below Llama 3.1 405B.\n\nOn the 'reasoning evolution' thread, He unpacks the winding path from code and math to formal proofs to the R1 synthesis: DeepSeek-Coder (and V1.5) first made DeepSeek famous overseas for coding; DeepSeek-Coder-V2 and Math-Shepherd documented a key detour the whole field took together — influenced by OpenAI's 'Let's Verify Step by Step' (PRM800K), everyone spent over half a year convinced they had to train a separate process-supervised reward model (PRM) or code reward model. DeepSeekMath, though only continued-training a 7B model, contributed the landmark GRPO algorithm — dropping the value model to save an entire model's worth of memory — while honestly reporting RL's negative Pass@K signal (K=1 improved but K=8/16 didn't, even dropping, suggesting mere re-ranking of existing answers), forcing the team to ask: how do we make RL actually work?\n\nThe true paradigm leap began with DeepSeek-Prover (V1/V1.5): by hooking up the formal theorem prover Lean as an objective verifier, the team abandoned brittle neural reward models for online GRPO, and at one point experimented with a sophisticated Monte Carlo tree search variant, RMaxTS. Then DeepSeek-R1 achieved the ultimate 'simplicity is the ultimate sophistication' convergence — R1-Zero skipped SFT entirely, running online GRPO on the V3 base with pure rule-based rewards on answers and format, spontaneously emerging long chains of thought and self-reflection (the 'Aha moment'); R1 added a small amount of cold-start SFT and general preference alignment for the final leap. He corroborates the community's convergent path to reproducing o1 with his own experience: his team spent months failing to make online PPO + PRM work, then got it running immediately after switching back to rule-based rewards without a reward model.\n\nClosing out, He offers a precise characterization of DeepSeek: it wasn't a sudden explosion. Within the grand framework of Transformers and next-token prediction, it held two purely original algorithmic breakthroughs (MLA and GRPO) plus a series of high-risk engineering bets it dared to make first at scale (fine-grained MoE, large-scale MTP, FP8 mixed precision), squeezing compute efficiency to the extreme. On questions of consciousness, humanistic writing style, and the pretraining bottleneck, he argues an engineering-minded team almost certainly got its Chinese-language data and general reasoning generalization right; and as high-quality internet pretraining data approaches saturation, rule-verifiable, RL-driven 'RL Scaling / Test-time Scaling' will become the core battleground for the next phase of LLMs.",
+  "guest": "Junxian He (Assistant Professor of Computer Science, HKUST)",
+  "sections": [
+    {
+      "id": "summary-0",
+      "kind": "summary",
+      "title": "Overview",
+      "paragraphs": [
+        "In this episode, Zhang Xiaojun sits down for a deep interview with Junxian He, Assistant Professor of Computer Science at HKUST and co-founder of the C-Eval benchmark for Chinese LLMs (who also released a small-scale R1 reproduction just five days after DeepSeek-R1's launch). Over 3 hours and 20 minutes, they closely read DeepSeek's 9 key papers along dual threads: a chronological timeline and technical evolution. He opens by stripping away the 'mysterious Eastern power' mystique: back in late 2022, when quant firm High-Flyer advertised 5,000 A100 GPUs and offered its self-built 'Firefly Cluster' scheduler free to universities, he tried it himself and was impressed by the supercomputing engineering prowess of this 100-person team; when High-Flyer incubated an LLM effort in early 2023, few outsiders believed in it. But once the first paper landed in January 2024, DeepSeek won enormous academic respect for its university-lab ethos — no hype, exhaustive technical disclosure.",
+        "On the 'foundation model evolution' thread, He traces the four-part arc of DeepSeek LLM → DeepSeekMoE → DeepSeek-V2 → DeepSeek-V3, revealing a consistent cost-crushing logic. The debut DeepSeek LLM reproduced Llama 2 (7B/67B), but sharply corrected Chinchilla Scaling Law's rough estimates that ignored attention compute costs, proposed hyperparameter extrapolation rules, showed that data quality shifts optimal ratios, and — via a controlled experiment — publicly exposed the industry's dirty trick of inflating multiple-choice benchmark scores by 20+ points. DeepSeekMoE then pioneered refining the traditional 8–16 experts into 64 routed experts + 2 shared experts, matching a 7B dense model with only 40% of the compute. DeepSeek-V2 (236B total / 21B activated) boldly deployed its self-invented Multi-head Latent Attention (MLA) at the tens-of-billions scale, using low-rank compression to slash the KV cache by 93.3% and speed up generation 5.76x — triggering a domestic API price war and earning the nickname 'the Pinduoduo of LLMs'. Finally, DeepSeek-V3 (671B total / 37B activated) stacked lossless load balancing, Multi-Token Prediction (MTP), and FP8 mixed-precision training — run at scale for the first time — training on 14.8T tokens with just 2,048 H800s, ~$5.576M, and zero loss spikes end to end, with deployment costs an order of magnitude below Llama 3.1 405B.",
+        "On the 'reasoning evolution' thread, He unpacks the winding path from code and math to formal proofs to the R1 synthesis: DeepSeek-Coder (and V1.5) first made DeepSeek famous overseas for coding; DeepSeek-Coder-V2 and Math-Shepherd documented a key detour the whole field took together — influenced by OpenAI's 'Let's Verify Step by Step' (PRM800K), everyone spent over half a year convinced they had to train a separate process-supervised reward model (PRM) or code reward model. DeepSeekMath, though only continued-training a 7B model, contributed the landmark GRPO algorithm — dropping the value model to save an entire model's worth of memory — while honestly reporting RL's negative Pass@K signal (K=1 improved but K=8/16 didn't, even dropping, suggesting mere re-ranking of existing answers), forcing the team to ask: how do we make RL actually work?",
+        "The true paradigm leap began with DeepSeek-Prover (V1/V1.5): by hooking up the formal theorem prover Lean as an objective verifier, the team abandoned brittle neural reward models for online GRPO, and at one point experimented with a sophisticated Monte Carlo tree search variant, RMaxTS. Then DeepSeek-R1 achieved the ultimate 'simplicity is the ultimate sophistication' convergence — R1-Zero skipped SFT entirely, running online GRPO on the V3 base with pure rule-based rewards on answers and format, spontaneously emerging long chains of thought and self-reflection (the 'Aha moment'); R1 added a small amount of cold-start SFT and general preference alignment for the final leap. He corroborates the community's convergent path to reproducing o1 with his own experience: his team spent months failing to make online PPO + PRM work, then got it running immediately after switching back to rule-based rewards without a reward model.",
+        "Closing out, He offers a precise characterization of DeepSeek: it wasn't a sudden explosion. Within the grand framework of Transformers and next-token prediction, it held two purely original algorithmic breakthroughs (MLA and GRPO) plus a series of high-risk engineering bets it dared to make first at scale (fine-grained MoE, large-scale MTP, FP8 mixed precision), squeezing compute efficiency to the extreme. On questions of consciousness, humanistic writing style, and the pretraining bottleneck, he argues an engineering-minded team almost certainly got its Chinese-language data and general reasoning generalization right; and as high-quality internet pretraining data approaches saturation, rule-verifiable, RL-driven 'RL Scaling / Test-time Scaling' will become the core battleground for the next phase of LLMs."
+      ]
+    },
+    {
+      "id": "contrarian-1",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "The industry's biggest collective detour in reproducing reasoning models in 2023–2024 was chasing process-supervised reward models (PRMs) under the influence of OpenAI's 'Let's Verify Step by Step'. The more complex the neural reward model, the harder it was to generalize and the easier to destabilize; ironically, retreating to the plainest 'pure 0/1 rule rewards' is what finally made R1 and the o1 paradigm work.",
+          "detail": "Consensus: To teach LLMs complex multi-step reasoning, you must follow OpenAI's lead — invest heavily in annotating or synthesizing process-supervision datasets and train a process reward model that scores each step to guide reinforcement learning.",
+          "timestamp": 300,
+          "timestampLabel": "5:00"
+        },
+        {
+          "text": "OpenAI's published papers (e.g., process supervision / PRM) don't necessarily reflect the real technical route of its flagship product (o1) — blindly following the published path of an authority can lead you into a six-month research dead end.",
+          "detail": "Consensus: Milestone papers published by top labs are the technical blueprint for their next flagship products; academia and startups can't go wrong by closely following and reproducing them.",
+          "timestamp": 378,
+          "timestampLabel": "6:18"
+        },
+        {
+          "text": "DeepSeek-R1-Zero proved that without any SFT cold start, pure reinforcement learning on a base model can spontaneously grow long chains of thought and self-reflection — the community's prior assumption that SFT must come first was just untested inertia.",
+          "detail": "Consensus: A base model must first undergo extensive high-quality instruction tuning and chain-of-thought distillation (SFT) before reinforcement learning can stably converge within reasonable format and behavior boundaries.",
+          "timestamp": 10523,
+          "timestampLabel": "2:55:23"
+        },
+        {
+          "text": "DeepSeek's most counterintuitive capability moat isn't 'more GPUs' or any single miracle paper, but the courage to be first to bet on 'high-risk engineering combinations' at the tens- and hundreds-of-billions scale that no small team had validated (e.g., 160/256 fine-grained experts, large-scale MTP, FP8 mixed-precision training).",
+          "detail": "Consensus: Once LLM training enters the thousand-/ten-thousand-GPU money-burning stage, engineering must play it safe with proven architectures (dense Llama-style or 8-expert MoE) and never touch core operators or precision schemes.",
+          "timestamp": 982,
+          "timestampLabel": "16:22"
+        },
+        {
+          "text": "Even in DeepSeek-Coder-V2's own ablations, the team concluded that neural reward models significantly beat 0/1 unit-test rules on code tasks — but by DeepSeek-R1 they decisively reversed their own finding, showing early negative results often just reflect insufficient unit-test coverage and lack of scale.",
+          "detail": "Consensus: Once a rigorous ablation proves approach A beats approach B, A should be treated as iron law and kept long-term; you shouldn't lightly overturn your own conclusions.",
+          "timestamp": 10486,
+          "timestampLabel": "2:54:46"
+        },
+        {
+          "text": "The classic Chinchilla Scaling Law formula for model size vs. optimal data is actually too crude — DeepSeek LLM found it ignores attention-layer compute costs, and that data quality directly changes the scaling coefficients for optimal model size and token ratios.",
+          "detail": "Consensus: Chinchilla Scaling Law is a universally objective compute-allocation formula; just multiply parameters by a fixed token ratio and you get the compute-optimal solution.",
+          "timestamp": 1853,
+          "timestampLabel": "30:53"
+        },
+        {
+          "text": "Contrary to many firms that game leaderboards and then market the high scores, DeepSeek not only refused to game them early on but devoted a controlled experiment on page 21 of its first paper to showing 'just add more multiple-choice questions and C-Eval jumps from 47 to 71' — puncturing leaderboard inflation with its own hands.",
+          "detail": "Consensus: Commercial LLM companies naturally top public benchmarks at every launch, and would never volunteer that gaming question types can inflate scores by twenty-plus points.",
+          "timestamp": 2457,
+          "timestampLabel": "40:57"
+        },
+        {
+          "text": "Though DeepSeek had already built the stunning V2 (236B MoE), what first made its name overseas was actually the mid-sized DeepSeek-Coder — because ordinary developers simply couldn't deploy or fine-tune 200B+ models; 7B–30B is the sweet spot for community spread.",
+          "detail": "Consensus: If your flagship base model is world-class and cheap, the open-source developer community will immediately switch over en masse and make it famous.",
+          "timestamp": 7672,
+          "timestampLabel": "2:07:52"
+        },
+        {
+          "text": "Mistral's contemporaneous open-source Mixtral 8×22B looked ahead of the curve, but inspecting the weights shows its 8 experts are highly homogeneous with no real specialization; DeepSeek's split into 64 — and later 160 or 256 — routed experts plus shared experts is what truly unlocked MoE's sparse-specialization dividends.",
+          "detail": "Consensus: MoE architectures only need 8 or 16 medium-sized experts (like Mixtral) to balance routing overhead and specialization.",
+          "timestamp": 5529,
+          "timestampLabel": "1:32:09"
+        },
+        {
+          "text": "In DeepSeekMath, RL clearly raised Pass@1 scores, but the Pass@8/Pass@16 sampling ceilings didn't rise and even slightly dropped on GSM8K — showing early RL often just 'promotes answers the model already knows' rather than truly expanding the reasoning frontier.",
+          "detail": "Consensus: If a model's single-sample accuracy (Pass@1) on mainstream benchmarks improves after RL, that proves RL gave the model genuinely new problem-solving ability.",
+          "timestamp": 9624,
+          "timestampLabel": "2:40:24"
+        },
+        {
+          "text": "Everyone marveled at DeepSeek-V2 igniting a domestic price war 'losing money for buzz', but with MoE's tiny 21B activation plus MLA compressing the KV cache by 93%, DeepSeek was actually still modestly profitable at one-to-two RMB per million tokens — the ones losing money were the dense-model incumbents forced to follow.",
+          "detail": "Consensus: DeepSeek's ultra-low API price war was purely a burn-cash, parent-subsidized internet play to grab market share.",
+          "timestamp": 5755,
+          "timestampLabel": "1:35:55"
+        },
+        {
+          "text": "Multi-head Latent Attention (MLA) occupies KV-cache space nearly equivalent to ultra-aggressive 2.25-group GQA, yet miraculously preserves performance close to full multi-head attention (MHA) — breaking the old linear trade-off where 'the more memory you save, the worse the quality' across MHA→GQA→MQA.",
+          "detail": "Consensus: Reducing Key/Value heads to cut inference memory necessarily sacrifices quality; engineers must painfully choose between MQA's low memory and MHA's high performance.",
+          "timestamp": 5078,
+          "timestampLabel": "1:24:38"
+        },
+        {
+          "text": "Compared with incumbents' twenty-million-item SFT datasets, the 671B DeepSeek-V3 used a mere 1.5 million SFT samples in post-training — the stronger the base, the less heavy 'manual fine-tuning' it needs; excessive benchmark-chasing post-training hurts the generalist essence.",
+          "detail": "Consensus: The larger the base model, the more tens-of-millions of meticulously labeled SFT instruction data post-training needs for proper alignment and high scores.",
+          "timestamp": 7205,
+          "timestampLabel": "2:00:05"
+        },
+        {
+          "text": "Using a model-scored reward model for math and reasoning RL has a hidden fatal flaw: a reward model trained on elementary and middle-school problems completely fails on college or Olympiad problems; crude answer-checking rules, by contrast, generalize universally across difficulty levels.",
+          "detail": "Consensus: Neural networks are inherently better at generalization than hardcoded rules, so for difficult complex problems you should rely even more on neural reward models for scoring.",
+          "timestamp": 9855,
+          "timestampLabel": "2:44:15"
+        },
+        {
+          "text": "The conventional wisdom says iterative rejection sampling (offline iterative RFT) — generate batches of correct solutions, then SFT — converges stably in three to five rounds; but DeepSeekMath and academic practice show you must endure high instability and run hundreds of steps of 'online RL' to break through that ceiling.",
+          "detail": "Consensus: Generating correct answers with a strong model, filtering errors, and SFT-ing (rejection sampling) is compute-efficient and stable, and good enough to replace finicky online RL.",
+          "timestamp": 9269,
+          "timestampLabel": "2:34:29"
+        },
+        {
+          "text": "Although DeepSeek invested heavily in a Monte Carlo tree search variant (RMaxTS) for DeepSeek-Prover — which the industry once guessed was the core secret of OpenAI's o1 — by DeepSeek-R1 they simply cut the complex MCTS tree decoding entirely, proving pure long-chain autoregressive generation suffices.",
+          "detail": "Consensus: Reasoning models can think so deeply and self-correct because underneath they must rely on AlphaGo-style MCTS tree-search decoding.",
+          "timestamp": 10351,
+          "timestampLabel": "2:52:31"
+        },
+        {
+          "text": "DeepSeek-R1's stunning breakthrough was written in just a few pages not because R1 is profound — quite the opposite: all the hardest infrastructure work (the V3 base, MLA, the GRPO algorithm, the PRM detour) had been accumulated over the prior year; R1 is just the natural, 'simplicity as the ultimate sophistication' final assembly.",
+          "detail": "Consensus: DeepSeek must have suddenly discovered some secret disruptive algorithm unknown to the outside world at the end of 2024, conjuring R1 overnight.",
+          "timestamp": 10846,
+          "timestampLabel": "3:00:46"
+        },
+        {
+          "text": "Before late 2023, reinforcement learning was actually a long-marginalized direction in the NLP academic community — countless scholars repeatedly failed to make RL work on language tasks, until InstructGPT and R1 truly rewrote the landscape.",
+          "detail": "Consensus: RL has always been a core pillar of LLM technology, with a natural, smooth evolution history in NLP.",
+          "timestamp": 11687,
+          "timestampLabel": "3:14:47"
+        },
+        {
+          "text": "Scientifically speaking, mainstream LLM researchers hardly ever discuss philosophical questions like 'has the model become conscious' — not only because consciousness is vague and unverifiable, but because researchers only care about generalization limits and verifiable capabilities.",
+          "detail": "Consensus: Top AI labs daily debate whether frontier LLMs are close to awakening consciousness and how to prevent machines from gaining souls.",
+          "timestamp": 11096,
+          "timestampLabel": "3:04:56"
+        }
+      ]
+    },
+    {
+      "id": "quotes-2",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "DeepSeek never innovated for innovation's sake — they genuinely wanted to cut costs and make the whole system more efficient; so they bravely made those attempts, and along the way diverged from everyone else and grew their own technical system.",
+          "detail": "The episode's opening thesis: the driving force behind everything from MoE and MLA to GRPO is 'extreme efficiency and cost pressure.' — Junxian He",
+          "timestamp": 51,
+          "timestampLabel": "0:51"
+        },
+        {
+          "text": "LLMs demand massive investment. Betting on an unvalidated new architecture at the tens- or hundreds-of-billions scale means if training collapses, the money is gone — most commercial teams, carrying KPIs like 'beat so-and-so in three months', simply aren't allowed to do that. DeepSeek clearly has that research slack and courage.",
+          "detail": "Why, amid the 'war of a hundred models', only DeepSeek dared to keep betting on high-risk architectural innovation. — Junxian He",
+          "timestamp": 982,
+          "timestampLabel": "16:22"
+        },
+        {
+          "text": "We spent over half a year trying all kinds of complex schemes, even process-supervised reward models, stumbling the whole way; in the end every team — R1, Kimi k1.5 — converged on the simplest, plainest approach: drop the reward model, use rule-based rewards only.",
+          "detail": "Reflecting on reasoning-RL's ultimate convergence to simplicity, drawing on his team's small R1 reproduction five days after launch. — Junxian He",
+          "timestamp": 280,
+          "timestampLabel": "4:40"
+        },
+        {
+          "text": "We built C-Eval to help everyone evaluate models objectively, but it directly or indirectly accelerated the leaderboard-gaming wave and spawned a pile of high-score, low-capability models — DeepSeek could clearly game the scores, yet in its first paper it included a table candidly showing 'how to cheat for twenty-plus points'. That's when my respect for them began.",
+          "detail": "As C-Eval's co-founder, He recalls the shock of reading the benchmark-gaming ablation on page 21 of the DeepSeek LLM paper. — Junxian He",
+          "timestamp": 2356,
+          "timestampLabel": "39:16"
+        },
+        {
+          "text": "If you read industry papers with academic rigor, they often seem sloppy — but DeepSeek commands thousand- and ten-thousand-GPU industrial resources and writes papers as pure as a university lab: honestly disclosing details, even publishing their models' negative signals.",
+          "detail": "Summing up DeepSeek's consistent 'university-lab style': open sharing plus the scientific guts to re-examine authoritative prior conclusions from first principles. — Junxian He",
+          "timestamp": 909,
+          "timestampLabel": "15:09"
+        },
+        {
+          "text": "People used to split MoE into just 8 experts, and when you unpacked the open weights those 8 experts had learned to look nearly identical, with no real division of labor; DeepSeek split into 64, then 160, plus shared experts — only then was the sparse model's potential truly unlocked.",
+          "detail": "Contrasting Mixtral 8×22B with DeepSeekMoE / V2, explaining why 'fine-grained experts + shared experts' became the new industry paradigm. — Junxian He",
+          "timestamp": 5529,
+          "timestampLabel": "1:32:09"
+        },
+        {
+          "text": "MLA's brilliance is that it doesn't slash multi-head flexibility like MQA; instead it low-rank-compresses the huge Key and Value matrices into a very short latent vector, and at inference you only store that small vector — memory drops to a tenth, and performance doesn't fall; it actually rises.",
+          "detail": "Explaining DeepSeek-V2's hardest original algorithm, Multi-head Latent Attention (MLA), via the most intuitive 'space math and low-rank compression' framing. — Junxian He",
+          "timestamp": 4752,
+          "timestampLabel": "1:19:12"
+        },
+        {
+          "text": "When people heard DeepSeek V2 priced its API at one-to-two RMB per million tokens, they assumed the parent company was subsidizing a price war; actually, with 21B activated parameters plus MLA compressing ninety percent of the KV cache, they were still slightly profitable at that price. The ones losing money were the big incumbents forced to follow.",
+          "detail": "Revealing the algorithmic economics behind 'the Pinduoduo of LLMs' — not blind subsidies, but a genuine cost advantage from architectural innovation. — Junxian He",
+          "timestamp": 5755,
+          "timestampLabel": "1:35:55"
+        },
+        {
+          "text": "DeepSeek-V3 trained a 671B model on 2,048 H800s for under $5.6M — and the scariest part isn't the six-times-cheaper bill, but the sentence in the abstract: trained in one pass end to end, with no loss spikes and no rollbacks.",
+          "detail": "Reading the value of V3's ten-plus pages of infrastructure detail from an engineering-stability lens — 'zero rollbacks' in LLM pretraining is nearly an engineering miracle. — Junxian He",
+          "timestamp": 6110,
+          "timestampLabel": "1:41:50"
+        },
+        {
+          "text": "For post-training on a 671B model, others feed twenty million SFT instructions; V3 used a mere 1.5 million — they kept benchmark-pleasing polishing shallow, preserving the base model's clean generalist character.",
+          "detail": "Inferring DeepSeek's scientific restraint against leaderboard overfitting from the small volume of post-training data. — Junxian He",
+          "timestamp": 7205,
+          "timestampLabel": "2:00:05"
+        },
+        {
+          "text": "GRPO's starting point is still cost and efficiency: PPO requires cramming four hundred-billion-scale models — policy, reward, reference, and value — into memory simultaneously; DeepSeek cut out the value model outright, sampling multiple answers per question and using their mean as the baseline, saving the space of an entire hundred-billion model.",
+          "detail": "An intuitive breakdown of how the GRPO algorithm, later beloved by the open-source world, replaces an expensive critic value model with 'within-group relative averaging.' — Junxian He",
+          "timestamp": 8872,
+          "timestampLabel": "2:27:52"
+        },
+        {
+          "text": "In the DeepSeekMath paper, they clearly raised Pass@1 with RL, yet they themselves bolded a cold-water note in the main text: Pass@16 didn't rise and even fell — this may just be pushing correct answers to the front, not genuinely improving reasoning. Few companies undermine themselves like that.",
+          "detail": "High praise for section 5.2.3 of DeepSeekMath's honest interrogation of RL's effectiveness — the intellectual starting point for the later R1 breakthrough. — Junxian He",
+          "timestamp": 9624,
+          "timestampLabel": "2:40:24"
+        },
+        {
+          "text": "Neural reward models are forever limited by the difficulty of their training problems: a judge trained on middle-school problems goes blind on Olympiad problems; rules are like a cold but universal yardstick — elementary or PhD level, the final answer is either right or wrong.",
+          "detail": "His precise metaphor answering why hardcoded rules generalize better than neural reward models. — Junxian He",
+          "timestamp": 9855,
+          "timestampLabel": "2:44:15"
+        },
+        {
+          "text": "Looking back, the R1 paper reads as simple, with few new secrets — but that's because every one of the hardest problems over the past year, from the V3 base, MLA, and GRPO to finishing the PRM detour, had already been chewed through one paper at a time.",
+          "detail": "Demystifying 'R1's sudden emergence' and restoring the compounding, thread-by-thread accumulation across nine papers. — Junxian He",
+          "timestamp": 10846,
+          "timestampLabel": "3:00:46"
+        },
+        {
+          "text": "If you just follow Llama or Mistral, no matter how well you do, others see you as an excellent follower; only by inventing something real like MLA or GRPO and validating it at scale do American peers develop genuine respect.",
+          "detail": "Summing up why DeepSeek won global research respect: two original algorithms plus a series of bold engineering innovations. — Junxian He",
+          "timestamp": 11395,
+          "timestampLabel": "3:09:55"
+        },
+        {
+          "text": "In late 2022, a quant firm with barely a hundred people built its own 5,000-A100 'Firefly Cluster' with self-developed scheduling, free for universities — I sensed even then that these people were no ordinary outfit.",
+          "detail": "Recalling his first impression of High-Flyer's supercomputing scheduler, shifting from 'PR stunt' skepticism to being deeply impressed. — Junxian He",
+          "timestamp": 608,
+          "timestampLabel": "10:08"
+        },
+        {
+          "text": "As pretraining's high-quality internet data approaches saturation, the 'scalable reinforcement learning' epitomized by R1 has effectively opened a second Scaling Law for the entire LLM industry.",
+          "detail": "Pairing Ilya Sutskever's NeurIPS 'data wall' judgment with the strategic significance of RL Scaling and Test-time Scaling. — Junxian He",
+          "timestamp": 11622,
+          "timestampLabel": "3:13:42"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "OpenAI's published papers may have led the world's reasoning research into a six-month detour.",
+          "detail": "After OpenAI published 'Let's Verify Step by Step', the whole community chased process-supervised reward models (PRMs) for over half a year and hit walls everywhere; only when the truth about o1 and R1 came out did everyone realize the most effective move was dropping the PRM and returning to simple rules.",
+          "timestamp": 378,
+          "timestampLabel": "6:18"
+        },
+        {
+          "text": "In 2023, nine out of ten domestic claims of 'surpassing GPT-4' were frantic leaderboard-gaming.",
+          "detail": "As C-Eval's founder, He witnessed benchmarks get gamed into absurd 'high-score, low-capability' territory within months of launch — while DeepSeek was one of the rare outliers that refused benchmark over-optimization and even published a paper demonstrating a 24-point cheating gain.",
+          "timestamp": 2405,
+          "timestampLabel": "40:05"
+        },
+        {
+          "text": "Mixtral's open-sourced 8 experts all look pretty much the same once you unpack the weights.",
+          "detail": "Compared to the star open-source Mixtral 8×22B: with too few experts, they overlap heavily and never truly specialize; it was DeepSeek pushing to 64, 160, 256 experts plus shared experts that actually made fine-grained MoE work.",
+          "timestamp": 5529,
+          "timestampLabel": "1:32:09"
+        },
+        {
+          "text": "Against Llama 3.1 405B, DeepSeek-V3's deployment cost is better by more than 10x.",
+          "detail": "Meta stuck with a dense architecture, making Llama 3.1 a 400B-activated-parameter model trained for roughly $30M; DeepSeek-V3, via MoE activating only 37B, trained for $5.576M — and surpassed it across code, math, and Chinese.",
+          "timestamp": 7072,
+          "timestampLabel": "1:57:52"
+        },
+        {
+          "text": "Everyone accused DeepSeek of a price war — actually they were still profitable at one-to-two RMB per million tokens.",
+          "detail": "With just 21B activated parameters and MLA compressing inference memory by 93%, DeepSeek-V2 pushed inference cost to a physical extreme; the ones truly losing money were vendors of big dense models forced to cut prices in response.",
+          "timestamp": 5755,
+          "timestampLabel": "1:35:55"
+        },
+        {
+          "text": "Thinking three-to-five rounds of offline rejection sampling can replace online RL? No chance.",
+          "detail": "Teams like Llama 3 long relied on offline RFT — generate correct answers, then SFT — typically hitting a ceiling within three to five generations; only grinding through hundreds of steps of online RL, with data updating in real time with the policy, keeps breaking the ceiling.",
+          "timestamp": 9269,
+          "timestampLabel": "2:34:29"
+        },
+        {
+          "text": "Daring to use FP8 mixed precision and MTP on hundred-/thousand-billion models — most companies' CTOs wouldn't sign off.",
+          "detail": "FP8 ultra-low-precision training and multi-token prediction had never been publicly validated at large-scale pretraining; a failed run means millions of dollars down the drain. DeepSeek dared to eat the crab and finished in one pass with zero loss spikes — guts and engineering moat, both required.",
+          "timestamp": 6838,
+          "timestampLabel": "1:53:58"
+        },
+        {
+          "text": "Even a free, open-source 200B model with stunning performance is 'unusable' for ordinary developers.",
+          "detail": "Why DeepSeek's early fame came from the small Coder models rather than V2: whether for research or fine-tuning, 7B–30B is the memory limit for most small labs and independent developers; ultra-large models can only be admired, not handled.",
+          "timestamp": 7706,
+          "timestampLabel": "2:08:26"
+        },
+        {
+          "text": "Using a neural network to judge right and wrong on Olympiad problems is far dumber than directly using the standard answer as judge.",
+          "detail": "Reward models are extremely dependent on their training set's difficulty distribution and distort immediately across difficulty; rule-based feedback from objective answers or compilers is sparse but absolutely robust from elementary school to PhD level.",
+          "timestamp": 9855,
+          "timestampLabel": "2:44:15"
+        },
+        {
+          "text": "The DeepSeek-R1 paper is the thinnest and simplest because the hard work was already done in the previous eight papers.",
+          "detail": "The public heaped all the glory on R1 during the 2025 Spring Festival, not realizing R1 was merely the final puzzle piece falling naturally into place atop the V3 base, MLA attention, the GRPO algorithm, and Prover's rule-based trial and error.",
+          "timestamp": 10846,
+          "timestampLabel": "3:00:46"
+        },
+        {
+          "text": "Back then, anyone in the NLP academic world proposing RL for language would likely be dismissed as unreliable.",
+          "detail": "Before InstructGPT and R1, NLP traditionalists long held deep prejudice against RL for its extreme instability and frequent training collapses; only in the last two years did it fully turn around into the second scaling mainline.",
+          "timestamp": 11687,
+          "timestampLabel": "3:14:47"
+        },
+        {
+          "text": "If DeepSeek gives away its strongest few-hundred-billion models free for commercial use via open source, even scholars can't figure out how it makes money.",
+          "detail": "Even professors tracking it long-term admit they can't divine the business motive — perhaps High-Flyer's quant operation is profitable enough that the team can genuinely run without a commercial-moat burden for now, sprinting like an idealistic AGI research lab.",
+          "timestamp": 5951,
+          "timestampLabel": "1:39:11"
+        },
+        {
+          "text": "Frontline STEM researchers basically never discuss 'whether LLMs have awakened consciousness'.",
+          "detail": "On the public's favorite topic of 'AI consciousness awakening', He says plainly that researchers almost never discuss such unfalsifiable philosophical questions — what they care about is simply where the generalization limits lie.",
+          "timestamp": 11096,
+          "timestampLabel": "3:04:56"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "A 100-person quant shop self-builds the 'Firefly Cluster': 5,000 A100s, free for universities",
+          "detail": "In late 2022 — before the LLM concept exploded and even before ChatGPT had made waves — He Junxian first encountered quant firm High-Flyer through a job search. High-Flyer was loudly advertising its 5,000 expensive NVIDIA A100s, and had even built from scratch a supercomputing scheduler called 'Firefly'; with spare capacity, it opened the cluster free to university researchers. At first He, like many peers, assumed it was a PR stunt — until he personally partnered with them and ran compute jobs, and was completely won over by a scheduling system this smooth and mature, maintained by barely a hundred people. That became the hidden starting point of the infrastructure that later made DeepSeek's engineering peerless.\nLesson: Truly top-tier technical eruptions leave a trail of early threads; the confidence with which DeepSeek later outperformed incumbents' ten-thousand-GPU clusters using 2,048 H800s was seeded back in High-Flyer's Firefly supercomputing years.",
+          "timestamp": 488,
+          "timestampLabel": "8:08"
+        },
+        {
+          "text": "The pain and respect of C-Eval's founder: the page-21 '47 to 71' cheating mirror",
+          "detail": "In May 2023, He and collaborators released C-Eval, China's first authoritative benchmark for Chinese LLMs, intended to give the industry an objective yardstick. Within months, the brutal domestic 'war of a hundred models' broke out, with everyone gaming the leaderboard to claim 'surpassing GPT-4', turning a good benchmark into a pile of high-score, low-capability results. As the team fretted — even publishing a paper detecting who was gaming — an obscure DeepSeek released its first paper, DeepSeek LLM, in January 2024: it not only hadn't mixed benchmark questions into the base model, it devoted a page-21 ablation candidly showing 'just mix in multiple-choice questions for training and C-Eval jumps instantly from 47 to 71'. At the time, only a rare few teams like Kunlun's Skywork dared write such blunt honesty.\nLesson: In a commercially restless era, the honesty of not deceiving yourself or the benchmark is itself the scarcest scientific taste; teams willing to demonstrate 'how to cheat' are usually the ones genuinely polishing core capabilities.",
+          "timestamp": 2356,
+          "timestampLabel": "39:16"
+        },
+        {
+          "text": "Led astray by an OpenAI paper for six months: He's team crashed tuning PRMs for months, then reproduced R1 the 'simple' way",
+          "detail": "Just five days after DeepSeek-R1's Spring Festival 2025 launch, He's lab released a small reproduction. He admits this wasn't a five-day sprint — they had started grinding on reasoning RL over two months earlier. Even earlier, more than half a year before, the team had been heavily influenced by OpenAI's process-supervision paper (PRM), even using DeepSeek's open-source Math-Shepherd reward model to run online PPO — only to fail after two to three months of tuning, at one point retreating to conservative 'iterative rejection sampling'. Until late 2024, they steeled themselves to completely remove the finicky reward model, switched to the plainest answer/unit-test rule rewards, reran online RL — and the system immediately took off. Soon after, they saw DeepSeek-R1 and Kimi k1.5 had independently converged on the same minimalist path.\nLesson: When a complex scheme resists months of hyperparameter tuning, the problem usually isn't insufficient tuning but a redundant, fragile neural component; returning to verifiable simple rules is the key to breaking through.",
+          "timestamp": 212,
+          "timestampLabel": "3:32"
+        },
+        {
+          "text": "Publishing a 145B half-finished model, first-deploying MLA at 236B: gambling in no-man's-land at the hundred-billion burn scale",
+          "detail": "Reading the DeepSeekMoE paper, He spotted a fascinating 'anti-commercial habit': after validating '64 routed + 2 shared experts' at 2B and 16B, the team stood up a 145B model but stopped after training on just 200B tokens (normally 2T) and published the paper as is. Then, only four months later, DeepSeek-V2 (236B) shipped, embedding the brand-new, never-at-scale MLA into the capital-intensive mainline training run of 8.1T tokens — with no incumbent ever having validated it at scale. At any commercial firm carrying quarterly KPIs, nobody would bet millions of dollars of compute on 'does 2B effectiveness extrapolate to 236B'.\nLesson: Technical leaps are often born of organizational daring: 'fast small-scale validation of a scientific hypothesis + decisive large-scale commitment'; organizations without room for failure are doomed to remain architecture followers.",
+          "timestamp": 3856,
+          "timestampLabel": "1:04:16"
+        },
+        {
+          "text": "V3's engineering miracle: 2,048 H800s, $5.576M, and 'zero loss spikes, trained in one pass'",
+          "detail": "Veterans of LLM pretraining know that training a few-hundred-billion model on trillions of tokens across a thousand GPUs is a disaster zone: hardware failures today, mysterious gradient spikes tomorrow, forcing engineers into frequent pauses and rollbacks. Yet DeepSeek-V3, at a terrifying 671B parameters and 14.8T tokens, ran on only 2,048 cut-down H800s with total effective training cost compressed to an astonishing $5.576M (roughly 6x below Llama 3.1 405B's ~$30M) — and calmly declared in the abstract: not a single loss spike the entire run, trained straight through in one pass, with FP8 mixed precision and MTP both successfully deployed at scale.\nLesson: Constrained compute doesn't have to mean passive suffering; extreme hardware constraints can force world-class infrastructure breakthroughs in communication topology, mixed-precision stability, and lossless load balancing.",
+          "timestamp": 6110,
+          "timestampLabel": "1:41:50"
+        },
+        {
+          "text": "The forgotten small-scale hero: how DeepSeek-Coder first made the company famous overseas",
+          "detail": "Today everyone talks about the 671B V3 and R1, but He points out that for a long stretch of 2024 it was actually the first-generation 1.3B–33B dense DeepSeek-Coder that built the company's massive reputation in Western developer circles first. The reason is brutally practical: DeepSeek LLM only matched Llama 2 in English, and the 236B V2, though strong, was too large for ordinary developers and university labs to find the memory to deploy or fine-tune; only mid-sized code models ran for everyone and delivered immediate productivity, so overseas engineers long remembered 'DeepSeek writes superb code'.\nLesson: Open-source community penetration depends not just on how high your flagship tops the charts, but on whether you offer mid-sized sweet-spot models ordinary developers can actually run and use on a single GPU or small cluster.",
+          "timestamp": 7672,
+          "timestampLabel": "2:07:52"
+        },
+        {
+          "text": "Math-Shepherd's clever 'lookahead completion': reproducing OpenAI's 800K-sample dataset with zero human labeling",
+          "detail": "OpenAI paid dearly for math professionals to hand-label PRM800K, an 800K-sample dataset of per-step reasoning correctness, far beyond academia's budget. In early 2024, DeepSeek quietly dropped a small, intensely academic paper, Math-Shepherd: since hiring human PhDs to grade step by step was unaffordable, let the model start from step N of a solution and aggressively sample multiple completions to the end — if later steps frequently reach the correct answer, step N is automatically judged correct; otherwise wrong. This synthesized process-supervision data with zero human cost, and the released model was then the world's only open-source math PRM — the very base He used in his early experiments.\nLesson: Using Monte Carlo 'outcome-to-process' back-inference to auto-synthesize process-supervision labels is the classic algorithmic trick for budget-limited labs to break the human-annotation barrier.",
+          "timestamp": 8328,
+          "timestampLabel": "2:18:48"
+        },
+        {
+          "text": "DeepSeekMath pours cold water on itself: behind surging Pass@1, Pass@16 exposes RL's illusion",
+          "detail": "After inventing GRPO — eliminating the entire critic value model's memory footprint — and pushing a 7B math model to open-source SOTA, most companies would already be issuing victory press releases. But the DeepSeekMath team ran a brutal diagnosis in section 5.2.3: plotting Pass@K curves across sampling counts K, they were stunned to find the post-RL blue line led the no-RL green line only at K=1; at K=8 or 16 the lines converged, and on GSM8K the green line even overtook. The team confessed in bold in the main text: current RL may not genuinely enhance reasoning at all — it may merely be moving answers the model already knows to the front.\nLesson: Never be blinded by a single-metric gain like Pass@1; using Pass@K to test 'has the capability frontier actually expanded' is the microscope separating real breakthroughs from re-ranking illusions.",
+          "timestamp": 9545,
+          "timestampLabel": "2:39:05"
+        },
+        {
+          "text": "Overturning themselves: Coder-V2 firmly believed in reward models; six months later, R1 completely reversed course",
+          "detail": "After reading DeepSeek's consecutive papers, He caught a brilliant self-contradiction: in the DeepSeek-Coder-V2 paper, the team drew charts with an orange curve (reward model) crushing the blue curve (0/1 rule feedback) and green line (SFT), arguing that unit tests were incomplete, 0/1 rules too noisy, so reward models were necessary; even DeepSeekMath still used the Math-Shepherd reward model. Yet within half a year, DeepSeek-Prover-V1.5's Lean integration dropped the reward model, and R1 stated outright that code tasks use 'compiler feedback only, no reward model' — completely overturning their own six-month-old conclusion.\nLesson: The mark of a first-rate research organization isn't 'always right, never embarrassed', but the courage to overturn, with their own hands, the dogma they wrote into papers six months earlier once experiments and scale cross a critical point and counterexamples appear.",
+          "timestamp": 10486,
+          "timestampLabel": "2:54:46"
+        },
+        {
+          "text": "From Prover dropping tree search to R1-Zero's spontaneous enlightenment: the minimalist night the Aha moment was born",
+          "detail": "When DeepSeek-Prover-V1.5 shipped in August 2024, the team was still painstakingly building a sophisticated Monte Carlo tree search variant, RMaxTS, and the whole industry guessed OpenAI o1's magic hid in tree-search decoding. But by year-end, developing DeepSeek-R1-Zero, the team ran an experiment that defied industry common sense: take the V3 base, skip all SFT cold start, throw away both tree search and the neural reward model, keep only two cold rules — final-answer correctness plus Think-format tags — and let the model run online GRPO on its own. Output length soared on its own, AIME accuracy rocketed from the twenties–thirties past the seventies–eighties, and the chain of thought spontaneously grew self-checking and recomputation: the 'Aha moment'.\nLesson: When the base is strong enough and verification rules clean enough, excessive algorithmic scaffolding may actually constrain the model's autonomous exploration; give it enough compute to run pure online RL, and simple mechanisms can still yield astonishing intelligence.",
+          "timestamp": 10351,
+          "timestampLabel": "2:52:31"
+        },
+        {
+          "text": "The humanities-style mystery: why does an engineering-driven lab write the most moving Chinese prose?",
+          "detail": "Their papers are full of MoE routing balance, FP8 precision, MLA matrix factorization, and theorem proofs — yet when actually using DeepSeek, Zhang Xiaojun and countless users were most stunned by its exquisitely delicate, literary expression, as if penned by a top humanities writer. He offers a dual perspective from industry rumors and research: on one hand, reports that DeepSeek recruited Chinese-literature talent to polish humanistic data suggest the team quietly accumulated very high-grade Chinese aesthetic data during the V3 base and R1 alignment stages — not just STEM problems. On the other hand, the rigorous logic and multi-step reflection habits forged by intense math and code long-reasoning training may have generalized across modalities, teaching the model to 'think several steps ahead and refine repeatedly' even when writing essays and creating fiction.\nLesson: Depth of logical reasoning and beauty of humanistic expression are not a zero-sum trade — rigorous foundational thinking training plus high-taste native corpora raise the model's ceiling in creative writing too.",
+          "timestamp": 10956,
+          "timestampLabel": "3:02:36"
+        },
+        {
+          "text": "May 2024's 'Pinduoduo of LLMs' strike: 21B activation costs ignite an industry-wide price tsunami",
+          "detail": "In May 2024, DeepSeek-V2 quietly launched with little PR fanfare, yet detonated the industry by pricing its high-performance API at just one-to-two RMB per million tokens, forcing domestic incumbents to announce deep cuts overnight — and earning DeepSeek the nickname 'the Pinduoduo of LLMs'. Outsiders first assumed another capital-burning market grab, but after He decomposed the V2 paper and ran the numbers, the truth dawned: with MoE activating only 21B parameters plus MLA compressing ninety percent of the KV cache and speeding generation 5.76x, V2 was actually maintaining positive gross margin at that rock-bottom price!\nLesson: True commercial dimension-reduction strikes don't come from subsidized loss-making price wars, but from using underlying algorithms to drive per-token marginal inference cost to a tenth of competitors' — making your floor price their life-or-death line.",
+          "timestamp": 5755,
+          "timestampLabel": "1:35:55"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "Rule: for verifiable tasks, pure rule rewards beat neural reward models",
+          "detail": "For math, programming, formal verification, or any domain with an objective end-state check (unit tests, compilers, standard answers), RL should prefer cold 0/1 rule rewards plus format constraints, avoiding neural reward models that easily distort under generalization and are hard to tune.",
+          "timestamp": 300,
+          "timestampLabel": "5:00"
+        },
+        {
+          "text": "Rule: verify RL's real gains with Pass@K curves, not a single Pass@1",
+          "detail": "To judge whether RL truly expanded a model's reasoning frontier, compare Pass@1 through Pass@16/64 curves before and after training; if K=1 rises but large K converges or drops, the model only learned to re-rank existing answers without breaking its ceiling.",
+          "timestamp": 9582,
+          "timestampLabel": "2:39:42"
+        },
+        {
+          "text": "Rule: use hyperparameter extrapolation and attention-cost-corrected Scaling Laws",
+          "detail": "Never copy hyperparameters or rough Chinchilla ratios straight from papers; first fit batch size, learning rate, and a precise function including attention compute costs on small models (1B–3B), then extrapolate to tens/hundreds-of-billions training adjusted for your data quality.",
+          "timestamp": 1539,
+          "timestampLabel": "25:39"
+        },
+        {
+          "text": "Rule: prefer Multi-Step learning rates over cosine decay to embrace dynamic data",
+          "detail": "When pretraining may add new high-quality corpora mid-run and total steps can't be locked in advance, ditch cosine schedules (which require knowing total tokens) for piecewise staircase (Multi-Step) decay — equal performance with flexible anytime continuation.",
+          "timestamp": 1400,
+          "timestampLabel": "23:20"
+        },
+        {
+          "text": "Rule: MoE specialization via 'fine-grained routing + shared experts'",
+          "detail": "When designing sparse MoE models, avoid only 8–16 coarse experts that overlap semantically; sharply increase routed-expert granularity (e.g., 64 to 256) to force specialization, and add 1–2 always-on shared experts dedicated to absorbing common language knowledge.",
+          "timestamp": 3334,
+          "timestampLabel": "55:34"
+        },
+        {
+          "text": "Rule: MoE engineering — two-dimensional load balancing with lossless bias scheduling",
+          "detail": "In multi-GPU distributed MoE training, prevent 'expert collapse' onto a few experts while strictly balancing cross-GPU compute and communication; use V3-style loss-free dynamic bias adjustment to monitor and fine-tune expert loads, avoiding auxiliary losses that damage the main model.",
+          "timestamp": 5200,
+          "timestampLabel": "1:26:40"
+        },
+        {
+          "text": "Rule: MLA's low-rank compression breaks the KV cache memory wall",
+          "detail": "When long-context inference is throttled by memory bandwidth and KV cache growth, don't painfully cut attention heads (MQA) at the cost of intelligence; use low-rank projections to compress Keys/Values into a compact latent vector c, store only c, and reconstruct at compute time — low memory plus full multi-head expressiveness.",
+          "timestamp": 4752,
+          "timestampLabel": "1:19:12"
+        },
+        {
+          "text": "Rule: use GRPO's 'within-group relative averaging' to cut the critic and save memory",
+          "detail": "When online RL is constrained by the memory of four co-resident models, sample multiple outputs per question and use the group mean score as the baseline, directly replacing a value model as large as the policy — drastically lowering per-step memory and hardware requirements.",
+          "timestamp": 8872,
+          "timestampLabel": "2:27:52"
+        },
+        {
+          "text": "Rule: MTP multi-token prediction — win at training and inference together",
+          "detail": "Adding a Multi-Token Prediction objective in pretraining to predict several future tokens at once not only densifies training supervision and forces local lookahead planning, but at deployment reuses seamlessly as speculative decoding for free generation speedups.",
+          "timestamp": 6428,
+          "timestampLabel": "1:47:08"
+        },
+        {
+          "text": "Rule: mixed-precision at scale — whitelist-critical tensors back to high precision",
+          "detail": "When boldly adopting FP8 low-precision training on hundred-/thousand-billion models, never drop precision globally; use ablations to precisely identify numerically sensitive intermediate modules and accumulators to keep in FP16/BF16, ensuring zero loss spikes throughout.",
+          "timestamp": 6894,
+          "timestampLabel": "1:54:54"
+        },
+        {
+          "text": "Rule: synthesize process-supervision labels with zero human labeling via future-completion back-inference",
+          "detail": "When you need to judge intermediate reasoning steps but can't afford human annotation, follow Math-Shepherd: fix the current prefix, let the model sample multiple completions to the endpoint, and infer the intermediate step's label from the final-answer success rate.",
+          "timestamp": 8410,
+          "timestampLabel": "2:20:10"
+        },
+        {
+          "text": "Rule: get online RL working first even at the cost of early stability, then talk about surpassing three-to-five-round convergence",
+          "detail": "Offline rejection sampling (RFT) is easy and stable but usually self-bootstraps into stagnation within three-to-five iterations; to break the model's original reasoning ceiling, you must build efficient asynchronous sampling-plus-training online RL infrastructure and run a hundred-plus updates.",
+          "timestamp": 9269,
+          "timestampLabel": "2:34:29"
+        },
+        {
+          "text": "Rule: open-source spread via dual tracks — mid-sized sweet spots (7B–30B) plus flagship architecture",
+          "detail": "Never release only one or two 200B/600B behemoths needing multi-node 8-GPU rigs; always keep 7B–30B high-efficiency code or reasoning variants so academia and independent developers can actually run and modify them on the machines they have.",
+          "timestamp": 7706,
+          "timestampLabel": "2:08:26"
+        },
+        {
+          "text": "Rule: minimalist post-training — restraint against leaderboard gaming",
+          "detail": "After a strong base is done (e.g., 671B V3), don't cram tens of millions of benchmark-targeted samples into post-training; using only a refined ~1.5M SFT samples plus light distillation and RL better preserves the base model's generality and genuine usability.",
+          "timestamp": 7205,
+          "timestampLabel": "2:00:05"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "Prologue: R1 reproduction's 'simplicity is the ultimate sophistication' and first impressions of the 2022 Firefly Cluster",
+          "detail": "00:00:04–00:19:58 · Zhang Xiaojun introduces HKUST's Prof. Junxian He, who recounts planning reasoning RL in advance, dropping the reward model to reproduce R1, and first encountering High-Flyer's 5,000 A100s and academic DNA in 2022.",
+          "timestamp": 4,
+          "timestampLabel": "0:04"
+        },
+        {
+          "text": "Paper 1 | DeepSeek LLM: correcting Scaling Laws, obsessing over data quality, and publicly exposing leaderboard gaming",
+          "detail": "00:19:58–00:45:37 · Unpacking the rigorous science behind reproducing Llama 2: Multi-Step learning rates, attention-cost corrections, data-quality effects, and the C-Eval gaming controlled experiment.",
+          "timestamp": 1198,
+          "timestampLabel": "19:58"
+        },
+        {
+          "text": "Paper 2 | DeepSeekMoE: fine-grained 64 experts + shared experts, matching 7B dense with 40% compute",
+          "detail": "00:45:37–01:06:43 · Explaining dense vs. sparse MoE principles, contrasting the overlap flaws of traditional 8/16 experts, and analyzing the high-risk engineering daring behind the 2B/16B and 145B half-finished validations.",
+          "timestamp": 2737,
+          "timestampLabel": "45:37"
+        },
+        {
+          "text": "Paper 3 | DeepSeek-V2 (Part 1): 236B MoE and the original MLA algorithm that broke the memory wall",
+          "detail": "01:06:43–01:25:50 · Deep visual walkthrough of attention and the KV cache bottleneck, the MHA→GQA→MQA dilemma, and how low-rank-compressed MLA saves 93% of memory while performance rises, not falls.",
+          "timestamp": 4003,
+          "timestampLabel": "1:06:43"
+        },
+        {
+          "text": "Paper 3 | DeepSeek-V2 (Part 2): crushing Mixtral and the truth behind the 'Pinduoduo of LLMs' price war",
+          "detail": "01:25:50–01:40:13 · Covering MoE cross-GPU load balancing, Mixtral's lack of expert differentiation, and the business math showing profitability at 21B activated parameters even at one-to-two RMB API pricing.",
+          "timestamp": 5150,
+          "timestampLabel": "1:25:50"
+        },
+        {
+          "text": "Paper 4 | DeepSeek-V3 (Part 1): 2,048 H800s, $5.576M, and the zero-loss-spike miracle",
+          "detail": "01:40:13–01:54:54 · Decomposing the 671B flagship base's loss-free balancing, Multi-Token Prediction and its speculative-decoding reuse, and the breakthrough of large-scale FP8 mixed-precision training.",
+          "timestamp": 6013,
+          "timestampLabel": "1:40:13"
+        },
+        {
+          "text": "Paper 4 | DeepSeek-V3 (Part 2): 10x cheaper deployment than Llama 3.1 and minimalist post-training",
+          "detail": "01:54:54–02:05:16 · Comparing the 37B vs. 405B activation gap, and revealing V3's restrained aesthetics: just 1.5M SFT samples, internal R1 distillation, and a refusal to over-game benchmarks.",
+          "timestamp": 6894,
+          "timestampLabel": "1:54:54"
+        },
+        {
+          "text": "Papers 5–6 | DeepSeek-Coder and Coder-V2: the overseas breakthrough hero and the reward-model detour",
+          "detail": "02:05:16–02:16:24 · Why small code models first made DeepSeek famous abroad, and unpacking Coder-V2's era-defining misconception that code reward models beat 0/1 rules.",
+          "timestamp": 7516,
+          "timestampLabel": "2:05:16"
+        },
+        {
+          "text": "Paper 7 | Math-Shepherd: zero-human-label automatic process supervision and early Test-Time Scaling",
+          "detail": "02:16:24–02:24:49 · How DeepSeek emulated OpenAI's PRM800K without human labeling — using model lookahead completion to back-infer step correctness — and built early compute-scaling sampling curves.",
+          "timestamp": 8184,
+          "timestampLabel": "2:16:24"
+        },
+        {
+          "text": "Paper 8 | DeepSeekMath (Part 1): inventing GRPO to drop the critic, and online vs. offline RL",
+          "detail": "02:24:49–02:38:21 · How a 7B math model used within-group averaging to replace the value model and save massive memory, and why offline rejection sampling stalls after a few rounds while online RL must be ground out.",
+          "timestamp": 8689,
+          "timestampLabel": "2:24:49"
+        },
+        {
+          "text": "Paper 8 | DeepSeekMath (Part 2): the Pass@K cold shower and rule rewards' universal generalization",
+          "detail": "02:38:21–02:47:20 · Reading section 5.2.3's refreshingly honest Pass@K negative-signal diagnosis, and why across difficulty levels cold rules beat neural reward models.",
+          "timestamp": 9501,
+          "timestampLabel": "2:38:21"
+        },
+        {
+          "text": "Paper 9a | DeepSeek-Prover V1/V1.5: integrating the Lean prover, exiting the reward-model detour",
+          "detail": "02:47:20–02:53:40 · How using the formal math engine Lean as objective judge pushed the team to drop reward models for online GRPO, with a side experiment in RMaxTS tree search.",
+          "timestamp": 10040,
+          "timestampLabel": "2:47:20"
+        },
+        {
+          "text": "Paper 9b | DeepSeek-R1: the SFT-skipping Zero miracle, the Aha moment, and simplicity as the ultimate sophistication",
+          "detail": "02:53:40–03:02:05 · Watching eight papers of accumulation converge: cutting MCTS and PRMs, running long chains of thought and self-reflection on answer-plus-format rules alone, and overturning Coder-V2's old conclusion.",
+          "timestamp": 10420,
+          "timestampLabel": "2:53:40"
+        },
+        {
+          "text": "Humanities mystique and the engineering soul: why does a STEM lab write the most delicate Chinese? Plus the full GPU inventory",
+          "detail": "03:02:05–03:07:58 · Exploring humanities-corpus accumulation and long-reasoning generalization spillover, answering the AI-consciousness philosophical question, and reviewing the real resource base: 10,000 older A100s plus 2,048 H800s.",
+          "timestamp": 10925,
+          "timestampLabel": "3:02:05"
+        },
+        {
+          "text": "Characterizing the innovation method: two original algorithms plus combinational engineering courage, opening a second Scaling Law",
+          "detail": "03:07:58–03:14:47 · Summing up MLA and GRPO as pure originals plus three high-risk engineering breakthroughs, and looking ahead to RL Scaling and Test-Time Scaling as pretraining data saturates.",
+          "timestamp": 11278,
+          "timestampLabel": "3:07:58"
+        },
+        {
+          "text": "Epilogue: a personal decade of RL in NLP, from marginalized to mainline",
+          "detail": "03:14:47–03:20:10 · He recounts RL's journey in NLP from obscurity through InstructGPT's rise, to his own months of failed PRM tuning and final success on the reward-model-free path.",
+          "timestamp": 11687,
+          "timestampLabel": "3:14:47"
+        }
+      ]
+    }
+  ]
+}
