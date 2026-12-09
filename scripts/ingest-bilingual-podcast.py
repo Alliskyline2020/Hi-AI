@@ -291,7 +291,7 @@ def generate_bilingual_digests(slug: str, meta: dict, bilingual_segs: list[dict]
         zh_prompt = (
             "你是顶级中文播客精读编辑，请把下面这期播客逐字稿提炼成 7 板块中文精读 JSON：\n"
             f"标题：{meta['title']} | 嘉宾：{meta.get('guest', '')}\n"
-            '返回严格 JSON：{"displayTitle": "...", "guest": "...", "category": "AI 前沿/科技与产品/金融与宏观/军事与地缘", '
+            '返回严格 JSON：{"displayTitle": "必须为信息密度高的精炼中文标题（20-40字，如「主题：核心看点」，禁止直接照搬英文原题）", "guest": "...", "category": "AI 前沿/科技与产品/金融与宏观/军事与地缘", '
             '"sections": ['
             '{"id":"summary","kind":"summary","title":"核心摘要","paragraphs":["3-5段每段>=80字"]},'
             '{"id":"quotes","kind":"quotes","title":"金句","items":[{"text":"...","detail":"...","timestamp":0}]},'
