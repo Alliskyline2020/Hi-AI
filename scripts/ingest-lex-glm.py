@@ -529,19 +529,74 @@ def generate_digest(raw_ep: dict, api_key: str) -> dict:
 1. 非共识（contrarian）不要压低条数，本集请充分挖掘 {target_contra}；每条 detail 必须以「常见看法：」开头，严禁机械模板。
 2. 金句 12–18 条，暴论 8–14 条，实战故事 8–14 个（每条 detail 必须包含 `\\n启示：`），经验法则 10–16 条，章节脉络 10–18 章（按时间递增）。
 3. 每条 item 的 timestamp 必须是整数秒数，取自逐字稿中 `[MM:SS|秒数]` 的真实秒数。
+4. 每条 detail 精炼凝练（故事 80–120 字，其余 30–60 字），务必完整输出全部 7 个板块（不要中途截断）。
 
 完整逐字稿：
 {tx_text}
 """
+    def make_prompt(body_text: str) -> str:
+        return prompt_header + body_text
+
+    prompt_header = prompt[:prompt.index(tx_text)]
+    cur_tx = tx_text
+
+    def summarize_safe_chunks(text: str) -> str:
+        lines = text.splitlines()
+        chunks, cur, cur_len = [], [], 0
+        for ln in lines:
+            if cur and cur_len + len(ln) > 12000:
+                chunks.append("\n".join(cur))
+                cur, cur_len = [], 0
+            cur.append(ln)
+            cur_len += len(ln) + 1
+        if cur:
+            chunks.append("\n".join(cur))
+
+        def summarize_one(chunk: str, depth: int = 0) -> str:
+            p = (
+                "请用客观学术的简体中文，将以下英文播客片段提炼为详细要点（保留关键人物、故事细节、核心论点、反共识观点与原始时间戳 `[MM:SS|秒数]`，800-1200字）：\n\n"
+                + chunk
+            )
+            try:
+                return call_glm([{"role": "user", "content": p}], max_tokens=2048, temperature=0.2, json_mode=False, api_key=api_key)
+            except ContentFilterError:
+                clines = chunk.splitlines()
+                if depth < 2 and len(clines) >= 4:
+                    mid = len(clines) // 2
+                    a = summarize_one("\n".join(clines[:mid]), depth + 1)
+                    b = summarize_one("\n".join(clines[mid:]), depth + 1)
+                    return "\n".join(x for x in (a, b) if x)
+                return ""
+
+        parts = []
+        for idx, ch in enumerate(chunks):
+            res = summarize_one(ch)
+            if res:
+                parts.append(f"=== Part {idx+1} ===\n{res}")
+        return "\n\n".join(parts)
+
     last_errs = []
+    used_safe_fallback = False
     for attempt in range(3):
-        raw_out = call_glm(
-            [{"role": "user", "content": prompt}],
-            max_tokens=16384,
-            temperature=0.3 if attempt == 0 else 0.2,
-            json_mode=True,
-            api_key=api_key,
-        )
+        try:
+            raw_out = call_glm(
+                [{"role": "user", "content": make_prompt(cur_tx)}],
+                max_tokens=24576,
+                temperature=0.3 if attempt == 0 else 0.2,
+                json_mode=True,
+                api_key=api_key,
+            )
+        except ContentFilterError as cfe:
+            if not used_safe_fallback:
+                log(f"  Digest hit content filter 1301 on {raw_ep['tx_slug']}, building safe chunked summary...")
+                used_safe_fallback = True
+                cur_tx = summarize_safe_chunks(tx_text)
+                if not cur_tx.strip():
+                    raise RuntimeError(f"All digest chunks filtered by 1301: {cfe}")
+                continue
+            last_errs = [str(cfe)]
+            log(f"  Digest content filter retry {attempt+1}/3: {cfe}")
+            continue
         try:
             d = extract_json(raw_out)
             # Auto-repair minor formatting issues
@@ -556,6 +611,9 @@ def generate_digest(raw_ep: dict, api_key: str) -> dict:
                         det = (it.get("detail") or "").strip()
                         if "\n启示：" not in det and "启示：" in det:
                             it["detail"] = det.replace("启示：", "\n启示：", 1)
+                    valid_st = [it for it in (s.get("items") or []) if "\n启示：" in (it.get("detail") or "")]
+                    if len(valid_st) >= 4:
+                        s["items"] = valid_st
                 for it in s.get("items") or []:
                     if "timestamp" in it and it["timestamp"] is not None:
                         try:
@@ -564,6 +622,31 @@ def generate_digest(raw_ep: dict, api_key: str) -> dict:
                             it["timestamp"] = 0
             if d.get("category") not in CATEGORIES:
                 d["category"] = "AI 前沿"
+            # If only trailing sections (e.g. heuristics/chapters) were truncated, fetch just those in a quick follow-up
+            present = {s.get("kind") for s in (d.get("sections") or []) if isinstance(s, dict)}
+            missing_tail = [k for k in ("heuristics", "chapters") if k not in present]
+            if missing_tail and {"summary", "quotes", "contrarian"}.issubset(present):
+                tail_prompt = (
+                    f"根据下面这期 Lex Fridman 播客（{raw_ep['englishTitle']}）逐字稿，补齐缺失的板块：{', '.join(missing_tail)}。\n"
+                    '只返回 JSON：{"sections": ['
+                    '{"id": "heuristics", "kind": "heuristics", "title": "经验法则", "items": [{"text": "标题", "detail": "做法(30-50字)", "timestamp": 123}]},'
+                    '{"id": "chapters", "kind": "chapters", "title": "章节脉络", "items": [{"text": "章节主题", "detail": "简述(30-50字)", "timestamp": 0}]}'
+                    "]}（只输出缺失的板块，每板块 10-14 条，timestamp 为整数秒）。\n\n"
+                    + tx_text[:180000]
+                )
+                try:
+                    tail_obj = extract_json(call_glm([{"role": "user", "content": tail_prompt}], max_tokens=8192, temperature=0.2, json_mode=True, api_key=api_key))
+                    tail_secs = (tail_obj.get("sections") if isinstance(tail_obj, dict) else tail_obj) or []
+                    for ts in tail_secs:
+                        if isinstance(ts, dict) and ts.get("kind") in missing_tail:
+                            for it in ts.get("items") or []:
+                                try:
+                                    it["timestamp"] = int(it.get("timestamp") or 0)
+                                except Exception:
+                                    it["timestamp"] = 0
+                            d["sections"].append(ts)
+                except Exception as te:
+                    log(f"  Tail-section fill error: {te}")
             errs = validate_digest(d)
             if not errs:
                 dig_path.write_text(json.dumps(d, ensure_ascii=False, indent=2))
@@ -726,6 +809,9 @@ def main():
         if item["yt_id"] and item["yt_id"] in yt_ids:
             continue
         todo.append(item)
+
+    # Defer previously failed episodes (e.g. 1301-blocked) to the end of the queue
+    todo.sort(key=lambda it: it["tx_slug"] in state["failed"])
 
     if args.limit > 0:
         todo = todo[: args.limit]
