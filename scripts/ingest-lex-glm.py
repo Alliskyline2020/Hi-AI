@@ -152,10 +152,14 @@ def extract_json(text: str):
     try:
         return json.loads(text)
     except json.JSONDecodeError:
-        m = re.search(r"\{[\s\S]*\}", text)
-        if m:
-            return json.loads(m.group(0))
-        raise
+        try:
+            from json_repair import repair_json
+            return json.loads(repair_json(text))
+        except Exception:
+            m = re.search(r"\{[\s\S]*\}", text)
+            if m:
+                return json.loads(m.group(0))
+            raise
 
 
 def scrape_catalog() -> list[dict]:
