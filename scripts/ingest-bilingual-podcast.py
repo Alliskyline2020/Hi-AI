@@ -1,0 +1,401 @@
+#!/usr/bin/env python3
+"""
+Unified Bilingual-First Podcast Ingestion Pipeline (ZH <-> EN).
+
+Core invariant:
+  1. Preserve raw ASR/transcript segments under `.sync/bilingual-cache/<slug>.raw.json`.
+  2. Auto-detect source language (`zh` if CJK ratio >= 25%, else `en`).
+  3. Always translate every transcript segment into the opposite language:
+       - If source is EN -> translate to ZH; store `text` (zh) + `original` (en).
+       - If source is ZH -> translate to EN; store `text` (zh) + `original` (en).
+     Every batch is cached immediately in `.sync/bilingual-cache/<slug>.tr.json` AND
+     persisted inside `data/podcasts/<slug>.json`.
+  4. Generate BOTH the Chinese 7-section gold-template digest (`data/podcasts/<slug>.json`,
+     `index.json`, `shows.json`) AND the English 7-section overlay (`data/podcasts/en/<slug>.json`,
+     `index.en.json`, `shows.en.json`) in the same run, caching both digests.
+
+Usage:
+  python3 scripts/ingest-bilingual-podcast.py \
+    --input path/to/asr.json \
+    --slug 2026-12-09-my-episode \
+    --title "Episode Title" \
+    --show-id lex-fridman-cn \
+    --date 2026-12-09 \
+    [--guest "Guest Name"] [--source-url "https://..."] [--youtube-url "https://..."]
+"""
+
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import json
+import os
+import re
+import sys
+import threading
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+from json_repair import repair_json
+
+ROOT = Path(__file__).resolve().parent.parent
+POD_DIR = ROOT / "data" / "podcasts"
+EN_DIR = POD_DIR / "en"
+SYNC_DIR = ROOT / ".sync"
+CACHE_DIR = SYNC_DIR / "bilingual-cache"
+KEY_FILE = SYNC_DIR / ".glm_key"
+
+GLM_URL = "https://open.bigmodel.cn/api/paas/v4/chat/completions"
+GLM_MODEL = "glm-5.3-flash"
+API_SEM = threading.Semaphore(2)
+CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+
+CAT_EN = {
+    "AI 前沿": "AI",
+    "科技与产品": "Tech",
+    "金融与宏观": "Finance & Macro",
+    "军事与地缘": "Defense & Geopolitics",
+}
+SEC_TITLE_EN = {
+    "summary": "Overview",
+    "quotes": "Pull Quotes",
+    "contrarian": "Contrarian",
+    "hotTakes": "Sharp Takes",
+    "stories": "Stories",
+    "heuristics": "Playbook",
+    "chapters": "Chapters",
+}
+
+
+class ContentFilterError(RuntimeError):
+    pass
+
+
+def get_api_key() -> str:
+    if os.environ.get("GLM_API_KEY"):
+        return os.environ["GLM_API_KEY"].strip()
+    if KEY_FILE.exists():
+        return KEY_FILE.read_text().strip()
+    raise RuntimeError("Missing GLM_API_KEY env var or .sync/.glm_key")
+
+
+def call_glm(messages: list[dict], max_tokens: int, api_key: str, temperature: float = 0.2) -> str:
+    payload = {
+        "model": GLM_MODEL,
+        "messages": messages,
+        "temperature": temperature,
+        "max_tokens": max_tokens,
+        "stream": True,
+        "thinking": {"type": "disabled"},
+    }
+    body = json.dumps(payload).encode("utf-8")
+    last_err = None
+    for attempt in range(5):
+        with API_SEM:
+            req = urllib.request.Request(
+                GLM_URL,
+                data=body,
+                headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=90) as resp:
+                    chunks = []
+                    for raw_line in resp:
+                        line = raw_line.decode("utf-8", errors="ignore").strip()
+                        if not line.startswith("data:"):
+                            continue
+                        ds = line[5:].strip()
+                        if ds == "[DONE]":
+                            break
+                        try:
+                            c = json.loads(ds)["choices"][0]["delta"].get("content")
+                            if c:
+                                chunks.append(c)
+                        except Exception:
+                            pass
+                    out = "".join(chunks).strip()
+                    if out:
+                        return out
+                    last_err = RuntimeError("Empty stream")
+            except urllib.error.HTTPError as e:
+                err_body = e.read().decode("utf-8", errors="ignore")[:400]
+                if e.code == 400 and '"1301"' in err_body:
+                    raise ContentFilterError(err_body)
+                last_err = RuntimeError(f"HTTP {e.code}: {err_body}")
+                if e.code in (429, 500, 502, 503, 504):
+                    time.sleep(min(20, 2 ** attempt * 1.5))
+                    continue
+                raise last_err
+            except Exception as e:
+                last_err = e
+                time.sleep(min(15, 2 ** attempt * 1.5))
+    raise RuntimeError(f"GLM failed: {last_err}")
+
+
+def extract_json(raw: str) -> dict:
+    s = raw.strip()
+    if s.startswith("```"):
+        s = re.sub(r"^```(?:json)?\s*", "", s)
+        s = re.sub(r"\s*```\s*$", "", s)
+    i, j = s.find("{"), s.rfind("}")
+    if i >= 0 and j > i:
+        s = s[i : j + 1]
+    try:
+        return json.loads(s)
+    except Exception:
+        return json.loads(repair_json(s))
+
+
+def detect_source_lang(segments: list[dict]) -> str:
+    sample = " ".join((s.get("text") or s.get("original") or "") for s in segments[:80])
+    non_space = re.sub(r"\s+", "", sample)
+    if not non_space:
+        return "en"
+    cjk_ratio = len(CJK_RE.findall(non_space)) / len(non_space)
+    return "zh" if cjk_ratio >= 0.25 else "en"
+
+
+def parse_input_segments(path: Path) -> list[dict]:
+    raw_text = path.read_text(encoding="utf-8")
+    if path.suffix.lower() == ".json":
+        data = json.loads(raw_text)
+        segs = data.get("transcript") or data.get("segments") or (data if isinstance(data, list) else [])
+        out = []
+        for s in segs:
+            txt = (s.get("text") or s.get("original") or "").strip()
+            if not txt:
+                continue
+            item = {"text": txt}
+            if s.get("speaker"):
+                item["speaker"] = str(s["speaker"]).strip()
+            ts = s.get("timestamp", s.get("start"))
+            if ts is not None:
+                try:
+                    item["timestamp"] = int(float(ts))
+                except Exception:
+                    pass
+            out.append(item)
+        return out
+    # Fallback: plain text split by blank lines or lines
+    lines = [ln.strip() for ln in raw_text.splitlines() if ln.strip()]
+    return [{"text": ln} for ln in lines]
+
+
+def translate_batch_tagged(batch: list[tuple[int, str]], direction: str, api_key: str) -> dict[int, str]:
+    target_desc = "natural, fluent Simplified Chinese" if direction == "en2zh" else "crisp, idiomatic English"
+    blocks = "\n".join(f"<<<SEG {idx}>>>\n{txt}" for idx, txt in batch)
+    prompt = (
+        f"Translate each tagged podcast transcript segment into {target_desc}.\n"
+        "Preserve the exact `<<<SEG N>>>` marker on its own line before each translation. "
+        "Output ONLY the tagged translations, nothing else.\n\n"
+        + blocks
+    )
+    try:
+        out = call_glm([{"role": "user", "content": prompt}], max_tokens=8192, api_key=api_key)
+    except ContentFilterError:
+        if len(batch) == 1:
+            idx, txt = batch[0]
+            return {idx: txt}
+        mid = len(batch) // 2
+        res = {}
+        res.update(translate_batch_tagged(batch[:mid], direction, api_key))
+        res.update(translate_batch_tagged(batch[mid:], direction, api_key))
+        return res
+
+    parsed: dict[int, str] = {}
+    parts = re.split(r"<<<SEG\s+(\d+)>>>", out)
+    for i in range(1, len(parts) - 1, 2):
+        idx = int(parts[i])
+        val = parts[i + 1].strip()
+        if val:
+            parsed[idx] = val
+    for idx, txt in batch:
+        if idx not in parsed:
+            parsed[idx] = txt
+    return parsed
+
+
+def translate_all_segments(slug: str, segments: list[dict], src_lang: str, api_key: str) -> list[dict]:
+    """Always returns bilingual segments where `text` = Chinese, `original` = English."""
+    tr_cache = CACHE_DIR / f"{slug}.tr.json"
+    cached: dict[str, str] = json.loads(tr_cache.read_text()) if tr_cache.exists() else {}
+    direction = "en2zh" if src_lang == "en" else "zh2en"
+
+    pending = [(i, s["text"]) for i, s in enumerate(segments) if str(i) not in cached]
+    batches: list[list[tuple[int, str]]] = []
+    cur, cur_len = [], 0
+    for item in pending:
+        if cur and (len(cur) >= 24 or cur_len + len(item[1]) > 7000):
+            batches.append(cur)
+            cur, cur_len = [], 0
+        cur.append(item)
+        cur_len += len(item[1])
+    if cur:
+        batches.append(cur)
+
+    lock = threading.Lock()
+
+    def run_b(b):
+        res = translate_batch_tagged(b, direction, api_key)
+        with lock:
+            for idx, val in res.items():
+                cached[str(idx)] = val
+            tr_cache.write_text(json.dumps(cached, ensure_ascii=False))
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+        futs = [pool.submit(run_b, b) for b in batches]
+        for f in futs:
+            f.result()
+
+    out = []
+    for i, s in enumerate(segments):
+        tr = cached.get(str(i), s["text"])
+        seg_out = {}
+        if s.get("speaker"):
+            seg_out["speaker"] = s["speaker"]
+        if "timestamp" in s:
+            seg_out["timestamp"] = s["timestamp"]
+        if src_lang == "en":
+            seg_out["text"] = tr
+            seg_out["original"] = s["text"]
+        else:
+            seg_out["text"] = s["text"]
+            seg_out["original"] = tr
+        out.append(seg_out)
+    return out
+
+
+def generate_bilingual_digests(slug: str, meta: dict, bilingual_segs: list[dict], api_key: str) -> tuple[dict, dict]:
+    zh_cache = CACHE_DIR / f"{slug}.digest.zh.json"
+    en_cache = CACHE_DIR / f"{slug}.digest.en.json"
+
+    tx_lines = []
+    for s in bilingual_segs:
+        ts = s.get("timestamp", 0)
+        mm, ss = divmod(int(ts), 60)
+        spk = f"{s['speaker']}: " if s.get("speaker") else ""
+        tx_lines.append(f"[{mm:02d}:{ss:02d}|{ts}] {spk}{s['text']}")
+    tx_body = "\n".join(tx_lines)[:180000]
+
+    if zh_cache.exists():
+        zh_dig = json.loads(zh_cache.read_text())
+    else:
+        zh_prompt = (
+            "你是顶级中文播客精读编辑，请把下面这期播客逐字稿提炼成 7 板块中文精读 JSON：\n"
+            f"标题：{meta['title']} | 嘉宾：{meta.get('guest', '')}\n"
+            '返回严格 JSON：{"displayTitle": "...", "guest": "...", "category": "AI 前沿/科技与产品/金融与宏观/军事与地缘", '
+            '"sections": ['
+            '{"id":"summary","kind":"summary","title":"核心摘要","paragraphs":["3-5段每段>=80字"]},'
+            '{"id":"quotes","kind":"quotes","title":"金句","items":[{"text":"...","detail":"...","timestamp":0}]},'
+            '{"id":"contrarian","kind":"contrarian","title":"非共识","items":[{"text":"...","detail":"常见看法：...","timestamp":0}]},'
+            '{"id":"hotTakes","kind":"hotTakes","title":"暴论","items":[{"text":"...","detail":"...","timestamp":0}]},'
+            '{"id":"stories","kind":"stories","title":"实战故事","items":[{"text":"...","detail":"...\\n启示：...","timestamp":0}]},'
+            '{"id":"heuristics","kind":"heuristics","title":"经验法则","items":[{"text":"...","detail":"...","timestamp":0}]},'
+            '{"id":"chapters","kind":"chapters","title":"章节脉络","items":[{"text":"...","detail":"...","timestamp":0}]}'
+            "]}\n\n逐字稿：\n" + tx_body
+        )
+        zh_dig = extract_json(call_glm([{"role": "user", "content": zh_prompt}], max_tokens=20480, api_key=api_key))
+        zh_cache.write_text(json.dumps(zh_dig, ensure_ascii=False, indent=2))
+
+    if en_cache.exists():
+        en_dig = json.loads(en_cache.read_text())
+    else:
+        en_prompt = (
+            "Translate this Chinese podcast digest JSON into crisp, publication-grade English.\n"
+            "Return ONLY valid JSON with keys: title, guest, sections (exact same ids, kinds, item counts, timestamps; "
+            "contrarian `detail` MUST start with `Consensus: `; stories `detail` MUST use `\\nLesson: `). Zero Chinese characters.\n\n"
+            + json.dumps(zh_dig, ensure_ascii=False)
+        )
+        en_dig = extract_json(call_glm([{"role": "user", "content": en_prompt}], max_tokens=16384, api_key=api_key))
+        for sec in en_dig.get("sections") or []:
+            sec["title"] = SEC_TITLE_EN.get(sec.get("kind", ""), sec.get("title", ""))
+        summ = next((s for s in (en_dig.get("sections") or []) if s.get("kind") == "summary"), None)
+        en_dig["summary"] = "\n\n".join(summ.get("paragraphs") or []) if summ else ""
+        en_cache.write_text(json.dumps(en_dig, ensure_ascii=False, indent=2))
+
+    return zh_dig, en_dig
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Bilingual-first podcast ingest (auto ZH<->EN transcript + ZH & EN digests)")
+    ap.add_argument("--input", required=True, help="Path to raw ASR transcript (.json/.txt)")
+    ap.add_argument("--slug", required=True, help="Episode slug (YYYY-MM-DD-...)")
+    ap.add_argument("--title", required=True, help="Original episode title")
+    ap.add_argument("--show-id", required=True, help="Target showId in data/podcasts/shows.json")
+    ap.add_argument("--date", required=True, help="Publish date YYYY-MM-DD")
+    ap.add_argument("--guest", default="")
+    ap.add_argument("--source-url", default="")
+    ap.add_argument("--youtube-url", default="")
+    args = ap.parse_args()
+
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    EN_DIR.mkdir(parents=True, exist_ok=True)
+    api_key = get_api_key()
+
+    raw_segs = parse_input_segments(Path(args.input))
+    src_lang = detect_source_lang(raw_segs)
+    (CACHE_DIR / f"{args.slug}.raw.json").write_text(
+        json.dumps({"slug": args.slug, "sourceLang": src_lang, "segments": raw_segs}, ensure_ascii=False, indent=2)
+    )
+    print(f"[bilingual] {args.slug}: detected sourceLang={src_lang} ({len(raw_segs)} segments)", flush=True)
+
+    bilingual_segs = translate_all_segments(args.slug, raw_segs, src_lang, api_key)
+    zh_dig, en_dig = generate_bilingual_digests(args.slug, vars(args), bilingual_segs, api_key)
+
+    shows = json.loads((POD_DIR / "shows.json").read_text())
+    shows_en = json.loads((POD_DIR / "shows.en.json").read_text())
+    show_rec = next((s for s in shows if s["showId"] == args.show_id), None)
+    show_name = show_rec["name"] if show_rec else args.show_id
+    show_host = show_rec.get("host", "") if show_rec else ""
+
+    summ_zh = next((s for s in zh_dig["sections"] if s["kind"] == "summary"), {})
+    ep_obj = {
+        "slug": args.slug,
+        "title": zh_dig["displayTitle"],
+        "displayTitle": zh_dig["displayTitle"],
+        "englishTitle": en_dig.get("title") or args.title,
+        "show": show_name,
+        "showId": args.show_id,
+        "showName": show_name,
+        "showRaw": show_name,
+        "host": show_host,
+        "publisher": show_rec.get("publisher", show_name) if show_rec else show_name,
+        "guest": zh_dig.get("guest") or args.guest,
+        "date": args.date,
+        "category": zh_dig.get("category") or "AI 前沿",
+        "sourceLang": src_lang,
+        "summary": "\n\n".join(summ_zh.get("paragraphs") or []),
+        "sourceUrl": args.source_url,
+        "youtubeUrl": args.youtube_url,
+        "sections": zh_dig["sections"],
+        "transcript": bilingual_segs,
+    }
+    (POD_DIR / f"{args.slug}.json").write_text(json.dumps(ep_obj, ensure_ascii=False, indent=2) + "\n")
+    (EN_DIR / f"{args.slug}.json").write_text(json.dumps(en_dig, ensure_ascii=False, indent=2) + "\n")
+
+    # Update index.json & index.en.json
+    idx_path = POD_DIR / "index.json"
+    idx = [e for e in json.loads(idx_path.read_text()) if e["slug"] != args.slug]
+    idx.append({k: v for k, v in ep_obj.items() if k not in ("sections", "transcript")})
+    idx.sort(key=lambda e: (e.get("date", ""), e.get("slug", "")), reverse=True)
+    idx_path.write_text(json.dumps(idx, ensure_ascii=False, indent=2) + "\n")
+
+    idx_en_path = POD_DIR / "index.en.json"
+    idx_en = json.loads(idx_en_path.read_text())
+    show_en_name = (shows_en.get(args.show_id) or {}).get("name") or show_name
+    idx_en[args.slug] = {
+        "englishTitle": en_dig.get("title") or ep_obj["englishTitle"],
+        "summary": (en_dig.get("summary") or "").split("\n\n")[0][:360],
+        "category": CAT_EN.get(ep_obj["category"], ep_obj["category"]),
+        "guest": en_dig.get("guest") or ep_obj["guest"],
+        "show": show_en_name,
+    }
+    idx_en_path.write_text(json.dumps(idx_en, ensure_ascii=False, indent=2) + "\n")
+    print(f"[bilingual] Saved ZH + EN episode & index overlays for {args.slug}!", flush=True)
+
+
+if __name__ == "__main__":
+    main()

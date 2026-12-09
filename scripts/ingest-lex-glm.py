@@ -773,6 +773,25 @@ def process_one(raw_ep: dict, cover: str | None, api_key: str) -> dict:
     (POD_DIR / f"{slug}.json").write_text(json.dumps(ep_obj, ensure_ascii=False, indent=2) + "\n")
     upsert_index_and_shows(ep_obj)
 
+    # Bilingual-first: automatically emit English digest overlay + index.en.json in the same run
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("en_ov", ROOT / "scripts" / "translate-en-overlays.py")
+        en_ov = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(en_ov)
+        en_dir = POD_DIR / "en"
+        en_dir.mkdir(parents=True, exist_ok=True)
+        shows_en = json.loads((POD_DIR / "shows.en.json").read_text()) if (POD_DIR / "shows.en.json").exists() else {}
+        ep_en, idx_entry = en_ov.translate_episode(slug, shows_en, api_key)
+        (en_dir / f"{slug}.json").write_text(json.dumps(ep_en, ensure_ascii=False, indent=2) + "\n")
+        with INDEX_LOCK:
+            idx_en_p = POD_DIR / "index.en.json"
+            idx_en = json.loads(idx_en_p.read_text()) if idx_en_p.exists() else {}
+            idx_en[slug] = idx_entry
+            idx_en_p.write_text(json.dumps(idx_en, ensure_ascii=False, indent=2) + "\n")
+    except Exception as en_err:
+        log(f"  Warning: EN overlay generation deferred for {slug}: {en_err}")
+
     contra_n = len(next(s for s in digest["sections"] if s["kind"] == "contrarian")["items"])
     log(f"Done  {slug} in {time.time()-t0:.1f}s | contra={contra_n} | segs={len(transcript)} | cat={ep_obj['category']}")
     return {"slug": slug, "tx_slug": raw_ep["tx_slug"], "ep_num": ep_num, "contra": contra_n, "segs": len(transcript)}

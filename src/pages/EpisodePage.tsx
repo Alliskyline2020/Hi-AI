@@ -3,7 +3,7 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import { episodeTitle } from "../catalog";
 import { loadEpisode, loadEpisodeEn } from "../data";
 import { useI18n, verticalLabel } from "../i18n/context";
-import { MANUS_SLUG, localizeEpisode } from "../i18n/overlays";
+import { localizeEpisode } from "../i18n/overlays";
 import { useCatalog } from "../i18n/useCatalog";
 import { useLoad, useTitle } from "../useLibrary";
 import { ExportImage } from "../share/ExportImage";
@@ -72,7 +72,7 @@ function Reader({ episode, backQuery }: { episode: Episode; backQuery: string })
     });
   }, [episode.transcript, transcriptQuery, speakerFilter]);
   const hasVideo = Boolean(timestampHref(episode, 0));
-  const chineseSource = episode.slug === MANUS_SLUG || !episode.transcript.some((segment) => segment.original);
+  const chineseSource = !hasOriginal;
   const stats = STATS.flatMap(([kind, className]) => {
     const count = episode.sections.find((item) => item.kind === kind)?.items?.length ?? 0;
     return count > 0 ? [{ kind, label: copy.stats[kind] ?? kind, className, count }] : [];
