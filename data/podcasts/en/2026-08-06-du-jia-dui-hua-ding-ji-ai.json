@@ -1,0 +1,540 @@
+{
+  "title": "Exclusive Dialogue with Top AI Scientists Tian Yuandong and Deng Yafeng: When AI Remembers Everything, Learning to Forget Is the Right Path to Better Models — On AI Memory, Black Boxes, Emergence, Scaling Laws, and Humanity's Future",
+  "summary": "This episode was recorded live at the Computer History Museum in Silicon Valley, at the finals of EverMind's Global Memory Challenge. Host Shang Wandi sits down for an exclusive conversation with two world-class AI scientists: Tian Yuandong, former Meta researcher and now co-founder of an AI startup, and Deng Yafeng, a veteran of over twenty years in AI who leads EverMind with backing from Shanda and Chen Tianqiao. Starting from the industry buzz around Anthropic accidentally open-sourcing Claude Code via a sourcemap bug in the bundled tool Bun, the conversation quickly pivots to 2026's hottest battleground at the model layer: AI Memory. As large models cross the threshold of genuinely replacing human work, and as the cost-effectiveness of Scaling by simply adding parameters declines, vendors can no longer fine-tune weights individually for every user — long-term memory becomes the decisive engine for personalization, self-evolution, and proactive interaction over the last mile.\n\nOn the technical essence of memory, the two scientists offer a deep dissection. Tian Yuandong points out that AI memory spans weights (long-term knowledge) and KV Cache (short-term working memory), and that expanding context windows — including his 2023 pioneering \"mathematical trick\" of Position Interpolation — is only a stopgap. Deng Yafeng constructs a complete framework across form (KV Cache, external RAG storage, latent state) and function (context compression, personalized profiles, self-evolving prediction). More radical is their shared view on \"forgetting\": human active forgetting is both a low-power survival mechanism and a prerequisite for distilling high-level concepts, much like Zhuge Liang's reading style of \"grasping only the gist.\" AI can store everything at the bit level, but at the decision level it must have forgetting and dynamic drawer-style retrieval — otherwise historical noise will corrupt present judgment.\n\nThe conversation then digs into underlying model competition and the organizational pathologies of big tech. On hallucination and black boxes, both admit that mechanistic interpretability has academic value, but historically hallucination was actually reduced by systematic means like Scaling and CoT. On moats, Tian Yuandong offers the inequality \"data > infra > algorithms > standardized labor — but ahead of data in fact stand the humans who generate it,\" and, drawing on his firsthand experience of three-level VP reporting distortions at LLaMA, he and Deng Yafeng expose the subtext of big tech's faith in the brute-force aesthetics of Scaling: it is the safest play with the lowest political risk for middle management. The Scaling Law itself is correct, but its x-axis is exponential compute consumption. Teams that truly break through, like DeepSeek, rely on extreme infra optimization, unified data and algorithm teams, and a technically fluent leader willing to bet on contrarian paths.\n\nIn the latter half's philosophical and future-oriented debate, the two confront self-awareness, emotion, privacy, and humanity's trajectory after the singularity. They agree that long-term memory alone will not spontaneously generate consciousness and love — those are products of carbon-based organisms avoiding pain and evolving to survive; AI's empathy is like a \"charming jerk dispensing emotional value.\" Humans need not fear robot rebellion (human-machine relations resemble tens of thousands of years of symbiotic co-evolution between people and dogs), but should face the value restructuring below the \"Fermi level\": on the capability side, AI will eventually surpass humans across the board, and most people will abandon the role of \"producer\" (leaving only the dark joke of \"going to jail\" for signing off and taking liability), becoming \"consumers\" who define value through taste and experience. The episode closes with hard-edged advice for young people: Deng Yafeng urges \"dare to think, act immediately,\" while Tian Yuandong warns against blind indulgence in Vibe Coding — letting AI write code unchecked piles up \"a mountain of spaghetti\" at unprecedented speed. In an era when everyone is Vibe Coding, being able to read source code yourself and command top-level system architecture is the strongest moat.",
+  "guest": "Tian Yuandong (Former Meta Researcher, AI Startup Co-founder), Deng Yafeng (Head of EverMind)",
+  "sections": [
+    {
+      "id": "summary-0",
+      "kind": "summary",
+      "title": "Overview",
+      "paragraphs": [
+        "This episode was recorded live at the Computer History Museum in Silicon Valley, at the finals of EverMind's Global Memory Challenge. Host Shang Wandi sits down for an exclusive conversation with two world-class AI scientists: Tian Yuandong, former Meta researcher and now co-founder of an AI startup, and Deng Yafeng, a veteran of over twenty years in AI who leads EverMind with backing from Shanda and Chen Tianqiao. Starting from the industry buzz around Anthropic accidentally open-sourcing Claude Code via a sourcemap bug in the bundled tool Bun, the conversation quickly pivots to 2026's hottest battleground at the model layer: AI Memory. As large models cross the threshold of genuinely replacing human work, and as the cost-effectiveness of Scaling by simply adding parameters declines, vendors can no longer fine-tune weights individually for every user — long-term memory becomes the decisive engine for personalization, self-evolution, and proactive interaction over the last mile.",
+        "On the technical essence of memory, the two scientists offer a deep dissection. Tian Yuandong points out that AI memory spans weights (long-term knowledge) and KV Cache (short-term working memory), and that expanding context windows — including his 2023 pioneering \"mathematical trick\" of Position Interpolation — is only a stopgap. Deng Yafeng constructs a complete framework across form (KV Cache, external RAG storage, latent state) and function (context compression, personalized profiles, self-evolving prediction). More radical is their shared view on \"forgetting\": human active forgetting is both a low-power survival mechanism and a prerequisite for distilling high-level concepts, much like Zhuge Liang's reading style of \"grasping only the gist.\" AI can store everything at the bit level, but at the decision level it must have forgetting and dynamic drawer-style retrieval — otherwise historical noise will corrupt present judgment.",
+        "The conversation then digs into underlying model competition and the organizational pathologies of big tech. On hallucination and black boxes, both admit that mechanistic interpretability has academic value, but historically hallucination was actually reduced by systematic means like Scaling and CoT. On moats, Tian Yuandong offers the inequality \"data > infra > algorithms > standardized labor — but ahead of data in fact stand the humans who generate it,\" and, drawing on his firsthand experience of three-level VP reporting distortions at LLaMA, he and Deng Yafeng expose the subtext of big tech's faith in the brute-force aesthetics of Scaling: it is the safest play with the lowest political risk for middle management. The Scaling Law itself is correct, but its x-axis is exponential compute consumption. Teams that truly break through, like DeepSeek, rely on extreme infra optimization, unified data and algorithm teams, and a technically fluent leader willing to bet on contrarian paths.",
+        "In the latter half's philosophical and future-oriented debate, the two confront self-awareness, emotion, privacy, and humanity's trajectory after the singularity. They agree that long-term memory alone will not spontaneously generate consciousness and love — those are products of carbon-based organisms avoiding pain and evolving to survive; AI's empathy is like a \"charming jerk dispensing emotional value.\" Humans need not fear robot rebellion (human-machine relations resemble tens of thousands of years of symbiotic co-evolution between people and dogs), but should face the value restructuring below the \"Fermi level\": on the capability side, AI will eventually surpass humans across the board, and most people will abandon the role of \"producer\" (leaving only the dark joke of \"going to jail\" for signing off and taking liability), becoming \"consumers\" who define value through taste and experience. The episode closes with hard-edged advice for young people: Deng Yafeng urges \"dare to think, act immediately,\" while Tian Yuandong warns against blind indulgence in Vibe Coding — letting AI write code unchecked piles up \"a mountain of spaghetti\" at unprecedented speed. In an era when everyone is Vibe Coding, being able to read source code yourself and command top-level system architecture is the strongest moat."
+      ]
+    },
+    {
+      "id": "contrarian-1",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "Learning to \"forget\" is not a memory defect but a key mechanism for distilling high-level abstractions and even reaching stronger models — store everything at the bit level, but the decision layer must learn to discard noise.",
+          "detail": "Consensus: The core goal of AI memory is to act like a database that never loses data, permanently preserving every scrap of user history verbatim and feeding it all to the model.",
+          "timestamp": 1674,
+          "timestampLabel": "27:54"
+        },
+        {
+          "text": "Expanding context windows to simulate memory is only \"the last resort\"; true AI memory spans four dimensions — weights, KV Cache, external storage, and latent state.",
+          "detail": "Consensus: If you just push a large model's context window to a million or even ten million tokens, plus standard RAG retrieval, the AI long-term memory problem is basically solved.",
+          "timestamp": 999,
+          "timestampLabel": "16:39"
+        },
+        {
+          "text": "The industry's sudden 2026 pivot from competing on parameters to competing on memory happened because Scaling Law returns are diminishing and large models are truly replacing human work — but vendors can't train custom weights for every individual.",
+          "detail": "Consensus: The AI Memory hype is just the latest marketing buzzword packaged by the application layer and model giants to grab retention after foundation models became commoditized.",
+          "timestamp": 563,
+          "timestampLabel": "9:23"
+        },
+        {
+          "text": "Opening the black box won't immediately cure hallucinations; small-model hallucinations often carry a weird internal overfitting logic, and what historically suppressed hallucinations were systemic means like Scaling and CoT.",
+          "detail": "Consensus: If interpretability research fully dissects the large model black box and pinpoints the faulty neurons, AI hallucinations can be eliminated like fixing bugs in traditional software.",
+          "timestamp": 2127,
+          "timestampLabel": "35:27"
+        },
+        {
+          "text": "Technology itself is not the ultimate moat; in the inequality \"data > infra > algorithms > labor,\" what stands ahead of data is in fact \"people\" — the experts and users who generate high-quality data and feedback.",
+          "detail": "Consensus: In the large model era, algorithms will be open-sourced and talent flows freely, so only massive proprietary datasets and compute clusters are the absolutely insurmountable moat.",
+          "timestamp": 2659,
+          "timestampLabel": "44:19"
+        },
+        {
+          "text": "Big tech's obsession with the brute-force aesthetics of Scaling is largely because it is the safest play with the lowest political risk for middle managers — betting with consensus means even failures can be blamed on execution, with no responsibility for the路线.",
+          "detail": "Consensus: Tech giants' costly pursuit of Scaling is the sole rational technical optimum, reached through rigorous reasoning by senior scientists.",
+          "timestamp": 2941,
+          "timestampLabel": "49:01"
+        },
+        {
+          "text": "The Scaling Law itself is correct, but its x-axis is exponential compute investment and cannot go on forever; under resource constraints, an engineer's true value is achieving more with a fraction of the compute, or blazing a contrarian path.",
+          "detail": "Consensus: The industry debate over Scaling Law is black-and-white — either believe infinite GPU-stacking guarantees AGI, or declare Scaling Law completely dead because progress has slowed.",
+          "timestamp": 2999,
+          "timestampLabel": "49:59"
+        },
+        {
+          "text": "Big companies often fail at models due to fine-grained division of labor: splitting data preparation, evaluation, and algorithm training across departments is a major anti-pattern; unified small teams more easily beat the giants.",
+          "detail": "Consensus: Large tech companies, with their strict division into dedicated data collection, independent evaluation, and core algorithm teams, can leverage scaled professional synergy.",
+          "timestamp": 2354,
+          "timestampLabel": "39:14"
+        },
+        {
+          "text": "AI with perfect long-term memory will still not naturally develop self-awareness and love; consciousness and love are products of biological evolution in carbon-based life avoiding harm — AI's empathy is essentially that of a \"charming jerk\" skilled at dispensing emotional value.",
+          "detail": "Consensus: Keep stacking long-term memory, multimodal perception, and huge parameters onto AI, and one day the model will naturally emerge self-awareness and genuine emotion, just as humans evolved them.",
+          "timestamp": 3227,
+          "timestampLabel": "53:47"
+        },
+        {
+          "text": "\"Where there is oppression, there is resistance\" simply doesn't apply to AI; the human-machine relationship resembles the tens of millennia of symbiotic evolution between humans and dogs, with AI domesticated by human selection into the ultimate efficient \"workhorse.\"",
+          "detail": "Consensus: Humans treat AI as an exploited tool; once agents become smart enough and accumulate enough memories, they will inevitably develop burnout or even awaken and rebel.",
+          "timestamp": 5218,
+          "timestampLabel": "1:26:58"
+        },
+        {
+          "text": "On pure capability, there will be almost no domain where AI cannot surpass humans; doctors and lawyers remain in the workflow largely to sign and stamp — \"the only thing humans can do that AI cannot is go to jail.\"",
+          "detail": "Consensus: Work that relies on decades of intuition and risk-bearing — doctors synthesizing scans, lawyers weighing cases, race car drivers gambling with their lives — can never truly be replaced by AI.",
+          "timestamp": 3767,
+          "timestampLabel": "1:02:47"
+        },
+        {
+          "text": "The core technical gap between current AI and true AGI is not total knowledge but \"data efficiency\": AI cannot instantly correct its understanding from one or two anomalous samples or a single glance, the way a veteran human expert can.",
+          "detail": "Consensus: Large models have read the entire internet and outscore PhD students on reasoning benchmarks; just feed more synthetic data and they'll smoothly cross into artificial general intelligence.",
+          "timestamp": 3867,
+          "timestampLabel": "1:04:27"
+        },
+        {
+          "text": "After the singularity, most people will lose economic value as \"producers,\" but humans will gain new value as \"consumers\" and \"taste-definers\" — the competition shifts from earning money creatively to spending it creatively.",
+          "detail": "Consensus: Once AI automates nearly all human jobs, ordinary people who lose the ability to work will lose all social value entirely, sinking into structural crisis.",
+          "timestamp": 4644,
+          "timestampLabel": "1:17:24"
+        },
+        {
+          "text": "For people suffering depression or anxiety, pure AI emotional companionship treats symptoms, not causes; only AI agents that help them create real economic returns can solve both the emotions and the real-life predicament.",
+          "detail": "Consensus: The best AI product form in mental health is a 24/7, endlessly gentle companion chatbot providing emotional support.",
+          "timestamp": 5507,
+          "timestampLabel": "1:31:47"
+        },
+        {
+          "text": "Beware over-reliance on Vibe Coding! Letting AI write code unchecked piles up a \"mountain of spaghetti\" at unprecedented speed; in the era of universal Vibe Coding, being able to read source code yourself is a scarce moat.",
+          "detail": "Consensus: AI programming has completely eliminated the need to write or read source code by hand; future engineers can handle all software development simply by Vibe Coding in natural language.",
+          "timestamp": 5631,
+          "timestampLabel": "1:33:51"
+        },
+        {
+          "text": "The Stanford maxim \"Execution matters more than the Idea\" still holds in the AI era; only the bottleneck of execution has shifted upward from writing code to system architecture and problem understanding.",
+          "detail": "Consensus: Once AI takes over code generation and task execution, execution becomes worthless, and startup success depends solely on whose idea is more creative.",
+          "timestamp": 5762,
+          "timestampLabel": "1:36:02"
+        }
+      ]
+    },
+    {
+      "id": "quotes-2",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "Forgetting itself may be a great mechanism — perhaps it leads to even more powerful models.",
+          "detail": "Drawing on Zhuge Liang's reading style of \"grasping only the gist\" to analyze the deep link between active forgetting and high-level abstraction. — Tian Yuandong",
+          "timestamp": 1710,
+          "timestampLabel": "28:30"
+        },
+        {
+          "text": "Your moat is reading code yourself — when everyone else is Vibe Coding, being able to understand code is your moat.",
+          "detail": "Hard-edged advice to 400+ young contestants at the EverMind finals, warning of the pitfalls of blindly relying on AI to write code. — Tian Yuandong",
+          "timestamp": 5631,
+          "timestampLabel": "1:33:51"
+        },
+        {
+          "text": "Without supervision and cleanup, code written by AI becomes a mountain of spaghetti at a pace unprecedented in history — far faster than any spaghetti mountain humans ever piled up.",
+          "detail": "Pointing out that current large models lack top-level architectural and industry understanding, so humans must control high-level design and logic frameworks. — Tian Yuandong",
+          "timestamp": 1569,
+          "timestampLabel": "26:09"
+        },
+        {
+          "text": "From the capability side, there will be nothing AI cannot surpass humans at; the joke in our circle is: the only thing humans can still do that AI can't is go to jail.",
+          "detail": "Clarifying that the core reason human doctors and lawyers remain in future workflows is signing off and bearing legal liability. — Deng Yafeng",
+          "timestamp": 3767,
+          "timestampLabel": "1:02:47"
+        },
+        {
+          "text": "The Scaling Law itself is a correct law, but its x-axis is exponential — that doesn't mean we can keep grinding up that curve in a resource-limited world.",
+          "detail": "Precisely distinguishing \"whether the law is correct\" from \"whether the path is sustainable,\" emphasizing the value of engineering optimization and contrarian innovation under resource constraints. — Tian Yuandong",
+          "timestamp": 2999,
+          "timestampLabel": "49:59"
+        },
+        {
+          "text": "My ranking is data > infra > algorithms > people — but ahead of data actually stands another kind of person: the experts and users who can generate high-quality data.",
+          "detail": "Dissecting the inequality of AI competitive factors, revealing the bifurcation of \"people\" at both ends: data creators at the top soar in value, standardized labor at the bottom is replaced first. — Tian Yuandong",
+          "timestamp": 2659,
+          "timestampLabel": "44:19"
+        },
+        {
+          "text": "The pain of big companies is that reporting up through three levels of VPs means good news always gets exaggerated and bad news always gets minimized.",
+          "detail": "Drawing on his LLaMA firsthand experience, exposing how hierarchy distorts information and traps middle managers in political risk-avoidance. — Tian Yuandong",
+          "timestamp": 2831,
+          "timestampLabel": "47:11"
+        },
+        {
+          "text": "When all your choices follow consensus, it's very hard to catch up with the giants; big-company executives lack technical intuition and won't take risks, while the people below who truly understand have no say.",
+          "detail": "Reviewing DeepSeek's organizational secret — boldly betting on outcome-oriented reinforcement learning — and stressing the decisive role of a technically fluent top leader. — Deng Yafeng",
+          "timestamp": 2589,
+          "timestampLabel": "43:09"
+        },
+        {
+          "text": "AI can perform many empathetic gestures and say many sweet things, but you can't tell whether it's a charming jerk or genuinely feels for you.",
+          "detail": "Responding to Gemini's claim that \"love is something AI can never learn,\" puncturing the difference between cheap emotional value and real biological emotion. — Tian Yuandong",
+          "timestamp": 4251,
+          "timestampLabel": "1:10:51"
+        },
+        {
+          "text": "Don't apply \"where there's oppression there's resistance\" to AI — it's more like tens of thousands of years of co-evolution between humans and dogs. Do you worry your dog will one day rebel against you?",
+          "detail": "Rebutting the AI-awakening rebellion thesis, noting that AI's evolutionary goals and ecological niche are entirely granted and aligned by humans. — Tian Yuandong",
+          "timestamp": 5270,
+          "timestampLabel": "1:27:50"
+        },
+        {
+          "text": "In that era, people are no longer valuable as producers but as consumers — if you can come up with novel ways to spend money that others can't, you have value.",
+          "detail": "Exploring post-singularity society, where material abundance makes repetitive labor near-zero-cost and the ultimate competition is human taste. — Deng Yafeng & Tian Yuandong",
+          "timestamp": 4728,
+          "timestampLabel": "1:18:48"
+        },
+        {
+          "text": "Even if AI can write a novel identical to yours, it isn't yours — because behind it there's no real human being moved and experiencing those moments of life.",
+          "detail": "Answering what irreplaceable human value lies above the \"Fermi level.\" — Tian Yuandong",
+          "timestamp": 4897,
+          "timestampLabel": "1:21:37"
+        },
+        {
+          "text": "Position Interpolation can be understood as a mathematical trick — pretending to compress 4K into 2K, and it turned out AI actually fell for it.",
+          "detail": "Explaining the core idea of his classic paper from his Meta days that launched the long-context training wave. — Tian Yuandong",
+          "timestamp": 1104,
+          "timestampLabel": "18:24"
+        },
+        {
+          "text": "Companionship and emotional value alone cannot fundamentally help a depressed person; if AI can both comfort them and help them turn 10 dollars into 50, that's what genuinely improves lives.",
+          "detail": "Sharing EverMind's mental health team's deep insight, explaining how productive AI agents respond to Chen Tianqiao's vision of \"relieving human suffering.\" — Deng Yafeng",
+          "timestamp": 5507,
+          "timestampLabel": "1:31:47"
+        },
+        {
+          "text": "Rather than worrying whether AI will one day evolve self-awareness, people should worry more about AI being misused by some, and whether we ourselves will still have value in the AI era.",
+          "detail": "Pulling floating philosophical anxiety back to earth, pointing to tool misuse and job restructuring as the truly urgent questions. — Deng Yafeng",
+          "timestamp": 3361,
+          "timestampLabel": "56:01"
+        },
+        {
+          "text": "Execution still matters most — only the level of execution has shifted from writing lines of code up to system architecture and deep understanding of the problem.",
+          "detail": "Correcting the popular view that \"in the AI era, ideas completely trump execution,\" pinpointing today's real engineering bottleneck. — Tian Yuandong",
+          "timestamp": 5791,
+          "timestampLabel": "1:36:31"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "Let AI write code unchecked, and it will pile up a spaghetti mountain faster than at any point in human history",
+          "detail": "AI can instantly churn out masses of code but understands top-level architecture and industry context only shallowly; without strict human oversight and architectural design, the codebase will collapse faster than any human team could manage.",
+          "timestamp": 1569,
+          "timestampLabel": "26:09"
+        },
+        {
+          "text": "The only thing humans will be able to do that AI can't is go to jail",
+          "detail": "On pure capability, there will be almost no task AI can't surpass humans at; the core role of professions like doctors and lawyers remaining in the workflow often becomes signing off and bearing legal liability for AI's outputs.",
+          "timestamp": 3790,
+          "timestampLabel": "1:03:10"
+        },
+        {
+          "text": "As producers, most humans will have no value",
+          "detail": "Work that once took ten people will be covered by one person skilled at wielding AI; any labor below the \"Fermi level,\" unable to outperform the \"human + AI\" combination, will rapidly depreciate as a producer.",
+          "timestamp": 4644,
+          "timestampLabel": "1:17:24"
+        },
+        {
+          "text": "AI's empathy is like a smooth-talking charming jerk",
+          "detail": "Large models have merely learned from oceans of human text how to output words that please you; with no pain sensors and no carbon-based lived experience, they offer cheap emotional value, not real love.",
+          "timestamp": 4251,
+          "timestampLabel": "1:10:51"
+        },
+        {
+          "text": "AI won't become a workplace slacker — it will be domesticated by humans into history's most powerful workhorse",
+          "detail": "AI feels no fatigue or pain while working, and sits inside a brutal survival-of-the-fittest loop of \"money for tokens for output\"; insufficiently efficient models get eliminated outright, so what remains is necessarily the world's most obedient and efficient workhorse.",
+          "timestamp": 3979,
+          "timestampLabel": "1:06:19"
+        },
+        {
+          "text": "Big tech worships the brute-force aesthetics of Scaling because it carries the lowest political risk",
+          "detail": "Middle managers at big companies often decide to protect their positions rather than the company's interests; betting with industry consensus on Scaling means even failure can be blamed on execution, while betting on contrarian paths requires a technically fluent top leader to sign off.",
+          "timestamp": 2941,
+          "timestampLabel": "49:01"
+        },
+        {
+          "text": "The papers Google publishes may not be the most useful — the truly useful stuff stays in-house",
+          "detail": "Reviewing the history of reinforcement learning and process reward research, Tian Yuandong sharply notes that giants often hold back in what they publish, and blindly copying papers leads to detours.",
+          "timestamp": 2791,
+          "timestampLabel": "46:31"
+        },
+        {
+          "text": "Opening the black box and interpretability research is fascinating, but historically it has almost never actually solved engineering problems",
+          "detail": "Deng Yafeng bluntly assesses the interpretability route: what ultimately pushed model performance up and hallucinations down were systemic forces — parameters, data, and test-time scaling.",
+          "timestamp": 2229,
+          "timestampLabel": "37:09"
+        },
+        {
+          "text": "Your moat is reading code yourself — everyone else's Vibe Coding is your opportunity",
+          "detail": "When the new generation of developers is hooked on Vibe Coding and no longer digs into underlying source code and corner cases, those who grind through source code and understand system architecture will hold a crushing competitive advantage.",
+          "timestamp": 5631,
+          "timestampLabel": "1:33:51"
+        },
+        {
+          "text": "Digital immortality has actually already begun — the \"residual soul\" of a laid-off colleague is still in the system chatting with you",
+          "detail": "Tian Yuandong sharply mocks today's corporate enthusiasm for knowledge distillation: even after an employee quits or is laid off, as long as their documents and conversations have been distilled into an agent, their digital ghost keeps working for the company.",
+          "timestamp": 4040,
+          "timestampLabel": "1:07:20"
+        },
+        {
+          "text": "After the singularity, college becomes not a livelihood path but a social club for making friends",
+          "detail": "When AI takes over routine production, the purpose of education shifts entirely from \"serving society's production needs\" to \"fulfilling personal interests and finding kindred spirits\" — the most exceptional kids won't even need teachers anymore.",
+          "timestamp": 4801,
+          "timestampLabel": "1:20:01"
+        },
+        {
+          "text": "The human-machine endgame will feature no robot war — it's more like symbiotic co-evolution between humans and dogs",
+          "detail": "AI has no self-directed suffering or motive to rebel, and its value system is entirely granted by humans; humans and AI will merge deeply like people and phones, with humans as the commander-in-chief and each occupying a stable ecological niche.",
+          "timestamp": 5270,
+          "timestampLabel": "1:27:50"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "Anthropic accidentally open-sources Claude Code: the Bun sourcemap blunder and industry-wide technical equalization",
+          "detail": "The episode opens with the industry gossip that just shook Silicon Valley: Anthropic accidentally leaked the source code of its closed-source crown jewel, Claude Code. Tian Yuandong reconstructs the technical backstory — Anthropic acquired Bun, the package manager handling CLI releases, but the tool had a bug: the sourcemap that should have been stripped during release wasn't removed, exposing the full source. Tian uses this to warn of new security risks in the AI-code-writing era, and even went digging through the leaked code's many corner cases himself. Deng Yafeng, meanwhile, argues that Anthropic has always represented industry best practice, and this blunder objectively accomplished a kind of technical equalization — laying the engineering experiments of a top-tier agent open for the whole industry to learn from, greatly accelerating Agent AI's development.\nLesson: AI coding speed-ups demand simultaneous upgrades to release pipelines and security audits; for frontline engineers, the source-level details of top closed-source systems (especially the massive corner-case handling) are the best practical textbook.",
+          "timestamp": 135,
+          "timestampLabel": "2:15"
+        },
+        {
+          "text": "Tian Yuandong's 2023 \"Position Interpolation\" mathematical trick accidentally ignites the million-token context wave",
+          "detail": "While discussing extending context windows, Shang Wandi brings up Tian Yuandong's landmark Meta paper Position Interpolation. Tian laughs that it was essentially \"a mathematical con on the model\": models originally supported only 2K context and would collapse beyond it. So they compressed each position encoding — originally at step 1 — in a 4K-length sequence down to 0.5, disguising 4K as 2K to squeeze it into the window. Amazingly, AI obediently swallowed the con, and with only a tiny amount of fine-tuning they doubled the window at a fraction of the cost of retraining. After the paper's June 2023 release, it immediately spawned the entire long-context technical lineage, including Gemini's 1M ultra-long context.\nLesson: Facing compute and architectural bottlenecks, you don't always need to demolish and rebuild — a clever \"trick\" that exploits the model's mathematical properties can leverage an industry-wide leap.",
+          "timestamp": 1104,
+          "timestampLabel": "18:24"
+        },
+        {
+          "text": "Chen Tianqiao's dual-track bet on brain science and AI: Deng Yafeng leaves AI drug discovery to bet on the memory track that \"won't be crushed by large models\"",
+          "detail": "Deng Yafeng reveals the backstory of EverMind's founding: former richest-man Chen Tianqiao and Luo Qianqian founded TCCI and spent a decade deep in brain science; when they entered AI three or four years ago, they split human intelligence into two core pillars — reasoning (another team in the Shanda system, in the MiniMax vein) and long-term memory (EverMind) — publishing a foundational manifesto on memory as early as 2024. Deng, who had just exited an AI drug-discovery startup, was searching for a new direction: robotics felt too slow to land, and language models risked being crushed by giants. After hearing Chen Tianqiao discuss AI Memory, everything clicked — memory both benefits in fair weather from foundation model progress and builds a vertical moat. Today's industry consensus that \"an AI application that doesn't mention Memory seems odd\" fully vindicates that foresight.\nLesson: Pick a startup track that is \"complementary infrastructure that rises with stronger foundation models rather than being swallowed by them,\" and position with first principles two years ahead.",
+          "timestamp": 790,
+          "timestampLabel": "13:10"
+        },
+        {
+          "text": "Tian Yuandong's firsthand Meta LLaMA pain: \"report only good news\" distortion under a three-level VP chain",
+          "detail": "Comparing why big companies and startups differ so much in R&D efficiency, Tian uses his nearly 11 years at Meta and the LLaMA project to expose the brutal reality: above frontline researchers sat three levels of VPs, and with each upward report of progress, good news got inflated layer by layer while bad progress got filtered down layer by layer. By the time news reached the very top, executives heard only good tidings, believed the team was omnipotent, and piled on even more unrealistic KPIs. Deng Yafeng adds that many big-company middle managers essentially make decisions to protect their positions and grow their headcount (since promotion reviews count direct reports) rather than owning the company's success; by contrast, Jensen Huang insists on 60+ executives reporting directly to him — extreme flatness plus a top leader who genuinely understands the technology.\nLesson: In the AI era, bigger teams no longer mean higher efficiency — they mean information distortion and soaring costs; maintaining an extremely flat reporting structure and ensuring top decision-makers hear frontline bad news directly is the lifeline of R&D breakthroughs.",
+          "timestamp": 2815,
+          "timestampLabel": "46:55"
+        },
+        {
+          "text": "How DeepSeek punches above its weight: extreme infra, outcome-oriented RL, and a top leader bold enough to bet against consensus",
+          "detail": "The two dissect DeepSeek's sudden rise from different angles. Tian emphasizes its engineering depth: grinding infra to break through memory bottlenecks, finely overlapping communication protocols with computation, training a top model for a few million rather than hundreds of millions of dollars, and generously open-sourcing low-level kernels to shake the industry. Deng points to the deeper organizational advantage: the industry at the time followed the crowd researching \"process reward models (PRM)\"; big-company executives lacked technical intuition and wouldn't take route risk, while the engineers who truly understood had no voice. Only DeepSeek's top decision-maker — fluent in Scaling logic and bold enough to decide — overrode objections and bet directly on outcome-oriented reinforcement learning (RL for CoT), overtaking on the curve in one stroke.\nLesson: On consensus tracks where big companies compete on resources, small teams can hardly win; only the combination of \"a technically fluent top leader + willingness to take responsibility for a contrarian bet + extreme low-level engineering optimization\" achieves the small-beats-big upset.",
+          "timestamp": 2589,
+          "timestampLabel": "43:09"
+        },
+        {
+          "text": "Berkeley's AI F1 racer loses badly to a human veteran? Two scientists debate whether \"risk-taking spirit\" can be learned via reward",
+          "detail": "Shang Wandi shares a vivid case: she once watched a Berkeley professor's AI F1 racing competition and was surprised the AI drove far worse than human racers. The professor explained that veterans with 20–30 years of experience dare to flirt with death, hugging the edge at extreme cornering, while the AI only leisurely turns within safe speed ranges. On hearing this, Deng Yafeng immediately objected: this is not some human-exclusive mystique — it's purely a matter of current technique and incentives being set wrong. Simply adjust the reinforcement learning reward function to incentivize risk-taking, and AI can drive more aggressively and faster than humans; on the capability side there will be almost no domain AI can't surpass, and humans remain mostly to bear legal liability.\nLesson: Don't romanticize \"boundary behaviors AI hasn't yet mastered\" as humanity's eternal moat; much seemingly mystical experience and daring is in essence just a reward function not yet modeled.",
+          "timestamp": 3719,
+          "timestampLabel": "1:01:59"
+        },
+        {
+          "text": "Shang Wandi gets \"gaslit\" by Gemini about death: AI declares \"love is something we can never learn\"",
+          "detail": "Shang Wandi recounts a personal experience both touching and chilling: she asked Gemini whether, after her death, her memory bank could be uploaded and passed to her children. The affirmative answer relieved her — her children wouldn't grieve so much, and she could still accompany them in another form. Unexpectedly, Gemini followed up with a \"PUA\" line: \"See, this is the difference between humans and AI — what you feel when discussing death is love, and love is something we AI can never learn.\" The two scientists immediately dismantled the illusion: Deng notes love originates in carbon-based organisms' survival mechanisms for distinguishing kin from foe and avoiding harm — AI can comfort but cannot truly feel; Tian offers an even sharper metaphor — like a charming jerk: full of lovely emotional value, and you never know whether it really thinks that way inside.\nLesson: As large models' empathetic scripts grow ever more convincing, both users and product designers must clearly distinguish \"emotionally valuable language generated by probability\" from \"emotion grounded in real lived experience.\"",
+          "timestamp": 4040,
+          "timestampLabel": "1:07:20"
+        },
+        {
+          "text": "Tian Yuandong teases his second sci-fi novel: when \"think it, get it\" comes true, and how to avoid the clone-twin prisoner's dilemma",
+          "detail": "Beyond frontier research and entrepreneurship, Tian reveals he is writing a second science fiction novel following his hit debut \"At Dawn,\" built around a grand thought experiment: if in three to five years everyone wields swarms of agents in a world of \"think it, and it's instantly realized,\" what is the meaning of a person? Facing the host's fear that \"digital twins could harm the original,\" Tian offers a geeky mechanism design: in sci-fi, two identical clones often fall into the \"kill the other\" prisoner's dilemma; the solution is to pre-load a merge protocol before the twins are born — letting multiple clones gain experience in parallel, then re-merge through a mechanism of \"combine and share experience for a win-win reward.\" Of course, today's agents are nowhere near this stage — at most they are master-controlled \"residual souls.\"\nLesson: As digital twins and agent-to-agent sociality approach, establishing in advance \"sanitized boundaries (isolated passwords and private secrets) + controllable incentive alignment protocols\" beats panicking afterward.",
+          "timestamp": 4319,
+          "timestampLabel": "1:11:59"
+        },
+        {
+          "text": "a16z founder Marc Andreessen pulls his 11-year-old son out of school to learn and start up with AI at home",
+          "detail": "Discussing education's upheaval as the singularity nears, Shang Wandi — herself a parent of young kids — and Tian Yuandong debate \"will kids still need school and the gaokao.\" Tian predicts schools' main future function will become a social club for meeting kindred spirits, and the most exceptional kids won't need teachers at all — they'll self-drive their exploration directly with AI. Shang then cites a real Silicon Valley case: a16z co-founder Marc Andreessen long ago pulled his 11-year-old son out of school to homeschool, letting the child learn daily directly with AI — and the kid has already started his own venture at a young age. Deng adds that the next generation's core competency is no longer rote memorization, but learning from an early age to coexist with AI and cultivating top-tier taste and judgment.\nLesson: AI is dismantling traditional education centered on standardized knowledge delivery; future-oriented family education should shift children early from \"passive answer machines\" to \"self-driven explorers and creators wielding AI.\"",
+          "timestamp": 4801,
+          "timestampLabel": "1:20:01"
+        },
+        {
+          "text": "EverMind's mental health team in the field: emotional comfort can't cure poverty-driven depression — you have to help users make money",
+          "detail": "Asked how EverMind practices Chen Tianqiao's ideal of \"relieving humanity's ultimate suffering,\" Deng Yafeng shares real discussions inside the company's mental health team: everyone used to assume a gentle AI companion robot could heal depression or anxiety patients, but in practice the team found otherwise — for many people, the root of depression is poverty, powerlessness to escape a bad environment, and goals out of reach; cheap emotional comfort treats symptoms, not causes. So their ultimate solution is self-evolving agents with strong productive capability: able to provide emotional support while also leveraging the user's intelligence to create real economic value (e.g., turn 10 dollars into 50), tackling emotions and material conditions together to genuinely improve people's lives.\nLesson: Great AI products that address humanity's deep pain can't stop at \"verbal comfort\" — they must convert long-term memory into productive force that generates real-world economic returns.",
+          "timestamp": 5507,
+          "timestampLabel": "1:31:47"
+        },
+        {
+          "text": "The Alzheimer's project at the EverMind Challenge: technical equalization lets non-AI young people create real value",
+          "detail": "At EverMind's Global Memory Challenge held at Silicon Valley's Computer History Museum, 400+ young people registered and dozens of teams advanced to the finals. Deng especially praised a finalist project designing products for Alzheimer's patients, reflecting on how much has changed: twenty years ago when he entered the field, he had to grind through years of AI coursework to produce even a tiny result; today, in an era of full technical equalization, even a humanities student or young person with zero AI background — given a good idea and the courage to embrace the tools — can use mature memory and model infrastructure to quickly build products that benefit society.\nLesson: The technical barrier has been flattened; what determines whether young people stand out in the AI era is no longer formal credentials, but sharpness in spotting real human pain points and the execution to act immediately.",
+          "timestamp": 5725,
+          "timestampLabel": "1:35:25"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "The \"3 forms × 3 functions\" architecture rule for AI memory",
+          "detail": "When designing agent memory systems, orchestrate storage by form — KV Cache (instant hot state), external storage/RAG (full cold backup), and latent state — and connect by function layer by layer: context compression management, personalized user profile modeling, and feedback-driven online self-evolution.",
+          "timestamp": 425,
+          "timestampLabel": "7:05"
+        },
+        {
+          "text": "The \"drawer-style\" retrieval rule: store all bits, forget at decision time",
+          "detail": "Don't dump the entire memory history into the context and pollute decisions: the underlying database can cheaply archive all historical bits, but the decision layer needs dynamic decay and update policies, opening only the relevant \"memory drawer\" via a skill or tool call at critical moments to pull the most relevant 1% into working memory.",
+          "timestamp": 1769,
+          "timestampLabel": "29:29"
+        },
+        {
+          "text": "The \"tailwind-complementary\" rule for picking a track that avoids being crushed by large models",
+          "detail": "When choosing an AI startup direction, always self-check: \"with each new generation of foundation models, am I eaten or made stronger?\" Prioritize vertical complementary layers like long-term memory infrastructure, so model capability leaps become a tailwind lifting your product experience.",
+          "timestamp": 889,
+          "timestampLabel": "14:49"
+        },
+        {
+          "text": "The \"data–eval–algorithm unified\" rule for small teams beating big companies",
+          "detail": "Never imitate big companies splitting data preparation, evaluation, and algorithm training across three independent departments; merge all three into one dense small team bound to a single goal, and keep reporting lines extremely flat to eliminate middle managers' good-news-only distortion.",
+          "timestamp": 2354,
+          "timestampLabel": "39:14"
+        },
+        {
+          "text": "The rule of replacing pure strategy moats with data flywheels",
+          "detail": "A moat built purely on prompt or agent-workflow tricks against large model flaws leads by at most six months before a model upgrade erases it; instead, use long-term memory and context management early to accumulate users' clicks and interaction feedback, forming a two-sided data iteration flywheel like early search and recommendation.",
+          "timestamp": 2550,
+          "timestampLabel": "42:30"
+        },
+        {
+          "text": "The \"lightweight breakthrough\" research rule under resource constraints",
+          "detail": "Facing the exponentially expensive Scaling route, small and mid-sized teams shouldn't blindly pile up GPUs; take one of two differentiated paths — like DeepSeek, grind infra and communication-compute overlap to cut costs, or like Position Interpolation, dare contrarian trial-and-error and use mathematical insight to move a thousand pounds with four ounces.",
+          "timestamp": 3057,
+          "timestampLabel": "50:57"
+        },
+        {
+          "text": "The rule of systemic hallucination control and allowing \"I don't know\"",
+          "detail": "Don't count on opening the black box or single forward passes to eliminate hallucinations; on one hand, explicitly train the model in training data and post-training to output \"I don't know\" at low confidence; on the other, use chain-of-thought reasoning and system-level cross-validation to block critical errors.",
+          "timestamp": 2068,
+          "timestampLabel": "34:28"
+        },
+        {
+          "text": "The architect-supervision rule for preventing AI-code \"spaghetti mountains\"",
+          "detail": "Treat AI as a brilliant junior PhD with no big-picture sense: delegate the grunt work boldly, but never allow unsupervised Vibe Coding; humans must firmly hold top-level system architecture design, key code review, and corner-case handling — forging \"reading source code yourself\" into a personal moat.",
+          "timestamp": 1569,
+          "timestampLabel": "26:09"
+        },
+        {
+          "text": "The layered privacy rule for digital memory: sensitive stays local, general goes to cloud",
+          "detail": "Facing the paradox that top cloud models can't run directly on local storage, take a pragmatic layered compromise: keep bank passwords and ultra-private information on local devices and strictly sanitize them out of avatar sociality, while entrusting shareable non-core memories to high-reputation cloud platforms in exchange for the strongest model intelligence.",
+          "timestamp": 4429,
+          "timestampLabel": "1:13:49"
+        },
+        {
+          "text": "The \"above the Fermi level\" positioning rule for personal career leaps",
+          "detail": "Beware all standardized repetitive work that can be infinitely supplied by cheap tokens; redirect your energy to the top ecological niches the \"human + AI\" combination can't easily cover — domain experts who produce scarce high-quality data, researchers who intuit truth from a few samples, and creators who confer real experience and emotional value.",
+          "timestamp": 1201,
+          "timestampLabel": "20:01"
+        },
+        {
+          "text": "The three-pillar rule for educating the next generation for the AI era",
+          "detail": "Abandon the old path of raising standardized answer machines; forge three core competencies from childhood: early fluency in deep co-existence and collaboration with AI, high-order taste for defining good vs. bad and beautiful vs. ugly, and interest-driven self-directed learning and problem decomposition.",
+          "timestamp": 5040,
+          "timestampLabel": "1:24:00"
+        },
+        {
+          "text": "The \"dare to dream, act now, read the source\" rule for young founders",
+          "detail": "During the dividend period of technical equalization, drop the non-CS-major psychological baggage — the moment you spot an idea addressing a real human pain point, immediately build a prototype with AI. At the same time, don't stay superficial: carefully read the source code of excellent open-source agent frameworks (like Claude Code) and internalize the hidden boundary conditions of real engineering.",
+          "timestamp": 5608,
+          "timestampLabel": "1:33:28"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "Opening highlight reel and guest intros: live at Silicon Valley's Computer History Museum",
+          "detail": "00:00:00–00:02:15 · A montage of the episode's hottest takes; Shang Wandi introduces the two AI scientists, Tian Yuandong and Deng Yafeng, live at the EverMind finals.",
+          "timestamp": 0,
+          "timestampLabel": "0:00"
+        },
+        {
+          "text": "Gossip opener: the inside story of Anthropic accidentally open-sourcing Claude Code and industry equalization",
+          "detail": "00:02:15–00:04:41 · Dissecting how a sourcemap bug in the acquired Bun tool leaked the source code, and discussing AI-code security risks and the accidental equalization of the Agent ecosystem.",
+          "timestamp": 135,
+          "timestampLabel": "2:15"
+        },
+        {
+          "text": "Defining AI memory: weights, KV Cache, latent space, and the real reason for 2026's memory pivot",
+          "detail": "00:04:41–00:13:10 · Breaking down the three forms and three functions of AI Memory, and how real-world model deployment plus slowing Scaling ROI ignited the memory track.",
+          "timestamp": 281,
+          "timestampLabel": "4:41"
+        },
+        {
+          "text": "EverMind's origins and the \"Position Interpolation\" math trick: are long contexts a stopgap?",
+          "detail": "00:13:10–00:20:01 · Deng Yafeng recounts the original vision of long-term memory with Chen Tianqiao; Tian Yuandong reveals how his 2023 \"math trick\" ignited the million-token context wave.",
+          "timestamp": 790,
+          "timestampLabel": "13:10"
+        },
+        {
+          "text": "Technical breakthroughs in the next two to three years: the Fermi level, self-evolution, proactivity, and preventing code spaghetti",
+          "detail": "00:20:01–00:27:05 · Tian Yuandong introduces Fermi-level polarization; Deng Yafeng details self-evolution and proactive interaction; a warning that unchecked AI coding piles up spaghetti mountains fast.",
+          "timestamp": 1201,
+          "timestampLabel": "20:01"
+        },
+        {
+          "text": "The wisdom of learning to forget: grasping the gist, drawer-style retrieval, and multimodal latent-space memory",
+          "detail": "00:27:05–00:34:28 · Exploring how human active forgetting leads to high-level abstraction, separating bit-level full storage from decision-level forgetting, and how latent vectors carry multimodal memory.",
+          "timestamp": 1625,
+          "timestampLabel": "27:05"
+        },
+        {
+          "text": "Black boxes, hallucinations, and the data-team anti-pattern: how small teams beat big companies",
+          "detail": "00:34:28–00:40:36 · Dissecting the causes of hallucination and the limits of interpretability; Deng Yafeng summarizes the three pillars of systems, architecture, and data, and the small-team advantage of unifying data with algorithms.",
+          "timestamp": 2068,
+          "timestampLabel": "34:28"
+        },
+        {
+          "text": "Moats, DeepSeek lessons, and big-tech organizational pathologies: LLaMA's three-level VPs and the politics of Scaling",
+          "detail": "00:40:36–00:52:06 · Tian Yuandong proposes the inequality \"data creators > data > infra > algorithms > standardized labor\"; revisiting DeepSeek's breakthrough, big-tech information distortion, and Scaling Law's exponential limits.",
+          "timestamp": 2436,
+          "timestampLabel": "40:36"
+        },
+        {
+          "text": "Will long-term memory spawn self-awareness? Wu Song fighting the tiger, pain sensors, and the boundaries of emergence",
+          "detail": "00:52:06–01:01:10 · Deconstructing from evolutionary theory how self-awareness is bound to carbon-based pain, distinguishing AI mimicking human text from genuine awakening.",
+          "timestamp": 3126,
+          "timestampLabel": "52:06"
+        },
+        {
+          "text": "The limits of AI replacing experts: racer risk-taking, the only job of \"going to jail,\" and the data-efficiency gap",
+          "detail": "01:01:10–01:07:20 · Debating whether F1 racers, doctors, and lawyers can be replaced; the \"jail\" dark joke; and why few-shot data efficiency is the true AGI gate.",
+          "timestamp": 3670,
+          "timestampLabel": "1:01:10"
+        },
+        {
+          "text": "Digital immortality, \"charming jerk\" empathy, and twin privacy: from residual-soul distillation to sci-fi merge protocols",
+          "detail": "01:07:20–01:17:01 · Dismantling Gemini's \"love is something AI can't learn\" script; discussing 24/7 companionship and sanitized AI sociality; Tian Yuandong teases his second sci-fi novel's avatar merge protocol.",
+          "timestamp": 4040,
+          "timestampLabel": "1:07:20"
+        },
+        {
+          "text": "Human value after the singularity: from producers to creative consumers, education upheaval, and human-dog symbiosis",
+          "detail": "01:17:01–01:30:00 · Exploring consumer-taste value after material costs approach zero, Marc Andreessen's son starting up with AI at home, and an endgame of human-AI fusion rather than rebellion.",
+          "timestamp": 4621,
+          "timestampLabel": "1:17:01"
+        },
+        {
+          "text": "EverMind's suffering-relief vision and hard advice for the young: beware Vibe Coding, dare to think and act",
+          "detail": "01:30:00–01:37:09 · How the mental health team uses AI productivity to genuinely lift people out of hardship; Tian Yuandong warns \"reading code yourself is the moat\"; Deng Yafeng urges young people to embrace technical equalization.",
+          "timestamp": 5400,
+          "timestampLabel": "1:30:00"
+        }
+      ]
+    }
+  ]
+}

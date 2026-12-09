@@ -1,0 +1,552 @@
+{
+  "title": "140. A 4-Hour Interview with Shunyu Yao: Please Let Me Go a Little Crazy! Training Models at Anthropic and Gemini, Technical Predictions, and the End of Heroism",
+  "summary": "The protagonist of this nearly four-hour interview is Shunyu Yao, a researcher who moved from physics into AI — from condensed matter theory in Tsinghua's elite fundamental science program, to high-energy theory physics at Stanford, to a two-week postdoc at Berkeley, before joining Anthropic in 2024 to work on large-scale reinforcement learning for Claude 3.7 and 4.5, and then moving to Google DeepMind in fall 2025 to work on Gemini 3, Gemini Deep Think, and Gemini 3.1 Pro. The conversation opens with the Silicon Valley juxtaposition of \"two Shunyu Yaos,\" and he offers his core judgment: by 2026, top labs have long stopped worrying about \"whether they can catch up with OpenAI\" — the real bottleneck is whether a problem is \"well-defined.\" Public benchmarks above the 80% range are mostly noise rather than signal; the true differentiation of model capabilities comes from each team's willingness and its taste in defining problems.\n\nThe middle section dissects front-line training reality and the China–US AI ecosystems. Yao states bluntly that model progress has not slowed at all — the Scaling Law has not hit a wall, and \"the vast majority of people who think it has just haven't found the bug in their code or experiments.\" He likens AI's R&D mechanism to 18th-century thermodynamics: no microscopic theory yet, but that doesn't stop rapid progress driven by empirical laws and numerical experiments. He goes further, proposing that \"algorithms have phase-transition properties, that pre-training and SFT are merely subsets of reinforcement learning over different data distributions, and that multimodal generation and embodied intelligence are still at the scientific-question stage of searching for a paradigm.\" On ecosystems, he analyzes the technical divide between \"hard distillation vs. smart distillation,\" the product-route differences between Doubao's voice features and US productivity software, the architectural trade-offs between TPU's 3D Torus and GPU's NVLink, and the only two paths for wrapper products to \"escape the model's palm.\"\n\nReflecting on his personal growth and research philosophy, this researcher who \"always wants to do what he doesn't know how to do\" admits that a series of choices shaped him: proactively betting on an underdog by choosing Gezhi High School over Shanghai's top four schools, bombarding Tsinghua's admissions office with texts to secure special admission, overturning the Bloch-wave assumption numerically as an undergrad studying non-Hermitian systems, and, during his PhD in experimentally unverifiable high-energy theory, feeling his contribution to the world was \"nearly zero\" and vowing \"not to waste my life serving the old guard.\" These convinced him he would only pursue work with objective validation standards. At Anthropic, he personally experienced the cultural shock of going from a \"small workshop\" to a two-thousand-person organization while building large-scale RL infrastructure, and on leaving he reflected on the credibility of technical leads, top-down bets, and the real boundaries of LLM commercialization.\n\nThe interview closes with a sober \"post-heroism\" conclusion: AI is fundamentally simple, verifiable through experiments at any time, and the model layer has moved beyond individual heroism into an era of collectivism and systems engineering — \"everyone is just a surfer; it's the wave that's really moving things forward, not the surfer.\" What practitioners lack today is not smart brains but reliability, a global perspective, and scientific integrity about experimental details. He is now focused on ML Coding — letting models autonomously complete the full scientific research loop — and Long Horizon, which means \"training with finite context, using infinite context.\" His advice to the younger generation: pure language models are a red ocean whose last train has already left; the real blue oceans lie in multimodal generation, robotics, and AI-empowered basic science.",
+  "guest": "Shunyu Yao (Research Scientist, Google DeepMind)",
+  "sections": [
+    {
+      "id": "summary-0",
+      "kind": "summary",
+      "title": "Overview",
+      "paragraphs": [
+        "The protagonist of this nearly four-hour interview is Shunyu Yao, a researcher who moved from physics into AI — from condensed matter theory in Tsinghua's elite fundamental science program, to high-energy theory physics at Stanford, to a two-week postdoc at Berkeley, before joining Anthropic in 2024 to work on large-scale reinforcement learning for Claude 3.7 and 4.5, and then moving to Google DeepMind in fall 2025 to work on Gemini 3, Gemini Deep Think, and Gemini 3.1 Pro. The conversation opens with the Silicon Valley juxtaposition of \"two Shunyu Yaos,\" and he offers his core judgment: by 2026, top labs have long stopped worrying about \"whether they can catch up with OpenAI\" — the real bottleneck is whether a problem is \"well-defined.\" Public benchmarks above the 80% range are mostly noise rather than signal; the true differentiation of model capabilities comes from each team's willingness and its taste in defining problems.",
+        "The middle section dissects front-line training reality and the China–US AI ecosystems. Yao states bluntly that model progress has not slowed at all — the Scaling Law has not hit a wall, and \"the vast majority of people who think it has just haven't found the bug in their code or experiments.\" He likens AI's R&D mechanism to 18th-century thermodynamics: no microscopic theory yet, but that doesn't stop rapid progress driven by empirical laws and numerical experiments. He goes further, proposing that \"algorithms have phase-transition properties, that pre-training and SFT are merely subsets of reinforcement learning over different data distributions, and that multimodal generation and embodied intelligence are still at the scientific-question stage of searching for a paradigm.\" On ecosystems, he analyzes the technical divide between \"hard distillation vs. smart distillation,\" the product-route differences between Doubao's voice features and US productivity software, the architectural trade-offs between TPU's 3D Torus and GPU's NVLink, and the only two paths for wrapper products to \"escape the model's palm.\"",
+        "Reflecting on his personal growth and research philosophy, this researcher who \"always wants to do what he doesn't know how to do\" admits that a series of choices shaped him: proactively betting on an underdog by choosing Gezhi High School over Shanghai's top four schools, bombarding Tsinghua's admissions office with texts to secure special admission, overturning the Bloch-wave assumption numerically as an undergrad studying non-Hermitian systems, and, during his PhD in experimentally unverifiable high-energy theory, feeling his contribution to the world was \"nearly zero\" and vowing \"not to waste my life serving the old guard.\" These convinced him he would only pursue work with objective validation standards. At Anthropic, he personally experienced the cultural shock of going from a \"small workshop\" to a two-thousand-person organization while building large-scale RL infrastructure, and on leaving he reflected on the credibility of technical leads, top-down bets, and the real boundaries of LLM commercialization.",
+        "The interview closes with a sober \"post-heroism\" conclusion: AI is fundamentally simple, verifiable through experiments at any time, and the model layer has moved beyond individual heroism into an era of collectivism and systems engineering — \"everyone is just a surfer; it's the wave that's really moving things forward, not the surfer.\" What practitioners lack today is not smart brains but reliability, a global perspective, and scientific integrity about experimental details. He is now focused on ML Coding — letting models autonomously complete the full scientific research loop — and Long Horizon, which means \"training with finite context, using infinite context.\" His advice to the younger generation: pure language models are a red ocean whose last train has already left; the real blue oceans lie in multimodal generation, robotics, and AI-empowered basic science."
+      ]
+    },
+    {
+      "id": "quotes-1",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "People no longer worry about whether AI can do something — they worry about whether the thing is well-defined.",
+          "detail": "On the 2026 competitive inflection point for top labs: catching up is no longer the issue; defining tasks and reward signals is the real bet. — Shunyu Yao",
+          "timestamp": 441,
+          "timestampLabel": "7:21"
+        },
+        {
+          "text": "Around 80%, one percentage point more or less is mostly noise, not signal.",
+          "detail": "On how public leaderboards like SWE-bench have nearly saturated — paper scores can no longer effectively distinguish frontier models. — Shunyu Yao",
+          "timestamp": 543,
+          "timestampLabel": "9:03"
+        },
+        {
+          "text": "The vast majority of people who think the Scaling Law has hit a wall actually have an undiscovered bug in their own work.",
+          "detail": "Responding to the \"pre-training is over\" thesis: many so-called bottlenecks stem from systemic flaws in token mixes, data filtering, or engineering. — Shunyu Yao",
+          "timestamp": 1813,
+          "timestampLabel": "30:13"
+        },
+        {
+          "text": "Once you figure out how to evaluate something, you know how to train it.",
+          "detail": "Explaining why AI first conquered mathematics, coding, and other 'objectively hardest' human work, while struggling to replace product managers who lack objective standards. — Shunyu Yao",
+          "timestamp": 2809,
+          "timestampLabel": "46:49"
+        },
+        {
+          "text": "In traditional software engineering, perhaps one in a thousand people will end up doing the work of everyone else, earning a hundred times the current salary.",
+          "detail": "On AI as a highly centralizing technology and its long-term stratification of programmers. — Shunyu Yao",
+          "timestamp": 2922,
+          "timestampLabel": "48:42"
+        },
+        {
+          "text": "If you don't fight for it, you'll never get it; fighting may still fail, but not fighting guarantees failure.",
+          "detail": "Recalling how, at a Tsinghua summer camp in his senior year, upon learning Beijing students had a special-admissions exam, he bombarded the admissions office with texts to secure exam slots for his Shanghai classmates. — Shunyu Yao",
+          "timestamp": 4587,
+          "timestampLabel": "1:16:27"
+        },
+        {
+          "text": "Life isn't that long — why waste your time serving the old guard?",
+          "detail": "Summing up his biggest lesson from five years of high-energy theory physics PhD: fields without experimental validation rely on subjective authority judgment, so he had to move to work with objective standards. — Shunyu Yao",
+          "timestamp": 5952,
+          "timestampLabel": "1:39:12"
+        },
+        {
+          "text": "Everything in this world is a black box; treating AI as one just means we haven't built its microscopic mechanism yet — thermodynamics once got by on empirical laws too.",
+          "detail": "Using 18th-century thermodynamics as an analogy for today's LLM research, rebutting the claim that neural networks can't advance scientifically without understanding their internals. — Shunyu Yao",
+          "timestamp": 6347,
+          "timestampLabel": "1:45:47"
+        },
+        {
+          "text": "Doing the simple things cleaner than anyone else is what matters most.",
+          "detail": "On the secret of Claude 3.7's large-scale RL success: rather than stacking fancy search algorithms, polish policy gradient and other basic methods plus infrastructure to extreme stability. — Shunyu Yao",
+          "timestamp": 7821,
+          "timestampLabel": "2:10:21"
+        },
+        {
+          "text": "Ideas are cheap — many ideas are known to everyone; the hard part is breaking them into small, executable steps and actually building them.",
+          "detail": "Reflecting on cultural friction during Anthropic's expansion, expressing distaste for the culture of armchair pontificating on Slack. — Shunyu Yao",
+          "timestamp": 8650,
+          "timestampLabel": "2:24:10"
+        },
+        {
+          "text": "Everyone is now a surfer — it's essentially the wave, not the surfer, that matters.",
+          "detail": "On his discomfort with being labeled a star by the media: in the era of usable LLMs, the wave itself determines direction, not any single researcher. — Shunyu Yao",
+          "timestamp": 11179,
+          "timestampLabel": "3:06:19"
+        },
+        {
+          "text": "I used to think it was stupid that models with so much capability were only interacted with through chatbots — humanity still hasn't found an interface that unlocks model capability.",
+          "detail": "Against treating chatbots as the Super App endgame: truly big products must be built on entirely new interaction paradigms. — Shunyu Yao",
+          "timestamp": 10771,
+          "timestampLabel": "2:59:31"
+        },
+        {
+          "text": "AI doesn't really require brains. The most important trait in this industry is reliability: meticulous work and taking responsibility for what you do.",
+          "detail": "Contrasting talent-dominated high-energy physics with the reality of AI systems engineering: in collective LLM development, the scarcest quality is reliability with global responsibility. — Shunyu Yao",
+          "timestamp": 12648,
+          "timestampLabel": "3:30:48"
+        },
+        {
+          "text": "Pure language-model work is no longer a blue ocean — by the time I entered, I may have caught the last train.",
+          "detail": "Career advice for newcomers: don't chase the crowded language-model field; go into multimodal generation, embodied intelligence, and AI-empowered basic science. — Shunyu Yao",
+          "timestamp": 12905,
+          "timestampLabel": "3:35:05"
+        },
+        {
+          "text": "Growing old doesn't necessarily make you an old guard — people diverge into two types: the venerable who point fingers less and mentor the young, and the old guard who don't understand things but love to boss people around anyway.",
+          "detail": "Clarifying what \"don't worship the old guard\" really means — the objection is to authorities detached from the front lines who monopolize judgment, not to age itself. — Shunyu Yao",
+          "timestamp": 13364,
+          "timestampLabel": "3:42:44"
+        },
+        {
+          "text": "Expressing your views directly will make people hate you in the short term, but in the long run they'll respect you.",
+          "detail": "On why he stopped holding back after entering AI and made blunt technical critiques: engineering and experiments have objective standards. — Shunyu Yao",
+          "timestamp": 13238,
+          "timestampLabel": "3:40:38"
+        }
+      ]
+    },
+    {
+      "id": "contrarian-2",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "Model progress has not slowed at all, and there's no sign of the Scaling Law ending; most teams claiming to have 'hit a wall' simply have undiscovered bugs in experiment design, token mixes, or code.",
+          "detail": "Consensus: By 2025–2026, pre-training data is exhausted, the Scaling Law has hit a wall, and LLM progress shows diminishing returns.",
+          "timestamp": 1788,
+          "timestampLabel": "29:48"
+        },
+        {
+          "text": "The objectively hardest intellectual tasks humans find difficult — math, coding, basic research — are the first to fall to AI, because reward signals are clear; it's the product-manager work with no objective evaluation standard that we still don't know how to train AI to do.",
+          "detail": "Consensus: AI will first replace entry-level, low-intellect-barrier jobs, and only later reach scientists and software engineers who need high IQ.",
+          "timestamp": 2809,
+          "timestampLabel": "46:49"
+        },
+        {
+          "text": "After AI boosts productivity 20–50x and generates 90–100% of code, researchers actually work longer hours at higher intensity, because the collapsed cost of trial and error spawns more new ideas worth testing.",
+          "detail": "Consensus: Coding automation will let programmers and researchers kick back and relax over coffee all day.",
+          "timestamp": 2567,
+          "timestampLabel": "42:47"
+        },
+        {
+          "text": "AI is essentially a highly centralizing technology: it multiplies the capabilities of the top 0.1% while stripping most ordinary engineers of their unique value.",
+          "detail": "Consensus: AI is an egalitarian, democratizing tool that helps ordinary developers close the gap with top experts.",
+          "timestamp": 2899,
+          "timestampLabel": "48:19"
+        },
+        {
+          "text": "'Hard distilling' others' output tokens is intellectually and commercially foolish, but 'smart distillation' (using heterogeneous models to assist data-generation pipelines or act as judges) may actually force out true pioneers of cross-distribution multi-agent training.",
+          "detail": "Consensus: All model distillation is mere copying and following, with zero original technical value.",
+          "timestamp": 3376,
+          "timestampLabel": "56:16"
+        },
+        {
+          "text": "Wrapper hits like OpenClaw weren't a technical breakthrough of this year — they're just the 'natural overflow' of existing tool-use capabilities from Opus 4.5 and the like; what decides whether a wrapper can become independent is not first-mover creativity, but whether it can reach escape velocity before the model labs react (or hide in a niche market too small for giants to care about).",
+          "detail": "Consensus: The agent-wrapper products exploding in 2026 represent a newly formed disruptive product moat at the application layer, strong enough to resist LLM companies.",
+          "timestamp": 850,
+          "timestampLabel": "14:10"
+        },
+        {
+          "text": "America hasn't produced superior product managers — the past decade of 2B productivity software was simply too profitable; in complex consumer ecosystems and implicit business loops (like Douyin and Doubao voice), the US is far behind China at consumer products, and most American companies still haven't truly understood ByteDance.",
+          "detail": "Consensus: Silicon Valley leads not just in technology but also in world-class product innovation; Chinese companies mostly imitate Silicon Valley.",
+          "timestamp": 12435,
+          "timestampLabel": "3:27:15"
+        },
+        {
+          "text": "Nearly all robot models today remain stuck in a 'feature engineering era' of single-scenario optimization, lacking cross-task generalization — still clearly far from the LLM's GPT moment.",
+          "detail": "Consensus: With humanoid robots on the Spring Festival Gala, hardware prices plummeting, and VLA papers flooding in, embodied intelligence has already had its GPT moment.",
+          "timestamp": 3977,
+          "timestampLabel": "1:06:17"
+        },
+        {
+          "text": "The distance from theoretical physics to experimental physics is even greater than jumping straight into AI; methodologically, AI research most resembles 18th-century thermodynamics — theory and experiment inseparable, advancing rapidly through numerical experiments and empirical laws.",
+          "detail": "Consensus: Physicists switching fields should move more naturally into quantum computing or experimental physics; moving into AI is a completely different track.",
+          "timestamp": 6596,
+          "timestampLabel": "1:49:56"
+        },
+        {
+          "text": "'Emergent intelligence' is itself an unscientific subjective feeling; what actually happened is that a training paradigm was technically unlocked that can scale up massively while improving all capabilities horizontally.",
+          "detail": "Consensus: Once LLM parameters pass a critical threshold, a mysterious 'emergence of intelligence' suddenly appears.",
+          "timestamp": 6486,
+          "timestampLabel": "1:48:06"
+        },
+        {
+          "text": "At the pure technical level, pre-training and SFT are essentially just subsets of reinforcement learning; the real distinction between the two and post-training isn't the algorithm, but the trade-off between 'breadth of data distribution vs. quality of point data.'",
+          "detail": "Consensus: Pre-training, supervised fine-tuning (SFT), and reinforcement learning (RL) are three fundamentally distinct training paradigms.",
+          "timestamp": 10975,
+          "timestampLabel": "3:02:55"
+        },
+        {
+          "text": "The essence of long context isn't grinding through ever-longer training sequences, but mimicking the human brain: 'train with finite context, use as infinite context' via selective forgetting and retrieval; on this, Online Training (changing weights) and external Context Management (changing KV caches) are fundamentally the same.",
+          "detail": "Consensus: Long context can only be achieved by stretching the pre-training window, and it's a completely different technical route from external memory management or continual learning.",
+          "timestamp": 9818,
+          "timestampLabel": "2:43:38"
+        },
+        {
+          "text": "The era of 'individual heroism' in LLMs is over: once the breakthrough scale-up paradigm is found, nearly all subsequent progress comes from collective collaboration, infrastructure, and reliable execution — no single star leaving affects model output.",
+          "detail": "Consensus: Frontier models are driven entirely by the genius of one or two star researchers, so paying them astronomically athlete-style salaries is entirely justified.",
+          "timestamp": 9067,
+          "timestampLabel": "2:31:07"
+        },
+        {
+          "text": "The idea that any single lab can build 'the strongest model' to gain the authority to stop AI risk is very naive; the realistic check on AI safety is more likely nuclear-style 'mutually assured destruction (MAD)' — every player holding frontier capabilities creates equilibrium.",
+          "detail": "Consensus: If one safety-minded leading lab builds the strongest model first and self-regulates, it can dictate global AI safety rules.",
+          "timestamp": 9240,
+          "timestampLabel": "2:34:00"
+        },
+        {
+          "text": "ChatGPT didn't kill Google — it saved Google: OpenAI proved the value of conversational AI but neither swallowed the core need for simple search nor moved fast enough to stop Google from catching up, ultimately dragging the battle back into Google's strongest arena of technical competition.",
+          "detail": "Consensus: Generative AI and ChatGPT are utterly disrupting and ending Google Search's commercial empire.",
+          "timestamp": 10455,
+          "timestampLabel": "2:54:15"
+        },
+        {
+          "text": "The widely circulated 'training tips' are mostly useless or even misleading, because different labs have different Sampler and Trainer infrastructure architectures — discussing a single algorithmic trick detached from the whole system is meaningless.",
+          "detail": "Consensus: If you learn a few algorithmic tricks from top labs' RL or pre-training, you can replicate the same model results.",
+          "timestamp": 8420,
+          "timestampLabel": "2:20:20"
+        },
+        {
+          "text": "When he left, he at one point believed Anthropic would fall behind OpenAI first (since API token-selling is a brutal price-war business), until Anthropic unexpectedly unlocked workflow products with Claude Code and Cowork, reversing his pessimism.",
+          "detail": "Consensus: Anthropic has steadily led along a virtuous cycle of product and commercialization since its founding, and its researchers have always been optimistic about its prospects.",
+          "timestamp": 9529,
+          "timestampLabel": "2:38:49"
+        },
+        {
+          "text": "Most of the Silicon Valley Neolabs now emerging will die; after language models enter deep waters, new labs with a real chance must focus on non-deterministic directions where no clear paradigm exists yet (multimodal generation, embodied intelligence, AI for Science).",
+          "detail": "Consensus: Leaving a big lab to found a Neolab is currently the most certain, surefire wealth code in AI.",
+          "timestamp": 12286,
+          "timestampLabel": "3:24:46"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "Humanity still interacts with models only through chatbot text boxes — this is deeply stupid.",
+          "detail": "LLMs long ago acquired vast capabilities beyond text chat, yet they're trapped in a crude dialog box. He believes chatbots are far from the endgame, and that China's obsession with a 'Super App endgame' largely aims at the wrong target.",
+          "timestamp": 10771,
+          "timestampLabel": "2:59:31"
+        },
+        {
+          "text": "AI is fundamentally simple, and this industry doesn't really require brains.",
+          "detail": "Compared with high-energy theory physics, where some people truly dominate by raw IQ, AI research is engineering and numerical experiments even undergrads can pick up; what separates people isn't cleverness but meticulousness, systematic rigor, and willingness to take responsibility for the whole.",
+          "timestamp": 12648,
+          "timestampLabel": "3:30:48"
+        },
+        {
+          "text": "Of the many large models released in the past six months, none is particularly worth attention.",
+          "detail": "When everyone is fighting over one or two percentage points on saturated public leaderboards (like the 80% range of SWE-bench), shipping models faster simply proves 'the know-how for this problem is public — there are no more secrets.'",
+          "timestamp": 11325,
+          "timestampLabel": "3:08:45"
+        },
+        {
+          "text": "Ten thousand people have ten thousand definitions of 'world models,' because nobody has defined it clearly.",
+          "detail": "A direct critique of the industry buzzword 'world model': everyone means something completely different — Google emphasizes end-to-end state evolution under actions, academia means something else — the field is essentially still in early exploration.",
+          "timestamp": 11560,
+          "timestampLabel": "3:12:40"
+        },
+        {
+          "text": "Apple doesn't ignore AI — it just can't afford to do it loudly and fail publicly.",
+          "detail": "Siri was once the shining centerpiece of Apple keynotes; now that its own models have fallen behind and it must consider partnering with Gemini, the external low profile is essentially expectation management, not strategic abandonment.",
+          "timestamp": 3774,
+          "timestampLabel": "1:02:54"
+        },
+        {
+          "text": "OpenAI didn't choose me because it felt like fewer people were doing the work than at Gemini — but plenty were playing politics.",
+          "detail": "Recalling his gut read of three companies' cultures while job-hunting after leaving Anthropic: comparing internal atmospheres bluntly, he felt Google DeepMind's technical density and freedom suited him best.",
+          "timestamp": 10266,
+          "timestampLabel": "2:51:06"
+        },
+        {
+          "text": "I have no mentor and no old friends in the AI world — I can call out whoever I want.",
+          "detail": "He sees his mid-career switch from physics as a unique freedom: no academic lineage or personal obligations; in a technical world with objective experimental standards, calling out vague hand-waving (not even wrong) earns long-term respect.",
+          "timestamp": 13238,
+          "timestampLabel": "3:40:38"
+        },
+        {
+          "text": "The idea 'I'll build the strongest model to lead on AI safety' is extremely naive.",
+          "detail": "AI's advance is an unstoppable historical tide; a single lab can neither halt technology spillover nor bind global competitors through unilateral self-restraint — the future looks more like multi-party checks under nuclear deterrence.",
+          "timestamp": 9240,
+          "timestampLabel": "2:34:00"
+        },
+        {
+          "text": "Within 6 to 12 months, AI will be able to run the full scientific research loop end to end on its own.",
+          "detail": "He believes the biggest constraint today isn't a lack of ideas but too many ideas for humans to implement by hand; once ML Coding closes the loop of writing code, running experiments, reading results, and proposing new hypotheses, AI-driven self-accelerating research becomes real.",
+          "timestamp": 9458,
+          "timestampLabel": "2:37:38"
+        },
+        {
+          "text": "China is actually far stronger than its US peers in talent density and consumer-product instincts.",
+          "detail": "He argues Meta's acquisition of Manus's greatest strategic value isn't the product itself but establishing a Singapore anchor for attracting top East Asian ethnic-Chinese technical and product talent; US productivity software is so lucrative that America lost the motivation to build complex consumer ecosystems.",
+          "timestamp": 1365,
+          "timestampLabel": "22:45"
+        },
+        {
+          "text": "After five years of high-energy theory physics at Stanford, my impact on the world was nearly zero.",
+          "detail": "The glamorous elite-school résumé, in his own retrospective, was 'paying five years for one big lesson' — however hard the problem, if it can't be tested by experiment, it degenerates into in-fighting within a small circle.",
+          "timestamp": 6038,
+          "timestampLabel": "1:40:38"
+        },
+        {
+          "text": "'When I joined, I wasn't lecturing grand theories on Slack' — some of today's armchair theorists are unbearable.",
+          "detail": "As Anthropic expanded to two thousand people, some newcomers took to delivering long-winded 'strategic direction' posts in office software; he bluntly calls this culture pointless, because the truly hard part is executing obvious ideas step by step.",
+          "timestamp": 8650,
+          "timestampLabel": "2:24:10"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "Giving up Shanghai's 'Big Four' schools for Gezhi to compete in something new",
+          "detail": "At an obscure 'coasting' middle school, Yao discovered his exam score qualified him for the regular track of Shanghai's 'Big Four' high schools, but not their competition classes. To experience physics olympiad for the first time, he signed directly with Gezhi — a second-tier school — for its competition class, betting as 'the barefoot who has nothing to lose.' He not only made the provincial team through this path but, by a twist of fate, earned a special-admissions ticket to Tsinghua or Peking University.\nLesson: Rather than being a marginal mediocrity at a top platform, proactively go to an underdog environment where you can play a core role — growth from real challenges far outweighs hollow prestige.",
+          "timestamp": 4348,
+          "timestampLabel": "1:12:28"
+        },
+        {
+          "text": "Bombarding Tsinghua's admissions office with texts to 'grab' an exam venue for Shanghai students",
+          "detail": "On the last day of a Tsinghua summer camp before senior year, he happened to hear the school was running a special-admissions exam mainly for Beijing students. Lacking national-team guaranteed admission, he frantically texted Tsinghua's admissions officers: 'You let Beijing students take it — why not Shanghai?' The office was somehow persuaded and exceptionally allowed the seven or eight Shanghai students present to sit the exam. Though he felt he'd bombed it, others did worse, and he entered Tsinghua with scores lowered to the first-tier line (his later gaokao scores indeed only reached top schools other than Tsinghua/Peking).\nLesson: Many doors of opportunity aren't locked — most people just assume 'the rules don't apply to me'; if your logic holds, daring to ask directly can rewrite your life trajectory.",
+          "timestamp": 4505,
+          "timestampLabel": "1:15:05"
+        },
+        {
+          "text": "Hand calculations that wouldn't match numerics accidentally overturned a century-old Bloch-wave assumption",
+          "detail": "At Tsinghua's Institute for Advanced Study, working under young advisor Zhong Wang on topological properties of open quantum systems, Yao found his hand-computed periodic-boundary results simply wouldn't match the open-boundary numerical simulations. Instead of suspecting a code bug like most would, they dug deeper and discovered that the 'Bloch wave' eigenstate assumption underpinning traditional Hermitian systems completely fails in non-Hermitian systems — energy eigenstates aggregate at the material's edges. This paradigm-establishing work later became one of the field's foundational results.\nLesson: When theory conflicts with rigorous numerical experiments, don't rush to tweak the experiment to fit the authoritative framework — anomalies are often the entry point of paradigm shifts.",
+          "timestamp": 5164,
+          "timestampLabel": "1:26:04"
+        },
+        {
+          "text": "Five years of Stanford PhD bought one lesson: leaving unfalsifiable high-energy theory",
+          "detail": "After his disruptive undergrad work, Yao refused to coast along the mature line collecting citations and a professorship, choosing instead the harder theoretical high-energy physics and black-hole quantum information for his PhD. He quickly found the field had advanced beyond what experiments could ever reach, leaving only mathematical self-consistency checks — and 'self-consistent frameworks are never unique' — so evaluation power fell to 'the field's old guard's subjective preferences.' Though he could easily write papers meeting the small circle's standards, he realized staying meant deceiving himself, and turned toward AI just before starting his Berkeley postdoc.\nLesson: A young researcher's greatest fear is choosing a track that is both extremely difficult and lacking objective feedback; only by leaving evaluation systems without real experimental loops can you invest energy in creation that genuinely changes the world.",
+          "timestamp": 5890,
+          "timestampLabel": "1:38:10"
+        },
+        {
+          "text": "Quitting the Berkeley postdoc after two weeks, hand-building nanoGPT to knock on Anthropic's door",
+          "detail": "When deciding to switch to AI, he only held a Berkeley postdoc offer — and had already honestly told his advisor he might be talking to industry. His Bay Area advisor was remarkably tolerant, urging him to 'take the salary until things settle.' While re-learning engineering through online courses and hand-building small models from scratch with Andrej Karpathy's nanoGPT on Colab, he interviewed at several major labs: no fit at OpenAI, DeepMind's process too slow at the time, and finally, via a referral from a fellow theoretical physicist turned manager, he joined Anthropic in September 2024 — then only 700–800 people, with the RL group barely a dozen.\nLesson: The key to a cross-domain transition isn't waiting until every credential is in place, but using a minimal runnable project (like hand-building a small model) to quickly cross the hands-on threshold, and leveraging existing networks to precisely enter a rising team early.",
+          "timestamp": 6218,
+          "timestampLabel": "1:43:38"
+        },
+        {
+          "text": "Leaving Anthropic: why he chose Google, which others thought lacked scope",
+          "detail": "When leaving Anthropic in fall 2025 as it neared two thousand people, most would choose a smaller startup or xAI for independent scope; Yao instead chose the massive, bottom-up Google DeepMind. Three reasons: the internal culture had grown murky with expansion, including 'Slack pontificating'; he disagreed with CEO Dario's extreme emotional statements about China; and he wanted to learn multimodal generation and core infrastructure — which Anthropic wasn't doing at all — while Gemini offered extreme engineering density and research freedom. He then happened to live through the inflection of Nano Banana exploding downloads and Gemini 3 retaining users.\nLesson: Job switches have no standard answer — the core is honestly anchoring on what you most want at this stage; when the goal shifts from 'shipping a hit product' to 'broadening research horizons,' a big platform's rich lateral ecosystem becomes the best classroom.",
+          "timestamp": 8708,
+          "timestampLabel": "2:25:08"
+        },
+        {
+          "text": "Being proven wrong about Anthropic: how Cowork and Claude Code saved a company",
+          "detail": "The moment he left Anthropic, Yao was actually quite pessimistic about his old employer's commercial prospects — he believed its revenue relied almost entirely on selling API tokens, a business destined for price wars that only Google, with full-stack chips and traffic, could win; he even at one point thought Anthropic would lose relevance before OpenAI. Instead, Claude Code — built by Boris and others to improve their own and colleagues' efficiency — broke out, and together with later products like Cowork, dragged Anthropic from pure API-selling into a high-stickiness workflow stronghold.\nLesson: Even front-line scientists in the most core research groups can underestimate how much a natively grown, engineer-built product can rewrite a company's commercial moat.",
+          "timestamp": 9529,
+          "timestampLabel": "2:38:49"
+        },
+        {
+          "text": "The interview masterstroke that distinguishes 'smart people vs. reliable people': a 24-hour 0-to-1 RL challenge",
+          "detail": "Facing the industry problem of 'valuing reliability but not knowing how to interview for it,' Yao designed a deceptively clever challenge: give the candidate fixed compute and require a complete reinforcement learning project from scratch within 24 hours — choosing their own model, data, and algorithm and producing results — followed by a 1-hour deep debrief. With AI assistance, finishing in 24 hours is no longer hard, but the design tests two things at once: whether the candidate blindly outsourced to AI (one probing question in the debrief exposes it) or achieved genuine human–AI collaboration; and whether the 24-hour high-pressure window reveals their willingness to grind all night for the opportunity.\nLesson: In the AI era, assessing talent can no longer mean handwriting code — it means assessing the mastery of 'running a system with AI and thoroughly understanding every step's causality' and the candidate's commitment.",
+          "timestamp": 12786,
+          "timestampLabel": "3:33:06"
+        },
+        {
+          "text": "Sneaking a look at a senior's code: what makes cross-generational masters truly rare",
+          "detail": "After joining Google Gemini, Yao never worked with the namesake senior who had been at Google and moved to ByteDance, but he went and read the code commits and projects the man had led. What he saw stunned him: despite being an extremely senior technical executive, the man's code and project-level details remained at an extremely high standard. Yao was genuinely impressed by this rare engineering leader who combined strategic altitude with razor-sharp hands-on skill.\nLesson: Truly convincing technical leads never command by title alone — at critical moments they can immediately drop down to read code, fight fires, and earn front-line researchers' awe.",
+          "timestamp": 3224,
+          "timestampLabel": "53:44"
+        },
+        {
+          "text": "Handing 90% of code to AI to enter unfamiliar territory — and getting busier",
+          "detail": "After adopting AI-assisted research daily, Yao conservatively estimates 90% of his code is model-generated (in reality closer to 99–100%), and his efficiency in building new experimental ideas has soared 20–50x compared with a year and a half ago: understanding an unfamiliar module used to require scheduling time with a colleague and waiting hours; now he hands it to a model and understands in 5 seconds. He can also run multiple experimental lines simultaneously with models monitoring them. Yet unexpectedly, his quitting time hasn't moved earlier — he often works until 10 or 11 p.m., sometimes continuing at home, because 'the more you try, the more you want to try.'\nLesson: Technological leverage doesn't automatically bring leisure; when the marginal cost of running one experiment approaches zero, the bottleneck for top researchers instantly shifts to the speed of asking questions and cognitive load itself.",
+          "timestamp": 2382,
+          "timestampLabel": "39:42"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "Debug-first, doubt-the-law-later troubleshooting for model development",
+          "detail": "When a training curve goes anomalous at some scale or performance plateaus, never immediately blame 'the Scaling Law hitting a wall.' Troubleshoot systematically like a physicist running controls: first check token mixes, data-cleaning distributions, and numerical differences between Sampler and Trainer under asynchronous training, isolating variables one by one with rigorously designed ablations — fixing one underlying bug often yields far more than any fancy trick.",
+          "timestamp": 1813,
+          "timestampLabel": "30:13"
+        },
+        {
+          "text": "The only two survival laws for wrapper products escaping model absorption",
+          "detail": "Pure wrapper apps have only two paths to avoid being swallowed by the underlying model labs: either, like Cursor, seize mindshare with extreme growth and develop a proprietary model before the model labs enter your product space; or, like Midjourney, precisely occupy a vertical niche so small that frontier model labs won't bother spending compute and headcount competing.",
+          "timestamp": 1090,
+          "timestampLabel": "18:10"
+        },
+        {
+          "text": "The 'verifiable reward signal' iron rule for research and career choices",
+          "detail": "When choosing a technology or startup direction for long-term investment, first test whether the field has objective, low-noise, rapidly verifiable feedback. Fields lacking an experimental loop (like contemporary high-energy physics or wholly unconensus'd mystical directions) easily devolve into in-fighting over subjective authority judgments; only fields where real results can debunk hypotheses let young people break out quickly on merit.",
+          "timestamp": 5994,
+          "timestampLabel": "1:39:54"
+        },
+        {
+          "text": "The early-startup 'eat a small cake with big upside first' strategy",
+          "detail": "Facing the choice between a one-in-ten-thousand shot at a huge market and a one-in-a-hundred shot at a small one, don't fantasize about reaching the summit in one leap. The rational move is to enter a small wedge within reach of a first mover — but the wedge must have imaginable room to evolve downstream into a bigger platform, building models, data, or user trust through a solid first step.",
+          "timestamp": 1285,
+          "timestampLabel": "21:25"
+        },
+        {
+          "text": "Redividing coding duties in the AI era: humans own architecture and context, models own output",
+          "detail": "When model-generated code already hits 90–100% accuracy, engineers should stop obsessing over hand-typing syntax and devote all energy to three things: designing clear modular logic, mapping relationships and boundaries between files and systems, feeding the model precise, clean reference context, and rigorously reviewing whether generated code fits the company's long-term architecture.",
+          "timestamp": 2382,
+          "timestampLabel": "39:42"
+        },
+        {
+          "text": "The 'extreme cleanliness' principle for engineering-algorithm trade-offs",
+          "detail": "Before introducing any new algorithm into an RL or LLM system (like complex search strategies), first run the systems math: does its sample-efficiency gain significantly degrade infrastructure stability or introduce heavy communication overhead? Often, making the plainest policy gradient and infrastructure extremely stable and clean beats piling on complex tricks.",
+          "timestamp": 7821,
+          "timestampLabel": "2:10:21"
+        },
+        {
+          "text": "The 'global perspective and anti-hacking' test for high-potential talent",
+          "detail": "Under any evaluation system, people can easily cheat locally to make metrics look better (e.g., reporting training gains while staying silent about sampling regressions). Truly reliable researchers proactively help the organization find where their own approach fails at larger scale or in production, with the consciousness of 'being responsible for the whole system and company' — not just publishing a paper or inflating one isolated metric.",
+          "timestamp": 11799,
+          "timestampLabel": "3:16:39"
+        },
+        {
+          "text": "The dual traits every excellent technical leader must have",
+          "detail": "Balancing 'top-down betting speed' with 'bottom-up innovation freedom' hinges on the technical lead. A qualified leader must have both: the real capability to personally drop in and solve hard technical blockers in a crisis (even if usually too busy to write code), and the ability to understand and tolerate directions they don't personally pursue, leaving room for different explorations.",
+          "timestamp": 12106,
+          "timestampLabel": "3:21:46"
+        },
+        {
+          "text": "Align on 'scope vs. freedom to learn' before a career transition",
+          "detail": "Much unhappiness when leaving one company for a new platform stems from not clarifying beforehand what you actually want. Want to hammer a single idea directly into a product line for impact? Choose a small, focused, top-down-betting startup (like early-to-mid Anthropic). Want broad horizons, exposure to multimodal and full-stack hardware, and freedom to explore in a safe zone? Choose a giant research institution dense with technical talent (like Google DeepMind).",
+          "timestamp": 8851,
+          "timestampLabel": "2:27:31"
+        },
+        {
+          "text": "The '24-hour closed loop + 1-hour interrogation' method for hiring AI teams",
+          "detail": "Have candidates use any AI tools under real resource constraints to take a small training project from 0 to 1 within 24 hours, then interrogate the details for an hour. This filters out onlookers unwilling to grind through the night on commitment, and instantly exposes 'pseudo-collaborators' who merely throw things at AI without understanding why the model works.",
+          "timestamp": 12786,
+          "timestampLabel": "3:33:06"
+        },
+        {
+          "text": "The Pauli test for identifying 'pseudo-proposition buzzwords'",
+          "detail": "Facing the field's endless stream of big words (like the vague 'emergent intelligence' or 'world models' that everyone defines differently), first ask: is it well-defined, and can it yield specific criteria falsifiable by experiment? If the statement can be rationalized after the fact no matter where the technology goes, it's meaningless talk — 'not even wrong.'",
+          "timestamp": 13292,
+          "timestampLabel": "3:41:32"
+        },
+        {
+          "text": "The 'algorithm phase-transition stage test' for choosing a tech stack",
+          "detail": "To assess whether a direction should currently compete on 'clever ideas' or on 'compute-and-data engineering,' first judge whether it has crossed the algorithmic phase-transition point. Natural language generation and standard pre/post-training have crossed it — driven mainly by data distribution, compute scale, and engineering systems; multimodal generation and embodied intelligence are still searching for a core paradigm like the Transformer, where algorithmic breakthroughs remain the decisive variable.",
+          "timestamp": 1944,
+          "timestampLabel": "32:24"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "Opening: Two Shunyu Yaos and the new era of 'problem definition'",
+          "detail": "00:00:00–00:06:33 · Host Zhang Xiaojun introduces the guest's background and recording context; the guest contrasts himself (Tsinghua physics to AI) with his namesake friend (Tsinghua's Yao Class to Tencent), noting the competitive focus has shifted from catching up to defining problems.",
+          "timestamp": 0,
+          "timestampLabel": "0:00"
+        },
+        {
+          "text": "Benchmark saturation and the fate of product wrappers: OpenClaw, Manus, and Cursor",
+          "detail": "00:06:33–00:24:56 · Dissects the noise phenomenon in the 80% range of public leaderboards, reviews how OpenClaw was no technical singularity but a natural overflow of capability, and summarizes the only two paths for wrapper apps to escape being swallowed by model giants.",
+          "timestamp": 393,
+          "timestampLabel": "6:33"
+        },
+        {
+          "text": "Model progress speed, Scaling Law troubleshooting, and algorithmic phase transitions",
+          "detail": "00:24:56–00:36:11 · Proposes the 'infinite context use' vision, rebuts the Scaling Law wall thesis by attributing it to undiscovered bugs, and distinguishes language — now an engineering problem — from multimodal generation, still a scientific one.",
+          "timestamp": 1496,
+          "timestampLabel": "24:56"
+        },
+        {
+          "text": "The truth of coding's explosion and programmers' one-in-a-thousand endgame",
+          "detail": "00:36:11–00:51:19 · Explains why coding exploded first thanks to GitHub and clear feedback, shares his firsthand experience of 90–100% AI-generated code making people busier, and predicts PMs will be hard to replace while coding becomes highly stratified.",
+          "timestamp": 2171,
+          "timestampLabel": "36:11"
+        },
+        {
+          "text": "China–US gaps, the distillation spectrum, Doubao's distinctiveness, and the state of robotics",
+          "detail": "00:51:19–01:09:49 · Praises ByteDance's multimodal and Doubao voice detail advantages, breaks distillation into 'hard vs. smart,' and contrasts embodied intelligence's hardware boom with lagging software generalization.",
+          "timestamp": 3091,
+          "timestampLabel": "51:31"
+        },
+        {
+          "text": "Roots: born in Ningxia, the Gezhi gamble, and texting his way into Tsinghua",
+          "detail": "01:09:49–01:20:59 · Recalls his schooling journey to Shanghai, deliberately passing up the Big Four's regular track for Gezhi's competition class, and the boldness of texting Tsinghua's admissions office in senior year to secure a special-admissions exam slot.",
+          "timestamp": 4189,
+          "timestampLabel": "1:09:49"
+        },
+        {
+          "text": "Tsinghua physics and non-Hermitian systems: how numerics overturned theoretical authority",
+          "detail": "01:20:59–01:36:53 · Tells the story of studying non-Hermitian systems with Zhong Wang at the Institute for Advanced Study, breaking the Bloch-wave assumption via numerical anomalies, and explains renormalization groups, quantum entanglement, and the butterfly effect in plain language.",
+          "timestamp": 4859,
+          "timestampLabel": "1:20:59"
+        },
+        {
+          "text": "Five years of Stanford PhD lessons, and an 18th-century-thermodynamics view of AI",
+          "detail": "01:36:53–01:53:47 · Admits hating 'serving the old guard' because high-energy physics couldn't be experimentally validated; after a two-week Berkeley postdoc he turned to AI, using thermodynamics' empirical laws to rebut both 'AI black-box unknowability' and subjective claims of emergent intelligence.",
+          "timestamp": 5813,
+          "timestampLabel": "1:36:53"
+        },
+        {
+          "text": "One year at Anthropic: Claude 3.7's large-scale RL and the real reason he left",
+          "detail": "01:53:47–02:28:42 · Reconstructs the journey from hand-building nanoGPT for his interview, through the small workshop's top-down bet on coding, to shipping Claude 3.7/4.5 — and frankly analyzes the cultural murk, Dario's statements, and his reasons for leaving.",
+          "timestamp": 6827,
+          "timestampLabel": "1:53:47"
+        },
+        {
+          "text": "Post-heroism, AI-safety checks, and Anthropic's commercial comeback",
+          "detail": "02:28:42–02:42:06 · Argues language models have left the era of individual heroism and that AI safety will ultimately require 'mutual checks,' while reviewing how he underestimated the breakout power of Claude Code and Cowork when leaving.",
+          "timestamp": 8922,
+          "timestampLabel": "2:28:42"
+        },
+        {
+          "text": "DeepMind's new focus: ML Coding, long context, and Gemini's comeback",
+          "detail": "02:42:06–03:02:00 · Details his work at Gemini on closing the scientific research loop and the 'finite training, infinite use' long-context route, and reviews how Nano Banana and Gemini 3 together reversed the battle, plus Google's technical DNA.",
+          "timestamp": 9726,
+          "timestampLabel": "2:42:06"
+        },
+        {
+          "text": "Pre-training as RL, world-model fog, and systems-engineering discipline",
+          "detail": "03:02:00–03:22:32 · Explains the essential unity of pre-training, SFT, and RL across data distributions, critiques recent model-release fatigue and the muddled 'world model' definition, and distills team reliability and leadership traits that prevent metric hacking.",
+          "timestamp": 10920,
+          "timestampLabel": "3:02:00"
+        },
+        {
+          "text": "TPU architecture trade-offs, Neolab bubbles, and diverging China–US product philosophies",
+          "detail": "03:22:32–03:29:50 · Contrasts TPU's 3D Torus with GPU's NVLink interconnect philosophies, bluntly predicts most Neolabs will die, and explains from profit structures why America excels at 2B productivity software while China excels at consumer ecosystems.",
+          "timestamp": 12152,
+          "timestampLabel": "3:22:32"
+        },
+        {
+          "text": "Surfing theory, the 24-hour interview method, and a rapid-fire Q&A facing the 'old guard'",
+          "detail": "03:29:50–03:50:26 · Argues the AI industry values reliability over cleverness, reveals the 24-hour AI-collaboration interview challenge, declares pure LLMs a red ocean whose last train has left, and closes with The Traveler, From the New World, and key papers.",
+          "timestamp": 12590,
+          "timestampLabel": "3:29:50"
+        }
+      ]
+    }
+  ]
+}

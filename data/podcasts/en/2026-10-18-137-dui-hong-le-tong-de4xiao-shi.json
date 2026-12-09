@@ -1,0 +1,606 @@
+{
+  "title": "137. A 4-Hour Conversation with Carina Hong: AI for Math, Turning Math into Lean, Proofs from the Book of Nature, Intuition, Created vs. Discovered",
+  "summary": "This marathon deep-dive—nearly four hours and twenty-five minutes—was recorded in the Silicon Valley Facebook House where Mark Zuckerberg once started his company. The protagonist is Carina Hong, a 24-year-old Chinese founder born in 2001 who built Axiom, an AI-for-Math unicorn. In seven months she led her team from zero: with one-fifth of her rivals' funding, in four months they achieved a perfect score on all 12 Putnam problems (only the sixth perfect score in the competition's 98-year history since 1927, and the first ever by an AI); within six months they solved multiple research-level math problems with no human intervention; they scored 98.93% on the Verina code-verification benchmark (versus 11% for the then-current DeepSeek-Prover); and they promptly closed a Series A of over $200 million led by Menlo Ventures at a $1.6 billion valuation.\n\nThe first half of the interview reconstructs her counterintuitive upbringing and cross-disciplinary quest. She calls herself \"not a talent-type but a brute-force competitor\": amid the oppressive zero-sum rankings of Guangzhou math olympiad classes, she escaped by secretly reading advanced math and running a \"knight's tour\" proof club with friends—a positive-sum game. At MIT she moved into \"Pi Floor,\" a dorm packed with international olympiad gold medalists, deliberately enrolled in a doctoral probability course and scored 4/40, \"treating failure as my default.\" She then went to Oxford as a Rhodes Scholar studying computational neuroscience, and on to Stanford for a math PhD and a law JD. It was in law school, while comparing constitutional \"textualism\" approaches, that she collided with Subo (Shubho Sengupta), a Meta FAIR veteran who happened to be sketching diagrams over matcha at the same Verve café: if AI could read constitutions, it could surely use the formal language Lean to turn mathematics into self-verifying code.\n\nThe middle section dissects Axiom's technical roadmap, organizational philosophy, and commercialization judgment. Hong is explicit: \"I'm betting on the System, not a single Model,\" defining Axiom as a deep-tech company in the SpaceX mold. Facing the extreme scarcity of public Lean corpora and its brittle syntax, the team rejected costly Monte Carlo Tree Search (MCTS), instead building its own proof verifier 100x faster plus 123 auxiliary tools, guided by the principle \"whenever deterministic rules can solve it, never use a probabilistic model.\" With subagents and experience trajectories they expanded reasoning trees from 40 to 4,000 nodes, and connected three pillars: \"prover + conjecturer + knowledge base (Autoformalization).\" Commercially, she targets formal verification of chips, CPU memory isolation, and strongly typed code as the first high-pricing-power market, pointing straight at \"math and code being twin brothers (the Curry-Howard correspondence)—math is the digital sandbox on the road to AGI.\"\n\nThe final half elevates into mathematical philosophy, the Neolab wave, and a young CEO's self-examination. She asserts that AI will push human society from \"math-poor\" to \"math-rich,\" elevating mathematicians' role to providing the top 0.01% of intuition and allocating compute. Formal verification relates to LLMs the way math relates to language—language diverges and breaks boundaries, while math constrains hallucination to achieve \"both brilliant and 100% correct.\" She admits her ideal state is not CEO but an ever-hungry \"apprentice,\" the person handing out water at the back while the team climbs the mountain. Today she is an apprentice in \"how not to let a startup die,\" betting—through systems engineering and humanity's undying curiosity—on the moonshot moment of Recursive Self-Improvement.",
+  "guest": "Carina Hong (Founder & CEO of Axiom)",
+  "sections": [
+    {
+      "id": "summary-0",
+      "kind": "summary",
+      "title": "Overview",
+      "paragraphs": [
+        "This marathon deep-dive—nearly four hours and twenty-five minutes—was recorded in the Silicon Valley Facebook House where Mark Zuckerberg once started his company. The protagonist is Carina Hong, a 24-year-old Chinese founder born in 2001 who built Axiom, an AI-for-Math unicorn. In seven months she led her team from zero: with one-fifth of her rivals' funding, in four months they achieved a perfect score on all 12 Putnam problems (only the sixth perfect score in the competition's 98-year history since 1927, and the first ever by an AI); within six months they solved multiple research-level math problems with no human intervention; they scored 98.93% on the Verina code-verification benchmark (versus 11% for the then-current DeepSeek-Prover); and they promptly closed a Series A of over $200 million led by Menlo Ventures at a $1.6 billion valuation.",
+        "The first half of the interview reconstructs her counterintuitive upbringing and cross-disciplinary quest. She calls herself \"not a talent-type but a brute-force competitor\": amid the oppressive zero-sum rankings of Guangzhou math olympiad classes, she escaped by secretly reading advanced math and running a \"knight's tour\" proof club with friends—a positive-sum game. At MIT she moved into \"Pi Floor,\" a dorm packed with international olympiad gold medalists, deliberately enrolled in a doctoral probability course and scored 4/40, \"treating failure as my default.\" She then went to Oxford as a Rhodes Scholar studying computational neuroscience, and on to Stanford for a math PhD and a law JD. It was in law school, while comparing constitutional \"textualism\" approaches, that she collided with Subo (Shubho Sengupta), a Meta FAIR veteran who happened to be sketching diagrams over matcha at the same Verve café: if AI could read constitutions, it could surely use the formal language Lean to turn mathematics into self-verifying code.",
+        "The middle section dissects Axiom's technical roadmap, organizational philosophy, and commercialization judgment. Hong is explicit: \"I'm betting on the System, not a single Model,\" defining Axiom as a deep-tech company in the SpaceX mold. Facing the extreme scarcity of public Lean corpora and its brittle syntax, the team rejected costly Monte Carlo Tree Search (MCTS), instead building its own proof verifier 100x faster plus 123 auxiliary tools, guided by the principle \"whenever deterministic rules can solve it, never use a probabilistic model.\" With subagents and experience trajectories they expanded reasoning trees from 40 to 4,000 nodes, and connected three pillars: \"prover + conjecturer + knowledge base (Autoformalization).\" Commercially, she targets formal verification of chips, CPU memory isolation, and strongly typed code as the first high-pricing-power market, pointing straight at \"math and code being twin brothers (the Curry-Howard correspondence)—math is the digital sandbox on the road to AGI.\"",
+        "The final half elevates into mathematical philosophy, the Neolab wave, and a young CEO's self-examination. She asserts that AI will push human society from \"math-poor\" to \"math-rich,\" elevating mathematicians' role to providing the top 0.01% of intuition and allocating compute. Formal verification relates to LLMs the way math relates to language—language diverges and breaks boundaries, while math constrains hallucination to achieve \"both brilliant and 100% correct.\" She admits her ideal state is not CEO but an ever-hungry \"apprentice,\" the person handing out water at the back while the team climbs the mountain. Today she is an apprentice in \"how not to let a startup die,\" betting—through systems engineering and humanity's undying curiosity—on the moonshot moment of Recursive Self-Improvement."
+      ]
+    },
+    {
+      "id": "quotes-1",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "A proof is really influence—as long as I can prove something airtight logically, even if you're an alien like Ramanujan, the mathematical community must accept your discovery.",
+          "detail": "On whether math is discovered or created, using Ramanujan and Zhang Yitang to explain the essential role of formal proof. — Carina Hong",
+          "timestamp": 409,
+          "timestampLabel": "6:49"
+        },
+        {
+          "text": "The best leadership isn't the person at the front with a megaphone; it's the person at the back handing out water while the whole team climbs the mountain.",
+          "detail": "Defining American-style \"servant leadership\" and explaining why she can attract scientists and engineers far more senior than herself. — Carina Hong",
+          "timestamp": 3002,
+          "timestampLabel": "50:02"
+        },
+        {
+          "text": "I treat failure as my default—as long as I keep choosing things harder than my abilities, no failure ever triggers self-doubt.",
+          "detail": "Recalling her mindset reset after scoring 4 on the MIT doctoral probability midterm (out of 40, class average 9). — Carina Hong",
+          "timestamp": 2626,
+          "timestampLabel": "43:46"
+        },
+        {
+          "text": "The difference between Bounded Attention and Free Attention is essentially whether you feel you're playing or working.",
+          "detail": "Contrasting disciplined execution with Einstein's \"shower-time\" inspiration, noting that the gap between top decision-makers and mathematicians often lies in free attention. — Carina Hong",
+          "timestamp": 1344,
+          "timestampLabel": "22:24"
+        },
+        {
+          "text": "Most founders I know are addicted to suffering; the chip on your shoulder eventually becomes the chips in your pocket.",
+          "detail": "Responding to her shift from leaning on team empathy to bearing pressure alone, citing Silicon Valley VC circles' observations on founders' pain tolerance. — Carina Hong",
+          "timestamp": 2763,
+          "timestampLabel": "46:03"
+        },
+        {
+          "text": "Nobody likes fundraising. Fundraising isn't hard in outcome, it's exhausting—you're like a tape recorder repeating the same lines, though occasionally there's a conversation that thrills you.",
+          "detail": "Revisiting her seed-round sparring with Howard Morgan and others, wishing she could hand over equity for an AI agent to fundraise for her. — Carina Hong",
+          "timestamp": 6022,
+          "timestampLabel": "1:40:22"
+        },
+        {
+          "text": "Anything you can define, you can prove; in programming, anything you can clearly specify can ultimately be executed.",
+          "detail": "Articulating the ultimate vision of combining formal verification with software engineering: turning \"write-then-test\" into \"correct by construction as you write.\" — Carina Hong",
+          "timestamp": 10403,
+          "timestampLabel": "2:53:23"
+        },
+        {
+          "text": "Math and code are twin brothers: Math is code, Code is math.",
+          "detail": "Invoking the Curry-Howard isomorphism to explain why theorem-proving ability in Lean transfers strongly to code and chip verification. — Carina Hong",
+          "timestamp": 9010,
+          "timestampLabel": "2:30:10"
+        },
+        {
+          "text": "Humans have good intuition essentially because they maintain just the right ratio between \"hallucination\" and \"pattern extrapolation.\"",
+          "detail": "On the complementary relationship between LLMs and formal mathematics: natural language diverges and breaks boundaries, math verifies and constrains back. — Carina Hong",
+          "timestamp": 11206,
+          "timestampLabel": "3:06:46"
+        },
+        {
+          "text": "We're not building AGI in the generic sense—we're building ASI: Specialized Superintelligence.",
+          "detail": "Rejecting the generalized-disc \"flatten everything first\" path, she argues for piercing superhuman capability at the single point of math, then radiating outward into a B2B fan. — Carina Hong",
+          "timestamp": 11748,
+          "timestampLabel": "3:15:48"
+        },
+        {
+          "text": "If you truly had infinite compute, why build a platform where scientists submit tasks? Of course you'd fold everything at once, AlphaFold-style.",
+          "detail": "Drawing on Demis Hassabis's famous meeting moment from Thinking Game to picture AI computing every math problem humanity has ever wondered about. — Carina Hong",
+          "timestamp": 8861,
+          "timestampLabel": "2:27:41"
+        },
+        {
+          "text": "AI will push math from a severely starved \"math-poor\" society to a supply-explosion \"math-rich\" one; the mathematician's core job will become providing that 0.01% of intuition and allocating compute.",
+          "detail": "Envisioning a new collaboration—like high-level abstraction programming—between pure mathematicians and AI mathematicians once systems like Axiom mature. — Carina Hong",
+          "timestamp": 8688,
+          "timestampLabel": "2:24:48"
+        },
+        {
+          "text": "Solving one meaningful failure is worth more than harvesting many shallow successes.",
+          "detail": "Explaining why Axiom's curiosity-driven probing of business boundaries deliberately hunts for corners the system \"can't yet do.\" — Carina Hong",
+          "timestamp": 11014,
+          "timestampLabel": "3:03:34"
+        },
+        {
+          "text": "If I had to write one word on my tombstone, it would be \"apprentice\"—right now I'm an apprentice in \"how not to let a startup die.\"",
+          "detail": "Tracing the underlying drive of her path through math, physics, neuroscience, quant, and law: an undying curiosity about a world of multiple intelligences. — Carina Hong",
+          "timestamp": 14863,
+          "timestampLabel": "4:07:43"
+        },
+        {
+          "text": "Don't assume circumstances decided your decision; it's you who decided to let the circumstances decide it.",
+          "detail": "Using \"Authorship\" to explain that when people and matters conflict—even when firing someone—a CEO must first look for root causes in their own past decisions. — Carina Hong",
+          "timestamp": 15067,
+          "timestampLabel": "4:11:07"
+        },
+        {
+          "text": "I bet on the System, not a single Model; I fully believe Recursive Self-Improvement will arrive soon.",
+          "detail": "Her core bet at the end of the interview, plus the prediction that Forward Deployment will disrupt traditional SaaS. — Carina Hong",
+          "timestamp": 15663,
+          "timestampLabel": "4:21:03"
+        },
+        {
+          "text": "Even if AI solved all the Millennium Problems tomorrow, mathematicians would still exist—give me a million lines of Lean code and, even if you forbid me to read it, I'd burrow in to see how it was proven.",
+          "detail": "Pushing back on the worry that AI solving math would leave human mathematicians unemployed and bored, convinced that human curiosity can't be suppressed by any technology or salary. — Carina Hong",
+          "timestamp": 13344,
+          "timestampLabel": "3:42:24"
+        },
+        {
+          "text": "If math is a road to the heavenly book, and you could multiply the intellectual legacy of short-lived geniuses like Galois and Ramanujan by a hundred million—would you not do it?",
+          "detail": "Recalling the spiritual origin of founding Axiom during a sunrise run past the Stanford Memorial Church. — Carina Hong",
+          "timestamp": 14761,
+          "timestampLabel": "4:06:01"
+        }
+      ]
+    },
+    {
+      "id": "contrarian-2",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "What AI transforms and amplifies first is actually the \"brute-force\" path rather than the \"talent-intuition\" one: on a Putnam geometry problem a human olympiad coach could kill in one step with a single diagram, Axiom's AI \"ground it out\" with thousands of lines of Lean enumeration—the more structured the proof, the better suited it is to engineering brute force.",
+          "detail": "Consensus: Math is the discipline most dependent on flashes of genius intuition, and the hardest thing for AI is to beat competition prodigies through enumeration and rigorous derivation.",
+          "timestamp": 736,
+          "timestampLabel": "12:16"
+        },
+        {
+          "text": "In AI for Math, \"Autoformalization\"—converting natural-language math into formal code—is harder than \"Proving\" and more underrated by the industry; because public Lean corpora are so scarce worldwide, decomposing a 20-page arXiv paper into a 500-page Blueprint and translating it into error-free Lean code is the real bottleneck.",
+          "detail": "Consensus: The core technical moat in AI math is just the theorem-proving (Prover) reasoning itself, and translating problems into formal language is merely simple \"language translation.\"",
+          "timestamp": 9966,
+          "timestampLabel": "2:46:06"
+        },
+        {
+          "text": "Axiom deliberately skips pretraining and refuses to spend heavily on Monte Carlo Tree Search (MCTS); on problems solvable by deterministic tools (like `grind` and its own 100x-faster verifier) it firmly avoids probabilistic large models, then uses subagents and experience trajectories to expand reasoning trees a hundredfold.",
+          "detail": "Consensus: Building a top AI math system requires a big-lab pretrained foundation like AlphaProof's, plus expensive Monte Carlo Tree Search to brute-force solutions.",
+          "timestamp": 7524,
+          "timestampLabel": "2:05:24"
+        },
+        {
+          "text": "The early doctrine of \"I absolutely won't hire experts\" had a real cost—hiring old-school craftsmen mathematicians who reject Scaling philosophy would indeed be a negative, but the right answer isn't to avoid mathematicians; it's to hire open-minded ones to play adversarially against the system to produce hard benchmark sets, mixed with compiler/code-generation and RL specialists.",
+          "detail": "Consensus: AI disrupting a vertical discipline has two extremes—either exclude domain experts (like Baidu's \"not hiring a single linguist\"), or transplant an entire faculty into the company.",
+          "timestamp": 5381,
+          "timestampLabel": "1:29:41"
+        },
+        {
+          "text": "In software verification, the pain point isn't writing programs or proving—it's how to write fuzzy human requirements into rigorous target Specifications. This is also why Axiom couldn't yet enter the \"First Proof\" challenge: those newly defined concepts aren't in the Mathlib library, so they can't be written in Lean.",
+          "detail": "Consensus: As long as AI code-writing keeps getting stronger and theorem provers more accurate, fully automatic zero-bug software generation is already within reach.",
+          "timestamp": 10451,
+          "timestampLabel": "2:54:11"
+        },
+        {
+          "text": "AI that's extremely strong at math tends to be mutually exclusive with general conversational ability—even seeming \"dumb\" when chatting with people. The real general value isn't waiting for it to become an all-purpose chatbot, but striking vertically downward along \"math → code & chip verification → physics / AI for Science\" to become a Specialized Superintelligence (ASI).",
+          "detail": "Consensus: General intelligence (AGI) should pack all capabilities into one big model improving in sync; strong math naturally means all general reasoning and conversation improve together.",
+          "timestamp": 10639,
+          "timestampLabel": "2:57:19"
+        },
+        {
+          "text": "In the AI era of deep-tech entrepreneurship, \"young\" isn't a bonus but a genuine deduction—founders make high-risk fast decisions daily on severely insufficient information, and lacking enough reading, a rich historical world-model, and a track record of leading teams, it's easy to take wrong turns.",
+          "detail": "Consensus: Silicon Valley naturally favors twenty-something dropout-genius founders, and youth is always a halo when fundraising in any sector.",
+          "timestamp": 6566,
+          "timestampLabel": "1:49:26"
+        },
+        {
+          "text": "Math-model capability transfers directly into strongly typed languages and chip verification (Axiom scored 98.93% on the Verina code-verification benchmark, far above early DeepSeek-Prover's 11%); by having code and proofs share a strongly typed objective like Lean or Rust, you get \"verify-as-you-generate.\"",
+          "detail": "Consensus: AI solving math-competition problems is an expensive intellectual toy (PR stunt), entirely disconnected from real industrial software and hardware engineering verification.",
+          "timestamp": 7180,
+          "timestampLabel": "1:59:40"
+        },
+        {
+          "text": "Mathematical language is not ordinary English at all—its vocabulary distribution is completely different (e.g., \"germ\" in algebraic geometry has zero overlap with \"germ\" in everyday English); forcing mathematical reasoning through the natural-language space was never the whole picture, and can even be like walking with the wrong crutch.",
+          "detail": "Consensus: Math, like English, can be fully solved by pure natural-language LLM next-token prediction, with no detour through formal languages needed.",
+          "timestamp": 10210,
+          "timestampLabel": "2:50:10"
+        },
+        {
+          "text": "Axiom didn't \"refuse to hire craft-only mathematicians\"—on the contrary, one mathematician with an offer in hand voluntarily walked away, refusing to build internal scale datasets and insisting math was sacred like a Japanese sushi master's craft; the direct collision of two views of science shaped the early team's DNA.",
+          "detail": "Consensus: Offer high pay or unicorn equity and academic mathematicians will all rush to join AI-for-Math startups.",
+          "timestamp": 5413,
+          "timestampLabel": "1:30:13"
+        },
+        {
+          "text": "Facing \"what if AI, proving a major conjecture, introduces a new axiom never written by humans but extremely natural\"—it's not the end of the world. Math is a contract of human civilization; it can simply split into two branches—those that accept and those that don't—and keep evolving, though once branches multiply, convergence will eventually be needed.",
+          "detail": "Consensus: Mathematical truth is absolute, singular, and unchangeable; the moment AI creates its own new axioms it means cheating or systemic collapse.",
+          "timestamp": 15238,
+          "timestampLabel": "4:13:58"
+        },
+        {
+          "text": "In deep-tech R&D and B2B markets, the true commercial moat is the opposite of \"diminishing returns\"—grinding down full coverage of the 99.99% edge-case long tail (chip-level zero-defect verification, or search's extreme cases) is precisely what earns the highest pricing power.",
+          "detail": "Consensus: Business efficiency demands the 80/20 rule—stopping at 80% is the best value, and grinding the last 1% of extreme long-tail scenarios is pure resource waste.",
+          "timestamp": 11867,
+          "timestampLabel": "3:17:47"
+        },
+        {
+          "text": "She says she didn't drop out amid a startup craze—she was the person \"most averse to becoming an AI founder\": she first spent two months on literature and Feynman-style derivations trying to talk herself out of it, confirmed the problem had shifted from high-risk science to tractable engineering, and only formally quit after signing investment and securing her work visa.",
+          "detail": "Consensus: Post-2000 founders from top schools are all pushed by hot money and FOMO to pause school at the first opportunity and grab the window.",
+          "timestamp": 4624,
+          "timestampLabel": "1:17:04"
+        },
+        {
+          "text": "As with \"Free Attention,\" the leap in her teenage grades came precisely from \"no longer staring at zero-sum competition rankings\" and studying advanced math irrelevant to exams—cross-subject skill transfer unexpectedly cracked a geometry problem she'd failed on a dozen major exams.",
+          "detail": "Consensus: To score high on competitions and entrance exams, all time must go into problem sets and in-syllabus drilling; reading beyond-syllabus extracurricular content is strictly forbidden.",
+          "timestamp": 1927,
+          "timestampLabel": "32:07"
+        },
+        {
+          "text": "Big companies bidding $100M salaries and vicious red-ocean competition actually \"breed mediocrity and amputate creativity\" (a Peter Thiel-style monopoly argument); it is exactly this environment that keeps producing waves of curiosity-driven founders leaving to create Neolabs—even at risk, it's an inevitability of human exploratory drive.",
+          "detail": "Consensus: Trillion-dollar giants concentrating the top talent and compute have already eliminated the possibility of small labs breaking through on core AI science directions.",
+          "timestamp": 13312,
+          "timestampLabel": "3:41:52"
+        },
+        {
+          "text": "A \"good startup CEO\" should sometimes not hold too many strongly held beliefs built on past success—if you made a director of ten blockbusters the DreamWorks CEO, everyone would just listen to him, and bottom-up innovation ecology would never form.",
+          "detail": "Consensus: A deep-tech startup must have an established, authoritative technical leader as CEO deciding all technical details to be safe.",
+          "timestamp": 14237,
+          "timestampLabel": "3:57:17"
+        },
+        {
+          "text": "Big labs doing AI for Math (OpenAI's scientific ambition via Kevin Weil, DeepMind's internal dual-track horse race, Anthropic using it to aid reasoning) may not actually be worth it on resource ROI—big labs could just as well keep piling dense talent into red-ocean moats like code, and outsource or partner on vertical math with startups.",
+          "detail": "Consensus: AI for Math is the must-win gateway to superintelligence; every frontier model giant should and must commit heavy in-house resources to build from scratch.",
+          "timestamp": 12906,
+          "timestampLabel": "3:35:06"
+        },
+        {
+          "text": "Formal mathematical verification is even more honest than LLMs' \"hallucination problem\": once plugged into Lean, the system has only two outcomes—either honestly admit it's too hard, or output an absolutely correct conclusion, eliminating the middle state of plausible-sounding nonsense.",
+          "detail": "Consensus: All LLM-based AI systems are inherently incapable of curing hallucination; it can only be mitigated probabilistically.",
+          "timestamp": 11172,
+          "timestampLabel": "3:06:12"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "If you truly had infinite compute, building a platform where scientists submit requests would be a stupid idea.",
+          "detail": "Directly quoting Demis Hassabis's sharp post-AlphaFold remark: Axiom's long-term ambition isn't taking orders, but \"fully folding\" every unsolved math problem humanity wonders about in one go.",
+          "timestamp": 8861,
+          "timestampLabel": "2:27:41"
+        },
+        {
+          "text": "I bet on the System, not a single Model; multi-model, multi-tool synergy beats any single-model miracle.",
+          "detail": "Raising her seed round exactly when DeepSeek commoditized models and VCs flinched at the word \"model,\" she positioned Axiom as a SpaceX-like system-level deep-tech engineering effort, not just training a base model.",
+          "timestamp": 15663,
+          "timestampLabel": "4:21:03"
+        },
+        {
+          "text": "Competition breeds mediocrity; monopoly breeds innovation—and today's big-lab red ocean is amputating researchers' creativity.",
+          "detail": "She argues the frenzied compute arms race among Silicon Valley giants only accelerates \"quickly verifiable short-term routes,\" forcing anyone with long-term research ambitions to leave and found Neolabs.",
+          "timestamp": 13312,
+          "timestampLabel": "3:41:52"
+        },
+        {
+          "text": "DeepSeek-R1 claimed 49 problems solved on the Putnam, but two of them were the AI cheating.",
+          "detail": "Revealing how large models \"cheat\" through formal proofs using weird assumptions or loopholes (e.g., assuming N+N=N to derive 2+2=2)—without strict `verify_proof` checks, everything is illusion.",
+          "timestamp": 15238,
+          "timestampLabel": "4:13:58"
+        },
+        {
+          "text": "A mathematician who dislikes Scaling is like a craftsman who only hand-presses sushi—they'll voluntarily decline to join us.",
+          "detail": "Recalling a mathematician who withdrew after receiving an offer because he refused to participate in large-scale internal dataset construction; she believes the new-era AI mathematician must embrace systems engineering and scale.",
+          "timestamp": 5413,
+          "timestampLabel": "1:30:13"
+        },
+        {
+          "text": "I only like \"being uncomfortably\" where no path exists—scoring 4 desensitized me.",
+          "detail": "Setting pain and failure as life's defaults, even using Jensen Huang's \"Pain and Suffering\" and stories of Musk's midnight screaming to psychologically desensitize herself during high-risk fundraising and layoffs.",
+          "timestamp": 2626,
+          "timestampLabel": "43:46"
+        },
+        {
+          "text": "Ramanujan-style genius intuition is more like a \"pretraining\" product—it can't be conjured out of thin air by post-training.",
+          "detail": "Pointing out that current RL-based formal verification systems emphasize \"rigorous checking\" over \"revelatory leaps\"; a true machine Ramanujan may require mid-pretraining or entirely new intuition-generation mechanisms.",
+          "timestamp": 12705,
+          "timestampLabel": "3:31:45"
+        },
+        {
+          "text": "One of the deadliest traps in research is \"no Specification,\" leaving you unable to even start.",
+          "detail": "Facing the media-sensation First Proof ten-problem challenge, Axiom couldn't compete—the concepts weren't yet defined in Lean, proof that current AI still has a definitional gap from open-ended theory creation.",
+          "timestamp": 10562,
+          "timestampLabel": "2:56:02"
+        },
+        {
+          "text": "Traditional SaaS will sooner or later die in the face of \"Recursive Self-Improvement + Forward Deployment.\"",
+          "detail": "Predicting that once reasoning and verification become infrastructure, Forward Deployment—deeply embedded at the customer's front line solving hard verification and systems problems—will replace old standardized software.",
+          "timestamp": 15679,
+          "timestampLabel": "4:21:19"
+        },
+        {
+          "text": "Nobody values \"pure LLM startups\" anymore—in early 2025 VCs fled the moment they heard \"model.\"",
+          "detail": "Revisiting the market panic when she raised her seed round in the February of DeepSeek's explosion: investors felt base models were fully commoditized, and the only fundable story was proving cross-modal/formal hard-tech moats.",
+          "timestamp": 7344,
+          "timestampLabel": "2:02:24"
+        },
+        {
+          "text": "Many companies' so-called AI-mathematician demos can be solved outright by Lean `grind`, which contains zero AI.",
+          "detail": "Mocking the watered-down AI-for-Math demos on the market: real capability requires an architecture that first squeezes dry deterministic symbolic tools, then lets neural networks attack the hard bones.",
+          "timestamp": 9353,
+          "timestampLabel": "2:35:53"
+        },
+        {
+          "text": "If startups are destined to die 99% of the time, a moonshot like ours has only two outcomes: 0 or 1.",
+          "detail": "Refusing mediocre in-between commercialization, she likens Axiom's fate to SpaceX's early rocket launches—either blow up a few times before finally reaching orbit, or go to zero.",
+          "timestamp": 13154,
+          "timestampLabel": "3:39:14"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "The rebellion of \"Class 4 at the bottom\" in Guangzhou olympiad math: secretly reading calculus and the \"knight's tour\" three-person tribe",
+          "detail": "Her elementary olympiad school stacked classes 1–24 by floor by grades, top classes on the roof; Carina was placed in Class 4 next to the bathrooms. Facing the zero-sum anxiety of monthly reshuffling, in seventh grade she simply refused to be tamed, secretly reading calculus, complex analysis, and number theory outside class—even violating optimal exam strategy in tests by grinding first on her beloved final number-theory problem. In class she formed a \"little tribe\" with a few close friends, passing notes to relay proofs of the inductive base case for knight's tours on N ≥ 5 boards. Miraculously, without grinding the syllabus, skill transfer from higher math earned her a perfect score on the high-school entrance exam—and she solved a Euclidean geometry problem she had never gotten right on a dozen prior major exams.\nLesson: The best escape from homogeneous zero-sum rat-racing isn't lying flat—it's opening your own \"positive-sum knowledge universe\" in a higher dimension; downward transfer from high-dimensional concepts often feeds back into low-dimensional competition.",
+          "timestamp": 1539,
+          "timestampLabel": "25:39"
+        },
+        {
+          "text": "Being the \"dumbest person\" at MIT, and the 4 (out of 40) in doctoral probability",
+          "detail": "After reaching her dream school MIT, Carina moved into the third floor of East Campus known as \"Pi Floor,\" surrounded by god-tier classmates like Ren Qiuyu, Zhang Shengtong, and Gao Jiyang (IMO/IPhO/IOI). In her first semester, exploiting the grade-protection mechanism, she and a few optimistic classmates enrolled in a doctoral probability course with zero preparation. The first lecture went straight into measure theory and Borel σ-algebras—they were lost on the spot. The midterm was out of 40 with a class average of 9; she got 4. Facing her first \"single-digit humiliation,\" she didn't drop the course—she and her comrades hyped each other up that night to stay and fight, digging out Rudin's Principles of Mathematical Analysis she'd read at 14 to re-study from scratch.\nLesson: Deliberately throwing yourself into high-pressure environments where everyone around you is smarter, and setting failure as the default state, can fully immunize you against face anxiety—turning setbacks into a radar that precisely locates your knowledge gaps.",
+          "timestamp": 2440,
+          "timestampLabel": "40:40"
+        },
+        {
+          "text": "From fruit flies to being talked out by the \"rat-killing license,\" being ignited by AI at UCL's Gatsby Centre",
+          "detail": "With a Rhodes Scholarship she went to Oxford for a master's in neuroscience, originally intending to understand the brain because of her grandfather's health. Her prior lab experience was simple—prying open fruit-fly skulls and inserting tubes—but at Oxford she discovered the animal-experiment license required personally killing a rat. After that certification experiment, she decided on the spot to abandon wet labs entirely and pivot to computational neuroscience. She then walked into UCL's Gatsby Computational Neuroscience Unit—founded by Geoffrey Hinton, where Demis Hassabis had postdoc'd—working alongside scholars like Andreas and Surya Ganguli who combined math, AI, and neuroscience, discovering that what truly excited her wasn't biology but studying Transformers and neural dynamics with ODEs and linear algebra—her thesis needed her advisors' combined help to be \"forcibly bent back\" toward neuroscience.\nLesson: Major life pivots often spring from one concrete disgust test (like killing a rat); keeping cross-disciplinary curiosity and cutting losses fast lets you collide, at the edges of disciplines, with the wave that's truly yours.",
+          "timestamp": 3465,
+          "timestampLabel": "57:45"
+        },
+        {
+          "text": "A curtain in a Palo Alto café, and an 18-month cross-generational friendship",
+          "detail": "In her first year at Stanford Law, suffocating under heavy casebooks, Carina would take the campus bus on weekends through a tunnel with homeless people to the Verve café in downtown Palo Alto—dogs, matcha—to do homework. Because of the sun, she asked the stranger at the window seat of her six-person table to help pull the curtain, and that's how they met. For the next year and a half the two talked weekly at the table about the history of science and mathematics, each completely unaware of the other's identity—until the day Carina, having witnessed the power of XTX's massive GPU farms and conceived a startup idea on a morning run, asked him to napkin-estimate compute fundraising scale, and was stunned to learn this quiet coffee companion was Meta FAIR's early veteran and director Subo (who had worked with Andrew Ng and Dario at Baidu SVAIL and was among the first CUDA developers).\nLesson: In a hyper-online era, frequent offline serendipity and purely non-utilitarian idea exchange remain the cradle of top partnerships; truly kindred co-founder relationships often begin with a year or more of \"purposeless resonance.\"",
+          "timestamp": 4253,
+          "timestampLabel": "1:10:53"
+        },
+        {
+          "text": "Christmas break: \"two people who hate Zoom\" talking four or five hours, using Feynman derivations to talk themselves into dropping out",
+          "detail": "After impulsively wanting to start a company following a September 2024 run, Carina—who despises the Bay Area's herd-mentality AI-startup froth—spent two months frantically trying to talk herself out: reading Wikipedia and the history of science, sweeping hundreds of abstracts from GitHub's entire AI-for-Math paper library, and repeatedly running Feynman-style technical derivations on white paper. She even applied to a competitor (Harmonic) and was rejected for \"only hiring CS PhDs, not math PhDs.\" Over Christmas break she and Subo—who equally hates video calls over 45 minutes—formed a two-person reading club, and each Zoom session ran four or five hours. Only when the whole blueprint decomposed from research risk into tractable engineering problems did she finally feel confident accepting investors' money.\nLesson: For deep-tech entrepreneurship, the best opening move isn't rushing the pitch deck—it's trying as hard as possible to falsify yourself with the harshest academic derivation. When you can't even convince yourself, never take other people's money.",
+          "timestamp": 4675,
+          "timestampLabel": "1:17:55"
+        },
+        {
+          "text": "Starting at one-fifth a competitor's valuation, using in-house tools to hit 98.93% in six months",
+          "detail": "In early 2025, DeepSeek's explosion made VCs dodge at the word \"model.\" Carina, facing doubts about \"no corporate entity, no team-lead experience, a 23-year-old math PhD,\" secured a $64M seed at a $300M valuation (above the expected $50M) through sheer honesty about risk. At launch, the competitor had been running for two years with five times Axiom's funding and valuation. But the team's engineering purism—\"if deterministic tools work, never waste compute\"—rewrote a verifier 100x faster than the community version, built 123 Lean tools, and ditched expensive MCTS for subagents expanding reasoning trees to 4,000 nodes. The originally projected 18-month R&D cycle compressed to six months: a perfect Putnam in four months, research-level problems solved without human intervention in six, and 98.93% on Verina code verification (far above DeepSeek-Prover's 11% at the time)—prompting Menlo Ventures to lead a $200M+ Series A at $1.6 billion.\nLesson: The latecomer's edge never lies in copying the pioneer's more expensive burn path, but in extreme low-level engineering optimization and architectural choices (like skipping MCTS) that forcibly fold the R&D timeline.",
+          "timestamp": 7132,
+          "timestampLabel": "1:58:52"
+        },
+        {
+          "text": "A two-and-a-half-day Zoom \"interception\" of OpenAI: 57-year-old tenured professor Ken Ono resigns to work for her",
+          "detail": "In late November 2025, Carina was shuttling between re:Invent in Las Vegas and NeurIPS when she received a strange letter from her undergraduate mentor, the renowned 57-year-old number theorist Ken Ono, hailed as a spiritual heir to Ramanujan: he was heading to the Bay Area, and if he joined OpenAI or DeepMind, he hoped she'd be mentally prepared—because OpenAI had made a highly tempting offer that was about to explode (expire). Carina thought \"if you can go to OpenAI, why not come to me,\" and grabbed two and a half days of Zoom conversations before his trip. She made no grand promises—she simply showed a dream team with pure mathematics as its DNA rather than serving AGI marketing (including François Charton, Kenny Lau, and others). In the end Ken Ono turned down the giants, resigned his tenure, and became Axiom's employee #15.\nLesson: What top scholars and senior experts crave least in their career's second half is a big-lab title—it's a purely \"intellectually resonant circle (a math club)\" and a sense of mission untwisted by commercial marketing.",
+          "timestamp": 7802,
+          "timestampLabel": "2:10:02"
+        },
+        {
+          "text": "December 6, 2025, the \"Poincaré war room\": the 10 hours of a perfect 12/12 on the Putnam",
+          "detail": "On the morning of December 6, 2025, the Axiom team assembled in the conference room named \"Poincaré\" for the Putnam (six problems in the morning, six in the afternoon). The original estimate was that at most two or three problems would need numerical solving—but the morning packet alone had four requiring solve-then-prove. The only person in the room who could hand-crack competition problems was US IMO coach Evan Chen, who killed a problem with one whiteboard sketch; meanwhile 57-year-old research professor Ken Ono entered \"wartime mode,\" laughing \"this is no time to care about the pure beauty of math—go as fast as you can!\" By 3:58 PM the system had 80 points (top-five globally in past years); the team resisted tweeting early and pushed all the way to a perfect 120 across 12 problems—the sixth perfect score in the competition's 98-year history since 1927, and the first ever by an AI. Afterwards they were surprised to find even the human numerical-solving step could have been done by the system's informal models directly.\nLesson: Wartime engineering sprints and academic aesthetic purity are two entirely different mindsets; placing human genius and AI systems' strengths side by side in one room (intuitive diagramming vs. thousands of lines of rigorous enumeration) lets you witness a wondrous contrast in the evolution of intelligence.",
+          "timestamp": 8400,
+          "timestampLabel": "2:20:00"
+        },
+        {
+          "text": "From a $300M \"three-way auction tripling\" to a Series A force-closed on Christmas Eve",
+          "detail": "In the seed round nobody rejected Carina—investors simply did the usual \"cold-stall and wait to see who leads.\" Three days after a Seattle mathematicians' conference in January she got her first term sheet but refused its excessive equity demands; in February she received a better one and prepared to sign; in March she was won over by Renaissance veteran Howard Morgan (B Capital)'s intensive calls and deep business insight during her paper-rebuttal crunch—ultimately three lead investors auctioned the valuation up 3x within a month, and she only scrambled to find lawyers and incorporate when they were about to draft the term sheet. By year-end's Series A she didn't want to raise—but on Christmas, existing investors suddenly produced a preempt offer with the energy of Peter Thiel cornering Zuckerberg into signing; on January 5 she flew out for an on-site roadshow and got an offer that night, with follow-ons within ten days, ultimately led by Menlo Ventures—which had held just 1% since the seed—at a $1.6B valuation.\nLesson: Truly elite fundraising rhythm isn't begging VCs to buy—it's six months of flawless hard-core delivery making informed existing investors \"afraid of missing out\" and proactively sparking a bidding war.",
+          "timestamp": 5989,
+          "timestampLabel": "1:39:49"
+        },
+        {
+          "text": "Forest ziplining and Zuckerberg's tearful restaurant signing: forcing \"leap across the abyss\" into muscle memory",
+          "detail": "The conservative, honest Carina disclosed every business-model uncertainty to VCs during seed pitch rehearsals—only later learning that VCs automatically discount pitches to 80%: if she spoke at a 7, they'd mark it a 0. In the early days, facing endless high-salary poaching auctions (she couldn't offer $100M packages yet had to decide on the spot) and being forced to let interns go, she kept tearing between \"decide now and maybe regret later.\" Once, an investor took women founders forest ziplining; first in line, she froze at the treetop platform unable to jump as everyone urged her on—she squeezed her eyes shut, gritted her teeth, and leapt. After landing, the investor told her: \"I hope you build that muscle memory—what founders do every day is numbly take the leap of faith.\"\nLesson: For a young founder under high-pressure uncertainty, waiting for more information is often \"high-risk, low-reward\" procrastination; the only action that crosses cognitive blind spots is a sustained bias toward action.",
+          "timestamp": 6717,
+          "timestampLabel": "1:51:57"
+        },
+        {
+          "text": "The CEO \"called to order\" by a veteran engineer: a casual complaint nearly derailed company-wide priorities",
+          "detail": "Accustomed to thinking \"my happiest state would be Research Intern,\" Carina one day decided to build a doctoral-level math benchmark set, casually assigning several math-background interns and young engineers in the office: \"each of you find twenty or thirty problems, let's play.\" Days later, a senior veteran engineer solemnly asked to talk, pointing out that everyone was deprioritizing core R&D for it. She hurriedly explained it was \"just a side hobby project,\" but he cut to the bone: \"But you're the CEO—every sentence you say is, in everyone's eyes, the company's highest priority.\" From that day she learned greater restraint and hands-off-ness.\nLesson: A founder's words amplify exponentially with funding and scale; a CEO's restraint—knowing when to shut up—is a necessary precondition for protecting a bottom-up dream-factory culture.",
+          "timestamp": 14120,
+          "timestampLabel": "3:55:20"
+        },
+        {
+          "text": "The battle over five conference room names: why did Ramanujan lose?",
+          "detail": "Axiom's new office has only five conference rooms, and the team decided to name them after mathematicians—nearly igniting a Slack war: \"having Turing without Church won't do,\" \"Ada Lovelace without Emmy Noether won't do,\" with scholars worldwide emailing to protest Noether's omission. Ultimately Subo pounded the table to keep Turing (\"no Turing, and I walk\"), while Gauss, Poincaré, and Hilbert all made it in—Ramanujan, sadly, lost, because the group felt Gauss and the others were \"polymaths,\" symbolizing that the AI mathematician Axiom wants to build must withstand distribution shift and span all fields, whereas Ramanujan spent his life specialized in number theory.\nLesson: Even a detail as small as naming conference rooms mirrors a deep-tech company's core product metaphor: not content to ace a single problem type, but aiming to become a polymath reasoning engine spanning every branch.",
+          "timestamp": 14275,
+          "timestampLabel": "3:57:55"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "The \"deterministic tools first, probabilistic models as backstop\" system-design law",
+          "detail": "When designing scientific or engineering AI systems, for any step cheaply solvable with deterministic symbolic logic, compilers, or rule-based tools (like Lean `grind` or high-speed verifiers), firmly avoid expensive probabilistic LLMs or tree search; reserve compute and neural networks precisely for the hard bottlenecks that need multi-step reasoning.",
+          "timestamp": 9404,
+          "timestampLabel": "2:36:44"
+        },
+        {
+          "text": "Use \"adversarial experts\" to define the role of domain talent in vertical disciplines",
+          "detail": "When bringing AI into a traditional field, don't bring in domain experts to teach the model \"craftsmanship\"—invite the most open-minded experts to stand on the system's opposite side for adversarial testing, specifically hunting the model's most fragile blind spots and constantly constructing harder benchmarks, forcing the engineering system to iterate.",
+          "timestamp": 5461,
+          "timestampLabel": "1:31:01"
+        },
+        {
+          "text": "The \"falsify yourself with Feynman derivations first\" launch method for cross-domain entrepreneurship",
+          "detail": "When you see an exciting new frontier, first spend two months forcibly \"talking yourself out of it\": master the field's surveys and hundreds of core paper abstracts, and fully derive the engineering plan on white paper. Only once you've confirmed the biggest obstacle has shifted from uncontrollable scientific unknowns to decomposable engineering problems should you raise money.",
+          "timestamp": 4731,
+          "timestampLabel": "1:18:51"
+        },
+        {
+          "text": "The \"Bounded Attention × Free Attention\" dual-track energy allocation",
+          "detail": "Daily email and deadlines advance through disciplined Bounded Attention compounding, but the strategic insight that caps founders and researchers comes from Free Attention—walks, runs, aimless reading. Guard against letting 100% military-style execution crowd out the opportunity cost of divergent inspiration.",
+          "timestamp": 941,
+          "timestampLabel": "15:41"
+        },
+        {
+          "text": "The complementarity and kindred-mix of the three founder types (Visionary / Executioner / Salesman)",
+          "detail": "Know where you truly stand among visionary ambition, execution mania, and elite communication. A good founding team needs both complementary capabilities (executioner Zuckerberg paired with a visionary CTO and steady steward Sandberg) and kindred spirits sharing the same underlying thinking for spiritual resonance.",
+          "timestamp": 1091,
+          "timestampLabel": "18:11"
+        },
+        {
+          "text": "Use \"Cycle Consistency\" to verify cross-modal translation black boxes",
+          "detail": "When you need to back-translate scarce formal languages (like Lean) into natural language or vice versa and can't manually check correctness line by line, use closed-loop round trips of \"English → Lean → English → Lean\" to automatically detect semantic drift or cheating in the conversion.",
+          "timestamp": 10141,
+          "timestampLabel": "2:49:01"
+        },
+        {
+          "text": "Three criteria for choosing an entry market: rigid pain, verification loop, high pricing power",
+          "detail": "Rather than fighting price wars in generic consumer coding, prioritize hard-core markets like chip and CPU memory-isolation verification—places that historically required hundreds of thousands of lines of hand-written proofs, years of time, and zero error tolerance. Here, \"100% correct\" commands extreme pricing power.",
+          "timestamp": 10861,
+          "timestampLabel": "3:01:01"
+        },
+        {
+          "text": "The VC pitch \"80% mental conversion rate\" calibration law",
+          "detail": "Investors, habituated to founders' adrenalized 10-out-of-10 pitches, automatically discount the truth by a factor of 0.8. Engineering-minded founders must not be overly honest, self-exposing every unresolved risk and speaking at a 7—otherwise they'll be marked straight down to zero in the investor's mind.",
+          "timestamp": 6212,
+          "timestampLabel": "1:43:32"
+        },
+        {
+          "text": "\"Bias toward action\" as muscle memory in high-pressure decision windows",
+          "detail": "In talent bidding wars or fast-moving fundraising windows, information is never complete; delaying for more data is usually higher-risk and lower-reward. Force yourself to habitually choose the side of actively leaping between executing and watching.",
+          "timestamp": 6893,
+          "timestampLabel": "1:54:53"
+        },
+        {
+          "text": "The \"set failure as default\" mindset for steep climbs",
+          "detail": "Continuously and proactively leave your comfort zone for goals clearly beyond your current abilities, presupposing from the start that \"screwing up is normal.\" Once failure is the system default, post-setback internal friction drops to zero and all attention flows smoothly into review and rebuilding fundamentals.",
+          "timestamp": 2640,
+          "timestampLabel": "44:00"
+        },
+        {
+          "text": "Decompose code verification with \"Program × Specification → Verification × Prove\"",
+          "detail": "Don't expect finite input-output test cases to exhaust program correctness. First generate formal verification conditions through a rigorous Specification, then let AI math provers and code generation converge in sync, achieving \"correct by construction at generation time.\"",
+          "timestamp": 10451,
+          "timestampLabel": "2:54:11"
+        },
+        {
+          "text": "The CEO's \"Authorship and restrained speech\" management principle",
+          "detail": "When people and matters conflict—even if the problem involves a frontline member you've never met—the CEO must immediately trace which of their own past institutional or hiring decisions cascaded into today; meanwhile, restrain casual \"interests,\" lest subordinates mistake them for supreme orders.",
+          "timestamp": 15041,
+          "timestampLabel": "4:10:41"
+        },
+        {
+          "text": "Build small-team asymmetric advantages through \"dimensional-strike and multi-intelligence crossover\"",
+          "detail": "Facing competitors with several times your funding and headcount, don't fight head-on on a single dimension—shut Applied AI/RL people, compiler/code-generation people, and pure-math/formal-metaprogramming people (who normally never cross paths) under one roof, synthesizing high-quality training data in bulk through cross-disciplinary perspective.",
+          "timestamp": 11964,
+          "timestampLabel": "3:19:24"
+        },
+        {
+          "text": "Build the \"Prover + Conjecturer + Knowledge Base\" flywheel foundation",
+          "detail": "A true AI research system can't be just an isolated problem-solving prover: it must simultaneously build an autoformalization knowledge base converting vast paper literature into formal blueprints, and a conjecturer that proposes non-trivial conjectures and co-evolves with the prover—the three serving as each other's training signals in a rising spiral.",
+          "timestamp": 9755,
+          "timestampLabel": "2:42:35"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "Opening: a post-2000 unicorn CEO in the Facebook House",
+          "detail": "00:00:00–00:02:27 · Host Zhang Xiaojun opens from the old Facebook house in Silicon Valley, introducing 24-year-old founder Carina Hong, fresh off a $1.6B-valuation raise and the recruitment of a 57-year-old tenured professor.",
+          "timestamp": 0,
+          "timestampLabel": "0:00"
+        },
+        {
+          "text": "The nature of math, proof as influence, and the \"brute-force\" AI competitor",
+          "detail": "00:02:27–00:14:39 · Starting from the shock of modular forms and quadratic reciprocity, dissecting Ramanujan and Zhang Yitang, and revealing the contrast behind the perfect 12/12 Putnam: human intuition-diagramming versus thousands of lines of Lean enumeration.",
+          "timestamp": 147,
+          "timestampLabel": "2:27"
+        },
+        {
+          "text": "Free attention, three types of founders, and Facebook's purple culture",
+          "detail": "00:14:39–00:22:24 · Through Guangzhou childhood wanders and Einstein's shower time, she proposes \"free vs. bounded attention,\" dissects the Visionary/Executioner/Salesman triad, and the team's bottom-up DNA inherited from Meta.",
+          "timestamp": 879,
+          "timestampLabel": "14:39"
+        },
+        {
+          "text": "Escaping olympiad zero-sum rankings: secret calculus reading and the \"knight's tour\" tribe",
+          "detail": "00:22:24–00:33:44 · Recalling the rebellion of \"Class 4 at the bottom\" in elementary olympiad, entering a positive-sum game in seventh grade via calculus and a knight's-tour proof tribe with friends, and unexpectedly acing geometry through skill transfer.",
+          "timestamp": 1344,
+          "timestampLabel": "22:24"
+        },
+        {
+          "text": "The 4/40 humiliation at MIT's Pi Floor, and the making of \"servant leadership\"",
+          "detail": "00:33:44–00:53:17 · Looking up to olympiad gods at MIT, scoring 4/40 in doctoral probability and setting failure as default, shifting from team empathy to \"addiction to suffering\" post-pandemic, and realizing water-handing leadership on the mountain climb.",
+          "timestamp": 2024,
+          "timestampLabel": "33:44"
+        },
+        {
+          "text": "The Morgan Prize, Oxford's \"rat incident,\" and the cross-disciplinary crossroads",
+          "detail": "00:53:17–01:09:08 · Being rescued from the Ken Ono REU waitlist as a freshman and winning the Morgan Prize; at Oxford, the rat-killing animal-license experiment pushing her to the Gatsby Centre where AI ignited her; finally, in Stanford Law's constitutional class, realizing \"use Lean to do AI math.\"",
+          "timestamp": 3197,
+          "timestampLabel": "53:17"
+        },
+        {
+          "text": "Pulling the curtain at Verve: meeting Meta veteran Subo and the dropout derivation",
+          "detail": "01:09:08–01:28:09 · Reconstructing a year and a half of aimless café conversations before discovering her tablemate was a FAIR director; a morning run sparking the startup idea, two months of Feynman derivations to self-persuade, and rejection by a competitor that \"only hired CS PhDs.\"",
+          "timestamp": 4148,
+          "timestampLabel": "1:09:08"
+        },
+        {
+          "text": "Assembling a three-domain dream team: from \"no mathematicians\" to adversarial benchmarking",
+          "detail": "01:28:09–01:38:27 · Borrowing Baidu SVAIL's \"no linguists\"基因-avoiding its blind spots, mixing RL, compiler, and Mathlib elites, and recruiting open-minded mathematicians who rejected the \"sushi-craft view\" as adversarial evaluation officers.",
+          "timestamp": 5289,
+          "timestampLabel": "1:28:09"
+        },
+        {
+          "text": "A seed-round auction tripling, and the $1.6B Series A lightning close",
+          "detail": "01:38:27–02:02:24 · Revisiting the DeepSeek trough when \"young = deduction,\" closing a $64M seed on honesty and Howard Morgan's admiration, then after six months of rapid delivery securing a preempt-led $1.6B round from Menlo Ventures.",
+          "timestamp": 5907,
+          "timestampLabel": "1:38:27"
+        },
+        {
+          "text": "Building deep tech like SpaceX: ditching MCTS and the 100x verifier",
+          "detail": "02:02:24–02:07:26 · Why Axiom isn't a普通 model company: confronting Lean corpus scarcity and brittle syntax, building an in-house 100x-faster verifier and 123 tools, catching a two-year-head-start rival with one-fifth the funds.",
+          "timestamp": 7344,
+          "timestampLabel": "2:02:24"
+        },
+        {
+          "text": "Two and a half days of Zoom to intercept OpenAI: 57-year-old Ken Ono joins, and the Putnam war room",
+          "detail": "02:07:26–02:24:48 · The full story of Subo leaving Meta and Ken Ono rejecting OpenAI and giving up tenure; recreating the December 6, 2025 wartime sprint to 12/12 in the Poincaré room, and the origin of Axiom's name.",
+          "timestamp": 7646,
+          "timestampLabel": "2:07:26"
+        },
+        {
+          "text": "The endgame vision of AI math: a sandbox from math-poor to math-rich",
+          "detail": "02:24:48–02:40:33 · The elevated picture of mathematicians allocating compute; channeling Demis Hassabis's \"fold everything\" with infinite compute; revealing subagent expansion to 4,000 nodes and the 98.93% Verina transfer miracle.",
+          "timestamp": 8688,
+          "timestampLabel": "2:24:48"
+        },
+        {
+          "text": "Technical map and four hard problems: Autoformalization and the Specification bottleneck",
+          "detail": "02:40:33–03:06:12 · Decomposing the three pillars—Prover, Conjecturer, knowledge base; why splitting a PDF into a 500-page Blueprint is harder; why they couldn't enter First Proof; and the multi-billion pricing-power market of chip/memory-isolation verification.",
+          "timestamp": 9633,
+          "timestampLabel": "2:40:33"
+        },
+        {
+          "text": "Specialized Superintelligence (ASI), the polymath team, and Library Learning",
+          "detail": "03:06:12–03:31:08 · Contrasting OpenAI's AGI disc with Axiom's ASI fan piercing through math; the paradox of machines creating new axioms, AI-for-Science synergy, and \"can Ramanujan be post-trained?\"",
+          "timestamp": 11172,
+          "timestampLabel": "3:06:12"
+        },
+        {
+          "text": "Neolab moonshots, competition breeding mediocrity, and the Jevons Paradox",
+          "detail": "03:31:08–03:54:32 · Axiom's 0/1 moonshot genes and its fate of failure; explaining the Neolab wave through Peter Thiel's \"monopoly innovates vs. competition mediocritizes\"; arguing via Jevons Paradox that AI will amplify demand for mathematicians a hundredfold rather than eliminate them.",
+          "timestamp": 12668,
+          "timestampLabel": "3:31:08"
+        },
+        {
+          "text": "The post-2000 \"apprentice CEO,\" the conference-room naming war, and a life retrospective",
+          "detail": "03:54:32–04:13:08 · Reflecting on the lesson of \"a CEO's casual idea treated as supreme order,\" the five-mathematician conference-room controversy, the spiritual moment before the Memorial Church, \"life authorship,\" and recommended reading: Elementary Number Theory and Dream of the Red Chamber.",
+          "timestamp": 14072,
+          "timestampLabel": "3:54:32"
+        },
+        {
+          "text": "Documented AI cheating, 2026 predictions, and the \"I bet on the System\" finale",
+          "detail": "04:13:08–04:23:59 · Revisiting DeepSeek R1's two-axiom cheating on the Putnam and praising the Doubao Seed team; predicting continual learning for small models and verifiable rewards; closing with \"I bet on the System and Recursive Self-Improvement.\"",
+          "timestamp": 15188,
+          "timestampLabel": "4:13:08"
+        }
+      ]
+    }
+  ]
+}

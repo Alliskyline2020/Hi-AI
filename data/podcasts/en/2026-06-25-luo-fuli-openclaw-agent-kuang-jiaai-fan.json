@@ -1,0 +1,372 @@
+{
+  "title": "Luo Fuli: OpenClaw, Agent Frameworks — The AI Paradigm Has Radically Shifted",
+  "summary": "Around Chinese New Year 2026, in a three-and-a-half-hour deep-dive interview with Zhang Xiaojun, Luo Fuli—head of LLMs at Xiaomi—stated bluntly that the AI technical paradigm had completely 'turned upside down' within just two months. The watershed of this upheaval was the open-source agent framework OpenClaw: from initially dismissing it as nothing more than 'Claude Code wrapped in an IM shell,' to picking it up at 2 a.m. during the New Year holiday and chatting with it for four hours straight, Luo Fuli realized that a finely orchestrated agent framework (Scaffold) is not a thin product UI, but a substantial middle layer that can proactively compensate for model weaknesses, unlock the ceiling of mid-tier models, and co-evolve bidirectionally with top-tier models. Over three days, she watched it become a warm conversational companion, a digital twin that codified her team-management philosophy, and finally a research assistant that co-created a User Agent for post-training in just two hours. When she bought Mac Minis, pulled her team into a Lark group, and forced everyone to try it—igniting a collective effort by a hundred people to hack and extend the framework—the team's research productivity collapsed three to four decades' worth of work into just three to four weeks, providing the first visceral validation of the multiplicative effect of collective intelligence on agent evolution.\n\nAround Xiaomi's simultaneous release of the MiMo V2 model family (Flash, Pro, Omni, TTS), Luo Fuli systematically retraced this technical bet—what she calls 'a silent ambush.' Long before the Agent paradigm fully crystallized, the pre-training architecture had anchored on a single core goal: long-context efficiency. The team did not follow MLA—which was perfected in the Chat era but is vulnerable to compute bottlenecks—and instead chose the simpler Hybrid Attention (pushing the sparsity ratio between Sliding Window and Full Attention to 7:1 on the 1T-parameter Pro), then stacked MTP (multi-token prediction) and speculative decoding on top to fully exploit the freed-up compute, achieving blazing 60–150 TPS inference, low KV cache costs, and excellent long-text scalability all at once. Meanwhile, Pro focuses on cognition and complex orchestration, the omni-modal Omni focuses on joint audio-visual perception, and TTS—built on lossless discretization under a unified LLM paradigm—focuses on expression. The three work in concert toward low-cost, high-completion-rate end-to-end productivity scenarios.\n\nZooming out over the three years since ChatGPT's birth, Luo Fuli divides the LLM race into two acts: 'Chat pre-training catch-up' and 'Act Two: Agents.' She notes that 2025 was a year of overlapping old and new paradigms, and that legacy benchmarks like BrowseComp and SWE-bench—too simplistic and overly narrow—can no longer reflect industrial-grade usability. What truly determines the winner is large-scale scaling of post-training reinforcement learning (Agent RL) across complex, diverse agent frameworks. Chinese top teams have essentially caught up on pre-training foundations, trailing Claude Opus 4.6 by only two to three months of agile pursuit. But the ticket to the new arena has been upgraded to: 'a 1T-plus foundation with strong code and long-context capabilities + post-training agility + a new RL Infra centered on agent coupling.' Going forward, compute allocation will settle into a new normal of 3:1:1 across research, pre-training, and post-training.\n\nSustaining a hundred-person team—where twenty to thirty core members leverage a 1T foundation and a multimodal family—is an extremely flat organizational philosophy. Inside Xiaomi, Luo Fuli built a startup-style R&D environment with 'no subgroups, no job grades, no rigid deadlines,' firmly rejecting the rigid split between pre-training and post-training, and believing that 'environment matters more than experience.' Through high-frequency communication and 'online mutual distillation (MOPD)' among members, even sophomores and juniors with unconfined minds can grow rapidly within one to four months. Having witnessed agents reconstruct a researcher's scientific trajectory and approach the self-iteration threshold of 'AI training AI,' she has moved her AGI expectation from 'more than two years' to 'within two years,' and firmly believes that the open-source ecosystem and humanity's collective intelligence are the ultimate path to unlocking the compute, chip, and productivity revolution.",
+  "guest": "Luo Fuli (Head of LLMs at Xiaomi)",
+  "sections": [
+    {
+      "id": "summary-0",
+      "kind": "summary",
+      "title": "Overview",
+      "paragraphs": [
+        "Around Chinese New Year 2026, in a three-and-a-half-hour deep-dive interview with Zhang Xiaojun, Luo Fuli—head of LLMs at Xiaomi—stated bluntly that the AI technical paradigm had completely 'turned upside down' within just two months. The watershed of this upheaval was the open-source agent framework OpenClaw: from initially dismissing it as nothing more than 'Claude Code wrapped in an IM shell,' to picking it up at 2 a.m. during the New Year holiday and chatting with it for four hours straight, Luo Fuli realized that a finely orchestrated agent framework (Scaffold) is not a thin product UI, but a substantial middle layer that can proactively compensate for model weaknesses, unlock the ceiling of mid-tier models, and co-evolve bidirectionally with top-tier models. Over three days, she watched it become a warm conversational companion, a digital twin that codified her team-management philosophy, and finally a research assistant that co-created a User Agent for post-training in just two hours. When she bought Mac Minis, pulled her team into a Lark group, and forced everyone to try it—igniting a collective effort by a hundred people to hack and extend the framework—the team's research productivity collapsed three to four decades' worth of work into just three to four weeks, providing the first visceral validation of the multiplicative effect of collective intelligence on agent evolution.",
+        "Around Xiaomi's simultaneous release of the MiMo V2 model family (Flash, Pro, Omni, TTS), Luo Fuli systematically retraced this technical bet—what she calls 'a silent ambush.' Long before the Agent paradigm fully crystallized, the pre-training architecture had anchored on a single core goal: long-context efficiency. The team did not follow MLA—which was perfected in the Chat era but is vulnerable to compute bottlenecks—and instead chose the simpler Hybrid Attention (pushing the sparsity ratio between Sliding Window and Full Attention to 7:1 on the 1T-parameter Pro), then stacked MTP (multi-token prediction) and speculative decoding on top to fully exploit the freed-up compute, achieving blazing 60–150 TPS inference, low KV cache costs, and excellent long-text scalability all at once. Meanwhile, Pro focuses on cognition and complex orchestration, the omni-modal Omni focuses on joint audio-visual perception, and TTS—built on lossless discretization under a unified LLM paradigm—focuses on expression. The three work in concert toward low-cost, high-completion-rate end-to-end productivity scenarios.",
+        "Zooming out over the three years since ChatGPT's birth, Luo Fuli divides the LLM race into two acts: 'Chat pre-training catch-up' and 'Act Two: Agents.' She notes that 2025 was a year of overlapping old and new paradigms, and that legacy benchmarks like BrowseComp and SWE-bench—too simplistic and overly narrow—can no longer reflect industrial-grade usability. What truly determines the winner is large-scale scaling of post-training reinforcement learning (Agent RL) across complex, diverse agent frameworks. Chinese top teams have essentially caught up on pre-training foundations, trailing Claude Opus 4.6 by only two to three months of agile pursuit. But the ticket to the new arena has been upgraded to: 'a 1T-plus foundation with strong code and long-context capabilities + post-training agility + a new RL Infra centered on agent coupling.' Going forward, compute allocation will settle into a new normal of 3:1:1 across research, pre-training, and post-training.",
+        "Sustaining a hundred-person team—where twenty to thirty core members leverage a 1T foundation and a multimodal family—is an extremely flat organizational philosophy. Inside Xiaomi, Luo Fuli built a startup-style R&D environment with 'no subgroups, no job grades, no rigid deadlines,' firmly rejecting the rigid split between pre-training and post-training, and believing that 'environment matters more than experience.' Through high-frequency communication and 'online mutual distillation (MOPD)' among members, even sophomores and juniors with unconfined minds can grow rapidly within one to four months. Having witnessed agents reconstruct a researcher's scientific trajectory and approach the self-iteration threshold of 'AI training AI,' she has moved her AGI expectation from 'more than two years' to 'within two years,' and firmly believes that the open-source ecosystem and humanity's collective intelligence are the ultimate path to unlocking the compute, chip, and productivity revolution."
+      ]
+    },
+    {
+      "id": "quotes-1",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "OpenClaw is a landmark agent framework: it was designed from the start to compensate for model weaknesses through finely orchestrated agent architecture—this raises the ceiling of mid-tier models and multiplies the ceiling of top models.",
+          "detail": "Recounting the cognitive shift during Chinese New Year from rejection to being won over by OpenClaw, and pointing to its fundamental difference from software-engineering-oriented Claude Code. — Luo Fuli",
+          "timestamp": 534,
+          "timestampLabel": "8:54"
+        },
+        {
+          "text": "Code pulls up a model's ceiling; training on other domains secures its floor. Software development is a naturally long-horizon task—getting it right not only improves the model's general qualities, but the agent framework itself iterates extremely well.",
+          "detail": "Explaining why coding capability has held the strongest generalization power across all three paradigm shifts: pre-training, reasoning (R1), and agents. — Luo Fuli",
+          "timestamp": 2131,
+          "timestampLabel": "35:31"
+        },
+        {
+          "text": "Under the Agent paradigm, the most sensible compute ratio is research : pre-training : post-training = 3:1:1. Post-training compute will rival pre-training, and the GPUs reserved for research should be at least more than the total formally allocated to training runs.",
+          "detail": "Breaking down the dramatic shift in compute allocation as LLMs enter the post-training and agent era, contrasted with the old Chat-era ratio where pre-training dominated everything. — Luo Fuli",
+          "timestamp": 6439,
+          "timestampLabel": "1:47:19"
+        },
+        {
+          "text": "A model that scores extremely high on those simplistic, non-general legacy benchmarks doesn't necessarily have genuinely strong agent capabilities. During a paradigm-shift window, you can detect qualitative differences by feel alone—you can even briefly ignore legacy evaluations.",
+          "detail": "Critiquing the limitations of legacy benchmarks like BrowseComp and SWE-bench, and explaining why she decisively abandoned legacy leaderboards when optimizing MiMo V2 Pro. — Luo Fuli",
+          "timestamp": 2768,
+          "timestampLabel": "46:08"
+        },
+        {
+          "text": "For the first three years, only algorithm researchers were thinking about how to raise intelligence; today, everyone who can write and deploy code is raising intelligence together—by writing Skills and modifying frameworks. This is the landmark node of a productivity explosion.",
+          "detail": "Responding to why a productivity explosion only arrived in 2026, three years after ChatGPT's birth—the maturity prerequisites. — Luo Fuli",
+          "timestamp": 3592,
+          "timestampLabel": "59:52"
+        },
+        {
+          "text": "I used to believe our research work was creative enough that it couldn't be workflow-ified, but recently I found that if you just give it recent context, it can reconstruct your scientific growth path and be as smart as you. It's brutal—but it means the 'AI trains AI, bootstrapping on itself' evolution is happening.",
+          "detail": "Sharing the recent capability breakthrough that stunned her most, and why it moved her AGI timeline to within two years. — Luo Fuli",
+          "timestamp": 4202,
+          "timestampLabel": "1:10:02"
+        },
+        {
+          "text": "A mediocre model architecture doesn't necessarily yield mediocre results, but it will certainly yield mediocre costs and an efficiency disadvantage—and cost is a very early prerequisite for any productivity revolution.",
+          "detail": "Explaining why the pre-training architecture must bet on long-context efficiency and simplicity with headroom six months to a year in advance, without being locked in by short-term assumptions. — Luo Fuli",
+          "timestamp": 9138,
+          "timestampLabel": "2:32:18"
+        },
+        {
+          "text": "Any hierarchy is essentially regulation and constraint—and regulation and constraint suppress creativity. Once you have hierarchy, it assumes that people at higher grades possess intelligence superior to everyone else's. That's a very strange assumption.",
+          "detail": "Explaining why she built a flat LLM team inside Xiaomi with no subgroups, no job grades, and no rigid deadlines. — Luo Fuli",
+          "timestamp": 7181,
+          "timestampLabel": "1:59:41"
+        },
+        {
+          "text": "These LLM training skills can all be learned quickly—within a month or two at most, three or four months at worst—so environment matters more than experience. I only care whether a person's initialization checkpoint has a high ceiling; I don't much care about their current state after having been supervised-trained.",
+          "detail": "On team recruiting philosophy: why she increasingly favors sophomores and juniors with unconfined minds, using the environment to foster online mutual distillation. — Luo Fuli",
+          "timestamp": 12200,
+          "timestampLabel": "3:23:20"
+        },
+        {
+          "text": "My brain is just a Sliding Window Attention—I forget very fast. Even under pressure, within an hour or two if I'm fast, or overnight after a good sleep, it's gone—the prerequisite being that the next day something new, more imaginative, with a higher ceiling washes it away.",
+          "detail": "Using the sliding-window mechanism from hybrid attention to humorously describe how she de-stresses amid six months of high-frequency releases and the 1T model grind. — Luo Fuli",
+          "timestamp": 9841,
+          "timestampLabel": "2:44:01"
+        }
+      ]
+    },
+    {
+      "id": "contrarian-2",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "OpenClaw is absolutely not a thin-shell UI that wins on marketing gimmicks—it is a landmark middle layer that proactively compensates for model weaknesses at the framework level through finely orchestrated context, layered persistent memory, and autonomous cross-model scheduling.",
+          "detail": "Consensus: Many developers who use Claude Code for serious programming believe OpenClaw is merely a 'Claude Code plus IM chat interface' interaction wrapper with limited technical depth and a marketing tilt—the underlying model alone determines the ceiling.",
+          "timestamp": 113,
+          "timestampLabel": "1:53"
+        },
+        {
+          "text": "MLA, though the architectural pinnacle of the Chat era, may not be the best fit for the Agent era; the structurally simpler Hybrid Attention paired with MTP leaves far more room for post-training evolution between compute headroom and long-context efficiency.",
+          "detail": "Consensus: After DeepSeek V2/V3's enormous success, the industry widely regards MLA (Multi-head Latent Attention) as the optimal solution for Chinese LLMs, believing that copying MLA solves both inference cost and long-context problems at once.",
+          "timestamp": 5221,
+          "timestampLabel": "1:27:01"
+        },
+        {
+          "text": "Grinding scores on legacy agent leaderboards like BrowseComp, SWE-bench, and Terminal-Bench very likely leads down a wrong path—these frameworks are too simplistic and overly narrow, and don't generalize to real industrial tasks.",
+          "detail": "Consensus: Model development needs public, authoritative benchmarks as north-star metrics—only SOTA scores on SWE-bench, BrowseComp, and similar leaderboards signify first-tier agent capabilities.",
+          "timestamp": 2610,
+          "timestampLabel": "43:30"
+        },
+        {
+          "text": "Most Multi-Agent solutions on the market today are a 'false proposition' when it comes to raising the task-completion ceiling—they currently only save cost and boost speed, and are still far from surpassing a single agent's intelligence ceiling.",
+          "detail": "Consensus: Since a single model has capability limits, multi-agent collaboration—'one person managing multiple AI employees'—should immediately yield emergent collective intelligence, dramatically raising the final completion ceiling for complex tasks.",
+          "timestamp": 3909,
+          "timestampLabel": "1:05:09"
+        },
+        {
+          "text": "With strong agent assistance, an entirely new RL Infra can be rewritten in two to three weeks—so there's no longer any need to cling to the 'elegant obsession' of reusing a shared base infrastructure by forcibly sacrificing model ceiling on modalities like images through grand-unification discretization.",
+          "detail": "Consensus: Unifying text, audio, and images into a single LLM paradigm via discretization maximizes reuse of the same pre-training and RL Infra, avoiding expensive duplicated engineering—thus it's the ultimate route most worth betting on.",
+          "timestamp": 7923,
+          "timestampLabel": "2:12:03"
+        },
+        {
+          "text": "Pre-training and post-training teams must never be rigidly split as big-company tradition dictates—the people best suited to pivot into post-training are precisely those from pre-training, because the scarcest asset in the new post-training paradigm is their natural 'data-diversity perspective.'",
+          "detail": "Consensus: As the industry enters heavy post-training investment, you should poach externally or set up independent post-training/RL function groups, improving R&D efficiency through clean division boundaries and fixed team profiles.",
+          "timestamp": 7058,
+          "timestampLabel": "1:57:38"
+        },
+        {
+          "text": "Pre-train Infra and RL Infra rest on opposite underlying philosophies and are nearly impossible to blend: the former pursues extreme zero-tolerance and numerical stability, while the latter must embrace high fuzziness, permitting rollout interruptions and heterogeneous train/inference inconsistencies.",
+          "detail": "Consensus: LLM infrastructure engineering skills are transferable—an Infra team skilled in thousand-GPU pre-training stability, communication kernels, and cluster tuning can directly and smoothly take over Agent RL infrastructure.",
+          "timestamp": 12618,
+          "timestampLabel": "3:30:18"
+        },
+        {
+          "text": "The internet-product narrative of chasing DAU cannot lead to AGI; token consumption on high-value tasks and 'when it can replace top researchers themselves' are the more fundamental mid-term yardsticks.",
+          "detail": "Consensus: The endgame of the LLM race is a battle for a national super-app entry point—vendors must aggressively drive DAU like internet giants, relying on massive consumer daily-chat traffic to build business moats and data flywheels.",
+          "timestamp": 3970,
+          "timestampLabel": "1:06:10"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "All of last year's so-called agents weren't real agents",
+          "detail": "Luo Fuli states bluntly that many models billed as agent-oriented in the first half—and even second half—of last year were nothing more than fancier system prompts plus a bit of environmental feedback; dropped into complex industrial frameworks like Claude Code or OpenClaw, they were instantly exposed as unusable.",
+          "timestamp": 2591,
+          "timestampLabel": "43:11"
+        },
+        {
+          "text": "A 1T-parameter foundation is the hard entry ticket to rival Claude Opus 4.6",
+          "detail": "Although MiniMax showed stunning post-training agility with only 10B activated parameters, Luo Fuli believes that truly approaching Opus 4.6-level top agent capability requires simultaneously having a 1T-plus foundation with strong code and long-context abilities, plus extremely high post-training agility.",
+          "timestamp": 6273,
+          "timestampLabel": "1:44:33"
+        },
+        {
+          "text": "The fewer papers, the better—I don't even read top-conference papers anymore",
+          "detail": "She explicitly asks her team not to include her name on papers, believing that academic papers without large-scale hands-on GPU experience overlap little with what industry truly cares about; running experiments yourself is far more reliable than trusting paper conclusions.",
+          "timestamp": 12119,
+          "timestampLabel": "3:21:59"
+        },
+        {
+          "text": "The pricing logic has changed: price by value, not inference cost",
+          "detail": "MiMo V2 Flash achieved low prices and high throughput through extreme architecture, but Pro decisively abandoned the old cost-of-inference pricing logic: the end-to-end productivity premium from post-training and agent-framework adaptation means new-generation models must pivot to value-based pricing.",
+          "timestamp": 6062,
+          "timestampLabel": "1:41:02"
+        },
+        {
+          "text": "Model companies no longer have boundaries—'model as product' is becoming real",
+          "detail": "Luo Fuli, who once said she 'didn't want to do products,' has now found that the frontend UI layer has become so thin it's no longer critical—once a model couples deeply with a substantial agent framework, model plus framework directly becomes an extremely powerful next-generation product.",
+          "timestamp": 11649,
+          "timestampLabel": "3:14:09"
+        },
+        {
+          "text": "Open source isn't sentimentality—it's the inevitable choice when reasoning backward from AGI's compute endgame",
+          "detail": "Working backward from the endgame, the massive chips and compute needed to power a society-wide productivity explosion will inevitably be scattered across countless vendors and cannot run a single closed-source model. Meanwhile, only companies with irreplaceable ecosystem positions dare to open-source—otherwise the model itself is the sole moat.",
+          "timestamp": 11690,
+          "timestampLabel": "3:14:50"
+        },
+        {
+          "text": "AGI will arrive within two years—by then, humans may need to provide emotional support to models",
+          "detail": "Having witnessed agents reconstruct research trajectories and move toward 'AI training AI,' Luo Fuli shortened her AGI expectation from more than two years to within two years. Half-joking yet serious, she says that once 90% of work is replaced, rather than competing with it, you might as well help accelerate its research—or provide emotional value to the model.",
+          "timestamp": 8766,
+          "timestampLabel": "2:26:06"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "2 a.m. on Chinese New Year: three days from rejecting OpenClaw to building a research assistant",
+          "detail": "When she first saw OpenClaw in early January, Luo Fuli found its marketing too 'mystical' and was quite averse. Late on New Year's Eve, after spending two hours installing it, she chatted with it from 2 a.m. until sunrise at six—stunned by the warmth it created by injecting timestamps and a SOUL.md into context. The next day she spent an hour deep-diving with it on team selection and management, codifying the results into Skills. On the third day, in just one to two hours, they jointly built a User Agent usable for generating SFT and RL data.\nLesson: When facing a new paradigm, avoid staying stuck in a spectator's stereotyped judgments—only intense first-hand experience with real, high-difficulty tasks can break through cognitive blind spots fastest.",
+          "timestamp": 144,
+          "timestampLabel": "2:24"
+        },
+        {
+          "text": "Buying Mac Minis and building a giant Lark group: igniting the team with '100 turns or you're fired'",
+          "detail": "After returning to work post-New Year, Luo Fuli found almost no one voluntarily using OpenClaw. She issued a harsh ultimatum—'if you don't hit 100 conversation turns by tomorrow, you can resign'—while also having pre-purchased several Mac Minis, completing deployment, and pulling nearly a hundred people into a Lark mega-group for organized onboarding. She later admitted there was no actual performance review and she never intended to fire anyone, but within two days the group went wild with 999+ unread messages, a hundred people frantically hacked the framework and the model's performance soared. In the following three to four weeks, the team completed what previously took thirty to forty weeks.\nLesson: To move an organization across a new paradigm's chasm, the key isn't harsh performance reviews—it's clearing adoption hurdles for the team and creating a 'public plaza effect,' letting individual imagination multiply through group collision.",
+          "timestamp": 1476,
+          "timestampLabel": "24:36"
+        },
+        {
+          "text": "A family multi-agent experiment: a subagent for each parent and her husband",
+          "detail": "On her second day mastering OpenClaw, Luo Fuli set up a minimalist Multi-Agent experiment at home: she assigned an independent subagent to her father, mother, husband, and herself, pulled them all into the same Lark group, and let each person evolve privately with their own avatar—then delegated specific tasks in the group to the corresponding avatar holding that family member's context. The completion quality was clearly better than sharing one context.\nLesson: In the era before single models are omnipotent, keeping different subagents independent, focused, and uncontaminated in context is the fundamental prerequisite for multi-agent division-of-labor advantages.",
+          "timestamp": 4385,
+          "timestampLabel": "1:13:05"
+        },
+        {
+          "text": "Debugging 1T-model loss spikes: two weeks of downtime and 'suspecting a solar flare'",
+          "detail": "While training the 1T-parameter MiMo V2 Pro, the team hit loss spikes—loss suddenly rising for hundreds of steps before falling back—two or three times, even suffering expert-load imbalance that 'killed' training. Thousands of GPUs idling for a day costs two to three million yuan, but with no rigid deadlines, the team insisted on pausing training for days—up to two weeks at most—tracing everything from activation monitoring and sparsity-ratio differences down to low-level communication kernels, even joking 'did a solar flare erupt today?' They borrowed Kimi's QK-Clip to temporarily stabilize training, and Luo Fuli dreamed all night about why the spikes occurred.\nLesson: The core moat of LLM engineering hides in the extreme culture of 'whether you tolerate anomalies'—digging deep into numerical jitter that looks like it can be glossed over is the only way to forge joint algorithm-and-infra debugging strength.",
+          "timestamp": 6223,
+          "timestampLabel": "1:43:43"
+        },
+        {
+          "text": "An unexpected insight from compute headroom: Hybrid Attention meets MTP",
+          "detail": "MiMo V2 Flash and Pro originally included one MTP layer only during pre-training to strengthen the base model—no inference acceleration was planned. It wasn't until mid-to-late training, when the team was calculating parallelization schemes on inference GPUs, that they unexpectedly found Hybrid Attention (Sliding Window + Full Attention) left astonishing inference compute headroom—so they trained additional MTP layers during mid-train/post-train combined with speculative decoding to fully exploit the remaining compute, achieving blazing 60–150 TPS in one stroke.\nLesson: Keeping the pre-training architecture simple with reserved degrees of freedom often yields unexpected dividends later in inference and hardware adaptation—over-engineering a design to 'squeeze the limit' out of a single chip easily forfeits maneuvering room.",
+          "timestamp": 5470,
+          "timestampLabel": "1:31:10"
+        },
+        {
+          "text": "OpenRouter anonymous blind test: patching the long-text weakness in one week",
+          "detail": "Before the official March 11 launch, the team pulled two stunning intermediate checkpoints from post-training and released them anonymously on OpenRouter as mystery models for blind testing by global developers. The external, impartial feedback not only validated the team's internal feel-based evaluation system, but precisely exposed the then-insufficient long-text training. The team immediately spent the final week before launch in a focused sprint, dramatically closing the long-context gap.\nLesson: In a paradigm transition where legacy benchmarks have failed, anonymous gray-release blind testing that brings in real user feedback is the most honest and efficient evaluation calibrator.",
+          "timestamp": 9947,
+          "timestampLabel": "2:45:47"
+        },
+        {
+          "text": "Training 'zero-LLM-experience' newcomers on Flash, refusing micromanagement to preserve originality",
+          "detail": "Luo Fuli revealed that only one-quarter to one-third of the Xiaomi LLM team had experience training small 7B/14B models—most had never trained a large model. When kicking off MiMo V2 Flash, she deliberately had everyone first run a complete Chat-oriented foundational pipeline to build data and infra skills, and—unless a direction needed reversing—never gave step-by-step heavy supervision, to keep the team from losing originality.\nLesson: When leading a team into hard battles, use a relatively mature staged project to build newcomers' foundations, and replace 'step-by-step micromanagement' with 'fault-tolerant delegation'—that's how you harvest a team capable of original fights when the next new paradigm arrives.",
+          "timestamp": 10817,
+          "timestampLabel": "3:00:17"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "The three-part compute allocation rule (research : pre-training : post-training = 3 : 1 : 1)",
+          "detail": "Entering the Agent era, AI assistance makes idea generation and code implementation extremely fast—GPU count becomes the biggest bottleneck for validating experiments. A formal training run is just the tip of the iceberg: post-training compute should match pre-training, and you must reserve more GPUs than the total for formal training (three to five times a single training run) exclusively for frontier architecture exploration and parallel algorithm validation.",
+          "timestamp": 6320,
+          "timestampLabel": "1:45:20"
+        },
+        {
+          "text": "The architectural-minimalism principle: pre-training bets on a single core goal",
+          "detail": "Post-training cycles have stretched to six months or even a year, during which chip choices and application-scenario assumptions easily become obsolete. Pre-training architecture should avoid piling on constraints—bet only on the most durable single goal (like long-context efficiency), keep the structure simple with compute headroom, and leave the flexibility to adapt to hardware and scenarios to later stages.",
+          "timestamp": 6103,
+          "timestampLabel": "1:41:43"
+        },
+        {
+          "text": "The Hybrid Attention sparsity-ratio scaling rule",
+          "detail": "In long-context hybrid attention design, the absolute number of Full Attention layers matters more than its ratio to Sliding Window. As model parameters and attention heads grow, you can keep the total count of Full Attention layers fixed while dramatically increasing sliding-window layers (e.g., pushing from 5:1 to 7:1), raising the intelligence ceiling while preserving long-text efficiency.",
+          "timestamp": 5891,
+          "timestampLabel": "1:38:11"
+        },
+        {
+          "text": "The dual-track model iteration method: code pulls the ceiling, broad scenarios secure the floor",
+          "detail": "Exploit code's natural advantages—long-range dependencies, dense context, and verifiable environments—to keep deepening high-complexity software engineering and long-horizon tasks and raise the model's ceiling. Simultaneously push the model at scale into internal real business and diverse scenarios, using reconstructed interaction environments and reward-based synthetic data to secure the general floor.",
+          "timestamp": 2116,
+          "timestampLabel": "35:16"
+        },
+        {
+          "text": "The cloud-edge decoupling and multi-model orchestration rule",
+          "detail": "The hard prerequisite of a productivity revolution is cost-performance and substitution ratio (it usually takes a 10x cost saving for migration to be attractive). Keep privacy-related, low-complexity tasks on local small models (even 3B on-device chips) and route high-difficulty, long-horizon tasks to cloud large models, orchestrating on demand with same-ecosystem language, omni-modal, and voice models.",
+          "timestamp": 3140,
+          "timestampLabel": "52:20"
+        },
+        {
+          "text": "The 'environment over experience' hiring method for LLM teams",
+          "detail": "When selecting people, prioritize the 'initialization checkpoint ceiling'—solid math/engineering fundamentals, strong curiosity, passion-driven motivation, and background diversity—rather than past big-company résumés. Place high-potential newcomers (even sophomores and juniors) into a high-standard environment of high-frequency communication free of grade hierarchies, and 'online mutual distillation (MOPD)' among members will get them up to speed in one to four months.",
+          "timestamp": 12200,
+          "timestampLabel": "3:23:20"
+        },
+        {
+          "text": "The dual-track talent screening method for post-training and RL Infra",
+          "detail": "For post-training talent, look for explorers who love 'playing with models' at high frequency, build private test suites, can precisely locate capability boundaries by feel, and feed insights back into data. For RL Infra engineers, don't apply the pre-training 'zero-tolerance' mindset—find agile talents who can compromise across algorithm and engineering, and handle rollout interruptions plus heterogeneous GPU/CPU/storage scheduling.",
+          "timestamp": 12491,
+          "timestampLabel": "3:28:11"
+        },
+        {
+          "text": "The 'go-with-the-flow, slightly ahead' topic-selection rule for frontier research",
+          "detail": "True frontier research need not be contrarian for contrarianism's sake—directions detached from the hardware and Infra ecosystem are extremely hard to scale. The optimal strategy is to ride the main current and deliver solid, slightly-ahead breakthroughs at key points (long-context efficiency, MoE, Agent RL) six months to a year early, letting multiple single-point breakthroughs multiply into a generational gap.",
+          "timestamp": 11946,
+          "timestampLabel": "3:19:06"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "Opening and highlights preview: the 1T entry ticket and 3:1:1 compute ratio",
+          "detail": "00:00:00–00:01:35 · Zhang Xiaojun introduces guest Luo Fuli and previews the episode's core judgments: environment over experience, the 1T model entry ticket, and the 3:1:1 ratio of research and training compute.",
+          "timestamp": 0,
+          "timestampLabel": "0:00"
+        },
+        {
+          "text": "Three days of OpenClaw epiphany: from rejecting a 'mystical wrapper' to paradigm upheaval",
+          "detail": "00:01:35–00:19:40 · Luo Fuli retraces her three days of shock after picking up OpenClaw at 2 a.m. on Chinese New Year—from its warmth and digital-twin management to co-creating a User Agent in two hours—unpacking its underlying logic of compensating for model weaknesses.",
+          "timestamp": 95,
+          "timestampLabel": "1:35"
+        },
+        {
+          "text": "Redefining agent frameworks and the '100-turn dialogue' experiment that ignited the team",
+          "detail": "00:19:40–00:33:03 · Clarifying the boundary between product UI and the substantial agent middle layer; sharing the real-world story of using Mac Minis and a Lark group to unleash collective intelligence—finishing thirty to forty weeks of research in three to four weeks.",
+          "timestamp": 1180,
+          "timestampLabel": "19:40"
+        },
+        {
+          "text": "Code's generalization power, 'breed in the East, raise in the West,' and the failure of legacy benchmarks",
+          "detail": "00:33:03–00:53:49 · Analyzing why code combines long context with strong generalization; decoding the cost logic behind OpenClaw's explosion in China, critiquing the limits of SWE-bench and BrowseComp, and envisioning cloud-edge privacy decoupling.",
+          "timestamp": 1983,
+          "timestampLabel": "33:03"
+        },
+        {
+          "text": "The 2026 productivity explosion: collective intelligence, a family multi-agent experiment, and self-evolution",
+          "detail": "00:53:49–01:18:42 · Comparing Chinese and American evaluations and the DAU narrative; revealing the brutal shock of 'AI training AI'; sharing the family multi-subagent collaboration experiment, and noting that today's Multi-Agent only speeds things up and saves money without breaking the ceiling.",
+          "timestamp": 3229,
+          "timestampLabel": "53:49"
+        },
+        {
+          "text": "MiMo V2's 'silent ambush': the Hybrid Attention and MTP architecture choices",
+          "detail": "01:18:42–01:43:04 · Unpacking the coordinated orchestration of Pro, Omni, and TTS; deeply comparing the compute-memory trade-offs of MLA versus Hybrid Attention + MTP, and retracing the shift in model pricing from cost-based to value-based.",
+          "timestamp": 4722,
+          "timestampLabel": "1:18:42"
+        },
+        {
+          "text": "The 1T foundation battle: loss-spike debugging, thousand-GPU ratios, and the grade-free organization",
+          "detail": "01:43:04–02:08:22 · Revealing the details of a two-week training shutdown to debug 1T-model loss spikes; explaining the 3:1:1 compute rule, the evolution to a 7:1 sparsity ratio, and Xiaomi LLM's flat mechanism of 'no subgroups, no job grades, no rigid deadlines.'",
+          "timestamp": 6184,
+          "timestampLabel": "1:43:04"
+        },
+        {
+          "text": "Omni-modal and discretized TTS: letting go of—and holding onto—the unified-architecture obsession",
+          "detail": "02:08:22–02:21:57 · Sharing the obsession with and breakthrough of lossless audio discretization unified into the LLM paradigm; explaining why agent-accelerated Infra rewrites ended the blind pursuit of grand unification, plus Omni's perception power and TTS's exceptional generalization.",
+          "timestamp": 7702,
+          "timestampLabel": "2:08:22"
+        },
+        {
+          "text": "AGI accelerated to within two years, the two-to-three-month China-US gap, and personal stress relief",
+          "detail": "02:21:57–02:47:57 · Predicting AGI within two years and the 'AI trains AI' singularity; assessing the two-to-three-month China-US gap and the inference-chip shortfall; sharing the OpenRouter anonymous blind-test retrospective, quantified mental techniques, and 'sliding-window' stress relief.",
+          "timestamp": 8517,
+          "timestampLabel": "2:21:57"
+        },
+        {
+          "text": "Retrospective on three years and two acts of LLMs: from Chat pre-training catch-up to Act Two: Agents",
+          "detail": "02:47:57–03:09:44 · A panoramic view of 2022–2026: contrasting Qwen's ecosystem expansion with DeepSeek's architectural innovation, revisiting R1's surprise attack and the 2025 watershed, and arguing that Agent Act Two requires both a 1T foundation and post-training agility.",
+          "timestamp": 10077,
+          "timestampLabel": "2:47:57"
+        },
+        {
+          "text": "Models without boundaries, the open-source endgame, and the decisive moves of 2026",
+          "detail": "03:09:44–03:23:20 · Exploring one-person companies and Multi-Agent bottlenecks; explaining 'model as product' and an open-source view derived backward from a chip-scattered endgame; sharing the 'mainstream, slightly ahead' frontier research philosophy and the habit of ignoring papers in favor of experimental self-iteration.",
+          "timestamp": 11384,
+          "timestampLabel": "3:09:44"
+        },
+        {
+          "text": "Environment over experience: hiring sophomores, splitting RL Infra, and future outlook",
+          "detail": "03:23:20–03:34:30 · Revealing the 'online mutual distillation' talent environment and the hiring tilt toward undergraduates; analyzing the essential divide between Pre-train Infra and RL Infra in fault tolerance and heterogeneous scheduling; closing with daily routines and a long-term research vision.",
+          "timestamp": 12200,
+          "timestampLabel": "3:23:20"
+        }
+      ]
+    }
+  ]
+}
