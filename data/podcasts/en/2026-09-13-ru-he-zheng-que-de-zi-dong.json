@@ -1,6 +1,6 @@
 {
   "title": "如何（正确地）自动化 AI 评估",
-  "summary": "在这场由 Hamel Husain 开场引荐、计算机科学教授兼 AI Evals 课程联合主理人 Shreya Shankar 主讲的实战课中，核心议题直击当下 AI 工程界最容易踩坑的痛点：如何正确借助 AI 自动化 AI 评估（Evals）。根据 LangChain 年度报告，输出质量是 Agent 走向生产的最大拦路虎，虽然 LangChain、Braintrust、Arize 等厂商纷纷主打“把 Trace 丢给 LLM 就能自动找错并修复”的端到端愿景，但 Shreya 从认识论层面一针见血地指出：Eval 永远不可能完全自动化——“对你的产品而言什么是好”只存在于开发者脑海的品味与判断里，并不存在于日志数据中；如果外部工具真能全自动修好你的产品，它也能同等修好所有竞品，你的产品护城河也就荡然无存。\n\n围绕“错误分析（Error Analysis）→ 量化测量（Measure）→ 迭代改进（Improve）”的三步评估生命周期，Shreya 明确了人机协同的清晰分工：越往后（量化与提示词优化）AI 越能大展身手，而最考验隐性品味的早期错误分析绝不能外包给 AI。她拆解了工程团队最常见的三大误区：第一，把 S3 日志直接扔给 Claude Code 笼统求评估（漏掉核心品味、伪造优先级、中间产物无法复用）；第二，只单次通读数据而不循环回看；第三，对所有 AI 应用套用一刀切的准确率标准。并以自研 AI 写作助手反“AI 废话（AI Slop）”为案例，现场演示了她开源的 Error Analysis Skill：让 Agent 在 4 分 42 秒内完成数据探索、特征聚类采样、视觉编码与三视图 Review App 搭建，由人类就地划词批注，AI 在后台实时监控、自动归纳 Taxonomy 并反向回扫历史样本，兼顾广度与深度。\n\n在实战复盘与收尾部分，Shreya 与 Hamel 进一步分享了极具冲击力的一线发现：团队正在真实数据上系统基准测试各类商业自动评估平台，却意外发现像 Claude Code 和 Codex 这样的通用编程 Agent 在挖掘失败模式上往往比专用发现平台更全面、更深入——因为商业工具归根结底也只是别人写的一套 Prompt 与轻量脚手架，而工程师用通用 Agent 结合自身领域知识和定制化数据反而能彻底抹平差距。全片最终落回一条黄金准则：用数据触发你脑中隐秘的品味，亲手外化判断标准，再让 AI 成为高速放大这份判断力的杠杆。",
+  "summary": "In this hands-on lesson, introduced by Hamel Husain and taught by computer science professor and AI Evals co-creator Shreya Shankar, the core topic tackles one of AI engineering's biggest pitfalls: how to correctly use AI to automate AI evaluation (evals). According to LangChain's annual report, output quality is the biggest blocker to putting agents into production. While vendors like LangChain, Braintrust, and Arize all pitch an end-to-end vision of 'dump your traces into an LLM and it will automatically find and fix errors,' Shreya cuts straight to the epistemology: evals can never be fully automated—'what counts as good for your product' lives only in the developer's taste and judgment, not in the log data. And if an external tool could truly fix your product end-to-end, it could fix every competitor just as well, erasing your moat entirely.\n\nAround the three-step eval lifecycle of Error Analysis → Measure → Improve, Shreya draws a clear division of labor between humans and AI: the further along the pipeline (quantitative measurement and prompt optimization), the more AI can shine—but the early error-analysis stage, which demands tacit taste, must never be outsourced to AI. She dissects the three most common mistakes engineering teams make: first, dumping S3 logs into Claude Code and asking vaguely for an evaluation (losing core taste signals, fabricating priorities, producing throwaway intermediate artifacts); second, reading the data only once instead of looping back repeatedly; third, applying a one-size-fits-all accuracy standard to every AI application. Using her own AI writing assistant—a case study in fighting 'AI slop'—she demos her open-source Error Analysis Skill live: the agent completes data exploration, feature-cluster sampling, visual coding, and a three-view review app in 4 minutes 42 seconds, while the human annotates selections in place and the AI monitors in real time, automatically synthesizes a taxonomy, and back-scans historical samples—covering both breadth and depth.\n\nIn the closing retrospective, Shreya and Hamel share striking field findings: teams are systematically benchmarking commercial automated eval platforms on real data, only to discover that general-purpose coding agents like Claude Code and Codex often surface failure modes more comprehensively and deeply than dedicated discovery platforms—because commercial tools are ultimately just someone else's prompts and lightweight scaffolding, while engineers using general agents with their own domain knowledge and custom data can close that gap entirely. The episode lands on a golden rule: let the data trigger the tacit taste in your head, articulate your judgment criteria by hand, then use AI as a high-speed lever that amplifies that judgment.",
   "guest": "Shreya Shankar（计算机科学教授、AI Evals 课程联合主理人）",
   "sections": [
     {
@@ -8,9 +8,9 @@
       "kind": "summary",
       "title": "Overview",
       "paragraphs": [
-        "在这场由 Hamel Husain 开场引荐、计算机科学教授兼 AI Evals 课程联合主理人 Shreya Shankar 主讲的实战课中，核心议题直击当下 AI 工程界最容易踩坑的痛点：如何正确借助 AI 自动化 AI 评估（Evals）。根据 LangChain 年度报告，输出质量是 Agent 走向生产的最大拦路虎，虽然 LangChain、Braintrust、Arize 等厂商纷纷主打“把 Trace 丢给 LLM 就能自动找错并修复”的端到端愿景，但 Shreya 从认识论层面一针见血地指出：Eval 永远不可能完全自动化——“对你的产品而言什么是好”只存在于开发者脑海的品味与判断里，并不存在于日志数据中；如果外部工具真能全自动修好你的产品，它也能同等修好所有竞品，你的产品护城河也就荡然无存。",
-        "围绕“错误分析（Error Analysis）→ 量化测量（Measure）→ 迭代改进（Improve）”的三步评估生命周期，Shreya 明确了人机协同的清晰分工：越往后（量化与提示词优化）AI 越能大展身手，而最考验隐性品味的早期错误分析绝不能外包给 AI。她拆解了工程团队最常见的三大误区：第一，把 S3 日志直接扔给 Claude Code 笼统求评估（漏掉核心品味、伪造优先级、中间产物无法复用）；第二，只单次通读数据而不循环回看；第三，对所有 AI 应用套用一刀切的准确率标准。并以自研 AI 写作助手反“AI 废话（AI Slop）”为案例，现场演示了她开源的 Error Analysis Skill：让 Agent 在 4 分 42 秒内完成数据探索、特征聚类采样、视觉编码与三视图 Review App 搭建，由人类就地划词批注，AI 在后台实时监控、自动归纳 Taxonomy 并反向回扫历史样本，兼顾广度与深度。",
-        "在实战复盘与收尾部分，Shreya 与 Hamel 进一步分享了极具冲击力的一线发现：团队正在真实数据上系统基准测试各类商业自动评估平台，却意外发现像 Claude Code 和 Codex 这样的通用编程 Agent 在挖掘失败模式上往往比专用发现平台更全面、更深入——因为商业工具归根结底也只是别人写的一套 Prompt 与轻量脚手架，而工程师用通用 Agent 结合自身领域知识和定制化数据反而能彻底抹平差距。全片最终落回一条黄金准则：用数据触发你脑中隐秘的品味，亲手外化判断标准，再让 AI 成为高速放大这份判断力的杠杆。"
+        "In this hands-on lesson, introduced by Hamel Husain and taught by computer science professor and AI Evals co-creator Shreya Shankar, the core topic tackles one of AI engineering's biggest pitfalls: how to correctly use AI to automate AI evaluation (evals). According to LangChain's annual report, output quality is the biggest blocker to putting agents into production. While vendors like LangChain, Braintrust, and Arize all pitch an end-to-end vision of 'dump your traces into an LLM and it will automatically find and fix errors,' Shreya cuts straight to the epistemology: evals can never be fully automated—'what counts as good for your product' lives only in the developer's taste and judgment, not in the log data. And if an external tool could truly fix your product end-to-end, it could fix every competitor just as well, erasing your moat entirely.",
+        "Around the three-step eval lifecycle of Error Analysis → Measure → Improve, Shreya draws a clear division of labor between humans and AI: the further along the pipeline (quantitative measurement and prompt optimization), the more AI can shine—but the early error-analysis stage, which demands tacit taste, must never be outsourced to AI. She dissects the three most common mistakes engineering teams make: first, dumping S3 logs into Claude Code and asking vaguely for an evaluation (losing core taste signals, fabricating priorities, producing throwaway intermediate artifacts); second, reading the data only once instead of looping back repeatedly; third, applying a one-size-fits-all accuracy standard to every AI application. Using her own AI writing assistant—a case study in fighting 'AI slop'—she demos her open-source Error Analysis Skill live: the agent completes data exploration, feature-cluster sampling, visual coding, and a three-view review app in 4 minutes 42 seconds, while the human annotates selections in place and the AI monitors in real time, automatically synthesizes a taxonomy, and back-scans historical samples—covering both breadth and depth.",
+        "In the closing retrospective, Shreya and Hamel share striking field findings: teams are systematically benchmarking commercial automated eval platforms on real data, only to discover that general-purpose coding agents like Claude Code and Codex often surface failure modes more comprehensively and deeply than dedicated discovery platforms—because commercial tools are ultimately just someone else's prompts and lightweight scaffolding, while engineers using general agents with their own domain knowledge and custom data can close that gap entirely. The episode lands on a golden rule: let the data trigger the tacit taste in your head, articulate your judgment criteria by hand, then use AI as a high-speed lever that amplifies that judgment."
       ]
     },
     {
@@ -19,62 +19,62 @@
       "title": "Contrarian",
       "items": [
         {
-          "text": "AI 评估在认识论上就不可能完全自动化——“什么是好”活在开发者脑海里，根本不在日志 Trace 中。",
-          "detail": "Consensus: 共识：只要把海量线上 Agent 日志接入 LLM 驱动的自动评估平台，大模型就能自己看懂应用哪里坏了并端到端自动修好。Shreya 指出，类似“AI 写作废话感（AI Slop）”这类关键质量标准属于“看到才知道”的隐性品味，日志本身不包含你的价值判断，因此 AI 绝不可能脱离人类完成全自动发现。",
+          "text": "AI evaluation is epistemically impossible to fully automate — \"what counts as good\" lives in the developer's head, not in the trace logs.",
+          "detail": "Consensus: You can hook massive volumes of production agent logs into an LLM-powered auto-eval platform, and the model will figure out what's broken and fix it end-to-end. Shreya points out that key quality criteria — like \"AI slop\" — are隐性... replaced: are a matter of tacit taste you only recognize when you see it; logs contain none of your value judgments, so AI can never achieve fully autonomous discovery without humans.",
           "timestamp": 105,
           "timestampLabel": "1:45"
         },
         {
-          "text": "如果一个自动评估工具真能端到端帮你构建并修好产品，你的产品也就彻底失去了护城河。",
-          "detail": "Consensus: 共识：工程团队梦寐以求能买到开箱即用、全自动诊断并优化产品的“银弹”工具，以此省去枯燥的人工看数据环节。Shreya 点破背后的商业悖论：凡是通用工具能自动替你修好的问题，它同样能替所有竞争对手修好；真正构成产品差异化的唯一要素，正是你脑中独一无二的品味与判断力。",
+          "text": "If an auto-eval tool could truly build and fix your product end-to-end, your product would have no moat left.",
+          "detail": "Consensus: Engineering teams dream of buying an out-of-the-box silver-bullet tool that automatically diagnoses and optimizes their product, sparing them the tedium of eyeballing data. Shreya exposes the business paradox: any problem a general-purpose tool can auto-fix for you, it can auto-fix for every competitor too; the only real source of product differentiation is your unique taste and judgment.",
           "timestamp": 116,
           "timestampLabel": "1:56"
         },
         {
-          "text": "把 Trace 文件直接丢给 Claude Code 让它“评估我的应用”，是效率最低、误导性最强的伪自动化。",
-          "detail": "Consensus: 共识：既然编程 Agent 这么强，直接把 S3 桶或输出文件指给它，让它读完数据总结问题清单就能省事。Shreya 展示真实翻车案例指出三大硬伤：遗漏所有品味类核心缺陷；编造模糊且偏离真实优先级的“头号问题”（如笼统说“声音重复”）；每次跑新数据都要从头重读，中间定义的失败模式毫无沉淀与复用。",
+          "text": "Dumping trace files into Claude Code and saying \"evaluate my app\" is the least efficient, most misleading form of pseudo-automation.",
+          "detail": "Consensus: Since coding agents are so capable, just point them at an S3 bucket or output file and let them read everything and produce a problem list. Shreya shows real failure cases with three hard flaws: it misses all taste-based critical defects; it fabricates vague, misprioritized \"top issues\" (like a generic \"repetitive tone\"); and it re-reads from scratch on every new dataset, with zero accumulation or reuse of failure-mode definitions.",
           "timestamp": 363,
           "timestampLabel": "6:03"
         },
         {
-          "text": "千万别让 AI 替你发明新的失败模式分类（Taxonomy），人类必须垄断分类权，只让 AI 做同类的规模化检索。",
-          "detail": "Consensus: 共识：为了省力，很多人喜欢让 LLM 主动提出全新的错误类型供自己审核，以为这样能拓宽盲区。Shreya 亲身踩坑后彻底禁用了该功能：审核并反复验证“AI 的品味”体验极差，一半认同、一半不认同；远不如由人类先明确定性“我不喜欢什么”，再让 AI 把这套人类标准批量放大回扫全量数据。",
+          "text": "Never let AI invent new failure-mode taxonomy categories. Humans must monopolize classification; AI should only do at-scale retrieval of similar cases.",
+          "detail": "Consensus: To save effort, many people let the LLM propose brand-new error types for review, believing this broadens their blind spots. After getting burned firsthand, Shreya disabled the feature entirely: reviewing and re-validating \"AI's taste\" is a miserable experience, half agreeable and half not; far better to have humans explicitly define \"what I don't like\" first, then let AI scale that human standard across the full dataset.",
           "timestamp": 1312,
           "timestampLabel": "21:52"
         },
         {
-          "text": "在挖掘失败模式这件事上，通用编程 Agent（Claude Code / Codex）往往比商业专用自动 Eval 平台更彻底。",
-          "detail": "Consensus: 共识：花钱采购 LangChain、Braintrust、Arize 等垂直厂商的专用自动评估与发现平台，效果肯定强过自己拿通用编程 Agent 凑合。Shreya 与 Hamel 透露了最新真实数据基准测试的意外结果：商业自动评估工具本质上也是“别人的 Prompt 加一点脚手架”，拿通用编程 Agent 注入自身领域知识并适配自有数据，不仅能抹平差距，往往发现得更全面。",
+          "text": "For mining failure modes, general-purpose coding agents (Claude Code / Codex) are often more thorough than commercial auto-eval platforms.",
+          "detail": "Consensus: Paying for vertical vendors' dedicated auto-eval and discovery platforms — LangChain, Braintrust, Arize — surely beats cobbling things together with general coding agents. Shreya and Hamel reveal a surprising result from fresh benchmark testing: commercial auto-eval tools are essentially \"someone else's prompt plus a bit of scaffolding\"; injecting your own domain knowledge into a general coding agent and adapting it to your data not only closes the gap, it often surfaces more.",
           "timestamp": 1487,
           "timestampLabel": "24:47"
         },
         {
-          "text": "只通读一遍数据绝对挖不透错误模式，必须用“外环+内环”多轮回看已经标注过的旧样本。",
-          "detail": "Consensus: 共识：标注数据是流水线体力活，每条 Trace 仔细审过一遍打完标签就可以永久归档，回头重看是浪费时间。Shreya 基于研究与亲历证明，只有当你脑海里装入足够多样本并产生交叉联想时，新的失败模式（如反复刺眼的 AI 惯用词）才会突然涌现，这时回看第一批旧数据竟会发现大量当初漏掉的同类错误。",
+          "text": "A single read-through of the data will never excavate error patterns; you must use \"outer loop + inner loop\" rounds to revisit already-labeled old samples.",
+          "detail": "Consensus: Labeling is pipeline grunt work — once you've carefully reviewed each trace and tagged it, archive it forever; re-reviewing is a waste of time. Shreya's research and experience prove otherwise: only when enough samples are loaded in your head and cross-associations form do new failure modes (like a recurring grating AI verbal tic) suddenly pop out — and revisiting the first batch then reveals plenty of same-type errors you missed originally.",
           "timestamp": 1171,
           "timestampLabel": "19:31"
         },
         {
-          "text": "给 Trace 做聚类采样时，硬编码 Embedding + K-means 往往效果不佳，应把特征选择权交给 Agent 动态推理。",
-          "detail": "Consensus: 共识：处理大批日志或长文本输出做代表性采样时，标准机器学习套路是先跑向量 Embedding 再做 K-means 聚类。Shreya 最初也在 Skill 里这么写，后来发现向量表示往往抓不住评估真正关心的差异维度（尤其当你审的是最终文章而非过程 Trace 时），改让 Agent 自主推理数据特征并选聚类方法更灵活有效。",
+          "text": "When cluster-sampling traces, hard-coded Embedding + K-means often underperforms; hand feature selection to the agent's dynamic reasoning.",
+          "detail": "Consensus: For representative sampling of large log batches or long outputs, the standard ML playbook is embeddings first, then K-means clustering. Shreya initially wrote it that way in her skill, then found vector representations often miss the dimensions that actually matter for evaluation (especially when reviewing final articles rather than process traces); letting the agent reason about data features and choose the clustering method itself is more flexible and effective.",
           "timestamp": 780,
           "timestampLabel": "13:00"
         },
         {
-          "text": "不要给公司里所有 AI 应用设定统一的准确率门槛，内部提效工具过度投入 Eval 反而是资源错配。",
-          "detail": "Consensus: 共识：为了追求工程严谨，团队常试图制定全公司统一的 AI 质量红线，给每个内部和外部 AI 功能铺设同样重型的评估体系。Shreya 指出，像总结 Slack 聊天记录或内部数据这类内部工具并不需要极高准确率，不值得重仓做 Eval；高门槛投入必须聚焦在直接面向客户的线上产品，并从“最坏情况”倒推护栏。",
+          "text": "Don't set a uniform accuracy bar for every AI app in the company; over-investing in evals for internal productivity tools is a resource misallocation.",
+          "detail": "Consensus: In pursuit of engineering rigor, teams often impose one company-wide AI quality threshold, rolling out equally heavy eval infrastructure for every internal and external feature. Shreya notes that internal tools — like summarizing Slack threads or internal data — don't need high accuracy and don't merit heavy eval investment; high-bar investment must focus on customer-facing production products, with guardrails back-derived from worst-case scenarios.",
           "timestamp": 1370,
           "timestampLabel": "22:50"
         },
         {
-          "text": "AI 帮你现场生成的评估 Review UI 不需要精美完美，哪怕配色撞车也能大幅放大人工看数据的效率。",
-          "detail": "Consensus: 共识：要做人机协同标注工具，要么花几周让前端工程师开发精美稳定的内部平台，要么嫌弃 AI 生成的粗糙页面没法用。Shreya 现场演示用 Agent 仅花 4 分 42 秒拼出的简陋页面（甚至把两个图例都标成了橙色），强调这类一次性审查工具只需帮人通过视觉编码和三视图快速看透数据即可，不必以商业产品标准苛求 UI。",
+          "text": "An AI-generated review UI doesn't need to be polished — even with clashing colors, it massively amplifies how efficiently humans can review data.",
+          "detail": "Consensus: For human-in-the-loop labeling tools, teams either spend weeks having frontend engineers build a polished internal platform or dismiss AI-generated pages as too crude to use. Shreya demos live an agent-built page thrown together in 4 minutes 42 seconds (it even colored both legends orange), stressing that such one-off review tools only need to help humans rapidly see through data via visual encoding and a three-pane view — no commercial-grade UI standards required.",
           "timestamp": 877,
           "timestampLabel": "14:37"
         },
         {
-          "text": "人类无法靠“20 个问题”凭空向 AI 讲清自己的品味，看真实数据才是触发并外化隐性判断的最佳开关。",
-          "detail": "Consensus: 共识：写第一版 System Prompt 时，开发者总觉得只要在动手前把需求想清楚、或者让 AI 多问自己几个问题，就能把偏好提前写进提示词。Shreya 坦言自己在开发写作助手 V1 时完全意识不到讨厌句内冒号或对比句式，直到直面真实输出才瞬间被触发；目前尚无任何纯问答能替代亲眼看数据。",
+          "text": "Humans can't convey their taste to AI through \"20 questions\" alone; looking at real data is the best switch for triggering and externalizing tacit judgment.",
+          "detail": "Consensus: When writing a first system prompt, developers assume that thinking requirements through beforehand — or having the AI ask them several questions — will let them encode preferences upfront. Shreya admits that while building her writing assistant V1 she had no idea she hated intra-sentence colons and contrastive constructions; only facing real output triggered the realization. No pure Q&A format can yet replace seeing the data with your own eyes.",
           "timestamp": 1609,
           "timestampLabel": "26:49"
         }
@@ -86,68 +86,68 @@
       "title": "Pull Quotes",
       "items": [
         {
-          "text": "你无法完全自动化 AI 评估的原因是认识论层面的：对你的产品而言什么是“好”，活在你的脑海里，而不是日志 Trace 里。",
-          "detail": "从认识论根本破除端到端自动评估工具的神话，阐明人类隐性品味不可替代。 —— Shreya Shankar",
+          "text": "The reason you can't fully automate AI evaluation is epistemological: what counts as 'good' for your product lives in your head, not in your traces.",
+          "detail": "Tearing down the myth of end-to-end automated eval tools at an epistemological level, showing that tacit human taste is irreplaceable. — Shreya Shankar",
           "timestamp": 105,
           "timestampLabel": "1:45"
         },
         {
-          "text": "如果一个工具真能全自动帮你做好并修好产品，它就能替所有竞争对手做到同样的事——你的判断力是产品唯一的差异化壁垒。",
-          "detail": "揭示全自动 Eval 的商业悖论，点明开发者品味的核心商业价值。 —— Shreya Shankar",
+          "text": "If a tool could truly fully automate and fix your product for you, it could do the same for every competitor—your judgment is the only differentiation moat your product has.",
+          "detail": "Exposing the commercial paradox of fully automated evals and pinpointing the core business value of developer taste. — Shreya Shankar",
           "timestamp": 116,
           "timestampLabel": "1:56"
         },
         {
-          "text": "我们应该把 AI 评估工具看作一种杠杆：帮开发者把藏在脑海里的判断力更快地表达出来，并规模化应用到产品生命周期中。",
-          "detail": "重新定义 AI 在评估工作流中的正确角色定位。 —— Shreya Shankar",
+          "text": "We should think of AI eval tools as a lever: helping developers express the judgment hidden in their heads faster, and scale it across the product lifecycle.",
+          "detail": "Redefining AI's proper role in evaluation workflows. — Shreya Shankar",
           "timestamp": 135,
           "timestampLabel": "2:15"
         },
         {
-          "text": "在 AI 评估里同样存在帕累托法则：数据中 80% 的质量问题，往往是由 20% 的高频失败模式造成的。",
-          "detail": "解释为什么必须在错误分析之后紧跟量化测量步骤，按发生频率排优先级。 —— Shreya Shankar",
+          "text": "Pareto applies in AI evaluation too: 80% of the quality problems in your data are usually caused by 20% of the high-frequency failure modes.",
+          "detail": "Why the quantitative measurement step must immediately follow error analysis, prioritized by frequency. — Shreya Shankar",
           "timestamp": 290,
           "timestampLabel": "4:50"
         },
         {
-          "text": "我极不喜欢去审核和验证“AI 的品味”；由我先说出我的判断，再让 Agent 把我的标准规模化套用到海量 Trace 上，体验要好得多。",
-          "detail": "解释为何严禁 AI 擅自新增错误分类，只让它执行同类例证检索。 —— Shreya Shankar",
+          "text": "I really hate auditing and validating 'AI's taste'; it works far better for me to state my judgment first, then let the agent apply my criteria at scale across thousands of traces.",
+          "detail": "Why AI is strictly forbidden from inventing new error categories—it only does similar-example retrieval. — Shreya Shankar",
           "timestamp": 1322,
           "timestampLabel": "22:02"
         },
         {
-          "text": "当你脑海里装入的 Trace 越多，不同样本之间的交叉碰撞才会火花四溅，激发出你之前根本没意识到的新失败模式。",
-          "detail": "阐明为何绝对不能只看一遍数据，而必须循环回看已标注样本。 —— Shreya Shankar",
+          "text": "The more traces you load into your head, the more they collide and spark against each other, surfacing new failure modes you never even realized existed.",
+          "detail": "Why you must never read the data just once—you have to loop back over the examples you've already labeled. — Shreya Shankar",
           "timestamp": 1191,
           "timestampLabel": "19:51"
         },
         {
-          "text": "我只要把开放式的直觉吐槽随手丢出来，而归类、建 Taxonomy、追踪进度这些枯燥琐碎的活，全部交给后台监控的 AI Agent 去干。",
-          "detail": "概括人机协同交互式错误分析的最佳分工状态。 —— Shreya Shankar",
+          "text": "I just toss out open-ended, gut-reaction gripes, and leave all the tedious grunt work—categorizing, building the taxonomy, tracking progress—to the AI agent monitoring things in the background.",
+          "detail": "The ideal division of labor in human-AI collaborative error analysis. — Shreya Shankar",
           "timestamp": 1066,
           "timestampLabel": "17:46"
         },
         {
-          "text": "哪怕用的是当下最顶尖的 Agent，它也不会永远听话完美，你在实战中依然需要不断哄着它、敲打它按规范干活。",
-          "detail": "现场直播演示发现 Agent 漏调监控工具后的真实吐槽与经验之谈。 —— Shreya Shankar",
+          "text": "Even with the most cutting-edge agent, it won't always behave perfectly—you'll still need to coax it and push it to follow the spec in real-world use.",
+          "detail": "A live-demo venting session and hard-won lessons after catching the agent skipping a monitoring tool call. — Shreya Shankar",
           "timestamp": 1037,
           "timestampLabel": "17:17"
         },
         {
-          "text": "很多商业自动评估工具之所以没法比 Codex 或 Claude Code 带来多大提升，是因为剥开外壳，它们归根结底也只是“别人的 Prompt”。",
-          "detail": "揭示商业自动 Eval 平台在真实基准测试中难敌通用编程 Agent 的底层原因。 —— Hamel Husain",
+          "text": "The reason many commercial automated eval tools can't beat Codex or Claude Code is that, stripped of the packaging, they're ultimately just 'someone else's prompts.'",
+          "detail": "The underlying reason commercial automated eval platforms struggle to match general-purpose coding agents on real benchmarks. — Hamel Husain",
           "timestamp": 1517,
           "timestampLabel": "25:17"
         },
         {
-          "text": "不要试图给所有 AI 应用划定一刀切的准确率红线；先代入用户视角推演“可能发生的最坏情况”，再倒推你需要什么评估和护栏。",
-          "detail": "给出按业务风险分级设计 Eval 体系与安全护栏的实操方法。 —— Shreya Shankar",
+          "text": "Don't try to draw a one-size-fits-all accuracy red line for every AI application; first step into the user's shoes and reason through 'the worst thing that could happen,' then work backward to what evals and guardrails you need.",
+          "detail": "A practical method for designing eval systems and safety guardrails tiered by business risk. — Shreya Shankar",
           "timestamp": 1570,
           "timestampLabel": "26:10"
         },
         {
-          "text": "目前还没有任何靠 AI 玩“20 个问题”就能逼出你脑中隐性品味的方法，亲眼看数据永远是触发并外化判断力的最佳途径。",
-          "detail": "全片收尾升华，重申人在评估闭环中不可消除的核心地位。 —— Shreya Shankar",
+          "text": "No AI can yet play \"20 questions\" to draw out your implicit tastes—seeing the data with your own eyes remains the best way to trigger and externalize judgment.",
+          "detail": "Closing takeaway of the whole piece, reaffirming the irreplaceable core role of humans in the evaluation loop. — Shreya Shankar",
           "timestamp": 1619,
           "timestampLabel": "26:59"
         }
@@ -159,50 +159,50 @@
       "title": "Sharp Takes",
       "items": [
         {
-          "text": "鼓吹“端到端全自动 Eval”的厂商愿景虽美，但在认识论上根本是个伪命题。",
-          "detail": "日志里只记录了模型说了什么，根本不包含你对产品调性的隐性期待；把核心判断外包给厂商黑盒工具，既抓不到真正要命的品味缺陷，还会彻底抹平产品的差异化优势。",
+          "text": "The vendor vision of \"end-to-end fully automated evals\" sounds beautiful, but it's epistemologically a false premise.",
+          "detail": "Logs only capture what the model said—they contain none of your implicit expectations about product tone. Outsourcing core judgment to vendor black-box tools misses the taste flaws that actually matter and flattens your product's differentiation entirely.",
           "timestamp": 96,
           "timestampLabel": "1:36"
         },
         {
-          "text": "商业自动评估平台剥开外壳，本质不过是“别人写的一段 Prompt”。",
-          "detail": "Hamel Husain 与 Shreya 在真实数据基准测试中发现，专用自动 Eval 平台相比 Claude Code/Codex 并没有显著增益，自己用通用编程 Agent 注入业务领域知识反而更彻底。",
+          "text": "Strip away the shell of commercial auto-eval platforms and they're just \"someone else's prompt.\"",
+          "detail": "On real-world benchmarks, Hamel Husain and Shreya found dedicated auto-eval platforms offer no significant edge over Claude Code/Codex—injecting your own domain knowledge via a general-purpose coding agent is actually more thorough.",
           "timestamp": 1517,
           "timestampLabel": "25:17"
         },
         {
-          "text": "互联网上超过一半的文章如今读起来都充满明显的 AI 废话味（AI Slop）。",
-          "detail": "引用 Graphite 统计数据点出当前生成式内容泛滥的严峻现状，而定义和根除“废话感”恰恰没有传统机器学习里的标准标签，必须靠深度错误分析逐条捕获。",
+          "text": "Over half the articles on the internet now read with an unmistakable AI-slop flavor.",
+          "detail": "Citing Graphite's statistics, this underscores how severe the generative-content flood has become—and since \"slop-iness\" has no standard label in traditional ML, it must be captured one by one through deep error analysis.",
           "timestamp": 221,
           "timestampLabel": "3:41"
         },
         {
-          "text": "把日志扔给编程 Agent 一句话求评估，它不仅找不准重点，还会自信地编造最高优先级。",
-          "detail": "真实测试中 Agent 会给出类似“声音极度重复”这种空洞笼统的头号问题，掩盖真正致命的幻觉或怪异措辞，而且每次重跑都零复用、纯烧 Token。",
+          "text": "Ask a coding agent to evaluate your logs with a single sentence, and it won't find the real issues—it'll confidently invent a top priority instead.",
+          "detail": "In real tests, agents produce vacuous headline issues like \"voices extremely repetitive,\" masking genuinely fatal hallucinations or odd phrasing—and every rerun starts from zero, purely burning tokens.",
           "timestamp": 420,
           "timestampLabel": "7:00"
         },
         {
-          "text": "让 AI 自己总结新错误分类纯属自找麻烦，人类根本不想花精力去审“AI 的品味”。",
-          "detail": "Shreya 曾尝试让 Agent 自动扩充失败模式 Taxonomy，结果陷入无休止地对 AI 建议点头或否决的疲惫循环；正确做法是严格锁死分类权在人类手里。",
+          "text": "Having AI summarize new error taxonomies is asking for trouble—humans don't want to spend energy reviewing \"AI's taste.\"",
+          "detail": "Shreya tried having an agent auto-expand a failure-mode taxonomy and got stuck in an exhausting loop of nodding or rejecting AI suggestions endlessly; the right move is to lock taxonomy authority strictly in human hands.",
           "timestamp": 1322,
           "timestampLabel": "22:02"
         },
         {
-          "text": "市面上根本不存在任何一个自动评估工具，能以高精确度找出你所有的失败模式。",
-          "detail": "即便是最强的通用编程 Agent 在回扫历史样本时也无法做到 100% 穷尽漏网之鱼，所有自动化手段都只能作为加速人类审查的辅助，绝不能当全权质检员。",
+          "text": "No automated eval tool on the market can find all your failure modes with high precision.",
+          "detail": "Even the strongest general-purpose coding agents can't guarantee 100% coverage when rescanning historical samples. Every automation should serve only as an accelerator for human review—never as the final quality gate.",
           "timestamp": 1507,
           "timestampLabel": "25:07"
         },
         {
-          "text": "如今哪怕是最顶级的 AI Agent，做前端 UI 生成也还有很长的路要走。",
-          "detail": "演示中 Agent 莫名其妙堆砌大量无用标签胶囊（pills/chips），甚至在聚类地图里把两种不同状态都涂成橙色，工程团队要学会容忍粗糙工具、别把时间浪费在修内部页面的颜值上。",
+          "text": "Even today's top AI agents still have a long way to go on frontend UI generation.",
+          "detail": "In the demo, the agent inexplicably piled on useless pills/chips and even colored two different states orange in a clustered map. Engineering teams should learn to tolerate rough tools and not waste time polishing the looks of internal pages.",
           "timestamp": 877,
           "timestampLabel": "14:37"
         },
         {
-          "text": "对内部 Slack 摘要工具投入重型 Eval 体系，纯粹是拿大炮打蚊子。",
-          "detail": "盲目追求全公司统一的准确率门槛只会拖垮迭代节奏；低风险内部工具够用即可，把宝贵的人工审查与严格护栏留给面向外部客户的生死线场景。",
+          "text": "Building a heavy eval system for an internal Slack summarization tool is using a cannon to kill a mosquito.",
+          "detail": "Blindly enforcing company-wide accuracy thresholds only drags down iteration speed. Low-risk internal tools just need to be good enough—reserve precious human review and strict guardrails for external-facing, do-or-die scenarios.",
           "timestamp": 1391,
           "timestampLabel": "23:11"
         }
@@ -214,44 +214,44 @@
       "title": "Stories",
       "items": [
         {
-          "text": "把 S3 日志直接丢给 Claude Code 评估的真实翻车截图",
-          "detail": "很多人喜欢直接打开 Claude Code 丢一句“这是我 S3 桶里的全部 Trace，帮我评估下应用”。Shreya 展示了未经 PS 的真实运行截图：Agent 煞有介事地读完数据并思考 5 分钟后，给出了看似合理的清单，并把“极度重复的语调”定为头号缺陷。但这个结论不仅空洞模糊，还完全漏掉了业务方真正介意的怪异短语或事实幻觉，且下批新日志进来时一切又要从零重算。\nLesson: 绝不要用“一句话外包”的方式偷懒做评估，必须把错误定义与中间产出持久化沉淀到代码或记忆文件中。",
+          "text": "Real screenshot of throwing S3 logs straight into Claude Code for evaluation — and it flopping",
+          "detail": "Many people love to open Claude Code and say: \"Here are all the traces from my S3 bucket, evaluate my app for me.\" Shreya showed a real, un-doctored run without prompt structuring: the agent dutifully read the data, pondered for five minutes, then produced a plausible-looking list and named \"extremely repetitive tone\" as the number-one flaw. But that conclusion was not only vague and empty — it completely missed the odd phrases and factual hallucinations the business side actually cared about, and everything would have to be recomputed from scratch when the next batch of logs arrived.\nLesson: Never lazily outsource evaluation with a one-liner. You must persist error definitions and intermediate outputs into code or memory files.",
           "timestamp": 363,
           "timestampLabel": "6:03"
         },
         {
-          "text": "4 分 42 秒现场跑出三视图审查 App：开源 Skill 实战拆解",
-          "detail": "针对研究组自研 AI 写作助手生成的 33 篇博客文章，Shreya 现场未做任何预录，直接调用自己开源的 Error Analysis Skill。Agent 先运行 Shell 命令探查 JSON 结构，自主推理特征聚出 6 个簇并抽取 21 篇代表样本，随后编写本地服务器与单页 HTML 应用，全程仅耗时 4 分 42 秒，即交付出包含单条审查视图、聚类地图视图与失败模式树状进度视图的定制化人机协同工作台。\nLesson: 与其苦等几周让前端从零开发标注后台，不如用可复用的 Agent Skill 在 5 分钟内针对当前数据集动态生成专属审查界面。",
+          "text": "Building a three-view review app live in 4 minutes 42 seconds: hands-on breakdown of an open-source Skill",
+          "detail": "On 33 blog posts generated by her research group's in-house AI writing assistant, Shreya ran her open-source Error Analysis Skill live with zero pre-recording. The agent first ran shell commands to probe the JSON structure, reasoned on its own to cluster the data into 6 clusters and sample 21 representative items, then wrote a local server and a single-page HTML app — all in just 4 minutes 42 seconds. The result: a bespoke human-in-the-loop workbench with an individual-review view, a cluster map view, and a failure-mode tree progress view.\nLesson: Rather than waiting weeks for frontend engineers to build an annotation dashboard from scratch, use a reusable Agent Skill to generate a purpose-built review UI for your current dataset in under 5 minutes.",
           "timestamp": 708,
           "timestampLabel": "11:48"
         },
         {
-          "text": "直播现场的“不完美”插曲：撞色图例与偷懒的监控 Agent",
-          "detail": "现场跑出来的审查界面并不完美：聚类图里 Agent 居然把两种不同含义的状态都标成了橙色；更尴尬的是，当 Shreya 就地划词提交批注后，本该在后台通过 Monitor 工具实时响应并更新分类树的 Agent 居然毫无动静。Shreya 当场敲打 Agent“为什么没按 Skill 要求用 Monitor 工具”，提醒后监控事件立刻被触发，3 条批注瞬间被归纳为“非正式残缺句与冒号插入”和“对比句式”两大类别并同步进进度视图。\nLesson: 把顶尖 Agent 接入真实工作流时，要预期它会偶发偷懒或犯傻，通过持久化本地文件、及时追问纠偏，依然能换来极高的综合提效。",
+          "text": "\"Imperfect\" moments on live stream: clashing legend colors and a lazy monitoring agent",
+          "detail": "The review UI that emerged live wasn't perfect: in the cluster chart, the agent labeled two statuses with different meanings in the same orange color. More awkwardly, after Shreya highlighted text and submitted an annotation, the agent — which was supposed to respond in real time via the Monitor tool and update the classification tree — did absolutely nothing. Shreya scolded it on the spot: \"Why didn't you use the Monitor tool as the Skill requires?\" After the nudge, the monitor event fired immediately, and the 3 annotations were instantly organized into two categories — \"informal incomplete sentences and colon insertions\" and \"contrast constructions\" — synced into the progress view.\nLesson: When plugging top-tier agents into real workflows, expect occasional laziness or silliness. With persistent local files and timely follow-up corrections, you can still reap huge net productivity gains.",
           "timestamp": 927,
           "timestampLabel": "15:27"
         },
         {
-          "text": "开发写作助手 V1 时的认知盲区：直到看数据才发现自己讨厌冒号",
-          "detail": "Shreya 坦言，在动手写第一版 AI 写作助手时，她压根没意识到要把“不要在句子里滥用冒号”“每个句子必须是完整句”“禁用‘它不是 X，而是 Y’的对比套话”写进 System Prompt——当时她潜意识里觉得“AI 应该天生就知道怎么写好文章”。直到打开审查界面逐行划词吐槽公寓盆栽文章里的别扭表达，这些隐匿在潜意识里的写作品味才被瞬间激活并具象化。\nLesson: 好的提示词和评估标准从来不是靠上线前拍脑袋写出来的，而是对着真实模型输出一行行“被恶心到”之后逼出来的。",
+          "text": "The blind spot while building writing assistant V1: only seeing the data revealed she hates colons",
+          "detail": "Shreya admits that when writing the first version of her AI writing assistant, she never thought to put things like \"don't overuse colons,\" \"every sentence must be complete,\" or \"ban the 'it's not X, it's Y' contrast cliché\" into the system prompt — subconsciously she assumed \"AI should just naturally know how to write well.\" It was only when she opened the review UI and started highlighting awkward phrasing in an article about apartment houseplants, line by line, that these latent writing tastes were instantly activated and made explicit.\nLesson: Good prompts and evaluation criteria are never dreamed up before launch — they're forced out after being genuinely disgusted by real model outputs, line by line.",
           "timestamp": 976,
           "timestampLabel": "16:16"
         },
         {
-          "text": "审到第三篇文章才惊觉“matters”滥用症：回看旧样本的连锁发现",
-          "detail": "在逐篇人工审查 AI 生成的博客时，Shreya 前两篇都没察觉异样，直到读到第三篇才突然刺眼地发现文章里高频冒出“matters”这个词（such a matters、it matters in hindsight）。她立刻回头翻看前两篇已经标完的文章，果然每篇都藏着同样的 AI 腔调——“一旦我告诉你这个词，你以后刷 X 就再也无法视而不见”。随后她让 Agent 拿刚标出的残缺句与对比句式反向重扫所有已标和未标样本，通过 Agent Suggestions 标签页一键采纳了大量漏网之鱼。\nLesson: 错误分析不是一次性单向流水线，必须多轮循环回看旧样本，并让 Agent 拿人类的新标准做全量回溯查漏。",
+          "text": "Only at the third article did she notice the \"matters\" abuse: a chain of discoveries from revisiting old samples",
+          "detail": "While manually reviewing AI-generated blogs one by one, Shreya noticed nothing off in the first two articles. It was only at the third that the word \"matters\" suddenly jumped out with jarring frequency (\"such a matters,\" \"it matters in hindsight\"). She immediately went back to the two articles she'd already annotated — and sure enough, both hid the same AI-ism: \"once I tell you this word, you'll never be able to unsee it on X again.\" She then had the agent rescan all annotated and unannotated samples using the newly flagged incomplete sentences and contrast constructions, and bulk-accepted a pile of missed cases via the Agent Suggestions tab.\nLesson: Error analysis is not a one-shot, one-way pipeline. You must loop back through old samples across multiple rounds, and have the agent retroactively apply your new human-defined standards to everything.",
           "timestamp": 1209,
           "timestampLabel": "20:09"
         },
         {
-          "text": "主动砍掉 Embedding + K-means 硬编码：把聚类决策权还给 Agent",
-          "detail": "在开发第一版 Error Analysis Skill 时，Shreya 按照经典数据科学习惯，明确写死让 AI 先对所有 Trace 做向量 Embedding，再用 K-means 聚类抽样。但在把 Skill 复用到数据科学 Agent 轨迹分析与 AI 写作文章评估后，她发现向量嵌入往往并不是最能体现业务差异的特征表示。于是她果断把指令改成高度开放的“自己去发现数据中有用的区分特征并决定最佳聚类方式”，让具备推理能力的 Agent 因地制宜。\nLesson: 编写 Agent Skill 时切忌用过时的机器学习定式过度框死实现细节，应保留适度开放空间让模型随数据结构动态推理，并在每次使用后把体验反馈回写进 Skill 持续迭代。",
+          "text": "Proactively cutting hardcoded Embedding + K-means: handing clustering decisions back to the agent",
+          "detail": "When building the first version of her Error Analysis Skill, Shreya followed classic data-science habits and explicitly hardcoded the steps: embed all traces as vectors, then cluster-sample with K-means. But after reusing the Skill on data-science agent trajectory analysis and AI writing article evaluation, she found vector embeddings often weren't the feature representation that best captured business-relevant differences. So she decisively rewrote the instruction to be highly open: \"discover useful distinguishing features in the data yourself and decide the best way to cluster,\" letting the reasoning-capable agent adapt to the data at hand.\nLesson: When writing Agent Skills, avoid over-constraining implementation details with outdated ML recipes. Leave moderate room for the model to reason dynamically based on the data structure, and feed each use's experience back into the Skill for continuous iteration.",
           "timestamp": 780,
           "timestampLabel": "13:00"
         },
         {
-          "text": "真实数据横评商业自动 Eval 平台：通用编程 Agent 意外胜出",
-          "detail": "为了摸清市面上自动评估工具的真实成色，Hamel Husain 与 Antariksha Dasgupta 牵头对多家主流商业自动 Eval 发现平台展开真实数据基准测试。原本以为专精垂直工具会占尽优势，结果却让 Shreya 大感意外：Claude Code、Codex 这类通用编程 Agent 找出的失败模式往往比专用商业平台更全面、更深入。Hamel 点破真相：商业工具背后不过是厂商写死的通用 Prompt，而开发者用通用编程 Agent 结合自有代码库与业务经验完全能后来居上。\nLesson: 在重金采购重型第三方自动评估平台前，先用通用编程 Agent 搭配自研 Skill 在自家真实日志上跑一轮，往往成本更低、洞察更准。",
+          "text": "Benchmarking commercial auto-eval platforms on real data: general-purpose coding agents surprisingly win",
+          "detail": "To gauge the real quality of the auto-evaluation tools on the market, Hamel Husain and Antariksha Dasgupta led a benchmark of several mainstream commercial auto-eval discovery platforms on real data. The expectation was that specialized vertical tools would dominate — but the result surprised even Shreya: general-purpose coding agents like Claude Code and Codex often surfaced failure modes more comprehensively and more deeply than the dedicated commercial platforms. Hamel cut to the truth: behind commercial tools is nothing more than a vendor's frozen generic prompt, while developers wielding general-purpose coding agents plus their own codebase and domain knowledge can readily come out ahead.\nLesson: Before spending big on a heavyweight third-party auto-eval platform, first run a general-purpose coding agent with your own Skill on your real logs — it's usually cheaper and yields sharper insights.",
           "timestamp": 1477,
           "timestampLabel": "24:37"
         }
@@ -263,62 +263,62 @@
       "title": "Playbook",
       "items": [
         {
-          "text": "三步评估闭环法则：严格遵循“错误分析 → 量化测量 → 迭代改进”迭代螺旋",
-          "detail": "不要跳过分析直接盲改 Prompt。先人机协同从真实输出中挖出具体失败模式，再统计各类错误的出现频次（抓出导致 80% 问题的 20% 头号元凶），最后按优先级改 Prompt、换模型或微调，并随产品演进持续循环。",
+          "text": "Three-step evaluation loop rule: strictly follow the iterative spiral of \"error analysis → quantitative measurement → iterative improvement\"",
+          "detail": "Don't skip analysis and blindly tweak prompts. First, use human-AI collaboration to mine concrete failure modes from real outputs; then tally the frequency of each error type (pinpointing the top 20% of culprits causing 80% of problems); finally, iterate on prompts, swap models, or fine-tune by priority, and keep looping as the product evolves.",
           "timestamp": 164,
           "timestampLabel": "2:44"
         },
         {
-          "text": "自动化梯度分配法则：前期靠人定品味，后期靠 AI 提效率",
-          "detail": "错误分析（发现未知缺陷）高度依赖主观品味，AI 只能做辅助工具；一旦错误定义清晰，进入中期的量化打分和后期的提示词爬坡优化，就可以大幅提高 AI 自动化占比。",
+          "text": "Automation gradient rule: humans set taste early on, AI drives efficiency later",
+          "detail": "Error analysis (discovering unknown defects) depends heavily on subjective taste, so AI can only assist; once error definitions are crisp, you can dramatically raise AI automation levels in the mid-stage quantitative scoring and the late-stage prompt hill-climbing.",
           "timestamp": 320,
           "timestampLabel": "5:20"
         },
         {
-          "text": "中间产物持久化法则：把所有失败模式与标注沉淀进文件与代码",
-          "detail": "杜绝在一次性对话框里做完分析就丢弃的做法。把每一条人工批注、失败模式定义和分类体系都持久化落盘保存，确保新批次 Trace 进来时可以不断复用、累积学习，而不是每次从头烧算力重来。",
+          "text": "Persist intermediate artifacts rule: store all failure modes and annotations in files and code",
+          "detail": "Never do analysis in a throwaway chat and discard it. Persist every human annotation, failure mode definition, and classification taxonomy to disk, so that when new batches of traces arrive you can reuse them and accumulate learning instead of burning compute from scratch each time.",
           "timestamp": 467,
           "timestampLabel": "7:47"
         },
         {
-          "text": "定制三视图审查法则：用“单条视图 + 聚类地图 + 进度树图”对抗看数据疲劳",
-          "detail": "人工硬啃原始 JSON 日志极易疲惫。让 Agent 先做特征聚类采样，再用不同颜色做视觉编码，搭建包含 Trace Viewer、Map View 和 Progress View 的三视图界面，并支持划词就地批注，将审查阻力降到最低。",
+          "text": "Custom three-view review rule: fight data-review fatigue with \"single-item view + cluster map + progress tree\"",
+          "detail": "Manually grinding through raw JSON logs is exhausting. Have an agent first do feature clustering and sampling, then apply visual encoding with distinct colors, build an interface with a Trace Viewer, Map View, and Progress View, and support in-place annotation by text selection—minimizing review friction.",
           "timestamp": 580,
           "timestampLabel": "9:40"
         },
         {
-          "text": "广度与深度双优法则：分类覆盖要全，每类都要攒够多条典型例证",
-          "detail": "在交互式错误分析过程中，借助进度树图同时盯住两个维度：广度上尽可能穷尽不同类型的失败模式，深度上为每一种失败模式收集多条代表性反例，为后续写精准裁判和量化测量打好样本底座。",
+          "text": "Breadth and depth dual-optimization rule: cover the classification space fully, and gather multiple typical examples per category",
+          "detail": "During interactive error analysis, use the progress tree to track two dimensions at once: breadth—exhaustively enumerate different failure mode types; depth—collect multiple representative counterexamples for each failure mode, laying a solid sample foundation for precise judges and quantitative measurement later.",
           "timestamp": 654,
           "timestampLabel": "10:54"
         },
         {
-          "text": "双环回看法则：外环多轮重访数据，内环单条深挖假设",
-          "detail": "绝不满足于“一遍过”标注。采用外环（多次回头重扫已标注样本）与内环（在单条数据内迭代验证多个缺陷假设）结合的节奏，一旦新灵感浮现，立刻让 AI 拿着新标签去反向回扫所有历史与未标数据。",
+          "text": "Double-loop retrospection rule: the outer loop revisits data across rounds; the inner loop digs deep into hypotheses on a single item",
+          "detail": "Never settle for one-pass annotation. Combine an outer loop (repeatedly rescanning already-annotated samples) with an inner loop (iteratively testing multiple defect hypotheses within a single data point); the moment a new insight emerges, immediately have the AI back-scan all historical and unlabeled data with the new label.",
           "timestamp": 1351,
           "timestampLabel": "22:31"
         },
         {
-          "text": "分类权人类垄断法则：人定 Taxonomy，AI 只做候选召回",
-          "detail": "明确划定人机边界：只允许人类新增、修改或合并失败模式类别，禁止 Agent 擅自造新词塞进分类树；把 Agent 的检索与监控能力集中在“按人类已定义的类别，去全量数据里找漏网样本并交给人类一键采纳/拒绝”。",
+          "text": "Human monopoly on taxonomy rule: humans define the taxonomy, AI only does candidate recall",
+          "detail": "Draw a clear human-AI boundary: only humans may add, modify, or merge failure mode categories—agents are forbidden from inventing new terms into the taxonomy tree; concentrate the agent's retrieval and monitoring power on \"searching the full dataset for missed samples under human-defined categories and handing them to humans for one-click accept/reject.\"",
           "timestamp": 1312,
           "timestampLabel": "21:52"
         },
         {
-          "text": "最坏情况倒推护栏法则：先代入用户推演灾难场景，再分级设准确率门槛",
-          "detail": "把代码库、应用描述和样本 Trace 喂给 Claude Code 或 Codex，让它代入真实用户视角推演“最糟糕可能出什么事”（如记者写作助手泄露隐私素材或篡改引用来源），据此区分内部工具与外部客户产品，反向定出必备的 Eval 与安全护栏。",
+          "text": "Worst-case guardrail rule: first role-play as the user to simulate disaster scenarios, then set tiered accuracy thresholds",
+          "detail": "Feed your codebase, app description, and sample traces to Claude Code or Codex and have it role-play as a real user to reason through \"what's the worst that could happen\" (e.g., a journalist's writing assistant leaking private sources or altering citations). Use that to distinguish internal tools from external customer products, and work backwards to define required evals and safety guardrails.",
           "timestamp": 1418,
           "timestampLabel": "23:38"
         },
         {
-          "text": "Skill 活文档迭代法则：把对 AI 审查界面的每次吐槽都回写进 Skill",
-          "detail": "不要指望第一版评估 Skill 就一劳永逸。每次看到 Agent 生成多余的胶囊标签、漏掉监控调用或选错视觉编码，就把纠偏指令反哺写进 Skill 提示词，让你的专属评估助手越用越顺手。",
+          "text": "Skill as living document rule: write every complaint about the AI review interface back into the Skill",
+          "detail": "Don't expect the first version of an evaluation Skill to be a one-and-done fix. Every time you see the agent generate redundant capsule tags, miss a monitored call, or pick the wrong visual encoding, feed the corrective instruction back into the Skill prompt—so your custom evaluation assistant keeps getting better with use.",
           "timestamp": 830,
           "timestampLabel": "13:50"
         },
         {
-          "text": "先通用后专用法则：采购昂贵自动 Eval 平台前，先用通用编程 Agent 打底",
-          "detail": "既然商业自动评估工具底层大多只是通用 Prompt 封装，团队应优先把业务领域知识注入 Claude Code/Codex 配合定制数据脚本跑通错误发现，看清真实缺口后再评估是否需要额外商业软件。",
+          "text": "General before specialized rule: before buying an expensive automated eval platform, build a foundation with general-purpose coding agents",
+          "detail": "Since most commercial automated evaluation tools are just generic prompt wrappers under the hood, teams should first inject domain knowledge into Claude Code/Codex paired with custom data scripts to get error discovery working, then assess whether extra commercial software is truly needed once the real gaps are visible.",
           "timestamp": 1528,
           "timestampLabel": "25:28"
         }
@@ -330,56 +330,56 @@
       "title": "Chapters",
       "items": [
         {
-          "text": "开场与破题：为什么全自动 Eval 在认识论上不可能",
-          "detail": "00:00:06–00:02:34 · Hamel 引出 Shreya Shankar，拆解厂商“全自动找错修复”愿景的认识论死穴，阐明开发者判断力是产品唯一差异化壁垒。",
+          "text": "Opening and framing: why fully automated evals are epistemologically impossible",
+          "detail": "00:00:06–00:02:34 · Hamel introduces Shreya Shankar, unpacking the epistemological fatal flaw in vendors' \"fully automated error-finding and fixing\" vision and arguing that developer judgment is the only differentiating moat for products.",
           "timestamp": 6,
           "timestampLabel": "0:06"
         },
         {
-          "text": "三步评估生命周期与人机分工曲线",
-          "detail": "00:02:34–00:05:52 · 以反“AI Slop”的 AI 写作助手为例，讲解错误分析、量化测量（80/20 法则）与改进闭环，明确 AI 越往后越能自动化。",
+          "text": "The three-step eval lifecycle and the human-AI division of labor curve",
+          "detail": "00:02:34–00:05:52 · Using an anti-\"AI Slop\" AI writing assistant as an example, explains error analysis, quantitative measurement (the 80/20 rule), and the improvement loop, clarifying that AI can automate more as you go later in the process.",
           "timestamp": 154,
           "timestampLabel": "2:34"
         },
         {
-          "text": "误区一：把日志直接扔给编程 Agent 求评估的三大硬伤",
-          "detail": "00:05:52–00:08:25 · 展示 Claude Code 真实翻车截图，剖析漏掉品味缺陷、编造优先级与无法持久化复用三大痛点，引出分步人机协同方案。",
+          "text": "Mistake #1: the three fatal problems of dumping logs straight into a coding agent for evals",
+          "detail": "00:05:52–00:08:25 · Shows real Claude Code failure screenshots, dissecting missed taste-level flaws, fabricated priorities, and the inability to persist and reuse results, then introducing a step-by-step human-AI collaboration approach.",
           "timestamp": 352,
           "timestampLabel": "5:52"
         },
         {
-          "text": "开源 Error Analysis Skill 的五步设计蓝图",
-          "detail": "00:08:25–00:11:13 · 拆解数据探查、视觉编码、三视图审查应用（单条/地图/进度）、聚类采样与后台实时监控（广度与深度兼顾）完整架构。",
+          "text": "The five-step design blueprint of the open-source Error Analysis Skill",
+          "detail": "00:08:25–00:11:13 · Breaks down the full architecture: data exploration, visual encoding, a three-view review app (single item / map / progress), cluster sampling, and background real-time monitoring—balancing breadth and depth.",
           "timestamp": 505,
           "timestampLabel": "8:25"
         },
         {
-          "text": "现场实操 Demo：4 分 42 秒构建审查 App 与聚类反思",
-          "detail": "00:11:13–00:15:46 · 实时在 33 篇 AI 博客上跑 Skill 抽取 21 篇样本，复盘为何放弃硬编码 Embedding + K-means 聚类，并点评 AI 生成 UI 的瑕疵。",
+          "text": "Live demo: building the review app in 4 minutes 42 seconds and reflecting on clustering",
+          "detail": "00:11:13–00:15:46 · Runs the Skill in real time on 33 AI blog posts to sample 21 entries, reviews why hardcoded Embedding + K-means clustering was abandoned, and critiques flaws in the AI-generated UI.",
           "timestamp": 673,
           "timestampLabel": "11:13"
         },
         {
-          "text": "就地划词批注、调教监控 Agent 与交互闭环要点",
-          "detail": "00:15:46–00:19:22 · 演示对冒号、残缺句及对比句式的就地批注，现场催促偷懒的 Agent 启动监控工具自动建 Taxonomy，总结交互与广度深度要点。",
+          "text": "In-place inline annotations, coaching the monitoring agent, and keys to the interaction loop",
+          "detail": "00:15:46–00:19:22 · Demonstrates annotating colons, incomplete sentences, and contrastive phrasing in place, live-nudges a lazy agent to spin up the monitoring tool and auto-build a taxonomy, and summarizes interaction plus breadth/depth takeaways.",
           "timestamp": 946,
           "timestampLabel": "15:46"
         },
         {
-          "text": "误区二：只看一遍数据——从“matters”滥用症到双环回看",
-          "detail": "00:19:22–00:22:50 · 讲述看第三篇文章才惊觉 AI 惯用词并回看旧样本的经历，演示 Agent 反向回扫建议，强调人类必须垄断分类权。",
+          "text": "Mistake #2: looking at the data only once—from \"matters\" overuse syndrome to double-loop review",
+          "detail": "00:19:22–00:22:50 · Tells the story of only noticing AI's favorite word on the third article and going back to re-examine earlier samples, demos the agent's backward-rescan suggestion, and stresses that humans must monopolize classification authority.",
           "timestamp": 1162,
           "timestampLabel": "19:22"
         },
         {
-          "text": "误区三：一刀切的准确率门槛与“最坏情况”倒推护栏",
-          "detail": "00:22:50–00:24:26 · 区分内部工具与面向客户产品的评估投入，示范如何用 Codex/Claude Code 代入用户推演灾难场景倒推护栏。",
+          "text": "Mistake #3: one-size-fits-all accuracy thresholds and working backward from \"worst case\" to guardrails",
+          "detail": "00:22:50–00:24:26 · Distinguishes eval investment for internal tools versus customer-facing products, and shows how to use Codex/Claude Code to role-play users, simulate disaster scenarios, and derive guardrails backward.",
           "timestamp": 1370,
           "timestampLabel": "22:50"
         },
         {
-          "text": "最新评测研究剧透与全篇总结：通用 Agent 反杀商业平台",
-          "detail": "00:24:26–00:27:15 · Shreya 与 Hamel 透露商业自动 Eval 平台横评的意外结论，复盘三大避坑指南并重申亲眼看数据外化品味的核心价值。",
+          "text": "Preview of the latest eval research and wrap-up: general agents beat commercial platforms",
+          "detail": "00:24:26–00:27:15 · Shreya and Hamel tease the surprising conclusion of their head-to-head comparison of commercial automated eval platforms, recap the three pitfall-avoidance guides, and reiterate the core value of eyeballing the data yourself to externalize taste.",
           "timestamp": 1466,
           "timestampLabel": "24:26"
         }
