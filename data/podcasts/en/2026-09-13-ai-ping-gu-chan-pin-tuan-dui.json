@@ -1,0 +1,372 @@
+{
+  "title": "AI Evals: A Practical Guide for Product Teams",
+  "summary": "This episode is a high-density walkthrough of Teresa Torres's long-form article \"AI Evals: A Practical Guide for Product Teams\" on Product Talk, aimed squarely at the core pain point product teams face when using AI daily — a crisis of trust. Whether you're using AI to draft a PRD or to synthesize scattered customer interviews, the same question hangs over every practitioner's head: how do we know it isn't fabricating facts, inventing customer quotes, or ignoring our instructions? To close this trust gap, you first have to recognize that the underlying paradigm of software testing has changed: traditional code is deterministic — write a function that computes 2+3, and once its unit test passes, it works forever. Large language models are probabilistic: today 2+3=5, tomorrow it might output 4, and one-time verification is completely useless. What's trickier still, the tasks we hand LLMs are often semantic — writing jokes, summarizing complex transcripts — full of gray areas, and until you define \"what a correct answer looks like\" within your specific product context, testing is simply impossible.\n\nTo navigate that gray zone, this walkthrough systematically unpacks Teresa Torres's three-step AI Evals framework. Step one is Error Analysis: finding problems comes before solving them — the team must sit down and manually review traces (complete interaction logs containing prompts, context, and final outputs). When Teresa built her interview coach tool, it was precisely by going through logs line by line that she identified specific failure modes, like the AI repeatedly inventing job titles or even stitching statements from two different customers into one fabricated quote. Only by converting vague \"hallucination anxiety\" into a concrete list of errors does the team know what it's actually defending against.\n\nStep two is Choose Your Eval, and the toolbox has four types: golden datasets (establishing a baseline with known ideal outputs), code assertions (checking with traditional programming rules), LLM-as-a-judge (using a second AI as the referee), and customer feedback (the ultimate test via real user behavior). The walkthrough draws a sharp line between code assertions and LLM judges: checking whether the AI fabricated a quote requires only a script that searches the original transcript for an exact string — cheap, extremely fast, and 100% certain. But judging whether an AI-generated interview question is \"too leading\" is a subtle semantic judgment that traditional code can't handle — it demands the pricier, slower, yet irreplaceable LLM-as-a-judge.\n\nStep three is Experiment and Improve, and the iron rule is: lock in a baseline score before changing any configuration. In her error analysis, Teresa found that 15 of the 105 interview questions the AI suggested misled users — 15/105 became the baseline for all subsequent controlled experiments. She then iterated by adjusting the system prompt, adding background context, swapping the underlying model, or breaking complex tasks into smaller, simpler API calls — rerunning the eval each time and comparing against the baseline. Only when the error rate genuinely drops does the product count as better. The episode ultimately elevates Evals to a product paradigm shift: it's not an assembly line for writing test scripts, but a \"new continuous discovery habit\" on par with customer interviews and story mapping — one that ensures AI features genuinely solve problems instead of creating new ones.",
+  "guest": "Teresa Torres (Founder, Product Talk — original article author)",
+  "sections": [
+    {
+      "id": "summary-0",
+      "kind": "summary",
+      "title": "Overview",
+      "paragraphs": [
+        "This episode is a high-density walkthrough of Teresa Torres's long-form article \"AI Evals: A Practical Guide for Product Teams\" on Product Talk, aimed squarely at the core pain point product teams face when using AI daily — a crisis of trust. Whether you're using AI to draft a PRD or to synthesize scattered customer interviews, the same question hangs over every practitioner's head: how do we know it isn't fabricating facts, inventing customer quotes, or ignoring our instructions? To close this trust gap, you first have to recognize that the underlying paradigm of software testing has changed: traditional code is deterministic — write a function that computes 2+3, and once its unit test passes, it works forever. Large language models are probabilistic: today 2+3=5, tomorrow it might output 4, and one-time verification is completely useless. What's trickier still, the tasks we hand LLMs are often semantic — writing jokes, summarizing complex transcripts — full of gray areas, and until you define \"what a correct answer looks like\" within your specific product context, testing is simply impossible.",
+        "To navigate that gray zone, this walkthrough systematically unpacks Teresa Torres's three-step AI Evals framework. Step one is Error Analysis: finding problems comes before solving them — the team must sit down and manually review traces (complete interaction logs containing prompts, context, and final outputs). When Teresa built her interview coach tool, it was precisely by going through logs line by line that she identified specific failure modes, like the AI repeatedly inventing job titles or even stitching statements from two different customers into one fabricated quote. Only by converting vague \"hallucination anxiety\" into a concrete list of errors does the team know what it's actually defending against.",
+        "Step two is Choose Your Eval, and the toolbox has four types: golden datasets (establishing a baseline with known ideal outputs), code assertions (checking with traditional programming rules), LLM-as-a-judge (using a second AI as the referee), and customer feedback (the ultimate test via real user behavior). The walkthrough draws a sharp line between code assertions and LLM judges: checking whether the AI fabricated a quote requires only a script that searches the original transcript for an exact string — cheap, extremely fast, and 100% certain. But judging whether an AI-generated interview question is \"too leading\" is a subtle semantic judgment that traditional code can't handle — it demands the pricier, slower, yet irreplaceable LLM-as-a-judge.",
+        "Step three is Experiment and Improve, and the iron rule is: lock in a baseline score before changing any configuration. In her error analysis, Teresa found that 15 of the 105 interview questions the AI suggested misled users — 15/105 became the baseline for all subsequent controlled experiments. She then iterated by adjusting the system prompt, adding background context, swapping the underlying model, or breaking complex tasks into smaller, simpler API calls — rerunning the eval each time and comparing against the baseline. Only when the error rate genuinely drops does the product count as better. The episode ultimately elevates Evals to a product paradigm shift: it's not an assembly line for writing test scripts, but a \"new continuous discovery habit\" on par with customer interviews and story mapping — one that ensures AI features genuinely solve problems instead of creating new ones."
+      ]
+    },
+    {
+      "id": "quotes-1",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "Traditional software is deterministic — once a unit test passes, you know it works forever. But LLMs are probabilistic: today 2+3=5, tomorrow you might get a 4. Testing once simply isn't enough.",
+          "detail": "In one line, this captures why traditional QA methodology breaks down in the generative AI era. — Product Talk walkthrough narration",
+          "timestamp": 73,
+          "timestampLabel": "1:13"
+        },
+        {
+          "text": "How do you deterministically test whether a joke is \"right\"? When facing the gray zones of semantic tasks, you must first define what a correct answer means within your specific product context before testing is even possible.",
+          "detail": "Points out the most overlooked prerequisite in AI evaluation: defining the quality bar comes before writing tests. — Product Talk walkthrough narration",
+          "timestamp": 112,
+          "timestampLabel": "1:52"
+        },
+        {
+          "text": "AI evals are the method for measuring whether your AI product or workflow actually performs as expected — the key feedback loop that lets teams catch errors before customers ever see them.",
+          "detail": "The most precise functional definition of AI Evals, in language product managers understand. — Product Talk walkthrough narration",
+          "timestamp": 126,
+          "timestampLabel": "2:06"
+        },
+        {
+          "text": "You have to find problems before you can solve them, so laying the foundation starts with sitting down to carefully examine what the LLM actually did — manually reviewing your trace logs.",
+          "detail": "Stresses that error analysis must start from first-hand interaction records, not invented evaluation metrics. — Product Talk walkthrough narration",
+          "timestamp": 154,
+          "timestampLabel": "2:34"
+        },
+        {
+          "text": "Once you categorize errors like \"inventing job titles\" or \"stitching two different customers' statements into one fake quote,\" you know exactly what you need to defend against.",
+          "detail": "Uses Teresa's firsthand experience building her interview coach tool to show how to turn vague hallucination fears into actionable defenses. — Product Talk walkthrough narration",
+          "timestamp": 182,
+          "timestampLabel": "3:02"
+        },
+        {
+          "text": "The beauty of code assertions is that they're cheap, extremely fast, and fully deterministic: to stop the AI from making up quotes, just write a simple script to search the original transcript for the exact string.",
+          "detail": "A clear, practical example of prioritizing deterministic code for fact-checking. — Product Talk walkthrough narration",
+          "timestamp": 240,
+          "timestampLabel": "4:00"
+        },
+        {
+          "text": "When you need to judge whether an AI-generated interview question is \"too leading\" — a semantic gray area — LLM-as-a-judge is more expensive and slower, but it's the indispensable tool where traditional code fails.",
+          "detail": "Draws the capability boundary between code assertions and LLM judges to prevent blind mixing. — Product Talk walkthrough narration",
+          "timestamp": 256,
+          "timestampLabel": "4:16"
+        },
+        {
+          "text": "Before you change anything, you must first get a baseline score — say, 15 of 105 suggested interview questions misled users. That 15/105 is your starting point.",
+          "detail": "Uses Teresa's real numbers to show why a quantified baseline is decisive for systematic iteration. — Product Talk walkthrough narration",
+          "timestamp": 285,
+          "timestampLabel": "4:45"
+        },
+        {
+          "text": "Run the inputs with the new configuration, recompute the eval score, and compare against the baseline. Only when the error rate genuinely drops has your product officially gotten better.",
+          "detail": "Pulls AI product optimization back from \"tweaking prompts by feel\" into verifiable experimental science. — Product Talk walkthrough narration",
+          "timestamp": 319,
+          "timestampLabel": "5:19"
+        },
+        {
+          "text": "Building evals is not just an assembly line for writing test scripts — it's a massive paradigm shift every AI product team must go through.",
+          "detail": "Elevates AI Evals from a marginal testing chore to a core way of working for product teams. — Product Talk walkthrough narration",
+          "timestamp": 332,
+          "timestampLabel": "5:32"
+        },
+        {
+          "text": "Evals are a new product discovery habit — like customer interviews and story mapping, they give you an ongoing reality check, ensuring your AI features solve real problems rather than creating new ones.",
+          "detail": "The episode's closing thesis, anchoring directly into the continuous product discovery methodology. — Teresa Torres (quoted in the Product Talk walkthrough)",
+          "timestamp": 344,
+          "timestampLabel": "5:44"
+        }
+      ]
+    },
+    {
+      "id": "contrarian-2",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "LLMs are probabilistic systems — today 2+3=5, tomorrow it might output 4. Traditional software's \"pass a unit test once and it's reliable forever\" logic completely fails on AI; you must use evals to measure \"how often it's right,\" not one-off success or failure.",
+          "detail": "Consensus: Manually trying a few examples before launch, or getting a few traditional unit tests to pass green, means the model's behavior is stable and reliable.",
+          "timestamp": 73,
+          "timestampLabel": "1:13"
+        },
+        {
+          "text": "Most of what we hand LLMs are semantic tasks — writing jokes, summarizing complex interviews — full of gray areas. Until you clearly define \"what a good answer looks like\" within your own product context, no testing tool can do anything.",
+          "detail": "Consensus: AI evals are hard to implement mainly because of a lack of good automated evaluation frameworks or engineering tools — once the tools are in place, testing can begin directly.",
+          "timestamp": 100,
+          "timestampLabel": "1:40"
+        },
+        {
+          "text": "The first step of AI evaluation is not applying generic metrics or configuring a scoring model — it's sitting down and manually reading through trace logs (prompts, context, and final outputs), categorizing error patterns by eye from real failures.",
+          "detail": "Consensus: Starting AI evals should begin with public industry benchmark datasets, or by wiring up a set of fully automated scoring metrics to run.",
+          "timestamp": 154,
+          "timestampLabel": "2:34"
+        },
+        {
+          "text": "Blaming failures generically on \"the model hallucinates\" is useless. You must break it down to granularity like \"repeatedly inventing job titles\" or \"stitching two different customers' statements into one fake quote\" — only then does defense have a target.",
+          "detail": "Consensus: AI errors are all inherent model hallucinations; the only options are waiting for the base model to improve or adding a line like \"don't make things up.\"",
+          "timestamp": 182,
+          "timestampLabel": "3:02"
+        },
+        {
+          "text": "For factual errors checkable with traditional programming rules (like verifying a quote exists in the original transcript), firmly use code assertions — cheap, extremely fast, 100% deterministic. Only for subtle semantic judgments where code is utterly helpless should you deploy the pricier, slower LLM-as-a-judge.",
+          "detail": "Consensus: Evaluating LLM output should rely entirely on a stronger LLM acting as the judge (LLM-as-a-judge) — convenient and universally applicable.",
+          "timestamp": 240,
+          "timestampLabel": "4:00"
+        },
+        {
+          "text": "Before optimizing AI, you must first lock in a quantified baseline (e.g., 15 of 105 suggested questions were misleading). Without a baseline for comparison, feeling like it \"seems better\" after tweaking your prompt is just self-consolation.",
+          "detail": "Consensus: When AI output looks off, immediately tweak the prompt, add a few constraints, spot-check two or three outputs by eye, and ship.",
+          "timestamp": 285,
+          "timestampLabel": "4:45"
+        },
+        {
+          "text": "The prompt is only one of four experimental levers. Beyond tuning the system prompt and adding background context, swapping the entire model or decomposing complex tasks into smaller, simpler API calls is often the decisive fix for lowering error rates.",
+          "detail": "Consensus: When an AI workflow underperforms, the core fix is endlessly polishing and lengthening that one system prompt.",
+          "timestamp": 305,
+          "timestampLabel": "5:05"
+        },
+        {
+          "text": "Building evals is not engineers' QA test-script work — it's a \"new product discovery habit\" on par with customer interviews and story mapping, and it must be deeply owned by the product team as a continuous reality-check loop.",
+          "detail": "Consensus: Evals and automated testing are engineering responsibilities of dev or QA teams; product managers just submit requirements and sign off on the final experience.",
+          "timestamp": 332,
+          "timestampLabel": "5:32"
+        },
+        {
+          "text": "Customer feedback is the ultimate litmus test, but it can never replace upstream evaluation. Teams should first use internal eval loops to catch foreseeable errors before customers see them, then layer real user behavior feedback on top to validate final outcomes.",
+          "detail": "Consensus: Small teams with limited resources should just push AI features to real users and fix issues later based on online complaints and retention data.",
+          "timestamp": 140,
+          "timestampLabel": "2:20"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "In the LLM era, testing once and shipping is flying blind.",
+          "detail": "A deterministic function's unit test passing once holds forever, but a probabilistic LLM that computes 2+3=5 today may spit out 4 tomorrow. Applying traditional one-time verification thinking to AI builds no real trust at all.",
+          "timestamp": 86,
+          "timestampLabel": "1:26"
+        },
+        {
+          "text": "If you haven't defined \"what a good joke is,\" all talk of testing is empty.",
+          "detail": "LLMs don't do basic arithmetic — they handle semantic tasks full of gray areas. If the product team hasn't itself defined what a \"correct answer\" looks like in its business context, no amount of flashy eval tooling will surface real results.",
+          "timestamp": 112,
+          "timestampLabel": "1:52"
+        },
+        {
+          "text": "A team unwilling to manually read trace logs has no business talking about AI evals.",
+          "detail": "Finding problems always precedes solving them. Only by sitting down and personally reviewing complete interaction logs — prompts, context, outputs — can you catch real pathologies like invented job titles and stitched fake quotes, instead of writing rules against thin air.",
+          "timestamp": 166,
+          "timestampLabel": "2:46"
+        },
+        {
+          "text": "Using an LLM judge to catch fake quotes that string matching can stop is pure money-burning for speed loss.",
+          "detail": "Checking whether the AI fabricated a customer quote takes a simple deterministic script matching strings in the original transcript — cheap and blazing fast. Expensive, slow LLM-as-a-judge should be reserved for semantic judgments code can't handle.",
+          "timestamp": 240,
+          "timestampLabel": "4:00"
+        },
+        {
+          "text": "Tweaking prompts without locking in an error-rate baseline is pure gambling.",
+          "detail": "Before changing any system prompt, context, or model, you must quantify how bad things are now (say, a 15/105 misleading rate). Without before-and-after score comparisons, you have no idea whether you're improving the product or creating new regressions.",
+          "timestamp": 285,
+          "timestampLabel": "4:45"
+        },
+        {
+          "text": "Grinding on one complex prompt beats nothing — break the task into a few simple API calls instead.",
+          "detail": "With complex workflows, cramming every requirement into one call often fixes one thing and breaks another. Systematic experimentation means more than rewording: add context, swap the underlying model, even restructure the task chain.",
+          "timestamp": 305,
+          "timestampLabel": "5:05"
+        },
+        {
+          "text": "Treating evals as engineering QA test scripts is the biggest way to diminish them.",
+          "detail": "Building AI evals isn't mechanical test-script production — it's a paradigm-level shift for product teams. Like customer interviews and story mapping, it's a core discovery capability for continuously verifying that the product actually solves problems.",
+          "timestamp": 332,
+          "timestampLabel": "5:32"
+        },
+        {
+          "text": "Without a continuous evaluation loop, your AI feature is probably mass-producing new problems.",
+          "detail": "Behind seemingly smooth output, AI can fabricate facts, invent quotes, or mislead users at any moment. Without a normalized reality check like continuous discovery, launching AI features doesn't just fail to fix old pain points — it destroys user trust.",
+          "timestamp": 344,
+          "timestampLabel": "5:44"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "The AI trust crack in everyday work: the quiet unease of drafting PRDs and synthesizing interviews",
+          "detail": "The walkthrough opens by dropping listeners straight into a product manager's most familiar routine: when you use AI to help draft a PRD, or hand it a pile of scattered customer interview notes to synthesize, a nagging question always surfaces — how do I know it did a good job? Did it quietly fabricate a bunch of facts, invent a customer quote out of thin air, or completely misread my instructions? It's precisely this unverifiable unease that forms the \"AI trust problem\" standing before every product team.\nLesson: The first bottleneck for AI products is often not whether the model can run a demo, but whether the team and users can build verifiable trust in its outputs.",
+          "timestamp": 32,
+          "timestampLabel": "0:32"
+        },
+        {
+          "text": "2+3 equals 5 today, 4 tomorrow: an addition function exposes the failure of traditional testing",
+          "detail": "To explain why old QA methods don't transfer to AI, the walkthrough contrasts two kinds of software: traditional software is deterministic — write a function that adds two numbers, feed it 2 and 3, and it must output 5 every single time; once its unit test passes, you're fully reassured. But an LLM is probabilistic and doesn't follow fixed preset paths — given the same input, it may output 5 today and 4 tomorrow. Testing once and shipping simply doesn't work for generative AI.\nLesson: With probabilistic systems, the goal of quality assurance must shift from \"proving it's right once\" to \"continuously measuring how often it's right.\"",
+          "timestamp": 73,
+          "timestampLabel": "1:13"
+        },
+        {
+          "text": "How do you test whether a joke is \"right\"? The definition problem in the semantic gray zone",
+          "detail": "In real work we rarely use LLMs for basic arithmetic — we hand them semantic tasks like writing jokes and summarizing complex interview transcripts. The walkthrough asks: how do you deterministically test whether a joke is \"correct\"? Did it make you laugh? Is it cleverly constructed? This natural gray zone means no ready-made universal yardstick applies — before writing any tests, product teams must first articulate what \"a good answer\" looks like within their own business context.\nLesson: In semantic tasks, clearly defining the standard for a \"correct answer\" is itself core product design work — it can't be outsourced to testing tools.",
+          "timestamp": 100,
+          "timestampLabel": "1:40"
+        },
+        {
+          "text": "Teresa's interview coach tool: hand-reading traces to catch fake job titles and stitched fake quotes",
+          "detail": "When building her interview coach tool, Teresa Torres didn't jump straight to automated metrics. She sat down and honestly reviewed traces by hand — the complete interaction logs containing the prompts sent, the context attached, and the model's final outputs. Reading through line by line, recurring failure modes surfaced: the AI either kept inventing job titles out of nowhere, or hard-stitched statements from two entirely different customers into a single fake quote. Once these specific errors were categorized one by one, the defense objectives became instantly clear.\nLesson: High-quality AI evals always grow out of real error patterns found in first-hand logs — manually reading traces is an unskippable foundation.",
+          "timestamp": 166,
+          "timestampLabel": "2:46"
+        },
+        {
+          "text": "Blocking fake quotes vs. judging leading questions: the practical split between code assertions and LLM judges",
+          "detail": "After categorizing the error types, Teresa applied completely different evaluation methods to two very different problems: to check whether the AI fabricated a customer quote, a simple deterministic script searching the original interview transcript for that exact string suffices — extremely cheap, extremely fast, zero ambiguity. But judging whether an AI-generated interview question is \"too leading\" is a highly subtle semantic judgment that traditional code can't touch — it requires deploying a second AI as an LLM-as-a-judge to score it — pricier and slower, yet an unavoidable necessity.\nLesson: Evaluation methods must be layered by error type — hand factual checks to deterministic code wherever possible, and precisely reserve expensive LLM judges for the semantic gray zone.",
+          "timestamp": 240,
+          "timestampLabel": "4:00"
+        },
+        {
+          "text": "The 15/105 baseline experiment: pulling AI tuning from mysticism back to science",
+          "detail": "During the error analysis phase for the interview coach, Teresa checked question by question and found that 15 of the 105 interview questions the AI suggested actually misled users. She didn't rush to tweak the prompt — she first locked in 15/105 as the baseline score. Then she ran systematic experiments: fine-tuning the system prompt, adding extra background context, swapping the underlying AI model, even breaking complex tasks into smaller, simpler API calls. Each new configuration meant rerunning the inputs, computing a new eval score, and comparing against the baseline — only when the error rate genuinely fell below 15/105 did she count the product as effectively improved.\nLesson: Lock the baseline first, change one variable at a time, and treat a drop in error rate as the sole criterion — the only way out of the \"blind prompt-tweaking doom loop.\"",
+          "timestamp": 285,
+          "timestampLabel": "4:45"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "Define \"a good answer\" in your product context before talking about testing",
+          "detail": "For semantic tasks with lots of gray area — writing summaries, generating questions — don't reach for eval tools first. You must first explicitly write down, tied to specific product goals, what qualifies as acceptable output and what counts as a typical failure. Only then do evaluations have a clear anchor.",
+          "timestamp": 116,
+          "timestampLabel": "1:56"
+        },
+        {
+          "text": "Manually reviewing traces is the mandatory first step of building evals",
+          "detail": "Record every AI interaction — prompt, context, and final output — as a complete trace, then sit down and eyeball them one by one. Only after personally seeing real outputs can you escape guesswork and discover which errors the model actually keeps making.",
+          "timestamp": 166,
+          "timestampLabel": "2:46"
+        },
+        {
+          "text": "Concretize \"hallucination\" into a categorizable error list",
+          "detail": "Don't stop at the vague complaint that \"the AI makes things up.\" Break the problems found in traces into specific items like \"invents job titles\" or \"stitches two customers' remarks into a fake quote,\" so every error category maps to an explicit defense.",
+          "timestamp": 182,
+          "timestampLabel": "3:02"
+        },
+        {
+          "text": "Use the four-tool eval toolbox in the right combination",
+          "detail": "Flexibly pick from four tools based on validation stage and problem type: golden datasets to establish ideal baselines, code assertions for rule-based checks, LLM-as-a-judge for subtle semantic scoring, and customer feedback as the ultimate test of real behavior.",
+          "timestamp": 210,
+          "timestampLabel": "3:30"
+        },
+        {
+          "text": "Factual checks first with code assertions; semantic gray zones get the LLM judge",
+          "detail": "Objective factual questions like \"does this quote exist in the original transcript\" should always be handled by cheap, extremely fast, deterministic code scripts. Precisely reserve the pricier, slower LLM-as-a-judge for semantic scenarios where code fails, like \"is this question too leading.\"",
+          "timestamp": 240,
+          "timestampLabel": "4:00"
+        },
+        {
+          "text": "No baseline, no tuning",
+          "detail": "Before modifying any prompt, context, or model configuration, you must first produce a quantified current error rate (e.g., 15/105) as the baseline score. Without a starting coordinate, no subsequent iteration can be proven an improvement or a regression.",
+          "timestamp": 285,
+          "timestampLabel": "4:45"
+        },
+        {
+          "text": "Iterate systematically across four experimental levers",
+          "detail": "Once the baseline is locked, don't just fixate on rewording. Run controlled experiments across four levers: adjusting the system prompt, adding extra background context, wholesale swapping the underlying model, and decomposing complex tasks into smaller, simpler API calls.",
+          "timestamp": 305,
+          "timestampLabel": "5:05"
+        },
+        {
+          "text": "Replace \"it feels better by eye\" with eval score comparisons",
+          "detail": "After every configuration change, rerun the same batch of inputs through the new workflow and recompute the eval score, comparing directly against the baseline. Only when the target error rate objectively drops is the change officially confirmed as an improvement.",
+          "timestamp": 319,
+          "timestampLabel": "5:19"
+        },
+        {
+          "text": "Make AI evals a permanent product discovery habit",
+          "detail": "Don't treat evals as a one-time pre-launch check or pure engineering scripts. Like running customer interviews and drawing story maps, fold evals into the continuous product discovery loop and routinely verify that AI features are solving real problems.",
+          "timestamp": 344,
+          "timestampLabel": "5:44"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "Opening walkthrough: why the product world is talking about AI Evals",
+          "detail": "00:00:00–00:00:32 · Introduces Teresa Torres's \"AI Evals: A Practical Guide for Product Teams,\" stating the episode's aim: solidify core concepts and build genuine trust in AI outputs.",
+          "timestamp": 0,
+          "timestampLabel": "0:00"
+        },
+        {
+          "text": "The AI trust crisis in everyday work",
+          "detail": "00:00:32–00:01:00 · Opens with using AI to write PRDs and synthesize customer interviews, exposing widespread fears of fabricated facts, invented quotes, and ignored instructions.",
+          "timestamp": 32,
+          "timestampLabel": "0:32"
+        },
+        {
+          "text": "Deterministic vs. probabilistic: why traditional software testing fails",
+          "detail": "00:01:00–00:01:40 · Uses a 2+3 addition function to contrast with probabilistic LLMs, showing why \"pass a unit test once and it's valid forever\" no longer applies in the AI era.",
+          "timestamp": 60,
+          "timestampLabel": "1:00"
+        },
+        {
+          "text": "The gray zone of semantic tasks and defining \"correct answers\"",
+          "detail": "00:01:40–00:02:06 · Using joke-writing and complex transcript summarization as examples, argues you must define what a good answer looks like in your product context before testing can begin.",
+          "timestamp": 100,
+          "timestampLabel": "1:40"
+        },
+        {
+          "text": "Defining AI Evals and the three-step closed-loop framework",
+          "detail": "00:02:06–00:02:34 · Defines evals as measuring how often AI gets things right and catching errors before customers do, then previews the three-step practical method.",
+          "timestamp": 126,
+          "timestampLabel": "2:06"
+        },
+        {
+          "text": "Step one, error analysis: hand-reading trace logs to classify failures",
+          "detail": "00:02:34–00:03:15 · Explains what traces contain, using Teresa's interview coach tool — which caught invented job titles and stitched fake quotes — to show that finding errors precedes defense.",
+          "timestamp": 154,
+          "timestampLabel": "2:34"
+        },
+        {
+          "text": "Step two, choosing your eval: the four-tool toolbox and layered trade-offs",
+          "detail": "00:03:15–00:04:31 · Surveys golden datasets, code assertions, LLM-as-a-judge, and customer feedback, then contrasts in depth where code assertions for fake quotes end and LLM judges for leading questions begin.",
+          "timestamp": 195,
+          "timestampLabel": "3:15"
+        },
+        {
+          "text": "Step three, experiment and improve: locking a 15/105 baseline with four levers",
+          "detail": "00:04:31–00:05:32 · Uses the case of 15 misleading questions out of 105 as the baseline, breaking down the loop of tuning prompts, adding context, swapping models, splitting API calls, and validating via error-rate comparison.",
+          "timestamp": 271,
+          "timestampLabel": "4:31"
+        },
+        {
+          "text": "Paradigm leap: treating evals as a new continuous product discovery habit",
+          "detail": "00:05:32–00:06:26 · Likens evals to customer interviews and story mapping, stresses their value as an ongoing reality check, and points readers to the original article for code and a real-world testing framework.",
+          "timestamp": 332,
+          "timestampLabel": "5:32"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,456 @@
+{
+  "title": "Stop Managing AI Projects Like Traditional Software",
+  "summary": "This talk comes from a guest session in the AI Evals course hosted by Hamel Husain. The speaker is Bryan Bischof — Head of AI at Theory Ventures, formerly Head of AI at Hex and Head of Data at Weights & Biases — presenting \"Burn Your Roadmap: Why AI Needs Explorers.\" Addressing the industry-wide pain point of everyone chanting \"Evals matter\" without knowing how to turn that into daily planning and scheduling, Bryan cuts straight to the point: the rigid roadmaps of traditional software engineering — Gantt charts, ticket queues, fixed release dates — are essentially \"transaction ledgers\" used to follow a pre-drawn map. Real AI development, by contrast, is exploring unknown continents beyond the map; arbitrarily locking in launch dates for unvalidated AI capabilities only drives teams to run aground in blind delivery.\n\nTo replace the rigid traditional roadmap, Bryan proposes an experiment-driven planning framework rooted in curiosity: rewrite directives like \"build this feature\" or \"hold 7 meetings with the vendor\" into concrete, hypothesis-shaped questions (e.g., \"Can row-value retrieval find the right data tables?\" or \"Does extracting structured data before or after OCR work better?\"); then attach a measurable core metric to each question (recall, accuracy, binary classification false-positive rate, etc.); use extremely cheap \"pre-experiments\" to establish current baselines and estimate expected effect sizes; and finally map all candidate experiments into a two-dimensional ROI vs. Effort matrix for an honest, transparent prioritization conversation with product managers.\n\nIn the talk's most central chapters — \"Evals-Driven Development\" and the \"Failure Funnel\" — Bryan overturns the habit of only looking at end-to-end pass rates: a truly great Eval isn't meant to answer \"does my AI work,\" but to pinpoint exactly which link in your chain of assumptions broke first. Using natural-language-to-SQL (NL2SQL) and PDF parsing as examples, he decomposes a complex system into a 9-layer funnel of sequential assumptions — and even spaghetti-like nonlinear agent workflows should have their core paths extracted and straightened into a linear funnel to locate the most upstream leak. Drawing on his hands-on \"human-in-the-loop (HITL)\" case at Stitch Fix with stylists, he shows how to work backward from human annotations to identify upstream assumptions and fairly attribute boundaries between the algorithm and the human.\n\nFinally, Bryan forcefully rebuts the \"data science is dead\" narrative, demonstrating how to make scientific choices among competing approaches like Rank Fusion and Interleaving using intuitive, interpretable threshold trade-off charts (rather than opaque F1 scores) and transition matrices — and stresses the importance of hiring people with data acumen and a \"truth-seeking\" mindset. For traditional teams mired in Sprints and Kanban, he offers an easily executed \"first bite\" of transformation: on new projects, start by writing out the hypothesis funnel; on key legacy projects, run a failure funnel powerful enough to shake up executives — so that engineers' daily time is governed by \"the specific point of failure\" rather than made-up dates.",
+  "guest": "Bryan Bischof (Head of AI at Theory Ventures, formerly Head of AI at Hex)",
+  "sections": [
+    {
+      "id": "summary-0",
+      "kind": "summary",
+      "title": "Overview",
+      "paragraphs": [
+        "This talk comes from a guest session in the AI Evals course hosted by Hamel Husain. The speaker is Bryan Bischof — Head of AI at Theory Ventures, formerly Head of AI at Hex and Head of Data at Weights & Biases — presenting \"Burn Your Roadmap: Why AI Needs Explorers.\" Addressing the industry-wide pain point of everyone chanting \"Evals matter\" without knowing how to turn that into daily planning and scheduling, Bryan cuts straight to the point: the rigid roadmaps of traditional software engineering — Gantt charts, ticket queues, fixed release dates — are essentially \"transaction ledgers\" used to follow a pre-drawn map. Real AI development, by contrast, is exploring unknown continents beyond the map; arbitrarily locking in launch dates for unvalidated AI capabilities only drives teams to run aground in blind delivery.",
+        "To replace the rigid traditional roadmap, Bryan proposes an experiment-driven planning framework rooted in curiosity: rewrite directives like \"build this feature\" or \"hold 7 meetings with the vendor\" into concrete, hypothesis-shaped questions (e.g., \"Can row-value retrieval find the right data tables?\" or \"Does extracting structured data before or after OCR work better?\"); then attach a measurable core metric to each question (recall, accuracy, binary classification false-positive rate, etc.); use extremely cheap \"pre-experiments\" to establish current baselines and estimate expected effect sizes; and finally map all candidate experiments into a two-dimensional ROI vs. Effort matrix for an honest, transparent prioritization conversation with product managers.",
+        "In the talk's most central chapters — \"Evals-Driven Development\" and the \"Failure Funnel\" — Bryan overturns the habit of only looking at end-to-end pass rates: a truly great Eval isn't meant to answer \"does my AI work,\" but to pinpoint exactly which link in your chain of assumptions broke first. Using natural-language-to-SQL (NL2SQL) and PDF parsing as examples, he decomposes a complex system into a 9-layer funnel of sequential assumptions — and even spaghetti-like nonlinear agent workflows should have their core paths extracted and straightened into a linear funnel to locate the most upstream leak. Drawing on his hands-on \"human-in-the-loop (HITL)\" case at Stitch Fix with stylists, he shows how to work backward from human annotations to identify upstream assumptions and fairly attribute boundaries between the algorithm and the human.",
+        "Finally, Bryan forcefully rebuts the \"data science is dead\" narrative, demonstrating how to make scientific choices among competing approaches like Rank Fusion and Interleaving using intuitive, interpretable threshold trade-off charts (rather than opaque F1 scores) and transition matrices — and stresses the importance of hiring people with data acumen and a \"truth-seeking\" mindset. For traditional teams mired in Sprints and Kanban, he offers an easily executed \"first bite\" of transformation: on new projects, start by writing out the hypothesis funnel; on key legacy projects, run a failure funnel powerful enough to shake up executives — so that engineers' daily time is governed by \"the specific point of failure\" rather than made-up dates."
+      ]
+    },
+    {
+      "id": "contrarian-1",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "Traditional Gantt-chart, deadline-driven roadmaps are doomed to fail on exploratory AI projects — you cannot draw an exact arrival schedule for a continent that hasn't been discovered yet.",
+          "detail": "Consensus: AI projects are just software engineering — if the PM breaks requirements into tickets, schedules biweekly Sprints, and holds standups twice a week to track progress, the project will ship on time just like a traditional feature.",
+          "timestamp": 372,
+          "timestampLabel": "6:12"
+        },
+        {
+          "text": "The real value of top-tier Evals is not answering \"does my AI capability work\" (that's a kindergarten-level question) — it's precisely identifying which of your underlying assumptions is wrong.",
+          "detail": "Consensus: The core goal of building an Evals system is to compute a total score or overall pass rate, so you can prove to your boss and customers that your AI product has hit the launch bar.",
+          "timestamp": 1621,
+          "timestampLabel": "27:01"
+        },
+        {
+          "text": "End-to-end, final-output Evals offer almost no actionable guidance; if you only have time for one or the other, always prioritize building component-level Evals for the system's 2 critical sub-steps over testing only the system's final output.",
+          "detail": "Consensus: Users only care whether the final output is right, so evaluation should just be end-to-end black-box scoring — no need to waste effort decomposing every intermediate sub-step.",
+          "timestamp": 1958,
+          "timestampLabel": "32:38"
+        },
+        {
+          "text": "Stop bragging about having \"run 50 experiments\" as proof of R&D efficiency — experiments not grounded in the failure funnel and effect-size estimation are just blindly chasing Twitter trends.",
+          "detail": "Consensus: Since AI development is full of uncertainty, teams should maximize experiment throughput — the more experiments you run and new paper tricks you try each week, the faster you improve.",
+          "timestamp": 2280,
+          "timestampLabel": "38:00"
+        },
+        {
+          "text": "Don't be intimidated by nonlinear, spaghetti-like agentic workflows — you can absolutely extract the core user path and forcibly \"flatten\" it into an approximately linear funnel for evaluation.",
+          "detail": "Consensus: Multi-step agent workflows are full of dynamic branches and loops and simply can't be modeled with a simple linear funnel, so you have to give up process decomposition and settle for vague overall evaluation.",
+          "timestamp": 2563,
+          "timestampLabel": "42:43"
+        },
+        {
+          "text": "Errors of identical share in the failure funnel have wildly different value: the 41% dying early upstream matters far more than failures downstream — and once you fix an upstream bug, the number of downstream failures may actually go up, not down.",
+          "detail": "Consensus: When optimizing an AI system, fix whichever step has the longest failure bar first; and once you fix a bug, error counts at every subsequent stage of the system should all drop in tandem.",
+          "timestamp": 2484,
+          "timestampLabel": "41:24"
+        },
+        {
+          "text": "When facing complex error logs that induce analysis paralysis, the most efficient error-analysis heuristic is: record only the most upstream error, then immediately move on to the next case.",
+          "detail": "Consensus: AI error analysis must meticulously tag and tally every syntax, retrieval, hallucination, and formatting issue exposed in each bad case, without missing any detail.",
+          "timestamp": 2654,
+          "timestampLabel": "44:14"
+        },
+        {
+          "text": "In \"human-in-the-loop\" AI products (like Stitch Fix stylists), if the end user is unsatisfied, the blame often shouldn't fall on the gatekeeping human — you should evaluate whether the candidate set the algorithm fed to the human passed muster in the first place.",
+          "detail": "Consensus: Since the system's final stage has professional human experts reviewing and approving, a bad final outcome is the human's misjudgment or inadequate training — the AI algorithm is just there to assist.",
+          "timestamp": 2711,
+          "timestampLabel": "45:11"
+        },
+        {
+          "text": "The \"data science is dead\" narrative is greatly exaggerated — but teams don't necessarily need a credentialed Data Scientist with a big-name master's degree; what's truly indispensable are people with data acumen who are intensely truth-seeking.",
+          "detail": "Consensus: In the era of large language models, traditional data science and analytics skills are obsolete — a full stack of API-tinkering software engineers and prompt engineers is enough.",
+          "timestamp": 2844,
+          "timestampLabel": "47:24"
+        },
+        {
+          "text": "Never discuss system trade-offs with product managers using composite metrics like F1 Score — evaluation charts must be extremely intuitive and interpretable so PMs can decide between \"showing too much noise\" and \"missing key information.\"",
+          "detail": "Consensus: Reporting model performance with standard academic single metrics like F1 Score or weighted composite scores is professional, efficient, and instantly clear to non-technical executives.",
+          "timestamp": 2889,
+          "timestampLabel": "48:09"
+        },
+        {
+          "text": "Rather than spending time in 7 marathon vendor pitch meetings about a Reranker, spend half a day running a \"pre-experiment\" yourself to measure how much retrieval ranking actually affects generation.",
+          "detail": "Consensus: When selecting a RAG reranker or external AI component, the safest enterprise process is to book deep technical meetings with multiple major vendors, review their benchmark comparisons, and only then kick off the project.",
+          "timestamp": 936,
+          "timestampLabel": "15:36"
+        },
+        {
+          "text": "Truly great AI goes beyond precisely answering the question users literally asked (like coldly replying \"ARR is $100 million\") — it proactively probes, like OpenAI Deep Research, to uncover the user's unstated business needs.",
+          "detail": "Consensus: As long as the query an NL2SQL or Q&A assistant generates is syntactically valid and the computed number exactly matches the database field, it has perfectly completed the user's task.",
+          "timestamp": 1832,
+          "timestampLabel": "30:32"
+        },
+        {
+          "text": "To free AI teams from rigid date-based scheduling, the key isn't preaching agile platitudes — it's replacing \"deadlines\" with \"specific failure distributions\" as the new contract governing what engineers do every day.",
+          "detail": "Consensus: Canceling traditional launch-date roadmaps will leave engineering teams unconstrained and lost in endless scientific aimlessness, while business units completely lose visibility into R&D progress.",
+          "timestamp": 3267,
+          "timestampLabel": "54:27"
+        }
+      ]
+    },
+    {
+      "id": "quotes-2",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "\"When you're doing truly frontier AI, your goal is to explore unknown continents — how can you expect established routes on an old map to get you there?\"",
+          "detail": "Opening the theme of \"Burn Your Roadmap,\" directly exposing the structural failure of traditional software roadmaps on exploratory AI work. — Bryan Bischof",
+          "timestamp": 372,
+          "timestampLabel": "6:12"
+        },
+        {
+          "text": "\"You simply cannot schedule something that hasn't been discovered yet.\"",
+          "detail": "Responding to the objection \"don't good PMs at big companies and product-driven organizations also use roadmaps?\" — one line nails the core contradiction. — Bryan Bischof",
+          "timestamp": 788,
+          "timestampLabel": "13:08"
+        },
+        {
+          "text": "\"Great experiments are driven by hypotheses, and hypotheses are fundamentally questions — if you have no genuine curiosity about anything, what exactly are you hypothesizing?\"",
+          "detail": "Answering Hamel's question about whether this is just rewriting directives as questions or a deeper mindset shift — emphasizing real curiosity over mechanical phrasing. — Bryan Bischof",
+          "timestamp": 809,
+          "timestampLabel": "13:29"
+        },
+        {
+          "text": "\"Great Evals aren't there to answer 'does my AI work' — that's a kindergarten-level question; great Evals show you which of your assumptions is wrong.\"",
+          "detail": "Articulating the first-principles philosophy of Evals-Driven Development and introducing the \"capability funnel\" concept that runs through the whole talk. — Bryan Bischof",
+          "timestamp": 1621,
+          "timestampLabel": "27:01"
+        },
+        {
+          "text": "\"If you only give me time for one of the two — building an Eval for 2 critical sub-steps or an end-to-end Eval for the whole system — I'd pick the 2 sub-steps every time.\"",
+          "detail": "Forcefully rebutting the lazy approach of scoring only final outputs, stressing that every Eval must serve the next concrete engineering action. — Bryan Bischof",
+          "timestamp": 1995,
+          "timestampLabel": "33:15"
+        },
+        {
+          "text": "\"Unless you're just wrapping the user's question in a system prompt and tossing it to the LLM, your system must have decomposable components — claiming otherwise is simply a skill issue.\"",
+          "detail": "Sharply answering an audience member's confusion that \"my agent system can't be decomposed,\" listing routing, tools, dynamic context, RAG, reranking, and reflection as decomposition dimensions. — Bryan Bischof",
+          "timestamp": 2097,
+          "timestampLabel": "34:57"
+        },
+        {
+          "text": "\"All those screens of red bars in the failure funnel are pure value — every time I see red bars, I get genuinely excited.\"",
+          "detail": "Presenting the 9-step NL2SQL failure funnel bar chart, overturning engineers' fear of errors and treating exposed failures as the most precise vein of improvement opportunities. — Bryan Bischof",
+          "timestamp": 2484,
+          "timestampLabel": "41:24"
+        },
+        {
+          "text": "\"People often get paralyzed during error analysis, unsure which error to record — my rule of thumb is to record only the most upstream error, then skip straight to the next case.\"",
+          "detail": "After hearing Bryan's upstream-dependency rule for failure funnels, strong resonance in the room — sharing his minimalist, high-efficiency error-analysis method. — Hamel Husain",
+          "timestamp": 2654,
+          "timestampLabel": "44:14"
+        },
+        {
+          "text": "\"Rumors of data science's death are greatly exaggerated — teams may not need a branded Data Scientist, but they desperately need people with data acumen who relentlessly seek truth.\"",
+          "detail": "Riffing on the Mark Twain quote to rebut the bias that \"the AI era doesn't need data analysis,\" pointing out that truth-seeking — finding signal in noise — is the core. — Bryan Bischof",
+          "timestamp": 2844,
+          "timestampLabel": "47:24"
+        },
+        {
+          "text": "\"People used to dictate how engineers should spend their time with launch dates; the failure funnel dictates how engineers should spend their time with specific failures.\"",
+          "detail": "Elevating the theme in the talk's closing — revealing that what executives truly want isn't rigid dates per se, but prescriptive guidance for resource allocation. — Bryan Bischof",
+          "timestamp": 3287,
+          "timestampLabel": "54:47"
+        },
+        {
+          "text": "\"Don't just tell executives 'we have 60% of evals passing'; tell them: 'Uh oh — 12% of cases died before even taking the first step, and another 7% died on the next step.'\"",
+          "detail": "Providing the strongest communication tactic for driving traditional organizations toward Evals-driven development — a specific funnel break instantly wakes leadership up. — Bryan Bischof",
+          "timestamp": 3249,
+          "timestampLabel": "54:09"
+        },
+        {
+          "text": "\"Users often can't even articulate what they actually want solved — you ask me for ARR, I answer $100 million, but what you really wanted was actionable data broken down by time trend and business segment.\"",
+          "detail": "Dissecting the vast gap between the funnel's deepest layer — completing the user's actual \"job to be done\" — and literal accuracy. — Bryan Bischof",
+          "timestamp": 1853,
+          "timestampLabel": "30:53"
+        },
+        {
+          "text": "\"If a roadmap and experiment backlog lets you rapidly shift focus in an R&D environment where plans change daily, that's not posturing — that's agility.\"",
+          "detail": "Responding to a pointed audience question about whether pre-building data pipelines and baselines is just \"posturing.\" — Bryan Bischof",
+          "timestamp": 1404,
+          "timestampLabel": "23:24"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "Burn your roadmap — picking a launch date for an unvalidated AI feature out of thin air is pure self-deception.",
+          "detail": "Many teams lock in a September 21 launch date nine seconds after the idea enters someone's brain, without a single experiment or customer interview — as if a college syllabus forced you to take a midterm on Lagrange multipliers you've never even heard of.",
+          "timestamp": 553,
+          "timestampLabel": "9:13"
+        },
+        {
+          "text": "An eval that only answers \"can my AI do the thing\" is kindergarten-level stuff.",
+          "detail": "If all you do is score the final output, you learn nothing beyond \"this answer was wrong\" — no diagnostic direction at all. A true engineering-grade Eval must pinpoint exactly which layer of assumption collapsed.",
+          "timestamp": 1621,
+          "timestampLabel": "27:01"
+        },
+        {
+          "text": "End-to-end final-output Evals have zero actionable value — when time is short, I only ever test the 2 critical sub-steps.",
+          "detail": "Knowing only \"60% passed, 40% failed\" tells the engineer nothing about whether retrieval missed documents, table names were hallucinated, or filter conditions were wrong — it can't translate into any next iteration.",
+          "timestamp": 1958,
+          "timestampLabel": "32:38"
+        },
+        {
+          "text": "Stop holding 7 meetings with vendors listening to them hype their reranker — they're not a charity.",
+          "detail": "Enterprise teams routinely burn precious time listening to sales pitch their RAG components as magic, yet refuse to spend half a day writing a tiny experiment to see whether reranking actually reduces generation failures.",
+          "timestamp": 936,
+          "timestampLabel": "15:36"
+        },
+        {
+          "text": "Says your AI system can't be decomposed into evaluable sub-components? That's pure skill issue.",
+          "detail": "As long as you're not just wrapping the user's raw text in a system prompt and sending it straight to the LLM, routing, tool calls, context construction, retrieval, reranking, and reflection are all independently measurable components.",
+          "timestamp": 2097,
+          "timestampLabel": "34:57"
+        },
+        {
+          "text": "Seeing screens of red bars in the failure funnel shouldn't make engineers anxious — it should make them jump for joy.",
+          "detail": "Every vivid red bar is a clearly visible, fixable, high-ROI improvement opportunity — especially the bars at the top; fixing one often compounds multiplied benefits downstream.",
+          "timestamp": 2484,
+          "timestampLabel": "41:24"
+        },
+        {
+          "text": "The \"data science is dead\" rumor is greatly exaggerated — AI eval analysis is essentially the hardest-core data science there is.",
+          "detail": "From analyzing failure funnels and trade-off curves for retrieval thresholds to building two-experiment transition matrices, without data storytelling and signal-from-noise skills, LLM applications can't take a single step.",
+          "timestamp": 2844,
+          "timestampLabel": "47:24"
+        },
+        {
+          "text": "I honestly don't know what idiot put F1 Score into a product trade-off chart — communicating with PMs requires plain language.",
+          "detail": "F1 mashes recall and precision into an opaque number with no direct mapping to business costs, leaving PMs unable to decide whether to show more results or prioritize precision.",
+          "timestamp": 2902,
+          "timestampLabel": "48:22"
+        },
+        {
+          "text": "Don't brag that your team ran 50 experiments — without effect-size estimation and funnel anchoring, running more is just flailing.",
+          "detail": "Treating \"experiment count\" as a KPI induces teams to blindly chase trendy Twitter tricks; what's actually valuable is high-ROI experiments selected from real failure data.",
+          "timestamp": 2327,
+          "timestampLabel": "38:47"
+        },
+        {
+          "text": "The roadmap's true soul isn't \"dates\" — it's \"prescription\": use failure distributions to govern how engineers spend their time.",
+          "detail": "Executives cling to Gantt charts only to ensure R&D resources are spent where they matter; once you prove with a precise failure funnel that \"12% died before step one,\" nobody will keep fixating on made-up launch dates.",
+          "timestamp": 3287,
+          "timestampLabel": "54:47"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "Locking in a Sept 21 launch 9 seconds after the idea — and the Gantt-chart obsession of \"Product Management in Practice\"",
+          "detail": "Bryan vents about an absurd scenario every AI engineer has lived through: an executive floats a novel AI idea, and within 9 seconds — before a single experiment or a single customer conversation — the team is required to commit to shipping on September 21. It's exactly like a college syllabus inexplicably stating \"the third exam covers Lagrange multipliers\" — students have no idea what that is but have to grit their teeth and take it. More painfully, even the respected O'Reilly classic \"Product Management in Practice\" tells PMs in black and white: rather than fighting to convince people to abandon Gantt charts, try to make your Gantt chart better.\nLesson: Rigid date-driven roadmaps are a deeply entrenched organizational inertia in software, one that even \"excellent PMs\" get swept up in; AI teams must proactively offer alternatives (experiments and failure funnels) instead of just complaining that the schedule is unreasonable.",
+          "timestamp": 553,
+          "timestampLabel": "9:13"
+        },
+        {
+          "text": "NL2SQL asks \"what's our ARR\": why a precise answer of $100 million still counts as failure",
+          "detail": "To illustrate the levels of the \"capability funnel,\" Bryan gives a vivid NL2SQL example: suppose you're at a hot AI startup and ask your data assistant, \"What's our ARR?\" Step one: it generates syntactically valid SQL. Step two: execution runs without join errors. Step three: it returns relevant results rather than last year's single contract value. Step four: it precisely computes \"$100 million.\" Yet even with the first four steps perfect, the fifth can still fail — because when your boss asks about ARR, they almost never just want a lone \"$100 million\"; they want the trend over time and a breakdown by business segment.\nLesson: Literal correctness is never the same as completing the task the user hired the AI for (job to be done); an eval system must pierce all the way from syntax, execution, and relevance down to the deepest layer — true business intent.",
+          "timestamp": 1786,
+          "timestampLabel": "29:46"
+        },
+        {
+          "text": "The magic of OpenAI Deep Research's follow-up questions: 9 times out of 10, it blew me away",
+          "detail": "Bryan praises the interaction design of OpenAI Deep Research: every time he submits a broad research question, the product doesn't immediately churn out a wall of text — it instantly fires back a string of \"I think you've left out key dimensions.\" Though occasionally he gets impatient and thinks \"stop bugging me, just answer,\" nine times out of ten it delights him. Recently, for instance, he asked about an industry's growth evolution and the system shot back, \"Do you care about its cultural impact?\" He was instantly won over: \"I hadn't thought of that — but now I care a lot!\"\nLesson: Users are inherently bad at fully expressing their real needs; top AI products must not only optimize accuracy in the backend but also proactively probe and fill in the boundaries of the user's unstated questions at the interaction layer.",
+          "timestamp": 1874,
+          "timestampLabel": "31:14"
+        },
+        {
+          "text": "From \"7 vendor pitch meetings\" to four sets of quantifiable hypotheses: completely rewriting the AI roadmap",
+          "detail": "Bryan live-demos four striking roadmap rewrites: turning \"build the row-value keyword index feature\" into \"our current table recall is 73% — can row-value retrieval add a few percentage points?\"; turning \"build the new OCR node\" into \"attribute extraction accuracy is only 40% — can extracting before or after OCR lift it 10%?\"; turning \"build the conversation summarization module\" into \"our current false-negative rate is 7% — can running a judge on summaries cut it by 1 point?\"; and the masterpiece: turning \"hold 7 reranker pitch meetings with vendors\" into \"when relevant documents sit mid-retrieval, generation failures rise 15% — can reranking push them to first place 60% of the time?\"\nLesson: Translating directive-style \"feature tickets\" into \"scientific hypotheses\" that carry a current baseline and expected lift instantly kills pointless vendor wrangling and drops every idea straight into the ROI/Effort matrix for ranking.",
+          "timestamp": 853,
+          "timestampLabel": "14:13"
+        },
+        {
+          "text": "Dissecting a hobby PDF-parsing side project: the multiple funnels hiding behind one photo of a sheet of paper",
+          "detail": "An audience member asks, \"For a simple PDF parser, isn't one end-to-end Eval enough?\" Bryan immediately uses his own hobby project as a live case: he takes a photo of a paper document, wanting to extract key info, tag it, classify it, and auto-create calendar events. What looks like a minimal need splinters layer by layer once you seriously build evals: Is the extracted text correct? Correct on the first page, the last page, and all pages? Are tables, images, and captions missed? After extraction, are the auto-assigned tags accurate? Finally, are the generated calendar event fields right? Every step is chained — one error upstream and everything downstream collapses.\nLesson: Even the tiniest AI side project hides a multi-level dependency chain; only by decomposing each implicit assumption layer by layer can evaluation become a microscope for discovering problems.",
+          "timestamp": 2210,
+          "timestampLabel": "36:50"
+        },
+        {
+          "text": "The 9-step NL2SQL failure funnel in action: why the 41% dying early is the most valuable",
+          "detail": "Bryan shows a real 9-step NL2SQL failure funnel from an actual project: from \"did it retrieve the right data tables,\" \"did it hallucinate nonexistent tables,\" \"having the tables, did it pick the wrong one,\" \"did it fabricate column names,\" all the way to \"were the filter conditions written correctly\" — every item marked with striking red failure bars. He especially warns teams: identical error rates carry wildly different weight depending on position — the 41% at the very top of the funnel matters far more than downstream failures, because a sample dying at step one never even gets a chance at the remaining eight steps; and once you fix the leaking bucket at the top, the flood of samples that used to die en route surges downstream, and you'll \"delightfully\" discover downstream bugs that were previously masked.\nLesson: Fix the funnel from the most upstream leak first, and manage executive expectations in advance — a temporary rise in downstream absolute error counts after fixing upstream isn't the system getting worse; it's more samples finally surviving to the next stage.",
+          "timestamp": 2437,
+          "timestampLabel": "40:37"
+        },
+        {
+          "text": "Stitch Fix stylists and \"human-in-the-loop\" attribution: when customers don't buy, don't blame the stylist",
+          "detail": "When an audience member asks how to do evals for a system with a human-in-the-loop, Bryan recalls his classic hands-on experience at fashion e-commerce company Stitch Fix: the algorithm would first generate a batch of candidate outfit recommendations, and professional human stylists would then pick the final clothes shipped to the customer. When a customer bought nothing from the shipment, many would blame the stylist who made the final call. But Bryan points out the stylist is only the \"last mile\" — if the candidate pool the algorithm fed the stylist was itself poor, even the best stylist can't make bricks without straw; so the true core Eval must assess \"how good is the candidate set we hand to the stylist?\"\nLesson: In any \"AI + human expert\" collaborative system, never pin the blame for insufficient algorithmic supply on the end-of-line gatekeeper — the eval metric must lock tightly onto \"the quality of input delivered to the human stage.\"",
+          "timestamp": 2711,
+          "timestampLabel": "45:11"
+        },
+        {
+          "text": "Rank Fusion vs. Interleaving transition matrix showdown: ending the engineers' war of words with data",
+          "detail": "Hamel strongly advocates Rank Fusion for retrieval; Bryan visibly rolls his eyes at the term and insists on Interleaving. Instead of two senior engineers glaring at each other in front of a whiteboard, Bryan runs both approaches through the same failure funnel and draws a side-by-side \"transition matrix\" — clearly showing, before and after the treatment (the change), whether samples improved or degraded at each funnel stage. The result is instantly legible: approach A gains slightly at stage one and explodes at stage two; approach B explodes at stage three. The team just compares against the funnel bottleneck and decides on the spot.\nLesson: Technical route disputes must never be settled by seniority and volume of voice; running competing experiments side by side through the same failure funnel and transition matrix turns abstract methodological arguments into crisp numeric trade-offs.",
+          "timestamp": 3013,
+          "timestampLabel": "50:13"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "The four-step hypothesis-driven roadmap method",
+          "detail": "Completely abandon \"feature + date\" schedules and rebuild AI planning in four steps: ① pose concrete questions born of genuine curiosity; ② bind each to a clear, quantifiable success metric (e.g., recall, binary accuracy); ③ establish the baseline and estimate the expected effect size; ④ plot difficulty into an ROI vs. Effort matrix for ranking.",
+          "timestamp": 809,
+          "timestampLabel": "13:29"
+        },
+        {
+          "text": "The pre-experiment reconnaissance method",
+          "detail": "Data scientists hate plucking effect-size estimates out of thin air — before committing heavy resources to a full experiment, spend a tiny budget pulling a sample batch for quick manual analysis or a micro-experiment (e.g., tallying that generation fails 15% more when key documents rank mid-retrieval), grounding ROI estimates in first-hand data intuition.",
+          "timestamp": 1236,
+          "timestampLabel": "20:36"
+        },
+        {
+          "text": "The capability and failure funnel decomposition method",
+          "detail": "Decompose any AI application into a chain of sequential assumptions (from retrieval, table selection, columns, and filtering to intent satisfaction), build an independent component-level eval for each link, and turn the vague \"overall failure rate\" into an intuitive bar-shaped funnel that pinpoints exactly where things break.",
+          "timestamp": 1641,
+          "timestampLabel": "27:21"
+        },
+        {
+          "text": "The ground-truth backward-inference method",
+          "detail": "You don't need fully automated tooling to build the first version of the failure funnel: have humans write a handful of high-quality gold answers, then have engineers back-propagate reasoning step by step — \"to arrive at this correct answer, which table must step one retrieve, and what context must step two include\" — to distill a reproducible labeled set.",
+          "timestamp": 2774,
+          "timestampLabel": "46:14"
+        },
+        {
+          "text": "The fix-upstream-first rule",
+          "detail": "Because funnel steps are highly sequentially dependent, any single upstream failure extinguishes every chance of downstream success. When prioritizing R&D, always weight the top red bars with higher ROI — and anticipate that after fixing upstream, a batch of newly exposed downstream errors will naturally surface.",
+          "timestamp": 2484,
+          "timestampLabel": "41:24"
+        },
+        {
+          "text": "The \"flatten\" rule for nonlinear agent workflows",
+          "detail": "Facing spaghetti-like agentic workflows full of dynamic loops and branches, don't obsess over perfectly reconstructing the complex graph structure (strictly a poset) — extract the core end-to-end user path and approximate it as a straightened linear step funnel, and you can get to work efficiently.",
+          "timestamp": 2573,
+          "timestampLabel": "42:53"
+        },
+        {
+          "text": "The anti-paralysis minimal rule for error analysis (most upstream error)",
+          "detail": "Reviewing lots of bad cases, it's easy to freeze on \"five or six places in one trace went wrong — which do I record?\" The escape hatch validated jointly by Hamel and Bryan: for each failed case, record only the first, most upstream error that triggered the collapse, then immediately move on to the next.",
+          "timestamp": 2654,
+          "timestampLabel": "44:14"
+        },
+        {
+          "text": "The two-experiment transition matrix comparison method",
+          "detail": "When comparing two competing technical changes, set each funnel stage as a state and use a side-by-side transition matrix to intuitively show where each experiment brought gains or regressions — eliminating subjective bickering from engineering decisions entirely.",
+          "timestamp": 2995,
+          "timestampLabel": "49:55"
+        },
+        {
+          "text": "The state-hypotheses-first rule against the multiple-comparisons trap",
+          "detail": "Running multiple experiments while watching multiple funnel metrics invites statistical multiple-comparison error. Rather than force-mashing all metrics into one black-box composite score with fancy formulas, write down explicit hypotheses in advance (e.g., \"experiment one targets stage two specifically\") — ruling out post-hoc cherry-picking from 80 metrics.",
+          "timestamp": 3090,
+          "timestampLabel": "51:30"
+        },
+        {
+          "text": "The agile-posture-over-defensive-posture rule",
+          "detail": "Plans changing daily in R&D exploration is maddening — but pre-building an experiment backlog loaded with questions, metrics, and effect-size estimates isn't a \"defensive posture\" for dodging workplace blame; it's an \"agile posture\" that lets you pivot instantly when direction changes.",
+          "timestamp": 1404,
+          "timestampLabel": "23:24"
+        },
+        {
+          "text": "The HITL upstream-supply evaluation rule",
+          "detail": "When the system's final output is gate-checked by human experts, evaluation must not fixate only on final conversion rates or blame human error — build a dedicated funnel specifically for \"whether the candidate information the AI hands the human expert is sufficient to support a correct decision.\"",
+          "timestamp": 2711,
+          "timestampLabel": "45:11"
+        },
+        {
+          "text": "The \"first bite of the elephant\" rule for transforming traditional organizations",
+          "detail": "Walking into a company full of Sprints and Kanban, don't try to flip the table. Pick the two easiest beachheads: ① when a greenfield feature kicks off, list the hypothesis funnel that must be cracked before submitting an experiment list to the PM; ② for the company's most important but underperforming legacy feature, produce a failure funnel and win executive support outright with the shocking \"12% died before step one.\"",
+          "timestamp": 3178,
+          "timestampLabel": "52:58"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "Opening: why burn the traditional software roadmap",
+          "detail": "00:00:00–00:06:12 · Bryan introduces himself and poses the core question: how to bring Evals into product planning and operations, dissecting the value and limits of the traditional roadmap as a \"transaction ledger.\"",
+          "timestamp": 0,
+          "timestampLabel": "0:00"
+        },
+        {
+          "text": "Old maps can't reach new continents: the absurd reality of AI scheduling",
+          "detail": "00:06:12–00:13:29 · Distinguishing thin API wrappers from true exploration of the unknown, roasting the \"launch date set in 9 seconds\" and Lagrange-multiplier-style scheduling, and citing the O'Reilly textbook to expose Gantt-chart inertia.",
+          "timestamp": 372,
+          "timestampLabel": "6:12"
+        },
+        {
+          "text": "Rebuilding the roadmap with curiosity: questions, metrics, and effect-size estimation",
+          "detail": "00:13:29–00:21:20 · Through four hands-on before/after comparisons — NL2SQL, OCR, summarization judging, and RAG reranking — demonstrating how to rewrite feature directives into quantified hypotheses backed by baselines and micro-experiments.",
+          "timestamp": 809,
+          "timestampLabel": "13:29"
+        },
+        {
+          "text": "The ROI/Effort matrix and the agile posture: handling high-frequency change",
+          "detail": "00:21:20–00:26:08 · Honestly ranking priorities with PMs via a two-dimensional matrix, answering audience doubts about \"posturing,\" and distinguishing defensive from agile postures.",
+          "timestamp": 1280,
+          "timestampLabel": "21:20"
+        },
+        {
+          "text": "The philosophy of Evals-driven development and the \"capability funnel\"",
+          "detail": "00:26:08–00:32:18 · Revealing that a good Eval exposes wrong assumptions rather than just measuring pass rates, and unpacking a five-layer capability funnel with the NL2SQL ARR question and the OpenAI Deep Research case.",
+          "timestamp": 1568,
+          "timestampLabel": "26:08"
+        },
+        {
+          "text": "Component-level Evals vs. end-to-end Evals, and system decomposition",
+          "detail": "00:32:18–00:38:00 · A heated debate on why testing sub-steps beats testing final outputs; with Hamel, discussing whether to do a global error analysis before focusing on components, demonstrated via his personal PDF-parsing project.",
+          "timestamp": 1938,
+          "timestampLabel": "32:18"
+        },
+        {
+          "text": "Failure funnel in action: the 9-step diagnosis and flattening nonlinear agents",
+          "detail": "00:38:00–00:44:39 · Presenting the 9-step NL2SQL failure funnel, revealing the high-leverage effect of upstream red bars, answering how to flatten spaghetti-like agent workflows, plus Hamel's \"most upstream error\" method.",
+          "timestamp": 2280,
+          "timestampLabel": "38:00"
+        },
+        {
+          "text": "HITL evaluation and the Stitch Fix attribution case",
+          "detail": "00:44:39–00:47:24 · Using the Stitch Fix stylist case to show how to assess the quality of candidate sets handed to humans, and how to reverse-infer each funnel-stage assumption from human-annotated gold answers.",
+          "timestamp": 2679,
+          "timestampLabel": "44:39"
+        },
+        {
+          "text": "Data science isn't dead: interpretable trade-offs, transition matrices, and multiple comparisons",
+          "detail": "00:47:24–00:52:26 · Roasting F1 Score, championing \"truth-seeking\" data talent, running a real transition-matrix comparison of Rank Fusion vs. Interleaving, and defusing multiple-comparison error with pre-registered hypotheses.",
+          "timestamp": 2844,
+          "timestampLabel": "47:24"
+        },
+        {
+          "text": "The organization's \"first bite\": replacing date-driven R&D with failure-driven R&D",
+          "detail": "00:52:26–00:55:54 · Answering Hamel's ultimate question about flipping traditional Sprint/Kanban teams, offering the greenfield and legacy-core double beachhead, wrapping up homework, and previewing a Data Council debate session.",
+          "timestamp": 3146,
+          "timestampLabel": "52:26"
+        }
+      ]
+    }
+  ]
+}
