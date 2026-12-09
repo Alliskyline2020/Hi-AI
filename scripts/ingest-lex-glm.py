@@ -587,13 +587,21 @@ def upsert_index_and_shows(ep_obj: dict):
 
 def git_publish(count: int, slugs: list[str]):
     with GIT_LOCK:
-        log(f"Building and pushing batch of {count} episodes...")
-        subprocess.run(["npm", "run", "build"], cwd=ROOT, check=True)
-        subprocess.run(["git", "add", "data/podcasts", "public/covers"], cwd=ROOT, check=True)
-        msg = f"podcasts: ingest {count} Lex Fridman bilingual episodes ({slugs[0]} .. {slugs[-1]})"
-        subprocess.run(["git", "commit", "-m", msg], cwd=ROOT, check=True)
-        subprocess.run(["git", "push", "origin", "main"], cwd=ROOT, check=True)
-        log("Pushed to origin/main!")
+        try:
+            log(f"Building and pushing batch of {count} episodes...")
+            with INDEX_LOCK:
+                subprocess.run(["npm", "run", "build"], cwd=ROOT, check=True)
+                subprocess.run(["git", "add", "data/podcasts", "public/covers"], cwd=ROOT, check=True)
+                diff_chk = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT)
+                if diff_chk.returncode == 0:
+                    log("Nothing staged to commit, skipping push.")
+                    return
+                msg = f"podcasts: ingest {count} Lex Fridman bilingual episodes ({slugs[0]} .. {slugs[-1]})"
+                subprocess.run(["git", "commit", "-m", msg], cwd=ROOT, check=True)
+            subprocess.run(["git", "push", "origin", "main"], cwd=ROOT, check=True)
+            log("Pushed to origin/main!")
+        except Exception as e:
+            log(f"Publish WARNING (will retry next batch): {e}")
 
 
 def process_one(raw_ep: dict, cover: str | None, api_key: str) -> dict:
