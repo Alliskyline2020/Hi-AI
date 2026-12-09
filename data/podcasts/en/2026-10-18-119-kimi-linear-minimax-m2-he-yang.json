@@ -1,0 +1,504 @@
+{
+  "title": "119. Kimi Linear, MiniMax M2? An Algorithm-Archaeology Tour of Transformer Variants with Songlin Yang — and a Preview of Next-Gen Architecture",
+  "summary": "In 2025, with the data wall and compute constraints closing in from both sides, and MoE already the global consensus on the feedforward network (FFN) side, Attention has become the next major battlefield for large-model architecture fine-tuning. Zhang Xiaojun talks with Songlin Yang — a MIT CSAIL PhD student, core author of the well-known open-source library flash-linear-attention (FLA), and co-author of the Kimi Linear paper — who systematically dissects the underlying logic of the new generation of efficient attention architectures, covering the diverging routes of Kimi Linear, Qwen3-Next, DeepSeek Sparse Attention, and MiniMax M1/M2.\n\nAgainst the backdrop of exploding long chain-of-thought (Long CoT) reasoning and agentic workflows, traditional full attention has hit the \"Context Wall\" again due to its quadratic decoding cost and massive KV cache. Songlin Yang retraces two key evolutionary leaps of linear attention — from early input-independent decay (RWKV), to input-dependent gating (GLA / Mamba-2), to the introduction of \"subtraction\" for precisely erasing old values via the Delta Rule — and explains how Kimi Linear fused fine-grained channel-wise decay with the Delta Rule into KDA (Kimi Delta Attention) via a new chunk-parallel algorithm, matching or even beating Full Attention on multiple reasoning and long-context tasks at a 3:1 full-attention hybrid ratio.\n\nComparing the differentiated bets of three leading Chinese AI labs, Songlin Yang argues that MiniMax M2's retreat to full attention does not signal the failure of the linear route: early M1 used a weak linear module stuck two years in the past, an aggressive 7:1 ratio, and evaluations that omitted multi-hop reasoning. Meanwhile, Kimi/Qwen's hybrid linear attention and DeepSeek's dynamic sparse attention are not mortal competitors: the former slashes the KV cache to boost batch throughput, while the latter excels at precise retrieval but doesn't save memory — and their ideal endgame is replacing the full-attention layers in hybrid architectures with sparse attention.\n\nTaking an even longer view, Songlin Yang uses \"algorithm archaeology\" to revisit the co-evolution of the Transformer and hardware: modern GPUs have evolved toward extreme matrix-multiplication acceleration, so algorithms must follow universal hardware principles — memory hierarchy, matrix-multiply affinity — to survive in the era of \"scalability is all you need.\" Precisely because compute is relatively scarce in China, Chinese teams have stronger incentives to innovate on inference architectures and software-hardware co-design (e.g., DeepSeek's FP8 Indexer) than Silicon Valley, where abundant GPUs breed architectural complacency — and together with open-source models and infrastructure like FLA and SGLang, they are pushing the next generation of architectures toward maturity.",
+  "guest": "Songlin Yang (PhD student at MIT, author of the FLA open-source library)",
+  "sections": [
+    {
+      "id": "summary-0",
+      "kind": "summary",
+      "title": "Overview",
+      "paragraphs": [
+        "In 2025, with the data wall and compute constraints closing in from both sides, and MoE already the global consensus on the feedforward network (FFN) side, Attention has become the next major battlefield for large-model architecture fine-tuning. Zhang Xiaojun talks with Songlin Yang — a MIT CSAIL PhD student, core author of the well-known open-source library flash-linear-attention (FLA), and co-author of the Kimi Linear paper — who systematically dissects the underlying logic of the new generation of efficient attention architectures, covering the diverging routes of Kimi Linear, Qwen3-Next, DeepSeek Sparse Attention, and MiniMax M1/M2.",
+        "Against the backdrop of exploding long chain-of-thought (Long CoT) reasoning and agentic workflows, traditional full attention has hit the \"Context Wall\" again due to its quadratic decoding cost and massive KV cache. Songlin Yang retraces two key evolutionary leaps of linear attention — from early input-independent decay (RWKV), to input-dependent gating (GLA / Mamba-2), to the introduction of \"subtraction\" for precisely erasing old values via the Delta Rule — and explains how Kimi Linear fused fine-grained channel-wise decay with the Delta Rule into KDA (Kimi Delta Attention) via a new chunk-parallel algorithm, matching or even beating Full Attention on multiple reasoning and long-context tasks at a 3:1 full-attention hybrid ratio.",
+        "Comparing the differentiated bets of three leading Chinese AI labs, Songlin Yang argues that MiniMax M2's retreat to full attention does not signal the failure of the linear route: early M1 used a weak linear module stuck two years in the past, an aggressive 7:1 ratio, and evaluations that omitted multi-hop reasoning. Meanwhile, Kimi/Qwen's hybrid linear attention and DeepSeek's dynamic sparse attention are not mortal competitors: the former slashes the KV cache to boost batch throughput, while the latter excels at precise retrieval but doesn't save memory — and their ideal endgame is replacing the full-attention layers in hybrid architectures with sparse attention.",
+        "Taking an even longer view, Songlin Yang uses \"algorithm archaeology\" to revisit the co-evolution of the Transformer and hardware: modern GPUs have evolved toward extreme matrix-multiplication acceleration, so algorithms must follow universal hardware principles — memory hierarchy, matrix-multiply affinity — to survive in the era of \"scalability is all you need.\" Precisely because compute is relatively scarce in China, Chinese teams have stronger incentives to innovate on inference architectures and software-hardware co-design (e.g., DeepSeek's FP8 Indexer) than Silicon Valley, where abundant GPUs breed architectural complacency — and together with open-source models and infrastructure like FLA and SGLang, they are pushing the next generation of architectures toward maturity."
+      ]
+    },
+    {
+      "id": "quotes-1",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "Every time people start caring about linear attention again, it's because they've hit some kind of Context Wall.",
+          "detail": "Summing up the historical cycle of linear attention: its rise in 2020, cooling after FlashAttention, and revival in 2025 driven by long chain-of-thought reasoning. — Songlin Yang",
+          "timestamp": 20,
+          "timestampLabel": "0:20"
+        },
+        {
+          "text": "The real consensus on linear attention now is that \"pure linear doesn't work\" — and within the non-consensus of hybrid attention, 3:1 is becoming the only consensus.",
+          "detail": "Contrasting MiniMax's 7:1 lesson with the independent convergence on the 3:1 hybrid ratio by ByteDance, Qwen3-Next, and Kimi Linear. — Songlin Yang",
+          "timestamp": 2296,
+          "timestampLabel": "38:16"
+        },
+        {
+          "text": "Linear attention and sparse attention aren't really competitors at all — linear attention's true rival is Sliding Window Attention.",
+          "detail": "Debunking the misconception of pitting Kimi's route against DeepSeek's, pointing out they respectively solve KV cache compression and precise retrieval. — Songlin Yang",
+          "timestamp": 3022,
+          "timestampLabel": "50:22"
+        },
+        {
+          "text": "If you compare an LLM to the human brain, FFN is like long-term memory storing world knowledge, while attention is the working memory that dynamically processes information in new situations.",
+          "detail": "A vivid explanation: MoE scales up knowledge parameters, while attention innovation scales up the context window and real-time working memory. — Songlin Yang",
+          "timestamp": 3630,
+          "timestampLabel": "1:00:30"
+        },
+        {
+          "text": "Technical problems usually have solutions; the biggest challenge in research is not knowing what to do — not knowing what would actually be useful.",
+          "detail": "Reflecting on how she spent six months before her PhD intensively reading all the core papers in the field, making her research path unusually smooth during her doctorate. — Songlin Yang",
+          "timestamp": 4803,
+          "timestampLabel": "1:20:03"
+        },
+        {
+          "text": "Nowadays a one-year-old paper counts as old, and a five-year-old paper is basically ancient; I love digging into the archaeology of these ancient papers.",
+          "detail": "On her research philosophy of rediscovering high-value ideas from buried early literature like the 2021 DeltaNet. — Songlin Yang",
+          "timestamp": 4845,
+          "timestampLabel": "1:20:45"
+        },
+        {
+          "text": "Don't fantasize that \"I'll design a good enough algorithm and hardware companies will optimize it for me\" — is your algorithm made of gold or silver?",
+          "detail": "A warning that algorithm researchers must conform to hardware memory hierarchies and matrix-multiply affinity, or their work becomes self-indulgent play. — Songlin Yang",
+          "timestamp": 5655,
+          "timestampLabel": "1:34:15"
+        },
+        {
+          "text": "In this era, scalability is all you need; an algorithm must be mathematically sound AND come with an efficient parallel implementation to deserve to be used.",
+          "detail": "Her two-gate criterion for screening historical algorithms: expressively defensible in theory, and runnable in efficient hardware parallelism. — Songlin Yang",
+          "timestamp": 5453,
+          "timestampLabel": "1:30:53"
+        },
+        {
+          "text": "One of the three horses has to run faster: China doesn't have that many GPUs, which has forced stronger architecture and efficiency innovation than Silicon Valley.",
+          "detail": "Explaining why Chinese vendors lead the world in inference and incremental attention-architecture innovation, while Silicon Valley's GPU abundance breeds complacency. — Songlin Yang",
+          "timestamp": 4069,
+          "timestampLabel": "1:07:49"
+        },
+        {
+          "text": "\"Polishing\" architecture is no longer a pejorative — it means repeatedly refining a core module to perfection. Wasn't DeepSeek MoE itself a consensus built through polishing?",
+          "detail": "Responding to the researcher culture of self-deprecating architecture work as \"carving flowers,\" affirming the real value of incremental architectural innovation when data and compute hit walls. — Songlin Yang",
+          "timestamp": 4427,
+          "timestampLabel": "1:13:47"
+        },
+        {
+          "text": "What if DeltaNet can't beat Mamba? If you can't beat them, join them — bolt on Mamba's gating and you get Gated DeltaNet.",
+          "detail": "Recalling the birth of Gated DeltaNet, showcasing a pragmatic and agile engineering-research style. — Songlin Yang",
+          "timestamp": 4753,
+          "timestampLabel": "1:19:13"
+        },
+        {
+          "text": "Many great algorithms in history were extremely advanced — but either they lacked a parallelization scheme or the open-source code was so bad nobody could follow up, and they got buried in the literature.",
+          "detail": "Emphasizing that high-quality open-source implementations (like FLA) matter as much as the algorithmic ideas themselves in determining whether a technical line survives. — Songlin Yang",
+          "timestamp": 5255,
+          "timestampLabel": "1:27:35"
+        },
+        {
+          "text": "Matrix multiplication has become absurdly fast, which has ironically turned the exponential in Softmax into the performance bottleneck — which is kind of funny.",
+          "detail": "Analyzing the new bottleneck after Blackwell-era hardware tilted everything toward matrix multiply, and the responses: FA4's approximate exp and DeepSeek's FP8 Indexer. — Songlin Yang",
+          "timestamp": 5981,
+          "timestampLabel": "1:39:41"
+        },
+        {
+          "text": "How should young people get into LLM architecture research? First find a company or lab with compute and intern there — without compute, you can't do architecture.",
+          "detail": "Her blunt advice to young researchers at the end of the show, highlighting how architectural validation depends heavily on large-scale compute experiments. — Songlin Yang",
+          "timestamp": 6152,
+          "timestampLabel": "1:42:32"
+        }
+      ]
+    },
+    {
+      "id": "contrarian-2",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "Silicon Valley, with its more abundant compute, has grown too complacent to touch core architectures — China's compute scarcity created efficiency demands that make it clearly stronger than Silicon Valley in attention and inference-architecture innovation.",
+          "detail": "Consensus: The US commands the top compute and closed-source lab resources, so it must lead China across the board in foundational LLM algorithms and architecture innovation. Based on her frontline observations in both countries, Songlin Yang points out that Silicon Valley's GPU abundance leads to \"if it kind of runs, don't touch the architecture,\" with focus shifted to optimizer research; Chinese vendors, constrained by compute scarcity, are hypersensitive to inference efficiency and have instead ended up at the frontier of MoE and next-generation attention architecture innovation.",
+          "timestamp": 4069,
+          "timestampLabel": "1:07:49"
+        },
+        {
+          "text": "Linear attention and sparse attention are not lock-in mortal rivals — the former's real opponent is Sliding Window Attention, and the ideal endgame of the former two is fusion.",
+          "detail": "Consensus: Kimi's bet on linear attention and DeepSeek's bet on sparse attention represent a route-based, zero-sum standoff between two major labs on next-gen attention. Songlin Yang points out that linear attention solves KV cache savings, while sparse attention solves precise long-range retrieval but doesn't save memory — and the ideal architecture is precisely to replace the full-attention layers in hybrid models with sparse attention.",
+          "timestamp": 2954,
+          "timestampLabel": "49:14"
+        },
+        {
+          "text": "Hybrid attention is not necessarily a compromise on full-attention performance — it may well be an across-the-board better replacement for Full Attention.",
+          "detail": "Consensus: Full Attention is the ceiling of expressiveness, and introducing linear layers necessarily trades accuracy for speed. Songlin Yang points out that in a fully trained full-attention model, most attention layers are highly redundant, with only key layers doing the work; replacing redundant layers with more expressive fine-grained linear layers not only saves memory and speeds things up, it can even outperform Full Attention on multiple tasks.",
+          "timestamp": 2563,
+          "timestampLabel": "42:43"
+        },
+        {
+          "text": "MiniMax M2's abandonment of the linear architecture for Full Attention doesn't prove the hybrid linear route is a dead end — early M1 chose modules stuck two years in the past and had evaluation blind spots.",
+          "detail": "Consensus: MiniMax, a hybrid-linear pioneer, retreating to full attention in M2 means linear attention has been falsified for large-scale complex reasoning and agent scenarios. Songlin Yang dissects it: M1's Lightning Attention lacked the last two years' key advances of input-dependent gating and the Delta Rule, used an overly aggressive 7:1 ratio, and its early evaluations tracked only MMLU without multi-hop reasoning — switch to the newer 3:1 KDA/GDN scheme and results are completely different.",
+          "timestamp": 1428,
+          "timestampLabel": "23:48"
+        },
+        {
+          "text": "Pure linear attention has a hard theoretical flaw on long contexts — the industry's real consensus isn't \"pure linear\" but the 3:1 hybrid ratio.",
+          "detail": "Consensus: The ultimate goal of linear attention is to replace all layers with O(L) complexity and completely eliminate quadratic attention layers. Songlin Yang argues that a purely linear network's RNN hidden state has fixed capacity, so infinitely stretching the context inevitably overflows information and degrades performance; ByteDance, Qwen3-Next, and Kimi Linear independently converged on 3 linear layers to 1 global layer — the 3:1 ratio — which is the most robust current consensus in hybrid architectures.",
+          "timestamp": 2296,
+          "timestampLabel": "38:16"
+        },
+        {
+          "text": "Early linear attention's attempt to mathematically approximate Softmax Attention with kernel methods was, in hindsight, a thoroughly wrong path.",
+          "detail": "Consensus: Linear attention is just an approximation of Softmax via kernel-feature decompositions, and the closer the approximation to Softmax, the better the results. Songlin Yang points out that the early-2020s kernel approximations couldn't even work on short-text language modeling; what revived linear attention was abandoning the obsession with \"approximating Softmax\" and instead viewing it as an associative memory network with forget gating (decay) and precise deletion/rewriting (the Delta Rule).",
+          "timestamp": 5072,
+          "timestampLabel": "1:24:32"
+        },
+        {
+          "text": "A fair comparison of linear attention and sliding window attention shouldn't rely on theoretical complexity alone — you must align their State Size.",
+          "detail": "Consensus: Linear attention has O(1) state and sliding window attention has a fixed-window KV cache — different architectures that are hard to compare head-to-head. Songlin Yang notes that autoregressive decoding is essentially memory-bound: how much state you read determines inference speed; only by keeping the sliding window's KV cache ceiling and linear attention's hidden state size in the same order of magnitude can you make a fair quality-vs-efficiency comparison.",
+          "timestamp": 3320,
+          "timestampLabel": "55:20"
+        },
+        {
+          "text": "RoPE positional encoding — nearly standard in traditional Transformers — is being heavily or even entirely cut in hybrid attention architectures.",
+          "detail": "Consensus: RoPE (rotary positional encoding) is an indispensable cornerstone of long-context extrapolation in modern LLMs. Songlin Yang reveals that in hybrid models, Qwen3-Next cut 75% of RoPE (keeping only 25% partial RoPE), while Kimi Linear dropped RoPE 100% in its global layers in favor of NoPE — because linear layers carry their own positional decay, and keeping RoPE can actually hinder length extrapolation in hybrid architectures.",
+          "timestamp": 4259,
+          "timestampLabel": "1:10:59"
+        },
+        {
+          "text": "Architecture research is not \"no future if you can't beat FlashAttention-4 in training efficiency\" — as long as training and prefill are reasonably fast and long decoding is fast enough, there's a vast commercial market.",
+          "detail": "Consensus: Any new attention mechanism that loses on training throughput to the latest GPUs (like Blackwell) running FlashAttention-4 gets eliminated by industry. Songlin Yang points out that in the era of reasoning models and agents, many teams don't chase extreme training speed — long chain-of-thought decoding cost is the core pain point; as long as training and prefill are within a reasonable range, the decoding advantage alone justifies switching architectures.",
+          "timestamp": 5908,
+          "timestampLabel": "1:38:28"
+        },
+        {
+          "text": "Not every AI track needs algorithmic \"polishing\" right now — in data-starved fields like robotics, architectural innovation today is putting the cart before the horse.",
+          "detail": "Consensus: With the LLM architecture innovation wave underway, frontier fields like embodied AI and robotics should also be exploring new network architectures in parallel to break their bottlenecks. Songlin Yang and Zhang Xiaojun agree: algorithmic polishing is the inevitable response to hitting the data wall; but robotics is still extremely data-starved, where adding data yields big gains — the top priority now is fixing data, and the architecture-efficiency battle hasn't arrived yet.",
+          "timestamp": 4477,
+          "timestampLabel": "1:14:37"
+        },
+        {
+          "text": "In an era of exploding AI conference papers, going against the grain to \"excavate\" obscure five-year-old papers often surfaces disruptive breakthroughs more easily than chasing the latest hot topics.",
+          "detail": "Consensus: AI iterates monthly, so architecture papers from a few years ago are obsolete and researchers only need to follow the newest ArXiv preprints. Songlin Yang, citing her intensive reading of 2010s–2021 literature before her PhD that rescued DeltaNet, points out that many deeply insightful algorithms were buried back then for lacking parallel algorithms or having bad code — recasting these \"ancient tools\" through the lens of modern hardware affinity can instantly ignite new paradigms.",
+          "timestamp": 4803,
+          "timestampLabel": "1:20:03"
+        },
+        {
+          "text": "\"I'll just invent brilliant algorithms and hardware vendors will optimize them for me\" is a classic researcher delusion — algorithms that ignore universal hardware principles become self-indulgent play.",
+          "detail": "Consensus: Algorithm scientists should pursue pure mathematical elegance and theoretical low complexity; hardware adaptation and acceleration are the responsibility of chipmakers like NVIDIA. Songlin Yang sharply rebuts this: hardware evolution is now deeply entangled with the Transformer's matrix multiplication — algorithms needn't be hardcoded for one specific GPU (like the H100), but they must respect universal hardware principles like memory hierarchy and matrix-multiply affinity, or adoption is impossible.",
+          "timestamp": 5655,
+          "timestampLabel": "1:34:15"
+        },
+        {
+          "text": "The first bottleneck blocking linear attention's adoption was long not algorithmic quality gaps but the severe scarcity of inference engines and underlying Infra ecosystems.",
+          "detail": "Consensus: Linear attention never caught on in industry over the past few years purely because it underperformed full attention. Songlin Yang recalls a roundtable six months ago: the algorithms were already ready for large-scale experiments — what deterred big companies was the absence of ready-made inference engines and extremely high deployment costs; only when Qwen3-Next, MiniMax M1, and Kimi Linear open-sourced their weights did engines like SGLang add support, creating a positive ecosystem loop.",
+          "timestamp": 3906,
+          "timestampLabel": "1:05:06"
+        },
+        {
+          "text": "After GPU matrix multiplication was accelerated to the extreme, the once-negligible Softmax exponential (exp) became the new compute bottleneck.",
+          "detail": "Consensus: In LLM compute, big matrix multiplies are always the dominant cost, and element-wise ops like Softmax are negligible. Songlin Yang reveals that on the latest hardware, matrix multiply is now so fast that FlashAttention-4 has to use approximation for exp; and DeepSeek's FP8 Indexer simply removes Softmax, running pure FP8 matrix multiplies to compute logits and pick Top-K — precisely riding this software-hardware inflection point.",
+          "timestamp": 5981,
+          "timestampLabel": "1:39:41"
+        },
+        {
+          "text": "Whether the open-source code is well-written and usable often matters more to a research line's survival than whether the algorithm itself was ahead of its time.",
+          "detail": "Consensus: If a paper's ideas are hard-core and the math beautiful, good work naturally gets followed up and passed down. Drawing on her experience maintaining flash-linear-attention, Songlin Yang notes that countless good ideas historically died from \"no one reproducing them, code too bad to follow\" — making Triton kernels and open-source libraries turnkey is what truly let ideas like gating and the Delta Rule blossom in academia and industry.",
+          "timestamp": 5255,
+          "timestampLabel": "1:27:35"
+        }
+      ]
+    },
+    {
+      "id": "hotTakes-3",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "MiniMax M2 retreating to full attention is, in my view, a step backward.",
+          "detail": "When Zhang Xiaojun pressed her on whether she'd choose full attention if she worked at MiniMax, she bluntly called it \"backsliding\" — not denying the value of the team's candid retrospective, but arguing M1's failure stemmed from using a two-year-old weak linear module, which could have been solved by iterating to newer linear modules rather than retreating to full attention.",
+          "timestamp": 4387,
+          "timestampLabel": "1:13:07"
+        },
+        {
+          "text": "Some Silicon Valley companies just have too many GPUs — brains optional; pile up the compute and let it kind of run.",
+          "detail": "Comparing architecture-innovation incentives in China and the US, Songlin Yang mocks how Silicon Valley giants, awash in compute, lack urgency about architectural efficiency — while compute-starved Chinese vendors are pushed to polish inference and attention architectures to the extreme.",
+          "timestamp": 4069,
+          "timestampLabel": "1:07:49"
+        },
+        {
+          "text": "The Transformer's first ceiling is to kill off global attention.",
+          "detail": "On the limits of current Transformer architecture, Songlin Yang states flatly that full attention is the number-one culprit blocking unlimited context growth and must eventually be replaced or eliminated; once the context limit is truly broken, today's ubiquitous RAG engineering might not even be needed.",
+          "timestamp": 3766,
+          "timestampLabel": "1:02:46"
+        },
+        {
+          "text": "Is your algorithm made of gold or silver — why should hardware companies optimize it for you every day?",
+          "detail": "Attacking the mindset of researchers working in isolation from hardware reality. She argues that only algorithms conforming to universal hardware principles like memory hierarchy and matrix multiplication can truly thrive in the scaling era.",
+          "timestamp": 5655,
+          "timestampLabel": "1:34:15"
+        },
+        {
+          "text": "Treating 2020's kernel-method approximation of Softmax as the direction for linear attention is, today, clearly a dead end.",
+          "detail": "While excavating early linear attention literature, Songlin Yang unflinchingly rejects the first-generation kernel-approximation school, arguing the effective path is reframing it as an associative memory network with dynamic forgetting and precise erasure.",
+          "timestamp": 5072,
+          "timestampLabel": "1:24:32"
+        },
+        {
+          "text": "The name KDA in Kimi Linear is obviously a shot at going head-to-head with DeepSeek Attention.",
+          "detail": "As a co-author, Songlin Yang jokes that Kimi naming its fine-grained gated Delta module KDA (Kimi Delta Attention) mirrors DeepSeek's DSA letter-for-letter — a great bit of wordplay.",
+          "timestamp": 855,
+          "timestampLabel": "14:15"
+        },
+        {
+          "text": "Without compute, you can't do LLM architecture research.",
+          "detail": "To young people wanting to enter attention and architecture research, she shatters the fantasy of pure pen-and-paper derivation: many architecture variants work at small scale but fail at large scale, so you must intern at a lab or company with abundant compute to do real architecture work.",
+          "timestamp": 6152,
+          "timestampLabel": "1:42:32"
+        },
+        {
+          "text": "On hardware-algorithm co-design, DeepSeek is definitely more extreme than Kimi — their Infra surely has enormous say in algorithm iteration.",
+          "detail": "Comparing China's two architecture pioneers, Songlin Yang cites DeepSeek's softmax-free Indexer custom-built for FP8 Tensor Cores, stating they are \"absolutely\" at the frontier of software-hardware co-design — while at many companies, algorithm teams love to churn out solutions that infuriate their Infra teams.",
+          "timestamp": 6066,
+          "timestampLabel": "1:41:06"
+        },
+        {
+          "text": "Many historically advanced algorithms would have stayed buried in the literature forever if I hadn't gone digging and added the parallel algorithms.",
+          "detail": "Using DeltaNet — proposed in 2021 but ignored for years — as her example, she highlights how academia easily forgets early gems lacking engineering support, and how revisiting old literature and reviving it with modern engineering is extremely high-leverage.",
+          "timestamp": 5194,
+          "timestampLabel": "1:26:34"
+        },
+        {
+          "text": "If only someone would do a \"charity\" run: an apples-to-apples linear-vs-sparse comparison on the same data.",
+          "detail": "On the question everyone wants answered — \"Kimi's linear vs DeepSeek's sparse, which is stronger?\" — she admits that with every lab using different data recipes and optimizers, comparison is impossible, and each lab's limited compute is only enough to validate its own chosen route.",
+          "timestamp": 4172,
+          "timestampLabel": "1:09:32"
+        }
+      ]
+    },
+    {
+      "id": "stories-4",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "Kimi Linear (KDA) climbs the \"Scaling Ladder\": from losing to full attention to a fine-grained-decay comeback",
+          "detail": "After DeepSeek V3 and Kimi k1.5 launched in early 2025, decoding tens of thousands of tokens of long chain-of-thought made full attention prohibitively expensive. Zhang Yu, a core FLA contributor, joined Kimi and began exploring hybrid linear architectures. Kimi has an internal \"Scaling Ladder\" system, game-like in structure: a model must beat the benchmark at each scale tier before advancing to the next. Initially Zhang Yu used a 3:1 hybrid Gated DeltaNet, but still lagged full attention at some tiers; he then upgraded from coarse-grained gating — where each attention head shares one scalar decay rate — to fine-grained channel-wise decay (KDA), where each dimension has its own update frequency, combined with Songlin Yang's newly derived chunk-parallel algorithm. The result: significant gains on hard tasks like multi-hop reasoning, code, and math, making it the first hybrid linear architecture validated to outperform Full Attention.\nLesson: New architectures can't be greenlit on a single small-scale experiment — you need a tiered Scaling Ladder validation system, and you break reasoning bottlenecks by increasing the granularity of state expressiveness, not by blindly stacking layers.",
+          "timestamp": 1109,
+          "timestampLabel": "18:29"
+        },
+        {
+          "text": "MiniMax's candid retrospective: from M1's linear pioneering to M2's retreat to full attention",
+          "detail": "When MiniMax released M1 early in the year, it was the world's largest-scale hybrid linear attention pioneer, using a high 7:1 ratio of linear layers with Lightning Attention. Before launch, all the metrics they monitored — MMLU and other standard benchmarks — looked excellent, inference efficiency was superb, and the team greenlit it. But when pivoting to agentic and coding scenarios, they found severe degradation on long-context multi-hop reasoning tasks. The post-mortem revealed two fatal root causes: first, Lightning Attention was still stuck at RetNet-era input-independent decay from two years prior, lacking modern gating and the Delta Rule; second, the 7:1 ratio gave global attention too little share, and the early evaluation pipeline omitted multi-hop reasoning. So M2 pragmatically returned to full attention while continuing to explore next-generation hybrids.\nLesson: Architecture selection often lives or dies on evaluation-set design — watching only short-context knowledge benchmarks masks fatal long-range multi-hop degradation, and technical evolution allows spiral progress with occasional tactical retreats.",
+          "timestamp": 1384,
+          "timestampLabel": "23:04"
+        },
+        {
+          "text": "2020's first \"Context Wall\" and FlashAttention's crushing blow",
+          "detail": "In the 2020 BERT era, training length was only 512, and 2048–8192 was considered painfully long — because computing attention required fully materializing the L×L matrix in GPU memory and reading and writing it repeatedly: slow and OOM-prone. This first-generation \"Context Wall\" spawned the earliest linear and sparse attention papers. But once FlashAttention arrived, its hardware-aware tiled fused kernels eliminated the memory bottleneck entirely, and 8192 instantly became stress-free short text. Since exact Softmax could now be computed quickly, academia and industry rapidly lost interest in poorly approximating linear attention — until years later, long chain-of-thought decoding raised the second Context Wall, and linear attention returned in triumph with mature new mechanisms.\nLesson: Hardware-aware systems optimization (like FlashAttention) can instantly rewrite the fortunes of algorithm routes; alternative architectures only get their true window of opportunity when the prevailing paradigm slams into a physical efficiency wall again.",
+          "timestamp": 2084,
+          "timestampLabel": "34:44"
+        },
+        {
+          "text": "Six months of \"literature archaeology\" before her PhD: salvaging the 2021 DeltaNet gem",
+          "detail": "In the six-month gap after applying to MIT's PhD program, Songlin Yang read nearly every important paper in sequence modeling and attention architecture since the 2010s. She noticed a 2021 DeltaNet paper from the team of the \"father of LSTM,\" proposing the Delta Rule for associative memory — \"subtract the old value first, then write the new one\" — with superb mathematical intuition, but it had lain dormant for years for lack of hardware-efficient parallel algorithms. In late 2023, after finishing Gated Linear Attention, when the whole field turned to the in-context recall problem, she immediately recalled that \"ancient paper,\" successfully derived a chunked parallel algorithm, and enabled DeltaNet to scale massively on modern GPUs — becoming the core foundation of linear attention over the past two years.\nLesson: Systematically building a historical map of your field (\"archaeology\") is the highest-compounding research strategy — see where predecessors got stuck, and often adding one piece of modern engineering is all it takes to reactivate a good idea dormant for years.",
+          "timestamp": 4611,
+          "timestampLabel": "1:16:51"
+        },
+        {
+          "text": "\"If you can't beat them, join them\": the pragmatic birth of Gated DeltaNet",
+          "detail": "After cracking DeltaNet's parallelization and getting it running, Songlin Yang's team discovered an awkward fact in experiments: while DeltaNet excelled at precise memory and retrieval, it still lost to the red-hot Mamba on many general language-modeling tasks. Rather than grinding away at pure-theory patches, she took the extremely pragmatic \"if you can't beat them, join them\" approach — directly grafting Mamba-2's efficient input-dependent scalar gated decay onto DeltaNet, giving the model both memory operations: global fast forgetting (gating) and local precise erasure (Delta Rule). The synthesis became Gated DeltaNet, later adopted as a foundation by both Qwen3-Next and Kimi.\nLesson: Don't fall into tribalism when facing a competitor's strengths — decompose the core mechanisms that make each work and fuse them orthogonally; that often yields a next-generation standard module far beyond any single school.",
+          "timestamp": 4753,
+          "timestampLabel": "1:19:13"
+        },
+        {
+          "text": "How one external paper unlocked KDA: an algorithmic assist that removes one matrix inversion",
+          "detail": "When Zhang Yu at Kimi wanted to upgrade from coarse-grained scalar decay to fine-grained channel-wise decay, the core obstacle was the scalability and computational efficiency of the parallel algorithm. Just then, Songlin Yang read a new paper containing a clever derivation that reduced the number of matrix inversions in Gated DeltaNet by one. She immediately extrapolated, deriving a brand-new chunked parallel algorithm for fine-grained decay (KDA), and sent it to Zhang Yu to implement and test right away. Its scalability indeed proved significantly better than the old scheme, unblocking the key bottleneck for large-scale KDA training.\nLesson: Cross-team academic exchange and sensitivity to fundamental matrix transformations can, through a tiny research opening, leverage a substantive leap in industrial-scale model architecture.",
+          "timestamp": 2771,
+          "timestampLabel": "46:11"
+        },
+        {
+          "text": "The unexpected answer at MiniMax's roundtable: asked about bottlenecks, she pointed straight at inference Infra",
+          "detail": "About six months ago, Songlin Yang joined a roundtable hosted by MiniMax. Moderator Junxian He asked: \"What do you think is the biggest bottleneck in linear attention today?\" Everyone — audience and moderator alike — expected the algorithm researcher to talk about expressiveness, multi-hop reasoning, or mathematical limitations. Instead she blurted out: \"It's Infra support falling behind.\" Junxian He was visibly surprised. But over the following six months, events proved her right: precisely because Qwen3-Next, MiniMax M1, and Kimi Linear open-sourced their weights, mainstream inference engines like SGLang were pushed to add hybrid-architecture support, breaking the deadlock of \"no ecosystem, so nobody dares deploy.\"\nLesson: What determines whether an architectural innovation escapes the paper is often not the last 1% of algorithmic accuracy, but whether the supporting inference engines and deployment ecosystem can get the flywheel spinning.",
+          "timestamp": 3906,
+          "timestampLabel": "1:05:06"
+        },
+        {
+          "text": "DeepSeek Sparse Attention's double masterstroke: distillation-taught block selection + an FP8 softmax-free Indexer",
+          "detail": "The biggest headache of dynamic sparse attention is \"choosing wrong\" — training a sparse block selector end-to-end from scratch means sparse gradients are wildly unstable, and the model learns to pick the wrong context blocks. DeepSeek's latest DSA deploys two clever moves: algorithmically, it first distills from a trained full-attention teacher model to teach the Indexer to precisely select Top-K tokens; on hardware co-design, the Indexer is structured to run pure matrix multiplication on FP8 Tensor Cores with the expensive Softmax exponential removed entirely — just compute logits and pick Top-K, running extremely fast.\nLesson: For dynamic routing problems that resist end-to-end training, the top paradigm today for resolving the efficiency-accuracy dilemma is \"full-teacher distillation + hardware-affine low-precision matrix multiplication.\"",
+          "timestamp": 3176,
+          "timestampLabel": "52:56"
+        },
+        {
+          "text": "Hardware co-evolution's dark humor: matrix multiply got so fast it turned Softmax's exp into the bottleneck",
+          "detail": "From Tensor Cores to TMA to Blackwell's dedicated memory hierarchy for matrix multiplication, modern GPUs have co-evolved entirely into \"the shape the Transformer loves best.\" Songlin Yang shares a genuinely comic detail: by FlashAttention-4, matrix multiplication had been optimized to absurd speed, to the point that the once-utterly-negligible Softmax exponential (exp) became the new drag on the whole system, forcing engineering teams to accelerate exp with approximations.\nLesson: The relentless evolution of underlying hardware keeps shifting the performance bottleneck — architecture designers must closely track the compute/memory-access ratios of the newest chips and keep shifting compute toward high-throughput matrix multiplication.",
+          "timestamp": 5810,
+          "timestampLabel": "1:36:50"
+        }
+      ]
+    },
+    {
+      "id": "heuristics-5",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "The 3:1 golden-ratio rule for hybrid attention",
+          "detail": "When building a hybrid architecture, start with \"3 efficient linear attention layers + 1 full attention layer.\" Independently validated by ByteDance, Qwen3-Next, and Kimi Linear, this ratio cuts the KV cache by about 75% while protecting the floor for long-context and reasoning ability, avoiding the multi-hop degradation caused by aggressive ratios like 7:1.",
+          "timestamp": 2429,
+          "timestampLabel": "40:29"
+        },
+        {
+          "text": "The two-element rule for linear attention memory mechanisms",
+          "detail": "When evaluating or designing a modern linear attention module, check for two core capabilities: (1) input-dependent dynamic gated decay — ideally channel-level fine-grained decay — for flexible forgetting; and (2) a Delta Rule subtractive update mechanism for precisely erasing and overwriting old memories at specific keys.",
+          "timestamp": 1876,
+          "timestampLabel": "31:16"
+        },
+        {
+          "text": "The State Size alignment rule for fair evaluation",
+          "detail": "Because autoregressive decoding is essentially memory-bound, when comparing linear attention against sliding window attention you must keep their state sizes (linear hidden-state capacity vs. sliding-window KV cache ceiling) in the same order of magnitude — only then can you strip out compute bias and reach fair quality conclusions.",
+          "timestamp": 3320,
+          "timestampLabel": "55:20"
+        },
+        {
+          "text": "The Scaling Ladder tiered-clearance method for architecture R&D",
+          "detail": "Don't bet big training runs directly on small-model experiments, and don't jump straight to maximum scale. Follow Kimi's internal Scaling Ladder practice: set tiers by parameter and compute gradients, run strict same-condition head-to-head comparisons against Full Attention at every tier, and only advance after clearing each one — drastically reducing architectural trial-and-error costs.",
+          "timestamp": 1157,
+          "timestampLabel": "19:17"
+        },
+        {
+          "text": "The multi-hop-reasoning-mandatory rule for long-context architecture evaluation",
+          "detail": "When validating any alternative to full attention, never rely on MMLU-style short-context knowledge benchmarks or plain needle-in-a-haystack scores; you must gate on long-context multi-hop reasoning, code, and mathematical reasoning — the true \"demon-revealing mirror\" that stresses global attention layers hardest.",
+          "timestamp": 1465,
+          "timestampLabel": "24:25"
+        },
+        {
+          "text": "The literature-archaeology-plus-parallel-recasting method for research topic selection",
+          "detail": "Before entering a field, spend dedicated time reading all the classic literature of the past decade and draw a technology genealogy; prioritize \"mathematically principled old methods that were buried merely for lacking parallel algorithms or good code,\" and reactivate them with modern hardware chunked-parallel algorithms.",
+          "timestamp": 5425,
+          "timestampLabel": "1:30:25"
+        },
+        {
+          "text": "The hardware-first-principles alignment rule",
+          "detail": "Designing a new architecture doesn't require hardcoding for one specific GPU, but it must satisfy two universal cross-generation laws: fully fit the memory hierarchy (minimize high-bandwidth memory reads/writes), and convert core computation as much as possible into dense matrix multiplication to ride the Tensor Core dividend.",
+          "timestamp": 5693,
+          "timestampLabel": "1:34:53"
+        },
+        {
+          "text": "The Triton-first validation, CUDA-later polish rhythm",
+          "detail": "Low-level CUDA kernel optimization is extremely expensive in senior-engineer time. During architecture exploration and early iteration, write \"good-enough-to-run, easy-to-modify\" parallel operators in Triton for validation; only after confirming the route works at scale should you invest veteran engineers in hand-polishing CUDA kernels.",
+          "timestamp": 5768,
+          "timestampLabel": "1:36:08"
+        },
+        {
+          "text": "The open-weights-plus-foundation-library flywheel rule for Infra",
+          "detail": "Promoting a non-mainstream new architecture takes far more than publishing a paper: researchers must provide turnkey open-source operator libraries (like FLA) to lower trial-and-error costs, and vendors must release high-quality open weights — giving inference-engine communities like SGLang enough incentive to build out the deployment ecosystem and form a self-reinforcing flywheel.",
+          "timestamp": 3997,
+          "timestampLabel": "1:06:37"
+        },
+        {
+          "text": "The data-stage-vs-architecture-polishing division-of-labor rule",
+          "detail": "Whether to invest heavily in architectural innovation depends on whether your track has hit the data wall: if data is still scarce and adding data yields immediate gains (as in robotics), attack the data bottleneck first; only when data and compute are topped out does architectural \"polishing\" offer the highest ROI.",
+          "timestamp": 4477,
+          "timestampLabel": "1:14:37"
+        },
+        {
+          "text": "The apples-to-apples rule for route comparisons",
+          "detail": "Never judge two architectures (linear vs. sparse, say) by comparing public leaderboard scores from different companies — differences in pretraining data recipes, optimizers, and post-training dwarf architectural differences; only ablations under identical data, optimizer, and compute budget carry any guidance.",
+          "timestamp": 4146,
+          "timestampLabel": "1:09:06"
+        },
+        {
+          "text": "The positional-encoding \"subtraction\" debugging rule for hybrid architectures",
+          "detail": "In hybrid linear attention architectures, don't copy the full-RoPE configuration of full-attention models; systematically ablate partial RoPE (Qwen3-Next keeps 25%) or even go full NoPE in global layers (Kimi Linear), to unlock stronger long-context extrapolation.",
+          "timestamp": 4259,
+          "timestampLabel": "1:10:59"
+        }
+      ]
+    },
+    {
+      "id": "chapters-6",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "Opening导读: The 2025 architecture wars under the data wall",
+          "detail": "00:00:00–00:03:49 · Highlights reel; Zhang Xiaojun sets up the next battleground after MoE — attention — and the differentiated bets of China's three big labs.",
+          "timestamp": 0,
+          "timestampLabel": "0:00"
+        },
+        {
+          "text": "Meeting Songlin Yang and a plain-language intro to linear attention",
+          "detail": "00:03:49–00:11:04 · Songlin Yang traces her research line from Hazy Research and RetNet to the FLA open-source library, and uses matrix complexity to explain linear attention's place in the Transformer stack.",
+          "timestamp": 229,
+          "timestampLabel": "3:49"
+        },
+        {
+          "text": "Inside Kimi Linear (KDA): fine-grained innovation forced by long chain-of-thought",
+          "detail": "00:11:04–00:20:20 · Why Kimi explored hybrid attention under Long CoT and agents, and how KDA upgraded coarse scalar decay to channel-level fine-grained decay while clearing the Scaling Ladder.",
+          "timestamp": 664,
+          "timestampLabel": "11:04"
+        },
+        {
+          "text": "Three routes compared: Kimi's linear, DeepSeek's sparse, MiniMax's retreat to global",
+          "detail": "00:20:20–00:28:05 · Deep dive into DSA vs. hybrid linear on KV cache and distillation; MiniMax's M1-to-M2 retreat; and Silicon Valley sliding-window hybrids at OpenAI and peers.",
+          "timestamp": 1220,
+          "timestampLabel": "20:20"
+        },
+        {
+          "text": "The evolution of linear attention: gated decay, the Delta Rule, and two Context Walls",
+          "detail": "00:28:05–00:38:10 · From input-independent decay, to input-dependent gating, to Delta Rule targeted erasure; FlashAttention breaking the first wall and reasoning models hitting the second.",
+          "timestamp": 1685,
+          "timestampLabel": "28:05"
+        },
+        {
+          "text": "The 3:1 consensus, the multi-hop shortcoming, and the parallel-algorithm assist for KDA",
+          "detail": "00:38:10–00:47:50 · Why pure linear fails and 3:1 became the hybrid consensus; hybrid architectures' one weakness in multi-hop reasoning; and how \"removing one inversion\" helped KDA land.",
+          "timestamp": 2290,
+          "timestampLabel": "38:10"
+        },
+        {
+          "text": "The endgame of attention: when sparse replaces the global layers in hybrids",
+          "detail": "00:47:50–00:57:05 · Projecting the convergence of linear and sparse attention; the difficulty of dynamic sparse block selection and its distillation fix; and the State Size fairness standard for linear-vs-sliding-window comparisons.",
+          "timestamp": 2870,
+          "timestampLabel": "47:50"
+        },
+        {
+          "text": "The essence of architecture and the brain metaphor: MoE scales knowledge, attention scales working memory",
+          "detail": "00:57:05–01:04:27 · Unifying FFN/MoE and attention innovation through loss-per-FLOP; the long-term/working-memory metaphor; and the Transformer's two ceilings — killing global attention and continual learning.",
+          "timestamp": 3425,
+          "timestampLabel": "57:05"
+        },
+        {
+          "text": "The scale-up bottleneck and the Infra flywheel",
+          "detail": "01:04:27–01:07:45 · Recalling her \"Infra is the biggest bottleneck\" call at the MiniMax roundtable; how open-source base models pushed SGLang and peers to support hybrids, creating a positive ecosystem loop.",
+          "timestamp": 3867,
+          "timestampLabel": "1:04:27"
+        },
+        {
+          "text": "China-vs-US innovation, the apples-to-apples dilemma, and cutting RoPE",
+          "detail": "01:07:45–01:15:10 · Why compute scarcity makes Chinese architecture innovation stronger; why Kimi and DeepSeek can't be compared under equal conditions; why hybrids are cutting RoPE; and what healthy architectural \"polishing\" means.",
+          "timestamp": 4065,
+          "timestampLabel": "1:07:45"
+        },
+        {
+          "text": "Research craft: six months of \"archaeology\" before her PhD, and the smooth ride that followed",
+          "detail": "01:15:10–01:23:15 · Songlin Yang on how she entered the field, her habit of reading a decade of papers, salvaging DeltaNet, and \"joining what you can't beat\" to create Gated DeltaNet.",
+          "timestamp": 4510,
+          "timestampLabel": "1:15:10"
+        },
+        {
+          "text": "An archaeology of Transformer variants: positional encoding, MoE, linear, and dynamic sparse",
+          "detail": "01:23:15–01:31:50 · The full spiral history of attention and architecture variants, 2016–2025; how open-source code quality and the dual bar of \"mathematically sound + parallelizable\" decide an algorithm's fate.",
+          "timestamp": 4995,
+          "timestampLabel": "1:23:15"
+        },
+        {
+          "text": "Hardware's chosen one and software-hardware co-design: from MatMul dividends to DeepSeek's FP8 Indexer",
+          "detail": "01:31:50–01:41:55 · Why the Transformer is the chosen architecture of modern GPUs; the universal hardware laws algorithms must obey; the Blackwell-era spectacle of exp becoming the bottleneck; and DeepSeek's extreme co-design.",
+          "timestamp": 5510,
+          "timestampLabel": "1:31:50"
+        },
+        {
+          "text": "Advice for young researchers and show close",
+          "detail": "01:41:55–01:43:09 · Songlin Yang's blunt advice — \"intern at a lab with compute first\" — and Zhang Xiaojun's thanks and sign-off.",
+          "timestamp": 6115,
+          "timestampLabel": "1:41:55"
+        }
+      ]
+    }
+  ]
+}
