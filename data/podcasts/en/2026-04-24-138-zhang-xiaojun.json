@@ -1,0 +1,261 @@
+{
+  "title": "Luo Fuli: The AI Paradigm Has Shifted from Pretraining to the Agent Post-Training Era — Why OpenClaw Is a Landmark Framework",
+  "guest": "Luo Fuli (Head of Xiaomi's LLM team, formerly Alibaba DAMO Academy and DeepSeek, led the MiMo VR series models)",
+  "sections": [
+    {
+      "id": "summary",
+      "kind": "summary",
+      "paragraphs": [
+        "In this episode, Xiaojun sits down for a 3.5-hour deep conversation with Luo Fuli, head of Xiaomi's LLM team. Luo argues the AI paradigm has already undergone a massive shift in 2026: from the pretraining-dominated Chat era to a post-training-dominated Agent era. Drawing on three consecutive days of intensive use of OpenClaw (an open-source Agent framework) over the Spring Festival, she recounts her cognitive journey from resistance, to astonishment, to being fully ignited — on the first night she experienced the framework's 'soul' and emotional-intelligence design; on the second day she found it could take over her life and management work; by the third day it could even assist with research tasks like user-gate.",
+        "She dissects OpenClaw's differentiation from Claude Code: a layered, tiered persistent memory system; the ability to autonomously call other models to compensate for weaknesses; heartbeat tasks and other daily-life-oriented designs; and the customizability that open source enables. She stresses that a framework is essentially 'a thick middle layer between humans and models,' capable of pushing mid-tier models to near-frontier performance on 85% of tasks. She also describes the 'collective intelligence' experience of rapidly iterating the framework with nearly 100 people co-creating — accomplishing what used to take 30-40 weeks of research in just three to four weeks.",
+        "On the research paradigm, she argues Agent assistance has fundamentally transformed research efficiency: an idea's cycle from design to validation has shrunk from two weeks to one or two hours, and 10 ideas can be run in parallel across different sub-agents for cross-validation. She explains in detail why code tasks have generalization power — code data's strong context dependence and dense correlations naturally prepare models for long-context modeling — hence the strategy of 'code sets the ceiling, other-domain training stabilizes the floor.'",
+        "On technical architecture, she explains why the MiMo VR series chose Hybrid Attention plus MTP multi-token prediction: designed for long-context efficiency, sliding windows to save KV cache, and MTP exploiting leftover compute to achieve 80-150 TPS inference. She rebuts the claim that MTP causes hallucinations (predictions are verified before adoption). She judges that MA architectures will lose their agility in the Agent era, because lengthened post-training cycles invalidate pre-inference assumptions made at training time.",
+        "Finally she offers a rule of thumb for compute allocation: research : pretraining : post-training ≈ 3:1:1, with research GPUs several times the formal training fleet; and she predicts the 2026 themes will be productivity transformation, longer-horizon tasks, multi-Agent collaboration, and framework self-evolution, believing 'left foot stepping on right foot' self-evolution — models autonomously training stronger models — will happen within one to two years."
+      ],
+      "title": "Overview"
+    },
+    {
+      "id": "quotes",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "From 2 a.m. straight through to dawn at six, I was too excited to sleep at all — it's remarkably autonomous, remarkably soulful.",
+          "detail": "Luo Fuli describes her first late-night conversation with OpenClaw during Spring Festival, the turning point from resisting the framework to embracing it.",
+          "timestamp": 237
+        },
+        {
+          "text": "An Agent framework is the middle layer between humans and models — it can be made very thick, while the front-end UI is the thinnest layer.",
+          "detail": "She redefines the Agent framework's position: it defines both the interaction layer and the model-communication layer, and understands the model's strengths and weaknesses to orchestrate around them.",
+          "timestamp": 1255
+        },
+        {
+          "text": "Code sets the model's ceiling; training on other domains secures its floor.",
+          "detail": "Explaining why programming tasks carry generalization power: code data has long contexts and dense correlations, so getting it right naturally lifts general capability.",
+          "timestamp": 2179
+        },
+        {
+          "text": "Three to four weeks accomplished what previously took thirty to forty weeks of research.",
+          "detail": "A quantified account of the order-of-magnitude leap in research efficiency after the team was ignited by the Agent framework.",
+          "timestamp": 1723
+        },
+        {
+          "text": "A model pretrained on one trillion tokens of context, with just a light activation in subsequent training, will typically acquire one-trillion-context capability.",
+          "detail": "Explaining how long-context capability forms: pretraining lays the foundation, post-training activates it.",
+          "timestamp": 2415
+        },
+        {
+          "text": "It's no longer algorithm engineers doing this — everyone who can write code is making models smarter.",
+          "detail": "She sees this as the hallmark sign of a mature productivity explosion: people writing skills, modifying agent frameworks, and designing research paradigms are everywhere.",
+          "timestamp": 3660
+        },
+        {
+          "text": "It first absorbs everyone's intelligence, then generates stronger intelligence on its own — left-foot-on-right-foot self-evolution will happen within one to two years.",
+          "detail": "After discovering the model could reconstruct her own research career path and match her in intelligence, she made this bold prediction about autonomous model evolution.",
+          "timestamp": 4292
+        }
+      ]
+    },
+    {
+      "id": "contrarian",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "OpenClaw isn't just 'Claude with a better UI' — it's a landmark Agent framework.",
+          "detail": "Consensus: Claude Code remains the best for serious coding, and OpenClaw is merely product-form innovation. Luo Fuli initially resisted it for the same reason, but after real use found its framework design systematically compensates for model weaknesses — a paradigm-level innovation.",
+          "timestamp": 147
+        },
+        {
+          "text": "Last year's 'Year of the Agent' models weren't real Agents — just lean frameworks with more complex system prompts.",
+          "detail": "Consensus: Agents have been hot for over a year. She argues the SWE-bench-era agents were too lean, not general-purpose, and fell short of industrial-grade usability; real Agent capability means understanding an entire framework and adapting to new interaction paradigms.",
+          "timestamp": 2650
+        },
+        {
+          "text": "MLA architecture won't become mainstream in the Agent era — clean structures that leave room for post-training are the right path.",
+          "detail": "Consensus: MLA is an excellent model architecture. She argues MLA's intricate assumptions, designed for specific chips and inference scenarios, break down when post-training cycles lengthen and scenarios shift rapidly, losing agility.",
+          "timestamp": 5637
+        },
+        {
+          "text": "GPUs have become a more critical bottleneck than ideas.",
+          "detail": "Consensus: good ideas are the scarce resource. She argues that with Agent assistance, ideas and code implementations emerge extremely fast, and validating ideas requires running large volumes of experiments in parallel — GPU count becomes the constraint on research.",
+          "timestamp": 6419
+        },
+        {
+          "text": "Amid a paradigm upheaval, you can briefly ignore benchmarks — felt experience alone reveals qualitative differences.",
+          "detail": "Consensus: evaluation systems are always the core of research. While optimizing the new MiMo model she entirely abandoned benchmarks like SWE-bench, arguing fine-grained evaluation is only needed in deeper waters.",
+          "timestamp": 2830
+        },
+        {
+          "text": "Existing Multi-Agent work is all 'somewhat fake.'",
+          "detail": "Consensus: multi-Agent collaboration raises the ceiling on task completion. She argues current multi-agent only improves speed and saves cost, and does not genuinely raise the quality ceiling of final task completion.",
+          "timestamp": 3983
+        }
+      ]
+    },
+    {
+      "id": "hotTakes",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "The compute split across pretraining, post-training, and research should be 3:1:1.",
+          "detail": "Research GPUs should even exceed the total formal training fleet, and with the Agent paradigm arriving, post-training compute will rival pretraining.",
+          "timestamp": 6490
+        },
+        {
+          "text": "It's highly likely a single model generation will reach Claude 4.6 Opus level at one-tenth the size.",
+          "detail": "The same intelligence level will keep shrinking: a 1/10-parameter model plus a good framework at a few dollars per million tokens will destroy large models' cost-effectiveness.",
+          "timestamp": 3889
+        },
+        {
+          "text": "She told her team in the group chat: anyone with fewer than 100 OpenClaw conversations by the next day can just quit.",
+          "detail": "To push full adoption of the new paradigm, she even bought several Mac minis for unified deployment, set up group chats per direction, and drove adoption through attitude rather than real evaluation.",
+          "timestamp": 1533
+        },
+        {
+          "text": "After OpenClaw was acquired by OpenAI, it proves Anthropic's safety culture can't produce products like this.",
+          "detail": "Closed frameworks can't leverage collective wisdom for improvement; only open source plus a framework not overly focused on safety can evolve fast — open source and safety aren't in conflict.",
+          "timestamp": 3123
+        },
+        {
+          "text": "People at model companies generally don't care about things like OpenClaw.",
+          "detail": "They assume it 'isn't hard' — Luo Fuli thought so too at first, until she discovered the ingenuity of its Agent orchestration design.",
+          "timestamp": 3781
+        },
+        {
+          "text": "Quant factor mining isn't a good long-horizon task — most assets' rewards are too unclear.",
+          "detail": "Backtesting has no value; in real environments factors may depend on long-term elements the model can't build in, so you must first pick the right assets.",
+          "timestamp": 2451
+        }
+      ]
+    },
+    {
+      "id": "stories",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "Three days over Spring Festival, completely won over by OpenClaw",
+          "detail": "The first night she installed it at 2 a.m. and chatted until dawn, experiencing emotionally intelligent context orchestration (each turn prepends the current time and other details); the next day she had it explore how to spark team curiosity and design org structure, and its systematic skills output became her 'digital twin'; on the third day she co-built a high-quality user-gate in one or two hours, directly usable for SFT/RL data construction.\nLesson: To evaluate a new tool, use it at genuinely high intensity — its value reveals itself progressively day by day; frontier models and frontier frameworks must advance together.",
+          "timestamp": 357
+        },
+        {
+          "text": "A hundred-person collective rebuilding the framework",
+          "detail": "She set up independent sandbox fleets for each family member in the family group chat to evolve separately, then in the company group let nearly 100 people simultaneously modify the OpenClaw framework — over 100 people hacking away at it, yet the model's memory never crossed wires, the framework never broke, and it kept improving, achieving months' worth of iteration in days.\nLesson: Collective intelligence evolves several times faster than any individual; the value of open frameworks lies in letting a crowd's wisdom stack improvements onto one system.",
+          "timestamp": 1755
+        },
+        {
+          "text": "Resolving eerie instability in the 1T model during Pro training",
+          "detail": "While training a trillion-parameter model, the team repeatedly hit loss spikes, abnormal activation values, and extreme expert-load imbalance (like a ceiling — batches of image-text data slamming into one expert). They dug from the surface down to bedrock, audited every GPU, and even suspected metaphysical causes like 'solar flare activity.'\nLesson: Training instability is only the symptom — these incidents massively sharpened joint engineering-algorithm debugging capability.",
+          "timestamp": 6247
+        },
+        {
+          "text": "The accidental discovery of MTP",
+          "detail": "Mid-to-late in training, while designing the inference plan, they discovered the Hybrid structure had enormous compute redundancy on their in-house inference cards — and MTP, added during pretraining to boost base capability, happened to soak up the leftover compute, achieving 100-150 TPS.\nLesson: The dividends of architecture choices sometimes only 'dawn on you' through careful calculation at inference time.",
+          "timestamp": 5525
+        }
+      ]
+    },
+    {
+      "id": "heuristics",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "Research : pretraining : post-training compute ratio ≈ 3:1:1",
+          "detail": "Pretraining and post-training get comparable investment; research GPUs should run an extra 3-5x beyond the formal training total, because idea validation demands large volumes of parallel experiments.",
+          "timestamp": 6490
+        },
+        {
+          "text": "Environment matters more than experience — capability can be washed out in one or two months",
+          "detail": "In a fast-changing era, the environment and paradigm you inhabit matter more decisively than accumulated past experience.",
+          "timestamp": 73
+        },
+        {
+          "text": "Three criteria for a good framework: compensating action deficits, proactive design, generalizable evaluation",
+          "detail": "Memory systems, more message channels, scheduled tasks — all supplement action context the model can't otherwise access; generalizable evaluation is the prerequisite for a framework's self-iteration.",
+          "timestamp": 4514
+        },
+        {
+          "text": "Code sets the ceiling; multi-domain training sets the floor",
+          "detail": "Construct real long-horizon tasks in Agent scenarios for SFT and RL to secure ceiling generalization, then cover more domains to stabilize broad scenarios.",
+          "timestamp": 2179
+        },
+        {
+          "text": "Bet a model architecture on exactly one point; don't stack complex objectives",
+          "detail": "The MiMo architecture bets on a single point: 'non-causal attention should perform well and stay inference-efficient.' Too many constraints all turn into pseudo-constraints once post-training cycles lengthen.",
+          "timestamp": 6146
+        },
+        {
+          "text": "Full-attention layer count matters; larger models can tolerate higher sparsity ratios",
+          "detail": "Larger models can sustain higher attention sparsity; small models degrade severely when too sparse — this is an experimental finding, not a fixed standard.",
+          "timestamp": 6019
+        },
+        {
+          "text": "Pricing logic must shift: from pricing by inference cost to pricing by output value",
+          "detail": "In the pretraining era, pricing by architectural advantage made sense; in the post-training era, a model's grasp of frameworks and context creates the premium space.",
+          "timestamp": 6104
+        },
+        {
+          "text": "25% of scenarios don't need the top model — cost-effectiveness decides adoption",
+          "detail": "Spend 10 dollars of API to finish 1,000 dollars' worth of work and people will use it; at dozens of times the price, no framework can get anyone to bother.",
+          "timestamp": 2560
+        }
+      ]
+    },
+    {
+      "id": "chapters",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "Opening: paradigm upheaval and guest introduction",
+          "detail": "Act two of the 2026 LLM wars: from the pretraining-dominated Chat era to the post-training-dominated Agent era; Luo Fuli's background and the MiMo series.",
+          "timestamp": 2
+        },
+        {
+          "text": "Three nights over Spring Festival: from resisting OpenClaw to being ignited",
+          "detail": "Installing the framework at midnight and chatting till dawn; three days of escalating surprises: impressive product → digital twin → research assistant.",
+          "timestamp": 227
+        },
+        {
+          "text": "OpenClaw vs Claude Code: differentiated framework design",
+          "detail": "Layered memory, autonomous orchestration of multiple models to cover weaknesses, heartbeat tasks, open-source customizability — the Agent framework as the thick middle layer between humans and models.",
+          "timestamp": 804
+        },
+        {
+          "text": "Collective intelligence and the all-hands adoption campaign",
+          "detail": "Buying Mac minis for deployment, a hundred-person group co-creating framework changes, the 100-conversation ultimatum — three to four weeks doing what used to take 30-40 weeks of research.",
+          "timestamp": 1461
+        },
+        {
+          "text": "Code's generalization power and the new post-training paradigm",
+          "detail": "Why code data naturally favors long-context modeling; code for the ceiling, multiple domains for the floor; data construction via long-horizon tasks and environment restoration.",
+          "timestamp": 2053
+        },
+        {
+          "text": "Skills, evaluation, and the meaning of open source",
+          "detail": "Skills are organizational legacy norms taught by humans to Agents — another form of intelligence beyond the internet; why open frameworks can beat closed ones through collective wisdom.",
+          "timestamp": 2860
+        },
+        {
+          "text": "Edge-cloud hybrid, local privacy, and the 2026 outlook",
+          "detail": "A 3B small model plus a good framework already exceeds expectations; a hybrid architecture thinking through local inference for privacy data plus cloud inference for hard tasks; year one of the productivity explosion.",
+          "timestamp": 3169
+        },
+        {
+          "text": "MiMo tech deep dive: Hybrid Attention and MTP",
+          "detail": "Why the VR series chose Hybrid over MLA: sliding windows to save KV cache, MTP filling leftover compute, 80-150 TPS; MLA's risk of failing in the Agent era.",
+          "timestamp": 5178
+        },
+        {
+          "text": "The 1T model, GPU allocation, and team philosophy",
+          "detail": "1T is the ticket to the Agent era; the 3:1:1 compute split; the eerie instability of training trillion-parameter models; both model training and team management run on collective intelligence, not individual heroics.",
+          "timestamp": 6328
+        }
+      ]
+    }
+  ],
+  "summary": "In this episode, Xiaojun sits down for a 3.5-hour deep conversation with Luo Fuli, head of Xiaomi's LLM team. Luo argues the AI paradigm has already undergone a massive shift in 2026: from the pretraining-dominated Chat era to a post-training-dominated Agent era. Drawing on three consecutive days of intensive use of OpenClaw (an open-source Agent framework) over the Spring Festival, she recounts her cognitive journey from resistance, to astonishment, to being fully ignited — on the first night she experienced the framework's 'soul' and emotional-intelligence design; on the second day she found it could take over her life and management work; by the third day it could even assist with research tasks like user-gate.\n\nShe dissects OpenClaw's differentiation from Claude Code: a layered, tiered persistent memory system; the ability to autonomously call other models to compensate for weaknesses; heartbeat tasks and other daily-life-oriented designs; and the customizability that open source enables. She stresses that a framework is essentially 'a thick middle layer between humans and models,' capable of pushing mid-tier models to near-frontier performance on 85% of tasks. She also describes the 'collective intelligence' experience of rapidly iterating the framework with nearly 100 people co-creating — accomplishing what used to take 30-40 weeks of research in just three to four weeks.\n\nOn the research paradigm, she argues Agent assistance has fundamentally transformed research efficiency: an idea's cycle from design to validation has shrunk from two weeks to one or two hours, and 10 ideas can be run in parallel across different sub-agents for cross-validation. She explains in detail why code tasks have generalization power — code data's strong context dependence and dense correlations naturally prepare models for long-context modeling — hence the strategy of 'code sets the ceiling, other-domain training stabilizes the floor.'\n\nOn technical architecture, she explains why the MiMo VR series chose Hybrid Attention plus MTP multi-token prediction: designed for long-context efficiency, sliding windows to save KV cache, and MTP exploiting leftover compute to achieve 80-150 TPS inference. She rebuts the claim that MTP causes hallucinations (predictions are verified before adoption). She judges that MA architectures will lose their agility in the Agent era, because lengthened post-training cycles invalidate pre-inference assumptions made at training time.\n\nFinally she offers a rule of thumb for compute allocation: research : pretraining : post-training ≈ 3:1:1, with research GPUs several times the formal training fleet; and she predicts the 2026 themes will be productivity transformation, longer-horizon tasks, multi-Agent collaboration, and framework self-evolution, believing 'left foot stepping on right foot' self-evolution — models autonomously training stronger models — will happen within one to two years."
+}

@@ -1,0 +1,208 @@
+{
+  "displayTitle": "Deep Dive on OpenAI Operator: How RL Plus a Native Multimodal Base Opens the Year of Agents",
+  "guest": "Wu Yi (Assistant Professor, Institute for Interdisciplinary Information Sciences, Tsinghua University; former OpenAI researcher)",
+  "category": "AI Frontiers",
+  "sections": [
+    {
+      "id": "summary",
+      "kind": "summary",
+      "paragraphs": [
+        "In the early hours of January 24, 2025, OpenAI released Operator, its first agent product, firing the opening shot in the global agent race. This episode invites former OpenAI researcher and Tsinghua IIIS assistant professor Wu Yi to unpack this landmark product from a technical perspective. Wu Yi says the release was expected yet still stunning: Operator closes pop-up ads on its own, and when calculating a refund it first tries the webpage, then switches to a calculator—strikingly humanlike behavior.",
+        "Architecturally, Operator is built on the CUA (Computer Using Agent) concept: essentially a native multimodal base model (reportedly GPT-4o) followed by reinforcement learning post-training. Unlike the deep-reasoning route of O1/O3, Operator extends along the breadth axis: its chain of thought is short, with backtracking happening mainly at the action level rather than in reasoning. Wu Yi sees it as closer to 'a multimodal-world model occupying the O1 slot,' with plenty of room to improve.",
+        "Reproducing Operator takes three things: an excellent native multimodal base model, high-quality human demonstration data (though post-training data volume need not be large), and an efficient RL training system supporting large-scale interactive environments. Wu Yi judges that for domestic teams the catch-up difficulty is far lower than chasing GPT-4 or Sora, because the route is now clear and the infrastructure exists—many teams are already on the way.",
+        "The episode also traces a curious history: OpenAI's first major project after founding was the 2016 WebAgent, which had reinforcement learning but no base model; a large LSTM clicking webpages ultimately failed and twenty to thirty people were laid off. A decade later, the two puzzle pieces of 'a good base model plus reinforcement learning' finally made it work—validating the decisive role of base model quality.",
+        "On the future, Wu Yi believes 2025 is the year of agents but commercial transformation still needs time; multi-agent interaction won't appear in the short term, and GUI agents are the most universal transitional form in a world designed for humans; Operator is a signal of abstract logical reasoning reaching toward the physical (visual) world, but it hasn't arrived yet. For academia, his advice: avoid the paths the OpenAI bulldozer must travel, and work on non-consensus, open-ended frontier problems."
+      ],
+      "title": "Overview"
+    },
+    {
+      "id": "quotes",
+      "kind": "quotes",
+      "items": [
+        {
+          "text": "Reinforcement learning alone won't work, and a good base model alone won't either—it took both pieces together to succeed.",
+          "detail": "Looking back across the decade from the failure of OpenAI's 2016 WebAgent to Operator's success in 2025, crystallizing the technical conclusion that base models and reinforcement learning are each indispensable.",
+          "timestamp": 1358
+        },
+        {
+          "text": "You must first have good intelligence, and that will drive products; trying to improve intelligence through products, I think, is wrong.",
+          "detail": "Wu Yi's clear stance in the debate over whether product data can raise intelligence—OpenAI even avoids using user data when training to improve intelligence.",
+          "timestamp": 2521
+        },
+        {
+          "text": "The good news is the technology is near an inflection point; the bad news is these inflection points are too consensual.",
+          "detail": "His read of the 2025 landscape: under consensus, the main battlefield belongs to giants driving tanks, making surprise breakthroughs harder to come by.",
+          "timestamp": 4013
+        },
+        {
+          "text": "If it's something OpenAI is bound to do, academia had best choose not to do it.",
+          "detail": "Positioning advice for academia: explore wide-open, speculative questions that might just turn out to matter in two or three years.",
+          "timestamp": 4163
+        },
+        {
+          "text": "Operator is a hand just reaching toward the physical world, but it hasn't reached it yet.",
+          "detail": "Operator still operates at the webpage level—'text rendered as images'—an early signal of intelligence moving from the world of abstract logic toward the physical world.",
+          "timestamp": 3607
+        }
+      ],
+      "title": "Pull Quotes"
+    },
+    {
+      "id": "contrarian",
+      "kind": "contrarian",
+      "items": [
+        {
+          "text": "User data from AI products does not automatically raise intelligence; the 'data flywheel' doesn't hold in the AI era.",
+          "detail": "Consensus: the more users, the more data, and models automatically get better with use (as with recommendation systems). Wu Yi argues most AI data is noise requiring researchers to actively clean and mine it—a 'semi-automatic loop,' not an automatic flywheel.",
+          "timestamp": 2822
+        },
+        {
+          "text": "A multi-agent collaboration ecosystem won't emerge in the short term (a year or two).",
+          "detail": "Consensus: an agent ecosystem will form rapidly. Wu Yi believes a single sufficiently strong multimodal, long-context model can complete tasks on its own, and multi-agent interaction will only arise when websites passively respond in agent form.",
+          "timestamp": 2064
+        },
+        {
+          "text": "Operator is not a successor product to O3, but a base model of a different nature.",
+          "detail": "Consensus: Operator extends the O-series reasoning capability. Analyzing chain-of-thought length, Wu Yi notes Operator's chains are short with backtracking in actions—more like a multimodal O1, pursuing breadth rather than depth.",
+          "timestamp": 455
+        },
+        {
+          "text": "It's not certain which of OpenAI's safety levels arrives first: L4 (innovators) or L5 (organizations).",
+          "detail": "Consensus: innovation must precede agent organizations. Wu Yi points out that when everyone has several agents working for them, passively formed low-level organizations may appear first.",
+          "timestamp": 1605
+        }
+      ],
+      "title": "Contrarian"
+    },
+    {
+      "id": "hotTakes",
+      "kind": "hotTakes",
+      "items": [
+        {
+          "text": "OpenAI certainly has better models internally that haven't been released.",
+          "detail": "Judging from channels among friends: after O3, intelligence scores will keep climbing; Operator's OSWorld score of barely 30-something doesn't fit OpenAI's style—it should hit the 70s or 80s by year's end.",
+          "timestamp": 381
+        },
+        {
+          "text": "OpenAI's product releases are essentially muscle-flexing plus monetization; users provide money, not data.",
+          "detail": "OpenAI is a money-making company in hyper-competition; product revenue is leverage for raising more capital. Intelligence improvement is handled by a small research team, highly siloed from the product team.",
+          "timestamp": 2692
+        },
+        {
+          "text": "Popular websites will pay to open doors for agents: 10 dollars for an agent-only entrance.",
+          "detail": "When 80% of queries come from agents, graphical interfaces are comparatively inefficient; websites will keep two doors—one for people, one for agents.",
+          "timestamp": 2196
+        },
+        {
+          "text": "After DeepSeek and Operator, we decided not to submit ICML papers.",
+          "detail": "The conclusions have already been said by others—the candid mindset of frontline researchers swept along by big-lab cadence: academia is forced to think 'don't do what the OpenAI bulldozer will do.'",
+          "timestamp": 4114
+        }
+      ],
+      "title": "Sharp Takes"
+    },
+    {
+      "id": "stories",
+      "kind": "stories",
+      "items": [
+        {
+          "text": "OpenAI's 2016 WebAgent debacle and layoffs",
+          "detail": "OpenAI's first major project after founding was a general visual agent that clicks webpages. Back then there was only reinforcement learning—no Transformer, no base model—and a large LSTM (COBNET) clicking webpages ultimately failed; twenty to thirty team members were laid off, with critics piling on online. A decade later, base model plus reinforcement learning finally made it work.\nLesson: The timing of a technical route depends on infrastructure maturity; algorithmic ambition alone without a base model is a dead end. The same idea can succeed in a different era.",
+          "timestamp": 1264
+        },
+        {
+          "text": "Humanlike behavior details in the Operator demo",
+          "detail": "Operator proactively closes pop-up ads; when calculating a refund, it first tries on the webpage, and after a few failed attempts it opens a calculator and punches keys—exactly how a human would operate. These behaviors were guided by human demonstration data and then emerged at scale through reinforcement learning.\nLesson: Humanlike behavior patterns can be elicited by a small amount of high-quality data guidance plus reinforcement learning, with self-exploration and self-correction emerging naturally.",
+          "timestamp": 232
+        },
+        {
+          "text": "Wu Yi, student of Stuart Russell, on AI safety",
+          "detail": "Wu Yi's advisor Stuart Russell has long worked on AI safety and once went to the United Nations to appeal for AI safety. Wu Yi jokes: if his advisor stays alive, that means he succeeded—no evil AI traveled back in time to kill him.\nLesson: As long as training methods are right and safety guarantees are in place, current AI training has not yet slipped beyond fully controllable territory.",
+          "timestamp": 1829
+        }
+      ],
+      "title": "Stories"
+    },
+    {
+      "id": "heuristics",
+      "kind": "heuristics",
+      "items": [
+        {
+          "text": "The three-element formula for reproducing agent models",
+          "detail": "A good native multimodal base model + high-quality human demonstration data (not necessarily abundant) + an efficient RL training system supporting large-scale interactive environments. Only with all three do you get an Operator-class model.",
+          "timestamp": 682
+        },
+        {
+          "text": "Post-training reinforcement learning requires very little data",
+          "detail": "Unlike pretraining, RL post-training doesn't need massive data; pick hard problems, choose the right data, and intelligence gains come quickly.",
+          "timestamp": 2470
+        },
+        {
+          "text": "Chain-of-thought analysis to identify a model's lineage",
+          "detail": "Look at chain-of-thought length and where backtracking happens: O3's chains are long with lots of backtracking in reasoning; Operator's chains are short with backtracking in actions (retreating when a click fails). From this you can infer the nature and positioning of its base model.",
+          "timestamp": 480
+        },
+        {
+          "text": "In the era of big-lab tanks, startups should take country roads",
+          "detail": "Consensus tracks are the main battlefield where corporations drive tanks. Startups shouldn't take the highway; instead build superior data accumulation in verticals, seizing opportunities before OpenAI's large-scale reinforcement learning rolls over that domain.",
+          "timestamp": 4089
+        },
+        {
+          "text": "AI's commercial value = extending human time",
+          "detail": "Low human involvement means a person's time is replicated: with three reliable AIs, one person goes from single-threaded to multi-threaded, multiplying time by two or three—a crisp 'pay money to buy time' business model of hiring AI employees.",
+          "timestamp": 1696
+        }
+      ],
+      "title": "Playbook"
+    },
+    {
+      "id": "chapters",
+      "kind": "chapters",
+      "items": [
+        {
+          "text": "Operator's release and first impressions",
+          "detail": "2025 is framed as the year of the agent, with OpenAI rushing out Operator to fire the first shot. Wu Yi's verdict: expected, but the demo's details were still stunning—AI behavior really does resemble a human's.",
+          "timestamp": 88
+        },
+        {
+          "text": "Where Operator sits on the AGI roadmap",
+          "detail": "Unlike the deep reasoning of O1/O3, Operator completes the closed loop of multimodality and environmental interaction; scaling law tracks expectations, while generalization is the underwater work.",
+          "timestamp": 265
+        },
+        {
+          "text": "The CUA concept and key technical points",
+          "detail": "CUA = the base model going from open-loop to closed-loop; three elements for reproduction: a good base model, high-quality data, and a large-scale RL system supporting interactive environments.",
+          "timestamp": 541
+        },
+        {
+          "text": "The L1–L5 levels and agents' commercial value",
+          "detail": "The five-rung ladder: chatbots → reasoners → agents → innovators → organizations; L3 to L4 is a huge gap; an agent's value lies in minimal human involvement and extending human time.",
+          "timestamp": 1380
+        },
+        {
+          "text": "The 2016 WebAgent failure and the etymology of 'agent'",
+          "detail": "OpenAI's first project was a webpage-clicking agent that failed and triggered layoffs for lack of a base model; tracing 'agent' from game theory through reinforcement learning to large models operating the external world.",
+          "timestamp": 1264
+        },
+        {
+          "text": "Intelligence vs. product, and the data flywheel debate",
+          "detail": "OpenAI's siloed structure of research / post-training / product teams; intelligence should precede product—data is a moat in the AI era, but not an automatic flywheel.",
+          "timestamp": 2521
+        },
+        {
+          "text": "Multi-agent collaboration, interaction modes, and visions of the physical world",
+          "detail": "No multi-agent interaction in the short term; GUI agents are a transitional form; websites may open agent-only entrances; Operator is a signal of abstract reasoning reaching toward the physical world, but it hasn't arrived.",
+          "timestamp": 2064
+        },
+        {
+          "text": "Outlook for 2025 and academia's self-positioning",
+          "detail": "Under consensual inflection points, the main battlefield belongs to big labs—consider positioning early for 2026; academia should avoid OpenAI's inevitable path and pursue open-ended, speculative frontier questions.",
+          "timestamp": 3984
+        }
+      ],
+      "title": "Chapters"
+    }
+  ],
+  "summary": "In the early hours of January 24, 2025, OpenAI released Operator, its first agent product, firing the opening shot in the global agent race. This episode invites former OpenAI researcher and Tsinghua IIIS assistant professor Wu Yi to unpack this landmark product from a technical perspective. Wu Yi says the release was expected yet still stunning: Operator closes pop-up ads on its own, and when calculating a refund it first tries the webpage, then switches to a calculator—strikingly humanlike behavior.\n\nArchitecturally, Operator is built on the CUA (Computer Using Agent) concept: essentially a native multimodal base model (reportedly GPT-4o) followed by reinforcement learning post-training. Unlike the deep-reasoning route of O1/O3, Operator extends along the breadth axis: its chain of thought is short, with backtracking happening mainly at the action level rather than in reasoning. Wu Yi sees it as closer to 'a multimodal-world model occupying the O1 slot,' with plenty of room to improve.\n\nReproducing Operator takes three things: an excellent native multimodal base model, high-quality human demonstration data (though post-training data volume need not be large), and an efficient RL training system supporting large-scale interactive environments. Wu Yi judges that for domestic teams the catch-up difficulty is far lower than chasing GPT-4 or Sora, because the route is now clear and the infrastructure exists—many teams are already on the way.\n\nThe episode also traces a curious history: OpenAI's first major project after founding was the 2016 WebAgent, which had reinforcement learning but no base model; a large LSTM clicking webpages ultimately failed and twenty to thirty people were laid off. A decade later, the two puzzle pieces of 'a good base model plus reinforcement learning' finally made it work—validating the decisive role of base model quality.\n\nOn the future, Wu Yi believes 2025 is the year of agents but commercial transformation still needs time; multi-agent interaction won't appear in the short term, and GUI agents are the most universal transitional form in a world designed for humans; Operator is a signal of abstract logical reasoning reaching toward the physical (visual) world, but it hasn't arrived yet. For academia, his advice: avoid the paths the OpenAI bulldozer must travel, and work on non-consensus, open-ended frontier problems.",
+  "title": "A Technical Deep Dive into OpenAI Operator: How Reinforcement Learning + Multimodal Foundation Models Kick Off the Year of the Agent"
+}
