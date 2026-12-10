@@ -281,7 +281,9 @@ def download_cover(item_id: str, article_url: str, img_hint: str) -> str | None:
         return None
 
 
-def rebuild_issues(news: list[dict]) -> list[dict]:
+def rebuild_issues(news: list[dict], previous: list[dict] | None = None) -> list[dict]:
+    # keep per-date markers written by other publishers (e.g. source="sandbox" from scripts/daily-sync.mjs)
+    prev_source = {row.get("date"): row.get("source") for row in (previous or []) if row.get("source")}
     by_date: dict[str, list[dict]] = {}
     for item in news:
         by_date.setdefault(item["date"], []).append(item)
@@ -300,6 +302,7 @@ def rebuild_issues(news: list[dict]) -> list[dict]:
             "itemIds": [it["id"] for it in items],
             "counts": counts,
             "incomplete": len(items) < 6,
+            **({"source": prev_source[d]} if d in prev_source else {}),
         })
     issues.sort(key=lambda x: x["date"], reverse=True)
     return issues
@@ -441,7 +444,8 @@ def main():
             with_cov += 1
 
     news.sort(key=lambda x: (x.get("date", ""), x.get("title", "")), reverse=True)
-    issues = rebuild_issues(news)
+    previous_issues = json.loads(issues_path.read_text()) if issues_path.exists() else []
+    issues = rebuild_issues(news, previous_issues)
 
     news_path.write_text(json.dumps(news, ensure_ascii=False, indent=2) + "\n")
     news_en_path.write_text(json.dumps(news_en, ensure_ascii=False, indent=2) + "\n")

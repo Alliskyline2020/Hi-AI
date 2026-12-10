@@ -14,6 +14,10 @@ on:
         description: "Max episodes to ingest per run (default 3)"
         required: false
         default: "3"
+      force:
+        description: "Run generation even if the sandbox pipeline already published today"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
@@ -24,20 +28,39 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+      - name: Skip if the sandbox pipeline already published today
+        id: gate
+        run: |
+          TARGET=""
+          if [ -z "$TARGET" ]; then TARGET=$(TZ=Asia/Shanghai date +%F); fi
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"; echo "force=true: running generation for $TARGET"; exit 0
+          fi
+          if node -e 'const d=process.argv[1];const r=require("./data/issues.json");process.exit(r.some(x=>x.date===d&&x.source==="sandbox")?0:1)' "$TARGET"; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::$TARGET was already published by the sandbox pipeline (issues.json source=sandbox); fallback generation skipped."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "No sandbox issue for $TARGET; running fallback generation."
+          fi
 
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.skip != 'true'
         with:
           python-version: "3.12"
 
       - name: Install Python dependencies
+        if: steps.gate.outputs.skip != 'true'
         run: pip install --quiet Pillow json-repair
 
       - uses: actions/setup-node@v4
+        if: steps.gate.outputs.skip != 'true'
         with:
           node-version: 22
           cache: npm
 
       - name: Fetch and ingest daily bilingual podcasts
+        if: steps.gate.outputs.skip != 'true'
         env:
           GLM_API_KEY: ${{ secrets.GLM_API_KEY }}
         run: |
@@ -46,11 +69,13 @@ jobs:
           python3 -u scripts/fetch-daily-podcasts.py --days "${DAYS:-7}" --max-episodes "${MAX_EP:-3}"
 
       - name: Build site to verify
+        if: steps.gate.outputs.skip != 'true'
         run: |
           npm ci
           npm run build
 
       - name: Commit and push updates
+        if: steps.gate.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

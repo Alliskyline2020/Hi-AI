@@ -25,7 +25,13 @@
  *   状态   → .sync/state.json 记录已同步的日子和每期的 slug
  *
  * 环境变量：DAILY_ROOT（默认 ~/Downloads/grok/daily），DAILY_DIGEST_ROOT（术语表所在，默认
- * ~/Desktop/agent/dsh/Agent/daily-digest）。
+ * ~/Desktop/agent/dsh/Agent/daily-digest），TECH_GLOSSARY（直接指定术语表；否则回落到 seed/tech_glossary.json）。
+ *
+ * 英文版（2026-12-10 起）：news.json 条目可带 title_en / summary_en；pods.json 条目可带 en 对象
+ *   { title, guest, summary[], views[], points[[a,b]], quotes[[en,who,where]], contrarian[[consensus,view]], outline[[a,b,c]] }
+ *   -> data/news.en.json、data/podcasts/index.en.json、data/podcasts/en/<slug>.json。
+ * 非共识：pods.json 的 contrarian [[主流共识, 嘉宾观点]] -> kind:"contrarian" 小节（detail 以“常见看法：”开头）。
+ * 早报标记：本脚本同步过的日子在 data/issues.json 里带 source:"sandbox"（仓库 Actions 据此跳过当天的兜底生成）。
  */
 import { createHash } from "node:crypto";
 import { execFileSync, spawnSync } from "node:child_process";
@@ -49,6 +55,11 @@ const CATEGORY_BY_DOMAIN = [
   [/AI|人工智能|模型|前沿|密码|算力/i, "AI 前沿"],
 ];
 
+const NEWS_CATEGORY_EN = { AI: "AI", 科技: "Tech", 金融: "Finance", 军事: "Defense & Geopolitics" };
+// Labels for intros, outros and narration: kept on the paragraph, never a speaker filter role.
+const NON_SPEAKER_ROLES = new Set(["片头", "片尾", "旁白", "主持人", "嘉宾", "Narrator", "Intro", "Outro"]);
+const POD_CATEGORY_EN = { "AI 前沿": "AI Frontier", "科技与产品": "Tech & Product", "金融与宏观": "Finance & Macro", "军事与地缘": "Defense & Geopolitics" };
+
 const argv = process.argv.slice(2);
 const flag = (name) => argv.includes(name);
 const opt = (name, fallback) => {
@@ -59,6 +70,7 @@ const opt = (name, fallback) => {
 const DAILY_ROOT = expandHome(process.env.DAILY_ROOT || "~/Downloads/grok/daily");
 const DAILY_DIGEST_ROOT = expandHome(process.env.DAILY_DIGEST_ROOT || "~/Desktop/agent/dsh/Agent/daily-digest");
 const DRY = flag("--dry-run");
+const NEWS_DATE_MODE = opt("--news-date", "issue"); // issue (default) | source
 const VERBOSE = flag("--verbose");
 
 function expandHome(p) {
@@ -226,7 +238,9 @@ function readDay(date) {
   const news = readJson(path.join(dayDir, "news.json"), []);
   const pods = readJson(path.join(dayDir, "work", "pods.json"), []);
   const problems = [];
-  if (!Array.isArray(news) || news.length < 3) problems.push(`news.json has ${Array.isArray(news) ? news.length : "no"} items`);
+  // DAILY_SYNC_MIN_NEWS (default 3): set to 1 for a backfill top-up of a few items to a date already on the site.
+  const minNews = Math.max(1, Number(process.env.DAILY_SYNC_MIN_NEWS || 3));
+  if (!Array.isArray(news) || news.length < minNews) problems.push(`news.json has ${Array.isArray(news) ? news.length : "no"} items`);
   return { date, dayDir, news: Array.isArray(news) ? news : [], pods: Array.isArray(pods) ? pods : [], problems };
 }
 
@@ -296,7 +310,7 @@ function syncCover(item, dayDir, id, report) {
 // news
 // ---------------------------------------------------------------------------
 
-function syncNews(day, glossary, existing, report) {
+function syncNews(day, glossary, existing, report, newsEn = {}) {
   const byId = new Map(existing.map((item) => [item.id, item]));
   // Same story can already be stored under a different id (older ingests used other titles);
   // never insert a second copy — match by normalised URL first.
@@ -309,7 +323,8 @@ function syncNews(day, glossary, existing, report) {
     if (!raw || typeof raw !== "object") continue;
     const title = applyGlossary(scrub(raw.title), glossary);
     const url = String(raw.url || "").trim();
-    const date = parseDate(raw.date) || day.date;
+    // site convention: a news item's date is the issue (edition) date, not the article's publish date
+    const date = NEWS_DATE_MODE === "source" ? parseDate(raw.date) || day.date : day.date;
     if (!title || !url) {
       report.problems.push(`${raw.id || "?"}: missing title/url, skipped`);
       continue;
@@ -317,6 +332,13 @@ function syncNews(day, glossary, existing, report) {
     let id = hashId(`${date}|${title}|${url}`);
     const known = byUrl.get(normUrl(url));
     if (known) id = known.id;
+    const titleEn = scrub(raw.title_en || "");
+    const summaryEn = scrub(raw.summary_en || "");
+    if (!known && titleEn && !newsEn[id]) {
+      const cat = NEWS_VERTICALS.includes(raw.section) ? raw.section : NEWS_VERTICALS.includes(raw.domain) ? raw.domain : "科技";
+      newsEn[id] = { title: titleEn, ...(summaryEn ? { summary: summaryEn } : {}), category: NEWS_CATEGORY_EN[cat] || "Tech" };
+      report.newsEn = (report.newsEn || 0) + 1;
+    }
     const cover = syncCover(raw, day.dayDir, id, report);
     const current = byId.get(id);
     if (current) {
@@ -355,25 +377,35 @@ function syncNews(day, glossary, existing, report) {
   return items;
 }
 
-function buildIssues(news) {
+function buildIssues(news, previous = [], sandboxDates = new Set()) {
+  // Same row shape and order as scripts/fetch-daily-news.py (newest first; date, issueNo, itemIds, counts,
+  // incomplete). Dates this run did not touch keep their previous row (itemIds order, flags, source marker);
+  // touched dates are rebuilt (AI → 科技 → 金融 → 军事) and marked source:"sandbox".
+  const prevByDate = new Map((previous || []).map((row) => [row.date, row]));
   const byDate = new Map();
   for (const item of news) {
     if (!byDate.has(item.date)) byDate.set(item.date, []);
     byDate.get(item.date).push(item);
   }
   const dates = [...byDate.keys()].sort();
-  return dates.map((date, index) => {
-    const rows = byDate.get(date);
+  const rows = dates.map((date, index) => {
+    const prev = prevByDate.get(date);
+    const items = byDate.get(date);
+    if (prev && !sandboxDates.has(date) && Array.isArray(prev.itemIds) && prev.itemIds.length === items.length) {
+      return { ...prev, issueNo: index + 1 };
+    }
     const ordered = [];
     const counts = {};
     for (const vertical of NEWS_VERTICALS) {
-      const group = rows.filter((item) => item.category === vertical).sort((a, b) => a.title.localeCompare(b.title, "zh"));
+      const group = items.filter((item) => item.category === vertical).sort((a, b) => a.title.localeCompare(b.title, "zh"));
       counts[vertical] = group.length;
       ordered.push(...group.map((item) => item.id));
     }
-    ordered.push(...rows.filter((item) => !NEWS_VERTICALS.includes(item.category)).map((item) => item.id));
-    return { date, issueNo: index + 1, incomplete: date === "2026-11-09", counts, itemIds: ordered };
+    ordered.push(...items.filter((item) => !NEWS_VERTICALS.includes(item.category)).map((item) => item.id));
+    const source = sandboxDates.has(date) ? "sandbox" : prev?.source;
+    return { date, issueNo: index + 1, itemIds: ordered, counts, incomplete: date === "2026-11-09" || items.length < 6, ...(source ? { source } : {}) };
   });
+  return rows.sort((a, b) => b.date.localeCompare(a.date));
 }
 
 // ---------------------------------------------------------------------------
@@ -443,10 +475,15 @@ function buildEpisode(pod, day, glossary, shows, report) {
   const asciiStem = slugify(stem);
   // English filename -> use it; Chinese filename -> fall back to the English episode title, then a hash.
   const titleStem = slugify(String(englishTitle).split(/[:|—–]/)[0].split(/\s+/).slice(0, 7).join(" ")).slice(0, 60).replace(/-+$/, "");
-  const slug = /^[a-z0-9][a-z0-9-]{3,80}$/.test(asciiStem)
+  const showStem = slugify(String(pod.show || "").split(/[\/|（(]/)[0]).slice(0, 24).replace(/-+$/, "");
+  const explicitSlug = /^[a-z0-9][a-z0-9-]{3,90}$/.test(String(pod.slug || "")) ? String(pod.slug) : "";
+  const stemIsAscii = !/[^\x00-\x7f]/.test(stem);
+  const slug = explicitSlug
+    ? (explicitSlug.startsWith(kickerDate) ? explicitSlug : kickerDate + "-" + explicitSlug)
+    : stemIsAscii && /^[a-z0-9][a-z0-9-]{3,80}$/.test(asciiStem)
     ? `${kickerDate}-${asciiStem}`
     : /^[a-z0-9][a-z0-9-]{3,80}$/.test(titleStem)
-      ? `${kickerDate}-${titleStem}`
+      ? showStem && !titleStem.startsWith(showStem) ? kickerDate + "-" + showStem + "-" + titleStem : `${kickerDate}-${titleStem}`
       : `${kickerDate}-${hash8(`${date}|${zhTitle}`)}`;
   const links = (pod.links || []).filter((ln) => Array.isArray(ln) && ln[1]);
   const sourceUrl = links[0]?.[1] || "";
@@ -461,11 +498,19 @@ function buildEpisode(pod, day, glossary, shows, report) {
   if (summaryParas.length) sections.push({ id: "summary-0", title: "核心摘要", kind: "summary", paragraphs: summaryParas });
   const views = (pod.views || []).map((v) => clean(v)).filter(Boolean);
   if (views.length) sections.push({ id: "viewpoints-1", title: "核心观点", kind: "viewpoints", items: views.map((text) => ({ text })) });
+  const quoteTs = (where) => {
+    const n = Number((String(where || "").match(/#(\d+)/) || [])[1]);
+    const t = paras[n - 1]?.start != null ? Math.round(paras[n - 1].start) : clockToSeconds(where);
+    return Number.isFinite(t) ? t : undefined;
+  };
+  const contrarian = (pod.contrarian || [])
+    .map(([consensus, view]) => ({ text: clean(view), detail: consensus ? `常见看法：${clean(consensus)}` : undefined }))
+    .filter((it) => it.text);
+  if (contrarian.length) sections.push({ id: "contrarian", title: "非共识", kind: "contrarian", items: contrarian });
   const quotes = (pod.quotes || [])
     .map(([en, who, where, zhText]) => {
       const text = clean(zhText);
-      const n = Number((String(where || "").match(/#(\d+)/) || [])[1]);
-      const timestamp = paras[n - 1]?.start != null ? Math.round(paras[n - 1].start) : clockToSeconds(where);
+      const timestamp = quoteTs(where);
       const detail = [clean(en), who ? `—— ${normalizeSpeaker(who, glossary)}` : ""].filter(Boolean).join(" ");
       return text ? { text, detail: detail || undefined, ...(timestamp != null ? { timestamp } : {}) } : null;
     })
@@ -486,7 +531,7 @@ function buildEpisode(pod, day, glossary, shows, report) {
     const text = applyGlossary(block.zh.trim(), glossary);
     const original = applyGlossary(String(para.text || "").trim(), glossary);
     if (!text || isDisclaimer(text)) continue;
-    for (const name of speaker.split(" · ").filter(Boolean)) speakers.add(name);
+    for (const name of speaker.split(/ · |；|;/).map((s) => s.trim()).filter(Boolean)) if (!NON_SPEAKER_ROLES.has(name)) speakers.add(name);
     transcript.push({
       ...(speaker ? { speaker } : {}),
       text,
@@ -527,7 +572,35 @@ function buildEpisode(pod, day, glossary, shows, report) {
     report.newShows.push(showRecord.name);
   }
 
+  let en = null;
+  if (pod.en && typeof pod.en === "object") {
+    const e = pod.en;
+    const enSections = [];
+    const sum = (e.summary || []).map((x) => scrub(x)).filter(Boolean);
+    if (sum.length) enSections.push({ id: "summary-0", title: "Overview", kind: "summary", paragraphs: sum });
+    const ev = (e.views || []).map((x) => scrub(x)).filter(Boolean);
+    if (ev.length) enSections.push({ id: "viewpoints-1", title: "Key Viewpoints", kind: "viewpoints", items: ev.map((text) => ({ text })) });
+    const ec = (e.contrarian || []).map(([c, v]) => ({ text: scrub(v), detail: c ? `Consensus: ${scrub(c)}` : undefined })).filter((it) => it.text);
+    if (ec.length) enSections.push({ id: "contrarian", title: "Contrarian", kind: "contrarian", items: ec });
+    const eq = (e.quotes || []).map(([q, who, where]) => {
+      const t = quoteTs(where);
+      return q ? { text: scrub(q), ...(who ? { detail: `— ${normalizeSpeaker(who, glossary)}` } : {}), ...(t != null ? { timestamp: t } : {}) } : null;
+    }).filter(Boolean);
+    if (eq.length) enSections.push({ id: "quotes-2", title: "Pull Quotes", kind: "quotes", items: eq });
+    const ep = (e.points || []).map(([a, b]) => ({ text: scrub(a), detail: scrub(b) || undefined })).filter((it) => it.text);
+    if (ep.length) enSections.push({ id: "takeaways-3", title: "Takeaways", kind: "takeaways", items: ep });
+    const eo = (e.outline || []).map(([a, b, c]) => ({ text: scrub(a), detail: [scrub(b), scrub(c)].filter(Boolean).join(" · ") || undefined })).filter((it) => it.text);
+    if (eo.length) enSections.push({ id: "chapters-4", title: "Chapters", kind: "chapters", items: eo });
+    const enCategory = POD_CATEGORY_EN[category] || "AI Frontier";
+    const enTitle = scrub(e.title) || englishTitle;
+    en = {
+      file: { displayTitle: enTitle, guest: scrub(e.guest || ""), category: enCategory, sections: enSections, summary: sum.join("\n\n"), title: enTitle },
+      index: { englishTitle: enTitle, summary: sum.join("\n\n"), category: enCategory, guest: scrub(e.guest || ""), show: scrub(pod.show) },
+    };
+  }
+
   return {
+    en,
     slug,
     title: zhTitle,
     displayTitle: zhTitle,
@@ -536,6 +609,7 @@ function buildEpisode(pod, day, glossary, shows, report) {
     guest: applyGlossary(scrub(stripTags(pod.guest || "")), glossary),
     date,
     category,
+    sourceLang: pod.source_lang || "en",
     summary: summaryParas.join("\n\n") || transcript.slice(0, 2).map((s) => s.text).join("\n"),
     sourceUrl,
     sourceLabel: sourceLabel(sourceUrl),
@@ -554,7 +628,7 @@ function buildEpisode(pod, day, glossary, shows, report) {
   };
 }
 
-function syncPodcasts(day, glossary, index, shows, report) {
+function syncPodcasts(day, glossary, index, shows, report, indexEn = {}) {
   const bySlug = new Map(index.map((ep) => [ep.slug, ep]));
   const written = [];
   for (const pod of day.pods) {
@@ -565,14 +639,18 @@ function syncPodcasts(day, glossary, index, shows, report) {
       vlog(`podcast ${episode.slug}: already indexed, metadata kept`);
       continue;
     }
-    const { sections, transcript, speakers, html, ...meta } = episode;
+    const { sections, transcript, speakers, html, en, ...meta } = episode;
     bySlug.set(episode.slug, meta);
     written.push(episode);
   }
   const items = [...bySlug.values()].sort((a, b) => b.date.localeCompare(a.date) || a.displayTitle.localeCompare(b.displayTitle, "zh"));
   for (const record of written) {
-    const { speakers, html, ...episode } = record;
+    const { speakers, html, en, ...episode } = record;
     writeJson(path.join(dataDir, "podcasts", `${record.slug}.json`), episode);
+    if (en) {
+      writeJson(path.join(dataDir, "podcasts", "en", `${record.slug}.json`), en.file);
+      if (!indexEn[record.slug]) indexEn[record.slug] = en.index;
+    }
     report.episodes.push({ slug: record.slug, date: record.date, category: record.category, paragraphs: record.transcript.length, speakers: record.speakers });
   }
   for (const show of shows) {
@@ -613,6 +691,9 @@ function main() {
   let news = readJson(path.join(dataDir, "news.json"), []);
   let index = readJson(path.join(dataDir, "podcasts", "index.json"), []);
   const shows = readJson(path.join(dataDir, "podcasts", "shows.json"), []);
+  const newsEn = readJson(path.join(dataDir, "news.en.json"), {});
+  const indexEn = readJson(path.join(dataDir, "podcasts", "index.en.json"), {});
+  const previousIssues = readJson(path.join(dataDir, "issues.json"), []);
   const report = { days: [], news: {}, podcasts: {}, episodes: [], covers: 0, skippedCovers: [], newShows: [], problems: [] };
   const touchedDates = new Set();
 
@@ -623,8 +704,8 @@ function main() {
       continue;
     }
     log(`== ${date}: ${day.news.length} news, ${day.pods.length} podcasts`);
-    news = syncNews(day, glossary, news, report);
-    index = syncPodcasts(day, glossary, index, shows, report);
+    news = syncNews(day, glossary, news, report, newsEn);
+    index = syncPodcasts(day, glossary, index, shows, report, indexEn);
     touchedDates.add(date);
     state.days[date] = { syncedAt: new Date().toISOString(), news: day.news.length, pods: day.pods.length };
   }
@@ -634,7 +715,7 @@ function main() {
     for (const p of report.problems) log(`  skip  ${p}`);
     return 1;
   }
-  const issues = buildIssues(news);
+  const issues = buildIssues(news, previousIssues, touchedDates);
   log(`news: +${report.news.added} new, ${report.news.updated} updated (${report.news.total} total, ${issues.length} issues)`);
   log(`covers: ${report.covers} written${report.skippedCovers.length ? `, ${report.skippedCovers.length} skipped` : ""}`);
   log(`podcasts: +${report.podcasts.added} new (${report.podcasts.total} total)${report.newShows.length ? `, new shows: ${report.newShows.join(", ")}` : ""}`);
@@ -648,6 +729,8 @@ function main() {
   }
   writeJson(path.join(dataDir, "news.json"), news);
   writeJson(path.join(dataDir, "issues.json"), issues);
+  writeJson(path.join(dataDir, "news.en.json"), newsEn);
+  writeJson(path.join(dataDir, "podcasts", "index.en.json"), indexEn);
   writeJson(path.join(dataDir, "podcasts", "index.json"), index);
   writeJson(path.join(dataDir, "podcasts", "shows.json"), shows);
   saveState(state);
