@@ -13,6 +13,7 @@ const SHELF_EN: Record<string, string> = {
   "科技媒体与长访谈": "Tech Media & Longform",
   "创投与宏观": "Venture & Macro",
   "军事与地缘": "Defense & Geopolitics",
+  "独立讲座 / 公开课": "Standalone Lectures & Talks",
   "单场演讲与公开课": "Standalone Lectures & Talks",
 };
 
