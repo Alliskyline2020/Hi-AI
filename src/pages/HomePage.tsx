@@ -100,9 +100,13 @@ function ShowRail({ shows }: { shows: ShowRecord[] }) {
       <div className="show-rail">
         {shows.map((show) => (
           <Link className="show-card" key={show.showId} to={withLang(`/podcasts/shows/${show.showId}`, lang)}>
-            <strong className={hasCjk(show.name) ? undefined : "latin"}>{show.name}</strong>
-            <span>{show.host || show.publisher}</span>
-            <em>{copy.countEpisodes(show.episodeCount)} · {formatDay(show.latestDate, lang)}</em>
+            <span className="sc-top">
+              <strong className={hasCjk(show.name) ? undefined : "latin"}>{show.name}</strong>
+              <b>{copy.countEpisodes(show.episodeCount)}</b>
+            </span>
+            <em className="sc-sub">
+              {[show.host || show.publisher, formatDay(show.latestDate, lang)].filter(Boolean).join(" · ")}
+            </em>
           </Link>
         ))}
       </div>

@@ -804,14 +804,17 @@ p { text-wrap: pretty; }
   padding-bottom: 8px;
 }
 .show-card {
-  flex: 0 0 11.5rem;
-  min-height: 7.5rem;
+  flex: 0 0 12.5rem;
+  min-height: 4.5rem;
   padding-top: 8px;
   border-top: 1px solid var(--ink);
   color: inherit;
   text-decoration: none;
 }
-.show-card strong, .show-line strong { display: block; font-family: var(--serif); font-size: var(--fs-xl); font-weight: 650; line-height: 1.35; }
+.show-card .sc-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.show-card .sc-top b { flex: none; font-size: var(--fs-xs); font-weight: 500; color: var(--gold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.show-card strong { display: block; font-family: var(--serif); font-size: var(--fs-m); font-weight: 650; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.show-line strong { display: block; font-family: var(--serif); font-size: var(--fs-xl); font-weight: 650; line-height: 1.35; }
 .show-card span, .show-line span, .show-card em, .show-line em, .issue-row span, .issue-row em {
   display: block;
   color: var(--ink2);
@@ -993,7 +996,12 @@ p { text-wrap: pretty; }
   .side .index + .index { margin-top: 14px; }
   .side .index + .index > :first-child { border-top: 1px solid var(--ink); }
   .side .show-rail { flex-direction: column; overflow: visible; padding-bottom: 0; gap: 0; }
-  .side .show-card { flex: none; min-height: 0; padding: 10px 0 12px; border-top: 0; border-bottom: 1px solid var(--rule); }
+  .side .show-card { flex: none; min-height: 0; padding: 7px 0; border-top: 0; border-bottom: 1px solid var(--rule); }
+  .side .show-card .sc-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .side .show-card strong { font-size: var(--fs-m); line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .side .show-card .sc-top b { flex: none; font-size: var(--fs-xs); font-weight: 500; color: var(--gold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .side .show-card .sc-sub { margin-top: 1px; font-size: var(--fs-xs); color: var(--mute); line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .side .show-card:hover strong { color: var(--green2); }
   .side .issue-chips { gap: 10px 18px; }
   .layout > .main { grid-column: 1; grid-row: 1; }
   .layout > .side { grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--mast-h) + 24px); }
