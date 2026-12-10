@@ -1,0 +1,256 @@
+{
+  "displayTitle": "XPeng's New Autonomous Driving Chief Liu Xianming, First Interview: Stripping Out Lidar and Language Models — the Simple-is-Best Physical AI Roadmap",
+  "guest": "Liu Xianming (Head of Autonomous Driving Center, XPeng Motors; previously Cruise, Facebook, Horizon Robotics)",
+  "category": "Technology & Products",
+  "sections": [
+    {
+      "id": "summary",
+      "kind": "summary",
+      "paragraphs": [
+        "This episode is the first in-depth interview with Liu Xianming since he took over as head of XPeng's Autonomous Driving Center in October 2025. He previously worked at Facebook Connectivity Lab, Horizon Robotics North America, and Cruise, and decided to join XPeng after just a one-hour conversation with He Xiaopeng (\"Big Brother\") in early 2024. He describes his motivation as mission-driven: from using satellite imagery for earthquake relief in Haiti to entering autonomous driving after seeing DMS footage of fatigued truck drivers.",
+        "Technically, Liu traces the evolution of the autonomous driving software stack from Software 1.0 (rules + lidar clustering), 1.5 (half models, half rules), and 2.0 (end-to-end), to today's large-model / VLA / world-model architectures. His core thesis is \"simple is beautiful\": progress in AI comes from continuously stripping away redundancy. Over the past year, XPeng removed lidar, rules, and the intermediate structure of end-to-end, and finally removed language — because the physical world takes continuous sensor signals as input and outputs continuous control values, so inserting discrete language tokens in between is an inefficient bottleneck that also introduces human-annotation supervision, reducing data efficiency.",
+        "XPeng's VLA 2.0 takes joint Vision+Language training corpora as input and directly outputs actions, using a world model as the thinking process (similar to latent CoT). The team had reservations about removing L, but at a scale of 270,000–300,000 hours of data there were almost no regressions, clear scaling gains appeared immediately, and previously unsolvable problems like modality confusion improved dramatically. Liu reveals this converges with Tesla's FSD roadmap, and next year XPeng will pursue L4 in Guangzhou on the same architecture.",
+        "On the organizational side, he explains XPeng's strategic transformation from an autonomous driving company into an AI company: XPeng builds cars, robots, flying cars, and chips — in essence it is a physical AI company building \"a brain plus devices that interact with the physical world.\" The transformation demands a new way of organizing — moving from scattered resources to concentrated infrastructure-building and large-model teams, with applications spun out later once the models mature. His most important decision in his first three weeks was \"simplification\": streamlining processes, merging duplicate work, keeping the team extremely flat — he reads frontline engineers' code and experiment results directly.",
+        "He firmly believes an OEM's moat in autonomous driving is the data goldmine and the data flywheel, pushing back against the view that \"autonomous driving should be handed to suppliers\"; he argues the AI race among automakers is already white-hot, and those who fail will be eliminated. His personal vision: one day putting his kid in a Robota x i and letting it drive itself to school. Talking about riding in former rival Waymo's car with his children in San Francisco, he admits to a sting of reluctance — he wants to build all of this in China with his own hands."
+      ],
+      "title": "Overview"
+    },
+    {
+      "id": "quotes",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "Language is like a poison — you come to depend on it more and more heavily.",
+          "detail": "Explaining why XPeng's VLA is not built on open-source language models: it's a shortcut short-term, but long-term dependence erodes your own capability, and language supervision signals reduce data efficiency.",
+          "timestamp": 17
+        },
+        {
+          "text": "Progress in AI is the constant removal of redundant things.",
+          "detail": "From last year to this year, XPeng successively removed lidar, rules, end-to-end intermediate structures, and language, until the model directly outputs control signals.",
+          "timestamp": 46
+        },
+        {
+          "text": "All good things in the world are necessarily simple.",
+          "detail": "Quoting his PhD advisor: when facing a problem, don't patch on top — make the architecture simpler and solve it with the most primitive methods.",
+          "timestamp": 1737
+        },
+        {
+          "text": "The model is a machine, and data is its fuel. A machine alone is useless — you must make the data flow.",
+          "detail": "Internal XPeng consensus: an autonomous driving company's core capability = data scale × data utilization efficiency.",
+          "timestamp": 1239
+        },
+        {
+          "text": "If I'm proven right but I'm no longer in this race, then it has nothing to do with me — I couldn't live with that.",
+          "detail": "Why, in early 2024, he chose autonomous driving out of many offers — a kind of obsession.",
+          "timestamp": 693
+        },
+        {
+          "text": "A good team must be brave enough to break the things it previously succeeded at, and explore the unknown.",
+          "detail": "The decision philosophy behind removing L: you can't rest on past successes.",
+          "timestamp": 1612
+        },
+        {
+          "text": "It's about constantly nudging the decimal point further back.",
+          "detail": "Describing the essence of corner-case collection and the long-tail problem in autonomous driving.",
+          "timestamp": 1920
+        },
+        {
+          "text": "Sitting in your competitor's car and seeing it done well — you can't help feeling a bit resentful.",
+          "detail": "His feelings riding in Waymo with his kids back in San Francisco, and the motivation behind his commitment to getting autonomous driving right.",
+          "timestamp": 5667
+        }
+      ]
+    },
+    {
+      "id": "contrarian",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "Remove Language: VLA doesn't need language tokens as a bottleneck in the middle",
+          "detail": "Consensus: language provides cognition and reasoning and is an essential part of VLA (as Li Auto and others do it). Liu argues the physical world has continuous inputs and continuous control outputs, so inserting discrete tokenized language in between is an inefficient bottleneck that requires human annotation supervision and chokes data scaling.",
+          "timestamp": 1305
+        },
+        {
+          "text": "Good architectures aren't designed — they're validated by daring to strip things away",
+          "detail": "Consensus: breakthroughs require elaborate analysis and careful design. When removing L he worried about traffic lights and waiting zones breaking; at 270k–300k hours of data they passed naturally — ",
+          "it.": "",
+          "timestamp": 3715
+        },
+        {
+          "text": "OEMs must develop autonomous driving in-house, not hand it to suppliers",
+          "detail": "Consensus (Horizon Robotics' Yu Kai's view): autonomous driving will become commoditized and OEMs should offer emotional value instead. His rebuttal: the data goldmine sits only with OEMs, and only OEMs can close the loop of \"spot a problem → fleet collects data the next day → close the loop.\"",
+          "timestamp": 4374
+        },
+        {
+          "text": "AI innovation is bottom-up, not a genius's stroke of inspiration",
+          "detail": "Consensus: AI progress depends on genius flashes of insight. He believes technical breakthroughs inevitably emerge bottom-up, but require top-down north-star goals and realistic time expectations, plus an enormous dependence on invisible underlying engineering capability.",
+          "timestamp": 5140
+        },
+        {
+          "text": "Stop inventing so many buzzwords — at the core, everyone is doing roughly the same thing",
+          "detail": "On the flood of terms like VLA/VLM/world model/end-to-end: at bottom they're all end-to-end architectures augmented with multimodal data; the most fitting label might be Physical AI.",
+          "timestamp": 2983
+        }
+      ]
+    },
+    {
+      "id": "hotTakes",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "XPeng is essentially an AI company, not a car company",
+          "detail": "Cars, robots, flying cars, chips — all of it amounts to building \"a brain (chips/models) plus devices that interact with the physical world.\" AI is the company's scaling multiplier.",
+          "timestamp": 2042
+        },
+        {
+          "text": "Automakers that fail at AI will definitely be eliminated",
+          "detail": "The AI race is already white-hot; relying on suppliers alone means no differentiation in the data flywheel or product form — without strong foundational capability, there's no product to build.",
+          "timestamp": 4503
+        },
+        {
+          "text": "Cruise's tech stack was even worse than I imagined",
+          "detail": "His first impression after joining Cruise in 2020 — while also realizing that taking a Robotaxi from demo to scaled product was far harder than imagined.",
+          "timestamp": 441
+        },
+        {
+          "text": "Long context is a deeply unfriendly solution for production vehicles",
+          "detail": "Inference speed directly determines control frequency and safety: an e-bike darting out of nowhere demands millisecond-level response. Long context is too slow, and there's no good solution yet.",
+          "timestamp": 4701
+        },
+        {
+          "text": "Next year (2026) XPeng will launch L4 in Guangzhou",
+          "detail": "On the same current architecture, enabled by greater on-vehicle compute, more test-time scaling, and cloud-based remote takeover as the safety net.",
+          "timestamp": 3126
+        }
+      ]
+    },
+    {
+      "id": "stories",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "Facebook Connectivity Lab: delivering a post-earthquake Haiti population map in two days",
+          "detail": "He worked on what was then Facebook's largest open-source machine learning project (consuming 16% of compute), analyzing global population distribution for the World Bank and Red Cross. After the Haiti earthquake, Sheryl (Sandberg) demanded population and building data before and after the quake within three days; the team delivered in two, supporting rescue efforts.\nLesson: technology's greatest meaning is solving real-world problems — that sense of mission has driven every career choice he's made since.",
+          "timestamp": 368
+        },
+        {
+          "text": "Cruise's 'lying on a Hawaiian beach collecting money' and the continuous learning machine",
+          "detail": "In 2019 Cruise reorganized into Cruise AI and pivoted fully toward AI",
+          "continuous learning machine": "data iteration would solve everything, and everyone could lie on a Hawaiian beach waiting for gold coins to fall from trees.\nLesson: this is exactly what every physical AI company does today — larger-scale infrastructure plus a data-driven closed loop.",
+          "timestamp": 494
+        },
+        {
+          "text": "Removing rules: banging the table, losing his temper, holding firm under incident pressure",
+          "detail": "Removing rules and loss functions was the hardest part: when the model underperformed in some scenario, the natural instinct was to add rules — he had to resist that pressure and push scaling only. When a real accident occurred on the road and deadline pressure mounted, it was brutally hard; he banged the table and said things in meetings he regretted.\nLesson: when what you believe is right conflicts with short-term business goals, you need the courage and judgment to hold firm — while keeping the risk within acceptable bounds.",
+          "timestamp": 3400
+        },
+        {
+          "text": "The inflection point where the model surpassed rules: the QA team applauded",
+          "detail": "In the XOS 5.4 era last year, at some point model performance suddenly overtook rules — with both upsides and downsides. The QA colleagues applauded in celebration, the team seized the moment for a full switchover, and He Xiaopeng didn't interfere.\nLesson: don't obsess over \"switching right now\" — wait for the emergent moment when everything comes together, then act decisively.",
+          "timestamp": 6139
+        },
+        {
+          "text": "The sting of riding Waymo with his kids",
+          "detail": "Cruise always banned children under 13 from riding. After the GM acquisition, he took his kids back to San Francisco to see the old office and garage, and rode Waymo for the first time. Ever since, his kids shout \"Robotaxi!\" whenever they see a Waymo. Thinking of the hundreds of Cruise test vehicles that once were, he feels a sour mix of regret and competitiveness.\nLesson: the real product vision is ",
+          "life.": "timestamp"
+        },
+        {
+          "text": "Asking He Xiaopeng for budget: he said 'OK'",
+          "detail": "When he proposed building a physical large model last year, he had no demo and no results; He Xiaopeng simply replied \"OK.\" Since then the budget has been questioned — \"why are you spending so much?\" — but never rejected.\nLesson: finding a leader who understands and supports you, and making your boss understand you, is a two-way commitment needed to accomplish big things.",
+          "timestamp": 2110
+        }
+      ]
+    },
+    {
+      "id": "heuristics",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "Data scale × data utilization efficiency = core capability",
+          "detail": "The starting point for every architecture decision: any design that introduces human supervision or interrupts self-supervised data flow (like language supervision) lowers efficiency.",
+          "timestamp": 1200
+        },
+        {
+          "text": "When facing a problem, subtract first — don't add",
+          "detail": "The common mistake is adding complexity to make the model \"look better\" on small data; the right move is radical simplification, solving problems with the most primitive methods — simple is beautiful.",
+          "timestamp": 1737
+        },
+        {
+          "text": "Good research comes from real problems, not from hunting for problems that fit a paper",
+          "detail": "He calls himself a Mission-Researcher: first break down fleet-wide statistical metrics, find the buckets generating the most regressions, then seek the corresponding methods — rather than force-fitting problems to papers.",
+          "timestamp": 3846
+        },
+        {
+          "text": "Proactively bring in fresh blood instead of piling up veterans",
+          "detail": "AI talent is never enough; the strategy is hiring young people — fresh minds, high energy, able to think outside existing frameworks. Keep the core team small and stable, and concentrate resources.",
+          "timestamp": 4772
+        },
+        {
+          "text": "A flat organization reaching the frontline is the shape of an AI organization",
+          "detail": "He doesn't rely on reports — he reads frontline engineers' code and experiment results directly; team leads write code and debug; a fresh PhD can persuade the whole team — hierarchy is pressed nearly flat, enabling fast decisions.",
+          "timestamp": 5232
+        },
+        {
+          "text": "Figure out what's right, take risks but keep them within acceptable bounds, then execute with full force",
+          "detail": "Outsiders have labeled him \"iron-fisted\" and a \"micromanager\"; he believes without that disposition many things simply can't get pushed through — but the risks must stay controllable.",
+          "timestamp": 3300
+        }
+      ]
+    },
+    {
+      "id": "chapters",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "Personal journey: from Facebook to Cruise",
+          "detail": "PhD at UIUC → Facebook Connectivity Lab (Haiti relief project) → drawn to autonomous driving by a sense of mission → joined #2 player Cruise in 2020, experiencing the tech-stack gap and the difficulty of scaling Robotaxi.",
+          "timestamp": 135
+        },
+        {
+          "text": "Joining XPeng: a one-hour conversation sealed the offer",
+          "detail": "After Cruise's abrupt end, he concluded only an OEM has the data flywheel. In early 2024 he talked with He Xiaopeng for an hour — not persuasion, but thinking about the same problem — and walked out telling HR to prepare an offer.",
+          "timestamp": 570
+        },
+        {
+          "text": "Evolution of the tech stack: Software 1.0 to 3.0",
+          "detail": "From rules + lidar clustering, to half-model-half-rules, to end-to-end, to VLA/world models: at bottom it's scaling up — more compute → bigger networks → more data.",
+          "timestamp": 860
+        },
+        {
+          "text": "Removing L: language is poison, language is the bottleneck",
+          "detail": "Discrete language tokens wedged between continuous physical signals are an inefficient bottleneck requiring human supervision; after removal, at 270k–300k hours of data there were no regressions, old problems like modality confusion vanished, and the route converged with Tesla's.",
+          "timestamp": 1305
+        },
+        {
+          "text": "VLA 2.0 and world models: one model, two paths",
+          "detail": "The world model = generative understanding of the world (latent CoT); cut the decoding part and output actions directly, and you have VLA. Trained on joint VL corpora, it drives Guangzhou's urban villages ",
+          "safer.": "",
+          "timestamp": 1463
+        },
+        {
+          "text": "The AI company transformation: from division to consolidation",
+          "detail": "XPeng building cars/robots/flying cars/chips = brain + physical devices. The transformation demands a mindset shift: concentrate resources on infrastructure and large-model teams, then spin out applications once the models mature.",
+          "timestamp": 2042
+        },
+        {
+          "text": "New leadership and organization: flat, simplified, data goldmine",
+          "detail": "His core decision in the first three weeks was simplifying processes; rebutting the \"hand autonomous driving to suppliers\" argument — only OEMs can close the data loop; the team is extremely flat, with north-star goals set top-down and breakthroughs emerging bottom-up.",
+          "timestamp": 4374
+        },
+        {
+          "text": "Reflections on Meta and the endgame vision",
+          "detail": "Meta's half-year reorganizations and rapid trial-and-error internet culture don't fit AI's long-horizon, systematic work. The vision: Guangzhou Robotaxis running well next year, one day letting his kid ride to school alone — building Waymo-style change in China with his own hands.",
+          "timestamp": 5667
+        }
+      ]
+    }
+  ],
+  "summary": "This episode is the first in-depth interview with Liu Xianming since he took over as head of XPeng's Autonomous Driving Center in October 2025. He previously worked at Facebook Connectivity Lab, Horizon Robotics North America, and Cruise, and decided to join XPeng after just a one-hour conversation with He Xiaopeng (\"Big Brother\") in early 2024. He describes his motivation as mission-driven: from using satellite imagery for earthquake relief in Haiti to entering autonomous driving after seeing DMS footage of fatigued truck drivers.\n\nTechnically, Liu traces the evolution of the autonomous driving software stack from Software 1.0 (rules + lidar clustering), 1.5 (half models, half rules), and 2.0 (end-to-end), to today's large-model / VLA / world-model architectures. His core thesis is \"simple is beautiful\": progress in AI comes from continuously stripping away redundancy. Over the past year, XPeng removed lidar, rules, and the intermediate structure of end-to-end, and finally removed language — because the physical world takes continuous sensor signals as input and outputs continuous control values, so inserting discrete language tokens in between is an inefficient bottleneck that also introduces human-annotation supervision, reducing data efficiency.\n\nXPeng's VLA 2.0 takes joint Vision+Language training corpora as input and directly outputs actions, using a world model as the thinking process (similar to latent CoT). The team had reservations about removing L, but at a scale of 270,000–300,000 hours of data there were almost no regressions, clear scaling gains appeared immediately, and previously unsolvable problems like modality confusion improved dramatically. Liu reveals this converges with Tesla's FSD roadmap, and next year XPeng will pursue L4 in Guangzhou on the same architecture.\n\nOn the organizational side, he explains XPeng's strategic transformation from an autonomous driving company into an AI company: XPeng builds cars, robots, flying cars, and chips — in essence it is a physical AI company building \"a brain plus devices that interact with the physical world.\" The transformation demands a new way of organizing — moving from scattered resources to concentrated infrastructure-building and large-model teams, with applications spun out later once the models mature. His most important decision in his first three weeks was \"simplification\": streamlining processes, merging duplicate work, keeping the team extremely flat — he reads frontline engineers' code and experiment results directly.\n\nHe firmly believes an OEM's moat in autonomous driving is the data goldmine and the data flywheel, pushing back against the view that \"autonomous driving should be handed to suppliers\"; he argues the AI race among automakers is already white-hot, and those who fail will be eliminated. His personal vision: one day putting his kid in a Robota x i and letting it drive itself to school. Talking about riding in former rival Waymo's car with his children in San Francisco, he admits to a sting of reluctance — he wants to build all of this in China with his own hands.",
+  "title": "XPENG's New Autopilot Chief Liu Xianming's First Interview: Ditching LiDAR and Language Models — the Simple-is-Best Path to Physical AI"
+}

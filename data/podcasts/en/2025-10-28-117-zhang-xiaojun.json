@@ -1,0 +1,293 @@
+{
+  "displayTitle": "An Open-Sourced Journey Through AI Papers: From GPUs to Transformers — A Product Manager Reconstructs the Full Evolution of AI Models, Infra, Data, Language, and Multimodality",
+  "guest": "Xie Qingchi (Head of Product at Light Years Beyond; non-technical background, self-taught through 200+ AI papers)",
+  "category": "AI Frontier",
+  "sections": [
+    {
+      "id": "summary",
+      "kind": "summary",
+      "paragraphs": [
+        "Guest Xie Qingchi is Head of Product at Light Years Beyond. Despite a non-technical background, he spent two years and every spare moment working through more than 200 AI papers, and has open-sourced this 'journey through the papers.' His motivation: a product manager's core job is finding optimal solutions within given boundaries, and in the AI era those technical boundaries shift rapidly — reading papers is how you explore them. He also wanted to master foundational knowledge that won't change in three to five years. He systematically relearned the mathematical basics — linear algebra, probability theory — and heavily used AI to learn about AI: immersive translation tools for reading English papers, ChatGPT/Claude for Q&A, and visualization tools to grasp underlying principles.",
+        "The talk adopts three perspectives: the historical perspective (reconstructing the problem context at the time each paper was written), the paradigm-shift perspective (each paper's position within its paradigm), and the people perspective (the authors' academic careers and intellectual lineages). The technical narrative unfolds along four pillars: chips, Infra, data, and model architecture. The model track runs from Brook in 2004 (a pioneer of general-purpose GPU computing, precursor to CUDA), to AlexNet in 2012 (scaling data, compute, and model simultaneously, opening the deep learning era), to Seq2Seq and Attention in 2014 (solving sequence-to-sequence modeling, reviving Encoder-Decoder, introducing attention), to distillation and ResNet in 2015 (solving the cost and degradation problems that came with bigger models), and on to Transformer, AlphaGo Zero, and MoE in 2017.",
+        "Three landmark works from 2017 each had far-reaching influence: Transformer drew the hardware lottery — GPU-friendly and parallelizable with strong modeling power; AlphaGo Zero proved that pure reinforcement learning can surpass humans without any human knowledge, and its test-time search inspired O1's thinking mode; MoE used sparse activation for a thousand-fold capacity increase at only slightly higher compute cost, becoming the choice behind DeepSeek's cost-first strategy. Then CoT inaugurated the post-training era (getting models to 'think step by step' to unlock latent reasoning), LoRA enabled low-cost fine-tuning, and ReAct pioneered the agent paradigm combining reasoning and action. The finale cites Sutton's 'Bitter Lesson': handmade approaches that rely on human knowledge work in the short term but will ultimately be beaten by general methods like search and learning that scale with compute.",
+        "On Infra and data: ZeRO solved memory redundancy in thousand-GPU training and was open-sourced as DeepSeek; Scaling Laws (the OpenAI and Chinchilla versions) discovered the log-linear relationship between loss and compute, data, and parameters, letting small-model experiments predict scaled-up results; LAION-5B was built by a German high school physics teacher who organized the open-source community and became the cornerstone of diffusion models (the detail that it preserved NSFW labels reveals the principle that a model's generative ability comes from its training data); RefinedWeb proved that carefully cleaned Common Crawl can replace the curated corpora monopolized by big companies; MegaScale was the first publicly documented 10,000-GPU training effort, emphasizing co-design of algorithms and Infra.",
+        "The language model track runs from Word2Vec word embeddings, to Google's neural machine translation as industrial deployment, to GPT-1 establishing the 'unsupervised pretraining + fine-tuning' paradigm, to BERT's bidirectional cloze briefly suppressing GPT — but OpenAI held to its faith in next-token prediction, and through GPT-2's zero-shot, GPT-3's in-context learning (hundred-fold scaling, a shift to engineering project management), and InstructGPT's RLHF alignment with human intent, it ultimately arrived at ChatGPT. The multimodal track runs from the two-stream network's 'AlexNet moment,' to GAN's adversarial training, to Diffusion rekindled by DDPM, to ViT's 'an image is worth 16x16 words,' to CLIP's contrastive learning, to Stable Diffusion's latent space and text-to-image, to DiT swapping the diffusion backbone for Transformer — all expressing the unifying logic of 'if you can't make the model fit the data, make the data fit the model.' The guest closes with his product philosophy that 'waiting is meaningful' and three layers of advice for young people in the AI industry."
+      ],
+      "title": "Overview"
+    },
+    {
+      "id": "quotes",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "Once you can read papers, you can converse directly with the smartest minds in the world.",
+          "detail": "The biggest payoff of reading papers is unlocking first-hand information: if you can read the papers, you can understand researchers' talks and videos and get the freshest, most raw industry information.",
+          "timestamp": 85
+        },
+        {
+          "text": "We don't discover the world from scratch; all scientific work moves forward within an existing paradigm.",
+          "detail": "Paradigms usually shift because of a crisis or the rise of a new approach. Understanding where each paper sits within its paradigm matters more than understanding any single technique.",
+          "timestamp": 559
+        },
+        {
+          "text": "We offer no explanation of why the model works. If it works, we attribute it to the mercy of the gods.",
+          "detail": "Noam Shazeer responding to 'why does this architecture look like this' — our understanding of neural networks is still shallow; many architectures were found by trial and error, and models remain deeply black-box.",
+          "timestamp": 3651
+        },
+        {
+          "text": "Building systems the way we think we think will fail in the long run; breakthrough progress ultimately comes from search and learning.",
+          "detail": "The core of the 'Bitter Lesson': encoding human knowledge into AI is effective and satisfying in the short term, but in the long run it leads to plateaus and can even obstruct progress.",
+          "timestamp": 6364
+        },
+        {
+          "text": "When we stop making assumptions, scaling is smarter than all of us.",
+          "detail": "Compression yields intelligence: as a model compresses from high dimensions to low, it sheds noise and learns more essential knowledge — like the process of reading a book down to its essence.",
+          "timestamp": 6507
+        },
+        {
+          "text": "If we can't make the model fit the data, then make the data fit the model.",
+          "detail": "ViT's revolutionary logic: slice images into 16x16 patches and force them into sequence form, thereby fully inheriting Transformer's algorithmic and infra ecosystem.",
+          "timestamp": 12939
+        },
+        {
+          "text": "Waiting is meaningful. The problems will resolve themselves, and you can wait for the world to get better with a clear conscience.",
+          "detail": "Once you understand a model's boundaries, many product problems that can't be solved today don't need brute-force handmade features — a model upgrade a few months later solves them naturally. That's one of the magical things about this era.",
+          "timestamp": 14805
+        }
+      ]
+    },
+    {
+      "id": "contrarian",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "Reading papers is not extra credit for product managers — in the AI era, technical papers are a necessity for product understanding",
+          "detail": "Consensus: reading papers is for researchers; product managers can just use off-the-shelf capabilities. The guest argues that in the internet era technology had matured, so this wasn't needed — but AI is at an early technical stage where shifting boundaries directly change a product's optimal solution, and reading papers is the foundational skill for exploring those boundaries.",
+          "timestamp": 324
+        },
+        {
+          "text": "BERT was stronger than GPT in 2018, but if history had stopped there, OpenAI would be nothing",
+          "detail": "Consensus: follow whichever technical route is strongest at the moment. BERT crushed GPT-1 on leaderboards and the whole industry switched to BERT. Only OpenAI held to its belief that 'predicting the next token is unsupervised multi-task learning' — it underperformed BERT at small scale, but generalized beyond language and needed more data to pay off.",
+          "timestamp": 10025
+        },
+        {
+          "text": "GPT-3 was not a lucky discovery but the result of an organization resolutely going all-in",
+          "detail": "Consensus: OpenAI scaled smoothly all the way. In fact, after GPT-2 they cut the Rubik's-cube and game-playing RL teams, restructured the company to take Microsoft investment, grew the author team from six to thirty-plus, and ran GPT-3 as a large engineering project rather than a research effort.",
+          "timestamp": 10401
+        },
+        {
+          "text": "Compressing into a low-dimensional latent space doesn't just save compute — it actually improves generation quality",
+          "detail": "Consensus: compression necessarily loses information and degrades quality. Stable Diffusion compressed pixel space down to a 128x128 latent space, saving two orders of magnitude of compute while performing better — the pressure to compress forced the model to learn more essential patterns.",
+          "timestamp": 13756
+        },
+        {
+          "text": "Silicon Valley managers keep writing code and staying current because they manage with innovation, not with finer-grained management",
+          "detail": "Consensus: Chinese internet companies manage more precisely and are therefore more efficient. The guest's observation: in China, 'fine-grained' management happens at the business and management level, while Silicon Valley reveres full-stack work and maintains technical control by writing code together — meanwhile Chinese managers read less and less new material as they age.",
+          "timestamp": 6046
+        },
+        {
+          "text": "NVIDIA's bet on CUDA was persistence, not foresight",
+          "detail": "Consensus: Jensen Huang foresaw AI. The reality: around 2010 CUDA hurt the price-performance of graphics cards and the stock fell to the point of near hostile takeover; at GTC 2009, the GPU use cases Burk envisioned contained no AI at all, and ATI built something similar. NVIDIA simply persisted for ten years — then AlexNet in 2012 delivered the turnaround.",
+          "timestamp": 4840
+        }
+      ]
+    },
+    {
+      "id": "hotTakes",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "DeepSeek matches Meta's 20,000-GPU results with 3,000 GPUs",
+          "detail": "Co-design of algorithms and Infra forces resource-constrained teams to innovate, while Silicon Valley burns money and overlooks many efficiency gains. China's GPU scarcity has squeezed out stronger engineering efficiency.",
+          "timestamp": 8291
+        },
+        {
+          "text": "OpenAI is building the next-generation operating system, fundamentally different from every OS before it",
+          "detail": "Past operating systems drew compute from CPUs through deterministic software; GPT operates the physical world's APIs directly via conversation and parameters, drawing on GPU compute, with no need for pre-written software. If it becomes a super app or an operating system, OpenAI's ceiling goes far beyond rivaling Google.",
+          "timestamp": 15159
+        },
+        {
+          "text": "We are at the early stage of personal computing — maybe even the minicomputer stage",
+          "detail": "Measured against computing's evolution from mainframes to PCs, the AI wave is extremely early. Its impact on life and organizational structures over the next three to five years is unimaginable.",
+          "timestamp": 15697
+        },
+        {
+          "text": "Within a year or two, Transformer may absorb diffusion models too",
+          "detail": "DiT has already swapped diffusion's backbone for Transformer, and architectures keep converging; only synchronized hardware innovation (such as compute-in-memory) could give rise to genuinely new model architectures.",
+          "timestamp": 14256
+        },
+        {
+          "text": "Scaling is nowhere near its limit — knowing the history makes me optimistic",
+          "detail": "Data hasn't run out (synthetic data works), test-time computing has enormous headroom, and much of the industry is still done crudely — in the past, 0.1B was considered a huge model; we've come a long way from far worse starting points.",
+          "timestamp": 15044
+        }
+      ]
+    },
+    {
+      "id": "stories",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "Kimi engineers reverse-engineered O1's technical route frame by frame",
+          "detail": "When O1 launched, OpenAI released two videos of researchers discussing the work (Noam Brown, and Hyung Won Chung's \"Don't teach, incentivize\"). Authors of the Kimi 1.5 team watched the videos frame by frame, realized OpenAI was searching for a better scaling method, and from that figured out how to reproduce the O1 route.\nLesson: when technology is closed-source, first-hand videos of researchers speaking are the key material for reverse-engineering a technical route — and you can only understand those talks if you can read the papers.",
+          "timestamp": 9913
+        },
+        {
+          "text": "One multimodal model prompt replaced a full day of meeting-notes cleanup",
+          "detail": "The guest used to spend an entire day cleaning important meeting transcripts, manually fixing typos by guessing from context. He realized a well-trained multimodal model could do the same, so he gave Gemini the role of 'expert simultaneous interpreter plus domain specialist,' fed in the whole transcript, and got high-quality proofreading in 30 seconds at nearly zero cost.\nLesson: once you understand a model's capability boundaries (it can recover intended meaning from erroneous text plus context), you can build workflows far beyond conventional usage — and the people who use models best are often researchers who understand the principles.",
+          "timestamp": 14636
+        },
+        {
+          "text": "A customer-service model project chose to 'lie flat and wait for the next model' instead of building its own SFT",
+          "detail": "Building a customer-service product with no end-to-end speech model available, they used a pipeline handoff: foreign models were capable enough but latency was unacceptable; domestic Qwen 2.5 / DeepSeek V3 covered about 80% of scenarios. The team predicted both would ship new versions mid-year, waited two or three months, and once Qwen 3 (MoE architecture, no less) launched, the problem was solved outright.\nLesson: an in-house SFT pipeline takes three to four months, and open-source models would catch up within two. Once you understand each team's release cadence, 'waiting' beats handmade feature interventions — and lets you sleep better.",
+          "timestamp": 14888
+        },
+        {
+          "text": "LAION-5B keeping NSFW data reveals where a model's generative ability comes from",
+          "detail": "A German high school physics teacher organized the open-source community to filter Common Crawl with CLIP and build a 5-billion-pair image-text dataset. The key detail: explicit images weren't deleted but labeled NSFW — research shows models trained without such data lose their understanding of human anatomy (just as a good painter must study anatomy). So multimodal models preserve that capability during training and switch it off at output.\nLesson: only reading primary papers gets you this kind of corner knowledge that never reaches the mainstream — and it directly determines how you handle real engineering problems like content safety.",
+          "timestamp": 7741
+        },
+        {
+          "text": "Llama 3 crashed hundreds of times over three months of training vs. DeepSeek's two months with zero failures",
+          "detail": "Llama's training loss blew up roughly every two hours, requiring late-night checkpointing, restarts, and fixes; DeepSeek's paper shows a clean training curve — two months, stable, not a single crash — a direct display of Infra-algorithm co-design engineering strength.\nLesson: at 10,000-GPU scale, the core challenge isn't just efficiency but stability (GPUs physically fail and bits flip); deep observability, automatic fault localization, and recovery are the real moat.",
+          "timestamp": 7288
+        },
+        {
+          "text": "Personal translation costs fell from 70 yuan a month to two or three yuan",
+          "detail": "The guest uses translation APIs: he once paid 70 yuan a month for a translation subscription, dropped to 10 yuan in the DeepSeek 2.5 era, and now pays just two or three yuan a month on Doubao Light.\nLesson: model inference costs are falling exponentially; many products infeasible today due to cost will become viable in a few months — the cost-side argument for why 'waiting is meaningful.'",
+          "timestamp": 9063
+        }
+      ]
+    },
+    {
+      "id": "heuristics",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "A toolkit for using AI to learn AI",
+          "detail": "Immersive Translate extension for reading English papers (also supports YouTube subtitles); ChatGPT/Claude/Doubao as on-demand teachers — cross-check several models when hallucination is a risk; use Claude and the like to generate visualization webpages that explain hard concepts; use AI browsers (like Dia) to highlight-and-ask while reading.",
+          "timestamp": 620
+        },
+        {
+          "text": "A structured starter roadmap",
+          "detail": "Videos: Andrew Ng's machine learning and AI courses, Hung-yi Lee's 2025 machine learning course (authorized reposts on Bilibili), Andrej Karpathy's YouTube, Li Mu's paper close-reading series (highly overlapping with this talk's papers), 3Blue1Brown's math and neural network visualizations, 'Learn AI with Li Mu,' and 'Dive into Deep Learning' (PyTorch edition, open source with companion videos). Books: 'A Beginner's Guide to the Underlying Technology of LLMs' and 'Mathematics in Deep Learning.'",
+          "timestamp": 742
+        },
+        {
+          "text": "Read papers through three lenses: history, paradigm, people",
+          "detail": "When you can't understand a paper, it's not because any single point is too hard — it's that you don't know why it was done. Reconstruct the paper's historical context (what challenges it faced at the time), its paradigm position (did it drive a paradigm shift or represent work within one), and the authors' careers (their mentorship and collaboration networks read like an epic saga).",
+          "timestamp": 453
+        },
+        {
+          "text": "A four-pillar analysis framework: chips, Infra, data, model architecture",
+          "detail": "Deep learning advances in step with these four pillars. Chips are the carrier of compute; Infra is the software system that operates the chips; together they constitute compute power. Any technical development can be analyzed along these four dimensions.",
+          "timestamp": 1099
+        },
+        {
+          "text": "Judging which domains can train purely by RL from scratch",
+          "detail": "Domains with clear rules and cleanly expressible rewards (chess, games, math, coding) can do RL from scratch without pretraining; domains where a right-or-wrong reward signal can't be constructed still require human feedback.",
+          "timestamp": 4506
+        },
+        {
+          "text": "Judging whether a task falls inside a model's training distribution",
+          "detail": "The best model users ask: has the model seen this? Was it trained on it? Could it generalize? This perspective for judging capability boundaries beats blind trial and error — for example, a model can't count the letter R because it knows tokens, not letters.",
+          "timestamp": 14573
+        },
+        {
+          "text": "Three layers of advice for entering the AI industry: use AI heavily, learn engineering, read papers",
+          "detail": "First, get fluent with AI (it's a scarce skill); learn to code to gain production-grade engineering ability and become an end-to-end builder rather than a narrow specialist; read papers to understand principles and keep up with this long-cycle technology wave. For those already at big companies: take on cross-functional responsibilities and move toward full-stack.",
+          "timestamp": 15267
+        }
+      ]
+    },
+    {
+      "id": "chapters",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "Opening: why a product manager should read papers",
+          "detail": "The guest's background (Doubao / nine years of startups / Light Years Beyond), the motivation for reading 200+ papers (exploring technical boundaries, mastering unchanging knowledge), the three obstacles he hit, and AI-assisted solutions.",
+          "timestamp": 63
+        },
+        {
+          "text": "Methodology: AI to learn AI + a learning roadmap + three perspectives",
+          "detail": "Immersive translation, AI Q&A, visualization tools; recommended videos and books; the history/paradigm/people three-lens framework; deep learning's four pillars: chips, Infra, data, model architecture.",
+          "timestamp": 620
+        },
+        {
+          "text": "The GPU story and Brook (2004)",
+          "detail": "The birth of the GPU and programmable shaders; GPU compute overtaking CPUs; Brook ported supercomputer language constructs to the GPU, abstracting streams, kernels, and reductions — the precursor to CUDA; author Pat Hanrahan spans academia and industry (Turing Award, Pixar, Tableau).",
+          "timestamp": 1175
+        },
+        {
+          "text": "AlexNet (2012): the dawn of deep learning",
+          "detail": "By ImageNet's third edition the competition had dwindled to six teams; Alex handled the GPUs, Ilya partnered with Hinton; for the first time data, compute, and model were scaled simultaneously, beating second place by double-digit margins, opening the deep learning era and triggering Google's auction-style acquisition bid.",
+          "timestamp": 1600
+        },
+        {
+          "text": "Seq2Seq and Attention (2014): sequence modeling",
+          "detail": "Solving variable-length sequence-to-sequence problems; reviving Encoder-Decoder; attention overcoming the bottleneck of fixed-length hidden states; pure machine learning surpassing the statistical-plus-handcrafted-features paradigm, foreshadowing Transformer.",
+          "timestamp": 2020
+        },
+        {
+          "text": "Distillation and ResNet (2015): companion techniques for bigger models",
+          "detail": "Hinton's distillation: soft labels transmit probability distributions in a teacher-student paradigm; ResNet's residual connections solve degradation and vanishing gradients, enabling networks of a thousand layers — cited more than Transformer, with four Chinese authors from Microsoft Research Asia.",
+          "timestamp": 2866
+        },
+        {
+          "text": "Transformer, AlphaGo Zero, MoE (2017)",
+          "detail": "Transformer kept only attention, drew the hardware lottery, and introduced positional encoding; AlphaGo Zero used pure RL with no human knowledge, surpassing the Lee Sedol version in 36 hours, and its test-time search inspired O1; MoE delivered thousand-fold capacity at only slightly higher compute cost — the choice behind DeepSeek's cost-first route.",
+          "timestamp": 3451
+        },
+        {
+          "text": "CoT, LoRA, ReAct (2021-2022): post-training and the start of agents",
+          "detail": "CoT's 'think step by step' unlocked latent reasoning and opened the post-training era, with author Jason Wei defining the era's question; LoRA's low-rank bypass fine-tuning became mainstream and is also used for memorization; ReAct combined reasoning and action, predating ChatGPT.",
+          "timestamp": 4955
+        },
+        {
+          "text": "The Bitter Lesson: general methods ultimately beat handcrafted features",
+          "detail": "Sutton's core claim: encoding human knowledge works short-term and fails long-term; search and learning are the methods that scale infinitely with compute; a present-day reading through the handmade features in Claude Code's system prompt — industry must balance both approaches.",
+          "timestamp": 6180
+        },
+        {
+          "text": "Infra and data transformation",
+          "detail": "ZeRO and DeepSpeed solved thousand-GPU memory redundancy; the Scaling Laws dispute between two versions (OpenAI's parameter stacking vs. Chinchilla doubling data alongside parameters); LAION-5B as an open dataset and the NSFW-labeling detail; RefinedWeb proving cleaned public-web corpora can replace curated corpora; MegaScale's 10,000-GPU training and algorithm-Infra co-design.",
+          "timestamp": 6772
+        },
+        {
+          "text": "The language model saga: Word2Vec to GPT-3",
+          "detail": "Word2Vec embeddings and king - man + woman ≈ queen; Google neural machine translation's industrial deployment (Wu Yonghui); GPT-1's pretrain-then-finetune paradigm; BERT's bidirectional cloze suppressing GPT while OpenAI held its faith; GPT-2's zero-shot; GPT-3's hundred-fold scaling, in-context learning, and the organizational pivot to engineering project management.",
+          "timestamp": 8325
+        },
+        {
+          "text": "InstructGPT and RLHF: from capable to useful",
+          "detail": "GPT-3 didn't follow instructions or align with human intent; the three steps of SFT + reward model + reinforcement learning; a 1.3B model beat the original 175B at instruction following — the industry finally saw the value of post-training; Tülu 3 open-sourced a complete post-training recipe.",
+          "timestamp": 10795
+        },
+        {
+          "text": "Multimodality: two-stream networks, GAN, Diffusion",
+          "detail": "The two-stream network gave models optical flow as a new primitive — the 'AlexNet moment' for video; GAN used a discriminator as the generator's loss and dominated text-to-image for five years; Diffusion, invented in 2015, lay dormant for five years until DDPM's switch to noise prediction plus a U-Net backbone reignited it, with a dozen-plus papers iterating at breakneck speed within two years.",
+          "timestamp": 11289
+        },
+        {
+          "text": "ViT, CLIP, Stable Diffusion, DiT",
+          "detail": "ViT sliced images into 16x16 patches and forced them into sequence form; CLIP's contrastive learning used natural language as the supervision signal, learning a universal representation space from 400 million image-text pairs; Stable Diffusion's latent space cut compute by two orders of magnitude and cross-attention enabled text-to-image; DiT swapped diffusion's backbone for Transformer — the suspected technical basis of Sora.",
+          "timestamp": 12424
+        },
+        {
+          "text": "Q&A and outlook: waiting is meaningful, scaling isn't done, the AI operating system",
+          "detail": "The journey of reading papers and hitting plateaus; optimism about scaling (room in data and test-time computing); interpreting OpenAI's launches: Sora 2 and MCP connecting the physical world's APIs toward a next-generation operating system; judgment on OpenAI vs. Google; three layers of advice for young people and big-company employees.",
+          "timestamp": 14201
+        }
+      ]
+    }
+  ],
+  "summary": "Guest Xie Qingchi is Head of Product at Light Years Beyond. Despite a non-technical background, he spent two years and every spare moment working through more than 200 AI papers, and has open-sourced this 'journey through the papers.' His motivation: a product manager's core job is finding optimal solutions within given boundaries, and in the AI era those technical boundaries shift rapidly — reading papers is how you explore them. He also wanted to master foundational knowledge that won't change in three to five years. He systematically relearned the mathematical basics — linear algebra, probability theory — and heavily used AI to learn about AI: immersive translation tools for reading English papers, ChatGPT/Claude for Q&A, and visualization tools to grasp underlying principles.\n\nThe talk adopts three perspectives: the historical perspective (reconstructing the problem context at the time each paper was written), the paradigm-shift perspective (each paper's position within its paradigm), and the people perspective (the authors' academic careers and intellectual lineages). The technical narrative unfolds along four pillars: chips, Infra, data, and model architecture. The model track runs from Brook in 2004 (a pioneer of general-purpose GPU computing, precursor to CUDA), to AlexNet in 2012 (scaling data, compute, and model simultaneously, opening the deep learning era), to Seq2Seq and Attention in 2014 (solving sequence-to-sequence modeling, reviving Encoder-Decoder, introducing attention), to distillation and ResNet in 2015 (solving the cost and degradation problems that came with bigger models), and on to Transformer, AlphaGo Zero, and MoE in 2017.\n\nThree landmark works from 2017 each had far-reaching influence: Transformer drew the hardware lottery — GPU-friendly and parallelizable with strong modeling power; AlphaGo Zero proved that pure reinforcement learning can surpass humans without any human knowledge, and its test-time search inspired O1's thinking mode; MoE used sparse activation for a thousand-fold capacity increase at only slightly higher compute cost, becoming the choice behind DeepSeek's cost-first strategy. Then CoT inaugurated the post-training era (getting models to 'think step by step' to unlock latent reasoning), LoRA enabled low-cost fine-tuning, and ReAct pioneered the agent paradigm combining reasoning and action. The finale cites Sutton's 'Bitter Lesson': handmade approaches that rely on human knowledge work in the short term but will ultimately be beaten by general methods like search and learning that scale with compute.\n\nOn Infra and data: ZeRO solved memory redundancy in thousand-GPU training and was open-sourced as DeepSeek; Scaling Laws (the OpenAI and Chinchilla versions) discovered the log-linear relationship between loss and compute, data, and parameters, letting small-model experiments predict scaled-up results; LAION-5B was built by a German high school physics teacher who organized the open-source community and became the cornerstone of diffusion models (the detail that it preserved NSFW labels reveals the principle that a model's generative ability comes from its training data); RefinedWeb proved that carefully cleaned Common Crawl can replace the curated corpora monopolized by big companies; MegaScale was the first publicly documented 10,000-GPU training effort, emphasizing co-design of algorithms and Infra.\n\nThe language model track runs from Word2Vec word embeddings, to Google's neural machine translation as industrial deployment, to GPT-1 establishing the 'unsupervised pretraining + fine-tuning' paradigm, to BERT's bidirectional cloze briefly suppressing GPT — but OpenAI held to its faith in next-token prediction, and through GPT-2's zero-shot, GPT-3's in-context learning (hundred-fold scaling, a shift to engineering project management), and InstructGPT's RLHF alignment with human intent, it ultimately arrived at ChatGPT. The multimodal track runs from the two-stream network's 'AlexNet moment,' to GAN's adversarial training, to Diffusion rekindled by DDPM, to ViT's 'an image is worth 16x16 words,' to CLIP's contrastive learning, to Stable Diffusion's latent space and text-to-image, to DiT swapping the diffusion backbone for Transformer — all expressing the unifying logic of 'if you can't make the model fit the data, make the data fit the model.' The guest closes with his product philosophy that 'waiting is meaningful' and three layers of advice for young people in the AI industry.",
+  "title": "An Open-Source Paper Exploration Journey: From GPU to Transformer — A Product Manager Reconstructs the Complete Evolution of AI Models, Infra, Data, Language, and Multimodality"
+}

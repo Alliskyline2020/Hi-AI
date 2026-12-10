@@ -51,10 +51,13 @@ SYNC_DIR = ROOT / ".sync"
 CACHE_DIR = SYNC_DIR / "bilingual-cache"
 KEY_FILE = SYNC_DIR / ".glm_key"
 
-GLM_URL = "https://open.bigmodel.cn/api/paas/v4/chat/completions"
-GLM_MODEL = "glm-5.3-flash"
+# LLM endpoint: defaults to the GLM endpoint; any OpenAI-compatible endpoint works
+# via LLM_BASE_URL / LLM_MODEL / LLM_API_KEY (also read from .sync/.glm_key).
+GLM_URL = os.environ.get("LLM_BASE_URL", "https://open.bigmodel.cn/api/paas/v4/chat/completions")
+GLM_MODEL = os.environ.get("LLM_MODEL", "glm-5.3-flash")
+IS_GLM = "bigmodel.cn" in GLM_URL
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
-API_SEM = threading.Semaphore(2)
+API_SEM = threading.Semaphore(int(os.environ.get("LLM_CONCURRENCY", "2")))
 CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 
 CAT_EN = {
@@ -79,6 +82,8 @@ class ContentFilterError(RuntimeError):
 
 
 def get_api_key() -> str:
+    if os.environ.get("LLM_API_KEY"):
+        return os.environ["LLM_API_KEY"].strip()
     if os.environ.get("GLM_API_KEY"):
         return os.environ["GLM_API_KEY"].strip()
     if KEY_FILE.exists():
@@ -93,8 +98,10 @@ def call_glm(messages: list[dict], max_tokens: int, api_key: str, temperature: f
         "temperature": temperature,
         "max_tokens": max_tokens,
         "stream": True,
-        "thinking": {"type": "disabled"},
     }
+    if IS_GLM:
+        # GLM-specific: disable chain-of-thought so the JSON is not truncated
+        payload["thinking"] = {"type": "disabled"}
     body = json.dumps(payload).encode("utf-8")
     last_err = None
     for attempt in range(5):
@@ -250,7 +257,7 @@ def translate_all_segments(slug: str, segments: list[dict], src_lang: str, api_k
                 cached[str(idx)] = val
             tr_cache.write_text(json.dumps(cached, ensure_ascii=False))
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, int(os.environ.get("LLM_CONCURRENCY", "2")))) as pool:
         futs = [pool.submit(run_b, b) for b in batches]
         for f in futs:
             f.result()
@@ -302,7 +309,16 @@ def generate_bilingual_digests(slug: str, meta: dict, bilingual_segs: list[dict]
             '{"id":"chapters","kind":"chapters","title":"章节脉络","items":[{"text":"...","detail":"...","timestamp":0}]}'
             "]}\n\n逐字稿：\n" + tx_body
         )
-        zh_dig = extract_json(call_glm([{"role": "user", "content": zh_prompt}], max_tokens=20480, api_key=api_key))
+        zh_dig = extract_json(call_glm([{"role": "user", "content": zh_prompt}], max_tokens=32768, api_key=api_key))
+        # long transcripts can still truncate the JSON; retry once, then again with a shorter body
+        _need = {"summary", "quotes", "contrarian", "hotTakes", "stories", "heuristics", "chapters"}
+        for _attempt in range(2):
+            _kinds = {x.get("kind") for x in (zh_dig.get("sections") or []) if isinstance(x, dict)}
+            if _need <= _kinds:
+                break
+            print(f"    digest incomplete ({sorted(_need - _kinds)}), retry {_attempt + 1}", flush=True)
+            _retry_prompt = zh_prompt.replace(tx_body, tx_body[: max(20000, len(tx_body) // 2)])
+            zh_dig = extract_json(call_glm([{"role": "user", "content": _retry_prompt}], max_tokens=32768, api_key=api_key))
         zh_cache.write_text(json.dumps(zh_dig, ensure_ascii=False, indent=2))
 
     if en_cache.exists():
@@ -315,7 +331,15 @@ def generate_bilingual_digests(slug: str, meta: dict, bilingual_segs: list[dict]
             + json.dumps(zh_dig, ensure_ascii=False)
         )
         en_dig = extract_json(call_glm([{"role": "user", "content": en_prompt}], max_tokens=16384, api_key=api_key))
+        # the model occasionally returns sections as plain strings; keep only structured ones
+        clean = []
         for sec in en_dig.get("sections") or []:
+            if isinstance(sec, dict):
+                clean.append(sec)
+            elif isinstance(sec, str) and sec.strip():
+                clean.append({"kind": "", "title": sec.strip(), "paragraphs": [sec.strip()]})
+        en_dig["sections"] = clean
+        for sec in clean:
             sec["title"] = SEC_TITLE_EN.get(sec.get("kind", ""), sec.get("title", ""))
         summ = next((s for s in (en_dig.get("sections") or []) if s.get("kind") == "summary"), None)
         en_dig["summary"] = "\n\n".join(summ.get("paragraphs") or []) if summ else ""
@@ -452,6 +476,12 @@ def ingest_episode(
     if cat not in CAT_EN:
         cat = "AI 前沿"
     sections = zh_dig.get("sections") or []
+    # the model sometimes omits `title`; the frontend requires a string
+    _zh_title = {"summary": "核心摘要", "quotes": "金句", "contrarian": "非共识", "hotTakes": "暴论",
+                 "stories": "实战故事", "heuristics": "经验法则", "chapters": "章节脉络"}
+    for _sec in sections:
+        if isinstance(_sec, dict) and not _sec.get("title"):
+            _sec["title"] = _zh_title.get(_sec.get("kind"), "")
 
     ep_obj = {
         "slug": slug,

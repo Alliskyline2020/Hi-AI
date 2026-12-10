@@ -1,33 +1,1410 @@
 {
- "slug": "2025-01-24-088-zhang-xiaojun",
- "title": "88. 和吴翼技术解读OpenAI Operator：推理从抽象世界走向物理世界的开端",
- "displayTitle": "88. 和吴翼技术解读OpenAI Operator：推理从抽象世界走向物理世界的开端",
- "show": "张小珺·商业访谈录",
- "guest": "",
- "date": "2025-01-24",
- "category": "AI 前沿",
- "sourceUrl": "",
- "sourceLabel": "",
- "showId": "zhang-xiaojun",
- "showName": "张小珺·商业访谈录",
- "host": "张小珺",
- "publisher": "语言即世界工作室",
- "shelf": "科技媒体与长访谈",
- "showRaw": "张小珺Jùn｜商业访谈录",
- "cover": "/covers/pod-2025-01-24-088-zhang-xiaojun.jpg",
- "_eid": "ep_1796918159935",
- "_template_v2": true,
- "summary": "2025刚开年，全球AI届就已高度共识，将2025年定义为“智能体元年”。 北京时间1月24日凌晨，OpenAI率先抢跑，发布智能体产品Operator（操作员），打响了全球智能体竞赛的第一枪。 在Operator发布前，广密在我们的节目中预言，25年核心关键词是Agent、Agent、Agent，这些AI产品最终会演变成一个任务容器，朝着“下一个Google”方向进发。 本集节目，在Operator发布后，我邀请前OpenAI研究员、清华叉院信息研究院助理教授吴翼，从技术视角解读Operator和Agent之年。",
- "durationMin": 72,
- "transcript": [],
- "sections": [
-  {
-   "id": "summary-0",
-   "title": "核心摘要",
-   "kind": "summary",
-   "paragraphs": [
-    "2025刚开年，全球AI届就已高度共识，将2025年定义为“智能体元年”。 北京时间1月24日凌晨，OpenAI率先抢跑，发布智能体产品Operator（操作员），打响了全球智能体竞赛的第一枪。 在Operator发布前，广密在我们的节目中预言，25年核心关键词是Agent、Agent、Agent，这些AI产品最终会演变成一个任务容器，朝着“下一个Google”方向进发。 本集节目，在Operator发布后，我邀请前OpenAI研究员、清华叉院信息研究院助理教授吴翼，从技术视角解读Operator和Agent之年。"
-   ]
-  }
- ]
+  "slug": "2025-01-24-088-zhang-xiaojun",
+  "title": "OpenAI Operator技术精读：强化学习+多模态基座如何开启智能体元年",
+  "displayTitle": "OpenAI Operator技术精读：强化学习+多模态基座如何开启智能体元年",
+  "englishTitle": "88. 和吴翼技术解读OpenAI Operator：推理从抽象世界走向物理世界的开端",
+  "show": "张小珺·商业访谈录",
+  "showId": "zhang-xiaojun",
+  "showName": "张小珺·商业访谈录",
+  "showRaw": "张小珺·商业访谈录",
+  "host": "张小珺",
+  "publisher": "语言即世界工作室",
+  "shelf": "科技媒体与长访谈",
+  "guest": "吴翼（清华大学交叉信息研究院助理教授，前OpenAI研究员）",
+  "date": "2025-01-24",
+  "category": "AI 前沿",
+  "sourceLang": "zh",
+  "summary": "2025年1月24日凌晨，OpenAI发布首个智能体产品Operator，打响全球智能体竞赛第一枪。本期节目邀请前OpenAI研究员、清华交叉信息研究院助理教授吴翼，从技术视角解读这一里程碑式产品。吴翼认为Operator的发布在意料之中但又令人震撼：它能像人一样关闭弹窗广告、计算退款时会先尝试网页再改用计算器，展现出高度拟人的行为模式。\n\n从技术架构看，Operator基于CUA（Computer Using Agent）概念，本质是原生多模态基座模型（疑似GPT-4o）加上强化学习后训练的产物。与O1/O3的深度推理路线不同，Operator是在广度上拓展：思维链较短，回溯主要发生在动作层面而非思考层面。吴翼认为它更像'多模态世界里偏O1位置的模型'，还有很大提升空间。\n\n复现Operator需要三件事：优秀的原生多模态基座模型、高质量的人类演示数据（但后训练数据量不需要很大）、支持大规模交互式环境的高效强化学习训练系统。吴翼判断国内团队追赶难度远低于追赶GPT-4或Sora时代，因为路线已清晰、基建已存在，很多团队已在路上。\n\n节目还追溯了有趣的历史：OpenAI成立后第一个大项目就是2016年的WebAgent，当时只有强化学习而没有基座模型，用大LSTM去点网页最终失败并裁掉二三十人。十年后靠'好基座模型+强化学习'两块拼图终于做成，验证了基座模型质量的决定性作用。\n\n关于未来，吴翼认为2025年是Agent之年但商业化变革尚需时间；短期内不会出现多Agent交互，GUI Agent是为人设计世界中最通用的过渡形态；Operator是从抽象逻辑推理伸向物理（视觉）世界的信号但尚未真正抵达。对学术界，他建议避开OpenAI推土机必经之路，去做非共识、开放性的前沿问题。",
+  "sourceUrl": "",
+  "sourceLabel": "",
+  "youtubeUrl": "",
+  "sections": [
+    {
+      "id": "summary",
+      "kind": "summary",
+      "paragraphs": [
+        "2025年1月24日凌晨，OpenAI发布首个智能体产品Operator，打响全球智能体竞赛第一枪。本期节目邀请前OpenAI研究员、清华交叉信息研究院助理教授吴翼，从技术视角解读这一里程碑式产品。吴翼认为Operator的发布在意料之中但又令人震撼：它能像人一样关闭弹窗广告、计算退款时会先尝试网页再改用计算器，展现出高度拟人的行为模式。",
+        "从技术架构看，Operator基于CUA（Computer Using Agent）概念，本质是原生多模态基座模型（疑似GPT-4o）加上强化学习后训练的产物。与O1/O3的深度推理路线不同，Operator是在广度上拓展：思维链较短，回溯主要发生在动作层面而非思考层面。吴翼认为它更像'多模态世界里偏O1位置的模型'，还有很大提升空间。",
+        "复现Operator需要三件事：优秀的原生多模态基座模型、高质量的人类演示数据（但后训练数据量不需要很大）、支持大规模交互式环境的高效强化学习训练系统。吴翼判断国内团队追赶难度远低于追赶GPT-4或Sora时代，因为路线已清晰、基建已存在，很多团队已在路上。",
+        "节目还追溯了有趣的历史：OpenAI成立后第一个大项目就是2016年的WebAgent，当时只有强化学习而没有基座模型，用大LSTM去点网页最终失败并裁掉二三十人。十年后靠'好基座模型+强化学习'两块拼图终于做成，验证了基座模型质量的决定性作用。",
+        "关于未来，吴翼认为2025年是Agent之年但商业化变革尚需时间；短期内不会出现多Agent交互，GUI Agent是为人设计世界中最通用的过渡形态；Operator是从抽象逻辑推理伸向物理（视觉）世界的信号但尚未真正抵达。对学术界，他建议避开OpenAI推土机必经之路，去做非共识、开放性的前沿问题。"
+      ],
+      "title": "核心摘要"
+    },
+    {
+      "id": "quotes",
+      "kind": "quotes",
+      "items": [
+        {
+          "text": "光靠强化学习不行，光靠好的基座模型也不行，两块加起来才做成了。",
+          "detail": "回顾OpenAI 2016年WebAgent失败到2025年Operator成功的十年历程，点明基座模型与强化学习缺一不可的技术结论。",
+          "timestamp": 1358
+        },
+        {
+          "text": "你得先有好的智能，然后会带动产品；希望通过产品来提升智能，我觉得是不对的。",
+          "detail": "吴翼对'产品数据能否提升智能'之争的明确表态，OpenAI做智能提升训练甚至不用用户数据。",
+          "timestamp": 2521
+        },
+        {
+          "text": "好的事情是技术接近拐点，坏的事情是这些拐点太共识了。",
+          "detail": "对2025年行业格局的判断：共识之下是大巨头开坦克的主战场，出其不意的突破反而难出现。",
+          "timestamp": 4013
+        },
+        {
+          "text": "如果OpenAI一定要做的事，学术界最好选择不去做。",
+          "detail": "对学术界的定位建议：应探索没谱的开放问题，说不定两三年后就变得很重要。",
+          "timestamp": 4163
+        },
+        {
+          "text": "Operator是手刚想伸向物理世界，但还没伸到。",
+          "detail": "Operator仍停留在网页这个'文本图像化'的层面，是智能从抽象逻辑世界走向物理世界的开端信号。",
+          "timestamp": 3607
+        }
+      ],
+      "title": "金句"
+    },
+    {
+      "id": "contrarian",
+      "kind": "contrarian",
+      "items": [
+        {
+          "text": "AI产品的用户数据不能自动带来智能提升，'数据飞轮'在AI时代不成立。",
+          "detail": "常见看法：用户越多数据越多，模型会自动越用越好（如推荐系统）。吴翼认为AI数据大部分是噪音，需要研究员主动清洗挖掘，是'半自动闭环'而非自动飞轮。",
+          "timestamp": 2822
+        },
+        {
+          "text": "短期（一两年内）不会出现多Agent协作生态。",
+          "detail": "常见看法：Agent生态会迅速形成。吴翼认为单个足够强的多模态长上下文模型就能独立完成任务，多Agent交互只在网站被动以Agent形式应答时才会出现。",
+          "timestamp": 2064
+        },
+        {
+          "text": "Operator不是O3的延续产品，而是另一个不同性质的基座模型。",
+          "detail": "常见看法：Operator是O系列推理能力的延伸。吴翼从思维链长短分析：Operator思维链短、回溯在动作上，更像多模态版O1，走的是广度而非深度路线。",
+          "timestamp": 455
+        },
+        {
+          "text": "OpenAI的AI安全等级L4（创新者）和L5（组织）哪个先来不一定。",
+          "detail": "常见看法：必须先有创新才有智能体组织。吴翼指出当每人有几个Agent干活时，被动形成的低级组织可能先出现。",
+          "timestamp": 1605
+        }
+      ],
+      "title": "非共识"
+    },
+    {
+      "id": "hotTakes",
+      "kind": "hotTakes",
+      "items": [
+        {
+          "text": "OpenAI内部一定还有更好的模型没放出来。",
+          "detail": "吴翼从朋友渠道判断：O3之后智力还会被刷得很高，Operator的OSWorld榜单才30多分不符合OpenAI风格，年底应该会干到七八十。",
+          "timestamp": 381
+        },
+        {
+          "text": "OpenAI发布产品本质是秀肌肉加收钱，用户提供的是钱而非数据。",
+          "detail": "OpenAI是极致竞争中的赚钱公司，产品收入是杠杆用来拿更多融资；智能提升由少数研究团队负责，与产品团队高度割裂。",
+          "timestamp": 2692
+        },
+        {
+          "text": "未来常用网站会为Agent付费开门：花10块钱买一个Agent专用入口。",
+          "detail": "当80%的query由Agent发出时，图形界面相对低效，网站会留两扇门——一扇给人、一扇给Agent。",
+          "timestamp": 2196
+        },
+        {
+          "text": "DeepSeek和Operator发布后，我们决定不投ICML论文了。",
+          "detail": "结论都被人说了，一线研究者被大厂节奏裹挟的真实心态：学术界被迫思考'别做OpenAI推土机会做的事'。",
+          "timestamp": 4114
+        }
+      ],
+      "title": "暴论"
+    },
+    {
+      "id": "stories",
+      "kind": "stories",
+      "items": [
+        {
+          "text": "OpenAI 2016年的WebAgent惨败与裁员",
+          "detail": "OpenAI成立后第一个大项目就是通用视觉智能体点网页。当时只有强化学习，没有Transformer、没有基座模型，用大LSTM（COBNET）去点网页，最终失败，团队二三十人被裁，网上还有人讨伐。十年后靠基座模型+强化学习终于做成。\n启示：技术路线的时机取决于基建成熟度，光有算法雄心没有基座模型是走不通的；同样一件事换个时代就能成。",
+          "timestamp": 1264
+        },
+        {
+          "text": "Operator Demo中拟人化的细节行为",
+          "detail": "Operator会主动关掉弹出的广告；算退款时先在网页上尝试，失败几次后转而打开计算器按键计算，和人的操作方式一模一样。这些行为是通过人类演示数据引导再由强化学习规模化涌现出来的。\n启示：拟人行为模式可通过少量高质量数据指引+强化学习激发，模型会自然涌现自我探索和自我修正能力。",
+          "timestamp": 232
+        },
+        {
+          "text": "吴翼师从Stuart Russell谈AI安全",
+          "detail": "吴翼的导师Stuart Russell一直从事AI安全工作，曾到联合国呼吁人工智能安全性。吴翼开玩笑说：如果导师一直健在，说明他成功了——没有邪恶AI穿越回来杀他。\n启示：只要训练方式正确、安全保证到位，目前的AI训练尚未超出完全不可控的状态。",
+          "timestamp": 1829
+        }
+      ],
+      "title": "实战故事"
+    },
+    {
+      "id": "heuristics",
+      "kind": "heuristics",
+      "items": [
+        {
+          "text": "复现Agent模型的三要素公式",
+          "detail": "好的原生多模态基座模型 + 高质量人类演示数据（量不用大） + 支持大规模交互环境的高效强化学习训练系统，三者齐备才能得到Operator级别的模型。",
+          "timestamp": 682
+        },
+        {
+          "text": "后训练强化学习需要的数据量很少",
+          "detail": "强化学习后训练不同于预训练，不需要海量数据，找到难题、选对数据，很快就能带来智能提升。",
+          "timestamp": 2470
+        },
+        {
+          "text": "判断模型版本的思维链分析法",
+          "detail": "看思维链长度和回溯位置：O3思维链很长有大量回溯在思考上；Operator思维链短、回溯在动作上（点不开就后退），据此可推断其基座模型性质与定位。",
+          "timestamp": 480
+        },
+        {
+          "text": "大厂坦克时代创业要走乡间小道",
+          "detail": "共识赛道是大公司开坦克的主战场，创业公司别上高架，应在垂类上做更好的数据累积，趁OpenAI大规模强化学习没碾到该领域前抢占机会。",
+          "timestamp": 4089
+        },
+        {
+          "text": "AI商业价值=扩展人的时间",
+          "detail": "Agent人参与少意味着人的时间被复制：如果有三个可靠的AI，人可从单进程变多进程，时间乘以二至三，这是'花钱买时间'雇AI员工清晰的商业模式。",
+          "timestamp": 1696
+        }
+      ],
+      "title": "经验法则"
+    },
+    {
+      "id": "chapters",
+      "kind": "chapters",
+      "items": [
+        {
+          "text": "Operator发布与第一印象",
+          "detail": "2025年被定义为智能体元年，OpenAI抢发Operator打响第一枪；吴翼评价：意料之中但看到Demo细节仍震撼，AI行为真的很像人。",
+          "timestamp": 88
+        },
+        {
+          "text": "Operator在AGI路线图上的位置",
+          "detail": "与O1/O3深度推理不同，Operator补上了多模态与环境交互的闭环控制；scaling law符合预期，泛化性是水下功夫。",
+          "timestamp": 265
+        },
+        {
+          "text": "CUA概念与技术要点拆解",
+          "detail": "CUA=基座模型从开环变闭环；复现三要素：好基座模型、高质量数据、支持交互环境的大规模强化学习系统。",
+          "timestamp": 541
+        },
+        {
+          "text": "从L1到L5分级与Agent的商业价值",
+          "detail": "聊天→推理→Agent→创新→组织的五级阶梯；L3到L4是巨大鸿沟；Agent的价值在于少人参与、扩展人的时间。",
+          "timestamp": 1380
+        },
+        {
+          "text": "2016年WebAgent失败史与Agent词源",
+          "detail": "OpenAI的第一个项目就是点网页的Agent，因无基座模型失败裁人；Agent概念从博弈论到强化学习再到大模型调外部世界的演变。",
+          "timestamp": 1264
+        },
+        {
+          "text": "智能与产品的关系、数据飞轮之辩",
+          "detail": "OpenAI研究/后训练/产品三团队割裂架构；智能应先于产品，AI时代数据是护城河但不是自动飞轮。",
+          "timestamp": 2521
+        },
+        {
+          "text": "多Agent协作、交互模式与物理世界的畅想",
+          "detail": "短期不会有多Agent交互；GUI Agent是过渡形态；未来网站可能为Agent开专用入口；Operator是从抽象推理伸向物理世界的信号但未抵达。",
+          "timestamp": 2064
+        },
+        {
+          "text": "2025展望与学术界的自我定位",
+          "detail": "共识拐点下是大厂主战场，建议提前布局2026；学术界应避开OpenAI必经之路，去做开放的、没谱的前沿问题。",
+          "timestamp": 3984
+        }
+      ],
+      "title": "章节脉络"
+    }
+  ],
+  "transcript": [
+    {
+      "timestamp": 0,
+      "text": "you",
+      "original": "you"
+    },
+    {
+      "timestamp": 6,
+      "text": "如果你很有意思的 ，你去看 OvenAI的历史 ，你会发现 O根AI成立之后干的第一个。项目就是这件事情就是 webag的就是有一个通用的视觉智能机的网页上点了啊如果你 traspect to就是回溯到 2016年的时候当时欧p亚开的第第一个大的项目就是这玩意儿。",
+      "original": "If you find this interesting, go look at OpenAI's history—you'll discover that the very first project OpenAI took on after its founding was exactly this: WebGPT, a general-purpose visual agent that operates web pages by clicking. If you trace back to 2016, this was the first big project OpenAI launched."
+    },
+    {
+      "timestamp": 29,
+      "text": "当然他们的做法失败了结果很多时候我会在我我我的深度学习课程也会跟同学讲这个故事啊就是为什么失败了当然他们只有强化学习 ，他们没有记作模型 ，他们甚至没有人找人去标准去。",
+      "original": "Of course, their approach failed. I often tell this story to students in my deep learning courses—why did it fail? They only had reinforcement learning, no transformer models, and they didn't even have anyone doing annotation or labeling."
+    },
+    {
+      "timestamp": 44,
+      "text": "甚至当时连传 sm都没有他们用一个大的 LSTM叫 comnet，然后去点点点网页用强化去点 ，然后失败了还把好多人给裁了。",
+      "original": "At the time, they didn't even have transformers—they used a big LSTM called CoRL... actually ComNet, to click around web pages with RL, and it failed. They even laid off a lot of people over it."
+    },
+    {
+      "timestamp": 60,
+      "text": "Hello大家好欢迎收听张小俊商业访谈录我是小俊这是一档提供一手高密度信息的商业访谈节目。",
+      "original": "Hello everyone, welcome to Zhang Xiaojun's Business Interviews. I'm Xiaojun. This is a business interview show delivering first-hand, high-density information."
+    },
+    {
+      "timestamp": 70,
+      "text": "2025刚开年全球 AI界就已经高度的共识将 25年定义为智能体元年。北京时间 1月 24日凌晨OpenI率先抢讨发布了首个智能体产品 operaty打响了全球智能体竞赛的第一枪",
+      "original": "Just as 2025 began, the global AI community reached a strong consensus to define 2025 as the Year of the Agent. In the early hours of January 24, Beijing time, OpenAI was the first to strike, launching its first agent product, Operator, firing the opening shot in the global agent race."
+    },
+    {
+      "timestamp": 88,
+      "text": "在 Operate发布前广密在我们的节目中预言 25年的核心关键词就是 agent agent agent而这些 AI产品最终会演变成为一个任务容器朝着下一个 Google的方向进发。那在本集节目呢在 Operato发布之后我邀请了前 OpenI研究员清华插院信息研究院助理教授吴毅从技术视角来给我们解读一一下 opperaty和智能体产品。",
+      "original": "Before Operator launched, Guangmi predicted on our show that the core keyword of 2025 would be \"agent, agent, agent,\" and that these AI products would ultimately evolve into task containers, heading toward becoming the next Google. For this episode, after Operator's release, I invited former OpenAI researcher and assistant professor at Tsinghua's Institute for Interdisciplinary Information Sciences (IIIS), Wu Yi, to interpret Operator and agent products from a technical perspective."
+    },
+    {
+      "timestamp": 122,
+      "text": "Hellowill还是先给听众朋友们打个招呼大家好 ，我叫吴毅 ，我是清华大学交叉近期研究院的助理教授 ，我一直在研究方向都是强化学习 ，然后我在",
+      "original": "Hello, Will—please say hi to our listeners first. Hi everyone, I'm Wu Yi, an assistant professor at Tsinghua University's Institute for Interdisciplinary Information Sciences. My research has always focused on reinforcement learning, and I—"
+    },
+    {
+      "timestamp": 134,
+      "text": "我在 20年回到清华任教在这之前我从加拿大学博克利分校获得了博士学位 ，然后在 2019年到 2020年之间在欧冠 AI工作。如果大家还记得无意在少年访谈录的第 75集曾经为大家从技术的视角解读过 O1。如果大家对他在 OpenI的亲身经历感兴趣或者是对于他关于 O1的看法感兴趣都欢迎前往我们的 75集收听",
+      "original": "I returned to Tsinghua to teach in 2020. Before that, I earned my PhD from UC Berkeley, and I worked at OpenAI from 2019 to 2020. If you remember, Wu Yi previously gave a technical breakdown of O1 in Episode 75 of this interview series. If you're interested in his first-hand experience at OpenAI or his views on O1, feel free to go back and listen to Episode 75."
+    },
+    {
+      "timestamp": 160,
+      "text": "那今天时间距离上一季节目过去了四个月在 2025年的 1月 24日的凌晨 Openi突然发布了另一个重磅项目一个叫 Operate的 Agent项目。那我们再一次邀请吴一来给我们做一个技术上的解读 Will对于 operate你的整体感受怎么样啊 ？",
+      "original": "So today, four months after that last episode—on the early morning of January 24, 2025—OpenAI suddenly released another major project: an agent called Operator. We've invited Wu Yi back for another technical breakdown. Will, what's your overall impression of Operator?"
+    },
+    {
+      "timestamp": 177,
+      "text": "呃 ，首先是意料之中第二件事情也是确实挺真正看到的时候还是挺震撼的。有哪些是预期之内哪些是预料之外啊就是你知道欧冠A今年一定会去做多么泰的智能贴一定会去做这种我们叫 GUIAgent或者图形界面的智能体然后",
+      "original": "First, it was expected—and second, actually seeing it was still pretty stunning. What was within expectations, and what was beyond? You knew OpenAI would definitely work on multi-modal agents this year—they'd definitely build what we call GUI agents, or graphical-interface agents. And—"
+    },
+    {
+      "timestamp": 198,
+      "text": "你知道他今年一定会放出来 ，他今年一定会把这个事情卷到卷到天上。但他真的放出来的时候 ，你去仔细看他的这些行为其实还是觉得真的很厉害。震撼你的点是什么他有意思有意思就是你去看他放出来一些 Demo有一些特别细节的点",
+      "original": "you knew they'd release it this year, and they'd push this space into hyper-competition. But when it actually came out, when you look closely at its behaviors, it's genuinely impressive. What struck you? What's interesting is—look at some of the demos they released. There are some really fine-grained details—"
+    },
+    {
+      "timestamp": 216,
+      "text": "比如说嗯他他自己放出来的些 demo有一些有一个 demo是说那个 AI会去把弹出的广告给关掉。然后还有一个例子是这个有个 AI他要去算一下退钱嘛 ，然后他会去",
+      "original": "for example, in one of their own demos, the AI closes a pop-up ad. And in another example, an AI needs to calculate a refund—it has to—"
+    },
+    {
+      "timestamp": 232,
+      "text": "给你想算一下多少钱多少钱 ，最后我应该退多少钱 ，他会在浏览器上尝试去尝试 ，然后尝试几次失败了之后他再去计算器里摁一下就就很有意思就是发现他真的会用一种呃好像人也会这么去做的一种方式 ，然后真的可以把这种方式把它",
+      "original": "figure out the amounts, how much should be refunded in the end. It tries in the browser, and after failing a few times, it goes and presses the buttons on a calculator instead. It's fascinating—you see it really using an approach a human might take, and then actually—"
+    },
+    {
+      "timestamp": 252,
+      "text": "通过强化学习吧 ，把它规模化变成通融化。然后这个 AR看起来很多新闻真的很像人。 Operate的发布在通往 Age路线图上标志着什么 ？我觉得它是一种像通用型的",
+      "original": "scaling it up and generalizing it through reinforcement learning. This AI looks remarkably human-like in many ways. What does Operator's release mark on the roadmap toward agents? I think it represents a kind of—"
+    },
+    {
+      "timestamp": 265,
+      "text": "变化就是我觉得像 O1O3它像是一种就是在呃在一种聚焦的问题上可以思考的更深。但是它其实中间是没有环境交互的 ，就是第一条他没有环境交互 ，第二点是它没有多么态",
+      "original": "general-purpose shift. Models like O1 and O3 can think more deeply on focused problems, but they lack environment interaction: first, no environment interaction; second, no multimodality—"
+    },
+    {
+      "timestamp": 281,
+      "text": "而你知道如果需要一个通用的大脑的话 ，它除了要想的很深 ，它还需要有多么态 ，还需要那个环境交互之后形成一个闭环的控制系统。什么叫闭环呢 ？比如像 OR你给他了一个指令之后 ，它中间是没有任何外界的交互的 ，他最后想想了 20秒钟",
+      "original": "and you know that a general-purpose brain needs more than deep thinking—it needs multimodality, and it needs environment interaction to form a closed-loop control system. What's a closed loop? Take o1: you give it an instruction, and in between there's zero interaction with the outside world—it thinks for 20 seconds—"
+    },
+    {
+      "timestamp": 300,
+      "text": "给你一个指令到答案中间是没有任何的反馈控制的。但是传统世界是不一样对吧你你比如说我要去做一个软件的操作或者像这种 agentoperate这样的操作。它是需要我想一会儿 ，然后我去点一下看看外面的反馈",
+      "original": "and goes straight from instruction to answer with no feedback control in between. But the real world is different, right? Say you need to operate software, or do something like this agent Operator does: you need to think for a moment, then click and check the external feedback."
+    },
+    {
+      "timestamp": 317,
+      "text": "之前所有的这样的比如说 4O也好 ，它的所有图片的理解也好 ，语言的指令理解都是单步的。或者说他的动作都是一步的很少出现这种我有一个模型真的可以我看到一个观测我去做一步动动作 ，然后我看到新的观测再做下一步动作 ，它是连续做很多轮交互这样的能力之前是没有的当然你知道这件事情一定会发生。因为",
+      "original": "All previous models—like 4o, whether image understanding or language instruction comprehension—were single-step. Their actions were one-shot. It was rare for a model to truly see an observation, take an action, see the new observation, and take the next action—to sustain many rounds of continuous interaction. That capability didn't exist before. Of course, you knew this was bound to happen, because—"
+    },
+    {
+      "timestamp": 343,
+      "text": "这个是你到一个通用的智能机一定会要有的这种横轴的能力纵轴是思考深度嘛横轴是你的广度你的通用能力一定要有这样的能力 ，然后欧本要终于把这个东西拿出来。我们上次聊 OR啊，你当时说 O1标志着 printraining欲训练能化的情况越来越少 ，以强化学习为基础的 postraning后训练是一大金矿",
+      "original": "this is essential for any general intelligence: the horizontal axis is thinking depth; the horizontal axis is breadth—general capability. You must have this ability, and OpenAI has finally delivered it. Last time we talked about o1, you said o1 marked that pretraining is becoming less important, while RL-based post-training is a gold mine—"
+    },
+    {
+      "timestamp": 364,
+      "text": "史脉像 AG的梯子多了几节那现在过去四个月我们现在倒回去说说欧万它的后续练进展符合你的预期嘛比如说他验证了 scilinglowe以及它的放化性如何首先 scalinglow这件事情 ，我觉得它是符合我的预期预期的",
+      "original": "adding more rungs to the ladder toward AGI. Now, four months later, looking back: has OpenAI's subsequent progress met your expectations? For instance, has it validated the scaling law, and how's its generalization? On the scaling law front, I'd say it has met my expectations—"
+    },
+    {
+      "timestamp": 381,
+      "text": "。甚至我会觉得嗯 ，因为各种原因欧冠还没有把它最好的东西拿出来 ，所以我也不知道他们内部现在做到怎么样了 ，其实更一些朋友聊。应该比较肯定的是欧本n内部还有更好的模型。所以嗯在智力水平上看就是 O1O3",
+      "original": "in fact, for various reasons, I think OpenAI hasn't shown its best stuff yet, so I don't know how far they've gotten internally—from chatting with friends, it seems pretty certain OpenAI has better models internally. So in terms of intelligence—from o1, o3—"
+    },
+    {
+      "timestamp": 400,
+      "text": "，然后可能后面还有 O四可能很快会把智力刷得很高。所以智力上这个 scetingal我倒是还是挺有信心的才能变得更聪明。范话呢呃 ，其实我觉得这个 opperate是一个",
+      "original": "and maybe an o4 coming soon, they can keep pushing intelligence very high. So on the intelligence side, I'm quite confident in the scaling. As for generalization—well, Operator is—"
+    },
+    {
+      "timestamp": 415,
+      "text": "比较明显的例子 ，它是带有犯化性的 ，比如说我能做各种各样的网页 ，我能做图形的这种番画。然后欧旺其实欧pen的范画没有做的特别好。但其实我会觉得这应该是他们水下的东西。因为我还是知道有些团队其实在内部的时候 ，他们已经把饭画放在日程上 ，并且其实看到一些效果了 ，所以我对这个事情",
+      "original": "a pretty clear example of generalization: it can handle all kinds of web pages, all kinds of graphical interfaces. But OpenAI's generalization isn't actually that great. Still, I believe this is their underwater work in progress—because I do know some teams internally have already put generalization on the roadmap and have seen some results. So I'm—"
+    },
+    {
+      "timestamp": 436,
+      "text": "我倒不担心 ，我觉得可能呃我们可能今年拭目以待吧 ，我觉得。所以 opperate其实是延续着 O1 of three的一个产品。其实不完全是其实不完全是我觉得更像是说它是符合 postraining强化学习这个路径",
+      "original": "I'm not too worried—I think we'll just have to wait and see this year. So, is Operator really a continuation of the O1/o3 line of products? Not exactly—not entirely. I'd say it's more that it follows the post-training reinforcement learning path."
+    },
+    {
+      "timestamp": 455,
+      "text": "。但是它没有像欧旺欧三走的这么极致。它其实是在广度上往旁往往宽里走了。因为它特别简单 ，如果你去观察欧这个 operate它的这个思维链它的思维链相对来说是短的。美如欧旺欧三你去看它的这个它放出来的思维链的思维链是很长很长很长 ，它会有很多的回溯。但是你去看 Opperate的话 ，它的思维链",
+      "original": "But it doesn't go to the extreme that o1 and o3 do. Instead, it extends sideways, in breadth. The reason is pretty simple: if you look at Operator's chain of thought, it's relatively short. Whereas with o1 and o3, if you look at the chain of thought they release, it's very, very long, with lots of backtracking. But with Operator, its chain of thought"
+    },
+    {
+      "timestamp": 480,
+      "text": "相对来说是短的 ，它的回溯主要出现在动作上 ，比如说你会看到一个智能 ，你的点了一个网页之后发现哎点开点了半天没点开对吧他会减后退他的回速发生在动作上 ，但不是他的思维链",
+      "original": "is relatively short—its backtracking mainly happens in actions. For example, you'll see the agent click on a webpage and find, hey, it's been clicking for a while and nothing opened, right? So it clicks the back button. Its backtracking happens in actions, not in its chain of thought."
+    },
+    {
+      "timestamp": 495,
+      "text": "。所以我倾向于认为嗯它应该不是 O三那么极致的一个模型 ，但是它可能是类似于欧R。但是是一个一个多模态闭环的 O望一个 Agent欧望的这样的版本。这是我我我的理解 ，所以我会觉得它其实还有空间",
+      "original": "So I'm inclined to think it's not as extreme a model as o3, but more like something similar to o1—an agentic version of o1 with a multimodal closed loop. That's my understanding, which is why I think there's still room for improvement."
+    },
+    {
+      "timestamp": 512,
+      "text": "就是这个模型肯定呃它比如说它如果有更好的思维链会怎么样如果他有呃更好的这个多模态的呃这个",
+      "original": "For instance, what if this model had a better chain of thought, or better multimodal"
+    },
+    {
+      "timestamp": 525,
+      "text": "呃理解的模型 ，如果他有更好的泛化能力 ，他会怎么样我觉得他是有空间 ，他比较像是多模泰世界里的欧望或者可能 treowan一点的这么一个位置。嗯 ，为什么 Opperater这次是一个单独的入口呈现 ？我理解这件事情应该是不同的机座模型",
+      "original": "understanding, or better generalization? I think there's room. It's more like the o1—or maybe even o1-preview—of the multimodal world. So why was Operator released as a standalone entry point? My understanding is that it's a different base model."
+    },
+    {
+      "timestamp": 541,
+      "text": "所以我我会觉得他把它做成单独我我更觉得这件事情两方面吧一方面是他应该明显是一个和欧三不一样的机座模型。 ，这是第一件事情因为它本身是一个然后多么他用不一样的这个数据去激发了他的这个 agent的潜力之后再去做强化学习的所以他的模型性质肯定是欧三不一样了或者欧旺欧三",
+      "original": "So I'd say there are two aspects to making it standalone. First, it's clearly a base model different from o3. That's the first thing, because it uses different data to unlock the potential of the agent before doing reinforcement learning—so its model characteristics are definitely different from o3, or from o1 and o3."
+    },
+    {
+      "timestamp": 564,
+      "text": "是相对来说不太一样的 ，然后从产品上这是第一条就是模型是不太一样的 ，所以它后色两个模型。第二件事情也是产品上。就是当你有两个很强的模型之后能不能把它融合起来我其实觉得是可以的 ，它肯定是可以的。所以某种程度上也是欧冠I刻意从从产品角度上他把这一个单独的更像是一个中间太过度的这么一个模型放在那个单独产品上 ，我觉得也是有一",
+      "original": "They're relatively quite different. So that's the first point: the model is different, and hence the two separate models. The second point is about product. Once you have two strong models, can you merge them? I actually think you can—it definitely can be done. So in some sense, OpenAI deliberately, from a product perspective, placed what is more like an intermediate, transitional model in a standalone product. I think there's"
+    },
+    {
+      "timestamp": 590,
+      "text": "也是 makesense比如说因为大家其实习惯了劝着 GPT的使用方式 ，然后给他一个这么完全不一样的用法可能确实更适合作为一个单独的产产品放出来。你刚才提到 opperate它更好的解决了放华性的问题 ，这一点是怎么做到的",
+      "original": "some sense to that—because people are used to the typical GPT way of interacting, and giving them something with a completely different usage might indeed work better as a separate product. You mentioned that Operator better solves the generalization problem—how is that achieved?"
+    },
+    {
+      "timestamp": 606,
+      "text": "嗯 ，我觉得几件事情就是首先欧旺他欧旺欧三他是做深度推理嘛所以你看他解决的任务是比较相对来说就是科学计算科学理解的任务嘛比较集中",
+      "original": "Well, I think a few things. First, o1 and o3 are built for deep reasoning, so the tasks they solve are relatively focused—scientific computing and scientific understanding."
+    },
+    {
+      "timestamp": 622,
+      "text": "。至少那对于这个 opperate来说 ，至少它是有多么太输入的这一点上就天然的会带来更好的繁化性 ，比如它可以看网页对吧。就他有了三对他有眼睛对他的自然会有一些更好的散化能力 ，而且看从任务上看",
+      "original": "Operator, at the very least, has multimodal input, which naturally brings better generalization—for example, it can look at web pages. Once it has eyes, it naturally gains some better generalization ability. And looking at it from the task perspective:"
+    },
+    {
+      "timestamp": 638,
+      "text": "你想欧三欧旺欧三基本上还是做 coding还是去做这种呃纯文字的推理任务嘛那么这个 operatae因为他需要去点网他自然需要去完成各种各样的任务 ，他确实需要一个更复杂的",
+      "original": "o3/o1 basically still does coding and pure text reasoning tasks, whereas Operator needs to click on web pages, so it naturally needs to complete all kinds of tasks—it really needs a more complex"
+    },
+    {
+      "timestamp": 654,
+      "text": "reward model了。所以呃这件事情会让他自然的会从第一天开始他就一定要有一些范化能力不然你没法去点网页去点操作系统了。对吧欧旺和欧三来说它可以一开始先做的窄一点 ，然后慢慢去解决这个范化的问题。对于 openoperator，你觉得我们应该有哪些核心的技术要点需要关注能不能帮听众朋友们画一个重点还是三件事情 ，我觉得跟偶尔是一样的就是",
+      "original": "reward model. That naturally forces it to have some generalization ability from day one, otherwise it couldn't click web pages or operate an OS, right? Whereas o1 and o3 could start narrow and gradually work on generalization. For OpenAI's Operator, what core technical points do you think we should focus on? Could you highlight the key takeaways for listeners? Three things—same as with o1:"
+    },
+    {
+      "timestamp": 682,
+      "text": "首先你要一个很好的机做模型 ，你需要一个特别好的原生的多模态的机作模型。所这件事情也是很重要的其实在很多的我们自己的训练经历里面也好 ，还是说那个 deepek之间放的 report也好 ，还是 openAI自己放的很多模型也好 ，它的基做模型是非常非常重要的所以你首先",
+      "original": "First, you need a great base model—you need a really good natively multimodal base model. This really matters. Whether it's from our own training experience, DeepSeek's published reports, or the many models OpenAI itself has released, the base model is extremely important. So first,"
+    },
+    {
+      "timestamp": 704,
+      "text": "这个多模碳的机座模型一定要好 ，这是第一件事情。第二件事情特别明显 ，就是你需要一些高质量的数据和任务这个数据集特别简单 ，我们还是回到这个这个 oppert自己放出来的一些这样的例子对吧他你看到有一些这个智能体他真的会去把",
+      "original": "the multimodal base model has to be good—that's point one. Point two is very obvious: you need high-quality data and tasks. This dataset point is simple—just go back to the examples Operator itself has released, right? You see agents that will actually"
+    },
+    {
+      "timestamp": 722,
+      "text": "广告关掉。他真的会说我去输入一个网页之后没点成功 ，我还后退。这是非常拟人的一些动作。这些动作我相信我本来肯定是有相当一部分的这样的数据存在的。因为你还是需要因为它的这种行为的模式和你的机做模型还是很不一样的。",
+      "original": "close ads. They'll actually say, \"I typed in a webpage, the click didn't work, so I went back.\" These are very human-like behaviors. I believe a significant portion of such data must already exist. Because you still need it—these behavior patterns are quite different from what your base model does."
+    },
+    {
+      "timestamp": 743,
+      "text": "所以他一定是为了这件事情要准备一些数据但是这个数据我的感觉是不会需要那么大的量这些英训量还是一样的后续间的数据是不需要那么多的量的。所以但是它依然这件事情的数据本身以及任务本身。是需要做好准备 ，这是第二点这是数据的事情",
+      "original": "So data definitely has to be prepared for this. But my sense is it doesn't need to be that large—the fine-tuning volume is the same; post-training data doesn't need to be huge. Still, the data itself and the tasks themselves need to be properly prepared. That's point two—the data."
+    },
+    {
+      "timestamp": 762,
+      "text": "第三件事情就是强化学习那么强化学习除了需要一个很好很好的训练系统 ，你需要把它 scile up，那么其实在 Achent这个环境里面其实还挺麻烦的地方是在于你后面还需要个交互的环境。而这个环境比如说它是一个网页也好 ，还是一个操作系统也好",
+      "original": "Point three is reinforcement learning. Beyond needing a very, very good training system that you can scale up, the tricky part in the agent setting is that you also need an interactive environment behind it. And that environment—whether it's a webpage or an operating system—"
+    },
+    {
+      "timestamp": 782,
+      "text": "那你是需要对这个事情做很多的工程优化的所以这里面也是需要啊挺多的努力 ，然后尤其在一个你可能需要几千卡或者 10万卡的这样大规模训练的时候。你怎么能高效率的去做这样的交互",
+      "original": "requires a lot of engineering optimization, which takes considerable effort. Especially when you're doing large-scale training requiring thousands or even a hundred thousand GPUs, how do you carry out these interactions efficiently?"
+    },
+    {
+      "timestamp": 798,
+      "text": "所以这也是一个比较麻烦的事情因为原来如果你是欧忘了这个 O三做数学题的话 ，中间是没有交互的 ，你自己只要是个模型往外涂 token就可以了。它是简单的。但是你想现在的话 ，它实际上涂了几百个 token之后还要去屏幕上点一下 ，那你就需要有一个电脑在那儿等着这个 AI去点",
+      "original": "That's a tricky issue, because before, if o1 or o3 was doing math problems, there was no interaction in between—the model just pours out tokens. Simple. But now, after outputting a few hundred tokens, it also has to click somewhere on the screen—so you need a computer sitting there waiting for the AI to click,"
+    },
+    {
+      "timestamp": 816,
+      "text": "，然后给他做模拟对不对做完了模拟仿证之后再让 AI图它的这个训练系统上就会更复杂。然后怎么让它做高效能支持高效的训练也是一个也是一个课题所以三件事情好的机模",
+      "original": "and then run the simulation for it, right? After the simulation, the AI outputs again—so the training system gets more complex. Making it support efficient, high-performance training is also a challenge. So, three things: a good base model,"
+    },
+    {
+      "timestamp": 830,
+      "text": "高质量的这个人类的数据和一个高效率的大规模的支持 agent的强化运系统三件事情加起来会得到一个这样的 opperate的模型。他也提到说他这次用了一个新模型叫做 computer usen agentCUA能给大家解释一下这个概念。这概念其实最早我觉得呃",
+      "original": "high-quality human data, and an efficient large-scale reinforcement learning system supporting agents. Combine those three and you get a model like Operator. He also mentioned they used a new model called the Computer-Using Agent (CUA). Can you explain that concept? I think this concept"
+    },
+    {
+      "timestamp": 851,
+      "text": "我觉得最早拿出来的其实是 clout就是 anthocicenthortice比较早的时候在它的新版模型里面其实就提出了这样的概念。其实核心也是说呃呃它的差别其实是在于交互能力就是说传统的大模型就是输出 token嘛 ，它不会真的去做交互之后",
+      "original": "was actually first introduced by Claude—Anthropic put it forward fairly early in its newer models. The core difference is really about interactive capability: traditional large models just output tokens—they don't actually interact and then"
+    },
+    {
+      "timestamp": 872,
+      "text": "拿到新的反馈再去再去输出对吧然后那么有了在这个新的概念下 ，你是希望这个模型它是一个有一个闭环控制系统。呃传统的这个大模型它其实是一个开环的系统 ，你给它的一个指令之后这个大模型直接就输出它中间不会要任何的任何人的反馈",
+      "original": "get new feedback before outputting again, right? With this new concept, you want the model to be a closed-loop control system. A traditional large model is an open-loop system: you give it an instruction, and it outputs directly, without any feedback in between."
+    },
+    {
+      "timestamp": 891,
+      "text": "但是现在这种智能体的模式它其实是一个闭环系统 ，它是一个 closeloopstr就是我有了一个指令之后我会输出一些 token，然后我再主动的去调用这时候我的模型会 expect我会有下一个反馈",
+      "original": "But the current agent paradigm is actually a closed-loop system—literally a closed loop. Once I have an instruction, I output some tokens, then I proactively make calls, and at that point my model expects the next piece of feedback."
+    },
+    {
+      "timestamp": 906,
+      "text": "然后呢 ，它这个模型会基于这两个新的反馈再做下一步的思考。所以这个模型的呃这个训练的模式或者它的 context的上它就不是一个固定的 context这个 contect就是会不断的断生变化的然后这同时这里面有多么 te所以这两件事情加起来就是这么一个新的概念。但其实这个事情的本质上",
+      "original": "Then the model, based on this new feedback, does its next round of thinking. So the model's training pattern, or its context, is no longer a fixed context—it's one that keeps regenerating and changing. Combined with all the multi-turn aspects of that, these two things together form this new concept. But fundamentally—"
+    },
+    {
+      "timestamp": 926,
+      "text": "呃这个概念并不新这个概念其实很早的时候就是在 agent的概念提出来的时候本质上就是这么一个框架。就是说在传统在这些像 cloud和 openoperate提出来之前所有的 agent是说我用一些 agent premork或者用一些 prompting一些工程的实现",
+      "original": "this concept isn't new. It actually dates back to when the agent concept was first proposed; essentially it's the same framework. That is, before things like Claude and OpenAI's Operator came along, all agents relied on agent frameworks or prompting and engineering tricks—"
+    },
+    {
+      "timestamp": 945,
+      "text": "去把一个原来开环的模型一个基座的模型不为这个任务专门训练的模型让他看起来可以做这样的任务。但是像新一代的像 Cloud之前的 sonet或者说是这个 opend operate他是专门为这个任务去做训练的。所以他就会比原来的",
+      "original": "to take an originally open-loop base model, a model not specifically trained for the task, and make it look like it could do such tasks. But new-generation models like Claude's earlier Sonnet or OpenAI's Operator were specifically trained for the task. So they perform far better than—"
+    },
+    {
+      "timestamp": 964,
+      "text": "这些传统的 workflowagent就要效果好很多 ，你会更智能。这个 CUA就是你说的那个好的机座模型吗 ？它是经过一个好的制作模型和强化学习训练之后得到的一个专门为了交互和",
+      "original": "those traditional workflow-based agents, and come across as much more intelligent. So this CUA—is that the good base model you mentioned? Yes, it's a model obtained through a good base model plus reinforcement learning, custom-trained specifically for interaction and"
+    },
+    {
+      "timestamp": 980,
+      "text": "这种 agent usage而定制化训练出来的一个模型。但如果国内的团队想要复可 opperate的话这个难吗 ？然后通过perate这次我们的反向复原哪些技术细节这件事情并没有什么有 secret并没有那个那么神秘因为其实很多人",
+      "original": "this kind of agent usage. But if teams in China want to replicate Operator, is that hard? Through Operator, how much can we reverse-engineer the technical details? Honestly, there are no secrets here, nothing that mysterious, because many people—"
+    },
+    {
+      "timestamp": 999,
+      "text": "放出来之后都是啊就是一种我知道你一定会放的终于你放出来的。哦啊对 ，所以呃只是说他做的确实很极致 ，就是他在这个模型上你知道他可能机做模型 ，然后这个收集的这种演示数据或者人类数据加上强化学习训练三件事情都做得很好",
+      "original": "once it was released—reacted like, \"I knew you'd release this eventually; you finally did.\" Right. It's just that they really executed it to the extreme: on the model side, you know, they had a good base model, the demonstration data or human data they collected, and the reinforcement learning training—all three things done really well."
+    },
+    {
+      "timestamp": 1019,
+      "text": "。因为其实国内之前也有大家很多时候用一个开源的多模胎模型 ，然后去做一些 SFT或者做一些微调或者做一些 proptin也能做出一些类似的效果 ，但是这个质量和 openAI或者像之前 Antropic发出来的模型是有比较大的差别的这就是说用一个之前我说的用一个",
+      "original": "In China, people had previously often taken an open-source multimodal model and done some SFT, fine-tuning, or prompting, and could produce somewhat similar results. But the quality was quite far from what OpenAI, or what Anthropic released earlier. This is exactly what I said before: using a—"
+    },
+    {
+      "timestamp": 1037,
+      "text": "通用的我为这件事情定制的模型去做一些简单的 promtSST和你真的把一个模型通过完整的强化学习训练把它打磨出来 ，这个差别会非常非常大。所以国内的同学要去做的话 ，首先",
+      "original": "general-purpose model for the task with simple prompting and SFT versus truly polishing a model through a complete reinforcement learning training process—the difference is enormous. So for people in China who want to do this, first of all,"
+    },
+    {
+      "timestamp": 1053,
+      "text": "我会觉得他们需要一个好的去做模型 ，然后需要一些这样的数据需要一个好的想法机训练系统。但我觉得如果只看 opperate这件事情其实我觉得国内的团队要去追赶没有那么远。其实我我理解出来很多团队应该就在路上",
+      "original": "I think they need a good base model, then the right kind of data, and a good idea plus a training system. But honestly, just looking at Operator itself, I don't think Chinese teams are that far behind. My sense is many teams are already on their way—"
+    },
+    {
+      "timestamp": 1073,
+      "text": "。他没有像我当时要追 HGPT或者 sorra时候那么难。对 ，就是至少你你的路线是清楚的 ，而且很能很能可能很多基建本身",
+      "original": "it's not as hard as when I was trying to catch up with ChatGPT or Sora. Right—at least the path is clear, and quite possibly much of the infrastructure"
+    },
+    {
+      "timestamp": 1085,
+      "text": "已经在了就是一个哈菲尔的一个状态。但问题就是说你不知道本来水下有多少东西。对就是当他发一个东西的时候说明这个东西已经打磨的不错了。我觉得这是欧本安一向的习惯嘛就他真的放出来大家用的一般是这个东西已经在他们公司",
+      "original": "already exists, so it's a \"half-finished\" state. But the problem is you don't know how much lies beneath the waterline. Right—when they release something, it means it's already well polished. That's OpenAI's usual habit: what they actually ship for people to use is something that already exists within the company,"
+    },
+    {
+      "timestamp": 1104,
+      "text": "在那儿然后打磨的很好了。就打磨的大家觉得可以给人用的一个状态对吧嗯。或者说可以出来收集一波用户反馈了。你觉得为什么这个时候 Op选择发布 operate",
+      "original": "polished to the point where people feel it's ready for users, right? Or ready to go out and collect a wave of user feedback. Why do you think OpenAI chose to release Operator at this moment?"
+    },
+    {
+      "timestamp": 1118,
+      "text": "我觉得就是开年了吧 ，发布完了再发点新东西对嗯 ，我觉得这个也是挺不好的 ，非要找中国春节之前发这个东西。不然我不过年应该等对吧就是让大家过年对对应该应该应该对吧等以后主要是欧发现中国人很多人都走了对吧或者说要是高层的中国人在那可能应该等春节之后再发。哎 ，现在很多人都说 2025年是 A症之年你对这个怎么看啊我很同意这件事情 ，我觉得原因是因为我觉得各方面的技术",
+      "original": "I think it's just the start of the year—ship something new after the holidays. Honestly, I think it's a bit inconsiderate, insisting on releasing this right before Chinese New Year. They should have waited until after the holiday, right? Let people celebrate. Exactly, they should have waited—mainly because OpenAI has lots of Chinese people, right? If they had senior Chinese staff, they probably would have waited until after Spring Festival. By the way, a lot of people are saying 2025 will be the year of agents—what do you think? I very much agree, and I think the reason is that the technology across the board has matured. Look at agents—we should look at this again: as I said before, if you want to build an agent, and you want to use reinforcement learning and good training methods to build a truly general-purpose agent,"
+    },
+    {
+      "timestamp": 1150,
+      "text": "到了比如说你看我们 agent我们还是要再看吧就是呃我之前说了就是你想做一个 agent，如果你希望这种强化学习这种好的训练模式去做一个真的通用的 agent。那你需要什么样的东西你需要真的需要一个好的这种模型",
+      "original": "what do you need? You really need a good base model."
+    },
+    {
+      "timestamp": 1166,
+      "text": "数据其实还 OK，有很多人知道数据该怎么做。所以抛开数据本身你需要一个好的机做模型 ，你需要一个好的成熟的强化学训练框架。那你即使请你看这件事情对吧到了嗯 GPT4O开始到 GPT 41，然后基本上呃大家能看到这个机作模型越来越好到一个越来越",
+      "original": "Data is actually okay—lots of people know how to do the data. So setting data aside, you need a good base model and a good, mature reinforcement learning training framework. Just look: from GPT-4o onward, through GPT-4.1, everyone can see the base models getting better and better, reaching a state where they can increasingly"
+    },
+    {
+      "timestamp": 1188,
+      "text": "能激发机作模型潜力的一个状态。然后呢 ，在 24年的时候你看到了欧Wan看到了欧三大就看到国内的团队一开始强化学习赶上来那么其实很多人都开始有强化学习的这个技术在那儿呢或者大家已经至少看到了欧王欧三我平常强化学习",
+      "original": "unlock a base model's potential. Then in 2024, you saw OpenAI's o1 and o3, and Chinese teams starting to catch up on reinforcement learning—so many people now have RL technology, or at least after seeing o1 and o3, everyone saw that reinforcement learning"
+    },
+    {
+      "timestamp": 1206,
+      "text": "加上一个好的自作模型可以激发出这么大的潜力。但这个时候他自然会想那我把一个多模态的模型加上强化学习 ，他应该会有怎么样的潜力。这是自然的对吧原来我们是纯文本的模型纯文的模型加上强化学习 ，我们看到了 O啊看到了 O三那自然往后一步就会想的是啊 ，那我多么泰的模型呢那多么泰的模型自然它最直接的用户的这个",
+      "original": "plus a good base model can unlock such enormous potential. Naturally, people then think: what if I combine a multimodal model with reinforcement learning—what potential would that unlock? It's a natural progression, right? Originally we had pure-text models; text models plus reinforcement learning gave us o1 and o3, so the natural next step is: what about multimodal models? And the most direct user-facing application of multimodal models"
+    },
+    {
+      "timestamp": 1228,
+      "text": "使用的方式就是这种 Agent或者这种通用的通行界面的 Agent。所以这件事情是一个技术也到了 ，然后对吧单模胎的有了能够摸多摸太紧。一个很自然的一个眼睛 ，然后嗯其实我也多说两句啊 ，就是",
+      "original": "is exactly this kind of agent, or a general-purpose agent with a universal interface. So the technology arrived, and—right—having done unimodal, extending to multimodal is a natural evolution. And actually, let me say a bit more:"
+    },
+    {
+      "timestamp": 1244,
+      "text": "这点 webeagent这个东西其实我其实在别的地方也说过啊 ，就是如果你很有意思的你去看 OvenAI的历史。你会发现 OpenAI成立之后干的第一个项目就是这件事情。就是 agent但是如果你就是就是 webagent，就是有一个通用的视觉智能机的网页上点的",
+      "original": "this web-agent thing—I've said this elsewhere—if you look interestingly at OpenAI's history, you'll find that the very first project OpenAI worked on after its founding was exactly this: agents. Specifically web agents—a general-purpose visual intelligence clicking around web pages."
+    },
+    {
+      "timestamp": 1264,
+      "text": "哦。如果你 traspect to就是回溯到 2016年的时候 ，当时 OpenI开的第第一个大的项目就是这玩意儿。当时他们呃当时他们的事但是他们的做法失败了结果很多时候我会在我我的深度学习课程会跟同学讲这个故事啊就是当时他们想他们他们失败了为什么失败了当时他们只有强化学习 ，他们没有集作模型",
+      "original": "Oh really? If you trace back to 2016, the first big project OpenAI launched was this thing. They tried it—but their approach failed. I often tell my students this story in my deep learning course: why did they fail? At the time they only had reinforcement learning, no foundation models."
+    },
+    {
+      "timestamp": 1287,
+      "text": "，他们甚至没有人找人去标数去。他们就是甚至当时连传送我都没有。他们有一个大的 LTM叫 comnet，然后去点点点网页用强化去点 ，然后失败了 ，然后还还把人还把好多人给裁了那个团队给裁",
+      "original": "They didn't even have human-labeled data. They didn't even have transfer learning then. They had a big LSTM called... (World of Bits / Universe-style setup), clicking around web pages with RL, and it failed—and they laid off many people; they cut that whole team."
+    },
+    {
+      "timestamp": 1303,
+      "text": "。了多少人呃 ，因为当时我还问过 Jon这个问题 ，然后当时应该得裁了第二三十人。因为当时当时就是你想你要搭一个训练环境然强化学习智能技能去点那你背后是互联网啊对吧你需要去做很多工程上的事情 ，让真的能这个 AI能去点",
+      "original": "How many people? Because I actually asked John about this—the team was around twenty to thirty people. Think about it: you had to build a training environment where the RL agent clicks, but underneath is the entire internet, right? You needed to do a lot of engineering to make the AI actually able to click—"
+    },
+    {
+      "timestamp": 1323,
+      "text": "对吧你要把互联网接进来 ，然后还能去做这么复杂的训练 ，所以最后有一堆很多的工程的事情 ，然后他就说把这些人怎么办那就只能裁了。嗯 ，对当时还网上还有人讨讨伐欧国人说开人",
+      "original": "hook up the internet and run such complex training on top. So there was a pile of engineering work, and in the end they had no choice but to lay those people off. And at the time people online were even criticizing OpenAI for the layoffs."
+    },
+    {
+      "timestamp": 1339,
+      "text": "但是才 10年之后他们把这事做成。从 16年到 25年对对 ，然后他们这个事儿你看当时的 missin recity就是那个机作模型。如果没有好的机座模型光靠强化式就是不行的。但是呢 ，你看光靠好的制作模型也不太行 ，对吧还得加强号鞋鞋两块加起来",
+      "original": "But just 10 years later, they pulled it off—from 2016 to 2025. And notice, back then there was no good base model. Without a strong base model, reinforcement learning alone won't cut it. But conversely, a good base model alone isn't enough either, right? You need both—reinforcement learning plus the base model."
+    },
+    {
+      "timestamp": 1358,
+      "text": "。我很好奇啊 ，因为 Open它不是发过一个五个分级嘛第一集是聊天机器人 Chadboss第二局是推理者 Reginate第三集是 Agence就是现在发布的这玩意儿然后第四集是创新者第五集是组织这个是哪一年开始有了这个分级啊听起来他 dayne的时候其实想做的就是这个 agence就是 dayne的时候想做的就是第三集。",
+      "original": "I'm curious—OpenAI published that five-level framework, right? Level one is chatbots like ChatGPT, level two is reasoners, level three is agents—which is what just launched—then level four is innovators, and level five is organizations. What year did that framework come out? It sounds like at launch, what they really wanted to build was this agent—level three."
+    },
+    {
+      "timestamp": 1380,
+      "text": "挺有意思的 ，我觉得这个分析其实是比较厚的分级的 ，应该是在应该是 postchatGPT。嗯。那个时代的分析或者应该是 2223，我不确定是什么时间 ，那肯定不是最早的时候的那个分子最早的时候没想这么清楚",
+      "original": "That's interesting. I think that framework is actually fairly sophisticated thinking, so it was probably post-ChatGPT. That era's analysis, probably 2022 or 2023—I'm not sure exactly when, but definitely not from the very beginning. Early on, the thinking wasn't that clear."
+    },
+    {
+      "timestamp": 1394,
+      "text": "再时候没有这么清楚 ，当时想的东西还比较多嗯 ，所以那个时代我觉得也挺有意思的嘛 ，就是说当时 16年是一个强化学习最最鼎盛的一个时代大家就想无非就是说我强化学习能做什么嘛 ？所以我觉得当时他们能搞一个这个事",
+      "original": "Right, back then it wasn't so clear—they had a lot of different ideas floating around. That era was interesting too. 2016 was the peak of reinforcement learning hype, so people figured, \"What can RL do?\" Which is why they attempted this project."
+    },
+    {
+      "timestamp": 1412,
+      "text": "就是操作嘛所以就可能就是理想 Ag的这个事情还是它商业价值确实是有很大的商业价值 ，这倒是我们后面可以再聊这个事。从 LE到 L5它是一个技术眼镜上的迭代吧是先有 A才能有 B吗 ？它是这样的关系嘛在技术其实是这样子的 ，我觉得是这样子的就是 thankbot，然后 thantbort其实是一个 reacting的反应嘛就是你告诉我你说一句话我说一句话",
+      "original": "It was about manipulation. So the \"ideal agent\" thing—there's real commercial value there, big value. We can come back to that later. So from L1 to L5, is it an iterative technological progression—A must exist before B? Is it that kind of relationship? Technologically, I'd say yes: first came chatbots, which are basically reactive—you say something, I respond."
+    },
+    {
+      "timestamp": 1439,
+      "text": "。然后 reaoning是说他有推理和规划的能力对吧 ，然后 agent你肯定需要推理和规划能力 ，比如说我去点一个网页对吧 ，我点错了 ，我还得返回呢 ，那他肯定是要有推理规划的但同时他又有跟现实世界交互的能力 ，因为你需要这个模型不光是看自己的输出对吧你还得看这个世界的输出 ，并且是没有人的指令的 ，你是一个指令",
+      "original": "Then reasoning means it can reason and plan, right? An agent definitely needs reasoning and planning—for example, if it clicks a webpage and clicks the wrong thing, it has to backtrack. So yes, reasoning and planning are essential. But an agent also has the ability to interact with the real world, because the model can't just watch its own output—it has to observe the world's output too. And there's no step-by-step human instruction; you give it one instruction."
+    },
+    {
+      "timestamp": 1461,
+      "text": "，然后看这个就是你有指令 ，然后你还有这个世界的变化 ，你有这个互联网的变化 ，然后它能够超脱于人的详细的指令去跟另外一个世界做交互对吧就原来你看就是我 chatblt的是个 react就是我反应很快 ，我说你说一句话我说一句话是只有人和机器的",
+      "original": "So you have your instruction, plus the changes in the world—the changes on the internet—and the model can go beyond detailed human instructions to interact with an external world. Before, with a chatbot, it was just reactive: quick back-and-forth, you say one thing, I say one thing—only human and machine."
+    },
+    {
+      "timestamp": 1481,
+      "text": "第二部分是你说一句话 ，我脑子里想了 10秒钟 ，我再说一句话也是人和机器 ，但是我想了很多步。我中间有我自己的这种呃思维过程。第三步是说我有人 ，我有机器 ，我还有一个外部的时间",
+      "original": "The second stage is you say something, I think for 10 seconds, then I respond—still human and machine, but I've gone through many steps internally, my own chain of thought. The third stage adds a human, a machine, and an external world."
+    },
+    {
+      "timestamp": 1496,
+      "text": "同时这个机器也得想对吧他的想的过程其实就是跟外部世界交互的过程当然中间还有他自己脑子里的过程对吧他有自己脑子里想的东西和外部水的过程 ，它是一个三方的过程。所以这个事情本身是把这个 AI的 schope是变大的",
+      "original": "And the machine has to think—the thinking process is really the process of interacting with the external world, alongside its own internal reasoning. It has its own thoughts plus interaction with the outside world. It's a three-party process. So this fundamentally expands AI's scope."
+    },
+    {
+      "timestamp": 1512,
+      "text": "然后这个创新创新会更难 ，我觉得这是一个特别大的 gap是在于你看 123里面他讲的所有事情都是 instructionfollowing或者 instruction execution我给你一个指令。这个指令是我告诉你去做的事情。嗯。然后你去完成",
+      "original": "And innovation is even harder. I think there's a huge gap here: everything in levels 1–3 is instruction following, or instruction execution. I give you an instruction—something I've told you to do—and you complete it."
+    },
+    {
+      "timestamp": 1530,
+      "text": "对吧所以它是一个给指令最后 AI有一个 verifir的过程叫我可以 verify它是不是正确的 ，我判断它是不是正确的。但是创新不一样 ，创新其实是",
+      "original": "Right, so it's give-an-instruction, and then AI goes through a verification process—I can verify whether it's correct, judge whether it's right. Innovation is different. Innovation is really—"
+    },
+    {
+      "timestamp": 1541,
+      "text": "你只能给出方向性的给西比如说我们知道学生嘛 ，我们知道博士生写论文 ，你其实不能说这个东西是对的还是错的因为对错没有意义了 ，因为如果要创新他肯定是对的对不对但同时他也是好的原来没见过的",
+      "original": "—you can only give directional guidance. Think of students—PhD students writing papers. You can't really say the work is right or wrong, because right vs. wrong stops being meaningful. If it's genuinely novel, it's \"correct\" by definition, right? But it also has to be good—something never seen before."
+    },
+    {
+      "timestamp": 1558,
+      "text": "。所以这件事情他就得有个好坏 ，他就不是给你一个指令 ，你是不是完成他可能还要好要要要是超越原来知识体系的好对不对所以这件事情是挺难的 ，就是你希望这个 AI能够超出人的这个",
+      "original": "So this requires a good-vs-bad judgment, not just \"did you complete the instruction.\" It has to be good—better in a way that surpasses the existing knowledge system. That's really hard: you want the AI to exceed what humans can do—"
+    },
+    {
+      "timestamp": 1574,
+      "text": "就类。嗯。这是第四集对吧这个其实其实我觉得三到四是个大特别大的改变。可能不止两三年就能做成吧。我我觉得这个三到四是一个特别大的事情 123123就是你看到有强化学习的 resopitr一可能是性内链 ，然后二3可能是有了强化学习的 reserpet之后加上育训练哎 ，好像看得到 ，但是到我觉得三到四是一个特别大的答当然四到五呢就是一个对吧 ，你有好多好多智能体对吧 ，那有好多好多智能体会有组织。即使我觉得这个五跟四",
+      "original": "—in that category. So that's level four, right? I think three to four is an enormous leap—probably more than two or three years away. One, two, three you can sort of see: one might come from RL fine-tuning, two and three from RL fine-tuning plus post-training—visible steps. But three to four is a huge gap. And four to five, well—you have lots and lots of agents, and with many agents, you get organization. Though honestly, whether five or four—"
+    },
+    {
+      "timestamp": 1605,
+      "text": "哪个先来不一定因为因为这事儿是这样的 ，就是即使你没有创造力。未来我们的世界上有很多很多个大模型很多很多的智能体制事儿是有可能存在的。所以他依然可能会有个组织或者说",
+      "original": "—comes first isn't clear. Here's why: even without creativity, a future world with tons of large models and lots of agents doing things is entirely plausible. So an organization could still emerge, or—"
+    },
+    {
+      "timestamp": 1621,
+      "text": "他这些 AI被动的形成一个组织对吧比如说你以后每个软件都带来了一个这样的 agent或者说你有几个 agent在帮你做事。可能他们之间就会存在交互。你现在是一个一个一个 opperate那人家网站上也可以放一个 operate对吧这个事所以有可能这个舞会以一种比较低级的形态先出现",
+      "original": "—these AIs could passively form an organization. For example, eventually every piece of software ships with an agent, or you have several agents working for you. They'd inevitably interact. Right now you run one Operator, and someone else's website could also run an Operator, right? So level five might first appear in a fairly rudimentary form."
+    },
+    {
+      "timestamp": 1642,
+      "text": "这是有可能的。对但是我理解这个 recipy这个真正的 L50，你是希望它会形成自发的组织那这件事情当然会更难 ，因为你要形成自发组织。那你肯定就需要有创造力对吧我能 propose出我这的就形成一个组织。那最后会有很多 AI形成的组织那真的就归机掌握地球了但是我觉得组织这件事情也可能是被动的形成就当这个世界比如说我们每个人都有几个 operator在帮我们干活了",
+      "original": "That's possible. But my understanding of the real L5 is that it should form spontaneous organizations—and that's much harder, because self-organization requires creativity, right? Someone has to propose, \"Let's form this organization.\" Eventually you'd have many AI-formed organizations—and then the machines really would take over the Earth. But I think organization might also emerge passively—once, say, each of us has a few Operators working for us—"
+    },
+    {
+      "timestamp": 1668,
+      "text": "那可能会他会形成一个比较低级的组织。从一级到五级是不是越来越不需要人参与了其实是这样的 ，你去看这件事情就是人需要介入的越来越少",
+      "original": "—that could form a fairly primitive kind of organization. So do levels one through five mean progressively less human involvement? Yes, exactly—if you look at it, human involvement keeps shrinking."
+    },
+    {
+      "timestamp": 1682,
+      "text": "。确实是这样 ，它的自动化也越来越高 ，所以刚好补一句就是这就是为什么我觉得 A症的这件事情它是有商业价值的 ，它商业价值在于它人参与的少 whatchmeans其实是",
+      "original": "That's real—automation keeps increasing. And that's exactly why I think agents have commercial value: the value lies in minimal human involvement, which really means—"
+    },
+    {
+      "timestamp": 1696,
+      "text": "扩展了人的时间。因为每一个人的时间是有限的。嗯。比如说我我我现在要去做个饭对吧或者说比比如说做饭了能不能做个别的比如说我要去退个货。比如说我要去这个买一个什么东西 ，比如说我要去报个税美国的同美国的同学可能就报税深恶痛绝对吧你报税你可能真的半天就过去了",
+      "original": "—multiplying human time. Everyone's time is finite. Say I need to cook dinner, or do something else—return an item, buy something, file my taxes. Anyone who's done US taxes knows how much you hate it, right? Filing taxes can genuinely eat half your day—"
+    },
+    {
+      "timestamp": 1720,
+      "text": "，然后你报税的同时你可能不能去买东西 ，因为你人只有一个脑子。嗯。但是呢有了 AI之后这件事是在于 OK，我真的可以同时做一些事情如果我有三个 relaible的 AI靠靠靠的 AI。那么我的时间其实乘三",
+      "original": "—and while doing your taxes you can't go shopping, because you only have one brain. But with AI, things change: I really can do multiple things at once. If I have three reliable, dependable AIs, my time is effectively tripled—"
+    },
+    {
+      "timestamp": 1736,
+      "text": "当然可能不一定成三个乘三点过分啊 ，就是我有些事儿本来我的脑子是不能同多进程进行的 ，但是因为有一个 AI之后他如果能可如果能可靠的完成一些任务那我的时间乘以 2",
+      "original": "—well, maybe not tripled, that's overstating it. Some things my brain simply can't multitask on, but if an AI can reliably complete them, my time doubles."
+    },
+    {
+      "timestamp": 1750,
+      "text": "三个 AI比如三个 AI你让我乘二吧。那其实是人的时间变多了 ，这件事情是有价值的。为什么说 opperate推动了 AI从一个被动工具向主动行动者的转变然后这个转变对于 AI技术的发展来说意义大吗 ？",
+      "original": "Fine, three AIs, times two. The point is human time expands—that's valuable. So why do people say Operator pushed AI from a passive tool toward an active agent—and how significant is that shift for AI development?"
+    },
+    {
+      "timestamp": 1766,
+      "text": "其实我觉得它本质上是还是推理的一种延续嘛就是我我人不需要介入 ，然后呢我本来是他自己想 ，但是他现在能跟外面世界交互 ，所以我我人可以给的这样的指令越来越复杂",
+      "original": "I think it's fundamentally a continuation of reasoning. The human no longer needs to step in—the model already thought on its own, and now it can also interact with the external world—so the instructions I can give it become more and more complex."
+    },
+    {
+      "timestamp": 1782,
+      "text": "，然后他能做的事就越来越多 AI最后其实还是一个生产力工具嘛 ，它还是希望解放人类的生产力。所以当一个 AI能做的事情越来越大的时候假设我们能做到它真的非常非常可靠对不对假设咱做好我们先不考虑他怎么做到可靠假设他能做到可靠那么",
+      "original": "…and then it can do more and more things. AI is ultimately a productivity tool—it's meant to free up human productivity. So when an AI can do bigger and bigger things, assuming we can make it truly, truly reliable—right? Assuming we get that done, setting aside how we achieve that reliability, if it can be reliable, then…"
+    },
+    {
+      "timestamp": 1802,
+      "text": "我其实会有很多跟我一样或者跟我比我就是一些很忠诚的我的助手对吧同时帮我做很多事情那我我的时间就解放出来这其实 AI的目标 ，因为 AI其实就是一种自动化的终极形态嘛我能人介入的越少 ，那么就离我们所需要的这种通用的跟人一样的 AI就越近。他最后会主宰人类吗 ？如果人类参与度。这个是这个我觉得",
+      "original": "I'd actually have many assistants just like me, or even more loyal than me, doing lots of things for me at once, and my time would be freed up. That's really the goal of AI, because AI is essentially the ultimate form of automation: the less human intervention required, the closer we get to the general, human-level AI we're after. Will it end up dominating humanity? If human involvement… that's… I think…"
+    },
+    {
+      "timestamp": 1829,
+      "text": "这个是完全特别看看看屁股的啊 ，就是因为我导师是 stelrussel，然后 stilort现在一直是在做 AICafet的工作嘛 ，就人工智能安全他之前还可以在呃在联合国然后去做一些这种人工智能安全性的一些这种呼吁和这种公开文件",
+      "original": "…that really depends on where you stand. My advisor is Stuart Russell, and Stuart has long been working on AI safety—he previously even went to the UN to make appeals about AI safety and issue public statements."
+    },
+    {
+      "timestamp": 1848,
+      "text": "，然后经过我导师的这种训练啊 ，我觉得呃还可以就是应该人工智能还是可以在一个如果我们用正确的训练方式以及训练的时候我们能正确的呃做安全性的保证的话应该还是可以的 ，就是现在的这个训练还没有说真的超出一个我们完全不可控的状态",
+      "original": "So having been trained under my advisor, I'd say it should be okay—AI can still stay under control, provided we use the right training methods and properly ensure safety during training. Current training hasn't really crossed into a state that's completely beyond our control."
+    },
+    {
+      "timestamp": 1868,
+      "text": "。对我所以我也希望我们老跟人开玩笑呢 ，我说如果我的老我的导师一直健在的话对吧那说明呃他应该成功了。应该没有一个邪恶的 AI时间穿越过来要把他杀掉吧对吧应该不是",
+      "original": "Right. So that's why I like to joke about it: if my advisor stays alive and well, that means he's succeeded. Surely there isn't an evil AI that's traveled back in time to kill him, right? Probably not."
+    },
+    {
+      "timestamp": 1882,
+      "text": "他应该成功了应该成功了。我们来讨论一下一些 opperate的细节问题啊因为 opperate的交互能力很强 ，他在和人类协作的时候怎么去平衡这种自主决策和人类指令的优心机啊。挺有意思的 ，我觉得这是一个特别好的问题 ，然后我我看了一下他的给的很多 demond，他的很多 demond基本上还是能看出来有一些是弱base的。它是比较弱base的就是他基本上是说我我我在做一些点击的时候这些点击",
+      "original": "He must have succeeded, he must have. Let's discuss some operational details. Operator has very strong interaction capabilities—when collaborating with humans, how does it balance autonomous decision-making against human instructions? Interesting question, and a really good one. I looked at many of the demos they provided, and you can tell that some of them are fairly rule-based. They're pretty weakly rule-based—the idea is basically that when I'm doing certain clicks, those clicks…"
+    },
+    {
+      "timestamp": 1909,
+      "text": "他会做一些分类 ，然后这些有一些分类 ，比如说你真的是要要下单或者说要去做付钱的时候他都会跳出来给人做这个好像是他们安全团队专门做的一个东西。我其实不劝他们是怎么做的 ，他们有可能有可能在训练中间也做了这样的工作 ，但我更倾向于",
+      "original": "…get classified, and for some categories—for example, when you actually need to place an order or make a payment—it will pop up and hand control to the human. It seems this is something their safety team built specifically. I don't know exactly how they did it; they may have done this work during training too, but I lean toward…"
+    },
+    {
+      "timestamp": 1929,
+      "text": "呃这个事情相当于是有一个他们训练的时候可能不太考虑这些问题。但是训练完了之后我在产品和安全团队可以在外面套一钱因为相当于有个人一直在监控这个人应该在做什么。",
+      "original": "…the view that their training probably didn't account much for these issues. Instead, after training, the product and safety teams wrapped an outer layer around it—essentially someone constantly monitoring what the agent should be doing."
+    },
+    {
+      "timestamp": 1942,
+      "text": "然后我在他需要人类介入的时候我就让他停下来我看他的报告以及看他的单某我倾向于这么任务。 Operator这次也是在多模特的交互上面有一些突破 ，它是怎么整合语言视觉和动作这些不同模态的信息的。",
+      "original": "Then, when it needs human intervention, I have it stop so I can review its reports and its… I lean toward that kind of task design. Operator also made some breakthroughs in multimodal interaction. How does it integrate information across different modalities—language, vision, and action?"
+    },
+    {
+      "timestamp": 1957,
+      "text": "首先这件事情是嗯分两块一块是理解部分就是语言和视觉那这件事情是它有一个非常好的多么探机模。它号称是 4O过来了 ，但我也不知道是哪个版本的四欧。嗯。但是我们知道在呃四欧本身这个系列就是个原生的多么态的",
+      "original": "First, this comes down to two parts. One is understanding—language and vision—and for that it has a very good multimodal foundation model. It's claimed to be 4o, though I don't know which version of 4o. But we know that the 4o series itself is a natively multimodal…"
+    },
+    {
+      "timestamp": 1977,
+      "text": "基础模型其实有语言了 ，我有语言这四欧是有语言的嘛 ，所以它其实是语言视视觉加上文本的一个原声多模态模型 ，然后这个多模态模型加上强化军训练",
+      "original": "…foundation model. It already has language—4o has language—so it's really a native multimodal model combining language, vision, and text. Then this multimodal model gets reinforcement learning training…"
+    },
+    {
+      "timestamp": 1990,
+      "text": "有的这么一个程 ，所以理解的事情是靠他的技术模型的训练质量很好。然后第二呢是看他的动作 ，但是你看他的动作其实是文本交互的。它是非常非常有结构的 ，就是我先 hinking是吧想一段 ，然后有个 action这个 action呢可能基本上就在于点或者 type这些这些这些方式呢基本上就是键盘和鼠标嘛键盘鼠标其实它动作是有限的",
+      "original": "…to produce the final system. So the understanding side relies on its foundation model, which has excellent training quality. The second part is its actions—but its actions are actually text-based interactions. They're highly structured: first it does some thinking, then an action—the action is basically clicking or typing, which amounts to keyboard and mouse. Its action space is actually quite limited."
+    },
+    {
+      "timestamp": 2013,
+      "text": "所以我倾向于认为它是一种简单的格式。那这个其实跟那个欧望和欧三也是一样的如果你去看欧旺和欧三它的思维链也是会有些特殊的 token的。它特殊的 token来规定这一段是我的思维思考过程 ，这段是我的 action，所以我倾向于认为它应该是有一个这种格式的规定格式的规定之后",
+      "original": "So I'm inclined to think it's a simple format. This is similar to o1 and o3: if you look at their chains of thought, they also use special tokens—special tokens to mark \"this segment is my reasoning process, this segment is my action.\" So I lean toward the view that it has a specified format, and once that format is defined…"
+    },
+    {
+      "timestamp": 2033,
+      "text": "再用强化学习让这个模型在这个给定格式的情况下去做这种动作和这个任务的探索当然这个学格式其实是很容易的。就这个事儿 ，所以我觉得这个 aaction是好定义的 ，因为它的 action没那么复杂。 Opperaton能不能支持和其他的 Agent进行协作这种协作机制是什么 ？这个是一个特别好的问题 ，所以我也会说嘛 ，就是现在的网站上还没有没有没有 opperate对吧只有只有只有只有 OpenI自己的这个",
+      "original": "…reinforcement learning lets the model explore actions and tasks within that given format. And learning the format is actually pretty easy. So I think the action space is well-defined, because its actions aren't that complex. Can Operator support collaboration with other agents, and what would that collaboration mechanism look like? That's a great question. As I've said, on today's websites you won't find Operator—it's only OpenAI's own…"
+    },
+    {
+      "timestamp": 2064,
+      "text": "嗯 ，我们从其实分几个角度上说吧 ，我先说我的观点 ，我的观点是在短时间的应该暂时不会出现多个 A症的之间交互的这样的情况。对 ，然后我来解释一下为什么这么说呃 ，因为短时间内如果你的目标是完成一个任务",
+      "original": "…for now. Let me approach this from a few angles. First, my view: in the short term, we probably won't see interactions between multiple agents. Then let me explain why. In the short term, if your goal is to complete a task…"
+    },
+    {
+      "timestamp": 2081,
+      "text": "。比如说我要去网页上买个什么东西对吧你完成一个任务去这件事情一个足够通用的大模型可以自己完成所有的事情。因为就是欧欧旺和欧三已经证明了就是如果你的强化学习训练得到了你的 context你的记忆",
+      "original": "…say, buying something on a website—a sufficiently capable general-purpose large model can handle everything on its own. Because o1 and o3 have already proven that if your reinforcement learning is well trained, as long as your context—your memory…"
+    },
+    {
+      "timestamp": 2098,
+      "text": "超级长一万个 token你一点问题都没有 ，他依然可以推理的过程非常非常清楚啊没有问题所以我觉得如果他只是给了一个固定的问题去完成那么一个多模态的原生多模态有长文本能力有记忆能力有很强推理的大模型",
+      "original": "…is extremely long, ten thousand tokens is no problem at all—the reasoning process stays perfectly clear. So if it's just given a fixed problem to solve, a natively multimodal large model with long-context capacity, memory, and strong reasoning…"
+    },
+    {
+      "timestamp": 2115,
+      "text": "自己就可以全做了。所以完成任务本身一个模型就够了 ，但是什么时候可能会有多么大的多 agent的交互呢一定是你完成任务的中间设计到一个 AI被动的去处罚比如说以后所有的网站",
+      "original": "…can do it all by itself. For task completion, one model suffices. But when would multimodal—multi-agent—interaction become necessary? Only when completing a task involves an AI being passively triggered. For example, if in the future every website…"
+    },
+    {
+      "timestamp": 2132,
+      "text": "进门也是一个 Agent的时候那可能就涉及到很多个 AI了对吧就他他属于他是被动的对吧如果对面的网站上来是个 chatbo比如说你现在这个 A你说帮我去豆包上查一个什么东西",
+      "original": "…is itself an agent at its entrance, then many AIs would be involved, right? It's passive—the website on the other end is, say, a chatbot. Like if you tell your AI, \"go look something up on Doubao for me\"…"
+    },
+    {
+      "timestamp": 2148,
+      "text": "或者说你帮我去这个 chatGPT上查一个什么东西 ，那他不就得去问下打开 chatGPT网站嘛这样被动的触发都不太得一致。但我觉得短时间不会出现 ，因为短时间啊我我觉得呃因为大部分的这个人际交互界面还是图形化界面 ，还是为人设计的对所以我觉得可能在未来的一两年之间",
+      "original": "…or \"go look something up on ChatGPT\"—then it has to go open the ChatGPT website, doesn't it? Such passive triggers aren't quite aligned yet. But I don't think this will happen soon, because for now most human-computer interfaces are still graphical, designed for humans. So for the next year or two…"
+    },
+    {
+      "timestamp": 2167,
+      "text": "还是一个单智能体的状态但是你说啊比如说两三年之后对吧会不会有一天真的是所有的网站的界面因为 AI的出现而发生了大的变化他必须要去适配一个一阵的去他的查我觉得这是有可能的。就以后如果我们干活对吧假设你的你的工作中间可能有 80%的工作 ，我们这是畅想啊 ，我觉得可能是三年之后的事儿或者两三年之后的事儿 ，你工作中间 80%的 quary不是你去发生的",
+      "original": "…I think we'll remain in a single-agent state. But ask: in two or three years, could there be a day when all website interfaces change dramatically because of AI, when they must adapt to agents? I think that's possible. Looking ahead—if we imagine that maybe 80% of your queries at work—and this is speculation, something maybe three years or two to three years out—aren't issued by you…"
+    },
+    {
+      "timestamp": 2196,
+      "text": "，而是你的这个 agent或者你的 opperater帮你去发出的。那是不是你常你常用的那些网站要为这件事情做出一些改变。可能你就会你就会给他付费说这个你给他花个 10块钱是吧说你帮我打开一个这个 agent入口以后我的 agent就可以直接掉",
+      "original": "…but instead issued by your agent, or your Operator, on your behalf—then wouldn't the websites you use regularly need to change for this? Maybe you'd pay them, say, ten bucks: \"open up an agent entry point for me, so my agent can call it directly…"
+    },
+    {
+      "timestamp": 2215,
+      "text": "就不用我去点了。因为重新界面还是一个多少来说是一个一个相对来说比较低效的话它通用 ，但它相对来说会低效一点。所以我也不觉得这个 operator会是一个一个最终的形态 ，它应该是一个中间态 ，但是也是",
+      "original": "…and I don't have to click through.\" Because a visual interface is, relatively speaking, rather inefficient—it's general-purpose, but comparatively inefficient. So I don't think Operator is the final form; it should be an intermediate stage. Still, it's…"
+    },
+    {
+      "timestamp": 2231,
+      "text": "在现在这个世界为人设计的这个世界中最通用的一种方式所以我觉得畅想未来的话就是我觉得很会出现的短时间不会。还有一点 open还提到 Opperate可以进行长期规划这个能力是怎么实现的它和之前我们聊的传统的强化学习有什么不同吗 ？",
+      "original": "…the most general-purpose approach in today's world, which is designed for humans. So my vision of the future: it will happen, just not in the short term. One more thing—OpenAI also mentioned that Operator can do long-term planning. How is that capability implemented, and how does it differ from the traditional reinforcement learning we discussed earlier?"
+    },
+    {
+      "timestamp": 2250,
+      "text": "其实他们传统传统学习没有什么不同。嗯 ，我觉得本质的不同就是个基作模型以及在一个足够复杂需要常规化的任务上激发了他的常规化的能力 ，这个就是和欧旺和欧三是一脉相承的",
+      "original": "Actually, it's not that different from traditional learning. I think the essential difference is the base model, plus sparking the model's generalization ability on a task complex enough to require it — this is in the same lineage as O1 and O3."
+    },
+    {
+      "timestamp": 2267,
+      "text": "嗯 ，比如说欧旺和欧三他的这种反思的能力其实就是强化学习自己激发出来他模型自己或者说你有一些人类的标注数据的之后能激发出模型向这个方向去去行为。然后最后强化去把它激发出来。比如说这个点网页 ，我相信这应该是一些人的",
+      "original": "For example, O1 and O3's reflection ability is really something reinforcement learning brings out on its own — the model itself, or with some human-annotated data, you can guide the model to behave in that direction, and then reinforcement learning draws it out. Take clicking around web pages — I believe this must come from some people's..."
+    },
+    {
+      "timestamp": 2285,
+      "text": "有一些人会有这样的习惯 ，我进了网页之后我先拖一拖或者我把这个呃这个网页关掉对吧你有一些这样的简单的数据去指引大模型有这样的行为之后再通过强好学习。它自然的就会",
+      "original": "...habits. Some people have the habit of, once they open a webpage, dragging things around first, or closing the page, right? You have some simple data like this to guide the large model toward those behaviors, and then through reinforcement learning it will naturally..."
+    },
+    {
+      "timestamp": 2301,
+      "text": "出现涌现出这种自我探索自我修正的这样的行为。所以它本身没有太大的变化但是因为有个好的这座模型有好的呃这个人类的数据以及这种测试的环足够复杂的测试环境它自己会涌现出来。所以大的方向是没有变化 ，但是细里面有很多很多这样的细节 ，你可能要把它全部都搞对才能会涌现出这样的能力。还有一个点啊就是上一期节目广密说 XB这个对话形态大概率不是提取智能最有效的交互方式",
+      "original": "...emerge with these self-exploring, self-correcting behaviors. So fundamentally nothing has changed much, but because there's a good base model, good human data, and a test environment complex enough, these abilities emerge on their own. So the overall direction hasn't changed, but there are many, many details inside that you have to get all right for these capabilities to emerge. One more point — on the last episode Guangmi said that the chatbot format is probably not the most effective way to extract intelligence..."
+    },
+    {
+      "timestamp": 2331,
+      "text": "。那你觉得像 operator这样的 agent能更有效的从人类社会中提取智能吗 ？因为现在有一种讨论是说就是人类的反馈就比如说人类用 chatboat这种人类反馈并不能够帮助 AI去提升智能就提升智能是一条线然后它作为一个产品去运转是一条线它两者其实现在没有一个交互关系。",
+      "original": "...from humans. So do you think agents like Operator can extract intelligence from human society more effectively? Because there's a discussion now that human feedback — say, humans using chatbots — can't actually help AI improve its intelligence: improving intelligence is one track, and running as a product is another, and right now the two don't really interact."
+    },
+    {
+      "timestamp": 2354,
+      "text": "一首先我非常同我先说首先我非常同意广密说的那个话就是 chatbort这个东西并不能帮助你提升智能原因特别简单 ，我们闲聊有啥智能对吧就是我们这种对话的形式大部分在 b defold就不会有出现深思熟虑的过程",
+      "original": "First of all, I very much agree with what Guangmi said — chatbots don't help you improve intelligence. The reason is simple: what intelligence is there in casual chit-chat? In most dialogue like ours, deep, deliberate thinking never appears..."
+    },
+    {
+      "timestamp": 2373,
+      "text": "。就不会那么难的事情那么因为智能这个事情基本上是难的事情带动常委嘛因为你有的更好的能力 ，他会带动这个所有常委的能力 ，然后会你把这个难比较难的技术路径走通之后这个技术可以带动你把常委的覆盖的更好所以所以如果通过用户那样大量的反馈 ，它不能提高智能 ，就能提高这个产品的这个舒适度啊。所以这个是没有问题的",
+      "original": "...and it's never dealing with hard problems. Intelligence is basically driven by hard problems pulling along the routine ones — with better capabilities, they lift all the routine capabilities, and once you've walked through the harder technical path, that technology helps you cover the routine stuff better. So large amounts of user feedback can't raise intelligence — it can raise the product's comfort level. That much is fine."
+    },
+    {
+      "timestamp": 2397,
+      "text": "但是我觉得 operate相对来说有一点点不一样 ，这是我觉得差别在于你什么时候需要一个人帮你去点网页一般来说是带着目的的",
+      "original": "But I think Operator is a bit different. The difference, I think, is in when you need someone to click through web pages for you — generally it's because you have a goal in mind."
+    },
+    {
+      "timestamp": 2412,
+      "text": "所以它跟 chat不一样只 chack大部分都是问个问题或者怎么样 ，但是你想你你要有一个有一个一个软件帮你去点我也这得多麻烦 ，一般来说是个麻烦事。对吧就是我要算个税吧对吧我要",
+      "original": "So it's unlike chat — with chat you're mostly just asking a question or something. But think about it: you'd only want software clicking around for you when it's a hassle. It's generally a pain, right? Like calculating my taxes, or..."
+    },
+    {
+      "timestamp": 2429,
+      "text": "定一个复杂的这个行程安排了 ，要真的查好多次。所以一般来说他的 cuaratgetrdution就是你用户给的指令会跟 chatbort很不一样。所以一般来说因为它比较重它比较重对吧所以这个东西我倒是觉得其实如果能够给也能够收集这样的用户反馈以及用户的这样的",
+      "original": "...booking a complicated travel itinerary that requires lots of searching. So generally the instructions users give are very different from chatbot queries. And because it's heavier, more involved, I actually think that if you can collect this kind of user feedback, along with users'..."
+    },
+    {
+      "timestamp": 2452,
+      "text": "最后完美完美完成这样的信号是有助于提高这个模型通通能力的但是我我这个我觉得所以跟 chat有些不一样 ，因为 Chat的这个噪声太大了 ，但是 opperate会好很多。所以欧本你看嘛他也有一个选项是你你不起交你的这个用户脚本吧",
+      "original": "...final \"perfectly completed\" signals, it helps improve the model's overall capabilities. So this is somewhat different from chat, because chat noise is too high, whereas Operator is much cleaner. That's why OpenAI, you'll notice, also has an option asking whether you're willing to share your usage traces."
+    },
+    {
+      "timestamp": 2470,
+      "text": "所以大家不也说吗 ，说这个 OpenI提出 rainforce的那个 finthoning API的时候就说啊 ，这个欧pen又来收数据了因为这种带着复杂任务的指令和是否完成的这个评判的这种数据是非常适合强化学习训练的。而他强化学习训练 ，如果一个男的题被你找到了",
+      "original": "And that's why people joked that when OpenAI released the reinforcement fine-tuning API, \"OpenAI is harvesting data again\" — because data with complex-task instructions and judgments of whether the task was completed is perfect for reinforcement learning training. And with reinforcement learning, once you find a hard problem..."
+    },
+    {
+      "timestamp": 2489,
+      "text": "他只他需要的数据量很少 ，所以你你你找到那些男的题强化学习可能这个就很快会带来智能的提升。所以我会觉得总体上就是 operate的这个用户数据的价值会更高。",
+      "original": "...it needs very little data. So if you find those hard problems, reinforcement learning can quickly deliver intelligence gains. So overall, I think Operator's user data is more valuable."
+    },
+    {
+      "timestamp": 2503,
+      "text": "依然我觉得你可能不如你自己去标。 OK如果说 AI产品都不能带来智能水平的提升 ，这这个话太武断有可能是那个产品形态不对他没有找到更好的产品形态去帮助 AI提升智能。我的观点是反过来的",
+      "original": "Still, I think you might do better labeling it yourself. OK — saying AI products can't bring intelligence improvements is too sweeping; it may just be that the product form is wrong, that they haven't found the right product form to help AI improve intelligence. My view is the opposite:"
+    },
+    {
+      "timestamp": 2521,
+      "text": "是你得先有好的智能 ，然后你会带动这个产品。如果希望通过产品来做智能的提升 ，我觉得是不对的。比如说我我我我还跟一些人聊过好像 OpenI他们真的很多时候去做这种智能提升的训练是不用用户数据的。嗯",
+      "original": "you need good intelligence first, and then it drives the product. Hoping products will drive intelligence gains is, I think, wrong. For instance, I've talked with some people, and it seems OpenAI often doesn't even use user data when doing intelligence-improving training."
+    },
+    {
+      "timestamp": 2541,
+      "text": "。对 ，所以呃我我我个人觉得呃产品可能考虑的问题是说在当前这个智能水平下。我怎么做出一个最好的产品让大家用的舒服",
+      "original": "Right. So personally I think what the product side considers is: at the current level of intelligence, how do I make the best product so people can use it comfortably?"
+    },
+    {
+      "timestamp": 2554,
+      "text": "但是如果你说我希望 nextlevel的下一一个层级的智能这个事儿我觉得还是研究的人或者说做这个模型的人来来决定的。因为这里一个特别大的问题就是产品跟用户是在于就是如果大家去做产品的话 ，肯定会知道这件事情就是",
+      "original": "But if you're talking about wanting next-level intelligence, I think that's still decided by researchers, by the people building the model. Because there's a big issue with products and users — anyone who's built products will know this:"
+    },
+    {
+      "timestamp": 2571,
+      "text": "一个用户问这个问题有可能不是说他不想而是你这个模型答不对对吧所以我只问这些问题了对吧 ，我只问你帮我去写一个呃写一个报告写一个什么文书 ，这是因为我发现只有你这个事儿能做得好",
+      "original": "when a user asks a certain question, it may not be that they don't want more — it's that your model can't answer it, so they only ask these kinds of questions. I only ask you to write me a report or a document because I've found that's the only thing you do well."
+    },
+    {
+      "timestamp": 2589,
+      "text": "。所以我觉得智能还是应该稍微提前于产品的。但是产品的人是说哎 ，我能有这个智能之后 ，我能涌现这个什么样的产品 ，这个是不同的人会做出很大的差别。理解我很好奇啊 ， Opent是怎么看待它的模型也就是它的智能水平和产品的关系的呀他们是挺分开的他为什么要不停的发出新的产品来我觉得他的这个事儿跟我说的很像",
+      "original": "So I think intelligence should stay slightly ahead of the product. But for product people, the question is: given this intelligence, what products can emerge from it? Different people differ greatly there. Understood. I'm curious how OpenAI views the relationship between its models — its intelligence level — and its products. They're quite separate — so why do they keep shipping new products? I think what they're doing is very much like what I described:"
+    },
+    {
+      "timestamp": 2614,
+      "text": "，就是因为他有更好的智能 ，你有更好的智能之后你就会产生新的产品。但是他有失败的产品啊就是他也不是所有产品都很好用 ，但是他朝的智能的路径一直在往前走 ，他知道有更好的能力出现 ，那应该会产生产品 ，所以他其实蛮它现在的状态其实是比较割裂的一个状态 ，就是他有一个核心的研究部门研究部门人挺少的",
+      "original": "they have better intelligence, and once you have better intelligence, new products emerge. But they do have failed products — not everything they make works well. Yet their path toward intelligence keeps moving forward; they know that when better capabilities appear, products should follow. So their current state is actually quite split: there's a core research department with fairly few people,"
+    },
+    {
+      "timestamp": 2637,
+      "text": "还有一个大的这种 postraining团队 ，然后和一个产品团队。所以研究的人相对来说不太需要考虑这些产品的问题。就是往前走往前做最好的力训练做更好的 reinforcemin training然后他们这个东西会有一个更偏产品的这种 postraining团队去",
+      "original": "plus a large post-training team, and a product team. The researchers relatively don't need to think about product issues — they just push forward, do the best reinforcement training, build better reinforcement learning, and then there's a more product-oriented post-training team that..."
+    },
+    {
+      "timestamp": 2657,
+      "text": "做产品上的再去做训练做对齐 ，然后再有这个产品的团队去做交付。所以还是挺不一样的。所以智能提升是核心是他那个研究团队在做。这个是的这个是的 ，因为其实这两个事儿挺 90度的",
+      "original": "...does product-focused training and alignment, and then the product team delivers it. So it's quite different. So intelligence improvement is the core, done by that research team. Yes, exactly — because the two things are almost 90 degrees apart."
+    },
+    {
+      "timestamp": 2674,
+      "text": "比如说这个强化学习 O1O3这个路线嘛对吧你能做这么难的问题。那你其实需要一些人就天天想着怎么让他做最难的问题能做出来产品如果你天天想的是产品 ，因为你很难说 ，因为如果一个东西没有的时候 ，你很难让一个产品去空想出来",
+      "original": "Take the reinforcement learning O1/O3 route: to solve such hard problems, you need people who think all day about making it crack the hardest problems. If you think about products all day — it's hard, because when something doesn't exist yet, it's very hard for a product person to imagine it out of thin air"
+    },
+    {
+      "timestamp": 2692,
+      "text": "去定一个产品不太可能。为什么后续呢要有一个单独团队来做这个很特别简单的事啊 ，比如说你做这 O旺O3的团队可能他就是我把数学刷上去 ，我发现哎这个算法这个 pip烂an是通的那真正的用户数据就不在他们那儿呀",
+      "original": "and define a product from nothing. Why have a separate team for it later on? For a very simple reason: say the O1/O3 team just grinds up math benchmarks and discovers, hey, this algorithm, this pipeline generalizes — whereas the real user data simply isn't with them."
+    },
+    {
+      "timestamp": 2708,
+      "text": "就像你说的嘛用户数据不能带来这个最好的智能体现的智能需要一帮 researcher一帮研究员就带来智能体现但是那你也要去管用户数据啊。那你还是要去让这个模型能发出来让人看对吧你还得重新对着用户数据用同样的这个方式再去做一训练再去做做些调整",
+      "original": "Like you said, user data doesn't produce the best intelligence. Intelligence comes from a bunch of researchers. But you still have to deal with user data. You still have to release the model for people to see, right? And then you have to go back to the user data, retrain the same way again, and make adjustments."
+    },
+    {
+      "timestamp": 2726,
+      "text": "。那既然这样的话 ，为什么他们不一门心思就提升智能水平为什么还一定要发用户产品呢发用户产品是秀肌肉。我我觉得也不是啊 ，因为他确实有收入啊对吧而且我觉得赚钱因为对他是他是一个赚钱公司啊 ，他毕竟还是一个",
+      "original": "So if that's the case, why don't they just focus single-mindedly on improving intelligence—why insist on shipping user-facing products? Shipping products is just flexing muscle. I don't think that's it either, because they genuinely have revenue, right? And making money matters—it's a for-profit company after all."
+    },
+    {
+      "timestamp": 2743,
+      "text": "呃跟大家在呃非常极致的竞争状态下的一家赚钱公司嘛 ，所以他们就是说欧根亚是 close AI人赚钱呀不赚钱的开源吧 ，赚钱的都不愿意看源。所以产品是我们要用户交钱 ，然后去提升制能以用户提供的不是数据用户提供的是钱。",
+      "original": "A for-profit company in an extremely competitive market. So, as they say: OpenAI is closed AI—the ones making money; the ones who won't make money open-source. So the product is: users pay us, and we use that to improve intelligence. What users provide isn't data—it's money."
+    },
+    {
+      "timestamp": 2763,
+      "text": "呃对对对对对对。 ，懂了。或者用户提供了一些钱 ，让欧本莱可以此为杠杆拿到更多的钱。这个 makesense了。所以我们就说嗯这个 AI时代其实在老夫数据飞轮的数据飞轮其实 AI时代的数据飞轮有一些不一样",
+      "original": "Right, right, got it. Or users provide money, which OpenAI can leverage to raise even more money. That makes sense. So let's say the data flywheel of the old days—actually, the data flywheel in the AI era is a bit different."
+    },
+    {
+      "timestamp": 2785,
+      "text": "就是数据是护成河 ，但它是不是飞轮呢其实我觉得是不太一样 ，因为我原来做过我原来做过一段时间推荐系统嘛 ，在推荐系统里面其实就是数据飞轮什么数据飞轮就是说这个系统在那跑了",
+      "original": "Data is a moat, but is it a flywheel? I think it's actually different. I used to work on recommendation systems for a while, and recommendation systems are exactly the data flywheel. The flywheel means the system just runs—"
+    },
+    {
+      "timestamp": 2799,
+      "text": "，你不用管他 ，你就让他让他就在在那跑着不太要去做大的调整 ，他应该会越来越变变得越来越好。是吧 ，就是我点的多了比如淘宝比如说你买淘宝也好 ，或者你抖音刷视频也好 ，你刷的多了你就越变得越来越好了。那个系统的团队可能没做什么。然后但是对于 AI来说就不是这样的 ，就 AI说我有护成我有很多很多的数据",
+      "original": "you leave it alone, let it keep running without major adjustments, and it gets better and better on its own. Right? The more you click—on Taobao, say, or scrolling videos on Douyin—the better it gets. And the team behind that system may not have done anything. But for AI it's not like that. AI says: I have a moat, I have tons and tons of data—"
+    },
+    {
+      "timestamp": 2822,
+      "text": "但是可能这个数据中间大部分都是噪音。你需要很聪明的研究员和团队花很多时间去找出这个数据里面真正有用的部分",
+      "original": "but most of that data might just be noise. You need very smart researchers and teams spending a lot of time finding the parts of that data that are actually useful."
+    },
+    {
+      "timestamp": 2834,
+      "text": "。所以它它它不是一个自动飞轮就是即使产品的这个反馈 ，它也不是一个自动会撞赚起来的东西 ，它也是需要人不停的介入去清洗数据的。它跟推荐你就真的不一样。",
+      "original": "So it's not an automatic flywheel—even product feedback isn't something that spins up automatically. It still requires people constantly stepping in to clean the data. It's genuinely different from recommendations."
+    },
+    {
+      "timestamp": 2848,
+      "text": "理想状态下AI产品的数据飞轮和闭环应该形成什么样子呀 ？我觉得它还依然是个闭环 ，只是说它可能不是一个人能撒手状态的闭环就是他依然会就是你会有",
+      "original": "Ideally, what should the data flywheel and closed loop of an AI product look like? I think it's still a closed loop—it's just not one in hands-off mode. You'll still have—"
+    },
+    {
+      "timestamp": 2864,
+      "text": "呃你有更好的数据累积 ，然后你可能或者说用户数据能让你知道你这个模型能力确定欠缺在哪里或者说你想去做更好的用户。你需要去提升模型什么样的能力你去提供什么样的功能",
+      "original": "better data accumulating, and user data can tell you where your model's capabilities are lacking, or if you want to serve users better—which model capabilities to improve, which features to provide."
+    },
+    {
+      "timestamp": 2878,
+      "text": "你可以去跟你的用户去聊去沟通 ，你知道他们对面他们到底需要什么这是可以的 ，但是你说但是你可能这个反馈拿过来之后 ，它并不是一颗立马可以变成变成算法变成那个 acuracy提高两个点这个事儿是很难的。嗯",
+      "original": "You can talk to your users, communicate with them, find out what they actually need—that works. But once you get that feedback, it doesn't instantly turn into an algorithm or bump accuracy by two points. That's really hard."
+    },
+    {
+      "timestamp": 2895,
+      "text": "你可能还是需要把这个信息过到一个 reseachar的脑子里 ，他再去操他去操作一下对它是一个半自动的地环。我们刚才也谈到了 Agent，大家说 2025年是 Agent之年其实抵达 Age之年是需要满足很多的生产要素条件的 ，而我们今天是达到了对吗 ？",
+      "original": "You still have to get that information into a researcher's head, and then they go work on it. It's a semi-automatic loop. We've also talked about Agents—people say 2025 is the year of the Agent. Reaching the year of the Agent requires a lot of production conditions to be met—and we've hit them today, right?"
+    },
+    {
+      "timestamp": 2913,
+      "text": "呃 ，我觉得他是看到突破了那个年分 ，但是商业化变革我觉得还是需要一点时间 ，但是我觉得不会特别久。就是像那个欧旺欧三比如说因为我觉得还是很多人会 complain说啊欧旺很厉害。但是他产生的东西就啊 its its就是都是 shit",
+      "original": "I think we've seen the breakthrough year, but commercial transformation still needs some time—though I don't think it'll be very long. Take o3, for example. A lot of people still complain that o1 is impressive, but what it produces is, well... shit."
+    },
+    {
+      "timestamp": 2930,
+      "text": "会让好多人骂嘛对吧就是我觉得他更多的是一个能力的变化原来你看不到这个东西。现在你可以看到了 ，但是到你看到和它变成一个商业化产品 rund很好 ，我觉得是还是需要点时间的 ，但我觉得为什么说二五年是 Agen之年的事我觉得在今年我们可以看到很多东西就是多模态就是把",
+      "original": "A lot of people curse at it, right? I think it's more a change in capability: you couldn't see this before, and now you can. But from seeing it to it becoming a commercial product that runs well still takes time. As for why 2025 is called the year of the Agent—I think this year we'll see a lot: multimodality, turning—"
+    },
+    {
+      "timestamp": 2951,
+      "text": "呃推理就是两件事情就原来是我纯文本的推理变成多模态的推理嗯 ，原来是没有一个开环的一个给一句指令给一个反馈变成一个有有闭环的就是他真的可以自己跟环境交互的这么一个东西原来是看不看不太简单或者原来是一种很初级的状态",
+      "original": "reasoning—two things: reasoning going from pure text to multimodal; and going from open-loop—give one instruction, get one response—to closed-loop, where it can genuinely interact with the environment on its own. Before, that was barely visible, or in a very primitive state."
+    },
+    {
+      "timestamp": 2970,
+      "text": "没有定制化模型 ，今年又会看到很多定制化的模型 ，你要看到很多呃这个分数我们说分数吧 ，先说分数吧 ，分数被大幅度提高。嗯。对我就觉得这个欧本现在做到三十几的东西 ，年底应该都会刷爆 ，可能他们已经刷爆了 ，没有告诉我了。在 AI领域 agent这个词是怎么游来的呀因为现在太多人聊 agent了这个词挺麻了",
+      "original": "There were no customized models; this year we'll see many customized models. And scores—let's talk scores first—scores will rise dramatically. Yeah. What OpenAI has at thirty-something now should be blown past by year's end—maybe they already have and just haven't told me. So where does the word \"agent\" in AI come from? Everyone's talking about agents—the word's gotten worn out."
+    },
+    {
+      "timestamp": 2993,
+      "text": "麻呃 ，是是挺麻烦的 ，这个我其实原来给过一些报告 ，我去讲这个事情 ，我就说 Agent这个最早的时候它其实是一个怎么说呢它其实最早 AI提出来之后提出来这概念之后嗯他就很多地方会用 Agent的这个概念 Agent呢基本上最早是在博弈论里边",
+      "original": "Yeah, it is pretty overused. I've actually given some talks on this. Agent: originally, after AI was first proposed and this concept came up, it got used in many places. Agent最早 basically first appeared in game theory—"
+    },
+    {
+      "timestamp": 3015,
+      "text": "我们讲两个 player或者两个 agent他们在就是剪刀石头部 ，我们会说两个 agent在在玩一个 zersome在个零活游戏 two agentsp plaing aser smeaing对吧然后他在一种就是带博弈的这种场景下一开始在博弈论里面提出来的常用的一个词",
+      "original": "we talk about two players or two agents playing rock-paper-scissors: two agents playing a zero-sum game, right? It was a common term that came out of adversarial game-theory settings at the start."
+    },
+    {
+      "timestamp": 3033,
+      "text": "，然后呢可能是在强化学习里面就是因为从博弈论一直到强化学习这种序列决策问题。在强化学习里面我们说一个一个跟环境交互的这么一个 AI就知叫它 agent agent一个智能体在一个环境里面做交互所以一直这个东西是这个在博弈论和强化学习里面相对来说比较小众的",
+      "original": "Then, in reinforcement learning—because the thread runs from game theory to reinforcement learning and sequential decision problems. In RL, we call an AI that interacts with the environment an \"agent\"—an intelligent agent interacting within an environment. So for a long time this was a relatively niche concept confined to game theory and reinforcement learning."
+    },
+    {
+      "timestamp": 3054,
+      "text": "一个概念。然后呢 ，到了大模型之后突然有一天大家都讲了 eaget，然后呢 ，所以在大模型时代很多时候大家谈 agent就是等价于大模型可以调用外部世界",
+      "original": "Then came large language models, and suddenly one day everyone was talking about agents. So in the LLM era, when people say \"agent,\" it's often equivalent to: a large model can call interfaces into the external world."
+    },
+    {
+      "timestamp": 3067,
+      "text": "的接口。嗯。一般这是现在大家谈 agent一般会等价的事情尤其如果你的他的研究背景是自然语言处理他原来是这辈子他可能原来从来没有接触过一症这个词他他人生中第一次见到 Agent就是说大语言模型不光能输出一个文本还能",
+      "original": "Right. That's generally what people mean by agent nowadays—especially if their research background is NLP: someone who's never encountered the term their whole life sees \"agent\" for the first time as meaning an LLM that can not just output text but also—"
+    },
+    {
+      "timestamp": 3086,
+      "text": "去调一个外界对调动外部世界他到底是调 API的也好 ，还是屏幕上点一下无所谓 ，反正是大语言模型可以调动外部世界。所以从我觉得从 23年开始你大家熟知的最火爆的 Age概念就是这件事情大语言模型",
+      "original": "act on the external world. Whether it calls an API or clicks somewhere on a screen, doesn't matter—the point is the LLM can act on the external world. So from 2023 on, the hottest agent concept everyone knows is exactly this: large language models—"
+    },
+    {
+      "timestamp": 3103,
+      "text": "可以调用外国世界。那其实本质上还是输出了一段文字报对吧啊他但是呢我觉得到这个 ofpereate这个时刻时间呢反倒是很多概念终于混合起来了 ，因为真的有一个模型",
+      "original": "can act on the external world. Which, at its core, is still just outputting a piece of text, right? But I think by the time of OpenAI's Operator, a lot of concepts finally merged together—because there's finally a model"
+    },
+    {
+      "timestamp": 3117,
+      "text": "他跟这个环境做交互 ，然后你会训练它。因为强化学习终于最后回来了对不对嗯 ，或者说他把强化学习原来强化学习这对概念又就合并了。因为他最后把把大语言模型和强化学习合并在一起有了 opperaten对吧所以两边都有自己的 Agen之后跑到一起了也可以挺好的。",
+      "original": "that interacts with its environment, and you train it. Reinforcement learning finally came back, right? Or rather, it brought the old RL concepts back together—because it merged LLMs with reinforcement learning, giving us Operator. So both camps had their own agents, they ran into each other—and it's all worked out pretty well."
+    },
+    {
+      "timestamp": 3139,
+      "text": "现在 OpenI说 Opperate是他们的首批智能体首批 Ae之一未来会推出更多的智能体。你对于这些尚未发布的 Age有哪些预期啊能做一些猜想我觉得这首先两种事情吧 ，一个是产品上就产品上很很显然其 UIA症只是一种形态嘛",
+      "original": "Now OpenAI says Operator is one of their first agents—one of the first agents—and more agents will be released in the future. What expectations do you have for these unreleased agents? Can you make some guesses? I think there are really two things here. First, in terms of product: obviously the UI agent is just one form."
+    },
+    {
+      "timestamp": 3156,
+      "text": "对吧他也因为因为pI比如说在苹果里面 OpeI也也也也集升到苹果里面去了嘛 ，对吧它是不是可以调用苹果里面这种操作系统里面的 API，这个会被他点了要更更智能一些对不对它是不是可以更一些因为它其实这个产品现在是没有提供 API的",
+      "original": "Right? And also—for example, on the Apple side, OpenAI has been integrated into Apple, right? Can it call the APIs inside Apple's operating system? That would make it smarter, wouldn't it? It could do more, because actually this product doesn't currently provide an API."
+    },
+    {
+      "timestamp": 3174,
+      "text": "。但是他肯定跟大公司已经开始合作了。嗯对他提的perate未来嘛但是这是欧巴一贯套路嘛他说未来他其实已经跟先先这个早期用户都合作起来了所以肯定有些早期用户已经集成了这个东西那这些早期用户提成的时候他他不一定非要去点对吧他可以把这个",
+      "original": "But they must already be cooperating with big companies. Yes—when he talks about Operator's future, well, that's OpenAI's usual playbook: when he says \"in the future,\" he's actually already working with early users, so some early users have surely already integrated it. And when these early users integrate it, they don't necessarily need the API—they can just have the"
+    },
+    {
+      "timestamp": 3194,
+      "text": "呃代码公开给我本来对吧然后你其实也可以写代码或者做一些别的事情就是它其实形态有很多就是一个所以我觉得它推出不同形态或者跟别的公司合作去嵌入这个 operate，这是很自然的产品上的形态。第二呢就是这个版本肯定只是一个 opperate对吧后面有 operatalV2",
+      "original": "code made available to them, right? Then you can write code or do other things. So there are many possible forms. I think it's natural, product-wise, that they'll release different forms or partner with other companies to embed Operator. Second, this version is definitely just Operator, right? There will be Operator V2,"
+    },
+    {
+      "timestamp": 3215,
+      "text": "OperatalV3对吧或者说他觉得这个模型不好 ，我重新换了技术模型 ，我叫做 Operatao对吧有可能。我觉得今年肯定会就至少特别简单 ，他今年那个榜单 OSword才 30多嗯。这肯定不是欧pen的风格对吧 ，今年肯定给你干到七八十。所以可见的是未来会有更多的 agent被推出",
+      "original": "Operator V3, or maybe they think the model isn't good enough, switch to a new underlying model, and call it Operator X—anything's possible. I think this year, at the very least, it's really simple: their benchmark on OSWorld was only in the thirties. That's definitely not OpenAI's style—they'll definitely push it to seventy or eighty this year. So it's clear more agents will be released in the future."
+    },
+    {
+      "timestamp": 3235,
+      "text": "那这些 agent是不是会成为一个生态系统还早还早 ，我觉得就是就像我们之前聊过很多嘛 ，就是我觉得当当这个东西普及了之后 ，它必然会成为生态系统 ，因为就是如果你的工资 80%都是 A症做成的 ，那它必然会成为生ne系统",
+      "original": "Will these agents become an ecosystem? It's still early—still early. But as we've discussed a lot before, I think once this thing becomes widespread, it will inevitably become an ecosystem, because if 80% of your work is done by agents, then it will inevitably become an ecosystem."
+    },
+    {
+      "timestamp": 3252,
+      "text": "。但是你现在有一个，他就是大部分人愿意花他 80%的时间上这个 Agent去做他的活儿。对吧 ，这个事儿还有一点时间大家会看到很多这样的产品出现的经验。必须要有机做模型的公司才能做 agent吗 ？就是没有机做模型创业公司能做吗 ？",
+      "original": "But right now, the question is whether most people are willing to spend 80% of their time having agents do their work. That will still take some time, and everyone will see lots of such products emerge. Must you be a company with foundational models to build agents? Can startups without foundational models do it?"
+    },
+    {
+      "timestamp": 3270,
+      "text": "是这样的 ，我还跟挺多的创业公司挺挺熟的就是 agent的嗯这个事情呢其实创业公司也可以做也可以做为什么呢是因为就像我们之前说过的对吧就是 Asian它有多么态它其实当然变化性更好。当然它所需要的数据和很多领域知识也会更复杂",
+      "original": "Here's the thing—I know quite a few startups in this space. Yes, startups can do agents too, and here's why: as we said before, agents are multimodal, which actually gives better adaptability. Of course, the data and domain knowledge required are also more complex."
+    },
+    {
+      "timestamp": 3290,
+      "text": "。而且因为它的 scope变得越来越大了 ，是不是就至少在欧冠亚现在的模型它还没有办法覆盖那么长尾的一个分布因为你想世界上的软件和网站有那么多",
+      "original": "And because the scope keeps getting bigger—at least with OpenAI's current models, they can't cover such a long-tail distribution, because there are so many software programs and websites in the world—"
+    },
+    {
+      "timestamp": 3305,
+      "text": "它就算 99%了 ，它那个一对吧 1%的网站或者一%的软件依然是巨量的。所以对于创业公司来说 ，其实我美国呃中国的这样的 Ag职公司少一些 ，因为它本质上是一个 2oB服务的工作嘛",
+      "original": "even if it covers 99%, that remaining 1% of websites or software is still a huge amount. So for startups—actually, there are fewer such agent companies in China, because it's essentially a 2B-type service business."
+    },
+    {
+      "timestamp": 3321,
+      "text": "。 ，因为就是如果你去看这样的就 1%的话 ，那可能是个 to b trl的服务工作 ，这个事儿在中国比较难做。但是在美国其实得有个 10 10多家。哦 ，有有有做出来这样的 agent的公司 ，然后他们都会在各种垂类。有一些是做客服的 ，有一些是做一些传统行业 ，比如说",
+      "original": "If you look at that 1%, it's probably a 2B service job, which is hard to do in China. But in the US, there are actually a dozen or so companies that have built such agents, and they work across various verticals. Some do customer service, some work in traditional industries—like"
+    },
+    {
+      "timestamp": 3340,
+      "text": "这个有做通用 egent的也有去做传统服务行业的 ，有一些比如说快递公司对吧。比如说一些这种物流公司这种物流公司或者说有一些传统的商业公司一些中小的企业的商业公司 ，他可能报报税啊 ，做做这种客单啊这些这些",
+      "original": "some build general-purpose agents, others serve traditional service industries—delivery companies, for example, or logistics companies, or traditional commercial companies, small and medium-sized businesses—handling tax filing, customer orders, that kind of thing."
+    },
+    {
+      "timestamp": 3361,
+      "text": "有很多这样的公司 ，所以找公司我觉得在美国的话 ，大家是有垂类的一些机会的至少因为我们不确定这个事儿欧公应该会不会有个巨大的模型把所有事都做了 ，我们不确定对吧在他做到这件事情之前那个小公司肯定有欧公安因为这是这个这个这个可能性太大了。所以小公司他可能可以在某个垂类上更好的数据累积",
+      "original": "There are many such companies. So for companies in the US, there are vertical opportunities—at least because we don't know whether OpenAI will eventually build a giant model that does everything. We don't know, right? But before they accomplish that, small companies definitely have a chance, because the possibility space is huge. So small companies can accumulate better data in a particular vertical—"
+    },
+    {
+      "timestamp": 3381,
+      "text": "对吧在欧genigh的大规模强化学习魔爪还没有按到这个领域的时候他有机会。嗯哎 ，你你刚才讲 agent的定义就是说呃大于模型掉东外部世界嘛然后我脑海里出现了一个就是从 openhigh的那个产品形态就是那个对话框里突然伸出了很多只手 ，然后往外部世界里抓的那个",
+      "original": "right, before OpenAI's large-scale reinforcement learning reaches that domain, they have an opening. Hey—when you described the definition of an agent earlier, that it's a model reaching out to the external world, an image popped into my head: from OpenAI's product form, the chat box suddenly sprouting many hands, grabbing at the outside world."
+    },
+    {
+      "timestamp": 3403,
+      "text": "画面。是啊 ，因为确实是这样 ，他其实也不是很多只手啦 ，可能就是鼠标键盘嘛。哦。对吧 ，它就鼠标键盘其实就是手嘛 ，因为你看这个 oppeat就是就是鼠标它的动 ，然后键盘的输入嘛。哎 ，你推测 Opender这个 opperate需要多少的硬件资源啊 ？这个很难说啊 ，我这个很难说就是因为大家也不知道它这个模型多大 ，但是",
+      "original": "Yes, that's exactly right—well, not many hands, really, just a mouse and keyboard. Oh, right—the mouse and keyboard are essentially the hands, because Operator is just mouse movements and keyboard input. So, do you have a guess about how much hardware Operator requires? Hard to say, really hard to say, because nobody knows how big the model is, but—"
+    },
+    {
+      "timestamp": 3425,
+      "text": "啊如果它是基于 GPT 4O的 4O那个模型可不大。这个 4O那个模型是比较小的一个模型。但是它有可能是四欧的某一个大点的版本 ，但是我们推我觉得它既然这么说了 ，那肯定不是一个特别大的模型",
+      "original": "if it's based on GPT-4o, well, 4o is not a big model. It's a fairly small model. But it could be a larger version of 4o. Still, I think since they framed it this way, it's probably not a particularly large model."
+    },
+    {
+      "timestamp": 3443,
+      "text": "。应该也不需要人数众多来做。做科研肯定是不需要 ，但做产品肯定还需要很多人啊 ，他但是我觉得。卡的话就是很难说啊 ，因为我我只能说他应该不是那种育训的那种就是要 100卡级别 ，我觉得肯定不是应该应该远比这个小",
+      "original": "It probably doesn't need huge numbers of GPUs either. For research, definitely not—but for building a product, you'd still need a lot of people. As for GPUs, it's hard to say. All I can say is it's probably not one of those training runs that needs a hundred-GPU class setup—I'm sure it's far smaller than that."
+    },
+    {
+      "timestamp": 3462,
+      "text": "。但是他中间做了多少步的研究对吧 ，这就不知道了 ，因为我们不能总看最后一步他训练成的那一把了 ，他肯定是一个相对小的规模的 ，因为这个模型肯定不大。从商业角度看它的商业模式可能是什么样嗯如我们觉得是首先是它的商业模式是说它首先它的前提",
+      "original": "But how many intermediate research steps they went through—there's no way to know, because we can't just look at the final training run. It's definitely a relatively small scale, because the model itself can't be big. From a business perspective, what might its business model be? I think, first, the premise of the business model"
+    },
+    {
+      "timestamp": 3480,
+      "text": "是这个东西真的可以你在它托管的时候帮你做事儿。这个事儿如果存在了之后我觉得嗯还是清楚的因为它就是你花花钱买时间嘛但是这个事儿本质上是提提高生产力的事情就是你你愿意为你多的时间",
+      "original": "is that this thing can genuinely do things for you while it's running on your behalf. Once that exists, I think the model is fairly clear—it's essentially paying money to buy time. It's fundamentally a productivity play: how much are you willing to pay for your extra time,"
+    },
+    {
+      "timestamp": 3498,
+      "text": "那多的这个你多的这个维度花多少钱吗就是相当于你雇那个秘书嘛或者雇这个员工嘛所以理论上这也是美国 2B aget公司的这种逻辑嘛 ，就是我可以就是 AI员工那个员工比你原来的人便宜或者说我你多招一个人需要多少钱 ，但是我现在定的这个 AI员工更便宜",
+      "original": "for that extra dimension of your time? It's like hiring a secretary or an employee. So in theory it follows the same logic as US 2B agent companies: I can offer you an AI employee who's cheaper than a human, or—the cost of hiring one more person versus this AI employee at a lower price."
+    },
+    {
+      "timestamp": 3518,
+      "text": "。但是核心是说你真的能成是真的是个员工能成了之后还是这个钱应该是很容易收回来的。从技术角度看 Operator它能够为未来更高级别的 AI奠竞技术吧如果 opperatr是个过度性的产品啊 ，那它在 AI实现更更高智能水平上他能扮演什么角色吗 ？就是说首先我一直有个观点是说智能其实分两块。嗯",
+      "original": "But the core is: once it can genuinely perform like a real employee, the money should be easy to recoup. From a technical perspective, can Operator lay the technical groundwork for more advanced AI? If Operator is a transitional product, what role does it play in achieving higher levels of intelligence? Well, first, I've always held the view that intelligence actually has two parts."
+    },
+    {
+      "timestamp": 3540,
+      "text": "一块是这种纯文本模态的这种推理还有一种呢其实是呃是这种视觉信号的推理 ，它其实不太一样。然后我觉得这个 operator现在来看它其实没有真的到物理世界里面去 ，它还是在一个软件",
+      "original": "One is pure text-modal reasoning; the other is reasoning over visual signals—and they're actually quite different. And I think Operator, as it stands, hasn't really entered the physical world. It's still operating at the software"
+    },
+    {
+      "timestamp": 3559,
+      "text": "网页层面。网页其实它的这种物理的感觉其实没有那么多网因为网页大部分是为人浏览设计的对吧还是为了人浏览而设计的所以它是文本概念比较比较比较强的一个东西",
+      "original": "and web-page level. And web pages don't have that much of a physical feel, because web pages are mostly designed for human viewing, right? They're designed to be browsed by people, so they're a thing where text-based concepts are relatively dominant."
+    },
+    {
+      "timestamp": 3575,
+      "text": "所以我觉得这个东西是 openI表示的一个信号是说我希望有更同我希望这个智能不光有纯抽象的望欧三这样的抽象的逻辑推理",
+      "original": "So I think what this signals—what OpenAI is signaling—is: I want more; I want intelligence to be more than just the purely abstract logical reasoning of something like o3."
+    },
+    {
+      "timestamp": 3589,
+      "text": "。我也希望它有视觉世界里的这种推理。它现在是展现出的第一种可能性是在一个网页里网页其实是你把文本图像化了对吧对还是不是说你还本身还是文本对吧所以我只是说它只是展现了这个可能性的开端",
+      "original": "I'd also love to see it have this kind of reasoning in the visual world. The first possibility it's showing is within a web page — a webpage is really just turning text into images, right? Or rather, it's still fundamentally text, right? So I'm just saying it's only the beginning of showing what's possible."
+    },
+    {
+      "timestamp": 3607,
+      "text": "他没有把这个可能性真正拓出去。我觉得他真正我觉得比如说有一天他真的有一个这个 AI在你比如说在物理世界里他能把这个智能从逻辑抽象的世界到物理世界 ，比如说我跟你比如说呃你你你要去",
+      "original": "It hasn't truly expanded that possibility yet. What I think would be real — for example, someday if there's actually an AI in the physical world, capable of taking intelligence from the logical, abstract world into the physical world — like, say, you want to"
+    },
+    {
+      "timestamp": 3623,
+      "text": "在你家里面找找找你的袜子对吧收拾行你的时候找袜子就像是需要物理世界的推理的或者说我想去收拾个什么东西 ，它需要有物理时间对吧你希望有一天有这个东西能够智能从逻辑抽象的文本到物理学里面 ，这个事儿我觉得也是",
+      "original": "find your socks at home, right? Finding socks while packing is something that requires physical-world reasoning. Or say I want to tidy something up — that takes real physical time, right? You'd hope that someday something could carry intelligence from logical, abstract text into the physical world. That's something I think"
+    },
+    {
+      "timestamp": 3641,
+      "text": "啊挺有意思的但欧布还没做欧布恩还是聚焦在这个理论所以我就觉得他是把能力拓展了 ，但是智力上限啊你他还没有因为它纯逻辑的推理呢 ，他也没有比欧三强",
+      "original": "is pretty interesting, but OpenAI hasn't done it yet — they're still focused on theory. So I think they've expanded capability, but the ceiling of intelligence — they haven't raised it, because in purely logical reasoning, they're not stronger than o3."
+    },
+    {
+      "timestamp": 3656,
+      "text": "呃 ，他如果比上物理世界的推理呢 ，他也没到物理世界 ，但是呢我觉得它是一个信号就是本来它是个 90度的指针一直往往北走可能北斗性是这个呃可能是这个这个土领奖或者诺贝尔奖对吧。然后呢右边一条指针是物理世界里面的",
+      "original": "And if you compare it to physical-world reasoning, it hasn't reached the physical world either. But I think it's a signal. Originally it was a 90-degree needle pointing north — and that direction might lead to a Turing Award or a Nobel Prize, right? And then there's another needle pointing toward the physical world."
+    },
+    {
+      "timestamp": 3675,
+      "text": "嗯的智能 ，然后呢 ，他现在可能原来是一直都是 90度的 ，现在 90度往右扩了一点 ，可能到了 80度。 ，所以你不知道他会往哪里走。所以他是伸向物理世界 ，就是那个手好像刚刚想想伸升过去 ，但是又还没升到",
+      "original": "That's intelligence in the physical world. It used to be fixed at 90 degrees, and now it's expanded a bit to the right, maybe down to 80 degrees. So you don't know which way it will go. It's reaching toward the physical world — that hand seems to want to stretch over there, but it hasn't gotten there yet."
+    },
+    {
+      "timestamp": 3692,
+      "text": "没到还没升到对是一种信号对它是个信号 ，它才会激发你的一些想象 ，所以你就很你很期待说我公家最后你推出什么东西了。你觉得我不到最后会走向物理世界吗 ？这是个好问题嗯 ，就是我觉得从商业上物理世界的钱是难赚的",
+      "original": "It hasn't arrived yet. It's a signal — and signals spark your imagination. That's why you're so curious about what they'll ultimately release. Do you think it will eventually move toward the physical world? That's a good question. I think, commercially, money in the physical world is hard to make."
+    },
+    {
+      "timestamp": 3710,
+      "text": "。所以欧班一定会先从数字世界赚钱 ，但能不能走到物理世界这就不知道了其实美国也有公司专门做物理世界的智能嘛比如说 physical intelegence。嗯就是美国的一家就是专门注重物理世界的这种大模型与训练的公司也不知道他能不能走成",
+      "original": "So OpenAI will definitely make money in the digital world first — whether it can reach the physical world, who knows. Actually, in the US there are companies focused specifically on physical-world intelligence, like Physical Intelligence — a US company specializing in foundation models and pre-training for the physical world. Whether they'll succeed is unclear too."
+    },
+    {
+      "timestamp": 3727,
+      "text": "所以呃但我觉得对于欧本来说他其实没有必要自己走了他可以投资嘛因为就像欧布来当年把自己的机器人团队裁了对吧 ，他后来就投资就可以了。嗯。嗯",
+      "original": "So for OpenAI, I think there's really no need to do it themselves — they can just invest. Just like OpenAI laid off its own robotics team back then, and afterwards just invested instead. Hmm. Yeah."
+    },
+    {
+      "timestamp": 3740,
+      "text": "。他做那个大脑就好了。对他做大脑就好了 ，因为大脑确实赚钱快嘛。如果 Agen在未来成为主流 ，你觉得人类和他的和 AI的协作方式会有哪些变化 ？我我觉得这个事情还挺挺有意思的",
+      "original": "They just build the brain. Right — building the brain is enough, because the brain makes money faster. If agents become mainstream in the future, how do you think the way humans collaborate with AI will change? I think this is a really interesting question."
+    },
+    {
+      "timestamp": 3754,
+      "text": "，我觉得两件事情我可能会想聊一聊可能会发生变化的第一件事情是 agent和人的交互模式是不是可以更交互一些比如说他是不是一定要一个人",
+      "original": "There are two things I'd want to talk about that might change. The first is whether the interaction model between agents and people can become more interactive. For example, does it really have to be that you"
+    },
+    {
+      "timestamp": 3768,
+      "text": "我把我要做的什么事情一五一十跟你讲清楚。然后这个 agent去执行就是虽然这个 AI，你看它是个闭环的对吧就是我可以跟你对话 ，我也可以跟物理世界交互。但是你依然需要把你的指令说的很清楚。",
+      "original": "explain everything you want done in full detail, and then the agent goes off and executes it? Even though this AI is a closed loop — it can talk with you and also interact with the physical world — you still have to state your instructions very clearly."
+    },
+    {
+      "timestamp": 3784,
+      "text": "那有没有可能一个 AI跟你的交互次数变久了之后他比较懂你。嗯。对不对就是有一个 AI，比如说呃嗯我我我我比如说你经常去淘宝或者黑猪买酒买机票订酒店",
+      "original": "So is it possible that after an AI interacts with you for a long time, it comes to really understand you? Right. Like, say there's an AI that knows you often buy wine, book flights, and reserve hotels on Taobao or Fliggy."
+    },
+    {
+      "timestamp": 3802,
+      "text": "。他能知道以后你买机票就是去黑猪买机票用你的会员号去买机票去买酒店。这个事儿是有没有可能这个会有一种个性化的方式然后现在其实是补个性化的 ，它通常相对来说还是一个比较通用的",
+      "original": "It could learn that from now on, when you buy flights, it books them on Fliggy using your membership number — flights and hotels. Is that possible? A kind of personalization — because right now it's non-personalized; it's still relatively generic."
+    },
+    {
+      "timestamp": 3818,
+      "text": "这个智能体。对。然后呢对吧你需需要每一次跟他讲清楚指令他是 instructionforwing好有没有可能可能 personalize这个 AI能够有一种比较好的记忆的模式。嗯。然后他是真的能够",
+      "original": "That kind of agent. Right. And you need to spell out instructions every time — it's instruction-following. Could an AI be personalized, with a good memory model? And then it could really"
+    },
+    {
+      "timestamp": 3834,
+      "text": "呃能够你不需要说这么详细。所以现在其实 AI还是一种人在适应 AI的过程 ，就是相当于有个新的 AI了。对吧因为有人你看如果网上最近还有个帖子特别火就是推w特上就是说呃有人说我觉得欧旺不好用 ，但后来我发现是我们使用欧旺的方式错了。嗯",
+      "original": "— you wouldn't need to be so detailed. So right now, AI is still a process of humans adapting to AI — there's a new AI, and we adapt. Right? You see, there's a viral post online recently on Twitter saying: \"I thought o1 wasn't good to use, but then I realized we were using it wrong.\""
+    },
+    {
+      "timestamp": 3855,
+      "text": "对吧因为对就是说因为大家原来习惯穿GPT吧 ，就是跟你说一句话也不说全对吧 ，就跟你聊聊对吧现在欧旺不行欧旺你把指令得说全了 ，他把想个 20分钟帮你把活干了对吧。其实人在适应你说有没有可能这个 AI最后能够适应人所以我觉得这是一个大的变化",
+      "original": "Right — because everyone was used to ChatGPT, where you say half-finished sentences and just chat. But o1 doesn't work that way — with o1 you have to give complete instructions, then it thinks for 20 minutes and gets the job done. So humans are the ones adapting. Could AI eventually adapt to humans instead? I think that would be a big change."
+    },
+    {
+      "timestamp": 3873,
+      "text": "就是就是我觉得是一个可能比较深层次比较难的一个问题长期来看还有一件事情就是说当第二个也是比较有意思的问题是说当嗯大家习惯于使用一个 AI之后会不会有有新的不一样的地方因为现在属于大家都这世界上没有 AI",
+      "original": "It's a deeper, harder question, I think, for the long term. There's another interesting question: once people get used to using AI, will new, different things emerge? Because right now, the world has no AI"
+    },
+    {
+      "timestamp": 3891,
+      "text": "那么告诉你有个产品。你可以跟他聊一下对不对但如果以后真的是每个人都习惯于使用 AI，他还会这样的模式吗 ？比如说 GUIA整体他他因为 GUI是因为这个世界不为 AI设计。",
+      "original": "— someone hands you a product and says, you can chat with it, right? But if everyone is truly accustomed to using AI in the future, will that model still hold? For example, GUI — GUIs exist because the world wasn't designed for AI."
+    },
+    {
+      "timestamp": 3905,
+      "text": "对吧所以你需要个 GUIgent，但是如果这个世界以后真的很多人在用 AI了 ，这个所有软件的界面会会发生一些改变就是它会留两扇门对吧一扇是给 Ain的一扇是给人的",
+      "original": "Right? So you need a GUI agent. But if many people are really using AI in the future, the interfaces of all software will change — there'll be two doors: one for agents, one for humans."
+    },
+    {
+      "timestamp": 3919,
+      "text": "。这就不知道 ，所以我觉得这是一个好的问题但是呃我觉得交互模式的改变肯定是一个先普及在改变的过程。也有可能这个事儿就变成了 ，反正你别管这个 AI就是这样 ，你用吧只要人去适应也可以嘛就像很多人一开始的时候觉得",
+      "original": "That's hard to say. But I think changes in interaction will definitely be a process of adoption first, then change. Or maybe it just becomes: whatever, this is how the AI is, just use it — humans adapting is fine too. Like how many people initially thought"
+    },
+    {
+      "timestamp": 3939,
+      "text": "手机一定要有键盘对吧 ，后来不也就适应了吗 ？因为我是做强化学习的 ，所以这个对我来说肯定是一个很好的信号因为其实我们讨论这件事情也觉得这是一个今年可能整个学术界也好 ，还是说整个工业界也好 ，大家都会",
+      "original": "phones had to have keyboards, right? And eventually they adapted anyway. Since I work in reinforcement learning, this is definitely a good sign for me — because in our discussions, we felt this is something the whole academic community and industry"
+    },
+    {
+      "timestamp": 3955,
+      "text": "在这个多么太推理和交互上面花功夫的一件事情 ，然后 Open就是在今年大项大家对 ，所以对我自己研究也是有影响的是吧这就只能让我我原来想的事情是那要不我们再想点",
+      "original": "will be putting effort into this year: multi-turn reasoning and interaction. And OpenAI drove that this year. So it does affect my own research — it makes me think, maybe I should work on"
+    },
+    {
+      "timestamp": 3971,
+      "text": "后年欧国宴会后年大家会做什么先做了对吧因为你别上来就做了之后人家再发一个什么东西你又落后了。所以这个事儿我觉得对于学术界大家考虑的问题就是嗯",
+      "original": "whatever everyone will be doing the year after next, and do it first. Because otherwise, by the time you start, someone releases something and you fall behind again. So I think the question for academia is:"
+    },
+    {
+      "timestamp": 3984,
+      "text": "做点啥其实是一个很好的问题 ，因为你别做了之后我不给你全做了。哦 ，你有答了吗对对对 ，我觉得还没有想的特别具体 ，我觉得是想了一些非常 high level的反正也就反正过年嘛再想想。",
+      "original": "\"What should we do\" is actually a great question, because if you don't do it, I won't do it all for you. Oh, so you have an answer? Yeah, I think I haven't thought it through in much detail yet—just some very high-level ideas. Anyway, it's the New Year, I'll think about it some more."
+    },
+    {
+      "timestamp": 4000,
+      "text": "2025年你预测的技术演技方向是什么呀 ？你有什么看好的应用落地的方向吗 ？因为我觉得不会出现特别多新的 ，我觉得更多 25年我的判断还是嗯大就是",
+      "original": "What technology trends do you predict for 2025? Do you see any promising directions for real-world applications? My sense is there won't be a lot of new ones—for 2025, my judgment is it's mostly about"
+    },
+    {
+      "timestamp": 4013,
+      "text": "主赛道的这个大的竞争。 25年我觉得比较糟糕的事情就是好的事情就是怎么说呢我觉得好的事情是这个技术其实开始接近一些拐点。但是坏的事情是这些拐点太共识了",
+      "original": "big competition on the main tracks. In 2025, the good news—well, how to put it—the good news is that the technology is actually approaching some inflection points. But the bad news is those inflection points are too much of a consensus."
+    },
+    {
+      "timestamp": 4029,
+      "text": "。大家基本上在看的东西都差不多大家觉得要做的东西都差不多比如多么泰啊。要去做一些这个物理世界还是软件世界也还要去做交合做 reasoning要去做那这个 agent，所以他太共识了太共识的时候你希望有一个东西他突然没有想到长出来 ，我觉得是挺难的",
+      "original": "Everyone is looking at pretty much the same things; everyone thinks they need to build pretty much the same things—multimodality, bridging the physical world with the software world, reasoning, agents. It's just too much of a consensus. When things are that consensual, it's hard to hope something unexpected will suddenly emerge."
+    },
+    {
+      "timestamp": 4048,
+      "text": "我觉得非共识的角度上面比较容易出现一个突然成长起来的一个一个一个就是一个品也好一个新东西好共识下面是挺难共识就会出现",
+      "original": "I think things that suddenly take off—a product or something new—are more likely to come from non-consensus angles. Under consensus, it's very hard. Consensus leads to"
+    },
+    {
+      "timestamp": 4062,
+      "text": "巨头们的主战场对所以我倒觉得我我会觉得今年应该还是一个技术眼镜的年份。所以我大家的建议就是说那我们不妨想想 26年搞点啥。25年提前开始做对吧是不应到了 26年就会有新东西出现。就像你上次说现在是大家都开着坦克往前跑。因为太共识了 ，所以就变成了有一些这个大公司在很重壮的往前走",
+      "original": "the giants' main battlefield. So I'd actually say this year is still a year of technology evolution. So my advice to everyone is: let's start thinking about what to do in 2026—begin early in 2025, so that by 2026 something new will emerge. Like you said last time, everyone is charging forward driving tanks. Because it's all so consensual, some big companies are just plowing ahead with heavy machinery."
+    },
+    {
+      "timestamp": 4089,
+      "text": "。你自己开个摩的是不行的。对开摩托 ，但是你开摩的你可以走乡间小道嘛对吧你你你别在那个高 ，你别在那个高架上那人家开坦克你确实比不过呀 ，那你乡间小道人家坦克不一定往那开嘛这就可以。最后问你一个小问题啊 ，我们知道你的工作最近几个月其实发生了一些变化 ，有没有什么想给大家分享的以及为了你的研究方向会是哪些方面",
+      "original": "And riding a motorcycle won't cut it. Right, riding a motorcycle—but on a motorcycle, you can take the country lanes, right? Just don't stay on the highway—on the highway, you really can't beat the tanks. But on country lanes, the tanks may not go there—that works. Last question for you: we know your work has changed somewhat in recent months. Anything you'd like to share, and what will your research directions be going forward?"
+    },
+    {
+      "timestamp": 4114,
+      "text": "一月底其实有一个我们积极学习顶顶会 ACML它是 intononfrecechinerning是个 dealine然后呢我们本来有一些 paper，后来那个 deepsek还有这个 appreder放出来我们想算了不投了",
+      "original": "At the end of January there was a major machine learning conference—ACML—and the submission deadline was coming up. We had some papers, but then DeepSeek and this other model came out, and we figured, forget it, let's not submit."
+    },
+    {
+      "timestamp": 4129,
+      "text": "结论都被人说了不投了一大影响就是我们可以放假了。所以我也会开始想嘛 ，就当然我们还是有些论文可以投了就是我开始想的问题就是我我会就这个进展会让我开始想就是那学术界应该怎么找自己的定位",
+      "original": "The conclusions had already been stated by others, so we didn't submit. The big impact: we get a vacation. So I've started thinking—we still have some papers we could submit, but the question I keep coming back to is: how should academia find its own position given this progress?"
+    },
+    {
+      "timestamp": 4147,
+      "text": "所以我会觉得学术界可能要去想的事情就是嗯。学术界应该去就是这些非共识或者探索其实是学术界应该去做的事情。应该去提前去想就是如果你这个事儿",
+      "original": "So I feel like what academia needs to think about is—academia should be doing the non-consensus work, the exploration. It should think ahead: if something"
+    },
+    {
+      "timestamp": 4163,
+      "text": "是 openAI一定要做的事儿 ，那么对于学术界来说 ，那可能你最好选择不去做。就是一样的困当时说嘛 ，当时他讲过一个话叫如果你现在读 AI的 PHD，那么你不应该做大语言模型。嗯这当然他的话一直很极端啊 ，他经常会",
+      "original": "is something OpenAI is definitely going to do anyway, then for academia, you're probably better off not doing it. It's the same dilemma he once described—he once said something like: if you're doing an AI PhD now, you shouldn't work on large language models. Of course, his statements are always extreme; he often"
+    },
+    {
+      "timestamp": 4181,
+      "text": "讲一些就是为了反驳反驳的话 ，但他这些话其实是有道理的。因为呃对于做研究来说 ，如果你现在做这件事情一年之后我们的大公司做出就是所有方向都做的比你好 ，那那确实没有意义嘛但是我觉得学术界来说就是你可以去探索一些没谱的东西 ，但这个美谱的东西因为 AI变化的很快 ，说不定两三年之后",
+      "original": "says things just to be provocative, but there's real truth in them. Because in research, if you work on something and a year from now the big companies do it better in every direction, then it really is meaningless. But I think academia can explore things that seem far-fetched—because AI changes so fast, in two or three years"
+    },
+    {
+      "timestamp": 4203,
+      "text": "它就是对的。比如说我们讲的这个 agent之间对吧如果每个人有一个 agent他的交互模式应该是什么其实是一个特别有意思的问题。其实我觉得这是这种问题就是我觉得这是一个真正的 mute agentroblem而不是说你去搞很多 agent去解决一个点网页的任务那这件事情其实是没有意义的因为欧官直接会在他的这个推土机上把这坦克车上全全给做",
+      "original": "those things might turn out to be right. For example, what we talked about: if everyone has their own agent, what should the interaction patterns between them be? That's a really interesting question. I think that's a true multi-agent problem—not sending lots of agents to complete some webpage task, which is pointless, because OpenAI will just bulldoze all of that with its tanks."
+    },
+    {
+      "timestamp": 4227,
+      "text": "但是如果我们去可以去想一想哎这个世界上如果大家都用 A卷头。它的交互模式应该是怎么样的对吧就是这个有没有一个个性化的 AI或者说人给他提供反馈和介入的时候应该",
+      "original": "But we can think about it: if everyone in the world is using AI, what should the interaction patterns look like? Is there a personalized AI, and what signals should it take when humans give it feedback or step in?"
+    },
+    {
+      "timestamp": 4241,
+      "text": "提供什么样的信号因为人可以给很多的反馈 ，他不光是说我给你一个成功的例子跟你一个错误的例子对吧这些问题我觉得都是很开放的那这些问题我觉得反而是学术界可以去想 ，当然我只是最后说了一下就是我自己还一直在去想想我觉得反而可能也是让学术界说有些问题就别做了",
+      "original": "Humans can give a lot of feedback—it's not just \"here's a success example, here's a failure example,\" right? These are all very open questions, and I think these are exactly the questions academia can explore. I'll just add in closing that this is what I keep thinking about—maybe it's also a way to tell academia: there are some problems you just shouldn't work on."
+    },
+    {
+      "timestamp": 4261,
+      "text": "你去想一点更开放的问题 ，说不定两三年之后这件事儿就会变得很重要。",
+      "original": "Think about more open questions instead—in two or three years, they might become really important."
+    },
+    {
+      "timestamp": 4276,
+      "text": "好啦 ，这期节目就是这样 ，如果你喜欢我的节目 ，欢迎前往腾讯新闻小宇宙苹果 podcast喜马拉雅 QQ音乐订阅张小俊商业访谈录。如果你有其他想邀请的嘉宾想听的内容或者你有任何想探讨的话题",
+      "original": "Alright, that's it for this episode. If you enjoy the show, head over to Tencent News, Xiaoyuzhou, Apple Podcasts, Ximalaya, or QQ Music to subscribe to Zhang Xiaojun's Business Interviews. If there's a guest you'd like us to invite, content you'd like to hear, or any topic you'd like to discuss,"
+    },
+    {
+      "timestamp": 4295,
+      "text": "都欢迎各位听众朋友们在评论区里留言那我们下集再见 ，拜拜。",
+      "original": "leave a comment below. See you next episode—bye-bye!"
+    },
+    {
+      "timestamp": 4304,
+      "text": "Casea",
+      "original": "Casea"
+    },
+    {
+      "timestamp": 4309,
+      "text": "We can beaking it the do",
+      "original": "We can beaking it the do"
+    },
+    {
+      "timestamp": 4314,
+      "text": "I want we can bo",
+      "original": "I want we can bo"
+    }
+  ],
+  "cover": "/covers/pod-2025-01-24-088-zhang-xiaojun.jpg"
 }
