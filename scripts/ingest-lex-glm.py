@@ -40,12 +40,12 @@ UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chr
 
 CATEGORIES = ["AI 前沿", "科技与产品", "金融与宏观", "军事与地缘"]
 SHOW_META = {
-    "show": "Lex Fridman 播客（中文精读）",
+    "show": "Lex Fridman Podcast",
     "showId": "lex-fridman-cn",
-    "showName": "Lex Fridman 播客（中文精读）",
-    "showRaw": "Lex Fridman 播客（中文精读）",
+    "showName": "Lex Fridman Podcast",
+    "showRaw": "Lex Fridman Podcast",
     "host": "Lex Fridman",
-    "publisher": "Lex Fridman（中文精读）",
+    "publisher": "Lex Fridman",
     "shelf": "科技媒体与长访谈",
 }
 
