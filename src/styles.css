@@ -999,9 +999,8 @@ p { text-wrap: pretty; }
   .layout > .side { grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--mast-h) + 24px); }
   /* home: the four verticals as a 2x2 grid */
   .vert-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
-  /* issue page: news items per vertical in two columns */
-  .journal section[id^="v-"] { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; align-items: start; }
-  .journal section[id^="v-"] > .day { grid-column: 1 / -1; }
+  /* issue page: clean single-column list */
+  .journal section[id^="v-"] { display: block; }
   /* show page episode list */
   .entry-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
   /* search: result groups side by side */
@@ -1382,4 +1381,83 @@ p { text-wrap: pretty; }
   .nf-row.has-thumb { grid-template-columns: minmax(0, 1fr) 88px; gap: 10px; }
   .nf-thumb { width: 88px; border-radius: 5px; }
   .nf-sum { -webkit-line-clamp: 2; font-size: var(--fs-xs); }
+}
+
+/* ---- HomePage: flush top alignment & visual issue calendar (no numbers) ---- */
+.home-page .layout > .main > section:first-child > .rule-head { margin-top: 0; }
+.home-page .layout > .side > section:first-child > .rule-head { margin-top: 0; }
+
+.issue-cal {
+  margin-top: 12px;
+  padding: 12px 12px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--card);
+}
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.cal-month {
+  font-family: var(--serif);
+  font-size: var(--fs-s);
+  font-weight: 650;
+  color: var(--ink);
+}
+.cal-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink2);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.cal-nav:hover:not(:disabled) { border-color: var(--green); color: var(--green); }
+.cal-nav:disabled { opacity: 0.35; cursor: default; }
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+.cal-wd {
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--mute);
+  line-height: 1.4;
+  padding-bottom: 2px;
+}
+.cal-cell {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 5px;
+}
+.cal-cell.empty { background: transparent; }
+.cal-cell.no-issue {
+  background: var(--paper2);
+  box-shadow: inset 0 0 0 1px var(--rule);
+  opacity: 0.65;
+}
+.cal-cell.has-issue {
+  background: var(--green);
+  text-decoration: none;
+  transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+}
+.cal-cell.has-issue:hover {
+  transform: scale(1.12);
+  box-shadow: 0 2px 8px -2px rgba(31, 74, 61, 0.45);
+}
+.cal-cell.is-latest {
+  background: var(--gold);
+  box-shadow: 0 0 0 2px var(--goldbg), 0 0 0 3px var(--gold-line);
 }

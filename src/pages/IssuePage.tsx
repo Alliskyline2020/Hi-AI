@@ -9,7 +9,7 @@ import { ExportImage } from "../share/ExportImage";
 import { shareFilename, shareUrl } from "../share/capture";
 import { NewsDigest } from "../share/bodies";
 import { useLoad, useTitle } from "../useLibrary";
-import { formatDay, formatWeekday, hasCjk } from "../text";
+import { formatDay, formatWeekday, hasCjk, tone } from "../text";
 import type { IssueRecord, NewsItem } from "../types";
 
 const DENSITY_KEY = "hi-ai-news-density";
@@ -174,26 +174,38 @@ function NewsLine({ item, density, board = false }: { item: NewsItem; density: "
   const title = item.url
     ? <a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a>
     : item.title;
-  const cover = item.cover ? (
-    <a className="cover" href={item.url || item.cover} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
-      <img src={item.cover} alt="" width={1200} height={675} loading="lazy" decoding="async" />
-    </a>
-  ) : null;
-  // Board: cover above the headline (grid cell). List: small thumbnail beside the headline.
-  const body = (
-    <>
-      <h3 className={hasCjk(item.title) ? undefined : "latin"}>{title}</h3>
-      <p className="meta">
-        <span>{verticalLabel(copy, item.category)}</span>
-        {source ? <span className="dot">{source}</span> : null}
-      </p>
-      {density === "full" ? <p className="sum">{item.summary.trim() || copy.noSummary}</p> : null}
-    </>
-  );
+  if (board) {
+    const cover = item.cover ? (
+      <a className="cover" href={item.url || item.cover} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
+        <img src={item.cover} alt="" width={1200} height={675} loading="lazy" decoding="async" />
+      </a>
+    ) : null;
+    return (
+      <article className={item.cover ? "entry tight has-cover board-cell" : "entry tight"}>
+        {cover}
+        <h3 className={hasCjk(item.title) ? undefined : "latin"}>{title}</h3>
+        <p className="meta">
+          <span>{verticalLabel(copy, item.category)}</span>
+          {source ? <span className="dot">{source}</span> : null}
+        </p>
+      </article>
+    );
+  }
   return (
-    <article className={item.cover ? `entry tight has-cover${board ? " board-cell" : ""}` : "entry tight"}>
-      {cover}
-      {body}
+    <article className={item.cover ? "nf-row has-thumb" : "nf-row"}>
+      <div className="nf-body">
+        <div className="nf-meta">
+          <span className={`nf-tag ${tone(item.category)}`}>{verticalLabel(copy, item.category)}</span>
+          {source ? <span className="nf-src">{source}</span> : null}
+        </div>
+        <h3 className={hasCjk(item.title) ? "nf-title" : "nf-title latin"}>{title}</h3>
+        {density === "full" ? <p className="nf-sum">{item.summary.trim() || copy.noSummary}</p> : null}
+      </div>
+      {item.cover ? (
+        <a className="nf-thumb" href={item.url || item.cover} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
+          <img src={item.cover} alt="" width={224} height={126} loading="lazy" decoding="async" />
+        </a>
+      ) : null}
     </article>
   );
 }

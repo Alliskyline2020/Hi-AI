@@ -1,3 +1,4 @@
+import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { issueItems, pickFeatured, topShows } from "../catalog";
 import { useI18n } from "../i18n/context";
@@ -5,7 +6,7 @@ import { useCatalog } from "../i18n/useCatalog";
 import { SearchResults } from "../SearchResults";
 import { EpisodeRow } from "../EpisodeRow";
 import { useTitle } from "../useLibrary";
-import { formatDay, formatWeekday, hasCjk } from "../text";
+import { formatDay, formatMonth, formatWeekday, hasCjk } from "../text";
 import type { EpisodeIndex, IssueRecord, NewsItem, ShowRecord } from "../types";
 
 export function HomePage() {
@@ -22,11 +23,9 @@ export function HomePage() {
   const latest = catalog.issues[0];
   const featured = pickFeatured(catalog.podcasts, 3);
   const shelf = topShows(catalog.shows, 8);
-  const recent = catalog.issues.slice(0, 12);
 
   return (
-    <div className="journal">
-      <h1 className="deck">{copy.homeDeck}</h1>
+    <div className="journal home-page">
       <div className="layout">
         <div className="main">
           {latest ? <LatestIssue issue={latest} news={catalog.news} /> : <p className="notice">{copy.empty}</p>}
@@ -34,7 +33,7 @@ export function HomePage() {
         </div>
         <aside className="side">
           <ShowRail shows={shelf} />
-          <RecentIssues issues={recent} />
+          <RecentIssues issues={catalog.issues} />
         </aside>
       </div>
     </div>
@@ -111,22 +110,99 @@ function ShowRail({ shows }: { shows: ShowRecord[] }) {
   );
 }
 
+const WEEKDAYS_ZH = ["一", "二", "三", "四", "五", "六", "日"];
+const WEEKDAYS_EN = ["M", "T", "W", "T", "F", "S", "S"];
+
 function RecentIssues({ issues }: { issues: IssueRecord[] }) {
   const { copy, lang } = useI18n();
+  const months = useMemo(() => {
+    const uniq = [...new Set(issues.map((item) => item.date.slice(0, 7)))].sort((a, b) => b.localeCompare(a));
+    return uniq;
+  }, [issues]);
+  const [monthIdx, setMonthIdx] = useState(0);
+  const safeIdx = Math.min(monthIdx, Math.max(0, months.length - 1));
+  const activeMonth = months[safeIdx] ?? "";
+
+  const issueDates = useMemo(() => new Set(issues.map((item) => item.date)), [issues]);
+  const latestDate = issues[0]?.date ?? "";
+
+  const cells = useMemo(() => {
+    if (!activeMonth) return [];
+    const [yStr, mStr] = activeMonth.split("-");
+    const year = Number(yStr);
+    const month = Number(mStr);
+    const first = new Date(Date.UTC(year, month - 1, 1));
+    const leadBlanks = (first.getUTCDay() + 6) % 7; // Monday = 0
+    const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+    const out: Array<{ key: string; date?: string; hasIssue?: boolean; isLatest?: boolean }> = [];
+    for (let i = 0; i < leadBlanks; i += 1) {
+      out.push({ key: `blank-${i}` });
+    }
+    for (let day = 1; day <= daysInMonth; day += 1) {
+      const iso = `${yStr}-${mStr}-${String(day).padStart(2, "0")}`;
+      out.push({
+        key: iso,
+        date: iso,
+        hasIssue: issueDates.has(iso),
+        isLatest: iso === latestDate,
+      });
+    }
+    return out;
+  }, [activeMonth, issueDates, latestDate]);
+
+  const weekdays = lang === "en" ? WEEKDAYS_EN : WEEKDAYS_ZH;
+
   return (
     <section>
       <div className="rule-head">
         <h2>{copy.recentIssues}</h2>
         <Link to={withLang("/news", lang)}>{copy.allIssues}</Link>
       </div>
-      <div className="issue-chips">
-        {issues.map((issue) => (
-          <Link key={issue.date} to={withLang(`/news/${issue.date}`, lang)}>
-            <b>{issue.date.slice(5)}</b>
-            <span>{copy.countItems(issue.itemIds.length)}</span>
-          </Link>
-        ))}
-      </div>
+      {activeMonth ? (
+        <div className="issue-cal">
+          <div className="cal-head">
+            <button
+              type="button"
+              className="cal-nav"
+              disabled={safeIdx >= months.length - 1}
+              aria-label={lang === "en" ? "Previous month" : "上个月"}
+              onClick={() => setMonthIdx((i) => Math.min(months.length - 1, i + 1))}
+            >
+              ‹
+            </button>
+            <span className="cal-month">{formatMonth(`${activeMonth}-01`, lang)}</span>
+            <button
+              type="button"
+              className="cal-nav"
+              disabled={safeIdx <= 0}
+              aria-label={lang === "en" ? "Next month" : "下个月"}
+              onClick={() => setMonthIdx((i) => Math.max(0, i - 1))}
+            >
+              ›
+            </button>
+          </div>
+          <div className="cal-grid" role="grid" aria-label={formatMonth(`${activeMonth}-01`, lang)}>
+            {weekdays.map((wd, idx) => (
+              <span key={`${wd}-${idx}`} className="cal-wd" aria-hidden="true">{wd}</span>
+            ))}
+            {cells.map((cell) => {
+              if (!cell.date) return <span key={cell.key} className="cal-cell empty" aria-hidden="true" />;
+              if (cell.hasIssue) {
+                return (
+                  <Link
+                    key={cell.key}
+                    className={cell.isLatest ? "cal-cell has-issue is-latest" : "cal-cell has-issue"}
+                    to={withLang(`/news/${cell.date}`, lang)}
+                    title={cell.date}
+                    aria-label={cell.date}
+                  />
+                );
+              }
+              return <span key={cell.key} className="cal-cell no-issue" title={cell.date} aria-hidden="true" />;
+            })}
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }
