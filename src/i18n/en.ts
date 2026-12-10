@@ -76,7 +76,7 @@ export const EN: Copy = {
   colTitle: "Title",
   colGuest: "Guest",
   colTopic: "Topic",
-  shelves: ["AI Interviews & Research", "Tech Media & Longform", "Venture & Macro", "Defense & Geopolitics", "Standalone Lectures & Talks"],
+  shelves: ["AI Interviews & Research", "Tech Media & Longform", "Venture & Macro", "Defense & Geopolitics", "Product Launches", "Professional Courses", "Other Podcasts"],
   showMissing: "That show is not in the library.",
   backPodcasts: "Podcasts",
   sameNetwork: "Same network",

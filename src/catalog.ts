@@ -7,7 +7,7 @@ export const VERTICALS = [
   { id: "军事", long: "军事与地缘" },
 ] as const;
 
-export const SHELVES = ["AI 访谈与研究", "科技媒体与长访谈", "创投与宏观", "军事与地缘", "独立讲座 / 公开课"] as const;
+export const SHELVES = ["AI 访谈与研究", "科技媒体与长访谈", "创投与宏观", "军事与地缘", "产品发布会", "专业课程", "其他播客"] as const;
 
 const SOURCE_ALIASES: Record<string, string> = {
   "BBC News": "BBC",

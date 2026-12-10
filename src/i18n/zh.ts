@@ -76,7 +76,7 @@ export const ZH: Copy = {
   colTitle: "标题",
   colGuest: "嘉宾",
   colTopic: "主题",
-  shelves: ["AI 访谈与研究", "科技媒体与长访谈", "创投与宏观", "军事与地缘", "独立讲座 / 公开课"],
+  shelves: ["AI 访谈与研究", "科技媒体与长访谈", "创投与宏观", "军事与地缘", "产品发布会", "专业课程", "其他播客"],
   showMissing: "没有这个栏目。",
   backPodcasts: "深度播客",
   sameNetwork: "同属一处",

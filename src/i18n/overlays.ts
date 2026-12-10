@@ -13,8 +13,11 @@ const SHELF_EN: Record<string, string> = {
   "科技媒体与长访谈": "Tech Media & Longform",
   "创投与宏观": "Venture & Macro",
   "军事与地缘": "Defense & Geopolitics",
-  "独立讲座 / 公开课": "Standalone Lectures & Talks",
-  "单场演讲与公开课": "Standalone Lectures & Talks",
+  "产品发布会": "Product Launches",
+  "专业课程": "Professional Courses",
+  "其他播客": "Other Podcasts",
+  "独立讲座 / 公开课": "Professional Courses",
+  "单场演讲与公开课": "Professional Courses",
 };
 
 const SECTION_TITLE_EN: Record<string, string> = {
