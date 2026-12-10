@@ -176,8 +176,8 @@ export function tone(category: string): string {
 
 const ASR_HARD = /声纹分离|声纹识别|说话人分离|diariz|AI\s*字幕|字幕误差|识别误差|转写误差|勘误表|\berrata\b/i;
 
-export function isAsrDisclaimer(text: string): boolean {
-  const value = text.trim();
+export function isAsrDisclaimer(text: string | undefined | null): boolean {
+  const value = String(text ?? "").trim();
   if (!value) return false;
   if (ASR_HARD.test(value)) return true;
   return /whisper/i.test(value) && /(转写|转录|字幕|误差|asr|识别|免责|仅供|自动生成)/i.test(value);
