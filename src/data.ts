@@ -10,6 +10,7 @@ let indexEnPromise: Promise<Record<string, IndexEn>> | null = null;
 let showsEnPromise: Promise<Record<string, ShowEn>> | null = null;
 const episodeEnCache = new Map<string, Promise<EpisodeEn | null>>();
 const episodeCache = new Map<string, Promise<Episode>>();
+let videoPromise: Promise<Record<string, string>> | null = null;
 
 async function readJson<T>(url: string, label: string): Promise<T> {
   const response = await fetch(url);
@@ -72,13 +73,27 @@ export function loadEpisodeEn(slug: string): Promise<EpisodeEn | null> {
   return pending;
 }
 
+/** YouTube upload per episode, kept out of the (large) episode files. */
+function loadVideoLinks(): Promise<Record<string, string>> {
+  videoPromise ??= readJson<Record<string, string>>("/data/podcasts/youtube.json", "视频链接").catch(() => ({}));
+  return videoPromise;
+}
+
 export function loadEpisode(slug: string): Promise<Episode> {
   const cached = episodeCache.get(slug);
   if (cached) return cached;
-  const pending = readJson<Episode>(`/data/podcasts/${encodeURIComponent(slug)}.json`, "这篇播客").catch((error: unknown) => {
-    episodeCache.delete(slug);
-    throw error;
-  });
+  const pending = Promise.all([
+    readJson<Episode>(`/data/podcasts/${encodeURIComponent(slug)}.json`, "这篇播客"),
+    loadVideoLinks(),
+  ])
+    .then(([episode, videos]) => {
+      const url = episode.youtubeUrl || videos[slug];
+      return url ? { ...episode, youtubeUrl: url } : episode;
+    })
+    .catch((error: unknown) => {
+      episodeCache.delete(slug);
+      throw error;
+    });
   episodeCache.set(slug, pending);
   return pending;
 }
@@ -93,6 +108,7 @@ export function resetLoads(): void {
   showsEnPromise = null;
   episodeCache.clear();
   episodeEnCache.clear();
+  videoPromise = null;
 }
 
 function dedupeNews(items: NewsItem[]): NewsItem[] {
