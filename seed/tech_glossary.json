@@ -1,3765 +1,3805 @@
 {
-  "version": 3,
-  "updated": "2026-12-11",
-  "description": "Reusable tech-domain ASR correction glossary for Chinese/English podcast transcripts and daily-digest summaries. Rules are unambiguous literal, ASCII-word-boundary, or context regex replacements. Short common words (red, max, pick, CPU, honest, minus, medicine, manager, cursor, grok as a verb) are never replaced globally — those live under episode_rules only when the lecture context is certain. apply_glossary() in glossary.py is the only supported entry point. HTML entities are decoded before rules run. v2 (2026-12-03): recurring casing/ASR forms from the hi-ai 71-episode + 295-news corpus. v3 (2026-12-03): Cursor/Windsurf typo forms, Manus-is + CJK copula, TP892M unit fusion, ChatGPT/GPT-5/Anthropic/WhatsApp/GitHub/DAU phonetic slips, metric acronym casing (TPM/RPM/TTFT/TPS), and additional BV1eEyGz9EaP episode rules (cursor, MAOIS, Peak peek/PEK, …).",
-  "rules": [
-    {
-      "id": "chatgpt",
-      "from": [
-        "CHAGPT",
-        "ChatGpt",
-        "chat gpt",
-        "Chat GPT",
-        "chat gbt",
-        "Chat GBT",
-        "CHAT GBT",
-        "chatGBT",
-        "ChatGBT",
-        "CHATGBT",
-        "HIGPT",
-        "HiGPT",
-        "chi p t",
-        "chi P t",
-        "CHI P T",
-        "chi g b",
-        "chi G B",
-        "CHI G B",
-        "chi gpt",
-        "chi GPT"
-      ],
-      "to": "ChatGPT",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "claude",
-      "from": [
-        "CLAUDE"
-      ],
-      "to": "Claude",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "anthropic",
-      "from": [
-        "ANTHROPIC",
-        "ATHROPIC",
-        "Athropic",
-        "Adthropic"
-      ],
-      "to": "Anthropic",
-      "mode": "words",
-      "tags": [
-        "ai"
-      ],
-      "note": "Case-canonicalise Anthropic. Word-boundary mode leaves possessives as Anthropic's. Do not use over-short patterns.",
-      "flags": "i"
-    },
-    {
-      "id": "openai",
-      "from": [
-        "Open AI",
-        "open ai",
-        "OPENAI",
-        "OpenAi",
-        "openAI"
-      ],
-      "to": "OpenAI",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "gemini",
-      "from": [
-        "GEMINI"
-      ],
-      "to": "Gemini",
-      "mode": "words",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "deepseek",
-      "from": [
-        "Deep Seek",
-        "deep seek",
-        "Deepseek",
-        "DEEPSEEK",
-        "deepseek",
-        "deep-seek",
-        "Deep-Seek",
-        "DEEP-SEEK"
-      ],
-      "to": "DeepSeek",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "deepmind",
-      "from": [
-        "Deep Mind",
-        "deep mind",
-        "DEEPMIND",
-        "Deepmind"
-      ],
-      "to": "DeepMind",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "mistral",
-      "from": [
-        "MISTRAL"
-      ],
-      "to": "Mistral",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "qwen",
-      "from": [
-        "QWEN"
-      ],
-      "to": "Qwen",
-      "mode": "words",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "kimi",
-      "from": [
-        "KIMI"
-      ],
-      "to": "Kimi",
-      "mode": "words",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "grok-name",
-      "from": [
-        "GROK"
-      ],
-      "to": "Grok",
-      "mode": "words",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "xai",
-      "from": [
-        "XAI",
-        "x AI",
-        "X.AI",
-        "x.ai"
-      ],
-      "to": "xAI",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "huggingface",
-      "from": [
-        "hugging face",
-        "Hugging face",
-        "HUGGING FACE",
-        "HuggingFace",
-        "hugging-face"
-      ],
-      "to": "Hugging Face",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "langchain",
-      "from": [
-        "lang chain",
-        "LANGCHAIN",
-        "LangChain"
-      ],
-      "to": "LangChain",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "llamaindex",
-      "from": [
-        "llama index",
-        "LlamaIndex",
-        "LLAMAINDEX"
-      ],
-      "to": "LlamaIndex",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "pytorch",
-      "from": [
-        "py torch",
-        "PYTORCH",
-        "Pytorch",
-        "Py Torch"
-      ],
-      "to": "PyTorch",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "tensorflow",
-      "from": [
-        "tensor flow",
-        "TENSORFLOW",
-        "Tensorflow"
-      ],
-      "to": "TensorFlow",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "cuda",
-      "from": [
-        "CUDA"
-      ],
-      "to": "CUDA",
-      "mode": "words",
-      "tags": [
-        "ai",
-        "hw"
-      ]
-    },
-    {
-      "id": "sora",
-      "from": [
-        "SORA"
-      ],
-      "to": "Sora",
-      "mode": "words",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "midjourney",
-      "from": [
-        "mid journey",
-        "MIDJOURNEY",
-        "MidJourney"
-      ],
-      "to": "Midjourney",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "stablediffusion",
-      "from": [
-        "stable diffusion",
-        "STABLE DIFFUSION",
-        "StableDiffusion"
-      ],
-      "to": "Stable Diffusion",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "runway",
-      "from": [
-        "RUNWAY ML",
-        "RunwayML"
-      ],
-      "to": "Runway",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "perplexity",
-      "from": [
-        "PERPLEXITY"
-      ],
-      "to": "Perplexity",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "copilot",
-      "from": [
-        "COPILOT",
-        "Co Pilot"
-      ],
-      "to": "Copilot",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "cursor-editor",
-      "from": [
-        "CURSOR AI"
-      ],
-      "to": "Cursor",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "devin",
-      "from": [
-        "DEVIN"
-      ],
-      "to": "Devin",
-      "mode": "words",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "codex",
-      "from": [
-        "CODEX"
-      ],
-      "to": "Codex",
-      "mode": "words",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "sonnet-35v2",
-      "from": [
-        "sonnet3.5V二",
-        "sonnet 3.5V二",
-        "Sonnet3.5V二",
-        "SNET3.5V二",
-        "SNET 3.5V二",
-        "sonnet3.5 V二"
-      ],
-      "to": "Sonnet 3.5 V2",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "sonnet-35",
-      "from": [
-        "sonnet3.5",
-        "Sonnet3.5",
-        "SNET3.5",
-        "SNET 3.5"
-      ],
-      "to": "Sonnet 3.5",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "sonnet",
-      "from": [
-        "SNET"
-      ],
-      "to": "Sonnet",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ],
-      "note": "Distinctive all-caps ASR of Sonnet; do not use 'net'."
-    },
-    {
-      "id": "agentic-typo",
-      "from": [
-        "AGGENTIC",
-        "ARGENTLE",
-        "agentic能力"
-      ],
-      "to": "agentic",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "agentic-cn",
-      "from": [
-        "额经济能力"
-      ],
-      "to": "agentic 能力",
-      "mode": "literal",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "chatbot",
-      "from": [
-        "chat board",
-        "chat-board",
-        "cheat bot",
-        "cheat-bot",
-        "CHAT BOT",
-        "chat bot"
-      ],
-      "to": "chatbot",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "llm",
-      "from": [
-        "LLMS"
-      ],
-      "to": "LLMs",
-      "mode": "words",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "rag",
-      "from": [
-        "R.A.G.",
-        "R A G"
-      ],
-      "to": "RAG",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "mcp",
-      "from": [
-        "M.C.P."
-      ],
-      "to": "MCP",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "sam-altman",
-      "from": [
-        "Sam altman",
-        "SAM ALTMAN",
-        "sam altman"
-      ],
-      "to": "Sam Altman",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "jensen-huang",
-      "from": [
-        "Jensen huang",
-        "JENSEN HUANG",
-        "Jen-sen Huang"
-      ],
-      "to": "Jensen Huang",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai",
-        "hw"
-      ]
-    },
-    {
-      "id": "dario",
-      "from": [
-        "Dario amodei",
-        "DARIO AMODEI"
-      ],
-      "to": "Dario Amodei",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "demis",
-      "from": [
-        "Demis hassabis",
-        "DEMIS HASSABIS"
-      ],
-      "to": "Demis Hassabis",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "ilya",
-      "from": [
-        "Ilya sutskever",
-        "ILYA SUTSKEVER"
-      ],
-      "to": "Ilya Sutskever",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "github",
-      "from": [
-        "GIT HUB",
-        "git hub",
-        "GITHUB",
-        "Github",
-        "Git-hub",
-        "XGITHUB",
-        "xgithub",
-        "XGithub"
-      ],
-      "to": "GitHub",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "sw"
-      ]
-    },
-    {
-      "id": "gitlab",
-      "from": [
-        "GIT LAB",
-        "git lab",
-        "GITLAB",
-        "Gitlab"
-      ],
-      "to": "GitLab",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "sw"
-      ]
-    },
-    {
-      "id": "vscode",
-      "from": [
-        "VSCODE",
-        "vs code",
-        "VS code",
-        "VsCode",
-        "visual studio code",
-        "Visual Studio Code"
-      ],
-      "to": "VS Code",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "sw"
-      ]
-    },
-    {
-      "id": "javascript",
-      "from": [
-        "java script",
-        "JAVA SCRIPT",
-        "Javascript",
-        "JAVASCRIPT"
-      ],
-      "to": "JavaScript",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "sw"
-      ]
-    },
-    {
-      "id": "typescript",
-      "from": [
-        "type script",
-        "TYPE SCRIPT",
-        "Typescript",
-        "TYPESCRIPT"
-      ],
-      "to": "TypeScript",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "sw"
-      ]
-    },
-    {
-      "id": "kubernetes",
-      "from": [
-        "KUBERNETES",
-        "K8S",
-        "kube-netes"
-      ],
-      "to": "Kubernetes",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "sw"
-      ]
-    },
-    {
-      "id": "docker",
-      "from": [
-        "DOCKER"
-      ],
-      "to": "Docker",
-      "mode": "words",
-      "tags": [
-        "sw"
-      ]
-    },
-    {
-      "id": "linux",
-      "from": [
-        "LINUX"
-      ],
-      "to": "Linux",
-      "mode": "words",
-      "tags": [
-        "sw"
-      ]
-    },
-    {
-      "id": "macos",
-      "from": [
-        "MAC OS",
-        "Mac OS",
-        "MACOS",
-        "MacOS",
-        "mac os"
-      ],
-      "to": "macOS",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "sw",
-        "hw"
-      ]
-    },
-    {
-      "id": "iphone",
-      "from": [
-        "IPHONE",
-        "IPhone",
-        "i-phone",
-        "I phone"
-      ],
-      "to": "iPhone",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "hw"
-      ]
-    },
-    {
-      "id": "ipad",
-      "from": [
-        "IPAD",
-        "IPad",
-        "i-pad"
-      ],
-      "to": "iPad",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "hw"
-      ]
-    },
-    {
-      "id": "ios",
-      "from": [
-        "I.O.S."
-      ],
-      "to": "iOS",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "hw"
-      ],
-      "note": "Do not rewrite bare IOS (Cisco)."
-    },
-    {
-      "id": "android",
-      "from": [
-        "ANDROID"
-      ],
-      "to": "Android",
-      "mode": "words",
-      "tags": [
-        "hw"
-      ]
-    },
-    {
-      "id": "whatsapp",
-      "from": [
-        "what's app",
-        "whats app",
-        "Whats app",
-        "WHAT'S APP",
-        "WhatsApp",
-        "WHATSAPP",
-        "whatsapp",
-        "WATCHP",
-        "WatchP",
-        "watchp"
-      ],
-      "to": "WhatsApp",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "sw"
-      ]
-    },
-    {
-      "id": "wechat",
-      "from": [
-        "WECHAT",
-        "wechat",
-        "We chat",
-        "WE CHAT"
-      ],
-      "to": "WeChat",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "sw"
-      ]
-    },
-    {
-      "id": "tiktok",
-      "from": [
-        "tik tok",
-        "TIK TOK",
-        "TIKTOK",
-        "Tik Tok"
-      ],
-      "to": "TikTok",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "sw"
-      ]
-    },
-    {
-      "id": "youtube",
-      "from": [
-        "YOU TUBE",
-        "you tube",
-        "YOUTUBE",
-        "Youtube"
-      ],
-      "to": "YouTube",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "sw"
-      ]
-    },
-    {
-      "id": "linkedin",
-      "from": [
-        "linked in",
-        "LINKED IN",
-        "LINKEDIN",
-        "Linkedin"
-      ],
-      "to": "LinkedIn",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "sw"
-      ]
-    },
-    {
-      "id": "instagram",
-      "from": [
-        "INSTAGRAM",
-        "Insta gram"
-      ],
-      "to": "Instagram",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "sw"
-      ]
-    },
-    {
-      "id": "facebook",
-      "from": [
-        "FACEBOOK",
-        "Face book"
-      ],
-      "to": "Facebook",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "sw"
-      ]
-    },
-    {
-      "id": "discord",
-      "from": [
-        "DISCORD"
-      ],
-      "to": "Discord",
-      "mode": "words",
-      "tags": [
-        "sw"
-      ]
-    },
-    {
-      "id": "slack",
-      "from": [
-        "SLACK"
-      ],
-      "to": "Slack",
-      "mode": "words",
-      "tags": [
-        "sw"
-      ]
-    },
-    {
-      "id": "notion",
-      "from": [
-        "NOTION"
-      ],
-      "to": "Notion",
-      "mode": "words",
-      "tags": [
-        "sw"
-      ]
-    },
-    {
-      "id": "figma",
-      "from": [
-        "FIGMA"
-      ],
-      "to": "Figma",
-      "mode": "words",
-      "tags": [
-        "sw"
-      ]
-    },
-    {
-      "id": "gmail",
-      "from": [
-        "GMAIL",
-        "G Mail",
-        "g-mail"
-      ],
-      "to": "Gmail",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "sw"
-      ]
-    },
-    {
-      "id": "google",
-      "from": [
-        "GOOGLE"
-      ],
-      "to": "Google",
-      "mode": "words",
-      "tags": [
-        "sw"
-      ]
-    },
-    {
-      "id": "microsoft",
-      "from": [
-        "MICROSOFT",
-        "Micro soft"
-      ],
-      "to": "Microsoft",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "sw"
-      ]
-    },
-    {
-      "id": "aws",
-      "from": [
-        "AMAZON WEB SERVICES"
-      ],
-      "to": "AWS",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "sw"
-      ]
-    },
-    {
-      "id": "azure",
-      "from": [
-        "AZURE"
-      ],
-      "to": "Azure",
-      "mode": "words",
-      "tags": [
-        "sw"
-      ]
-    },
-    {
-      "id": "vercel",
-      "from": [
-        "VERCEL"
-      ],
-      "to": "Vercel",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "sw"
-      ]
-    },
-    {
-      "id": "cloudflare",
-      "from": [
-        "CLOUDFLARE",
-        "Cloud flare"
-      ],
-      "to": "Cloudflare",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "sw"
-      ]
-    },
-    {
-      "id": "workflow-typo",
-      "from": [
-        "work kflow",
-        "work-kflow",
-        "workkflow"
-      ],
-      "to": "workflow",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "sw"
-      ]
-    },
-    {
-      "id": "copy-paste",
-      "from": [
-        "copy paste",
-        "copy-paste",
-        "COPY PASTE"
-      ],
-      "to": "copy-paste",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "sw"
-      ]
-    },
-    {
-      "id": "endpoint-typo",
-      "from": [
-        "n point"
-      ],
-      "to": "endpoint",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "sw"
-      ],
-      "note": "n point is a common Whisper typo for endpoint in model-serving talk."
-    },
-    {
-      "id": "sandbox",
-      "from": [
-        "SAND BOX",
-        "sand box"
-      ],
-      "to": "sandbox",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "sw"
-      ]
-    },
-    {
-      "id": "benchmark-benz",
-      "from": [
-        "奔驰Mark",
-        "奔驰 mark",
-        "奔驰MARK"
-      ],
-      "to": "benchmark",
-      "mode": "literal",
-      "flags": "i",
-      "tags": [
-        "sw"
-      ],
-      "note": "Chinese ASR of 'benchmark' as 奔驰 Mark."
-    },
-    {
-      "id": "cofounder",
-      "from": [
-        "COFOUNDER",
-        "co-founder",
-        "CoFounder"
-      ],
-      "to": "cofounder",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "startup"
-      ]
-    },
-    {
-      "id": "github-stars",
-      "from": [
-        "git hub stars"
-      ],
-      "to": "GitHub stars",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "sw"
-      ]
-    },
-    {
-      "id": "nvidia",
-      "from": [
-        "NVIDIA",
-        "Nvidia",
-        "nVidia",
-        "NVIDEA"
-      ],
-      "to": "NVIDIA",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "hw"
-      ]
-    },
-    {
-      "id": "amd",
-      "from": [
-        "A.M.D."
-      ],
-      "to": "AMD",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "hw"
-      ]
-    },
-    {
-      "id": "intel",
-      "from": [
-        "INTEL"
-      ],
-      "to": "Intel",
-      "mode": "words",
-      "tags": [
-        "hw"
-      ]
-    },
-    {
-      "id": "tsmc",
-      "from": [
-        "TSMC",
-        "T.S.M.C."
-      ],
-      "to": "TSMC",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "hw"
-      ]
-    },
-    {
-      "id": "asml",
-      "from": [
-        "ASML"
-      ],
-      "to": "ASML",
-      "mode": "words",
-      "tags": [
-        "hw"
-      ]
-    },
-    {
-      "id": "huawei",
-      "from": [
-        "HUAWEI",
-        "Hua Wei"
-      ],
-      "to": "Huawei",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "hw"
-      ]
-    },
-    {
-      "id": "bytedance",
-      "from": [
-        "BYTE DANCE",
-        "byte dance",
-        "BYTEDANCE",
-        "ByteDance"
-      ],
-      "to": "ByteDance",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "startup"
-      ]
-    },
-    {
-      "id": "alibaba",
-      "from": [
-        "ALI BABA",
-        "ALIBABA"
-      ],
-      "to": "Alibaba",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "startup"
-      ]
-    },
-    {
-      "id": "tencent",
-      "from": [
-        "TENCENT",
-        "Ten cent"
-      ],
-      "to": "Tencent",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "startup"
-      ]
-    },
-    {
-      "id": "spacex",
-      "from": [
-        "SPACE X",
-        "space x",
-        "SPACEX",
-        "Space X"
-      ],
-      "to": "SpaceX",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "startup"
-      ]
-    },
-    {
-      "id": "tesla",
-      "from": [
-        "TESLA"
-      ],
-      "to": "Tesla",
-      "mode": "words",
-      "tags": [
-        "startup"
-      ]
-    },
-    {
-      "id": "airbnb",
-      "from": [
-        "AIR BNB",
-        "AIRBNB",
-        "Air bnb"
-      ],
-      "to": "Airbnb",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "startup"
-      ]
-    },
-    {
-      "id": "samsung",
-      "from": [
-        "SAMSUNG",
-        "Sam sung"
-      ],
-      "to": "Samsung",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "hw"
-      ]
-    },
-    {
-      "id": "qualcomm",
-      "from": [
-        "QUALCOMM",
-        "Qual comm"
-      ],
-      "to": "Qualcomm",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "hw"
-      ]
-    },
-    {
-      "id": "broadcom",
-      "from": [
-        "BROADCOM",
-        "Broad com"
-      ],
-      "to": "Broadcom",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "hw"
-      ]
-    },
-    {
-      "id": "sk-hynix",
-      "from": [
-        "SK HYNIX",
-        "SK Hynix",
-        "Hynix",
-        "SK SK Hynix",
-        "SK SK HYNIX",
-        "SK SK hynix"
-      ],
-      "to": "SK Hynix",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "hw"
-      ],
-      "note": "Longest-match-first: 'SK Hynix' / 'SK SK Hynix' are applied before bare 'Hynix', so already-canonical 'SK Hynix' is not doubled. 'SK SK Hynix' repairs a stutter or a prior over-apply."
-    },
-    {
-      "id": "micron",
-      "from": [
-        "MICRON"
-      ],
-      "to": "Micron",
-      "mode": "words",
-      "tags": [
-        "hw"
-      ]
-    },
-    {
-      "id": "arm",
-      "from": [
-        "A.R.M."
-      ],
-      "to": "Arm",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "hw"
-      ]
-    },
-    {
-      "id": "h100",
-      "from": [
-        "H 100",
-        "H-100"
-      ],
-      "to": "H100",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "hw"
-      ]
-    },
-    {
-      "id": "h200",
-      "from": [
-        "H 200",
-        "H-200"
-      ],
-      "to": "H200",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "hw"
-      ]
-    },
-    {
-      "id": "b200",
-      "from": [
-        "B 200",
-        "B-200"
-      ],
-      "to": "B200",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "hw"
-      ]
-    },
-    {
-      "id": "gb200",
-      "from": [
-        "GB 200",
-        "GB-200"
-      ],
-      "to": "GB200",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "hw"
-      ]
-    },
-    {
-      "id": "a100",
-      "from": [
-        "A 100",
-        "A-100"
-      ],
-      "to": "A100",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "hw"
-      ]
-    },
-    {
-      "id": "hbm3e",
-      "from": [
-        "HBM 3E",
-        "HBM3 E",
-        "HBM 3e"
-      ],
-      "to": "HBM3E",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "hw"
-      ]
-    },
-    {
-      "id": "hbm3",
-      "from": [
-        "HBM 3"
-      ],
-      "to": "HBM3",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "hw"
-      ]
-    },
-    {
-      "id": "usb-c",
-      "from": [
-        "USB C",
-        "usb c",
-        "USBC",
-        "usb-c"
-      ],
-      "to": "USB-C",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "hw"
-      ]
-    },
-    {
-      "id": "wifi",
-      "from": [
-        "WIFI",
-        "WiFi",
-        "wi-fi",
-        "Wi fi",
-        "WI-FI"
-      ],
-      "to": "Wi-Fi",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "hw"
-      ]
-    },
-    {
-      "id": "bluetooth",
-      "from": [
-        "BLUE TOOTH",
-        "BLUETOOTH",
-        "Blue tooth"
-      ],
-      "to": "Bluetooth",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "hw"
-      ]
-    },
-    {
-      "id": "oled",
-      "from": [
-        "O LED",
-        "OLED"
-      ],
-      "to": "OLED",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "hw"
-      ]
-    },
-    {
-      "id": "pcie",
-      "from": [
-        "PCIE",
-        "PCI-E",
-        "pci-e",
-        "PCI Express"
-      ],
-      "to": "PCIe",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "hw"
-      ]
-    },
-    {
-      "id": "nvme",
-      "from": [
-        "NVME",
-        "N.V.M.E."
-      ],
-      "to": "NVMe",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "hw"
-      ]
-    },
-    {
-      "id": "nasdaq",
-      "from": [
-        "NASDAQ",
-        "Nasdq",
-        "NASDQ"
-      ],
-      "to": "Nasdaq",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "fin"
-      ]
-    },
-    {
-      "id": "sp500",
-      "from": [
-        "S AND P 500",
-        "S and P 500",
-        "S&P500",
-        "S & P 500"
-      ],
-      "to": "S&P 500",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "fin"
-      ]
-    },
-    {
-      "id": "dowjones",
-      "from": [
-        "DOW JONES",
-        "Dow jones"
-      ],
-      "to": "Dow Jones",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "fin"
-      ]
-    },
-    {
-      "id": "bitcoin",
-      "from": [
-        "BIT COIN",
-        "BITCOIN",
-        "Bit coin"
-      ],
-      "to": "Bitcoin",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "fin"
-      ]
-    },
-    {
-      "id": "ethereum",
-      "from": [
-        "ETHEREUM",
-        "Etherium",
-        "ETHIRIUM"
-      ],
-      "to": "Ethereum",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "fin"
-      ]
-    },
-    {
-      "id": "blackrock",
-      "from": [
-        "BLACK ROCK",
-        "BLACKROCK",
-        "Black rock"
-      ],
-      "to": "BlackRock",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "fin"
-      ]
-    },
-    {
-      "id": "goldman",
-      "from": [
-        "GOLDMAN SACHS",
-        "Goldman sachs"
-      ],
-      "to": "Goldman Sachs",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "fin"
-      ]
-    },
-    {
-      "id": "jpmorgan",
-      "from": [
-        "JP MORGAN",
-        "J P Morgan",
-        "JPMORGAN",
-        "Jp Morgan",
-        "J.P. Morgan"
-      ],
-      "to": "JPMorgan",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "fin"
-      ]
-    },
-    {
-      "id": "berkshire",
-      "from": [
-        "BERKSHIRE HATHAWAY",
-        "Berkshire hathaway"
-      ],
-      "to": "Berkshire Hathaway",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "fin"
-      ]
-    },
-    {
-      "id": "buffett",
-      "from": [
-        "WARREN BUFFETT",
-        "Warren buffet",
-        "Warren Buffet"
-      ],
-      "to": "Warren Buffett",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "fin"
-      ]
-    },
-    {
-      "id": "ycombinator",
-      "from": [
-        "Y COMBINATOR",
-        "YCombinator",
-        "Y-Combinator",
-        "YCOMBINATOR"
-      ],
-      "to": "Y Combinator",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "startup"
-      ]
-    },
-    {
-      "id": "a16z",
-      "from": [
-        "A16Z",
-        "A 16 Z"
-      ],
-      "to": "a16z",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "startup"
-      ]
-    },
-    {
-      "id": "sequoia",
-      "from": [
-        "SEQUOIA"
-      ],
-      "to": "Sequoia",
-      "mode": "words",
-      "tags": [
-        "startup"
-      ]
-    },
-    {
-      "id": "softbank",
-      "from": [
-        "SOFT BANK",
-        "SOFTBANK",
-        "Soft bank"
-      ],
-      "to": "SoftBank",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "fin",
-        "startup"
-      ]
-    },
-    {
-      "id": "stripe",
-      "from": [
-        "STRIPE"
-      ],
-      "to": "Stripe",
-      "mode": "words",
-      "tags": [
-        "startup"
-      ]
-    },
-    {
-      "id": "shopify",
-      "from": [
-        "SHOPIFY"
-      ],
-      "to": "Shopify",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "startup"
-      ]
-    },
-    {
-      "id": "salesforce",
-      "from": [
-        "SALESFORCE",
-        "Sales force"
-      ],
-      "to": "Salesforce",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "startup"
-      ]
-    },
-    {
-      "id": "silicon-valley",
-      "from": [
-        "SILICON VALLEY",
-        "silicon valley",
-        "Silicon valley"
-      ],
-      "to": "Silicon Valley",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "startup"
-      ]
-    },
-    {
-      "id": "san-francisco",
-      "from": [
-        "SANFRANCISCO",
-        "SAN FRANCISCO",
-        "SanFrancisco",
-        "San francisco"
-      ],
-      "to": "San Francisco",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "geo"
-      ]
-    },
-    {
-      "id": "seattle",
-      "from": [
-        "SEATTLE"
-      ],
-      "to": "Seattle",
-      "mode": "words",
-      "tags": [
-        "geo"
-      ]
-    },
-    {
-      "id": "new-york",
-      "from": [
-        "NEWYORK",
-        "NEW YORK",
-        "NewYork",
-        "New york"
-      ],
-      "to": "New York",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "geo"
-      ]
-    },
-    {
-      "id": "los-angeles",
-      "from": [
-        "LOSANGELES",
-        "LOS ANGELES",
-        "LosAngeles",
-        "Los angeles"
-      ],
-      "to": "Los Angeles",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "geo"
-      ]
-    },
-    {
-      "id": "palo-alto",
-      "from": [
-        "PALO ALTO",
-        "PALOALTO",
-        "Palo alto"
-      ],
-      "to": "Palo Alto",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "geo"
-      ]
-    },
-    {
-      "id": "menlo-park",
-      "from": [
-        "MENLO PARK",
-        "MENLOPARK",
-        "Menlo park"
-      ],
-      "to": "Menlo Park",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "geo"
-      ]
-    },
-    {
-      "id": "mountain-view",
-      "from": [
-        "MOUNTAIN VIEW",
-        "MOUNTAINVIEW",
-        "Mountain view"
-      ],
-      "to": "Mountain View",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "geo"
-      ]
-    },
-    {
-      "id": "hong-kong",
-      "from": [
-        "HONGKONG",
-        "HONG KONG",
-        "HongKong"
-      ],
-      "to": "Hong Kong",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "geo"
-      ]
-    },
-    {
-      "id": "singapore",
-      "from": [
-        "SINGAPORE"
-      ],
-      "to": "Singapore",
-      "mode": "words",
-      "tags": [
-        "geo"
-      ]
-    },
-    {
-      "id": "changcheng-guihua",
-      "from": [
-        "长城规划",
-        "长城规"
-      ],
-      "to": "长程规划",
-      "mode": "literal",
-      "tags": [
-        "ai"
-      ],
-      "note": "ASR of 长程规划 (long-horizon planning), sometimes with the last character kept."
-    },
-    {
-      "id": "biaoxian-shangsheng",
-      "from": [
-        "表情都上升"
-      ],
-      "to": "表现都上升",
-      "mode": "literal",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "qianyun",
-      "from": [
-        "浅云思绪"
-      ],
-      "to": "潜云思绪",
-      "mode": "literal",
-      "tags": [
-        "media"
-      ],
-      "note": "Uploader / account name used on this lecture series."
-    },
-    {
-      "id": "zengge",
-      "from": [
-        "曾格"
-      ],
-      "to": "真格",
-      "mode": "literal",
-      "tags": [
-        "startup"
-      ],
-      "note": "曾格 is not a common word; 真格基金 is."
-    },
-    {
-      "id": "andreessen",
-      "from": [
-        "andreessen horowitz",
-        "Andreessen horowitz",
-        "ANDREESSEN HOROWITZ"
-      ],
-      "to": "Andreessen Horowitz",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "startup"
-      ]
-    },
-    {
-      "id": "houston",
-      "from": [
-        "HOUSTON"
-      ],
-      "to": "Houston",
-      "mode": "words",
-      "flags": "",
-      "tags": [
-        "geo"
-      ]
-    },
-    {
-      "id": "miami",
-      "from": [
-        "MIAMI"
-      ],
-      "to": "Miami",
-      "mode": "words",
-      "flags": "",
-      "tags": [
-        "geo"
-      ]
-    },
-    {
-      "id": "chicago-asr",
-      "from": [
-        "西AG狗"
-      ],
-      "to": "Chicago",
-      "mode": "literal",
-      "flags": "",
-      "tags": [
-        "geo"
-      ],
-      "note": "Chinese ASR of Chicago (芝加哥) as 西AG狗; distinctive and unambiguous."
-    },
-    {
-      "id": "palantir",
-      "from": [
-        "PALANTIR",
-        "palantir",
-        "Palentir",
-        "Palenteer",
-        "Palanteer"
-      ],
-      "to": "Palantir",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai",
-        "defense"
-      ],
-      "note": "Company name; lowercase palantir appears in English transcripts."
-    },
-    {
-      "id": "anduril",
-      "from": [
-        "ANDURIL",
-        "anduril",
-        "Andurel",
-        "Andural"
-      ],
-      "to": "Anduril",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "defense"
-      ],
-      "note": "No current corpus typos; safe casing rule for a frequently mentioned defense firm."
-    },
-    {
-      "id": "databricks",
-      "from": [
-        "DATABRICKS",
-        "databricks",
-        "Data Bricks",
-        "DataBricks"
-      ],
-      "to": "Databricks",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "sw",
-        "ai"
-      ]
-    },
-    {
-      "id": "starlink",
-      "from": [
-        "STARLINK",
-        "starlink",
-        "Star Link",
-        "star link"
-      ],
-      "to": "Starlink",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "hw",
-        "defense"
-      ]
-    },
-    {
-      "id": "scale-ai",
-      "from": [
-        "scale AI",
-        "SCALE AI",
-        "ScaleAI",
-        "scale ai"
-      ],
-      "to": "Scale AI",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "kyiv",
-      "from": [
-        "Kiev",
-        "KIEV",
-        "kiev"
-      ],
-      "to": "Kyiv",
-      "mode": "words",
-      "flags": "",
-      "tags": [
-        "geo"
-      ],
-      "note": "Modern official English spelling of the Ukrainian capital. Pattern is case-sensitive-enough via explicit forms so already-canonical Kyiv is not touched. Do not force this inside a historical quotation that must keep 'Kiev'."
-    },
-    {
-      "id": "cursor-typos",
-      "from": [
-        "CURSR",
-        "Cursr",
-        "CURS R",
-        "Currsor",
-        "Cursour"
-      ],
-      "to": "Cursor",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ],
-      "note": "ASR typo forms of the Cursor editor. Bare 'cursor' stays episode-scoped."
-    },
-    {
-      "id": "windsurf-typos",
-      "from": [
-        "win server",
-        "win surf",
-        "Winsurf",
-        "WinSurf",
-        "Wind Surf",
-        "wind surf",
-        "WIN SERVER",
-        "WIN SURF"
-      ],
-      "to": "Windsurf",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ],
-      "note": "Phonetic ASR of Windsurf (win surf / win server). Safe globally; 'Windows Server' is not hyphenated this way in our corpus."
-    },
-    {
-      "id": "gpt5-gbt",
-      "from": [
-        "GBT5.5",
-        "gbt5.5",
-        "Gbt5.5"
-      ],
-      "to": "GPT-5.5",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "gpt5-gbt-base",
-      "from": [
-        "GBT5",
-        "gbt5",
-        "Gbt5"
-      ],
-      "to": "GPT-5",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ],
-      "note": "Applied after GBT5.5 (longer pattern first)."
-    },
-    {
-      "id": "dau-stutter",
-      "from": [
-        "DAAU",
-        "D AAU"
-      ],
-      "to": "DAU",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "startup"
-      ]
-    },
-    {
-      "id": "tpm-case",
-      "from": [
-        "TPM",
-        "tpm"
-      ],
-      "to": "TPM",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ],
-      "note": "Tokens per minute. Case-canonicalise only."
-    },
-    {
-      "id": "rpm-case",
-      "from": [
-        "RPM",
-        "rpm"
-      ],
-      "to": "RPM",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ],
-      "note": "Requests per minute. Case-canonicalise only."
-    },
-    {
-      "id": "ttft-case",
-      "from": [
-        "TTFT",
-        "ttft"
-      ],
-      "to": "TTFT",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "tps-case",
-      "from": [
-        "TPS",
-        "tps"
-      ],
-      "to": "TPS",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai"
-      ],
-      "note": "Tokens per second. Case-canonicalise only; word-boundary so it will not hit 'HTTPS'."
-    },
-    {
-      "id": "manus-is-cjk",
-      "from": [
-        "(?i)manus\\s+is\\s*(?=[\\u4e00-\\u9fff，,]|\\d)"
-      ],
-      "to": "Manus ",
-      "mode": "regex",
-      "tags": [
-        "ai"
-      ],
-      "note": "Drop the English copula Whisper inserts before Chinese (Manus is发布 / Manus is3月份). Trailing space is squeezed by the spacing cleaner."
-    },
-    {
-      "id": "man-shi-manus",
-      "from": [
-        "(?i)(?<![A-Za-z])man是"
-      ],
-      "to": "Manus 是",
-      "mode": "regex",
-      "tags": [
-        "ai"
-      ]
-    },
-    {
-      "id": "tp892m-tpm",
-      "from": [
-        "(?i)(?:八九百，\\s*)?TP892M的TPM"
-      ],
-      "to": "八九百 M 的 TPM",
-      "mode": "regex",
-      "tags": [
-        "ai"
-      ],
-      "note": "Number+unit fusion of '八九百 M 的 TPM'. Consumes a preceding '八九百，' so it is not doubled."
-    },
-    {
-      "id": "cue-called-q",
-      "from": [
-        "叫 Q",
-        "叫Q"
-      ],
-      "to": "叫 Cue",
-      "mode": "literal",
-      "tags": [
-        "ai",
-        "personal-ai"
-      ],
-      "note": "Manus team's Personal AI app Cue (help.cue.im, Cue by Manus) is often ASR'd as Q. This phrase is safe globally; bare Q is episode-scoped."
-    },
-    {
-      "id": "cue-promo-q",
-      "from": [
-        "推广 Q",
-        "推广Q"
-      ],
-      "to": "推广 Cue",
-      "mode": "literal",
-      "tags": [
-        "ai",
-        "personal-ai"
-      ]
-    },
-    {
-      "id": "cue-give-q",
-      "from": [
-        "交给 Q",
-        "交给Q"
-      ],
-      "to": "交给 Cue",
-      "mode": "literal",
-      "tags": [
-        "ai",
-        "personal-ai"
-      ]
-    },
-    {
-      "id": "cue-rely-q",
-      "from": [
-        "离不开 Q",
-        "离不开Q"
-      ],
-      "to": "离不开 Cue",
-      "mode": "literal",
-      "tags": [
-        "ai",
-        "personal-ai"
-      ]
-    },
-    {
-      "id": "instinct-personal-agent",
-      "from": [
-        "personal agent instinct",
-        "Personal agent instinct",
-        "personal agent Instinct"
-      ],
-      "to": "personal agent Instinct",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai",
-        "personal-ai"
-      ],
-      "note": "Spear Street Technology's Personal AI assistant Instinct (WhatsApp/iMessage). Bare 'instinct' stays episode-scoped."
-    },
-    {
-      "id": "instinct-cn-like",
-      "from": [
-        "像 instinct 这样",
-        "像instinct这样"
-      ],
-      "to": "像 Instinct 这样",
-      "mode": "literal",
-      "flags": "i",
-      "tags": [
-        "ai",
-        "personal-ai"
-      ]
-    },
-    {
-      "id": "monica-case-global",
-      "from": [
-        "MONICA"
-      ],
-      "to": "Monica",
-      "mode": "words",
-      "tags": [
-        "ai",
-        "personal-ai"
-      ],
-      "note": "Butterfly Effect's browser-extension assistant. Case-canonicalise only; do not use over-short 'mon'."
-    },
-    {
-      "id": "monica-cn",
-      "from": [
-        "莫妮卡"
-      ],
-      "to": "Monica",
-      "mode": "literal",
-      "tags": [
-        "ai",
-        "personal-ai"
-      ]
-    },
-    {
-      "id": "manus-case-global",
-      "from": [
-        "MANUS"
-      ],
-      "to": "Manus",
-      "mode": "words",
-      "tags": [
-        "ai",
-        "personal-ai"
-      ],
-      "note": "Case-canonicalise all-caps MANUS only. Bare lowercase 'manus' can appear in 'Mens et Manus' and stays untouched globally."
-    },
-    {
-      "id": "granola-case",
-      "from": [
-        "GRANOLA"
-      ],
-      "to": "Granola",
-      "mode": "words",
-      "tags": [
-        "ai",
-        "personal-ai"
-      ],
-      "note": "Granola.ai meeting notes. All-caps only: lowercase 'granola' is a food word."
-    },
-    {
-      "id": "plaud",
-      "from": [
-        "PLAUD",
-        "plaud",
-        "Plaud Note",
-        "PLAUD NOTE"
-      ],
-      "to": "Plaud",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai",
-        "personal-ai"
-      ],
-      "note": "Plaud Note / NotePin wearable recorder. 'plaud' is not a common English word."
-    },
-    {
-      "id": "fellou",
-      "from": [
-        "FELLOU",
-        "fellou",
-        "Fellou"
-      ],
-      "to": "Fellou",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai",
-        "personal-ai"
-      ]
-    },
-    {
-      "id": "genspark",
-      "from": [
-        "GENSPARK",
-        "genspark",
-        "Gen Spark",
-        "gen spark",
-        "Genspark"
-      ],
-      "to": "Genspark",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai",
-        "personal-ai"
-      ]
-    },
-    {
-      "id": "pokee",
-      "from": [
-        "POKEE",
-        "pokee",
-        "Pokee AI",
-        "POKEE AI"
-      ],
-      "to": "Pokee",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai",
-        "personal-ai"
-      ]
-    },
-    {
-      "id": "openclaw",
-      "from": [
-        "OPENCLAW",
-        "openclaw",
-        "Open Claw",
-        "open claw",
-        "OPEN CLAW",
-        "Clawdbot",
-        "CLAWDBOT",
-        "clawdbot",
-        "Moltbot",
-        "MOLTBOT",
-        "moltbot"
-      ],
-      "to": "OpenClaw",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai",
-        "personal-ai"
-      ],
-      "note": "Open-source personal agent. Former names Clawdbot / Moltbot (renamed 2026-01)."
-    },
-    {
-      "id": "notebooklm",
-      "from": [
-        "NOTEBOOK LM",
-        "notebook lm",
-        "Notebook Lm",
-        "NoteBookLM",
-        "NOTEBOOKLM",
-        "Notebook LM",
-        "notebookLM"
-      ],
-      "to": "NotebookLM",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai",
-        "personal-ai"
-      ]
-    },
-    {
-      "id": "rabbit-r1",
-      "from": [
-        "rabbit r1",
-        "Rabbit r1",
-        "RABBIT R1",
-        "rabbit R1",
-        "RabbitR1"
-      ],
-      "to": "Rabbit R1",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai",
-        "personal-ai"
-      ]
-    },
-    {
-      "id": "humane-ai-pin",
-      "from": [
-        "Humane AI Pin",
-        "HUMANE AI PIN",
-        "Humane AI PIN",
-        "humane ai pin",
-        "AI Pin",
-        "Ai Pin",
-        "AI PIN"
-      ],
-      "to": "Humane Ai Pin",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai",
-        "personal-ai"
-      ],
-      "note": "Product is discontinued (2025) but still appears in podcasts. 'AI Pin' in this form is distinctive."
-    },
-    {
-      "id": "claude-code",
-      "from": [
-        "CLAUDE CODE",
-        "claude code",
-        "Claude code",
-        "cloud code",
-        "CLOUD CODE",
-        "Cloud Code"
-      ],
-      "to": "Claude Code",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai",
-        "personal-ai"
-      ],
-      "note": "'cloud code' is a recurring ASR slip for Claude Code (also flagged as 转写作 in the corpus)."
-    },
-    {
-      "id": "chatgpt-pulse",
-      "from": [
-        "CHATGPT PULSE",
-        "chatgpt pulse",
-        "ChatGPT pulse",
-        "Chat GPT Pulse",
-        "chat gpt pulse"
-      ],
-      "to": "ChatGPT Pulse",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai",
-        "personal-ai"
-      ],
-      "note": "OpenAI preview feature (later retired). Bare 'Pulse' is not a global rule."
-    },
-    {
-      "id": "openai-operator",
-      "from": [
-        "OpenAI Operator",
-        "OPENAI OPERATOR",
-        "ChatGPT Operator",
-        "chatgpt operator"
-      ],
-      "to": "OpenAI Operator",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai",
-        "personal-ai"
-      ],
-      "note": "Bare 'operator' is a common noun and is never rewritten globally."
-    },
-    {
-      "id": "bolt-new",
-      "from": [
-        "bolt.new",
-        "BOLT.NEW",
-        "Bolt.New",
-        "bolt new"
-      ],
-      "to": "Bolt.new",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai",
-        "personal-ai"
-      ],
-      "note": "StackBlitz Bolt.new. Bare 'Bolt' is not a global rule."
-    },
-    {
-      "id": "limitless-pendant",
-      "from": [
-        "LIMITLESS PENDANT",
-        "limitless pendant",
-        "Limitless pendant"
-      ],
-      "to": "Limitless Pendant",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai",
-        "personal-ai"
-      ],
-      "note": "Bare 'limitless' is an adjective and is not a global rule."
-    },
-    {
-      "id": "perplexity-comet",
-      "from": [
-        "Perplexity comet",
-        "PERPLEXITY COMET",
-        "perplexity comet"
-      ],
-      "to": "Perplexity Comet",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai",
-        "personal-ai"
-      ],
-      "note": "Bare 'comet' is a common noun and is not a global rule."
-    },
-    {
-      "id": "lovable-case",
-      "from": [
-        "LOVABLE"
-      ],
-      "to": "Lovable",
-      "mode": "words",
-      "tags": [
-        "ai",
-        "personal-ai"
-      ],
-      "note": "All-caps only. Lowercase 'lovable' is an adjective."
-    },
-    {
-      "id": "boston-dynamics",
-      "from": [
-        "boss dynamic",
-        "boss dynamics",
-        "Boss Dynamic",
-        "Bost Dynamics"
-      ],
-      "to": "Boston Dynamics",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "robotics"
-      ],
-      "note": "2026-12-10 a16z Sam Altman ASR"
-    },
-    {
-      "id": "a16z-case",
-      "from": [
-        "A16Z",
-        "A 16 Z",
-        "a 16 z",
-        "A16 Z"
-      ],
-      "to": "a16z",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "vc"
-      ]
-    },
-    {
-      "id": "pride-of-ownership",
-      "from": [
-        "pride-of-othership",
-        "pride of othership"
-      ],
-      "to": "pride of ownership",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "general"
-      ],
-      "note": "2026-12-10 ASR slip"
-    },
-    {
-      "id": "dwarkesh",
-      "from": [
-        "Dwarkish",
-        "Dwar Kesh",
-        "Dorkesh"
-      ],
-      "to": "Dwarkesh",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "ai",
-        "podcast"
-      ],
-      "note": "Dwarkesh Patel; bare 'Dorcas' is a real name and is not a global rule (fixed in-text on 2026-12-10)"
-    },
-    {
-      "id": "amca",
-      "from": [
-        "AMCA",
-        "EMCA",
-        "Amco",
-        "Amcon"
-      ],
-      "to": "Amca",
-      "mode": "words",
-      "flags": "",
-      "tags": [
-        "manufacturing",
-        "company"
-      ],
-      "note": "Amca (a16z-backed engineering/manufacturing company); 2026-12-10"
-    },
-    {
-      "id": "protoshop",
-      "from": [
-        "ProtoShop",
-        "Proto Shop"
-      ],
-      "to": "Protoshop",
-      "mode": "words",
-      "flags": "",
-      "tags": [
-        "manufacturing"
-      ],
-      "note": "Amca's in-house prototyping and test facility; ASR also writes 'Photoshop' (fixed in-text only, not a global rule)"
-    },
-    {
-      "id": "tobyhanna",
-      "from": [
-        "Toby Hanna Army Depot",
-        "Tobey Hanna Army Depot"
-      ],
-      "to": "Tobyhanna Army Depot",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "defense"
-      ]
-    },
-    {
-      "id": "castelion",
-      "from": [
-        "the Castilians"
-      ],
-      "to": "the Castelions",
-      "mode": "words",
-      "flags": "",
-      "tags": [
-        "defense",
-        "company"
-      ],
-      "note": "Castelion (hypersonics startup) in a16z American Dynamism context"
-    },
-    {
-      "id": "a16z-podcast",
-      "from": [
-        "A16C podcast",
-        "ACC&Z"
-      ],
-      "to": "a16z",
-      "mode": "words",
-      "flags": "i",
-      "tags": [
-        "vc"
-      ]
-    },
-    {
-      "id": "odd-lots-all-thoughts",
-      "from": [
-        "All Thoughts Pod",
-        "All Thoughts Podcast",
-        "All Thoughts"
-      ],
-      "to": "Odd Lots",
-      "mode": "words",
-      "tags": [
-        "finance",
-        "show"
-      ],
-      "note": "Whisper hears the Bloomberg show name Odd Lots as 'All Thoughts' (2026-12-11)."
-    },
-    {
-      "id": "odd-lots-oddlots",
-      "from": [
-        "Oddlots",
-        "oddlots podcast"
-      ],
-      "to": "Odd Lots",
-      "mode": "words",
-      "tags": [
-        "finance",
-        "show"
-      ]
-    },
-    {
-      "id": "truflation",
-      "from": [
-        "trufflation",
-        "Trufflation",
-        "truflation"
-      ],
-      "to": "Truflation",
-      "mode": "words",
-      "tags": [
-        "finance"
-      ]
-    },
-    {
-      "id": "pricestats",
-      "from": [
-        "price stats",
-        "price stat"
-      ],
-      "to": "PriceStats",
-      "mode": "words",
-      "tags": [
-        "finance"
-      ],
-      "note": "Only in inflation-index context; 'price stats' as two words is rare elsewhere."
-    },
-    {
-      "id": "bessent",
-      "from": [
-        "Scott Besson",
-        "Scott Bessant"
-      ],
-      "to": "Scott Bessent",
-      "mode": "words",
-      "tags": [
-        "finance",
-        "people"
-      ]
-    },
-    {
-      "id": "omair-sharif",
-      "from": [
-        "Omer Sharif",
-        "Omar Sharif of Inflation Insights"
-      ],
-      "to": "Omair Sharif",
-      "mode": "words",
-      "tags": [
-        "finance",
-        "people"
-      ]
-    },
-    {
-      "id": "tornqvist",
-      "from": [
-        "Torquist",
-        "Tornqvist"
-      ],
-      "to": "Törnqvist",
-      "mode": "words",
-      "tags": [
-        "finance"
-      ]
-    },
-    {
-      "id": "laspeyres",
-      "from": [
-        "LaSperre's",
-        "Lasperre's",
-        "LaSperre",
-        "Laspeyre's"
-      ],
-      "to": "Laspeyres",
-      "mode": "words",
-      "tags": [
-        "finance"
-      ]
-    },
-    {
-      "id": "carguru",
-      "from": [
-        "CarGuru"
-      ],
-      "to": "CarGurus",
-      "mode": "words",
-      "tags": [
-        "finance"
-      ]
-    },
-    {
-      "id": "weisenthal",
-      "from": [
-        "Joe Weiss."
-      ],
-      "to": "Joe Weisenthal.",
-      "mode": "literal",
-      "tags": [
-        "people"
-      ]
-    },
-    {
-      "id": "tracy-alloway",
-      "from": [
-        "Tracey Alloway"
-      ],
-      "to": "Tracy Alloway",
-      "mode": "words",
-      "tags": [
-        "people"
-      ]
-    },
-    {
-      "id": "abby-denburg",
-      "from": [
-        "Abby Denberg",
-        "Abby Denburgh"
-      ],
-      "to": "Abby Denburg",
-      "mode": "words",
-      "tags": [
-        "defense",
-        "people"
-      ]
-    },
-    {
-      "id": "a16z-a6tc",
-      "from": [
-        "the AB team at A6T&C",
-        "A6T&C"
-      ],
-      "to": "the AD team at a16z",
-      "mode": "literal",
-      "tags": [
-        "vc"
-      ],
-      "note": "Whisper garble of 'the AD team at a16z' (American Dynamism)."
-    },
-    {
-      "id": "aedefense",
-      "from": [
-        "aedefense"
-      ],
-      "to": "a defense",
-      "mode": "literal",
-      "tags": [
-        "defense"
-      ]
-    },
-    {
-      "id": "atold-garble",
-      "from": [
-        "working atOLD."
-      ],
-      "to": "working at",
-      "mode": "literal",
-      "tags": [
-        "asr"
-      ]
-    },
-    {
-      "id": "devon-devin",
-      "from": [
-        "Devon"
-      ],
-      "to": "Devin",
-      "mode": "words",
-      "tags": [
-        "ai"
-      ],
-      "note": "ASR often writes Cognition's Devin as Devon."
-    },
-    {
-      "id": "decaagon",
-      "from": [
-        "Decaagon"
-      ],
-      "to": "Decagon",
-      "mode": "words",
-      "tags": [
-        "ai"
-      ],
-      "note": "ASR misspelling of Decagon."
-    }
-  ],
-  "episode_rules": {
-    "BV1eEyGz9EaP": [
-      {
-        "id": "manus-madison",
-        "from": [
-          "MADISON"
-        ],
-        "to": "Manus的",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ],
-        "note": "「我们 MADISON 另外一个 cofounder」."
-      },
-      {
-        "id": "manus-malus",
-        "from": [
-          "MALUS",
-          "malus"
-        ],
-        "to": "Manus",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "manus-mad",
-        "from": [
-          "MAD"
-        ],
-        "to": "Manus",
-        "mode": "words",
-        "tags": [
-          "manus"
-        ],
-        "note": "All-caps MAD in this lecture is the product name; do not fold lowercase 'mad'."
-      },
-      {
-        "id": "manus-maus",
-        "from": [
-          "MAUS"
-        ],
-        "to": "Manus",
-        "mode": "words",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "manus-minus",
-        "from": [
-          "minus"
-        ],
-        "to": "Manus",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "manus-max",
-        "from": [
-          "max"
-        ],
-        "to": "Manus",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "manus-mace",
-        "from": [
-          "mace"
-        ],
-        "to": "Manus",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "manus-medicine",
-        "from": [
-          "medicine"
-        ],
-        "to": "Manus",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ],
-        "note": "「我们说 medicine 是全世界第一个 general agent」."
-      },
-      {
-        "id": "manus-manager",
-        "from": [
-          "manager"
-        ],
-        "to": "Manus",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ],
-        "note": "「立项 manager / 做 manager」 in this lecture is the product."
-      },
-      {
-        "id": "manus-mis",
-        "from": [
-          "MIS"
-        ],
-        "to": "Manus",
-        "mode": "words",
-        "tags": [
-          "manus"
-        ],
-        "note": "「给 MIS 布置一个任务」."
-      },
-      {
-        "id": "manus-aint",
-        "from": [
-          "AINT"
-        ],
-        "to": "agent",
-        "mode": "words",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "manus-agina",
-        "from": [
-          "AGINA"
-        ],
-        "to": "agent",
-        "mode": "words",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "manus-a-xing",
-        "from": [
-          "A型的"
-        ],
-        "to": "agent型的",
-        "mode": "literal",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "manus-ajinteng",
-        "from": [
-          "A进腾"
-        ],
-        "to": "agent",
-        "mode": "literal",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "manus-china-bo",
-        "from": [
-          "china BO",
-          "china bo",
-          "China BO"
-        ],
-        "to": "chatbot",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "red-ceo-phrase",
-        "from": [
-          "cee o red",
-          "cee o Red"
-        ],
-        "to": "CEO Red",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "red-name",
-        "from": [
-          "red"
-        ],
-        "to": "Red",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ],
-        "note": "CEO 肖弘, goes by Red. Word-boundary only."
-      },
-      {
-        "id": "xiaohong-not-shu",
-        "from": [
-          "小红(?!书)"
-        ],
-        "to": "Red",
-        "mode": "regex",
-        "tags": [
-          "manus"
-        ],
-        "note": "小红 but not 小红书.",
-        "flags": ""
-      },
-      {
-        "id": "peak-pick",
-        "from": [
-          "pick"
-        ],
-        "to": "Peak",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ],
-        "note": "联合创始人季逸超, Peak."
-      },
-      {
-        "id": "peak-pk",
-        "from": [
-          "pk"
-        ],
-        "to": "Peak",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "peak-peak",
-        "from": [
-          "peak"
-        ],
-        "to": "Peak",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "harness-honey",
-        "from": [
-          "honeys",
-          "honey"
-        ],
-        "to": "harness",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "harness-hareys",
-        "from": [
-          "HAREYS"
-        ],
-        "to": "harness",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "harness-honest",
-        "from": [
-          "honest"
-        ],
-        "to": "harness",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "seedance-c-dangshi",
-        "from": [
-          "C当时"
-        ],
-        "to": "Seedance",
-        "mode": "literal",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "seedance-c-dangci",
-        "from": [
-          "C档次"
-        ],
-        "to": "Seedance",
-        "mode": "literal",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "seedance-sitdown",
-        "from": [
-          "sit down"
-        ],
-        "to": "Seedance",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "seedance-cdance",
-        "from": [
-          "c dance",
-          "C dance",
-          "C Dance"
-        ],
-        "to": "Seedance",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "sandbox-3box",
-        "from": [
-          "3boss",
-          "3box"
-        ],
-        "to": "sandbox",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "mens-et-manus",
-        "from": [
-          "MESSAMALUS",
-          "Messa Malus",
-          "MESSA MALUS"
-        ],
-        "to": "Mens et Manus",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "jike-social",
-        "from": [
-          "一条极客"
-        ],
-        "to": "一条即刻",
-        "mode": "literal",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "jike-social-2",
-        "from": [
-          "发那个极客"
-        ],
-        "to": "发那个即刻",
-        "mode": "literal",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "jike-social-3",
-        "from": [
-          "极客是个国内一个社交媒体"
-        ],
-        "to": "即刻是个国内一个社交媒体",
-        "mode": "literal",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "nina-tina",
-        "from": [
-          "NINA"
-        ],
-        "to": "Tina",
-        "mode": "words",
-        "tags": [
-          "manus"
-        ],
-        "note": "真格投资人 Tina; one ASR slip as NINA."
-      },
-      {
-        "id": "arobert-anthropic",
-        "from": [
-          "AROBERT",
-          "A Robert"
-        ],
-        "to": "Anthropic",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ],
-        "note": "「去 San Francisco 跟那个 AROBERT 的团队交流，他们自己都不相信我们只用了他们的模型」。"
-      },
-      {
-        "id": "v2-cn",
-        "from": [
-          "V二"
-        ],
-        "to": "V2",
-        "mode": "literal",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "monica-case",
-        "from": [
-          "MONICA"
-        ],
-        "to": "Monica",
-        "mode": "words",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "aipm",
-        "from": [
-          "AIPM"
-        ],
-        "to": "AI PM",
-        "mode": "words",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "openai-open-i",
-        "from": [
-          "open i",
-          "open at",
-          "open I"
-        ],
-        "to": "OpenAI",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ],
-        "note": "In this lecture both 'open i' and 'open at' refer to OpenAI models."
-      },
-      {
-        "id": "chatgpt-gb-t",
-        "from": [
-          "chat GB t",
-          "chat GB T",
-          "chat gb t"
-        ],
-        "to": "ChatGPT",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "asstarup",
-        "from": [
-          "ASSTARUP"
-        ],
-        "to": "startup",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ],
-        "note": "Distinctive ASR of 'a startup' in '一个ASSTARUP的一个视角'."
-      },
-      {
-        "id": "ios-cn-verb",
-        "from": [
-          "做IOS"
-        ],
-        "to": "做 iOS",
-        "mode": "literal",
-        "tags": [
-          "manus"
-        ],
-        "note": "In this lecture IOS is Apple iOS. Global ios rule deliberately ignores bare IOS (Cisco)."
-      },
-      {
-        "id": "cursor-case",
-        "from": [
-          "cursor"
-        ],
-        "to": "Cursor",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ],
-        "note": "In this lecture 'cursor' always means the Cursor editor."
-      },
-      {
-        "id": "maois-manus",
-        "from": [
-          "MAOIS",
-          "Maois"
-        ],
-        "to": "Manus",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ],
-        "note": "ASR of Manus in product-design / logo / session-replay context."
-      },
-      {
-        "id": "engent",
-        "from": [
-          "engent",
-          "Engent"
-        ],
-        "to": "agent",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "entagence",
-        "from": [
-          "entagence",
-          "Entagence"
-        ],
-        "to": "intelligence",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ],
-        "note": "less structure, more intelligence"
-      },
-      {
-        "id": "negis-system",
-        "from": [
-          "negis system",
-          "Negis system",
-          "NEGIS system"
-        ],
-        "to": "legacy system",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "aifunter",
-        "from": [
-          "AIFUNTER",
-          "AI Funter",
-          "AI FUNDER"
-        ],
-        "to": "AI founder",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "managster",
-        "from": [
-          "MANAGSTER",
-          "Managster"
-        ],
-        "to": "Manus",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ],
-        "note": "ASR of the product name when explaining Mens et Manus."
-      },
-      {
-        "id": "man-and-manners",
-        "from": [
-          "man and manners",
-          "Man and manners",
-          "MAN AND MANNERS"
-        ],
-        "to": "Mens et Manus",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ],
-        "note": "MIT motto / plaque, not 'manners'."
-      },
-      {
-        "id": "rubby-ruby",
-        "from": [
-          "RUBBY",
-          "Rubby"
-        ],
-        "to": "Ruby",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ],
-        "note": "Roundtable investor Ruby."
-      },
-      {
-        "id": "peak-peek",
-        "from": [
-          "peek"
-        ],
-        "to": "Peak",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ],
-        "note": "联合创始人季逸超, Peak. Documented in episode.py GLOSSARY but missing from v2 episode_rules."
-      },
-      {
-        "id": "peak-pek",
-        "from": [
-          "PEK",
-          "Pek"
-        ],
-        "to": "Peak",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "uber1-unify",
-        "from": [
-          "UBER1统天下",
-          "Uber1统天下",
-          "UBER 1统天下"
-        ],
-        "to": "Uber 一统天下",
-        "mode": "literal",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "nus-ntu",
-        "from": [
-          "NUSNTU",
-          "NUS NTU",
-          "NusNtu"
-        ],
-        "to": "NUS、NTU",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "translor",
-        "from": [
-          "TRANSLOR",
-          "Translor"
-        ],
-        "to": "translator",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "engineerer",
-        "from": [
-          "ENGINEERER",
-          "Engineerer"
-        ],
-        "to": "engineer",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "bulshit",
-        "from": [
-          "BULSHIT",
-          "Bulshit"
-        ],
-        "to": "bullshit",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "ventually",
-        "from": [
-          "VENTUALLY",
-          "Ventially"
-        ],
-        "to": "eventually",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ]
-      },
-      {
-        "id": "facebook-muse",
-        "from": [
-          "FACEBOOKMEUSE"
-        ],
-        "to": "Facebook、Muse",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus"
-        ],
-        "note": "「他们说 FACEBOOKMEUSE 里面可能啊。旅行的预约场景」。"
-      },
-      {
-        "id": "cue-q-bare",
-        "from": [
-          "(?<![A-Za-z0-9&])Q(?![A-Za-z0-9&])"
-        ],
-        "to": "Cue",
-        "mode": "regex",
-        "tags": [
-          "manus",
-          "personal-ai"
-        ],
-        "note": "In BV1eEyGz9EaP every standalone Q is Cue (Zhang Tao: '我们最近在做一款新的产品，叫 Q'). Leaves Q1, Q&A, QPS, Q4 untouched."
-      },
-      {
-        "id": "instinct-case-ep",
-        "from": [
-          "instinct"
-        ],
-        "to": "Instinct",
-        "mode": "words",
-        "flags": "i",
-        "tags": [
-          "manus",
-          "personal-ai"
-        ],
-        "note": "In this lecture every 'instinct' is Spear Street's Personal AI product (WhatsApp-based), not the English noun."
-      }
-    ]
+ "version": 3,
+ "updated": "2026-12-14",
+ "description": "Reusable tech-domain ASR correction glossary for Chinese/English podcast transcripts and daily-digest summaries. Rules are unambiguous literal, ASCII-word-boundary, or context regex replacements. Short common words (red, max, pick, CPU, honest, minus, medicine, manager, cursor, grok as a verb) are never replaced globally — those live under episode_rules only when the lecture context is certain. apply_glossary() in glossary.py is the only supported entry point. HTML entities are decoded before rules run. v2 (2026-12-03): recurring casing/ASR forms from the hi-ai 71-episode + 295-news corpus. v3 (2026-12-03): Cursor/Windsurf typo forms, Manus-is + CJK copula, TP892M unit fusion, ChatGPT/GPT-5/Anthropic/WhatsApp/GitHub/DAU phonetic slips, metric acronym casing (TPM/RPM/TTFT/TPS), and additional BV1eEyGz9EaP episode rules (cursor, MAOIS, Peak peek/PEK, …).",
+ "rules": [
+  {
+   "id": "chatgpt",
+   "from": [
+    "CHAGPT",
+    "ChatGpt",
+    "chat gpt",
+    "Chat GPT",
+    "chat gbt",
+    "Chat GBT",
+    "CHAT GBT",
+    "chatGBT",
+    "ChatGBT",
+    "CHATGBT",
+    "HIGPT",
+    "HiGPT",
+    "chi p t",
+    "chi P t",
+    "CHI P T",
+    "chi g b",
+    "chi G B",
+    "CHI G B",
+    "chi gpt",
+    "chi GPT"
+   ],
+   "to": "ChatGPT",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "claude",
+   "from": [
+    "CLAUDE"
+   ],
+   "to": "Claude",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "anthropic",
+   "from": [
+    "ANTHROPIC",
+    "ATHROPIC",
+    "Athropic",
+    "Adthropic"
+   ],
+   "to": "Anthropic",
+   "mode": "words",
+   "tags": [
+    "ai"
+   ],
+   "note": "Case-canonicalise Anthropic. Word-boundary mode leaves possessives as Anthropic's. Do not use over-short patterns.",
+   "flags": "i"
+  },
+  {
+   "id": "openai",
+   "from": [
+    "Open AI",
+    "open ai",
+    "OPENAI",
+    "OpenAi",
+    "openAI"
+   ],
+   "to": "OpenAI",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "gemini",
+   "from": [
+    "GEMINI"
+   ],
+   "to": "Gemini",
+   "mode": "words",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "deepseek",
+   "from": [
+    "Deep Seek",
+    "deep seek",
+    "Deepseek",
+    "DEEPSEEK",
+    "deepseek",
+    "deep-seek",
+    "Deep-Seek",
+    "DEEP-SEEK"
+   ],
+   "to": "DeepSeek",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "deepmind",
+   "from": [
+    "Deep Mind",
+    "deep mind",
+    "DEEPMIND",
+    "Deepmind"
+   ],
+   "to": "DeepMind",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "mistral",
+   "from": [
+    "MISTRAL"
+   ],
+   "to": "Mistral",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "qwen",
+   "from": [
+    "QWEN"
+   ],
+   "to": "Qwen",
+   "mode": "words",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "kimi",
+   "from": [
+    "KIMI"
+   ],
+   "to": "Kimi",
+   "mode": "words",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "grok-name",
+   "from": [
+    "GROK"
+   ],
+   "to": "Grok",
+   "mode": "words",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "xai",
+   "from": [
+    "XAI",
+    "x AI",
+    "X.AI",
+    "x.ai"
+   ],
+   "to": "xAI",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "huggingface",
+   "from": [
+    "hugging face",
+    "Hugging face",
+    "HUGGING FACE",
+    "HuggingFace",
+    "hugging-face"
+   ],
+   "to": "Hugging Face",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "langchain",
+   "from": [
+    "lang chain",
+    "LANGCHAIN",
+    "LangChain"
+   ],
+   "to": "LangChain",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "llamaindex",
+   "from": [
+    "llama index",
+    "LlamaIndex",
+    "LLAMAINDEX"
+   ],
+   "to": "LlamaIndex",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "pytorch",
+   "from": [
+    "py torch",
+    "PYTORCH",
+    "Pytorch",
+    "Py Torch"
+   ],
+   "to": "PyTorch",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "tensorflow",
+   "from": [
+    "tensor flow",
+    "TENSORFLOW",
+    "Tensorflow"
+   ],
+   "to": "TensorFlow",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "cuda",
+   "from": [
+    "CUDA"
+   ],
+   "to": "CUDA",
+   "mode": "words",
+   "tags": [
+    "ai",
+    "hw"
+   ]
+  },
+  {
+   "id": "sora",
+   "from": [
+    "SORA"
+   ],
+   "to": "Sora",
+   "mode": "words",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "midjourney",
+   "from": [
+    "mid journey",
+    "MIDJOURNEY",
+    "MidJourney"
+   ],
+   "to": "Midjourney",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "stablediffusion",
+   "from": [
+    "stable diffusion",
+    "STABLE DIFFUSION",
+    "StableDiffusion"
+   ],
+   "to": "Stable Diffusion",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "runway",
+   "from": [
+    "RUNWAY ML",
+    "RunwayML"
+   ],
+   "to": "Runway",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "perplexity",
+   "from": [
+    "PERPLEXITY"
+   ],
+   "to": "Perplexity",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "copilot",
+   "from": [
+    "COPILOT",
+    "Co Pilot"
+   ],
+   "to": "Copilot",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "cursor-editor",
+   "from": [
+    "CURSOR AI"
+   ],
+   "to": "Cursor",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "devin",
+   "from": [
+    "DEVIN"
+   ],
+   "to": "Devin",
+   "mode": "words",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "codex",
+   "from": [
+    "CODEX"
+   ],
+   "to": "Codex",
+   "mode": "words",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "sonnet-35v2",
+   "from": [
+    "sonnet3.5V二",
+    "sonnet 3.5V二",
+    "Sonnet3.5V二",
+    "SNET3.5V二",
+    "SNET 3.5V二",
+    "sonnet3.5 V二"
+   ],
+   "to": "Sonnet 3.5 V2",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "sonnet-35",
+   "from": [
+    "sonnet3.5",
+    "Sonnet3.5",
+    "SNET3.5",
+    "SNET 3.5"
+   ],
+   "to": "Sonnet 3.5",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "sonnet",
+   "from": [
+    "SNET"
+   ],
+   "to": "Sonnet",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ],
+   "note": "Distinctive all-caps ASR of Sonnet; do not use 'net'."
+  },
+  {
+   "id": "agentic-typo",
+   "from": [
+    "AGGENTIC",
+    "ARGENTLE",
+    "agentic能力"
+   ],
+   "to": "agentic",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "agentic-cn",
+   "from": [
+    "额经济能力"
+   ],
+   "to": "agentic 能力",
+   "mode": "literal",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "chatbot",
+   "from": [
+    "chat board",
+    "chat-board",
+    "cheat bot",
+    "cheat-bot",
+    "CHAT BOT",
+    "chat bot"
+   ],
+   "to": "chatbot",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "llm",
+   "from": [
+    "LLMS"
+   ],
+   "to": "LLMs",
+   "mode": "words",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "rag",
+   "from": [
+    "R.A.G.",
+    "R A G"
+   ],
+   "to": "RAG",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "mcp",
+   "from": [
+    "M.C.P."
+   ],
+   "to": "MCP",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "sam-altman",
+   "from": [
+    "Sam altman",
+    "SAM ALTMAN",
+    "sam altman"
+   ],
+   "to": "Sam Altman",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "jensen-huang",
+   "from": [
+    "Jensen huang",
+    "JENSEN HUANG",
+    "Jen-sen Huang"
+   ],
+   "to": "Jensen Huang",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai",
+    "hw"
+   ]
+  },
+  {
+   "id": "dario",
+   "from": [
+    "Dario amodei",
+    "DARIO AMODEI"
+   ],
+   "to": "Dario Amodei",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "demis",
+   "from": [
+    "Demis hassabis",
+    "DEMIS HASSABIS"
+   ],
+   "to": "Demis Hassabis",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "ilya",
+   "from": [
+    "Ilya sutskever",
+    "ILYA SUTSKEVER"
+   ],
+   "to": "Ilya Sutskever",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "github",
+   "from": [
+    "GIT HUB",
+    "git hub",
+    "GITHUB",
+    "Github",
+    "Git-hub",
+    "XGITHUB",
+    "xgithub",
+    "XGithub"
+   ],
+   "to": "GitHub",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "sw"
+   ]
+  },
+  {
+   "id": "gitlab",
+   "from": [
+    "GIT LAB",
+    "git lab",
+    "GITLAB",
+    "Gitlab"
+   ],
+   "to": "GitLab",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "sw"
+   ]
+  },
+  {
+   "id": "vscode",
+   "from": [
+    "VSCODE",
+    "vs code",
+    "VS code",
+    "VsCode",
+    "visual studio code",
+    "Visual Studio Code"
+   ],
+   "to": "VS Code",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "sw"
+   ]
+  },
+  {
+   "id": "javascript",
+   "from": [
+    "java script",
+    "JAVA SCRIPT",
+    "Javascript",
+    "JAVASCRIPT"
+   ],
+   "to": "JavaScript",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "sw"
+   ]
+  },
+  {
+   "id": "typescript",
+   "from": [
+    "type script",
+    "TYPE SCRIPT",
+    "Typescript",
+    "TYPESCRIPT"
+   ],
+   "to": "TypeScript",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "sw"
+   ]
+  },
+  {
+   "id": "kubernetes",
+   "from": [
+    "KUBERNETES",
+    "K8S",
+    "kube-netes"
+   ],
+   "to": "Kubernetes",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "sw"
+   ]
+  },
+  {
+   "id": "docker",
+   "from": [
+    "DOCKER"
+   ],
+   "to": "Docker",
+   "mode": "words",
+   "tags": [
+    "sw"
+   ]
+  },
+  {
+   "id": "linux",
+   "from": [
+    "LINUX"
+   ],
+   "to": "Linux",
+   "mode": "words",
+   "tags": [
+    "sw"
+   ]
+  },
+  {
+   "id": "macos",
+   "from": [
+    "MAC OS",
+    "Mac OS",
+    "MACOS",
+    "MacOS",
+    "mac os"
+   ],
+   "to": "macOS",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "sw",
+    "hw"
+   ]
+  },
+  {
+   "id": "iphone",
+   "from": [
+    "IPHONE",
+    "IPhone",
+    "i-phone",
+    "I phone"
+   ],
+   "to": "iPhone",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "hw"
+   ]
+  },
+  {
+   "id": "ipad",
+   "from": [
+    "IPAD",
+    "IPad",
+    "i-pad"
+   ],
+   "to": "iPad",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "hw"
+   ]
+  },
+  {
+   "id": "ios",
+   "from": [
+    "I.O.S."
+   ],
+   "to": "iOS",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "hw"
+   ],
+   "note": "Do not rewrite bare IOS (Cisco)."
+  },
+  {
+   "id": "android",
+   "from": [
+    "ANDROID"
+   ],
+   "to": "Android",
+   "mode": "words",
+   "tags": [
+    "hw"
+   ]
+  },
+  {
+   "id": "whatsapp",
+   "from": [
+    "what's app",
+    "whats app",
+    "Whats app",
+    "WHAT'S APP",
+    "WhatsApp",
+    "WHATSAPP",
+    "whatsapp",
+    "WATCHP",
+    "WatchP",
+    "watchp"
+   ],
+   "to": "WhatsApp",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "sw"
+   ]
+  },
+  {
+   "id": "wechat",
+   "from": [
+    "WECHAT",
+    "wechat",
+    "We chat",
+    "WE CHAT"
+   ],
+   "to": "WeChat",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "sw"
+   ]
+  },
+  {
+   "id": "tiktok",
+   "from": [
+    "tik tok",
+    "TIK TOK",
+    "TIKTOK",
+    "Tik Tok"
+   ],
+   "to": "TikTok",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "sw"
+   ]
+  },
+  {
+   "id": "youtube",
+   "from": [
+    "YOU TUBE",
+    "you tube",
+    "YOUTUBE",
+    "Youtube"
+   ],
+   "to": "YouTube",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "sw"
+   ]
+  },
+  {
+   "id": "linkedin",
+   "from": [
+    "linked in",
+    "LINKED IN",
+    "LINKEDIN",
+    "Linkedin"
+   ],
+   "to": "LinkedIn",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "sw"
+   ]
+  },
+  {
+   "id": "instagram",
+   "from": [
+    "INSTAGRAM",
+    "Insta gram"
+   ],
+   "to": "Instagram",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "sw"
+   ]
+  },
+  {
+   "id": "facebook",
+   "from": [
+    "FACEBOOK",
+    "Face book"
+   ],
+   "to": "Facebook",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "sw"
+   ]
+  },
+  {
+   "id": "discord",
+   "from": [
+    "DISCORD"
+   ],
+   "to": "Discord",
+   "mode": "words",
+   "tags": [
+    "sw"
+   ]
+  },
+  {
+   "id": "slack",
+   "from": [
+    "SLACK"
+   ],
+   "to": "Slack",
+   "mode": "words",
+   "tags": [
+    "sw"
+   ]
+  },
+  {
+   "id": "notion",
+   "from": [
+    "NOTION"
+   ],
+   "to": "Notion",
+   "mode": "words",
+   "tags": [
+    "sw"
+   ]
+  },
+  {
+   "id": "figma",
+   "from": [
+    "FIGMA"
+   ],
+   "to": "Figma",
+   "mode": "words",
+   "tags": [
+    "sw"
+   ]
+  },
+  {
+   "id": "gmail",
+   "from": [
+    "GMAIL",
+    "G Mail",
+    "g-mail"
+   ],
+   "to": "Gmail",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "sw"
+   ]
+  },
+  {
+   "id": "google",
+   "from": [
+    "GOOGLE"
+   ],
+   "to": "Google",
+   "mode": "words",
+   "tags": [
+    "sw"
+   ]
+  },
+  {
+   "id": "microsoft",
+   "from": [
+    "MICROSOFT",
+    "Micro soft"
+   ],
+   "to": "Microsoft",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "sw"
+   ]
+  },
+  {
+   "id": "aws",
+   "from": [
+    "AMAZON WEB SERVICES"
+   ],
+   "to": "AWS",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "sw"
+   ]
+  },
+  {
+   "id": "azure",
+   "from": [
+    "AZURE"
+   ],
+   "to": "Azure",
+   "mode": "words",
+   "tags": [
+    "sw"
+   ]
+  },
+  {
+   "id": "vercel",
+   "from": [
+    "VERCEL"
+   ],
+   "to": "Vercel",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "sw"
+   ]
+  },
+  {
+   "id": "cloudflare",
+   "from": [
+    "CLOUDFLARE",
+    "Cloud flare"
+   ],
+   "to": "Cloudflare",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "sw"
+   ]
+  },
+  {
+   "id": "workflow-typo",
+   "from": [
+    "work kflow",
+    "work-kflow",
+    "workkflow"
+   ],
+   "to": "workflow",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "sw"
+   ]
+  },
+  {
+   "id": "copy-paste",
+   "from": [
+    "copy paste",
+    "copy-paste",
+    "COPY PASTE"
+   ],
+   "to": "copy-paste",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "sw"
+   ]
+  },
+  {
+   "id": "endpoint-typo",
+   "from": [
+    "n point"
+   ],
+   "to": "endpoint",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "sw"
+   ],
+   "note": "n point is a common Whisper typo for endpoint in model-serving talk."
+  },
+  {
+   "id": "sandbox",
+   "from": [
+    "SAND BOX",
+    "sand box"
+   ],
+   "to": "sandbox",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "sw"
+   ]
+  },
+  {
+   "id": "benchmark-benz",
+   "from": [
+    "奔驰Mark",
+    "奔驰 mark",
+    "奔驰MARK"
+   ],
+   "to": "benchmark",
+   "mode": "literal",
+   "flags": "i",
+   "tags": [
+    "sw"
+   ],
+   "note": "Chinese ASR of 'benchmark' as 奔驰 Mark."
+  },
+  {
+   "id": "cofounder",
+   "from": [
+    "COFOUNDER",
+    "co-founder",
+    "CoFounder"
+   ],
+   "to": "cofounder",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "startup"
+   ]
+  },
+  {
+   "id": "github-stars",
+   "from": [
+    "git hub stars"
+   ],
+   "to": "GitHub stars",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "sw"
+   ]
+  },
+  {
+   "id": "nvidia",
+   "from": [
+    "NVIDIA",
+    "Nvidia",
+    "nVidia",
+    "NVIDEA"
+   ],
+   "to": "NVIDIA",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "hw"
+   ]
+  },
+  {
+   "id": "amd",
+   "from": [
+    "A.M.D."
+   ],
+   "to": "AMD",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "hw"
+   ]
+  },
+  {
+   "id": "intel",
+   "from": [
+    "INTEL"
+   ],
+   "to": "Intel",
+   "mode": "words",
+   "tags": [
+    "hw"
+   ]
+  },
+  {
+   "id": "tsmc",
+   "from": [
+    "TSMC",
+    "T.S.M.C."
+   ],
+   "to": "TSMC",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "hw"
+   ]
+  },
+  {
+   "id": "asml",
+   "from": [
+    "ASML"
+   ],
+   "to": "ASML",
+   "mode": "words",
+   "tags": [
+    "hw"
+   ]
+  },
+  {
+   "id": "huawei",
+   "from": [
+    "HUAWEI",
+    "Hua Wei"
+   ],
+   "to": "Huawei",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "hw"
+   ]
+  },
+  {
+   "id": "bytedance",
+   "from": [
+    "BYTE DANCE",
+    "byte dance",
+    "BYTEDANCE",
+    "ByteDance"
+   ],
+   "to": "ByteDance",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "startup"
+   ]
+  },
+  {
+   "id": "alibaba",
+   "from": [
+    "ALI BABA",
+    "ALIBABA"
+   ],
+   "to": "Alibaba",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "startup"
+   ]
+  },
+  {
+   "id": "tencent",
+   "from": [
+    "TENCENT",
+    "Ten cent"
+   ],
+   "to": "Tencent",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "startup"
+   ]
+  },
+  {
+   "id": "spacex",
+   "from": [
+    "SPACE X",
+    "space x",
+    "SPACEX",
+    "Space X"
+   ],
+   "to": "SpaceX",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "startup"
+   ]
+  },
+  {
+   "id": "tesla",
+   "from": [
+    "TESLA"
+   ],
+   "to": "Tesla",
+   "mode": "words",
+   "tags": [
+    "startup"
+   ]
+  },
+  {
+   "id": "airbnb",
+   "from": [
+    "AIR BNB",
+    "AIRBNB",
+    "Air bnb"
+   ],
+   "to": "Airbnb",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "startup"
+   ]
+  },
+  {
+   "id": "samsung",
+   "from": [
+    "SAMSUNG",
+    "Sam sung"
+   ],
+   "to": "Samsung",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "hw"
+   ]
+  },
+  {
+   "id": "qualcomm",
+   "from": [
+    "QUALCOMM",
+    "Qual comm"
+   ],
+   "to": "Qualcomm",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "hw"
+   ]
+  },
+  {
+   "id": "broadcom",
+   "from": [
+    "BROADCOM",
+    "Broad com"
+   ],
+   "to": "Broadcom",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "hw"
+   ]
+  },
+  {
+   "id": "sk-hynix",
+   "from": [
+    "SK HYNIX",
+    "SK Hynix",
+    "Hynix",
+    "SK SK Hynix",
+    "SK SK HYNIX",
+    "SK SK hynix"
+   ],
+   "to": "SK Hynix",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "hw"
+   ],
+   "note": "Longest-match-first: 'SK Hynix' / 'SK SK Hynix' are applied before bare 'Hynix', so already-canonical 'SK Hynix' is not doubled. 'SK SK Hynix' repairs a stutter or a prior over-apply."
+  },
+  {
+   "id": "micron",
+   "from": [
+    "MICRON"
+   ],
+   "to": "Micron",
+   "mode": "words",
+   "tags": [
+    "hw"
+   ]
+  },
+  {
+   "id": "arm",
+   "from": [
+    "A.R.M."
+   ],
+   "to": "Arm",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "hw"
+   ]
+  },
+  {
+   "id": "h100",
+   "from": [
+    "H 100",
+    "H-100"
+   ],
+   "to": "H100",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "hw"
+   ]
+  },
+  {
+   "id": "h200",
+   "from": [
+    "H 200",
+    "H-200"
+   ],
+   "to": "H200",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "hw"
+   ]
+  },
+  {
+   "id": "b200",
+   "from": [
+    "B 200",
+    "B-200"
+   ],
+   "to": "B200",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "hw"
+   ]
+  },
+  {
+   "id": "gb200",
+   "from": [
+    "GB 200",
+    "GB-200"
+   ],
+   "to": "GB200",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "hw"
+   ]
+  },
+  {
+   "id": "a100",
+   "from": [
+    "A 100",
+    "A-100"
+   ],
+   "to": "A100",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "hw"
+   ]
+  },
+  {
+   "id": "hbm3e",
+   "from": [
+    "HBM 3E",
+    "HBM3 E",
+    "HBM 3e"
+   ],
+   "to": "HBM3E",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "hw"
+   ]
+  },
+  {
+   "id": "hbm3",
+   "from": [
+    "HBM 3"
+   ],
+   "to": "HBM3",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "hw"
+   ]
+  },
+  {
+   "id": "usb-c",
+   "from": [
+    "USB C",
+    "usb c",
+    "USBC",
+    "usb-c"
+   ],
+   "to": "USB-C",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "hw"
+   ]
+  },
+  {
+   "id": "wifi",
+   "from": [
+    "WIFI",
+    "WiFi",
+    "wi-fi",
+    "Wi fi",
+    "WI-FI"
+   ],
+   "to": "Wi-Fi",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "hw"
+   ]
+  },
+  {
+   "id": "bluetooth",
+   "from": [
+    "BLUE TOOTH",
+    "BLUETOOTH",
+    "Blue tooth"
+   ],
+   "to": "Bluetooth",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "hw"
+   ]
+  },
+  {
+   "id": "oled",
+   "from": [
+    "O LED",
+    "OLED"
+   ],
+   "to": "OLED",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "hw"
+   ]
+  },
+  {
+   "id": "pcie",
+   "from": [
+    "PCIE",
+    "PCI-E",
+    "pci-e",
+    "PCI Express"
+   ],
+   "to": "PCIe",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "hw"
+   ]
+  },
+  {
+   "id": "nvme",
+   "from": [
+    "NVME",
+    "N.V.M.E."
+   ],
+   "to": "NVMe",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "hw"
+   ]
+  },
+  {
+   "id": "nasdaq",
+   "from": [
+    "NASDAQ",
+    "Nasdq",
+    "NASDQ"
+   ],
+   "to": "Nasdaq",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "fin"
+   ]
+  },
+  {
+   "id": "sp500",
+   "from": [
+    "S AND P 500",
+    "S and P 500",
+    "S&P500",
+    "S & P 500"
+   ],
+   "to": "S&P 500",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "fin"
+   ]
+  },
+  {
+   "id": "dowjones",
+   "from": [
+    "DOW JONES",
+    "Dow jones"
+   ],
+   "to": "Dow Jones",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "fin"
+   ]
+  },
+  {
+   "id": "bitcoin",
+   "from": [
+    "BIT COIN",
+    "BITCOIN",
+    "Bit coin"
+   ],
+   "to": "Bitcoin",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "fin"
+   ]
+  },
+  {
+   "id": "ethereum",
+   "from": [
+    "ETHEREUM",
+    "Etherium",
+    "ETHIRIUM"
+   ],
+   "to": "Ethereum",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "fin"
+   ]
+  },
+  {
+   "id": "blackrock",
+   "from": [
+    "BLACK ROCK",
+    "BLACKROCK",
+    "Black rock"
+   ],
+   "to": "BlackRock",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "fin"
+   ]
+  },
+  {
+   "id": "goldman",
+   "from": [
+    "GOLDMAN SACHS",
+    "Goldman sachs"
+   ],
+   "to": "Goldman Sachs",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "fin"
+   ]
+  },
+  {
+   "id": "jpmorgan",
+   "from": [
+    "JP MORGAN",
+    "J P Morgan",
+    "JPMORGAN",
+    "Jp Morgan",
+    "J.P. Morgan"
+   ],
+   "to": "JPMorgan",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "fin"
+   ]
+  },
+  {
+   "id": "berkshire",
+   "from": [
+    "BERKSHIRE HATHAWAY",
+    "Berkshire hathaway"
+   ],
+   "to": "Berkshire Hathaway",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "fin"
+   ]
+  },
+  {
+   "id": "buffett",
+   "from": [
+    "WARREN BUFFETT",
+    "Warren buffet",
+    "Warren Buffet"
+   ],
+   "to": "Warren Buffett",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "fin"
+   ]
+  },
+  {
+   "id": "ycombinator",
+   "from": [
+    "Y COMBINATOR",
+    "YCombinator",
+    "Y-Combinator",
+    "YCOMBINATOR"
+   ],
+   "to": "Y Combinator",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "startup"
+   ]
+  },
+  {
+   "id": "a16z",
+   "from": [
+    "A16Z",
+    "A 16 Z"
+   ],
+   "to": "a16z",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "startup"
+   ]
+  },
+  {
+   "id": "sequoia",
+   "from": [
+    "SEQUOIA"
+   ],
+   "to": "Sequoia",
+   "mode": "words",
+   "tags": [
+    "startup"
+   ]
+  },
+  {
+   "id": "softbank",
+   "from": [
+    "SOFT BANK",
+    "SOFTBANK",
+    "Soft bank"
+   ],
+   "to": "SoftBank",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "fin",
+    "startup"
+   ]
+  },
+  {
+   "id": "stripe",
+   "from": [
+    "STRIPE"
+   ],
+   "to": "Stripe",
+   "mode": "words",
+   "tags": [
+    "startup"
+   ]
+  },
+  {
+   "id": "shopify",
+   "from": [
+    "SHOPIFY"
+   ],
+   "to": "Shopify",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "startup"
+   ]
+  },
+  {
+   "id": "salesforce",
+   "from": [
+    "SALESFORCE",
+    "Sales force"
+   ],
+   "to": "Salesforce",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "startup"
+   ]
+  },
+  {
+   "id": "silicon-valley",
+   "from": [
+    "SILICON VALLEY",
+    "silicon valley",
+    "Silicon valley"
+   ],
+   "to": "Silicon Valley",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "startup"
+   ]
+  },
+  {
+   "id": "san-francisco",
+   "from": [
+    "SANFRANCISCO",
+    "SAN FRANCISCO",
+    "SanFrancisco",
+    "San francisco"
+   ],
+   "to": "San Francisco",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "geo"
+   ]
+  },
+  {
+   "id": "seattle",
+   "from": [
+    "SEATTLE"
+   ],
+   "to": "Seattle",
+   "mode": "words",
+   "tags": [
+    "geo"
+   ]
+  },
+  {
+   "id": "new-york",
+   "from": [
+    "NEWYORK",
+    "NEW YORK",
+    "NewYork",
+    "New york"
+   ],
+   "to": "New York",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "geo"
+   ]
+  },
+  {
+   "id": "los-angeles",
+   "from": [
+    "LOSANGELES",
+    "LOS ANGELES",
+    "LosAngeles",
+    "Los angeles"
+   ],
+   "to": "Los Angeles",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "geo"
+   ]
+  },
+  {
+   "id": "palo-alto",
+   "from": [
+    "PALO ALTO",
+    "PALOALTO",
+    "Palo alto"
+   ],
+   "to": "Palo Alto",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "geo"
+   ]
+  },
+  {
+   "id": "menlo-park",
+   "from": [
+    "MENLO PARK",
+    "MENLOPARK",
+    "Menlo park"
+   ],
+   "to": "Menlo Park",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "geo"
+   ]
+  },
+  {
+   "id": "mountain-view",
+   "from": [
+    "MOUNTAIN VIEW",
+    "MOUNTAINVIEW",
+    "Mountain view"
+   ],
+   "to": "Mountain View",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "geo"
+   ]
+  },
+  {
+   "id": "hong-kong",
+   "from": [
+    "HONGKONG",
+    "HONG KONG",
+    "HongKong"
+   ],
+   "to": "Hong Kong",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "geo"
+   ]
+  },
+  {
+   "id": "singapore",
+   "from": [
+    "SINGAPORE"
+   ],
+   "to": "Singapore",
+   "mode": "words",
+   "tags": [
+    "geo"
+   ]
+  },
+  {
+   "id": "changcheng-guihua",
+   "from": [
+    "长城规划",
+    "长城规"
+   ],
+   "to": "长程规划",
+   "mode": "literal",
+   "tags": [
+    "ai"
+   ],
+   "note": "ASR of 长程规划 (long-horizon planning), sometimes with the last character kept."
+  },
+  {
+   "id": "biaoxian-shangsheng",
+   "from": [
+    "表情都上升"
+   ],
+   "to": "表现都上升",
+   "mode": "literal",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "qianyun",
+   "from": [
+    "浅云思绪"
+   ],
+   "to": "潜云思绪",
+   "mode": "literal",
+   "tags": [
+    "media"
+   ],
+   "note": "Uploader / account name used on this lecture series."
+  },
+  {
+   "id": "zengge",
+   "from": [
+    "曾格"
+   ],
+   "to": "真格",
+   "mode": "literal",
+   "tags": [
+    "startup"
+   ],
+   "note": "曾格 is not a common word; 真格基金 is."
+  },
+  {
+   "id": "andreessen",
+   "from": [
+    "andreessen horowitz",
+    "Andreessen horowitz",
+    "ANDREESSEN HOROWITZ"
+   ],
+   "to": "Andreessen Horowitz",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "startup"
+   ]
+  },
+  {
+   "id": "houston",
+   "from": [
+    "HOUSTON"
+   ],
+   "to": "Houston",
+   "mode": "words",
+   "flags": "",
+   "tags": [
+    "geo"
+   ]
+  },
+  {
+   "id": "miami",
+   "from": [
+    "MIAMI"
+   ],
+   "to": "Miami",
+   "mode": "words",
+   "flags": "",
+   "tags": [
+    "geo"
+   ]
+  },
+  {
+   "id": "chicago-asr",
+   "from": [
+    "西AG狗"
+   ],
+   "to": "Chicago",
+   "mode": "literal",
+   "flags": "",
+   "tags": [
+    "geo"
+   ],
+   "note": "Chinese ASR of Chicago (芝加哥) as 西AG狗; distinctive and unambiguous."
+  },
+  {
+   "id": "palantir",
+   "from": [
+    "PALANTIR",
+    "palantir",
+    "Palentir",
+    "Palenteer",
+    "Palanteer"
+   ],
+   "to": "Palantir",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai",
+    "defense"
+   ],
+   "note": "Company name; lowercase palantir appears in English transcripts."
+  },
+  {
+   "id": "anduril",
+   "from": [
+    "ANDURIL",
+    "anduril",
+    "Andurel",
+    "Andural"
+   ],
+   "to": "Anduril",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "defense"
+   ],
+   "note": "No current corpus typos; safe casing rule for a frequently mentioned defense firm."
+  },
+  {
+   "id": "databricks",
+   "from": [
+    "DATABRICKS",
+    "databricks",
+    "Data Bricks",
+    "DataBricks"
+   ],
+   "to": "Databricks",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "sw",
+    "ai"
+   ]
+  },
+  {
+   "id": "starlink",
+   "from": [
+    "STARLINK",
+    "starlink",
+    "Star Link",
+    "star link"
+   ],
+   "to": "Starlink",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "hw",
+    "defense"
+   ]
+  },
+  {
+   "id": "scale-ai",
+   "from": [
+    "scale AI",
+    "SCALE AI",
+    "ScaleAI",
+    "scale ai"
+   ],
+   "to": "Scale AI",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "kyiv",
+   "from": [
+    "Kiev",
+    "KIEV",
+    "kiev"
+   ],
+   "to": "Kyiv",
+   "mode": "words",
+   "flags": "",
+   "tags": [
+    "geo"
+   ],
+   "note": "Modern official English spelling of the Ukrainian capital. Pattern is case-sensitive-enough via explicit forms so already-canonical Kyiv is not touched. Do not force this inside a historical quotation that must keep 'Kiev'."
+  },
+  {
+   "id": "cursor-typos",
+   "from": [
+    "CURSR",
+    "Cursr",
+    "CURS R",
+    "Currsor",
+    "Cursour"
+   ],
+   "to": "Cursor",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ],
+   "note": "ASR typo forms of the Cursor editor. Bare 'cursor' stays episode-scoped."
+  },
+  {
+   "id": "windsurf-typos",
+   "from": [
+    "win server",
+    "win surf",
+    "Winsurf",
+    "WinSurf",
+    "Wind Surf",
+    "wind surf",
+    "WIN SERVER",
+    "WIN SURF"
+   ],
+   "to": "Windsurf",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ],
+   "note": "Phonetic ASR of Windsurf (win surf / win server). Safe globally; 'Windows Server' is not hyphenated this way in our corpus."
+  },
+  {
+   "id": "gpt5-gbt",
+   "from": [
+    "GBT5.5",
+    "gbt5.5",
+    "Gbt5.5"
+   ],
+   "to": "GPT-5.5",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "gpt5-gbt-base",
+   "from": [
+    "GBT5",
+    "gbt5",
+    "Gbt5"
+   ],
+   "to": "GPT-5",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ],
+   "note": "Applied after GBT5.5 (longer pattern first)."
+  },
+  {
+   "id": "dau-stutter",
+   "from": [
+    "DAAU",
+    "D AAU"
+   ],
+   "to": "DAU",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "startup"
+   ]
+  },
+  {
+   "id": "tpm-case",
+   "from": [
+    "TPM",
+    "tpm"
+   ],
+   "to": "TPM",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ],
+   "note": "Tokens per minute. Case-canonicalise only."
+  },
+  {
+   "id": "rpm-case",
+   "from": [
+    "RPM",
+    "rpm"
+   ],
+   "to": "RPM",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ],
+   "note": "Requests per minute. Case-canonicalise only."
+  },
+  {
+   "id": "ttft-case",
+   "from": [
+    "TTFT",
+    "ttft"
+   ],
+   "to": "TTFT",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "tps-case",
+   "from": [
+    "TPS",
+    "tps"
+   ],
+   "to": "TPS",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai"
+   ],
+   "note": "Tokens per second. Case-canonicalise only; word-boundary so it will not hit 'HTTPS'."
+  },
+  {
+   "id": "manus-is-cjk",
+   "from": [
+    "(?i)manus\\s+is\\s*(?=[\\u4e00-\\u9fff，,]|\\d)"
+   ],
+   "to": "Manus ",
+   "mode": "regex",
+   "tags": [
+    "ai"
+   ],
+   "note": "Drop the English copula Whisper inserts before Chinese (Manus is发布 / Manus is3月份). Trailing space is squeezed by the spacing cleaner."
+  },
+  {
+   "id": "man-shi-manus",
+   "from": [
+    "(?i)(?<![A-Za-z])man是"
+   ],
+   "to": "Manus 是",
+   "mode": "regex",
+   "tags": [
+    "ai"
+   ]
+  },
+  {
+   "id": "tp892m-tpm",
+   "from": [
+    "(?i)(?:八九百，\\s*)?TP892M的TPM"
+   ],
+   "to": "八九百 M 的 TPM",
+   "mode": "regex",
+   "tags": [
+    "ai"
+   ],
+   "note": "Number+unit fusion of '八九百 M 的 TPM'. Consumes a preceding '八九百，' so it is not doubled."
+  },
+  {
+   "id": "cue-called-q",
+   "from": [
+    "叫 Q",
+    "叫Q"
+   ],
+   "to": "叫 Cue",
+   "mode": "literal",
+   "tags": [
+    "ai",
+    "personal-ai"
+   ],
+   "note": "Manus team's Personal AI app Cue (help.cue.im, Cue by Manus) is often ASR'd as Q. This phrase is safe globally; bare Q is episode-scoped."
+  },
+  {
+   "id": "cue-promo-q",
+   "from": [
+    "推广 Q",
+    "推广Q"
+   ],
+   "to": "推广 Cue",
+   "mode": "literal",
+   "tags": [
+    "ai",
+    "personal-ai"
+   ]
+  },
+  {
+   "id": "cue-give-q",
+   "from": [
+    "交给 Q",
+    "交给Q"
+   ],
+   "to": "交给 Cue",
+   "mode": "literal",
+   "tags": [
+    "ai",
+    "personal-ai"
+   ]
+  },
+  {
+   "id": "cue-rely-q",
+   "from": [
+    "离不开 Q",
+    "离不开Q"
+   ],
+   "to": "离不开 Cue",
+   "mode": "literal",
+   "tags": [
+    "ai",
+    "personal-ai"
+   ]
+  },
+  {
+   "id": "instinct-personal-agent",
+   "from": [
+    "personal agent instinct",
+    "Personal agent instinct",
+    "personal agent Instinct"
+   ],
+   "to": "personal agent Instinct",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai",
+    "personal-ai"
+   ],
+   "note": "Spear Street Technology's Personal AI assistant Instinct (WhatsApp/iMessage). Bare 'instinct' stays episode-scoped."
+  },
+  {
+   "id": "instinct-cn-like",
+   "from": [
+    "像 instinct 这样",
+    "像instinct这样"
+   ],
+   "to": "像 Instinct 这样",
+   "mode": "literal",
+   "flags": "i",
+   "tags": [
+    "ai",
+    "personal-ai"
+   ]
+  },
+  {
+   "id": "monica-case-global",
+   "from": [
+    "MONICA"
+   ],
+   "to": "Monica",
+   "mode": "words",
+   "tags": [
+    "ai",
+    "personal-ai"
+   ],
+   "note": "Butterfly Effect's browser-extension assistant. Case-canonicalise only; do not use over-short 'mon'."
+  },
+  {
+   "id": "monica-cn",
+   "from": [
+    "莫妮卡"
+   ],
+   "to": "Monica",
+   "mode": "literal",
+   "tags": [
+    "ai",
+    "personal-ai"
+   ]
+  },
+  {
+   "id": "manus-case-global",
+   "from": [
+    "MANUS"
+   ],
+   "to": "Manus",
+   "mode": "words",
+   "tags": [
+    "ai",
+    "personal-ai"
+   ],
+   "note": "Case-canonicalise all-caps MANUS only. Bare lowercase 'manus' can appear in 'Mens et Manus' and stays untouched globally."
+  },
+  {
+   "id": "granola-case",
+   "from": [
+    "GRANOLA"
+   ],
+   "to": "Granola",
+   "mode": "words",
+   "tags": [
+    "ai",
+    "personal-ai"
+   ],
+   "note": "Granola.ai meeting notes. All-caps only: lowercase 'granola' is a food word."
+  },
+  {
+   "id": "plaud",
+   "from": [
+    "PLAUD",
+    "plaud",
+    "Plaud Note",
+    "PLAUD NOTE"
+   ],
+   "to": "Plaud",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai",
+    "personal-ai"
+   ],
+   "note": "Plaud Note / NotePin wearable recorder. 'plaud' is not a common English word."
+  },
+  {
+   "id": "fellou",
+   "from": [
+    "FELLOU",
+    "fellou",
+    "Fellou"
+   ],
+   "to": "Fellou",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai",
+    "personal-ai"
+   ]
+  },
+  {
+   "id": "genspark",
+   "from": [
+    "GENSPARK",
+    "genspark",
+    "Gen Spark",
+    "gen spark",
+    "Genspark"
+   ],
+   "to": "Genspark",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai",
+    "personal-ai"
+   ]
+  },
+  {
+   "id": "pokee",
+   "from": [
+    "POKEE",
+    "pokee",
+    "Pokee AI",
+    "POKEE AI"
+   ],
+   "to": "Pokee",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai",
+    "personal-ai"
+   ]
+  },
+  {
+   "id": "openclaw",
+   "from": [
+    "OPENCLAW",
+    "openclaw",
+    "Open Claw",
+    "open claw",
+    "OPEN CLAW",
+    "Clawdbot",
+    "CLAWDBOT",
+    "clawdbot",
+    "Moltbot",
+    "MOLTBOT",
+    "moltbot"
+   ],
+   "to": "OpenClaw",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai",
+    "personal-ai"
+   ],
+   "note": "Open-source personal agent. Former names Clawdbot / Moltbot (renamed 2026-01)."
+  },
+  {
+   "id": "notebooklm",
+   "from": [
+    "NOTEBOOK LM",
+    "notebook lm",
+    "Notebook Lm",
+    "NoteBookLM",
+    "NOTEBOOKLM",
+    "Notebook LM",
+    "notebookLM"
+   ],
+   "to": "NotebookLM",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai",
+    "personal-ai"
+   ]
+  },
+  {
+   "id": "rabbit-r1",
+   "from": [
+    "rabbit r1",
+    "Rabbit r1",
+    "RABBIT R1",
+    "rabbit R1",
+    "RabbitR1"
+   ],
+   "to": "Rabbit R1",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai",
+    "personal-ai"
+   ]
+  },
+  {
+   "id": "humane-ai-pin",
+   "from": [
+    "Humane AI Pin",
+    "HUMANE AI PIN",
+    "Humane AI PIN",
+    "humane ai pin",
+    "AI Pin",
+    "Ai Pin",
+    "AI PIN"
+   ],
+   "to": "Humane Ai Pin",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai",
+    "personal-ai"
+   ],
+   "note": "Product is discontinued (2025) but still appears in podcasts. 'AI Pin' in this form is distinctive."
+  },
+  {
+   "id": "claude-code",
+   "from": [
+    "CLAUDE CODE",
+    "claude code",
+    "Claude code",
+    "cloud code",
+    "CLOUD CODE",
+    "Cloud Code"
+   ],
+   "to": "Claude Code",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai",
+    "personal-ai"
+   ],
+   "note": "'cloud code' is a recurring ASR slip for Claude Code (also flagged as 转写作 in the corpus)."
+  },
+  {
+   "id": "chatgpt-pulse",
+   "from": [
+    "CHATGPT PULSE",
+    "chatgpt pulse",
+    "ChatGPT pulse",
+    "Chat GPT Pulse",
+    "chat gpt pulse"
+   ],
+   "to": "ChatGPT Pulse",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai",
+    "personal-ai"
+   ],
+   "note": "OpenAI preview feature (later retired). Bare 'Pulse' is not a global rule."
+  },
+  {
+   "id": "openai-operator",
+   "from": [
+    "OpenAI Operator",
+    "OPENAI OPERATOR",
+    "ChatGPT Operator",
+    "chatgpt operator"
+   ],
+   "to": "OpenAI Operator",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai",
+    "personal-ai"
+   ],
+   "note": "Bare 'operator' is a common noun and is never rewritten globally."
+  },
+  {
+   "id": "bolt-new",
+   "from": [
+    "bolt.new",
+    "BOLT.NEW",
+    "Bolt.New",
+    "bolt new"
+   ],
+   "to": "Bolt.new",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai",
+    "personal-ai"
+   ],
+   "note": "StackBlitz Bolt.new. Bare 'Bolt' is not a global rule."
+  },
+  {
+   "id": "limitless-pendant",
+   "from": [
+    "LIMITLESS PENDANT",
+    "limitless pendant",
+    "Limitless pendant"
+   ],
+   "to": "Limitless Pendant",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai",
+    "personal-ai"
+   ],
+   "note": "Bare 'limitless' is an adjective and is not a global rule."
+  },
+  {
+   "id": "perplexity-comet",
+   "from": [
+    "Perplexity comet",
+    "PERPLEXITY COMET",
+    "perplexity comet"
+   ],
+   "to": "Perplexity Comet",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai",
+    "personal-ai"
+   ],
+   "note": "Bare 'comet' is a common noun and is not a global rule."
+  },
+  {
+   "id": "lovable-case",
+   "from": [
+    "LOVABLE"
+   ],
+   "to": "Lovable",
+   "mode": "words",
+   "tags": [
+    "ai",
+    "personal-ai"
+   ],
+   "note": "All-caps only. Lowercase 'lovable' is an adjective."
+  },
+  {
+   "id": "boston-dynamics",
+   "from": [
+    "boss dynamic",
+    "boss dynamics",
+    "Boss Dynamic",
+    "Bost Dynamics"
+   ],
+   "to": "Boston Dynamics",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "robotics"
+   ],
+   "note": "2026-12-10 a16z Sam Altman ASR"
+  },
+  {
+   "id": "a16z-case",
+   "from": [
+    "A16Z",
+    "A 16 Z",
+    "a 16 z",
+    "A16 Z"
+   ],
+   "to": "a16z",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "vc"
+   ]
+  },
+  {
+   "id": "pride-of-ownership",
+   "from": [
+    "pride-of-othership",
+    "pride of othership"
+   ],
+   "to": "pride of ownership",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "general"
+   ],
+   "note": "2026-12-10 ASR slip"
+  },
+  {
+   "id": "dwarkesh",
+   "from": [
+    "Dwarkish",
+    "Dwar Kesh",
+    "Dorkesh"
+   ],
+   "to": "Dwarkesh",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "ai",
+    "podcast"
+   ],
+   "note": "Dwarkesh Patel; bare 'Dorcas' is a real name and is not a global rule (fixed in-text on 2026-12-10)"
+  },
+  {
+   "id": "amca",
+   "from": [
+    "AMCA",
+    "EMCA",
+    "Amco",
+    "Amcon"
+   ],
+   "to": "Amca",
+   "mode": "words",
+   "flags": "",
+   "tags": [
+    "manufacturing",
+    "company"
+   ],
+   "note": "Amca (a16z-backed engineering/manufacturing company); 2026-12-10"
+  },
+  {
+   "id": "protoshop",
+   "from": [
+    "ProtoShop",
+    "Proto Shop"
+   ],
+   "to": "Protoshop",
+   "mode": "words",
+   "flags": "",
+   "tags": [
+    "manufacturing"
+   ],
+   "note": "Amca's in-house prototyping and test facility; ASR also writes 'Photoshop' (fixed in-text only, not a global rule)"
+  },
+  {
+   "id": "tobyhanna",
+   "from": [
+    "Toby Hanna Army Depot",
+    "Tobey Hanna Army Depot"
+   ],
+   "to": "Tobyhanna Army Depot",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "defense"
+   ]
+  },
+  {
+   "id": "castelion",
+   "from": [
+    "the Castilians"
+   ],
+   "to": "the Castelions",
+   "mode": "words",
+   "flags": "",
+   "tags": [
+    "defense",
+    "company"
+   ],
+   "note": "Castelion (hypersonics startup) in a16z American Dynamism context"
+  },
+  {
+   "id": "a16z-podcast",
+   "from": [
+    "A16C podcast",
+    "ACC&Z"
+   ],
+   "to": "a16z",
+   "mode": "words",
+   "flags": "i",
+   "tags": [
+    "vc"
+   ]
+  },
+  {
+   "id": "odd-lots-all-thoughts",
+   "from": [
+    "All Thoughts Pod",
+    "All Thoughts Podcast",
+    "All Thoughts"
+   ],
+   "to": "Odd Lots",
+   "mode": "words",
+   "tags": [
+    "finance",
+    "show"
+   ],
+   "note": "Whisper hears the Bloomberg show name Odd Lots as 'All Thoughts' (2026-12-11)."
+  },
+  {
+   "id": "odd-lots-oddlots",
+   "from": [
+    "Oddlots",
+    "oddlots podcast"
+   ],
+   "to": "Odd Lots",
+   "mode": "words",
+   "tags": [
+    "finance",
+    "show"
+   ]
+  },
+  {
+   "id": "truflation",
+   "from": [
+    "trufflation",
+    "Trufflation",
+    "truflation"
+   ],
+   "to": "Truflation",
+   "mode": "words",
+   "tags": [
+    "finance"
+   ]
+  },
+  {
+   "id": "pricestats",
+   "from": [
+    "price stats",
+    "price stat"
+   ],
+   "to": "PriceStats",
+   "mode": "words",
+   "tags": [
+    "finance"
+   ],
+   "note": "Only in inflation-index context; 'price stats' as two words is rare elsewhere."
+  },
+  {
+   "id": "bessent",
+   "from": [
+    "Scott Besson",
+    "Scott Bessant"
+   ],
+   "to": "Scott Bessent",
+   "mode": "words",
+   "tags": [
+    "finance",
+    "people"
+   ]
+  },
+  {
+   "id": "omair-sharif",
+   "from": [
+    "Omer Sharif",
+    "Omar Sharif of Inflation Insights"
+   ],
+   "to": "Omair Sharif",
+   "mode": "words",
+   "tags": [
+    "finance",
+    "people"
+   ]
+  },
+  {
+   "id": "tornqvist",
+   "from": [
+    "Torquist",
+    "Tornqvist"
+   ],
+   "to": "Törnqvist",
+   "mode": "words",
+   "tags": [
+    "finance"
+   ]
+  },
+  {
+   "id": "laspeyres",
+   "from": [
+    "LaSperre's",
+    "Lasperre's",
+    "LaSperre",
+    "Laspeyre's"
+   ],
+   "to": "Laspeyres",
+   "mode": "words",
+   "tags": [
+    "finance"
+   ]
+  },
+  {
+   "id": "carguru",
+   "from": [
+    "CarGuru"
+   ],
+   "to": "CarGurus",
+   "mode": "words",
+   "tags": [
+    "finance"
+   ]
+  },
+  {
+   "id": "weisenthal",
+   "from": [
+    "Joe Weiss."
+   ],
+   "to": "Joe Weisenthal.",
+   "mode": "literal",
+   "tags": [
+    "people"
+   ]
+  },
+  {
+   "id": "tracy-alloway",
+   "from": [
+    "Tracey Alloway"
+   ],
+   "to": "Tracy Alloway",
+   "mode": "words",
+   "tags": [
+    "people"
+   ]
+  },
+  {
+   "id": "abby-denburg",
+   "from": [
+    "Abby Denberg",
+    "Abby Denburgh"
+   ],
+   "to": "Abby Denburg",
+   "mode": "words",
+   "tags": [
+    "defense",
+    "people"
+   ]
+  },
+  {
+   "id": "a16z-a6tc",
+   "from": [
+    "the AB team at A6T&C",
+    "A6T&C"
+   ],
+   "to": "the AD team at a16z",
+   "mode": "literal",
+   "tags": [
+    "vc"
+   ],
+   "note": "Whisper garble of 'the AD team at a16z' (American Dynamism)."
+  },
+  {
+   "id": "aedefense",
+   "from": [
+    "aedefense"
+   ],
+   "to": "a defense",
+   "mode": "literal",
+   "tags": [
+    "defense"
+   ]
+  },
+  {
+   "id": "atold-garble",
+   "from": [
+    "working atOLD."
+   ],
+   "to": "working at",
+   "mode": "literal",
+   "tags": [
+    "asr"
+   ]
+  },
+  {
+   "id": "devon-devin",
+   "from": [
+    "Devon"
+   ],
+   "to": "Devin",
+   "mode": "words",
+   "tags": [
+    "ai"
+   ],
+   "note": "ASR often writes Cognition's Devin as Devon."
+  },
+  {
+   "id": "decaagon",
+   "from": [
+    "Decaagon"
+   ],
+   "to": "Decagon",
+   "mode": "words",
+   "tags": [
+    "ai"
+   ],
+   "note": "ASR misspelling of Decagon."
+  },
+  {
+   "id": "turing-test",
+   "from": [
+    "Touring Test",
+    "Touring test",
+    "touring test"
+   ],
+   "to": "Turing Test",
+   "mode": "words",
+   "tags": [
+    "ai"
+   ],
+   "note": "Subtitle/ASR slip for 'Turing Test' (2026-12-14 Odd Lots Bing Gordon: 'the Touring Test of Game AI'). Phrase only; bare 'touring' is a real word."
+  },
+  {
+   "id": "vw-emissions-scandal",
+   "from": [
+    "VW mission scandal",
+    "VW Mission scandal"
+   ],
+   "to": "VW emissions scandal",
+   "mode": "words",
+   "tags": [
+    "auto"
+   ],
+   "note": "Subtitle slip: 'mission' for 'emissions' in the Volkswagen scandal (2026-12-14 Odd Lots)."
+  },
+  {
+   "id": "bee-gees",
+   "from": [
+    "Travolta and BG's movie",
+    "Travolta and BG’s movie"
+   ],
+   "to": "Travolta and the Bee Gees' movie",
+   "mode": "literal",
+   "tags": [
+    "culture"
+   ],
+   "note": "Subtitle slip 'BG's' for the Bee Gees (Saturday Night Fever), 2026-12-14 Odd Lots."
   }
+ ],
+ "episode_rules": {
+  "BV1eEyGz9EaP": [
+   {
+    "id": "manus-madison",
+    "from": [
+     "MADISON"
+    ],
+    "to": "Manus的",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ],
+    "note": "「我们 MADISON 另外一个 cofounder」."
+   },
+   {
+    "id": "manus-malus",
+    "from": [
+     "MALUS",
+     "malus"
+    ],
+    "to": "Manus",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "manus-mad",
+    "from": [
+     "MAD"
+    ],
+    "to": "Manus",
+    "mode": "words",
+    "tags": [
+     "manus"
+    ],
+    "note": "All-caps MAD in this lecture is the product name; do not fold lowercase 'mad'."
+   },
+   {
+    "id": "manus-maus",
+    "from": [
+     "MAUS"
+    ],
+    "to": "Manus",
+    "mode": "words",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "manus-minus",
+    "from": [
+     "minus"
+    ],
+    "to": "Manus",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "manus-max",
+    "from": [
+     "max"
+    ],
+    "to": "Manus",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "manus-mace",
+    "from": [
+     "mace"
+    ],
+    "to": "Manus",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "manus-medicine",
+    "from": [
+     "medicine"
+    ],
+    "to": "Manus",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ],
+    "note": "「我们说 medicine 是全世界第一个 general agent」."
+   },
+   {
+    "id": "manus-manager",
+    "from": [
+     "manager"
+    ],
+    "to": "Manus",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ],
+    "note": "「立项 manager / 做 manager」 in this lecture is the product."
+   },
+   {
+    "id": "manus-mis",
+    "from": [
+     "MIS"
+    ],
+    "to": "Manus",
+    "mode": "words",
+    "tags": [
+     "manus"
+    ],
+    "note": "「给 MIS 布置一个任务」."
+   },
+   {
+    "id": "manus-aint",
+    "from": [
+     "AINT"
+    ],
+    "to": "agent",
+    "mode": "words",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "manus-agina",
+    "from": [
+     "AGINA"
+    ],
+    "to": "agent",
+    "mode": "words",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "manus-a-xing",
+    "from": [
+     "A型的"
+    ],
+    "to": "agent型的",
+    "mode": "literal",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "manus-ajinteng",
+    "from": [
+     "A进腾"
+    ],
+    "to": "agent",
+    "mode": "literal",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "manus-china-bo",
+    "from": [
+     "china BO",
+     "china bo",
+     "China BO"
+    ],
+    "to": "chatbot",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "red-ceo-phrase",
+    "from": [
+     "cee o red",
+     "cee o Red"
+    ],
+    "to": "CEO Red",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "red-name",
+    "from": [
+     "red"
+    ],
+    "to": "Red",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ],
+    "note": "CEO 肖弘, goes by Red. Word-boundary only."
+   },
+   {
+    "id": "xiaohong-not-shu",
+    "from": [
+     "小红(?!书)"
+    ],
+    "to": "Red",
+    "mode": "regex",
+    "tags": [
+     "manus"
+    ],
+    "note": "小红 but not 小红书.",
+    "flags": ""
+   },
+   {
+    "id": "peak-pick",
+    "from": [
+     "pick"
+    ],
+    "to": "Peak",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ],
+    "note": "联合创始人季逸超, Peak."
+   },
+   {
+    "id": "peak-pk",
+    "from": [
+     "pk"
+    ],
+    "to": "Peak",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "peak-peak",
+    "from": [
+     "peak"
+    ],
+    "to": "Peak",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "harness-honey",
+    "from": [
+     "honeys",
+     "honey"
+    ],
+    "to": "harness",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "harness-hareys",
+    "from": [
+     "HAREYS"
+    ],
+    "to": "harness",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "harness-honest",
+    "from": [
+     "honest"
+    ],
+    "to": "harness",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "seedance-c-dangshi",
+    "from": [
+     "C当时"
+    ],
+    "to": "Seedance",
+    "mode": "literal",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "seedance-c-dangci",
+    "from": [
+     "C档次"
+    ],
+    "to": "Seedance",
+    "mode": "literal",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "seedance-sitdown",
+    "from": [
+     "sit down"
+    ],
+    "to": "Seedance",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "seedance-cdance",
+    "from": [
+     "c dance",
+     "C dance",
+     "C Dance"
+    ],
+    "to": "Seedance",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "sandbox-3box",
+    "from": [
+     "3boss",
+     "3box"
+    ],
+    "to": "sandbox",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "mens-et-manus",
+    "from": [
+     "MESSAMALUS",
+     "Messa Malus",
+     "MESSA MALUS"
+    ],
+    "to": "Mens et Manus",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "jike-social",
+    "from": [
+     "一条极客"
+    ],
+    "to": "一条即刻",
+    "mode": "literal",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "jike-social-2",
+    "from": [
+     "发那个极客"
+    ],
+    "to": "发那个即刻",
+    "mode": "literal",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "jike-social-3",
+    "from": [
+     "极客是个国内一个社交媒体"
+    ],
+    "to": "即刻是个国内一个社交媒体",
+    "mode": "literal",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "nina-tina",
+    "from": [
+     "NINA"
+    ],
+    "to": "Tina",
+    "mode": "words",
+    "tags": [
+     "manus"
+    ],
+    "note": "真格投资人 Tina; one ASR slip as NINA."
+   },
+   {
+    "id": "arobert-anthropic",
+    "from": [
+     "AROBERT",
+     "A Robert"
+    ],
+    "to": "Anthropic",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ],
+    "note": "「去 San Francisco 跟那个 AROBERT 的团队交流，他们自己都不相信我们只用了他们的模型」。"
+   },
+   {
+    "id": "v2-cn",
+    "from": [
+     "V二"
+    ],
+    "to": "V2",
+    "mode": "literal",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "monica-case",
+    "from": [
+     "MONICA"
+    ],
+    "to": "Monica",
+    "mode": "words",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "aipm",
+    "from": [
+     "AIPM"
+    ],
+    "to": "AI PM",
+    "mode": "words",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "openai-open-i",
+    "from": [
+     "open i",
+     "open at",
+     "open I"
+    ],
+    "to": "OpenAI",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ],
+    "note": "In this lecture both 'open i' and 'open at' refer to OpenAI models."
+   },
+   {
+    "id": "chatgpt-gb-t",
+    "from": [
+     "chat GB t",
+     "chat GB T",
+     "chat gb t"
+    ],
+    "to": "ChatGPT",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "asstarup",
+    "from": [
+     "ASSTARUP"
+    ],
+    "to": "startup",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ],
+    "note": "Distinctive ASR of 'a startup' in '一个ASSTARUP的一个视角'."
+   },
+   {
+    "id": "ios-cn-verb",
+    "from": [
+     "做IOS"
+    ],
+    "to": "做 iOS",
+    "mode": "literal",
+    "tags": [
+     "manus"
+    ],
+    "note": "In this lecture IOS is Apple iOS. Global ios rule deliberately ignores bare IOS (Cisco)."
+   },
+   {
+    "id": "cursor-case",
+    "from": [
+     "cursor"
+    ],
+    "to": "Cursor",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ],
+    "note": "In this lecture 'cursor' always means the Cursor editor."
+   },
+   {
+    "id": "maois-manus",
+    "from": [
+     "MAOIS",
+     "Maois"
+    ],
+    "to": "Manus",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ],
+    "note": "ASR of Manus in product-design / logo / session-replay context."
+   },
+   {
+    "id": "engent",
+    "from": [
+     "engent",
+     "Engent"
+    ],
+    "to": "agent",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "entagence",
+    "from": [
+     "entagence",
+     "Entagence"
+    ],
+    "to": "intelligence",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ],
+    "note": "less structure, more intelligence"
+   },
+   {
+    "id": "negis-system",
+    "from": [
+     "negis system",
+     "Negis system",
+     "NEGIS system"
+    ],
+    "to": "legacy system",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "aifunter",
+    "from": [
+     "AIFUNTER",
+     "AI Funter",
+     "AI FUNDER"
+    ],
+    "to": "AI founder",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "managster",
+    "from": [
+     "MANAGSTER",
+     "Managster"
+    ],
+    "to": "Manus",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ],
+    "note": "ASR of the product name when explaining Mens et Manus."
+   },
+   {
+    "id": "man-and-manners",
+    "from": [
+     "man and manners",
+     "Man and manners",
+     "MAN AND MANNERS"
+    ],
+    "to": "Mens et Manus",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ],
+    "note": "MIT motto / plaque, not 'manners'."
+   },
+   {
+    "id": "rubby-ruby",
+    "from": [
+     "RUBBY",
+     "Rubby"
+    ],
+    "to": "Ruby",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ],
+    "note": "Roundtable investor Ruby."
+   },
+   {
+    "id": "peak-peek",
+    "from": [
+     "peek"
+    ],
+    "to": "Peak",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ],
+    "note": "联合创始人季逸超, Peak. Documented in episode.py GLOSSARY but missing from v2 episode_rules."
+   },
+   {
+    "id": "peak-pek",
+    "from": [
+     "PEK",
+     "Pek"
+    ],
+    "to": "Peak",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "uber1-unify",
+    "from": [
+     "UBER1统天下",
+     "Uber1统天下",
+     "UBER 1统天下"
+    ],
+    "to": "Uber 一统天下",
+    "mode": "literal",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "nus-ntu",
+    "from": [
+     "NUSNTU",
+     "NUS NTU",
+     "NusNtu"
+    ],
+    "to": "NUS、NTU",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "translor",
+    "from": [
+     "TRANSLOR",
+     "Translor"
+    ],
+    "to": "translator",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "engineerer",
+    "from": [
+     "ENGINEERER",
+     "Engineerer"
+    ],
+    "to": "engineer",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "bulshit",
+    "from": [
+     "BULSHIT",
+     "Bulshit"
+    ],
+    "to": "bullshit",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "ventually",
+    "from": [
+     "VENTUALLY",
+     "Ventially"
+    ],
+    "to": "eventually",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ]
+   },
+   {
+    "id": "facebook-muse",
+    "from": [
+     "FACEBOOKMEUSE"
+    ],
+    "to": "Facebook、Muse",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus"
+    ],
+    "note": "「他们说 FACEBOOKMEUSE 里面可能啊。旅行的预约场景」。"
+   },
+   {
+    "id": "cue-q-bare",
+    "from": [
+     "(?<![A-Za-z0-9&])Q(?![A-Za-z0-9&])"
+    ],
+    "to": "Cue",
+    "mode": "regex",
+    "tags": [
+     "manus",
+     "personal-ai"
+    ],
+    "note": "In BV1eEyGz9EaP every standalone Q is Cue (Zhang Tao: '我们最近在做一款新的产品，叫 Q'). Leaves Q1, Q&A, QPS, Q4 untouched."
+   },
+   {
+    "id": "instinct-case-ep",
+    "from": [
+     "instinct"
+    ],
+    "to": "Instinct",
+    "mode": "words",
+    "flags": "i",
+    "tags": [
+     "manus",
+     "personal-ai"
+    ],
+    "note": "In this lecture every 'instinct' is Spear Street's Personal AI product (WhatsApp-based), not the English noun."
+   }
+  ]
+ }
 }
