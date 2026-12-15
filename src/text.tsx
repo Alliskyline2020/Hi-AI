@@ -72,6 +72,7 @@ type VideoTarget = {
   youtubeUrl?: string;
   bilibiliUrl?: string;
   bvid?: string;
+  sourceUrl?: string;
 };
 
 export function timestampHref(episode: VideoTarget, seconds?: number): string | undefined {
@@ -81,6 +82,7 @@ export function timestampHref(episode: VideoTarget, seconds?: number): string | 
   if (youtube) return `${youtube}${youtube.includes("?") ? "&" : "?"}t=${stamp}s`;
   const bvid = episode.bvid || bvidFrom(episode.bilibiliUrl);
   if (bvid) return `https://www.bilibili.com/video/${bvid}/?t=${stamp}`;
+  if (episode.sourceUrl) return `${episode.sourceUrl.split("#")[0]}#t=${stamp}`;
   return undefined;
 }
 
