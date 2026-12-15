@@ -1,0 +1,62 @@
+name: Sync 苔藓之火
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_episodes:
+        description: "Max episodes to transcribe & ingest per run"
+        required: false
+        default: "4"
+      model:
+        description: "faster-whisper model (tiny, base, small)"
+        required: false
+        default: "base"
+
+permissions:
+  contents: write
+
+jobs:
+  sync-txzh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: pip install --quiet Pillow json-repair faster-whisper
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Transcribe and ingest 苔藓之火 episodes
+        env:
+          GLM_API_KEY: ${{ secrets.GLM_API_KEY }}
+        run: |
+          MAX_EP="${{ github.event.inputs.max_episodes }}"
+          MODEL="${{ github.event.inputs.model }}"
+          python3 -u scripts/sync-taixianzhihuo.py --max-episodes "${MAX_EP:-4}" --model "${MODEL:-base}"
+
+      - name: Build site to verify
+        run: |
+          npm ci
+          npm run build
+
+      - name: Commit and push updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/podcasts/ public/covers/
+          if git diff --cached --quiet; then
+            echo "No updates to commit."
+            exit 0
+          fi
+          DATE_TAG=$(TZ=Asia/Shanghai date +%Y-%m-%d)
+          git commit -m "podcasts(txzh): sync 苔藓之火 episodes ${DATE_TAG}"
+          git pull --rebase origin main
+          git push origin HEAD:main
