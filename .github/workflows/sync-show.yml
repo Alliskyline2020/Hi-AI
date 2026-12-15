@@ -1,0 +1,75 @@
+name: Sync Show (Apple Podcasts)
+
+on:
+  workflow_dispatch:
+    inputs:
+      show_id:
+        description: "showId in data/podcasts/shows.json (e.g. gui-gu-101, 42-zhangjing, no-priors, 20vc)"
+        required: true
+      apple_id:
+        description: "Apple Podcasts collectionId (e.g. 1498541229)"
+        required: true
+      language:
+        description: "Optional Whisper language (zh or en; auto-detected if empty)"
+        required: false
+        default: ""
+      max_episodes:
+        description: "Max episodes to transcribe & ingest per run"
+        required: false
+        default: "3"
+      model:
+        description: "faster-whisper model (tiny, base, small)"
+        required: false
+        default: "base"
+
+permissions:
+  contents: write
+
+jobs:
+  sync-show:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: pip install --quiet Pillow json-repair faster-whisper "av<14"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Transcribe and ingest show episodes
+        env:
+          GLM_API_KEY: ${{ secrets.GLM_API_KEY }}
+        run: |
+          python3 -u scripts/sync-apple-podcast.py \
+            --show-id "${{ github.event.inputs.show_id }}" \
+            --apple-id "${{ github.event.inputs.apple_id }}" \
+            --language "${{ github.event.inputs.language }}" \
+            --max-episodes "${{ github.event.inputs.max_episodes || '3' }}" \
+            --model "${{ github.event.inputs.model || 'base' }}"
+
+      - name: Build site to verify
+        run: |
+          npm ci
+          npm run build
+
+      - name: Commit and push updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/podcasts/ public/covers/
+          if git diff --cached --quiet; then
+            echo "No updates to commit."
+            exit 0
+          fi
+          DATE_TAG=$(TZ=Asia/Shanghai date +%Y-%m-%d)
+          git commit -m "podcasts(${{ github.event.inputs.show_id }}): sync episodes ${DATE_TAG}"
+          git pull --rebase origin main
+          git push origin HEAD:main
