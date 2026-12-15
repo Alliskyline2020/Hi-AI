@@ -1,0 +1,840 @@
+{
+  "slug": "2026-11-10-txzh-61-harvey-joey-wang",
+  "title": "Harvey训练大模型亲历记：垂类AI公司如何靠评测与自研模型筑起护城河",
+  "displayTitle": "Harvey训练大模型亲历记：垂类AI公司如何靠评测与自研模型筑起护城河",
+  "englishTitle": "Inside Harvey's Model Training: How a Vertical AI Company Builds Its Moat with Evals and In-House Models",
+  "show": "苔藓之火",
+  "showId": "tai-xian-zhi-huo",
+  "showName": "苔藓之火",
+  "showRaw": "苔藓之火",
+  "host": "Raymond",
+  "publisher": "苔藓之火",
+  "shelf": "创投与宏观",
+  "guest": "Joey Wang（Harvey 内部 AI 平台负责人，前 Figma、Uber 工程师）",
+  "date": "2026-11-10",
+  "category": "AI 前沿",
+  "sourceLang": "zh",
+  "summary": "本期邀请 Harvey 的 Joey Wang 分享在这家估值 150 亿美元、服务 85 个国家约 3500 家客户（美国前 100 律所约 80% 在用）的法律 AI 公司训练大模型的一线体验。Harvey 的核心产品并不只是聊天框，而是深度嵌入律师真实工作流：连接邮件、Word、Excel 与文档系统，学习律所自己的 Playbook，以 Redline（修订建议+解释+来源引用）而非直接覆盖的方式交付结果，让律师保持每一步的审查与信任。\n\nHarvey 与模型的关系是相辅相成：创始人早期用 GPT-3.5 做法律 demo 打动 OpenAI，获得 GPT-4 early access 起家。如今 Harvey 反而成为模型厂商在法律领域的评测专家，与各大 Lab 深度合作。面对「大模型迭代会不会碾压垂类应用」的经典质疑，Joey 认为模型进步是顺风而非威胁，部分功能（如 Workflow Builder）会被 Agent 能力进化自然取代并升级为 Agent Builder。\n\n关于自研模型，Harvey 并非今年才起步，而是一直在做 legal model research，今年才走到可商业化阶段。关键前提是：客户量足够大、对客户场景理解足够深，能通过模拟（synthetic data）构建反映真实律师工作场景的 Benchmark。有了 Benchmark 才能知道哪个开源模型（Kimi、Gemma、DeepSeek 等）在哪个细分场景最好，再针对「小而美」的细分模型做 post-training，由强 Agent 层调度分发（类似公司组织架构的分工模式）。\n\nJoey 强调 Benchmark 是垂类公司最深的护城河：通用 benchmark 会与真实使用场景逐渐偏离，而 Harvey 通过内部法律团队的 Yes/No 判断积累、外部法律人才库标注、与 LLM-as-judge 交叉验证，让评测持续贴近甚至超前于用户场景。模型好不好最终由用户用不用来检验，理解「律师要长篇大论带引用」这类领域 Taste，比单纯堆数据更重要。\n\n关于工程与模型的投入分配，Joey 认为用户对工程改进的感知远大于模型提升，大量 low-hanging fruit（如搜索从 2 秒到 200 毫秒、并行检索文件数从 30 到 3000）能立竿见影放大任何模型的效果；模型则是关乎未来毛利与上市公司逻辑的长期投资。最后还聊到他做的内部产品 Specter：把 coding agent harness 打包成云端 Slack 里的多人协作队友，落地难点不在实现而在权限与安全边界的组织设计。",
+  "sourceUrl": "https://podcasts.apple.com/us/podcast/61-%E5%9C%A8harvey%E8%AE%AD%E7%BB%83%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%98%AF%E4%BB%80%E4%B9%88%E4%BD%93%E9%AA%8C-joey-wang/id1839281356?i=1000800894331&uo=4",
+  "sourceLabel": "Apple Podcasts",
+  "youtubeUrl": "",
+  "sections": [
+    {
+      "id": "summary",
+      "kind": "summary",
+      "paragraphs": [
+        "本期邀请 Harvey 的 Joey Wang 分享在这家估值 150 亿美元、服务 85 个国家约 3500 家客户（美国前 100 律所约 80% 在用）的法律 AI 公司训练大模型的一线体验。Harvey 的核心产品并不只是聊天框，而是深度嵌入律师真实工作流：连接邮件、Word、Excel 与文档系统，学习律所自己的 Playbook，以 Redline（修订建议+解释+来源引用）而非直接覆盖的方式交付结果，让律师保持每一步的审查与信任。",
+        "Harvey 与模型的关系是相辅相成：创始人早期用 GPT-3.5 做法律 demo 打动 OpenAI，获得 GPT-4 early access 起家。如今 Harvey 反而成为模型厂商在法律领域的评测专家，与各大 Lab 深度合作。面对「大模型迭代会不会碾压垂类应用」的经典质疑，Joey 认为模型进步是顺风而非威胁，部分功能（如 Workflow Builder）会被 Agent 能力进化自然取代并升级为 Agent Builder。",
+        "关于自研模型，Harvey 并非今年才起步，而是一直在做 legal model research，今年才走到可商业化阶段。关键前提是：客户量足够大、对客户场景理解足够深，能通过模拟（synthetic data）构建反映真实律师工作场景的 Benchmark。有了 Benchmark 才能知道哪个开源模型（Kimi、Gemma、DeepSeek 等）在哪个细分场景最好，再针对「小而美」的细分模型做 post-training，由强 Agent 层调度分发（类似公司组织架构的分工模式）。",
+        "Joey 强调 Benchmark 是垂类公司最深的护城河：通用 benchmark 会与真实使用场景逐渐偏离，而 Harvey 通过内部法律团队的 Yes/No 判断积累、外部法律人才库标注、与 LLM-as-judge 交叉验证，让评测持续贴近甚至超前于用户场景。模型好不好最终由用户用不用来检验，理解「律师要长篇大论带引用」这类领域 Taste，比单纯堆数据更重要。",
+        "关于工程与模型的投入分配，Joey 认为用户对工程改进的感知远大于模型提升，大量 low-hanging fruit（如搜索从 2 秒到 200 毫秒、并行检索文件数从 30 到 3000）能立竿见影放大任何模型的效果；模型则是关乎未来毛利与上市公司逻辑的长期投资。最后还聊到他做的内部产品 Specter：把 coding agent harness 打包成云端 Slack 里的多人协作队友，落地难点不在实现而在权限与安全边界的组织设计。"
+      ],
+      "title": "核心摘要"
+    },
+    {
+      "id": "quotes",
+      "kind": "quotes",
+      "items": [
+        {
+          "text": "用户看到的不是一个完美的 Harvey，而是一个不断进步的 Harvey。",
+          "detail": "Joey 谈产品与模型迭代心态：不可能一次做对，关键是能从用户角度理解不完美在哪，持续改评测、改数据集。",
+          "timestamp": 2723
+        },
+        {
+          "text": "Benchmark 反而成为垂类公司最核心的护城河。",
+          "detail": "通用 benchmark（SWE-bench 等）会与真实使用场景越来越偏离，谁能定义「什么是一个律师真的会用的模型」，谁就有模型公司无法替代的话语权。",
+          "timestamp": 2296
+        },
+        {
+          "text": "不只是数据，还有对数据的 Taste。",
+          "detail": "做垂类模型的关键不是拿到数据就行，而是知道什么数据反映客户 day-to-day work、什么情况不够要继续加——这个 Taste 必须与客户 Taste 高度相关。",
+          "timestamp": 1590
+        },
+        {
+          "text": "模型上的提升是长远过程，工程上的提升是立竿见影的效果。",
+          "detail": "用户对工程改进的感知远大于模型提升，所以工程始终是重点，模型是长期实验。",
+          "timestamp": 3297
+        }
+      ],
+      "title": "金句"
+    },
+    {
+      "id": "contrarian",
+      "kind": "contrarian",
+      "items": [
+        {
+          "text": "大模型迭代不是垂类应用的威胁，而是顺风。",
+          "detail": "常见看法：每轮模型升级会碾压实掉垂类应用的功能。Harvey 的经验相反：有最新模型甚至 early access，模型提升让已有功能发挥更多，公司反而越做越好。",
+          "timestamp": 1080
+        },
+        {
+          "text": "律师的「简短」不一定是好的——通用 Taste 在垂直领域可能完全反转。",
+          "detail": "常见看法：好模型输出应简洁。但律师要的是长篇大论、每一句都有来源引用可追溯，做垂类模型必须让训练 Taste 对齐客户 Taste。",
+          "timestamp": 1660
+        },
+        {
+          "text": "训模型最缺的不是 researcher 人力，而是懂领域的人。",
+          "detail": "常见看法：从应用公司转型模型公司需要大量模型研究员。Harvey 的很多 benchmark 和 eval 引擎甚至是内部律师用 coding agent 写的，researcher 的角色是 enable 领域专家。",
+          "timestamp": 2830
+        },
+        {
+          "text": "法律 AI 不做自助式 PLG 是刻意选择。",
+          "detail": "常见看法：小律所市场大、应做 self-serve 快速扩张。但代码错了用户自担后果，法律 agent 错了用户会以为 Harvey 负责，法律后果比代码更严重，所以选择有制度能管好结果的大型客户。",
+          "timestamp": 4130
+        }
+      ],
+      "title": "非共识"
+    },
+    {
+      "id": "hotTakes",
+      "kind": "hotTakes",
+      "items": [
+        {
+          "text": "与其训一个大而全的模型，不如训一堆小而美的专家模型加一个聪明调度层。",
+          "detail": "Harvey 针对不同细分场景（如 M&A、Tax）选在评测上表现最好的开源模型分别 post-train，由强 Agent 做 orchestration 分发——就像公司组织：聪明的 leadership 分配给各领域专家，好过一个全才。",
+          "timestamp": 1766
+        },
+        {
+          "text": "所有公司都该学 Harvey 把公司当成一个共享上下文的 Agent 来管。",
+          "detail": "Specter 让全员与同一个云端 agent 协作，本质是 AI 时代的组织变革产品——谁该知道什么、以什么方式协作，这更像一个 HR 问题而非技术问题。",
+          "timestamp": 4023
+        },
+        {
+          "text": "开源模型 + 好 benchmark 之上做 post-training，下限就能超过闭源旗舰。",
+          "detail": "先建评测看开源模型天花板，当天花板已超过 o-series/Claude 类模型时，再在其上训练只会更好——这是垂类自研模型风险可控的判断方法。",
+          "timestamp": 2974
+        }
+      ],
+      "title": "暴论"
+    },
+    {
+      "id": "stories",
+      "kind": "stories",
+      "items": [
+        {
+          "text": "Workflow Builder 进化为 Agent Builder",
+          "detail": "去年夏天 Harvey 做了 Workflow Builder：律师把每步（用户反馈、上传文件、prompt、分支）结构化打包发布给全所复用，因为当时模型能力弱、容易中途忘记任务。今年模型进化后直接升级成 Agent Builder——一个 prompt 加数据源就能替代整套工作流。\n启示：垂类应用的部分功能被模型进步「吃掉」不可怕，关键是提前设计好功能的进化路径，让模型能力提升变成产品升级的机会。",
+          "timestamp": 1226
+        },
+        {
+          "text": "用 Redline 而非直接改写赢得律师信任",
+          "detail": "Harvey 不直接覆盖法律文档，而是像 junior lawyer 一样给出修订建议（redline）加解释和来源，区分是谁改的、为什么改（类似工程师的 PR 与 commit），导出时 Harvey 修改变成律师本人署名。律师可以逐条接受或只留作 track history。\n启示：AI 产品的交付形态决定信任——「大家来找茬」式直接改写反而增加律师工作量，可追溯的建议式修改才让工作变小。",
+          "timestamp": 760
+        },
+        {
+          "text": "Specter：把 coding agent 变成 Slack 里的队友",
+          "detail": "Joey 发现同事各自本地跑 Claude Code/Codex，五个人重复解决同一问题、结果无法验证。他把主流 coding agent harness 打包成云端共享 runtime，接进 Slack 让全组在同一对话里协作，agent 输出完整 sync 和 code trace。比 Claude Team 类产品早做出原型。\n启示：实现不难，难的是落地——权限边界、安全审查（代码双人 review 是否会被 agent 绕过）、数据私有性，本质是对组织的重新设计。",
+          "timestamp": 3579
+        },
+        {
+          "text": "从 Figma/Uber 大厂回到创业公司的节奏",
+          "detail": "Joey 在 Uber、Figma 早期享受快速决策，后期却陷入审批和部门拉扯，「想做事的人」在大厂会逐渐失去把想法落地的体验，于是选择加入当时仅成立一年多的 Harvey。\n启示：很多人离开大厂不是讨厌老东家，而是想找回「有想法就能做、客户马上能用上」的手感——这是创业公司对顶级人才的核心吸引力。",
+          "timestamp": 336
+        }
+      ],
+      "title": "实战故事"
+    },
+    {
+      "id": "heuristics",
+      "kind": "heuristics",
+      "items": [
+        {
+          "text": "垂类应用第一要务：Meet customer where they are",
+          "detail": "做垂类产品要把用户拉进新平台极难，Harvey 选择嵌进律师已有的 Word、Excel、邮件、文档系统，按他们本来做事的方式交付。",
+          "timestamp": 478
+        },
+        {
+          "text": "自研模型前的自检：你的场景够不够撑起一个后训练环境",
+          "detail": "判断标准是客户量和数据是否足够大、你对数据是否有 Taste、能否通过模拟场景生成能反映真实使用的高质量 benchmark——三者齐备才考虑 post-training。",
+          "timestamp": 1554
+        },
+        {
+          "text": "不能让模型当自己的裁判",
+          "detail": "LLM-as-judge 有可信度上限，若完全依赖模型评分，模型进步的上限就是你评判的上限；需要人类标注与模型评分交叉验证。",
+          "timestamp": 2650
+        },
+        {
+          "text": "资金有限时优先投工程而非模型",
+          "detail": "low-hanging fruit 很多：搜索延迟 2 秒降到 200 毫秒、单文件变并行 10 个，agent 能看的文件从 30 变 3000，任何模型都会因此更强；模型是验证长期毛利的投入，早期公司回报比不高。",
+          "timestamp": 3332
+        },
+        {
+          "text": "安全边界是 agent 产品的落地核心",
+          "detail": "多人共享 agent 必须把 security boundary 写进逻辑：区分公开/私有权限、防止 agent 绕过代码 review 流程、确保「今天跟 agent 说的，明天老板也拿不到」——信任决定用户敢放多少数据。",
+          "timestamp": 3851
+        }
+      ],
+      "title": "经验法则"
+    },
+    {
+      "id": "chapters",
+      "kind": "chapters",
+      "items": [
+        {
+          "text": "开场与 Harvey 公司介绍",
+          "detail": "Harvey：150 亿估值、3500 客户、85 国、美国前 100 律所 80% 在用；Joey 的背景（Uber、Figma）与 2023 年加入早期 Harvey 的缘由。",
+          "timestamp": 12
+        },
+        {
+          "text": "大厂 vs 早期 AI 创业公司的工作体验",
+          "detail": "从快速决策到审批拉扯，为什么想做事的人会选择回到创业公司。",
+          "timestamp": 301
+        },
+        {
+          "text": "Harvey 产品形态：嵌入律师工作流",
+          "detail": "聊天框之外连接 Word/邮件/文档系统；NDA 审查与 Playbook 学习；Redline 交付方式与审计追踪。",
+          "timestamp": 443
+        },
+        {
+          "text": "公司名字之辩与产品定位",
+          "detail": "为什么叫 Harvey 而不是 Mike（助理）；定位是提供决策级洞察而非只做机械工作。",
+          "timestamp": 940
+        },
+        {
+          "text": "垂类应用与大模型迭代的关系",
+          "detail": "Harvey 靠 GPT-3.5 demo 起家获 GPT-4 early access；Workflow Builder 进化为 Agent Builder。",
+          "timestamp": 1080
+        },
+        {
+          "text": "自研模型的起点与 Benchmark 护城河",
+          "detail": "为何今年才商业化；用合成数据模拟法律场景构建评测；对数据的 Taste；Benchmark 是垂类最强护城河。",
+          "timestamp": 1337
+        },
+        {
+          "text": "模型选型与小而美专家模型策略",
+          "detail": "针对细分场景选最优开源模型（Kimi、Gemma、DeepSeek 等）分别 post-train，由 Agent 层调度；与各 Lab 的合作生态。",
+          "timestamp": 1696
+        },
+        {
+          "text": "法律评测怎么建：人才库与标注",
+          "detail": "内部法律团队 Yes/No 积累（类似 Cursor Tab）、外部 benchmark crowd 扩展、LLM-as-judge 交叉验证。",
+          "timestamp": 2367
+        },
+        {
+          "text": "从应用到模型公司的人才结构",
+          "detail": "缺的不是 researcher 而是领域理解；律师自己用 coding agent 写评测引擎；训模型失败的坑与开源下限判断法。",
+          "timestamp": 2759
+        },
+        {
+          "text": "工程 vs 模型的投入分配与商业逻辑",
+          "detail": "low-hanging fruit 优先；模型关乎长期毛利与上市逻辑；OpenAI 投资人不干预选型。",
+          "timestamp": 3189
+        },
+        {
+          "text": "Specter：云端共享 Agent 与组织变革",
+          "detail": "Slack 里的多人协作 agent；权限与安全边界的落地难题；AI 时代的组织产品思考。",
+          "timestamp": 3509
+        },
+        {
+          "text": "小律所市场策略与结尾",
+          "detail": "为何坚持服务有制度的大客户而非 self-serve 小律所；AI Engineering 上海大会预告。",
+          "timestamp": 4023
+        }
+      ],
+      "title": "章节脉络"
+    }
+  ],
+  "transcript": [
+    {
+      "timestamp": 12,
+      "text": "大家好,按代社會聽臺先生是國慶的一切節目，新疆翻高興我們要請到來自RP的Joy，POPIP這些公司其實翻特別的公司是美國非常，出名的垂淚的法律運用，公司估值150億美元，目前的客戶數量是3500客戶，包括了85個國家，我們機場的過關題就是，垂淚應用公司的能談到底是什麼，這次之前我們看過很多垂淚的公司，在大模型一波一波的跌代當中，可能就是去了自己的戶承和，是去了自己的競爭力，然後有些被收購了，有些可能就不太行了",
+      "original": "Hello everyone, welcome to this episode of the show. Today we're very happy to have Joy from Harvey with us. Harvey is a truly special company — a very famous vertical legal AI company in the US, valued at $15 billion, currently serving 3,500 customers across 85 countries. The question at the heart of today's episode is: what exactly is Harvey's secret as a vertical AI company? We've seen many vertical AI companies lose their edge and their competitiveness wave after wave of large-model iteration — some got acquired, some just faded away."
+    },
+    {
+      "timestamp": 48,
+      "text": "那Harby作為一個垂淚應用公司，為什麼會越來越，越來越，它整個越來越好，這是一件神奇的事情，而且在現在走到了大模型，這個競爭極其激烈的領域當中，好,今天我們翻高興請了Joy來跟我們分享一下，在Harby訓模型實實實在是蠻體驗，大家好,我是Joy，現在是在Harley負責一些adience的功能，主要目前是在我們這邊做內部的雲端A平台，我們那個Joy'sper，之前的話在三年前左右加入Harley，然後開始的話也是做Harley的早期的",
+      "original": "So how did Harvey, as a vertical application company, keep getting better and better? That's a remarkable thing, especially now that it's competing in the extremely intense arena of large language models. Today we're delighted to have Joy share with us his hands-on experience training and building models at Harvey. Hi everyone, I'm Joy. I'm currently at Harvey working on some of the Audiences features, mainly building our internal cloud AI platform, Jasper. I joined Harvey about three years ago, and at the start I worked on Harvey's early products —"
+    },
+    {
+      "timestamp": 84,
+      "text": "像是Heasttrade.volt，也就是怎麼樣把用戶的歷史紀錄，和他的一些核心數據能夠存在Harley，這樣讓我們能夠更好的用，他們的數據幫他們做一些AI的工作，在Harley之前我是在Figmark做，也是第一個移動應用工人士，之前也是在Wober的話，是做了一些像是司機端，或者乘客端的一些應用，包括還在Wober Aliveve，就是當年有一個叫做FlyingCard的一個項目，然後也是做一些軟件的結合，現在呢就是給大家也簡單的介紹一下Harley，Harley就是我們在美國然後起來",
+      "original": "things like Vault, which is how to store a user's historical records and core data in Harvey so we can better use their data to do AI work for them. Before Harvey, I was at Figma as one of the earliest mobile app engineers, and before that at Uber, where I worked on driver-side and rider-side apps, including some software integration work on Uber ATG's Flying Car project. Now let me briefly introduce Harvey. Harvey started in the US"
+    },
+    {
+      "timestamp": 120,
+      "text": "但是現在已經做到全球的一個法律AI，科貨主要就是綠索和企業的法務，現在的話可能在美國前100所的綠索也有，大概80%的綠索在用了，所以就是說我們其實是一個專門對綠絲來說，是一個很好的AI工具，然後他們能夠把獨裁料做研究，是跟其草這些混的都交給Agent，但是我們也希望能給他們，就是他們自己的審查的過程，過程所以他們可以每步都看到，這個Agent到底是怎麼樣能夠展示，這個思考的過程以及追促他的來源",
+      "original": "but has now grown into a global legal AI company. Our customers are mainly law firms and corporate legal departments. Right now about 80% of the top 100 US law firms are using us. So we're essentially a great AI tool built specifically for lawyers — they can delegate document research, drafting and similar tasks to Agents, while still keeping their own review process: they can see at every step how the Agent reasons and trace its sources."
+    },
+    {
+      "timestamp": 157,
+      "text": "所以也就是我們現在主要核心負責的東西，對 我覺得這個份有一個是因為，因為Jory你當時加入好別的時候，好別還是非常早期，因為今天好別是一個非常大的公司，100多億美金了很大了，但當時應該是你加入的時候，是應該2023年加入的，我沒記住的話，隨著時候實話使出了這個公司，也就成立了一年出頭吧，應該是那也就是他其實，是GPT3.5之後的一年，那時候這個公司還是要比較小，你可能是在Fakemind或者務本隊已經很高職位了，你要說為什麼會去這個公司",
+      "original": "That's what we're mainly responsible for now. Joy, when you joined, Harvey was very early-stage. Today Harvey is a huge company — over $10 billion — but when you joined in 2023, if I remember correctly, the company had only been around for about a year. That is, it was founded a year after GPT-3.5. The company was still quite small then, and you probably already held a senior position at Figma or Uber. Why did you join this company?"
+    },
+    {
+      "timestamp": 193,
+      "text": "其實當時一個是22年23年的時候，GPT也是剛出來嘛，所以對於整一個Lathlanable Model，還是會有一些比較第一手的一些體驗，因為在規股，所以我們Fakemind也是接觸，像是GPT2.5GPT3，不記得是2.5還是2了，反正是很早的時候，GPT3和3.5我們也都在嘗試，然後想試一下說，他能不能用在做什麼設計相關的東西，或者說是生成，當時我們在幫忙做Fakemind Slides，也是做一些相當於換人篇，看看能不能用AI去做一些換人篇，其實早期已經體驗到了很多，AI非常強大的地方",
+      "original": "Back in 2022 and 2023, GPT had just come out, so I had some first-hand experience with large language models early on. At Figma we had access to things like GPT — I don't remember if it was 2.5 or 2, but very early on — and we experimented with GPT-3 and 3.5, trying to see whether they could be used for design-related work or generation. At the time we were helping build Figma Slides, doing things like auto-generating presentation copy with AI. So I experienced very early on how powerful AI could be."
+    },
+    {
+      "timestamp": 229,
+      "text": "但感覺就是模型還不夠，能夠理解說是像比如說，是這些領域可能數據還不夠，或者說可能模型還沒有足夠的Taste，當時了解到Harvey也是一個機緣巧合，就是有一個相當於是一個PHD，他其實在進行他自己一個推特上號，然後我也關注了一段時間，然後他其實反正是一個，非常有意思的Influence，他甚至還介紹我說要不要了解一下Harvey，後來是證明他成為Harvey D一個Rebooter，然後他也把我成功的，招募到了Harvey裡面去，因為我倒是想的是說，一個PHD他也非常了解這方面的領域",
+      "original": "But it felt like the models still couldn't really understand — maybe the data in those domains was insufficient, or the models didn't yet have enough \"taste.\" My connection to Harvey came by chance: a PhD researcher was building his own Twitter presence, I followed him for a while, and he was a really interesting influencer. He even suggested I take a look at Harvey. He later became one of Harvey's earliest employees — well, a recruiter — and he successfully brought me into Harvey. I figured: if a PhD who knows this field so well"
+    },
+    {
+      "timestamp": 266,
+      "text": "然後他願意去做這個公司Recoo的，就說明他真的是非常有conviction，然後我自己的話其實也是在，和他們的Funder聊了一段時間之後，也理解他們對於這個領域的一些，就是展望，然後我覺得也非常的，是一種相當於是一種可能下一個時代的，這種軟件公司出行誕生的樣子，然後所以非常想加入早期的樣子去看看，OK OK 那就是這很有意思 OK，那當時就有落差嗎，我不知道就從Figma到，因為你之前還在Wuber嘛，就是這個Begma和Wuber的大場",
+      "original": "is willing to join this company as an early employee, it must be something he truly believes in. After talking with the founders for a while and understanding their vision for the space, I felt this was what a next-generation software company would look like at birth. I really wanted to join early and see it happen. OK, that's fascinating. Was there any gap or letdown, though? Coming from Figma — and Uber before that — these big companies..."
+    },
+    {
+      "timestamp": 301,
+      "text": "就是有什麼體驗讓你覺得，就是大差別是嗎，我的問題說就是在傳統的，移動護料或者是那些SARS的，公司工作和在一個，除類的AI FTP的AI應用，類型的公司工作的體驗上，最大差別是什麼，我覺得可以這麼想，就是我其實加入Wuber的時候，雖然也比較大，但是也是創業公司，也是不如IPO所以也是一種節奏非常快，我覺得當時加入Harvey的話，想要一個更快的節奏，因為到後來像你說，一個大廠他可能會有很多，就是政策上，政治上的一些因素",
+      "original": "What differences struck you most? My question is: what's the biggest difference between working at a traditional mobile-app or SaaS company versus working at a vertical AI application startup? I'd put it this way: when I joined Uber, although it was already big, it was still a pre-IPO startup with a very fast pace. When I joined Harvey, I wanted an even faster pace, because later-stage big companies have a lot of political and procedural friction —"
+    },
+    {
+      "timestamp": 336,
+      "text": "倒是你就是目的起來，不是特別的快，然後Figma的話我加入的時候，他也是一個相對來說，比較就是中型的一個創業公司，所以也是早期能夠經歷到，各種決策的快速決策，包括有很多新的產品一些嘗試，包括也是當時提出了很多新的想法，都能夠被採納，但到後期的話也是有一種，做什麼事情都需要省批，然後有很多不同部門之間的拉出，然後可能我個人是一個非常喜歡，能夠把事情做出來的人，於是到了Harvey之後，感覺又回到了當年，剛開始加入Harvey，加入Wuber和加入Figma那種感覺",
+      "original": "things just don't move fast. When I joined Figma, it was a mid-sized startup, so early on I got to experience fast decision-making, lots of new product experiments, and many new ideas could actually get adopted. But later on, everything needed approvals, with endless cross-department turf battles. Personally, I'm someone who really loves getting things built. So joining Harvey felt like returning to that feeling from when I first joined Uber or Figma —"
+    },
+    {
+      "timestamp": 371,
+      "text": "就是有想法，然後並且客戶是有用的，然後客戶是能用上這些東西的，我就可以把這個事情做了之後，客戶就非常開心，這個其實我是一直來，都很喜歡的部分，沒意義太沒辦法，就是不懂老虧，這就是這就是我最近去規模，聽到一個很有意思的事情，今天很多大場的員工，現在都發現了瘋狂的抱怨，他們的組織結構太複雜了，很多時候用事情做不出來，比如說像很多，比如說Dip My的同學，就是抱怨這個事情，怎麼就做不出來，然後很多人因為為了，很多人並不是因為，非常不喜歡圓東家，只是真的很像把自己的才發現出來，覺得實現動手",
+      "original": "having an idea, knowing customers would actually use it, shipping it, and seeing customers delighted. That's the part I've always loved. Exactly — that's a really interesting thing I've been hearing lately. A lot of employees at big companies are now complaining bitterly that their org structures are too complex and things just can't get done. Many people aren't leaving because they hate their old employer — they just really want to put their talents to use, to actually build things."
+    },
+    {
+      "timestamp": 406,
+      "text": "然後實際的去避有實際的去避，這個體驗是非常好的，然後這個體驗在大場越畢越大的時候，其實就消失了，所以他們開始創意，會知道小時候的機會，OK 其實這還很有意思，OK 關於到Hawry的產品，我想去去西威，因為大部分我的聽眾，相信可能都不是在綠手工作的人，所以可能本身包括我自己本人，我都是沒有見過這個產品的，所以我在我們可能在想像，這個產品是講的樣子的，可能關於Hawry的產品，可不可以具體介紹一下，就是說這個產品是有什麼東西，是GBT是不能做的，然後因為它還是一個建議員",
+      "original": "That hands-on experience is wonderful, but as companies get bigger and bigger, it disappears — so people start thinking about opportunities at smaller startups. OK, now let's talk about Harvey's product. Most of my listeners probably don't work in law — including me — so most of us have never seen this product. Could you describe it concretely? What can this product do that GPT can't? Since it's still working alongside a model,"
+    },
+    {
+      "timestamp": 443,
+      "text": "來一起的工作嘛 對吧，所以這產品有什麼東西，是當模型聊天不能做的，然後能夠於Hawry來，Hawry來提提問這個價值的，我覺得可能本身要思考，就是說律師您是的工作是什麼，就是我覺得做垂淚應用，一個最重要的要點，就是能夠去Meetal Customer，就是他們現在正在怎麼樣做，試的方式，如果說你需要把他們拉到，你就平台了 以上，其實是一個非常難的事情，因為他們會叫薪血機械東西，並且它可能很難去應射，到它現在已經做的方式，所以我們這個產品的形態呢",
+      "original": "what can this product do that plain chat with a model can't — where does Harvey's value lie? I think you first have to understand what lawyers actually do. I think the most important thing in building a vertical application is really meeting customers where they are — how they work today. Getting them to switch entirely onto your platform is very hard, because they'd resist yet another new tool, and it might not map onto their existing workflows. So our product's form,"
+    },
+    {
+      "timestamp": 478,
+      "text": "跟所有的其實AI產品都很像，我們會有一個主業面，會有聊天框，然後會有你打完字之後，它可能會出席結果，但對於更多的律師來說，它真的實際的工作，可能是在比如說 Microsoft Word，在這個 Microsoft Excel，或者 Autolog裡面，它就會有很多的，比如說像是審查合同，或者說是比較，各個比如說它的一些客戶，或者說它客戶的，比如說各種員工的資料，然後可能是在一個巨大的，Spirited裡面會有很多相關的因素，比如說會比較各種合同，然後還有的話就是",
+      "original": "like most AI products, has a main interface with a chat box where you type and get results. But for most lawyers, their actual work happens in Microsoft Word, Microsoft Excel, Outlook — reviewing contracts, comparing things across clients or client employee records, often buried in a huge spreadsheet with many relevant factors, or comparing various contracts. And then"
+    },
+    {
+      "timestamp": 513,
+      "text": "明天天會在郵件裡面，就是需要去回郵件，需要去Coordinate，去給別人查一些東西，然後去做一些事情，所以我們形態的話，就是如果你比如說做一個客戶，那連了我們這些 Connector，那其實它就是可以用，用我們來管理它的一些，比如說像是郵件，或者說是文檔系統，然後去幫它做一些，比如說新生成一些文檔，然後或者說是去鑽改，就是相當於鑽寫一些，對於文檔的一些改動，比如說一個比較好的例子的話，就是說比如說像Chash.p.t.你說，幫我改下NDA",
+      "original": "they spend their days in email — replying, coordinating, looking things up for others, getting things done. So our product works like this: if a customer connects our connectors, they can use Harvey to manage their email and document systems, generate new documents, or draft redlines — proposed edits to documents. Here's a good example: with ChatGPT, you might say \"help me revise this NDA.\""
+    },
+    {
+      "timestamp": 548,
+      "text": "NDA就在我們這邊說，不想不能去透露一些，不能透露的東西的這個協議，比如說像是假設我和一個客戶，去做一些交流，我們可能會簽一個NDA，這樣我們可以更好的，非常就是 transparent，的去交流我們自己想講的東西，像我們現在NDA可能雙方，都會有一些自己的規章制度，那普通的一個比如說像Chash.p.t.，你可能就給他一個NDA，你說幫我審查一下，他可能是會往一個，比如說比較通用的方向，或者說你告訴他我，平時是這麼審查的，但是他可能會通過這種方式，去就像你想像的一樣",
+      "original": "An NDA is a non-disclosure agreement — a contract saying you won't reveal certain things. For example, when I'm going to discuss something with a client, we might sign an NDA so both sides can talk transparently. Usually both parties have their own standard clauses. If you hand a plain NDA to ChatGPT and say \"review this,\" it'll go in a fairly generic direction, or you can tell it how you usually review — but as you'd imagine, it'll"
+    },
+    {
+      "timestamp": 583,
+      "text": "去靠近然後去做一個文檔修改，他不會真的像律師那樣去想說，其實在有很多條款的時候，我可能有的條款，我是一定不能改成這樣，有的條款我是一定的改成這樣，還有的條款我可以在中間你勾學，那可能一個律師和另外一個律師，會有一個律師和對方，到最後你勾學出來的話，可能我並不會說是所有的東西，都是像我這邊偏，而是說可能有一些是照不到你，因為我可能也不是特別，就是在意之前事情，然後有一些可能是，在能夠盡量往我這邊偏的時候，給我這邊偏，所以這件事情其實是律師平常，會做的事情",
+      "original": "just approximate and produce document edits. It won't think like a lawyer: with many clauses, some absolutely cannot be changed a certain way, some must be changed, and some are negotiable — a lawyer negotiates with opposing counsel, and in the end not everything goes their way. Some points they concede because they don't care much, and others they push as hard as possible in their favor. This is what lawyers actually do every day."
+    },
+    {
+      "timestamp": 618,
+      "text": "然後我們會相當於把他之前，做事這種方式都學習到了之後，當然這也是相當於他們信任，我們之後把數據給我們，當然不是給我們，就是說把數據上，反倒他們所在的雲浦物裡面，然後我們可以去訪問這些數據之後，然後去能夠把這些數據，很好的利用到他們之後的這個工作流裡面，這個東西我覺得其實是，相當於對於月務的理解，然後並且對於這個最後的展示，其實都是律師平常，會用的方式，所以說可能最後展現出來的，還是一個我的文腦，但是Harvey產生的就是一個，上面我們叫做Rathline",
+      "original": "We effectively learn their way of working — after they trust us enough to put their data up (not giving it to us, but into their own cloud storage that we can access), we can put that data to good use in their subsequent workflows. That's real understanding of legal work, and the final output is presented exactly the way lawyers are used to. So the end result still looks like \"my document,\" but Harvey produces what we call a \"redline\" —"
+    },
+    {
+      "timestamp": 653,
+      "text": "就相當於比如說會把一個文字，華叫換成一段新的文字，然後有他的解釋，為什麼要這麼做，這個東西其實是我們最後展現出來的，一些比如說結果，然後律師會非常的喜歡，明白，我覺得我可不可以這樣理解一下，因為我之前做頭好，那可能在我以為人是，終於遇到過很多這種法律文件的問題，比如說像D.A.W.，結果上網佛我覺得，然後我覺得可能有幾個方式來請，就第一個是說，我記得之前有看過Harvey的一個，Uscase想說MNA，文檔的一個文件系統，然後都是我印象挺深的",
+      "original": "for instance, replacing a chunk of text with new wording, along with an explanation of why. That's what we ultimately deliver, and lawyers love it. Got it. Can I frame my understanding this way? In my previous work I ran into lots of legal document issues. I remember one Harvey use case that impressed me: a document-management system for M&A —"
+    },
+    {
+      "timestamp": 689,
+      "text": "是兩個公司，特併的時候他們會有非常，多的內部的文件無數個合同，但是你要讓人手去，去讀每一篇文件，然後確定這個合併之後，這個公司的空桌是誰的，然後就有個頭應該歸水先管，就是基本上反而很難做的，所以律師就花非常蠻多時間，但如果像這種比較無聊，比較重複，但是只要抓個星條款，然後能夠排行Larity排行或優先級的，那其實比較適合一個大型的文件系統做的，這可能你敢看你剛才說的",
+      "original": "two companies merging, with countless internal documents and contracts. Having humans read every single document to determine, after the merger, who owns what and which contracts fall under whose purview is nearly impossible by hand, so lawyers burn enormous time on it. But for this kind of boring, repetitive work — just extracting key clauses and ranking them by materiality or priority — a large-scale document system is a great fit. Does this connect to what you said about"
+    },
+    {
+      "timestamp": 725,
+      "text": "能夠用Connect連到對方的一個Dark System，有關係，第二個的話可能就是，Dominal的因為你們又剛好把，就是在NDA這個小事情上，律師兩方各自Care什麼東西，然後讓步應該讓我拿去確，這個東西我覺得是很有意思的，所以你等於這個Dominal的其實也被用起來了，然後第三個就是，我覺得你該講的這個Railrite成績方式，很有意思，其實因為我其實，我不知道你們是做Railrite，我一句我一句以為你們就直接生成了，因為生成和Railrite是兩件事情，就我跟大家解釋一下什麼意思",
+      "original": "using connectors into the other side's document system? Second, the domain knowledge you mentioned — on something small like NDAs, capturing what each side's lawyers care about and where they'll concede — that's really interesting; the domain knowledge is actually being put to use. Third, your redline output format is fascinating, because I didn't know you did redlines — I assumed you just generated text directly. Generation and redlining are two different things. Let me explain for everyone:"
+    },
+    {
+      "timestamp": 760,
+      "text": "然後就比如說在Word的文道當中，如果你需要改完之後，它有個Chachenged Version就是最終修改的版本，也就是說這個法律文件我改了，但是我並不直接在你的上面，直接寫過去，我並不直接寫過去，並不直接並不是改了之後，其實讓你知道的說這個地方，我改了建議修改，然後這時候你要點擊那個接受，對吧，你點擊那個接受的話才可以，你可以想像好像是一個Pirre Legal，或者是一個Junior的一個律師，再幫你做了這件事情，然後你說一月，OK這樣子的感覺，那這個事情價值就比較大了",
+      "original": "in a Word document, when edits are made, there's a tracked-changes version — the final revised version. In other words, the legal document has been revised, but I don't write directly over your text. Instead, it shows you \"I changed this, I suggest this edit,\" and then you have to click \"Accept,\" right? You can imagine it as a paralegal or junior lawyer doing this for you, and you say, OK, accepted — that kind of feel. This is far more valuable,"
+    },
+    {
+      "timestamp": 797,
+      "text": "它其實是比較準確，因為如果你偷偷地不改了，然後那個律師自己得重進看，就變成是那種大家來找查的遊戲，那律師的工作反而變大了，但如果是一個Railrite版本的話，律師的工作其實是變小了，它就點，它就Check Check，對吧，這樣是更容易的，我們要我該這樣的理解是的嗎，對因為它其實也是設計到說，究竟是誰產生的這個改動，它可能以及是為什麼產生這個改動，所以我們可能呈現的方式是，如果你在跟這個比如說，你在Agent的Railrite Agent聊天",
+      "original": "and more accurate — because if the edits were made silently, the lawyer would have to re-read everything from scratch; it becomes a spot-the-difference game, making the lawyer's job harder. But with a redline version, the lawyer's job actually gets smaller — they just click through and check. Easier, right? Is that the right way to understand it? Yes — because it also matters who made the change and why. The way we present it: say you're chatting with, for example, our Redline Agent,"
+    },
+    {
+      "timestamp": 832,
+      "text": "然後它給你產生這個方式，它會告訴你這是Railrite，然後這是之前的比如說你的客戶改的，或者說你對方的律師改，所以你會分清楚就是，誰會有修改，誰會比如說為什麼去修改，這個其實是很重要的，相當於是我們比如說在對於工程式來說，我們會用PR來確認說，我們這個代碼是怎麼被修改，然後甚至在每個PR裡面會有commit，每個commit會是說是我和Cloud的修改的，還是它和Cursor修改，其實這些東西都說，能夠去做一些Audit Track，Audit Track或者說是一個Track Control",
+      "original": "and it produces edits — it will tell you \"this is a redline from the agent,\" versus \"this was changed earlier by your client\" or \"by opposing counsel.\" So you can clearly distinguish who made which change and why. This is really important. It's like engineers using PRs to track how code was modified — and within each PR, commits showing whether it was me plus Claude, or me plus Cursor. All of this enables an audit trail, or version control."
+    },
+    {
+      "timestamp": 867,
+      "text": "對於律師我來說，這是它最重要的部分，就是它能夠去追溯這些編輯究竟是怎麼來的，然後當如果說這個用戶去把這個文檔，就是Export倒出到一個，給別人去發的一個文件的時候，我們就會把所有它這些就是Harvey的修改，變成它的名字，這樣的話像那一句就變成了，比如這個文檔裡面會有它的同事，會有它的比如說它的客戶，或者它的一個對方的律師，對於這個文檔進行的各種修改，因為有時候它修改並不進行真的會接受，它可能說只是放在那邊做一個Track Hispry，然後大家會最後有個Bandle version",
+      "original": "For a lawyer, this is the most important part: being able to trace exactly where every edit came from. And when the user exports the document to send to someone else, all of Harvey's changes get renamed under the user's own name. So in the exported file, you'll see edits from their colleagues, their clients, or opposing counsel — because sometimes edits aren't actually accepted; they're just left in as tracked changes, and eventually everyone converges on a final version."
+    },
+    {
+      "timestamp": 903,
+      "text": "然後這個時候相當於它把Harvey所有看過之後，它並不一定會接受，它說OK 這看上去是我也會提出的改變，於是它把這個生成了之後交給別人，通過有件發過許別人就能夠理解說，它對於這個文檔的修改建議到底是有哪些字，OK 我想問一個，只要Generate的問題，請問你們這個公司名字為什麼不叫Mike呢，因為我知道你們這個公司的名字應該是來自那個，每句Harvey這個每句的對吧，然後但是如果這麼說的話，你的公司定位其實更接近，就是Harvey是裡面的人，更大的律師老闆嘛，然後Mike是下面那個更小的律師嘛",
+      "original": "So at that point, the user may not accept everything Harvey suggested — they might think, \"OK, these are changes I'd have proposed anyway,\" and then send the annotated document to someone else, who can then understand exactly what edits were recommended. OK, I want to ask a question about the name. Why isn't your company called Mike? I know the name Harvey comes from the TV show Suits, right? But by that logic, your positioning is actually closer to Mike — Harvey is the big senior partner, and Mike is the junior lawyer underneath."
+    },
+    {
+      "timestamp": 940,
+      "text": "那如果以這個定位的話，你們不是應該叫Mike比較對，而不是叫Harvey，作為一個法律AI公司的有沒有買的時候，我不能承認我所認我們這個名字的來源是什麼，好 其次假設我們這個公司的這個來源，是這個Seat裡面的這個Harvey或者Mike的話，我其實我們的一個宗旨，或者說我們的口方的，它其實就是會覺得說，我們永遠都是能夠做一個，在法律中去做一些決策權，而是說不是說我們只做那些真正",
+      "original": "So shouldn't you be called Mike instead of Harvey, as a legal AI company? I can't confirm or deny where our name comes from. But second, even assuming it comes from Harvey or Mike in Suits, our ethos is that we want AI to participate in legal decision-making — not just handle the rote work. We genuinely aim to provide insight and intelligence-level support for legal judgment. One client told us something that stuck with me: after Harvey did a lot of the routine work, when they discussed things they hadn't thought about before, Harvey came up with ideas they'd never considered. And of course, a large language model is fundamentally a generative model."
+    },
+    {
+      "timestamp": 975,
+      "text": "比如說反錯的工作，而我們趁實能提供就Indight Intelligence level，能夠提供在法律中做決策一些Taste，有一個客戶之前跟我們聊的時候，我覺得就聽到之後我費了做一費錢，他說其實Harvey幫他做了很多反所的工作之後，他在跟Harvey聊那些，他其實之前沒想過的事情的時候，Harvey提出很多的ID，其實他之前都沒想到過，其實他作為一個大語言模型，他最後還是一個深層是模型，深層是模型，其實你可以看到大家很多時候再用來寫文章，或者說是深層一些比如說，比如說Social Media的東西",
+      "original": "You see people using these models to write articles, or generative content for social media — sometimes even creative processes. As everyone knows, with temperature, you can dial from something very stable to something very creative. It's the same with law: Harvey handles the routine work, and then you can go back to it and say, \"Now that the grunt work is done, how do we plan ahead — how should this client engagement proceed?\" And Harvey gives a lot of valuable input there, because it has the full context and deep legal knowledge."
+    },
+    {
+      "timestamp": 1010,
+      "text": "他其實有的甚至是一些Quative的過程，大家也知道比如說你Temperage，從零到一你的調整會從一個非常穩定的東西，調成一個非常有創造性的東西，其實對於法律來說也是，他有很多反所的工作，Harvey是能幫你做的，這個時候你在去跟Harvey去了，就說你把這些反所的東西都做完了之後，然後我們怎麼樣去能夠去更好了去，策劃展望，比如說我跟這個客戶的這個項目應該是怎麼樣進展，這個時候Harvey會有很多很有，因為他很有這個比如說你的ConTechs，他有很多法律的知識",
+      "original": "So its suggestions feel like brainstorming with a real partner. That's maybe a vision for the future — today some exceptional practitioners can use AI this way, but that doesn't mean everyone can use it directly as their associate. Understood. Sorry, this is genuinely fascinating. OK, let's talk about how fast large language models keep advancing. As a vertical application, I think over the past few years many investors — and people outside the industry like us —"
+    },
+    {
+      "timestamp": 1045,
+      "text": "所以他給你哪些展望都是，相當於一個合夥人真的能夠跟你一起去對話的融化，當這可能也是一個以後的一個願景，現在有一些這種比如說厲害的Parkant，他可以用AI去做一些事情，但並不代表就是所有人都能夠直接拿他，作為一個Parkant去做這樣的事情，明白，不好意思 這個真的很好玩，好，那我們再說一下就是大語言模型每次都前進的非常快，然後作為一個權利應用的話，我覺得在過去幾年很多投資人也好，或者很多就普通的，就是我們這種就是這個行業外的人",
+      "original": "watching LLMs evolve initially worried: would this intelligence leap produce capabilities that simply replace vertical applications and their features? Has it happened that Harvey spent a lot of effort building a feature, only for a new base model to wipe it out entirely? I'd say it's neither exactly yes nor no. Let me first explain Harvey's relationship to models. When Harvey started, our founders"
+    },
+    {
+      "timestamp": 1080,
+      "text": "那我們這當然看到大語言模型在往前演進的時候，我們就一開始心說，會不會這一次的智能升級升級出來很多東西，結果就把一些權利應用你一些實際的功能，就取代掉了，就是過去幾年沒有發現說，比如說Harvey做了很多花了很多力氣，或者一個新的功能結果一個大模型出來，直接去整體你也壓掉了，這個事情有發生過嗎，我覺得可能不能說有也不能說沒有，我可以先簡單解釋一下Harvey大概和模型的關係是什麼，Harvey剛出來的時候我們的創始人其實是",
+      "original": "basically built a bunch of legal demos on GPT-3.5 — running a real legal workflow end-to-end — and compared the results to what a human would produce. Much of the time the output was already very good. Then they showed it to people like OpenAI's legal lead, who realized OpenAI's own models could be that useful in law. So they gave our two founders early access to GPT-4, and they built products on OpenAI's new models"
+    },
+    {
+      "timestamp": 1117,
+      "text": "把其相當於用GPG3.5做了很多，相當於法律的一些Demo，相當於把一個真正的法律流程，用GPG3.5做完之後，把這個結果和他比如說人會做的這個界，國情型比較發現其實很多時候都已經，效果非常好，然後他去展現給了比如說 OpenAI的Genero Console，就 OpenAI法律的頭頭對吧，這個時候把律頭頭發現說，原來 OpenAI自己的模型其實可以用在法律那麼好用，於是他們就把GP4的這個Early Access，給到了我們這個CodeFounder，然後他們於是就用 OpenAI的新的模型，然後做了一些產品",
+      "original": "and actually sold them to law firms. That's how Harvey got started, so its relationship with models has always been mutually reinforcing. At this stage, we have access to every major company's newest models — sometimes early access. In fact, we often serve as the legal-domain evaluation experts: model providers want us to tell them how to tune their models for law. So for us, model improvements are something we embrace — they let us deliver more of what we've built."
+    },
+    {
+      "timestamp": 1152,
+      "text": "然後並且把這些產品真的賣到了一些綠索裡面，這是其實Harvey怎麼起來的，所以他跟模型之間的關係其實是相符相成的，然後到現在這個階段的話，其實我們對於每個公司新的模型，都是可以說是依是我們有 Access，到最新的模型，甚至會有Early Access，其實的話其實我們很多時候，是作為法律這邊評測的專家，像是不同的這些模型廠商其實也希望我們告訴他們，他們怎麼樣才能把他們的這個模型，往法律的方向調得更好一些，所以對我們來說可能模型的提示，是我們的遇到之內，然後模型提升其實是讓我們能夠更好的去把我們",
+      "original": "Ultimately, the product-model relationship is about understanding how models are evolving and designing our product and AI infrastructure accordingly. Of course, some things gradually became unnecessary as models iterated. A few examples: we once built something called Workflow Builder, around last summer. With Workflow Builder, a lawyer could define each step — \"here I need the user to give feedback,\" \"here the user uploads a document,\""
+    },
+    {
+      "timestamp": 1191,
+      "text": "有的功能發揮的更多，就我覺得我們最後這個產品和模型的關係，還是說我們瞭解模型是怎麼發展的，然後我們怎麼樣去設計這個產品，設計我們背後的這些AI and Frostracture是怎麼做的，當然這之中間也會有很多東西，在模型的迭代的過程中，就慢慢的減少了使用，然後有幾個例子的話可以說一下，比如說我們之前做過一個叫做Walkflow Builder的東西，去年大概夏天的時候做的，Walkflow Builder就是律師可以他把他每一步，想要說A這步我需要User給一些feedback，內部我需要User上傳個文件",
+      "original": "\"then I apply this prompt\" — package it all together with outputs from earlier steps, branch to A or B depending on the result, and finally generate the aggregated documents. The idea was to define the whole process as a reusable workflow, publish it to their team or whole firm, so everyone used the same workflow. Back then, agents and models weren't strong enough — if you just gave an agent a single prompt to do the whole thing, it might forget what it was doing halfway through,"
+    },
+    {
+      "timestamp": 1226,
+      "text": "然後這一步我再給一個prompt，然後把這個prompt打包了之後，把所有之前的一些步驟裡的東西，然後做完了之後根據這個結果，然後走到A branch或者走到B branch，然後最後再生成一些就是聚集的文件，現在因為他想把整個過程通過一種，工作人員的方式給他定義好，像他把這個同樣的工作流可以分布到，發布到他的比如說他的組，或者說他整個綠色，然後讓所有人都用同樣的工作流，因為那個時候其實Agent或者說模型的能力，並不是很強，所以說你只要直接用一個prompt讓Agent去做這個事情，他可能做到一半他就忘了做什麼事情",
+      "original": "stop before finishing, or just generate a result without using materials it was supposed to. So we built Workflow Builder so that the people who truly understood the process could codify it into a structure everyone could reuse, with the agent following along step by step. But this year we replaced it with Agent Builder: now you really just need one prompt plus the source files or data sources it needs —"
+    },
+    {
+      "timestamp": 1262,
+      "text": "或者他可能沒做完他就結束了，或者他可能沒有要用過的一些東西，他就直接生成了結果，所以我們為什麼會做一個叫做workflow builder東西，是希望那些真正懂這個流程的人，能夠把它colyfile把它變一個相當於一個結構，讓別人都能用到同樣的這個結構裡面，然後Agent可以跟著一起走，但今年的話其實我們就把它轉換成了一個叫做AgentBuilder，其實就真的只需要一個prompt和一個你這個prompt，他需要的一些原文件或者說是也就是數據員，比如說我這個prompt才加上用日本和新加坡的法律",
+      "original": "say, a prompt that draws on Japanese and Singaporean law, with the output as a PDF — and that alone replaces what Workflow Builder did. So thanks to model improvements, the feature went from something requiring human orchestration to something much more free-form, where users can directly define what the agent delivers, and the agent actually delivers it. Understood — I think I get it. Let me jump ahead: when did you start wanting to build your own models? Let's set aside the details"
+    },
+    {
+      "timestamp": 1299,
+      "text": "然後我要的是一個PBT，他這個就變成了一個能夠取代之前workflow builder帶來的一個結果，所以這個可能是說在模型的提升下，其實我們這個功能可能從一個更加需要人序為過的東西，變成了一個可能更加freeform，用戶可以更好的定義這個Agent的直接產生結果是什麼樣，讓並且這個Agent能夠直接交付結果的一種方式，明白明白OK，那我想這個大理解了，我想往前再跳一步，其實你們是什麼時候開始想要自己做模型的，我們因為從我們先不出去也記住細節",
+      "original": "and talk about the strategic call. You initially had a great relationship with OpenAI — if I remember correctly, they invested in you, and one of your co-founders came from OpenAI. So your relationship with frontier models was excellent. At what point did you suddenly feel that even the best models weren't enough, and that you needed to build your own? First, a quick note about our co-founder:"
+    },
+    {
+      "timestamp": 1337,
+      "text": "我們先說一個戰略判的問題，其實一開始你們跟OpenAI有很好的關係，我們有記錯的話你們其實也是OpenAI投資的公司，然後你們的口方也是，I think One of them也是從OpenAI來的人，所以這個整個之前跟大模型的關係做非常好的，然後當然是什麼點，突然發現說好像你剛才瞄出這些可能都有些都不夠用了，就很好的SS很好的模型都不夠用了，然後突然覺得自己可能要自己再續模型了，但是哪個地方你突然覺得就吹隔了這個點，先簡單證一下我們的那個口方的一個時候",
+      "original": "he was previously at Google Brain and Meta's FAIR — research labs at both Google and Meta. And as you said, OpenAI was indeed an early investor and works closely with us; they've even run pre-training experiments together with us. From early on, Harvey has been a legal-research, or legal model-research, company. We've done a lot of research on whether domain-specific models could outperform general ones — and that process never really stopped."
+    },
+    {
+      "timestamp": 1373,
+      "text": "它是之前在GoogleTip半的和Mata的Fair，相當於是Mata和Google兩個地方的research lab，然後當然也是像你說的確實我們早70跟OpenAI，他們是我們的投資人，然後他們跟我合作的很深，他們甚至會一起跟我們做一些Pretrins，我們公司其實很早來說是一個Lego Research，或者說Lego的Model Research Company，我們一起做很多research是想看這些模型究竟能不能比，比如說通用的模型做的這個效果更好，然後其實這個過程可能一直都沒停過",
+      "original": "It's not that we only started this year; we only found a commercially viable path this year. Why? Partly because our understanding of the domain deepened. Early on, building a model meant fine-tuning — we didn't have enough data for pre-training. Pre-training needs massive data, which we lacked, so we partnered — for example with PwC — on a pre-trained tax model, co-developing and selling it to more clients."
+    },
+    {
+      "timestamp": 1409,
+      "text": "就不需要說是只是我們今年才開始做，而是說我們今年才發現到了一個可以商業化的過程，這個過程是為什麼呢，我覺得一部分是說我們對於科普的理解越來越多，就早期我們其實做一個模型，可能需要做Brositring的模型可能數據沒有那麼多，但是你需要Pretrins就需要大量的數據，對吧我們沒有那麼多數據，所以Pretrins模型我們就會跟比如說像是一些，我們當時有一個合作的叫PWC，然後我們跟他們一起去合作一個Tax的模式，也是一個Pretrins的模式，然後我們一起去合作去把它相當於賣給可能更多的客戶",
+      "original": "But we noticed that as general models got better, such pre-trained models gradually lost their edge. And without much data ourselves, our pre-training efforts would never advance as fast as the frontier labs — Anthropic, OpenAI, and others — whose base models improve far faster than what our limited data could achieve through fine-tuning. This year, two things changed. First, our client base grew enormously, and the feedback we received — touching on client data, privacy, and AI usage —"
+    },
+    {
+      "timestamp": 1444,
+      "text": "但我們發現就是當通用模型更好的時候，其實這樣一個Pretrins模型就是可能會慢慢的，沒有通用模型更好，對吧這是我們發現一些事情，然後我們自己沒有那麼多數據情況下，我們做Pretrins可能效果也不會比，就是模型公司本身的抵達像ASROPE模型，或者 OpenM模型甚至前面來模型，他們的抵達速度可能就是會比我們，就是有限的數據持續做Postrins來說快很多，然後到了今年呢其實我覺得我們有兩個變化，第一個是我們的客戶真的是非常多，他們給我們的很多，我設計到客戶數據和客戶影私的一些產品反饋",
+      "original": "became enough for us to gradually map the whole legal market's use cases. Even without exact details, you can describe scenarios and have agents simulate them, generating synthetic data that faithfully mirrors legal scenarios — dozens or hundreds of different cases — and benchmark against them. So the first change is deeper customer understanding. The second is that we learned how to make benchmarks actually reflect users' real-world scenarios."
+    },
+    {
+      "timestamp": 1482,
+      "text": "或者說是對於AI的反饋，已經足夠我們去慢慢的構建這整個，比如說法律市場是一個大家什麼樣使用場景，就即使你可能知道的不是具體細節，但通過描述其實你可以讓Agent去模擬，去做一些廂房於Synstatic Data，去真的去訪照一個法律場景，可能比如說有幾十種或者幾百種，不同的場景然後去做這麼一個Batchmark，所以今年可能第一點就是理解客戶更多了，第二點就是我們也學過了怎麼樣能夠，通過這樣一個模擬的方式去真正的，讓Batchmark能夠反應用戶的實際的場景",
+      "original": "Once you have those benchmarks, you can see exactly which models work well, and during post-training you can use the synthetic data from those benchmarks to get better results and a better balance of quality, price, and latency. Understood. Can I summarize it this way: if another vertical AI company in our audience wants to build its own model, the key questions are whether your domain is big enough to sustain a post-training environment — providing enough data volume"
+    },
+    {
+      "timestamp": 1517,
+      "text": "於是有了Batchmark之後，那你就可以看具體模型怎麼好用，然後你在Postrain的時候，我們也可以通過Batchmark產生的各種，就是Synstatic Data去做更好的Postrain，讓大家更好的這種效果和相當於價格，或者說是Latin CD一個平衡，明白，我是不可以在這樣理解就是，假設聽眾當中還有另外一個，崔雷英勇公司想要去做自己模型的話，它的考慮的點其實就是，你的身上環境是不是足夠大，大到就是你能變成一個後訓練的環境，就是提供足夠多的數據量",
+      "original": "and enough diversity — such that any model benchmarked in your domain produces differentiated value within it? I'd say it's not just data — it's also taste about data: knowing what kind of data fits. Historically, much of fine-tuning work was about cleaning and processing data into elements models could learn from. Right. For us, it's about whether the data we generate truly reflects real day-to-day legal work — that's a skill our team developed over time."
+    },
+    {
+      "timestamp": 1554,
+      "text": "然後足夠豐富的數據量，足夠多條的數據量，搜來的你這個任何模型在你的，Batchmark全一遍都會產生，在你那個檔案中非常差異化的價值，我覺得不只是數據，還有一種對於數據的Taste，這個數據可能是說什麼樣的數據適合，因為以前其實很多大家做Pretrink，就是說怎麼樣把各種數據，能夠非常好的Clink App，變成模型能夠去做熊煉的這些元素具，對吧對我們來說其實也是，就是說我們深層的數據，它怎麼樣能去真正的反應，各乎實際Day to Day work，這可能是我們這團隊慢慢培養出來的一種",
+      "original": "Judging what data is bad, when it's insufficient and we need more, and whether, once added, it steers our model's behavior correctly — there are many judgment calls involved. That's the core of it: understanding your customers deeply, having taste, and knowing whether your decisions actually move customer outcomes strongly. For example, if I said I wanted to train a model that's extremely concise —"
+    },
+    {
+      "timestamp": 1590,
+      "text": "就對於這個數據到底什麼是不好，然後什麼情況下不夠，我們要繼續加，然後加了之後，它可能比如說對於現在以我們模型的，這些頻碼到底是對的還是錯的，其實這些有很多決策在裡面，其實這個我覺得可能是一個比較核心的地方，但Atlantabday還說你多了解客戶，你知道你的Taste，你知道你做的所有的這些決策，是不是真的會對客戶的這個效果產生，就是非常強項關的一個結果，對吧如果說我今天說，我希望我俊煉出來模型，然後非常的比如說剪接",
+      "original": "always summarizing everything in one sentence — that wouldn't serve legal clients. They want long-form output where every claim has a citation and a traceable source. So how closely your taste aligns with your customers' taste, and your ability to simulate data according to that taste — I think that's the key thing vertical players without access to customer data need to figure out. Sorry — this definition of taste is interesting. I often ask people what \"taste\" even means, since it's so vague. But this example is great:"
+    },
+    {
+      "timestamp": 1625,
+      "text": "每次都能夠用一句話，就概括好所有的事情，這可能並不是我們法律客戶要的東西，因為它可能要的是長片大論，並且每一句話都有相應的所引，知道所有的這個來源是什麼，所以如果你的Taste和客戶的Taste，交進有多相關，然後你能夠通過你的Taste去模擬出，你這個數據的能力，我覺得是很多拿不到客戶數據的垂直場景，可能需要去思考能夠做好的方式，不好意思，而且這個對於Taste的定義是，我之前經常問別人一個問題，就是Taste是準備意思，因為Taste是一個很虛幻的，但應該講這個例子很有意思",
+      "original": "because in most contexts, brevity is good — but in Harvey's context, brevity isn't necessarily good. For lawyers, longer might actually be better. Right, fascinating. And I imagine — especially with so many strong models emerging from China — you saw a historic opportunity that gave you more options for building your own models. So how did you think about model selection at that point? Our model selection wasn't driven by"
+    },
+    {
+      "timestamp": 1660,
+      "text": "因為大部分的Taste可能會簡短是好的，但是在Harvey的Contest，簡短不一定是好的，簡短就是在律師的語經之下，可能長可能是更好的，對，很有意思，然後當時你們是覺得，我相信也是因為中國的快樂模型很多，就起來了，所以給到了一個歷史性的一個機會，覺得說這個可能是在自己做模型上，有了更多的一些選擇，所以你們當時在模型選擇上，是怎麼思考這個問題的，其實模型選擇並不是因為",
+      "original": "which company released the model, or its speed, parameter count, or price. It was driven by the benchmarks I mentioned — once we could evaluate properly, our approach became not one big generalist model, but small, excellent models that excel in specific domains. We optimize our benchmark suite for each scenario, take the open-source models that perform best on that benchmark,"
+    },
+    {
+      "timestamp": 1696,
+      "text": "比如說是哪一家出來的模型，或者說是每個模型的那個模型，速度還是參數少，或者說它的價格，更多的是我們因為有了，剛才我說的那個Banchmark，我們可以去做這個評測了之後，我們會針對比如說不同的，就是我們現在走的方式，不是說做一個大而全的一個模型，而是說我們做一些小而美，在某個領域能夠做得很好模型這個概念，然後我們會把比如說我們這個評測級，針對每一個場景做一些具體的一些優化，然後去讓在那個評測級上面，做得最好的開源模型，再去做它的這個Postrate",
+      "original": "and then run their post-training."
+    },
+    {
+      "timestamp": 1731,
+      "text": "所以可能比如公開的是，比如說有一些模型可能像Kimea,Gio Amma，可能我們其實還會有一些場景，會跟些Neolabish做合作的Postrate，可能是基於像是，跟頭的一些其他中國的開源模型去做，然後是因為他們在那個場景下可能用得最更好，比如像是Dipzig Flash，它可能在某些我們並需要非常Intelligent，但是非常需要批凍處理的地方，可能做得很好，那我們也會去做它的Postrate，我的半天明白，這個事情我不是特別理解，就是可能給我幫我少忙一下，我不太理解就是為什麼，所以你們會做不同的好幾個模型",
+      "original": "So, for example, what's publicly released might include certain models like Kimi or Gemini, but we also have scenarios where we partner with labs like Neolabish to fine-tune certain post-trains — possibly based on other leading Chinese open-source models, because they perform better in those particular scenarios. For instance, DeepSeek Flash might do really well in cases where we don't need a lot of intelligence, but do need heavy batch processing. So we'll fine-tune a post-train on that too. Hmm, I half-understand this. I don't really get it — help me out here. Why would you fine-tune several different models?"
+    },
+    {
+      "timestamp": 1766,
+      "text": "Let's say比如說，你們認為Kimea在什麼什麼，Retribution上比較好，然後Dipzig在，Taxlog上比較好，然後所以你們會針對它不同的，就是也說他們可能有，他們本身有不同的Preshoot Data，所以讓他們在不同的 next domain，就會有一點差異，然後你給 just，Litrication 訓一個Postrate，然後給Taxlog訓一個Postrate，這樣的話就是，這樣理解對嗎，你們是這樣對吧，對是可以這麼理解，那這樣的話就不必能說，你們在法律上每一個，細分都滿，你都會有單獨的一個小模型嗎",
+      "original": "For example, you think Kimi is better at something like Retrieval, and DeepSeek is better at tool use, so you'd target each one's strengths — meaning they each have different pre-training data, which gives them slight advantages in different domains. So you'd fine-tune one post-train on top of Retrieval, and another on tool use. Is that the right way to understand it? Yes, that's basically it. So then — does that mean for every single legal subdomain, you'd have a separate little model?"
+    },
+    {
+      "timestamp": 1802,
+      "text": "這樣不就是一個很多，很負擔 聽得很負擔的事情，對但是你最後其實你可能，可以用那種最大的模型去調度，因為其實我覺得作為一個，現在的一個新的架構，其實是最近你可以看到很多，Oxtrater模型這種架構，或者說是Diligation的架構，其實一個比較厲害的Agent的區，能夠幫你把它分布到各種，比如說細分的模型去做這件事情，其實我覺得這個跟公司組的架構也很像，就是你需要一個非常聰明的人，能夠一下子把產品設計，前段後段Infossick可以全做了呢，還說你能夠通過很聰明的",
+      "original": "Wouldn't that be a huge burden? That sounds really heavy. But in the end, you can use a big flagship model to orchestrate. I think, as a new architecture — and you've seen a lot of this recently — with orchestrator-type architectures or delegation architectures, a capable agent can route work out to various specialized models to handle it. Actually, I think this is a lot like how companies are structured: do you need one brilliant person who can do product design, front end, back end, and infrastructure all at once? Or can you, through smart"
+    },
+    {
+      "timestamp": 1837,
+      "text": "Leadership把它分到很好的專業人士，他們每個人的工作都想得太好，之後每個人做好所有的事情，然後讓這個Leadership，能夠很好的Present這個產品，給這個世界呢，我覺得可能後主還是這麼多年來，就是誕生的一個比較好的模型，然後我覺得模型訓練也好，或是模型的應用也好，其實我覺得也跟這個會比較像，那這可能是個人的一些想法，明白,又有意思，這個很好玩，所以你們最後打造的是一個，除書館的結構嘛，然後捲說除書館裡面，每一本書都是你們自己新挑戲，喜歡Post-Trend過的，所以那個律師來自己，他反正自己挑一本書就行了",
+      "original": "leadership, delegate things to excellent specialists, each of whom does their job extremely well, and then have that leadership present the product to the world effectively? I think the latter is the better model that's emerged over the years. And I think model training — and applying models — works the same way. That's my personal view, at least. I see — interesting, that's fun. So what you end up building is like a library structure, where each book in the library is something you've carefully selected and post-trained yourselves. So the lawyer just picks a book off the shelf —"
+    },
+    {
+      "timestamp": 1873,
+      "text": "你用這種Diligation的模式，會理論上讓他的每個問題，被更好的專家會達到，對,甚至可能他不需要來挑，他可能就直接問，除書館的前臺，就是幫我把這件事情做了，不管的前臺他可能會找到，相應的書把這件事情做，對明白,明白，就是在實際挑選，或者實際Post-Trend過程當中，可能我還想再追問一下，因為我看到你們當時，Kimi,就是你們公開的文章上有提到嘛，Kimi也好，Gi-R-E-M也好，或者是千萬也好，你們其實都試用過，剛才聽下來是說，你們會有一些Pretrend的",
+      "original": "and this delegation model would theoretically route each question to the better-suited expert. Right — and they might not even need to pick. They could just ask the library's front desk: \"get this done for me,\" and the front desk would find the relevant book and handle it. Got it, got it. Now, about the actual selection and post-training process — I want to follow up. I saw in your public write-ups — about Kimi, or GPT, or Qwen — that you actually tried all of them. From what I'm hearing, you had some pre-trained"
+    },
+    {
+      "timestamp": 1908,
+      "text": "就是在，你們會有一些Banch嘛，去衡量這些模型，在特定的領域上好不好，對吧，但除此實話的話，還有什麼其他的一些，因素是你們考量的標準，比如說你們會，怎麼去，怎麼去，看待這些，不同的還原模型，在你們的，使用當中的一些權重，就我相信，可能最後你們會有一些標準，覺得好像我們，公司用Kimi用的更多，或者用千萬也更多，可能因為特殊的原因，是這個可以分享一下嗎，我覺得目前沒有什麼特別的原因，我覺得我們可能還是，甚至我們從",
+      "original": "— you had some benchmarks to measure how well these models perform in specific domains, right? But beyond that, what other factors go into your criteria? How do you weigh the different foundation models in your usage? I imagine you eventually developed some standards — like \"we use Kimi more\" or \"we use Qwen more\" for particular reasons. Can you share that? I don't think there's anything special there. We might even —"
+    },
+    {
+      "timestamp": 1944,
+      "text": "做一個比如說提供，安斯羅培克所有模型，比如說JAMY9 甚至是GROG，還有OPEN-ISO模型的情況下，其實沒有任何的偏好，更多是用戶想要什麼，因為有的時候用戶它說，我在當地我就是不能用安斯羅執行，那它就會，只用OPEN-ISO模型，或者反過來，一個用戶它說，我就是要一直抵放到，比如說Fable，那我們就會跟它寫上說，如果你要用Fable的話，根據我們跟安斯羅執行的政策，你的DataDual30天，會留在安斯羅培那邊，我們看不到DataDual30，安斯羅培能看到，這時候如果說那個綠色，或者說法務，捷的法務，願意接受這個事的話",
+      "original": "even in cases where we provide all the Anthropic models, say Claude 3.5 or even Grok, plus OpenAI models — we don't have any particular preference. It's mostly about what users want. Sometimes a user will say, \"In my jurisdiction I just can't use Anthropic,\" so they'll only use OpenAI models. Or the reverse: a user says, \"I insist on using, say, Claude.\" Then we'll tell them upfront: if you use Claude, per our agreement with Anthropic, your data will stay on Anthropic's side for 30 days — we can't see it, Anthropic can. And if their legal team —"
+    },
+    {
+      "timestamp": 1979,
+      "text": "它是可以用Fable，所以我們並不會在乎，我們這邊加任何的，比如中間的一些Future，而是說用戶想要什麼，我們能夠爭取，幫它們要到這個，Excess和Cupacity，然後保證它，Relability和Polishance，對 OK，你就上下來了一個新的話題的，等我們再來結論，關於Fable的事情，但是我其實，我的問題其實，跟具體的是說，因為我的理解是，Kimi,GYM，或者前往這些模型，在你們Polishance，後新成了你們，自己的，我不知道，這統一叫Tenna，還是Tenna到底是什麼，是一個單獨模型，還是只這一些訓練的多算",
+      "original": "or compliance — is willing to accept that, they can use Claude. So we don't care about adding any middle-layer features on our end; it's about what the user wants and our ability to secure the access and capacity for them, while guaranteeing reliability and performance. OK. And this brings up a new topic — let's come back to the Claude thing later. But my actual question is more specific: my understanding is that Kimi, Gemini, Qwen — these models — after your performance tuning, formed your own... I don't know what to call it — Tenna? Is Tenna a standalone model, or a collection of fine-tuned models?"
+    },
+    {
+      "timestamp": 2013,
+      "text": "我覺得Tenna，更多是一個，目前是一個方向，並且它可能是我們目前，幾個訓練模型中，可能相對來說，更最不方便的，最大的一個，我們還會有一些模型可能，它並不一定真的有名字，它可能就是，會利用在一個，具體的場景裡面，然後我們就會，已經會去這些，測試部署之類的東西，OK,OK，所以等一下，這個，對，它現在可能是，說比如說像是，MNA，或者說Dude Deligence，相關的會是比較好，然後可能，比如說我們在做一些，其他的模型的嘗試的情況下，我們知道，怎麼樣能夠訓練出，一個這樣好的模型Tenna",
+      "original": "I'd say Tenna is more of a direction right now — and it's probably the largest of the several models we've trained. We also have some models that may not even have names; they're just deployed in a specific scenario, and we run the testing and deployment for those. OK, OK. So hold on — so right now, for something like M&A or due diligence, Tenna is relatively strong. And when we're experimenting with other models, we learn how to train a model as good as Tenna."
+    },
+    {
+      "timestamp": 2049,
+      "text": "那之後其實你不管，切什麼樣的機模，你其實都可以，做到一個，在這個領域上，做得比較好，然後你在跟另外一個領域上，做得比較好解駡，所以等一下其實，可能最後Tenna，它的機模，是於是什麼我，也不太清楚，它不一定是那個模型，就是說我們目前是，研究是做模型的方法，做模型的評測，而不是說，具體機模究竟是什麼，只是說今天可能，用的是Kimi，做了Tenna的比如說，1.0版本，OK,所以你剛才的意思，就是說，聽起來，幾個點，第一個點是Tenna，目前是花費內部用的，比較，是旗艦版本的",
+      "original": "After that, no matter what base model you switch to, you can achieve a comparable level of performance in that domain, and then match it in another domain as well. So hold on — so what base model Tenna ultimately runs on, I'm still not sure? It doesn't have to be one specific model. What I mean is, what we're currently researching is the methodology of building models and evaluating models — not what the specific base model is. It just happens that today we used Kimi to build, say, version 1.0 of Tenna. OK, so what you're saying — let me make sure I've got the points. First, Tenna is currently for internal use,"
+    },
+    {
+      "timestamp": 2084,
+      "text": "你們自己內部的，訓練的模型，然後目前是用，Kimi K3的，將來這個，也可能會不會換掉，所以Tenna，跟是一種內部，把這個，練單的這個方式，把這個模型，訓出來的方式，對，聽不是說我們，只是能，就只能訓K3，或者說K3，訓完之後，就訓不了其他，就不是這個意思，跟了，就說我們，知道比如說，而且我們，跟我們訓K3，其實跟一個Band，我們可能，訓其他模型，是跟另外的Band，其實每個Band，它做事的方式",
+      "original": "your internally trained flagship model, and right now it's built on Kimi K2 — but that could change in the future. So Tenna is really an internal methodology for training models? Right. It's not that we can only train on K2, or that once we've used K2 we can't train on anything else — that's not what I mean. I see. So, for instance — and actually, training K2 for us was one band of work; training other models is a different band. Each band works"
+    },
+    {
+      "timestamp": 2119,
+      "text": "也會不太一樣，做一個，New Lab，它的這種Post Train，Evaluations方式，可能也是，有它的一些思考，然後它最後，比如說它的Inference，這些Cost Relovelity，都有它的一些全痕，所以我們其實也是說，是在不斷嘗試，你們K3，我沒有理解說的話，就是你們K3，和Tenna這個過程，Post Train其實，然後這個我就差開了，因為根據你們，公開信息，你們跟很多不同的人合作，這個我會是很好奇，就是人家是說，你們變成一個舉證，然後這邊的是",
+      "original": "somewhat differently. A given lab's approach to post-training and evaluation has its own thinking, and its inference costs and reliability all have their own trade-offs. So we're constantly experimenting. On K2 — I'm not sure I understood. You're saying your K2 and Tenna process is post-training — wait, let me step back, because based on your public information, you partner with a lot of different players. I'm really curious about this: people describe you as a hub, with"
+    },
+    {
+      "timestamp": 2154,
+      "text": "在底層模型上，有Kimi,Gi-M,前文，在這邊的話，有什麼FileWalk Space，很多人合作，所以變成一個舉證，這當時的考慮是什麼，這題挺複雜的，對吧，因為你等於是，兩邊都不一樣，你們當時是怎麼考慮這個事情的，我覺得可能一部分，也說我們自己本身的Band會有限，我們沒有辦法去，就把舉證上的每一個都自己，去做這個，Post Train或者範圍停領對吧，所以其實跟Band的合作，也就是說在中間去，一是學習到，大家是怎麼樣把這事情做起來的，二是的話，其實整個規格的生態，也是比較，偏向交流合作型",
+      "original": "foundation models on one side — Kimi, Gemini, Qwen — and on the other side, collaboration with many players like FileWalk Space and others. So you've become a hub. What was the thinking behind that? That's a complicated question, right? Because the two sides are completely different. How did you approach it? I think part of it is that our own bandwidth is limited — we can't do the post-training or fine-tuning for every model in the hub ourselves. So collaborating with these labs means, in the middle, first, learning how others build these things; and second, the whole foundation-model ecosystem is actually quite collaborative and exchange-oriented —"
+    },
+    {
+      "timestamp": 2190,
+      "text": "就是大家平，並不是說，上來就是，X的考說怎麼樣去商業，特別是瑞瑟去這邊，更多的是Tansoo，所以我們可能跟每個，不同的Labs，然後去做不同的方式，然後拿不同的機膜去測，其實中間的這些 learning，大家也會去互相的交流，然後通過這些交流，可能我們最後發現，這個方式可能在這個法律領域，可能是更好的，然後那個機膜可能在這個法律的資靈，是更好的，我們可能也會再重新在試一邊這些東西，所以說其實很多時候，更多還是說是把這些",
+      "original": "people don't immediately jump to \"how do we commercialize this,\" especially on the research side — it's more transparent. So we work with different labs in different ways, testing different base models. Along the way, everyone shares learnings, and through that exchange we might discover that this approach works better for the legal domain, or that base model is better for legal reasoning. Then we'll go back and re-test those. So a lot of it is really about"
+    },
+    {
+      "timestamp": 2225,
+      "text": "Research的過程，然後去大家公開交流，因為像你說的我們其實，公開了很多東西，包括我們怎麼去訓練模型的，我們也不是說這個東西它是，真正的MOTO，我們真正的MOTO可能還真是說，我們覺得一個模型到了什麼樣的程度，是一個好的法律模型，到了一個什麼樣的程度，是一個律師真的會用的模型，這些決策和，比如說它造成一個，怎麼樣的真正的分水令，可能是我們現在，一個比較能夠做化語，都是有化語權的地方，這樣這個東西我覺得，其實是很多模型公司，但沒有辦法去解決，甚至是Lab它是做Postring",
+      "original": "openly sharing the research process. Like you said, we've published a lot — including how we train our models. It's not that any of this is our real moat. Our real moat is figuring out: at what level does a model become a good legal model? At what point does it become a model lawyers would actually use? Those decisions — and the real dividing line they create — are things we're currently in a strong position to judge, with real authority there. And I think that's something most model companies can't solve — even labs doing post-training"
+    },
+    {
+      "timestamp": 2260,
+      "text": "它也沒有辦法去，替我們說這個模型，會再法律更好，明白，就是其實這樣理解，什麼是說因為，崔雷公司接了數據，如果多，Lotice這個多，好你的使用場景，是一個活著的使用生產環境，所以變成說決定什麼是好，什麼是不好的，一個Benchmark能力，反而成為了一個最重要的能力，對 因為其實你想很多Benchmark，它可能比如像什麼Squeepench，TerminalBench之類的，它可能是一定的數據，它可能會有增長，但是不一定所有的，真的在大企業去，做軟件工程會，人會去更新這樣的東西",
+      "original": "can't tell us, on our behalf, that this model is better for law. I see — so the way to understand it is: because your company has taken on so much data — so much legal traffic — your usage scenarios are a live production environment. So the ability to decide what's good and what isn't — that benchmarking capability — actually becomes the most important capability. Right. Because think about it: many benchmarks, like SWE-bench or TerminalBench, are fixed datasets. They may show growth, but not all of them really reflect what people"
+    },
+    {
+      "timestamp": 2296,
+      "text": "就是說它可能和實際，大家用Agent，Agent越來越厲害之後，你實際使用場景可能，和這些Benchmark會越來越偏離，那我們的思路就說，我們怎麼樣能夠讓Benchmark，越來越多的去接近，我們用戶使用的場景，甚至是我們用戶，還沒使用以後會使用的場景，所以整個Benchmark，也一直是相當於在一起更新，並且有的時候，我們甚至會產生一些，外的Benchmark，我們自己還不確定的情況下，然後去跟用戶的這些具體的使用場景，去做一些Shadow-RoundAbitTest，這些東西",
+      "original": "actually do when doing software engineering at big companies. The point is, as agents get better and actual usage diverges from these benchmarks, our approach is: how do we keep pushing our benchmarks closer and closer to what our users actually do — even scenarios they haven't used yet but will? So the whole benchmark is continuously updated alongside. Sometimes we even generate external benchmarks, and when we're still uncertain, we run shadow runs and A/B tests against users' actual use cases —"
+    },
+    {
+      "timestamp": 2331,
+      "text": "我明白，這個意思，Benchmark是一個學業運用，最強的這個可以減大了，減大了我的片頭這位金句，對 然後剛好提到Benchmark，我覺得我也有個人疑問，因為比如說在我過往的經歷當中，我跟律師達遭到的時候，我就會突然發現，就很多時候，同一個法律，文件律師說的東西都是不一樣的，因為畢竟是一個文科生的，我嘛，它不是一個理科生的活動，它不是一加一等二十形的，並沒有百千聽聽，絕對是實際的事情，所以很多時候，更是大家對於同一個法律的一個理解，很多時候也是一個，對於同一個法律調文理解",
+      "original": "things like that. I get it. So a benchmark is basically a living organism — that's a great line, I'm stealing that for my intro. OK, and since you mentioned benchmarks, I have a personal question. In my past experience working with lawyers, I kept noticing that on the same legal document, different lawyers say different things. After all, this is a humanities field, not a hard science — it's not one-plus-one-equals-two, there's no absolute right answer. A lot of it comes down to different interpretations of the same law, or of the same legal text —"
+    },
+    {
+      "timestamp": 2367,
+      "text": "然後但是在不同的商業操作當中，越有了不同的眼神的一些東西，所以我會，我常覺得就是律師其實是一個，比較難做Benchmark的，比如說我們今天講CodingBenchmark，你們能不能跑成功過之過，不過就不過，然後數學物理界都是很簡單的事情，然後但是律師在很多事情上，他們兩個律師，坐在一起都無法達成了Lime，比如說舉個例子，今天我給你一個具體可以私下，十個精神的律師來改分，或者是來給意見，他們都能朝起來，所以Benchmark我同樣理解",
+      "original": "and in different business contexts, those interpretations take on different shades. So I've often felt that law is very hard to benchmark. Like coding benchmarks today — a run either passes or it doesn't, and math and physics are similarly clear-cut. But with lawyers, two of them sitting together often can't reach alignment. For example, give one contract to ten different senior lawyers to grade or comment on, and they'll all disagree. So my understanding of a benchmark is that you first have to reach a consensus — that becomes the grading standard, and everyone grades against it. Isn't law extremely hard to align on?"
+    },
+    {
+      "timestamp": 2403,
+      "text": "意思是說最後單達成共識，這個是一個改分標準，然後大家看這個來改分，律師是不是一個非常難，就是對習的人，我覺得也都是分層，可能一開始也不是說，你能夠有個叫做所謂的法律Benchmark，像我們說的是一個，GoaginBenchmark，我們一開始也是會針對一個比較穩定，然後能夠衡量的一些，任務去做一些評測，包括我們做一些，甚至是內部的比如說叫做，我剛才講的其實你NDA，一般就有叫PlayBook，然後這些PlayBook，就是你相當於說",
+      "original": "I think it's layered. At the start, you wouldn't claim to have some universal \"legal benchmark\" — like a general benchmark. We began with tasks that were relatively stable and measurable. That included things we built internally — like what I mentioned earlier, NDAs. Law firms have things called playbooks — and these playbooks are essentially"
+    },
+    {
+      "timestamp": 2438,
+      "text": "你在A情況下該怎麼樣做，B情況下該怎麼樣做一些評測，其實我們也會是跟，內部的法律團隊一起寫，因為我們內部團隊相當於，其實是不斷地去做這些，真正的NDA或者Contract這種，各種審法然後去反回給別人Red Line，所以他們其實也寄了，大量的這種所謂的，比如說Yes Know的這些過程，跟當年Cursor的那個Tab有點像，所以當我們內部能夠寄了，那麼說出去的時候，我們做評測去做不斷的優化，不斷你是Posturing Funding，或者Ride 還是怎麼樣的優化，其實這個ViewClub就會做得比較好",
+      "original": "rules for what to do in situation A, situation B — and we built evaluations around them. We wrote them together with our in-house legal team, because our internal team is constantly doing real NDAs and contract reviews, sending back redlines. So they've accumulated massive amounts of yes/no judgment data — a bit like what Cursor accumulated with its Tab feature. Once our internal data reached that critical mass, our evaluations got much better — and we kept optimizing, whether through post-training, fine-tuning, or RL,"
+    },
+    {
+      "timestamp": 2474,
+      "text": "然後我們公司也會，照越來越多的各個領域的法律專家，他們可能是在公司做法律，有可能是做Research，甚至有可能是做各種Selts，或者說是Fore Depline的法律人士，他們的各種經驗其實，能夠讓我們這個團隊，做Bunchmark的這個數據，又來豐富，所以說退從一個比較穩定，比較可以重複的一些東西，變得慢慢地就是會有一些，所謂的就是我們昭的人，他的Taste或者他對於這些法律的理解，是不是能反映到那些，就是最前沿的法律人士的理解",
+      "original": "and the playbook quality kept improving. The company also keeps hiring more and more legal experts across domains — some in-house counsel, some researchers, some in sales, or specialists in niche practice areas. Their experience keeps enriching the data behind our benchmarks. So we started from things that were stable and repeatable, and gradually introduced something else: whether the taste of the people we hire — and their understanding of law —"
+    },
+    {
+      "timestamp": 2509,
+      "text": "所以其實可能也是，一部分也是反映在我們昭人的邏輯上，有昭的人是不是我們真的客戶，會非常願意去比如說刀流啊，或者說我們昭的人對於法律的這個理解轉換，到用AZN的方式能不能把它，輸血到我們的Bunchmark Rupert Ray，然後最後反映到這個模型和哈尼斯上，明白OK，所以聽下來的話，可能是讓這個Bunchmark，更加有可信度的兩個方式，第一個是大數的法則，就是讓更多的人做Yes No 的選擇，本人積累多了那總是會趨近於，一個更加量化的法律界的共識",
+      "original": "reflects what the most cutting-edge legal professionals think. Part of this is also reflected in our hiring logic: are the people we hire ones our customers would genuinely trust and follow? And can the legal understanding of the people we hire be converted into an agent form — distilled into our benchmarks and rubrics — and ultimately reflected in the models and harnesses? Got it. So it sounds like there are two ways you make the benchmark more credible. First, the law of large numbers: have more people make yes/no choices —"
+    },
+    {
+      "timestamp": 2545,
+      "text": "第二個的話就是還是找一些，風暴法律人才庫嘛，然後我想問一下這法律的這個事情，除了你們自己內部照病之外，我相信肯定你們也會有很多，音號司法律人才好，但你們會跟其他的協數據共識和做，比如說像什麼Morca,Skale,Sirp G公司，他們應該也會做法律方面的，對我覺得這個其實是一個Skelling的法本，就是說當我們內部決定做什麼方向，或者說早期的時候會有一些比較，Wipe Check或者說是甚至是非常小規模的，就是決定說這是不是該做的，或者說是該做的話",
+      "original": "as you accumulate enough, it converges toward a more quantified consensus of the legal profession. Second, building a pool of top legal talent. Now I want to ask about legal matters. Beyond your internal hires, I'm sure you also source a lot of legal talent externally — but do you also collaborate with data-labeling companies, like Mercor, Scale, Surge, and the like? They should also do legal work. I think this is really a scaling problem. When we internally decide to pursue a direction — or early on, when we're doing white checks or even very small-scale tests to decide whether something is worth doing, or if it is —"
+    },
+    {
+      "timestamp": 2580,
+      "text": "比如說一些Sample的Query和Result大概什麼樣的，或者我們應該每一個Bandshmark的，Ittam可能需要多少個評測QueryTriangle，這東西其實可能還都是留在內部，但一旦你開始比如說我之前，時刻或者前五時刻都做好了，覺得這個非常好的時候，我開始要比如說從五十個或者那五百個，甚至過這段五千個的時候，你怎樣把這個流程化，其實也是像你說的可能會，跟規股的一些Bandshmarkcrow，這樣去找到相應的人才把這個事情，能夠做好，明白OK，那如果項目crow給你提供的幫助的話，是提供一系列很多很多律師",
+      "original": "For example, what do some sample queries and results look like, or for each benchmark item, how many evaluation queries might be needed — a lot of this might stay internal. But once you've gotten, say, the first few, or the first five, done well and you feel really good about them, and you start scaling from fifty to five hundred, or even five thousand, how do you turn that into a streamlined process? Like you said, it may involve working with the broader benchmark ecosystem, finding the right people to do this well. Got it. OK, so if the Harvey team were to help you, would that mean providing a whole range of... many lawyers..."
+    },
+    {
+      "timestamp": 2614,
+      "text": "幫你做一些Bandshmark打分還是怎麼樣，比如說如果你跟Bandshmark在這件事情上，在Bandshmark做的話會是使用的情況，我覺得可能都有雷柏或者說是打分都有，因為其實你LOM作為價值的話，你可能也會有個可信度，或者說是你不能完全指信LOM，要不然的話你相當於就是你的模型成為你的平靜，你要順模型的時候你的上線可能是你，作為價值的上線對吧，那其實對我們來說就是會有交叉的，相當於你在早期的這些雷柏或者說是一些，後期的這些評測的這些",
+      "original": "to help with benchmark scoring, or something like that? For example, if you're working on benchmarks, what would using them look like? I think it could involve labeling, or scoring, or both. Because if you're using an LLM as a judge, there's a credibility question — you can't fully trust the LLM, otherwise your model essentially becomes your own grader. When you evaluate the model, the ceiling might be the judge you're using, right? So for us, there's cross-checking: the early labeling, and the later-stage evaluation..."
+    },
+    {
+      "timestamp": 2650,
+      "text": "比如說打分上面其實都會有不同的這個程度，明白明白了解，OK，有沒有一個事情就是，我比如說在模型訓練的過程當中，就有一個Bandshmark然後你們自己自己內不測了，然後Mokr也測了Mokr也當忙了，對吧，然後就是各種東西都做得很好，其實如果這個產品推出去的時候，然後客戶是很不買這樣的，有這種情況嗎，可能可能會有，但是我的印象是，這整個其實都是一個一直在解答的過程，用戶不買上，其實我們能夠就是相當於去改這個數據級",
+      "original": "like scoring, all happen at different levels of rigor. Understood, got it. OK, here's a question: during model training, suppose there's a benchmark and you've tested it internally, and the mock users tested it too and were happy, and everything looks great — but when the product actually launches, customers really don't buy it. Does that happen? It might, but my impression is that this whole thing is a continuous process of iteration. When users don't buy it, we can adjust the dataset..."
+    },
+    {
+      "timestamp": 2686,
+      "text": "然後把這個事情做得更好，至於具體的哪一個比如說Pitcher或者說是，哪個產品其實我已經不是很有印象，但是我覺得從我們個人的，我們公司的角度來說，就是一個東西它不可能一直完美，但是如果說能夠從用戶的角度去理解，說它不完美在哪裡，並且去改變這個評測，改變這個數據級，然後去不斷的豐富優化，其實是一個我們不斷積累，不斷能夠成為能夠又不相信的過程，用戶有的時候，它看到的並不是一個完美的哈比，它看到是一個不斷進步的哈比，OK好明白，那我再想我再想來問一下",
+      "original": "and make things better. As for which specific feature or product, I honestly don't remember anymore. But from our own, our company's perspective, nothing can stay perfect forever. If you can understand from the user's perspective where it falls short, and then change the evaluation, change the dataset, and keep enriching and optimizing it, that's a process of continuous accumulation and building credibility. What users see sometimes isn't a perfect Harvey — it's a Harvey that keeps improving. OK, got it. Now let me ask about..."
+    },
+    {
+      "timestamp": 2723,
+      "text": "就是可能我們還是圍繞整個關於，就是模型訓練的這個事情，想追問請問題，因為這個角度還是說，如果我今天是一個學類應用公司的負責人，然後我現在在，對吧，想要增加自己的這個戶城合的話，那我覺得訓練可能是一個訓練自己的模型，可能是可以抓到的事情，那包括像之前的話，Cursor也是訓練自己的composer，我是Cursor的沒錯，Cursor的都是應該也是跟著Kimi，訓練自己的模型，所以很多學類應用公司在走的後期的時候，一旦它是有了足夠的市場款，另一旦它有了足夠的這個數據級，其實往後訓練自己的模型，就變成一個很好的在的選擇",
+      "original": "model training itself. I want to dig into this, because here's the angle: if I'm the head of an AI application company today, and I want to grow my moat, training my own model might be a natural move. Like Cursor, for example, trained its own Composer model — you were at Cursor, right? Yes, Cursor trained its own model, and Kimi was involved too. So many AI application companies, once they have enough market share and enough data, later on find that training their own model becomes a very solid option."
+    },
+    {
+      "timestamp": 2759,
+      "text": "那我的第一個問題可能是關於人菜的問題，因為之前你是一個套可公司，現在可能就要增加到了精華到了一個模型公司，這個人菜結構是很不一樣的，所以我現在可能要增加到一個模型公司，所以才結構是很不一樣的，所以你們當時有在人菜這件事情上，有遇到什麼困難嗎，或者這個團隊要如何去堵得上了，因為我們可能面臨的是反向的問題，就是我們早期可能都是Ryceur做模型的人，然後結果發現其實真正的平均是做產品，然後那時候就是我加入，對我加入的時候",
+      "original": "So my first question is about talent. You were originally a legal tech company, and now you're essentially becoming a model company — the talent structure is very different. So did you run into difficulties on the staffing side? How did you build the team? Because we face the reverse problem: our early hires were all researchers doing model work, but we found the real bottleneck was product — that's when I joined. When I joined,"
+    },
+    {
+      "timestamp": 2794,
+      "text": "PM、Designer都還沒到位，所以很多產品都是自己在那邊，相當於做產品設計，做真正的產品的Spec，因為我們確實缺的主要還是那邊，然後到後來的話真的做模型的時候，我們也是發現說做模型它可能本身，你要的並不定說是Ryceur的人力，因為很多時候你現在已經能夠做很多，Ryceur就是甚至是一些Roop的一些Hulk Clump，那你真正要是說你怎麼樣能去validate，怎麼樣能去給Agent這些自己相當於能夠去，不斷驗證的一些結果",
+      "original": "the PMs and designers weren't in place yet, so a lot of people were doing product design and writing actual product specs themselves, because that's what we really lacked. Later, when we started serious model work, we found that what you need isn't necessarily researcher headcount — because nowadays you can get a lot of research done, even some quick and dirty hacks, with agents. What you really need is to validate results, to enable agents to continuously verify their own outputs..."
+    },
+    {
+      "timestamp": 2830,
+      "text": "那其實Benchmark反而成為了核心的東西，然後產生Benchmark人多並不一定是能夠，真的做好事情的方式，然後瞭解領域專家可能反正更好，所以說其實我們很多Ryceur，它雖然沒有Ligo Blackboard，但他們真的能夠跟我們內部的這些Ligo Research，我們的法律人士交流得非常好，所以其實可能人材的話，我覺得並不定說是對於模型有那麼深刻的理解，而反而是對一個法律或者對一個專業領域的瞭解，不斷是不一定是自己的瞭解，可能說是你能夠跟瞭解的人去不斷地體驗",
+      "original": "and that's where benchmarks become the core. And having lots of people produce benchmarks isn't necessarily the way to do it well — domain experts might actually be better. So a lot of our researchers, even without formal credentials, could communicate really well with our internal legal experts — our lawyers. So for talent, I don't think deep understanding of models is what matters most; what matters is understanding of the legal domain, or a professional domain. And not necessarily your own understanding — it might be your ability to keep extracting insights from people who do understand."
+    },
+    {
+      "timestamp": 2867,
+      "text": "出他們的這些想法，然後甚至去我們叫做Inable，他們去做這些事情，很多我們的Benchmark也好，或者Evaluation的一些Engine，其實甚至都是我們律師寫的，因為我們律師還知道什麼是對什麼是錯，他們也可以用Coding agent去相當於戳這些東西，但他們怎麼戳這個事情，其實還是靠我們的Ryceur跟他們一起去，教他們怎麼樣去做這個事情，對 商業問一下就是在Harvey，哪裡現在遠過多少人，大概有1568，已經很大了，然後還有就是我最近也聽說了一些別的公司",
+      "original": "And even to enable them to do these things themselves. A lot of our benchmarks and even some evaluation engines were actually written by our lawyers, because they know what's right and what's wrong. They can use coding agents to build these things — but how they build them is where our researchers come in, teaching them how to do it. Right. Quick business question: how many people does Harvey have now? Around 1,500–1,600. That's big already. And I've recently heard about other companies..."
+    },
+    {
+      "timestamp": 2902,
+      "text": "有些別的公司比如說像一些崔雷的公司，比如說伊朗雷的公司，他們自己也是在訓練自己的一些模型，然後其實我覺得這很正常，就是很多人都想往後走的話都想走Lace的路，但這些崔雷公司他們有些人訓練的模型，就失敗了，就是失敗的定義是說他可能就，之前在特定的Banjo上，他用Open的App是80分，然後結果他自己訓練了一個路就出來，65分，他期待可能是83分，然後結果出來65分，然後就很糟糕，所以就不能推出去了嘛，所以就遇到了一些錯者",
+      "original": "some vertical AI companies, for example, training their own models. I think that's totally normal — a lot of people want to follow the same path as they grow. But some of these vertical companies failed at model training. Failed meaning: previously, on a specific benchmark, using an open model via API, they got 80 points. Then they trained their own model, and it scored 65 — they expected 83 and got 65. That's terrible, so they couldn't ship it, and they hit setbacks."
+    },
+    {
+      "timestamp": 2939,
+      "text": "所以我問一下你覺得裡面，當中最大的坑可能是什麼，然後這個風險是要怎麼去評估，其實你從我們的角度來說，我們做了評測期之後對吧，然後我們其實並不是說，馬上我們要去做模型的訓練，而是說我們做評測期，能夠讓一些做模型的公司理解，他們該怎麼樣去優化，然後他們優化了優化了，你會發現其實這些開源模型，有一些模型甚至是在寂寞的能力，在法律上就能打敗，比如說像Obolyard或者Solpe，那你這個時候你再去做PostTrink，那你就只能比那些更好",
+      "original": "So what do you think is the biggest pitfall there, and how should this risk be assessed? From our perspective: once we built our evaluation sets, we didn't immediately go off and train models. Instead, the evaluation sets helped model companies understand how to optimize. And once they optimized, you'd find that some open-source models — even on niche capabilities — could beat, say, OpenAI or Anthropic on law. At that point, if you do post-training, you only need to beat those..."
+    },
+    {
+      "timestamp": 2974,
+      "text": "你知道這麼講能不能理解，就是說我們的這個相當於，我們做這個BatchBark的時候，我們並沒有說我們一定會去做模型，但是你做完BatchBark之後，你可以看到你的相當於一個下線，然後你這個下線其實就是開源模型中，最好的模型，然後如果說用它來做訓練的話，它就是你的下線，當這個下線已經能夠超過，Obolyard和Solpe的時候，那你做出來模型就只會比它更好，對那如果說我現在比如說，有幾個例子好，那今天OpenS80分，然後我現在KimiK3可能是78",
+      "original": "Does that make sense? What I mean is: when we built our benchmarks, we never committed to building our own models. But after building benchmarks, you can see your floor — and that floor is the best open-source model. If you train on it, that's your baseline. When that baseline already outperforms OpenAI and Anthropic, whatever model you produce will only be better. Right. So for example: say OpenAI gets 80, and Kimi K3 gets 78..."
+    },
+    {
+      "timestamp": 3010,
+      "text": "OK，那我期待的事情是比如說，我通過PostTrink從70分的82，對吧，我希望能夠就是因為還有設計到，成本隱私、故屬各種問題，所以如果我自己有自己的模型，肯定會更好一些，但是我本來是希望從70分的82，我希望跳過這個砍，那你覺得有些公司可能跳不過去，或者是你自己來評估這個風險的感覺，跳不過去的核心的風險是什麼，我覺得可能這個Rb算是一個，比較好的Position，因為我們也是跟相當於，整個規模最厲害的一些，New Lab去做一些事情",
+      "original": "OK, and what I'm hoping for is, say, going from 70 to 82 through post-training — because there are also cost, privacy, compliance concerns, so having my own model would definitely be better. But what if I was hoping to jump from 70 straight to 82? Do you think some companies can't make that jump? How would you assess this risk yourself? What's the core risk that stops them? I think our position is actually pretty good, because we work with the strongest labs in the industry..."
+    },
+    {
+      "timestamp": 3045,
+      "text": "然後他們其實會做很多，不一樣的場式，他們可能的場式並不會說是，純比如說從Quality的角度來說，它可能也會從比如說，LatincyCost，然後甚至是來BelieCost，去考慮這個事情，或者說是一個一些可解釋性的方式，或者說是能夠通過，它去讓御師的滿意成都更高，所以其實有時候我們怎麼去，設計Banchmark並且這個Banchmark，能不能真的去反映到實際使用場景上，這是還是一個全程力幣，然後我覺得可能你的這個訓練，其實最後也像我說的，我們並不定真的能夠部署到用戶，更多的也是一種學習的方式",
+      "original": "and they experiment with many different angles. Their criteria aren't purely quality-based — they also factor in latency, cost, even reliability, or interpretability, or how to increase lawyer satisfaction. So how we design benchmarks, and whether the benchmarks actually reflect real usage scenarios — that's a constant challenge. And I think your training effort, like I said, often can't actually be deployed to users; it's more of a learning exercise."
+    },
+    {
+      "timestamp": 3081,
+      "text": "這個學習能不能應用到未來，可能才是我們在意的事情，也許這個事情就是我們最後做的，還是78之後可能做了個75的，那我們這個學習的過程中，取到的東西可能在下一個能夠做到76，甚至是開始變成了80、82、85，所以我們只是說現在發布出來的東西，它就是可能分數更好了，但是之前有很多很多失敗，可能這個失敗你可以理解，為是從我們公司剛開始就一直在失敗，因為我們剛開始就一直在做這些，Post training,Free training,Fantuning，然後想要去做一些Evalid做Banchmark，只是說我們到了今天",
+      "original": "Whether that learning transfers to the future is what really matters. Maybe what we ultimately ship is still 78, and we even tried something that scored 75 first — but the insights from that process might get us to 76 next time, or even push to 80, 82, 85. So we're just saying that what we release today has better scores, but there were many, many failures before that. You could say we've been failing since the company's earliest days, because from the start we were doing post-training, pre-training, fine-tuning, building evaluations, building benchmarks. It's just that today..."
+    },
+    {
+      "timestamp": 3116,
+      "text": "有那麼多積累之後，規模效應起來了，包括整個規模的生態起來之後，它更有機會成功了，並且我們能看到一些成功的情況，好,明白，你意思就是其實你們從一開始，從最早的套合的時期，就是都是在Banchmark，Evalid或者很多Harnet上的做很多事情，所以那個時候就失敗，然後這些都經驗累積到今天，變成了一個更好的在模型上發光發熱的一些技能，對,因為那個時候的失敗，你是不會使它Balop Post的，不會發佈出來，讓大家說OK,Hari當年模型做得不好",
+      "original": "with all that accumulated experience, and with scale effects kicking in — and the whole industry ecosystem maturing — success has become much more achievable, and we're seeing it happen. OK, got it. So you're saying that from the very beginning, even in the legal tech days, you were doing a lot with benchmarks, evals, and harnesses — failing back then, and accumulating all that experience into today, into skills that now shine on models. Exactly — because back then, you wouldn't ship or publish those failures. You wouldn't announce, \"Harvey's models were bad back then,"
+    },
+    {
+      "timestamp": 3154,
+      "text": "不應該用,對吧，因為我們其實一直說，這個模型做得好不好，其實最後是用會用不用，我們對於用會用不用的這個理解，其實才是說我們給用會一個，雖然便宜,但是不好的模型，定不是用會想要東西，但我們在那個時候就不會去公開的說實，明白你的OK,老姐就看了一次，這個三星堆很多這種事，應該很有奇吧，那我可能再反過來回到最初來問一下，就是我在想就是，Hari到底創造了什麼價值，就比如說我記得很早以前，你們寫過一篇文章就是，Y Promoting Felt Lawyers，對,就是為什麼提示詞是有點辜負",
+      "original": "don't use them,\" right? Because we've always said: whether a model is good ultimately comes down to whether users will use it. Our understanding of whether users will adopt it means we'd never give users a model that's cheap but bad — that's never what users want. And at that time, we just wouldn't publicly announce failures. Got it. OK, and this episode is packed with insights — really fascinating stuff. Now let me circle back to the beginning: what value has Harvey actually created? I remember early on you wrote an article — \"Why Prompting Fails Lawyers,\" right? That's why prompting kind of lets lawyers down..."
+    },
+    {
+      "timestamp": 3189,
+      "text": "或者是不適合法律人士的，所以當時有意思，我記得當時的一個觀點是想說，這可能比較早的時間了，那時候就想說，因為這個法律的promoting太複雜了，它得要交代非常多的上下文，很多背景然後如果一個律師，不能夠以promoting engineer的形式去說話的話，那它其實是可能是很難又好，也來的，所以當時你們在這個，提示詞工程上做了很多的一些工夫，所以讓當時的Havi的產品，會比其他頭類型的產品好用，非常多，所以早期的成功可能都是，偏工程上的一些成功",
+      "original": "or isn't suited to legal professionals. That was interesting. I remember the argument, and this was fairly early: legal prompting is too complex — it requires conveying enormous context and background. If a lawyer can't speak like a prompt engineer, it's really hard to get good results. So back then you invested heavily in prompt engineering, which made Harvey's product dramatically better to use than comparable products. So the early success was largely an engineering success —"
+    },
+    {
+      "timestamp": 3225,
+      "text": "偏產品設計，一些就是在今天的定義，叫做Harnels或者在教授家的成，這樣這樣理解釋對嗎，或者說我覺得一直以來可能，在法律或者垂淚上面，這個成功或者這個嘗試可能，確實是很重要的一步，對，那我覺得我反過來問，就是說這個Harnels的成功，或者Harnels的這些，Harnels是偏工程型的，然後我認為模型可能是偏，怎麼說模型可能是偏，Return型的東西，這它其實兩種努力，房賽是有點不太一樣的，就是在使用的用戶，用戶不用裡面，只要怎麼去評估哪一種方式",
+      "original": "product design, and what we'd call today \"harnesses\" — success at the orchestration layer. Is that the right way to understand it? I think throughout, in law or in verticals generally, that kind of success — that kind of effort — was indeed a crucial step. Right. So let me flip the question: harness success is engineering-oriented, while I'd say models are more research-oriented. These are two different kinds of effort with somewhat different directions. From the user's perspective — since users don't see the internals — how do you evaluate which investment..."
+    },
+    {
+      "timestamp": 3260,
+      "text": "讓可能是跟哪一個方面的勞動，可能是跟有回報的，這個要去怎麼評估的，就比如說今天，我們公司還有100塊錢，還能請一個工程師，我到底需要請一個工程師，去優化我的這個工程型的東西，就跟他們講，這一套，還是說讓它去試試在，一個PoseCred的一個新的模型，這個事情，我就要來個衝突，但是如果有一些取設的話，怎麼去想這個問題，我覺得可能還是說，現在用戶能夠馬上感遲到的東西，因為用戶其實當你了多了之後，你就會發現，它對於模型的體會，其實很多時候並沒有工程上體會來的多",
+      "original": "will pay off? Say our company has 100 dollars left and can hire one engineer. Should I hire an engineer to optimize the engineering side — the harness — or have them experiment with a promising new model? That's a real tension. If there are trade-offs, how do you think about this? I'd say: focus on what users can feel right away. Once you talk to enough users, you realize their experience of the model itself is often much less tangible than their experience of the engineering."
+    },
+    {
+      "timestamp": 3297,
+      "text": "然後所以為什麼我會一直，注重工程的上的東西，然後模型其實一直來說，是我們一個相當於，一直在Experiment的事情，我們很難說是，現在即使在做模型，我們會花比如說50%的工程，是去做的，可是這也很難做的，因為實際來說，我們在模型上的提升，它可能都是一個，非常長遠的一個過程，但是在工程上的提升，都是一個比較歷幹建議的效果，因為有太多的東西，其實我們稱之為，LowHanningFoot，你做好了一些工程上的東西，模型都能做得更好，舉個例子",
+      "original": "That's why I've always emphasized engineering. Models have always been something we experiment with — even now when we do model work, maybe 50% of the effort goes to engineering, and it's still hard. Because in reality, improvements on the model side are a very long-term process, whereas engineering improvements have immediate, tangible effects — because there's so much of what we call low-hanging fruit. Do some engineering work well, and the model performs better. For example:"
+    },
+    {
+      "timestamp": 3332,
+      "text": "比如說我們做一些，Documentary Search，如果你這個 Search，從2秒鐘變成，比如說200毫秒，那其實對於模型來說，我同樣在用戶想要了解，整個它的所有法律文件的，一分鐘之內，你可能就能從，比如說30個文件，變成搜300文件，那這其實是非常不一樣的結果，然後如果說你從，比如說我們一次，只能搜一個文件，變成你可以定型去搜文件，一次能搜，定型搜10個文件，那你就可以從300變成3000個文件，當你一個AZN，能看到30個文件，會看到3000個文件的時候",
+      "original": "document search. If your search goes from 2 seconds down to 200 milliseconds, then within the same minute a user gives the model to review all their legal documents, you might go from fetching 30 documents to 300. That's a massively different result. And if you go from searching one document at a time to parallel searching — say 10 documents at once — you can go from 300 to 3,000 documents. When an agent can see 30 documents versus 3,000 documents,"
+    },
+    {
+      "timestamp": 3367,
+      "text": "你不管什麼樣的模型，你看到3000個文件的AZN，都會有更好的時候，所以這是為什麼現在工程其實還是一個，非常大的一個，就說有很多low-hitting foot，然後你在工程上的體現，其實是可以非常地快的，反應到用戶的這個反饋，然後反饋的，然後模型真的是要到一定的平景，可能比如說是從，比如說你這個工程已經做得足夠足夠好，或者說是，比如說你要有未來的一個續勢，或者說是你，就為你這個公司，你最華是要引力，你一個引力的方式是什麼樣的，你這個Marron是怎麼算的，其實這個東西就是說模型，它是驗證你這個公司",
+      "original": "no matter what model you use, an agent seeing 3,000 documents will do better. That's why engineering is still such a huge area — there's so much low-hanging fruit, and engineering improvements reflect almost immediately in user feedback. Models, meanwhile, really need to reach a certain threshold — say, once your engineering is good enough, or when you need future differentiation, or when it comes to your company's economics: how do you drive revenue, how is your margin calculated? Models are really about proving that your company"
+    },
+    {
+      "timestamp": 3402,
+      "text": "能不能作為一個，比如說上市公司，能不能去有很好的，Profit Marketing而做的一個事情，這個我覺得可能是，哈比線這個階段是可以思考，但對於可能很多，反應公司在早期可能並不一定，是一個最好的投入回報的地方，明白，行動，所以就是模型可能還是一個，更長期的事情短期，短期的回報可能，我是更明確，但是，我們長期的角度說，因為它的整個，成本跟可控嘛，因為是你自己的模型嘛，所以對於公司未來的，這個Profit Marketing，可能也會有跟它的幫助，那長期還是要去做事情",
+      "original": "can operate as, say, a public company with healthy profit margins. That's something worth thinking about at Harvey's stage, but for many companies in earlier stages, it may not be the best place to invest for return. Got it. So models are more of a long-term play — short-term returns are clearer elsewhere. But from a long-term perspective, because of the full cost control that comes with owning your own model, it could also help with the company's future profit margins. So long-term, it's still worth doing."
+    },
+    {
+      "timestamp": 3437,
+      "text": "它是短期，現在都還是就投入期，對，那方便問一下，比如說現在，如果以哈比線自由的模型，像我不知道應該怎麼定義，要Tenna，可能算其中之一吧，那，那在這個調用量當中的話，Tenna的占比大概是多少，或者是說4.5的模型占比，現在是多少，我們其實就數據可能不太方便公開，因為就是說，具體可能用戶使用的時候，它會有自己的選擇，然後可能也會設計到，用戶的一些品好，然後我們可能更多的還是說，把所有的選擇都給用戶，但是最後有用了多少，可能會有一些",
+      "original": "It's short-term—we're still in the investment phase right now. Right. So may I ask, for example, if we look at Harvey's hybrid model—I'm not sure how to define it, but Tenna would probably count as one of them—within this usage volume, roughly what share does Tenna account for? Or what's the current share of the 4.5 model? Honestly, we can't really disclose the data, because when users actually use it, they make their own choices, and it also touches on user preferences. Our approach is more about giving users all the options. As for how much each gets used, there might be some—"
+    },
+    {
+      "timestamp": 3473,
+      "text": "Dashball的上面可能會有，但是具體的我，一是不太清楚，二是可能就算知道，也不太方便透了，明白，但我是不可以理解，就是說現在自言的模型的使用量，應該還是偏少的對吧，應該還是主要的時候，Penna的模型有更多一些，對，因為AnsonoPen模型，就是從，比如說它對於寫，最早提過的這個事嘛，就是說，阿寫確實長篇大論，很多人會夠餅，但是對於律師來說，其實反而有的時候，是要好事，因為它會解釋很多，它為什麼這麼做的原因，對 是的，OK，我最想問一下就是，OpenAI做為你的投資人",
+      "original": "—you might see it on the dashboard, but I, for one, don't know the specifics, and even if I did, it wouldn't be convenient to share. Understood. But I think it's fair to assume that open-source model usage is still relatively low, right? It's mainly Tenna's models that get used more. Yes. Because with Anthropic's models—like what was mentioned early on about writing—yes, Claude does tend to write long-winded prose, which many people complain about, but for lawyers, that's actually sometimes a good thing, because it explains a lot of why it does what it does. Right, exactly. OK, one thing I really want to ask: OpenAI is your investor—"
+    },
+    {
+      "timestamp": 3509,
+      "text": "那你們現在，最OpenAI就是OpenAI模型，I'm dropping模型上，有什麼天號嘛，還是其實它也不干預，也不會說啥，你們都用，我覺得他們從投資，我們的內課就不怎麼干預，我覺得更多是說，我們在需要他們的時候，會有很多，就是說我們有一些反饋，或者說是，能夠去，聯信到相應的人上面會有一點，但是從選擇上來說，我覺得鬼鬼這邊的投資，大部分的時候，都不是說，我投了你，就得用我這種，有成關系型的東西，還是說我投了你之後，我們就有互相的交流",
+      "original": "—so do you have any special access to OpenAI's models, or do they not intervene at all, not say anything—you just use whatever you want? From my observation, they really don't interfere much after investing in us. It's more that when we need them—for instance, when we have feedback or want to get in touch with the right people—there's a channel for that. But in terms of choice, most investors, including them, don't operate on a \"we invested in you, so you must use us\" kind of relationship. It's more like, after investing, we have mutual exchanges—"
+    },
+    {
+      "timestamp": 3544,
+      "text": "然後我們可以，比如說有些，一手資料可以去交換，然後可能，更多是一種資源，互換的過程，明白了解了解，OK，我這樣只問一個問題，就關於一個人，因為你之前不是，做了一個產品是，Specter，Specter是聽下來，現在是公司內部的一個，工作寫作環境，的一個工具，對吧，這或者可以跟聽證整，簡單的介紹一下，Specter這個產品是，然後為了要寫這個名字，然後就是現在，有什麼作用，將來有什麼希望，對，我覺得最早的話，是大概今年2月份的時候，我當時，主要是我們公司",
+      "original": "—we can share, say, first-hand information, and it's more of a resource-swapping process. Understood. OK, let me ask one more question, about a person—because you previously built a product called Specter. From what I've heard, Specter is now an internal work-writing environment tool, right? Could you briefly introduce Specter, why you gave it that name, what role it plays now, and what hopes you have for it? Sure. The earliest version was around February this year. At the time, the main issue at our company was—"
+    },
+    {
+      "timestamp": 3579,
+      "text": "可能很多時候都，用不上一些，叫我們叫，BagGround agent，或者Sandbox agent，就是你們夠運行在雲端的，agent，然後於是我就，大概做了一下 prototype，相當於是，把比如說各種，Coding agent harness，像是Cocode，Codeax，現在有Cursor，或者Definitely，或者是一些，比較大家日常在用的，Coding agent harness，我可能去，把打包成，作為一個，可以運行在，Sahirli的一個 agent，然後，其次的話，就是說我覺得，就第一點，為什麼做這個",
+      "original": "—that we often couldn't make use of what we call background agents, or sandbox agents—agents that run in the cloud. So I roughly built a prototype, essentially taking various coding agent harnesses—like Claude Code, Codex, now Cursor, Devin, and others that people use daily—and packaging them into agents that could run in Slack. Beyond that, the first reason I built this—"
+    },
+    {
+      "timestamp": 3609,
+      "text": "Sandbox agent，因為我覺得它是一種，能夠讓你去，真的把你的工作，留變得非常，Pairalization，然後甚至是可以，大大提效的這種方式，要不然的話，你比如說，天天跟你的電腦去了，其實你會，受限於你電腦的硬件，但如果說，你全部都，找到Sahirl裡面，你給它很多的全線，其實它能夠跑的，非常的自由，其次的話，因為我是來自Figua，所以我當時想的是，大家每天自己，拿著電腦的 agent，跑，有可能你同一個問題，Manager，然後於是，5個Match，5個 Engine，也都在那邊，用自己的Cockode",
+      "original": "—sandbox agent is that I think it's a way to truly make your work highly parallelizable, and even dramatically improve efficiency. Otherwise, if you're always tied to your laptop, you're limited by your machine's hardware. But if everything runs inside Slack and you give it lots of permissions, it can operate very freely. Also, since I came from Figma, my thinking at the time was: if everyone runs agents on their own laptops, you might have a manager and five PMs and five engineers all running their own Claude Code or Codex—"
+    },
+    {
+      "timestamp": 3641,
+      "text": "Codeax，會想跑跑完之後，把自己的結果分享，然後大家都不知道，這個結果是怎麼來的，你就有點像律師，你很難去驗證這個結果，於是我就想說，如果大家，都能在同一個，比如說 agent，這個 runtime，或者說，Covidation，antes里面去進行這個交流，然後大家可以，各處幾件，把自己的這個想法，都灌輸進去，然後 agent，作為一個中間，協調的人，能夠出一個最後的結果，那其實大家都能夠，一看到它，就是一個整個Sync，或者說整個2Code Trace，那是它最後出來的結果，也就是大家都能滿意的，它便宜，快速得到大家的這個認可",
+      "original": "—on the same problem, then sharing results afterward, and nobody knows where those results came from. It's a bit like being a lawyer—you struggle to verify the output. So I thought: what if everyone could communicate within the same agent runtime, the same collaboration environment, where people each contribute their ideas, and the agent, as a coordinating intermediary, produces a final result? Then everyone can look at it and see the full sync, the entire tool-call trace behind the result—something everyone can be satisfied with, cheaply and quickly gaining everyone's approval—"
+    },
+    {
+      "timestamp": 3675,
+      "text": "然後並且投入到這個，真正的，運行產品當中去，我覺得這個可能，是一個，好的一個方式，所以最後，就做成一個Sahre Nation，然後你在Slack裡面，就是可以直接，去作為一個相當於，隊友，T-Mates，就是組員一起去，跟它去供建的一種方式，可能到現在，就是我也沒有在，國內工作，所以可能我，聽上去是不是會像是，我把你的感覺，這個聽上去，我想確定一下，這個聽上去跟，是不是跟那個，Clock Tag，有點像，對是的，我大概2月份當時做的時候，我覺得第一部分就是",
+      "original": "—and then feeding that into actually running the product. I thought that could be a good approach. So in the end it became a Slack integration, where in Slack you can treat it as essentially a teammate and collaborate with it directly. As for now—I don't work in China, so... does that sound like—wait, let me confirm: does this sound a bit like Claude Code's Slack integration? Yes, exactly. When I built it around February, the first requirement was that it had to be a Slackbot everyone could tag—not the case where I tag it and only I talk to it, and when someone else tags it, it starts a brand-new conversation. So I built it as a multi-person collaborative tool. Claude Code's Slack integration came out around June or July, and when it launched, I said in our internal group chat, \"I predicted this future way of working, and now Claude has caught up\"—just joking, of course. I know Claude had been working on this all along, and we use it internally to great effect. But building this does raise many issues—"
+    },
+    {
+      "timestamp": 3711,
+      "text": "你要做成一個Slackbot，並且大家都能Tack，不是說我Tack了之後，只能是我跟它說話，然後別人Tack了之後，它又重新再開一個新的對話，所以當時做的時候，就是把它做為，這樣的一個，多人可以一起寫作的方式，然後Clock Tag好像是，677月份出來，出來的時候，我在內部群裡面，就是說，我Predict的，未來的一個工作的方式，然後現在Clock也跟上，當然，只是Joking，我知道Clock其實一直在，用這個東西，我們內部也是用得非常好，不過說這個東西其實，推出去會有很多，像是，比如說對於這個",
+      "original": "—like data security and privacy concerns. When everyone can chat with one agent, what the agent knows—is that public information or private information? Can it access other people's information? All of this is something we continuously tested, embedding the security boundaries into the agent's logic. It really is a tricky product to get right. Right. Logically, it's not hard to understand: your company added an \"employee\" who participates in lots of discussions—including ones I'm part of—so it knows the context—"
+    },
+    {
+      "timestamp": 3746,
+      "text": "數據安全，或者隱私的一些廣播，因為大家都能，跟一個AZN聊的時候，那這個AZN知道的東西，到底是一個公開信息，還是私有的信息，它能不能拿到，別人的信息，其實都是我們在，不斷測試過程中，去把這個整個，SecurityBoundary，給它寫進這個AZN的，這個邏輯裡面的一個，就是，我就，確實是一個，比較難不出的一個產品，對，我其實，從邏輯上不難理解，就是你們公司，加了一個員工，然後其實，就是，參與了很多，像我參與的所有想法，所以它知道上下",
+      "original": "—it knows everything, and it can analyze it all. But it could also tell you about your boss's recent misdeeds, like your boss using company funds from different departments to buy two bottles of wine. In the early days—like with OpenClack—we could have two people in a group chat with one agent, and that's a similar situation, right? But I do understand: technically this product isn't hard to build. The hardest part is deployment—which users can tag it, and what it's allowed to say to whom. That's permissions management. Permissions management is probably the most complicated, most time-consuming part of actually deploying the product. Yes. I think the key is knowing where the so-called security boundaries lie—knowing each individual's permissions, what information they can access, and whether, when sharing, it distinguishes between public and private information. Much of this involves negotiating with our security department and IT department to understand what they can expose and what we can access—"
+    },
+    {
+      "timestamp": 3781,
+      "text": "我一直知道所有錢，後果它能把你分析起來，所有的東西，但它可能，是可以把老闆最近的，新陳告訴你，老闆最近，用，不同的公司的錢賣了，兩瓶酒的事情也告訴你，然後，這個比如說我們早期的話，比如說像，OpenClock的時候，我們都可以，兩個人，在一個群人，跟一個人加一個，這個也是一個，類似的，你可以，類似的一種狀況，對吧，但是其實，我是不可以理解這個產品，從，實現夠私上，並不難，但最重要的事情，還是落地，就是這個，誰能太委怕，他能跟誰說什麼話，這個就是全線管理，四管理可能",
+      "original": "—things like distribution lists that every new agent must comply with when reading, so it never violates those rules. For example, internally, every piece of code must be reviewed by two people before it can be committed to the branch. So when an agent writes code, does it bypass that rule? Or could one person have another person's agent write code, modify that person's code, and then commit it? So a lot of the work involves considering these edge cases and security issues—"
+    },
+    {
+      "timestamp": 3816,
+      "text": "是在產品，實際的，落地的過程當中，最複雜的一件事情，就花最多時間的，對，我覺得，就是說，你怎麼樣能夠知道，這個所謂的安全的邊界，然後或者說，是知道，就是每一個，他一個，他一個人，他擁有的全線，和他能夠找到的信息，以及他分享的時候，會不會考慮到，這是一個，公開的全能，還是一個私有的全能，其實這些東西，更多的是說，我們會去，跟我們的，比如說安全的部門，然後去跟我們這些，比如說，IT部門去協商，然後去了解，他們那邊能夠開放什麼東西，我們這邊能拿到什麼東西，當做的時候",
+      "original": "—and building enough protections so that people trust it enough to put their data on it, and know that what I discuss with Specter today, my boss won't be able to dig out tomorrow. That's crucial. If the agent knows my stuff and also knows everyone else's stuff, and my stuff gets exposed to others, then you'd never share anything with the agent, right? So yes, deployment is hard, as you said. There's also the matter of trust in the agent harness itself—like you said, I could have used OpenClaw, or at the time Composio, right?"
+    },
+    {
+      "timestamp": 3851,
+      "text": "會有哪些比如說，Dizardock，這個Dizardock，可能每一個新的A-CEN的，在讀的時候，他都要符合的一個要求，然後他不會去違反這樣的，規章制度，包括我們內部會有，比如說這個代碼，每個代碼，都是要有兩個人去看，才能真的提交到，Birdage上裡面，那在A-CEN寫的時候，他是不是就說，會Bipast這個入，或者說你一個人，會不會讓另外一個，人的A-CEN去寫一個代碼，然後去改編那個人的代碼，然後並且還能去提交，所以其實很多時候，會考慮到這些，EdgeCase，或者 security，這些會發生的這些問題，然後我們要去做",
+      "original": "—But the reason I chose Claude Code, Codex, and Cursor is that lawyers themselves already use these agent harnesses, so they trust them—they see them as inherently more secure. And their interaction style, the way they run locally, and even the language of their output are all very familiar. So that trust in the agent harness was also a factor in my product choices. This also ties into what we at Harvey always emphasize: to win users' trust, you have to continually show them—"
+    },
+    {
+      "timestamp": 3883,
+      "text": "足夠的protection，然後讓大家去足夠的，信任然後把自己的數據，都放上去，並且能夠知道，說我今天跟，specitor聊得天，明天我老闆，也是拿不到出去，這件事情，其實是很重要的，如果說你今天是活在說，這個A-CEN能知道我的東西，並且他也能知道，別人東西，然後別人東西，我的東西還會被別人知道，那你就不會，可能A-CEN分享什麼東西，對吧，所以確實像你說的，落地很難，並且說，還有部分就是對於，A-CEN的Harnis的一種信任，比如像你說，我可以做用opencoaster，或者是當時，formacy也可以去做對吧",
+      "original": "—\"I don't ask for much, but I bring you a lot,\" and step by step help them better understand what the product delivers. It's the same line of thinking. Interesting. I think it's actually quite complex, and doing it properly takes a lot of time. The Shopify CEO mentioned a similar case before: Shopify apparently has a rule that the whole company can only talk to one AI. So as you said, it forms an institution where context is fully unified across the company. And Zhang Yiming's idea was—"
+    },
+    {
+      "timestamp": 3917,
+      "text": "但是我為什麼會選擇，包括和codex，還有cursor呢，就是因為，其實陳選本身，就是用這些A-CEN的Harnis，那它會信任這些A-CEN的Harnis，本身其實是更加安全，並且它的這種交流方式，也跟它本地的A-CEN，運行起來的邏輯和，就是語言的這種輸出，都會非常像，所以這種，當到於對於A-CEN的Harnis的trust，也是我做這個產品的時候，做的這個選擇的一個原因，這也可能跟我們比如說，RB一直強調的說，你要贏得用戶的trust，可能得不斷地，給它就是相當於告訴它，我這個東西到底能帶來什麼東西",
+      "original": "—to run the company like a product, with all employees' context fully unified. Of course, in your case, even if the context is unified and complete, what it says to each person won't be identical. So I think this product is genuinely complex. The implementation is simple—the coding is simple—but it's really a question about organizational design. It's more of an HR question: who should know what, who should be encouraged in what ways, how people should collaborate. It sounds more like: as organizations transform in the AI era, how do we build products—"
+    },
+    {
+      "timestamp": 3953,
+      "text": "我腰的不多，但是我能帶你一個，帶給你很多東西，並且會一步步的，讓它能夠更加地理解到這個產品帶來的東西，這可能也是同樣的思路，嗯，這個很有意思，我覺得其實還是一個，挺複雜的東西，挺下來的話，還得花很多時間去做這個，因為我之前那個Sharpify的那個CEO，其實就提過類似的一個case，就是Sharpify它，應該就是說全公司，只能跟一個A準對話，還是傻的它有個這樣的規定，就你說，其實它就是在公司內，不行成一個上下文完全統一的一個，一個一個制度嘛，然後在，張一鳴的話就是什麼，就是把公司",
+      "original": "—that fit the organization. Right. Now a business question. When we met at the Sandbox conference last time, I wanted to ask you this but never got the chance. Harvey mainly targets large US law firms—the big firms, or GCs at big companies. But the reality of the US legal market is that most firms are solo practices—small firms, two or three people. My understanding is that small firms may not really need Harvey, or need something different from it. Is your target really mid-to-large firms? How does Harvey think about the small and mid-sized firm market—or does it not care at all? We do care. But small firms have many requirements we may not have, or things they don't care about that we've built—and it's hard to make them truly understand the value of what we offer. Understood. OK—what I was thinking is that Harvey has always been more of an SLG company, not a PLG one. So I imagined that large firms go the SLG route, while small firms might get something like a \"SmallHarvey\" or a mobile offering, the way Figma is more PLG."
+    },
+    {
+      "timestamp": 3988,
+      "text": "當作一個產品來管，所有的員工的這個上下文，是完全統一的，當然你的情況就是，哪怕上下文是統一，哪怕上下文是充分的，但是，給每個人說的話，也不會跟你玩可以一樣的，所以我覺得這個產品是很複雜的，這個產品其實實現上很簡單，但是實現製作都很簡單，其實更是一個對於組織的思考，它其實更是一個HR的一個火，就到底誰應該知道什麼，誰應該被什麼方式鼓勵，誰應該如何寫作，這聽起來是更是一個，在AI時代的一個組織，會發生變化的時候，我們要怎麼提供個產品",
+      "original": "I think it really relates to the nature of legal software. Frankly, when you hand software to a user, who's responsible for the outcome—the software or the user? If you build a coding assistant, users naturally know they're responsible for the results. But with a legal agent, if you go the self-serve route, you might end up with users trusting the output too much—"
+    },
+    {
+      "timestamp": 4023,
+      "text": "就示肥這個組織，對，然後還有一個關於業務上的問題，想問一下，其實上次我們在那個，Sandball連任會上碰到的時候，但是我就想問你的問題，然後後來沒有出門了，就是因為現在HRB主要是針對，美國的一些大的綠索，主要是針對大的綠索，或者是大公司的GC，但其實美國的法律業務，實際的情況，大部分的綠索，都是那種類似於，South的那種綠索，就是小綠索，就是兩三個人的小綠索，我理解是說小綠索，其實就怎麼用HRB的，需要用的HRB還是一些",
+      "original": "—and ultimately believing Harvey is responsible for the result, which it isn't. That creates real problems, like needing to educate the market, because legal consequences are more serious than code consequences. Understood. So we're not trying to expand rapidly and get everyone using it. What we need is to find the right design partners—firms with a certain scale and structure that can truly use Harvey well, manage the outputs properly, trust Harvey, and be trusted in return. It's more about that. Understood. Alright, thank you, Joy, for your time today—we learned a lot."
+    },
+    {
+      "timestamp": 4058,
+      "text": "偏中大型的綠索嗎，就是我HRB是怎麼考慮，這個中小型綠索的市場，或者是還是完全不在乎，我覺得是在乎，可能小綠索，他會有很多，還要的東西，我們並不一定有，或者說他不在乎的東西，我們有了之後，你很難去，真的讓他理解，我們有的這個，好出產的，明白，OK我其實當時想到的事情，是說因為，說說因為，HRB目前我一直還是一個，偏SLG的公司，不是一個PLG的公司嗎，所以我想上的事情是說，如果是大哈的，綠索那就是走SLG的，小綠索可能會像Figma一樣",
+      "original": "First, what it's like to work at Harvey, a remarkable company; and second, how a vertical-application company gradually transforms—or rather, adds—the very special capability of training its own models. I think that's a question many vertical companies can think about. Now, could you do a little plug?"
+    },
+    {
+      "timestamp": 4094,
+      "text": "我覺得Figma是，偏PLG的狀態，所以我會想像小綠索，有個叫，SmallHRB，MibileSomic的一個產品，給小綠索用，我覺得可能還是跟，本身我們的這個法律，軟件的性質還是有關係，因為實話說，就是當你把一個軟件交給用戶之後，比如說用戶對，最近是你對於這個結果負責，還用戶對這個結果負責，就比方你做一個扣電一整，其實用戶他自然知道，他會對這個結果負責，但是說法律的Agent，如果說你去做一個，Self-Serve的過程，那可能你會產生的一些結果，是說他會太相信這個結果",
+      "original": "If people want to meet Joy, she'll be in Shanghai on November 5th and 6th at the AI Engineering conference—the AI Engineering conference, the AI conference, coming to China and Shanghai for the first time, bringing top-tier builders from around the world. You'll hear about many different topics: how to build agents, how to choose models, how to ship products, plus lots of technical demos and talks. If you want to meet more AI founders, CTOs, and hands-on engineers—"
+    },
+    {
+      "timestamp": 4130,
+      "text": "最後他還認為HRB對這個結果負責，但其實不是，那其實會產生比較多的一些，比如說可能需要對這個市場的，這種教育對吧，因為應該說說，這法律的後果會比帶碼更嚴重，明白明白，然後就說你能，對我覺得你做了這種，就說我們，現在並不是說需要去，對現在並不是說需要去，急速的擴張，然後所有人都用，是說我們需要能夠找到合適的，Death and Partner，然後他們有一定的相當於，規模制度確實能用好HRB，他們也能夠去管好",
+      "original": "—and bring your own hard questions to find potential collaborators—this edition features many different companies, including Cursor, Manus, Werlabs, EXA, Based in Arena, Agent, Mata—"
+    },
+    {
+      "timestamp": 4165,
+      "text": "用HRB這個結果的這種方式，然後他們信任HRB5，HRB也能信任它們，更多是這種方式，明白了解，好的今天，FanFan感謝Joy的時間，然後我們今天學到很多，如何在學間第一是在，加入HRB個FanFan成功的公司，在HRB這個公司，當中的工作體驗是如何的，然後第二又跟Joy成分交流了，如何從一個全類應用公司，在慢慢的轉型成為，不轉型成為，就增加了自己能夠訓練模型，這樣一個非常非常特別的能力，我覺得這其實也是，很多專業公司，可以去思考的問題，這次你能剛好來做個",
+      "original": "—each sending their most accomplished representatives, including Joy from Harvey, all coming to Shanghai. I'll put the ticket link, along with a discount code for our channel's fans, in the show notes for reference. OK, thank you so much, Joy, for your time. Thank you."
+    },
+    {
+      "timestamp": 4201,
+      "text": "比較小的廣告，其實大家如果想要見Joy的話，Joy在11月5號的6號，都好會來到上海紅橋，參加AI Engineering大會，AI Engineering大會，AI大會，AI大會，第一次來到中國來到上海，會去的全球一線的builder，然後你在這邊，能聽到非常多不同的事情，包括Agent怎麼做，模型怎麼選，產品怎麼落地，還有很多的技術的DAMO和演講，都會在那一發生，如果你想來看，更多的AI雙越者，CTO和一線的工程式的話，你別帶著你，上目探險的問題，來這裡尋找你，潛在的合作夥伴，這次的話",
+      "original": "比較小的廣告，其實大家如果想要見Joy的話，Joy在11月5號的6號，都好會來到上海紅橋，參加AI Engineering大會，AI Engineering大會，AI大會，AI大會，第一次來到中國來到上海，會去的全球一線的builder，然後你在這邊，能聽到非常多不同的事情，包括Agent怎麼做，模型怎麼選，產品怎麼落地，還有很多的技術的DAMO和演講，都會在那一發生，如果你想來看，更多的AI雙越者，CTO和一線的工程式的話，你別帶著你，上目探險的問題，來這裡尋找你，潛在的合作夥伴，這次的話"
+    },
+    {
+      "timestamp": 4236,
+      "text": "有非常多不同的公司，包括從Cursor Manus，Werlabs，EXA，Based in Arena，Agent，Mata，各個公司都派出，他們非常結束的代表，包括Joy來自Harvey，都會來到上海的大見面，然後我會把，買票的這個，鏈接以及裝俗，與台銜之火粉絲的，部款打折，也會放在，Shownu's導中大約參考，OK，那我們非常感謝，Joy的時間，謝謝",
+      "original": "有非常多不同的公司，包括從Cursor Manus，Werlabs，EXA，Based in Arena，Agent，Mata，各個公司都派出，他們非常結束的代表，包括Joy來自Harvey，都會來到上海的大見面，然後我會把，買票的這個，鏈接以及裝俗，與台銜之火粉絲的，部款打折，也會放在，Shownu's導中大約參考，OK，那我們非常感謝，Joy的時間，謝謝"
+    }
+  ],
+  "cover": "/covers/pod-2026-11-10-txzh-61-harvey-joey-wang.jpg"
+}

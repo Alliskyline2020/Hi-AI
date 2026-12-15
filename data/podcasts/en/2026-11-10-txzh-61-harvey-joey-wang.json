@@ -1,0 +1,221 @@
+{
+  "title": "Inside Harvey's Model Training: How a Vertical AI Company Builds Its Moat with Evals and In-House Models",
+  "guest": "Joey Wang (Head of Internal AI Platform at Harvey; former engineer at Figma and Uber)",
+  "sections": [
+    {
+      "id": "summary",
+      "kind": "summary",
+      "paragraphs": [
+        "This episode features Joey Wang from Harvey sharing a front-line account of training large models at this legal AI company valued at $15 billion, serving roughly 3,500 customers across 85 countries (about 80% of the top 100 US law firms use it). Harvey's core product is more than a chat box—it is deeply embedded in lawyers' real workflows: connecting to email, Word, Excel, and document management systems, learning each firm's own playbook, and delivering results as redlines (suggested edits plus explanations plus source citations) rather than direct overwrites, keeping lawyers in review and in trust at every step.",
+        "Harvey's relationship with models is mutually reinforcing: its founders used GPT-3.5 to build a legal demo that impressed OpenAI, earning early GPT-4 access as the company's launchpad. Today Harvey has in turn become the evals expert on legal matters for model providers, collaborating deeply with the major labs. Facing the classic question of whether model progress will steamroll vertical applications, Joey sees model advancement as a tailwind rather than a threat—some features (like Workflow Builder) are naturally superseded by improving agent capabilities and upgraded into Agent Builder.",
+        "On in-house models: Harvey didn't just start this year—it has been doing legal model research all along, and only reached commercial viability this year. The key prerequisites are: enough customers, deep understanding of customer scenarios, and the ability to build benchmarks reflecting real legal work via simulation (synthetic data). With benchmarks in place, you can see which open-source model (Kimi, Gemma, DeepSeek, etc.) performs best in which niche, then do post-training on those small-but-excellent specialized models, orchestrated and dispatched by a strong agent layer—much like how companies organize work across teams.",
+        "Joey stresses that benchmarks are a vertical company's deepest moat: general-purpose benchmarks gradually drift from real-world usage, while Harvey keeps its evals aligned with—even ahead of—user scenarios through Yes/No judgments accumulated by its internal legal team, labeling from an external legal talent pool, and cross-validation with LLM-as-judge. Whether a model is good is ultimately proven by whether users use it; understanding domain taste—like knowing that lawyers want long, thorough answers with citations—matters more than simply piling on data.",
+        "On the split between engineering and model investment, Joey believes users perceive engineering improvements far more than model gains, and lots of low-hanging fruit (search dropping from 2 seconds to 200ms, parallel file retrieval going from 30 to 3,000 files) immediately amplifies any model's effectiveness; models, meanwhile, are a long-term investment tied to future gross margins and the logic of being a public company. He also discusses Specter, an internal product he built: packaging coding agent harnesses into cloud-hosted, Slack-based collaborative teammates—where the hard part isn't the implementation but the organizational design of permissions and security boundaries."
+      ],
+      "title": "Overview"
+    },
+    {
+      "id": "quotes",
+      "kind": "quotes",
+      "items": [
+        {
+          "text": "Users don't see a perfect Harvey—they see a Harvey that keeps improving.",
+          "detail": "Joey on the mindset for iterating products and models: you can't get it right in one shot; what matters is understanding imperfections from the user's perspective and continuously improving evals and datasets.",
+          "timestamp": 2723
+        },
+        {
+          "text": "Benchmarks turn out to be a vertical company's most core moat.",
+          "detail": "General benchmarks (SWE-bench etc.) drift further and further from real usage scenarios. Whoever defines 'what is a model lawyers would actually use' holds influence that model companies cannot replace.",
+          "timestamp": 2296
+        },
+        {
+          "text": "It's not just about data—it's about taste for data.",
+          "detail": "The key to vertical models isn't merely having the data, but knowing which data reflects customers' day-to-day work and which situations are insufficient and need more—this taste must closely match the customers' taste.",
+          "timestamp": 1590
+        },
+        {
+          "text": "Model improvements are a long journey; engineering improvements deliver instant results.",
+          "detail": "Users perceive engineering improvements far more than model gains, so engineering stays the priority while models are a long-term experiment.",
+          "timestamp": 3297
+        }
+      ],
+      "title": "Pull Quotes"
+    },
+    {
+      "id": "contrarian",
+      "kind": "contrarian",
+      "items": [
+        {
+          "text": "Model iteration isn't a threat to vertical apps—it's a tailwind.",
+          "detail": "Consensus: each round of model upgrades steamrolls vertical apps' features. Harvey's experience is the opposite: with access to the latest models and even early releases, model gains make existing features more powerful, and the company does better and better.",
+          "timestamp": 1080
+        },
+        {
+          "text": "For lawyers, 'brief' isn't necessarily good—general taste can completely invert in a vertical domain.",
+          "detail": "Consensus: a good model should output concise answers. But lawyers want long, thorough responses where every sentence is traceable to a source—vertical models must align training taste with customer taste.",
+          "timestamp": 1660
+        },
+        {
+          "text": "The scarcest resource in model training isn't researcher headcount—it's people who understand the domain.",
+          "detail": "Consensus: transitioning from an application company to a model company requires lots of model researchers. Many of Harvey's benchmarks and eval engines were actually written by internal lawyers using coding agents; the researcher's role is to enable domain experts.",
+          "timestamp": 2830
+        },
+        {
+          "text": "Legal AI skipping self-serve PLG is a deliberate choice.",
+          "detail": "Consensus: the small-firm market is huge and self-serve drives fast growth. But when code breaks, users absorb the consequences; when a legal agent errs, users assume Harvey is responsible—and legal consequences are more serious than code. So Harvey chooses large customers with institutions that can govern outcomes.",
+          "timestamp": 4130
+        }
+      ],
+      "title": "Contrarian"
+    },
+    {
+      "id": "hotTakes",
+      "kind": "hotTakes",
+      "items": [
+        {
+          "text": "Rather than training one big generalist model, train a fleet of small-but-excellent specialist models plus one smart orchestration layer.",
+          "detail": "For each niche (M&A, Tax, etc.), Harvey picks the open-source model that scores best on its evals and post-trains it separately, with a strong agent layer handling orchestration—like a company org chart: smart leadership assigning work to domain experts beats one all-rounder.",
+          "timestamp": 1766
+        },
+        {
+          "text": "Every company should learn from Harvey and run itself as an agent with shared context.",
+          "detail": "Specter lets everyone collaborate with the same cloud-hosted agent—it's fundamentally an organizational-transformation product for the AI era. Who should know what, and how people collaborate, is more an HR question than a technical one.",
+          "timestamp": 4023
+        },
+        {
+          "text": "On top of open-source models plus a good benchmark, post-training gets you a floor above closed-source flagships.",
+          "detail": "Build evals first to find the open-source ceiling; once that ceiling exceeds o-series/Claude-class models, training on top can only do better—a risk-controlled way to decide on vertical in-house models.",
+          "timestamp": 2974
+        }
+      ],
+      "title": "Sharp Takes"
+    },
+    {
+      "id": "stories",
+      "kind": "stories",
+      "items": [
+        {
+          "text": "Workflow Builder evolves into Agent Builder",
+          "detail": "Last summer, Harvey built Workflow Builder: lawyers packaged each step (user input, file uploads, prompts, branching) into structured workflows shared across the whole firm, because models back then were weak and prone to forgetting tasks mid-run. As models improved this year, it was upgraded directly into Agent Builder—a single prompt plus data sources replaces an entire workflow.\nLesson: it's not scary when model progress 'eats' some features of a vertical app; what matters is designing the feature's evolution path in advance, so improving model capability becomes a product-upgrade opportunity.",
+          "timestamp": 1226
+        },
+        {
+          "text": "Winning lawyers' trust with redlines instead of direct rewrites",
+          "detail": "Harvey doesn't overwrite legal documents directly. Like a junior lawyer, it proposes suggested edits (redlines) with explanations and sources, distinguishing who changed what and why (like PRs and commits for engineers). On export, Harvey's edits become the lawyer's own authorship. Lawyers can accept items one by one or just keep them as track history.\nLesson: the delivery format of an AI product determines trust—spot-the-differences-style direct rewrites add work for lawyers, whereas traceable, suggestion-based edits actually shrink the workload.",
+          "timestamp": 760
+        },
+        {
+          "text": "Specter: turning coding agents into Slack teammates",
+          "detail": "Joey noticed colleagues each running Claude Code/Codex locally—five people solving the same problem repeatedly with unverifiable results. He packaged mainstream coding agent harnesses into a cloud-hosted shared runtime wired into Slack, letting the whole team collaborate in one conversation with full syncs and code traces of agent output. He had a prototype before products like Claude Team.\nLesson: implementation isn't the hard part—rollout is: permission boundaries, security review (can an agent bypass two-person code review?), and data privacy. It's essentially a redesign of the organization.",
+          "timestamp": 3579
+        },
+        {
+          "text": "From big-company pace at Figma/Uber back to a startup",
+          "detail": "Joey enjoyed fast decision-making in Uber's and Figma's early days, but later got stuck in approvals and inter-department tug-of-war. 'People who want to build things' gradually lose the experience of shipping ideas at big companies, so he joined Harvey, which had been founded just over a year earlier.\nLesson: many people leave big companies not because they hate their employer, but to regain the feel of 'I have an idea, I build it, customers use it immediately'—that's a startup's core pull on top talent.",
+          "timestamp": 336
+        }
+      ],
+      "title": "Stories"
+    },
+    {
+      "id": "heuristics",
+      "kind": "heuristics",
+      "items": [
+        {
+          "text": "Vertical apps' top priority: meet customers where they are",
+          "detail": "Pulling users onto a new platform is extremely hard for vertical products. Harvey embeds itself in lawyers' existing Word, Excel, email, and document systems, delivering in the way they already work.",
+          "timestamp": 478
+        },
+        {
+          "text": "Self-check before building in-house models: can your scenario support a post-training environment",
+          "detail": "The test: enough customers and data, taste for that data, and the ability to generate high-quality benchmarks reflecting real usage through simulated scenarios—consider post-training only when all three hold.",
+          "timestamp": 1554
+        },
+        {
+          "text": "Don't let the model grade its own homework",
+          "detail": "LLM-as-judge has a credibility ceiling. If you rely entirely on model scoring, the ceiling of your judgment becomes the ceiling of model progress; you need human labeling cross-validated with model scoring.",
+          "timestamp": 2650
+        },
+        {
+          "text": "When funds are limited, invest in engineering before models",
+          "detail": "There's lots of low-hanging fruit: search latency from 2s down to 200ms, single files to 10 in parallel, files an agent can read from 30 to 3,000—any model gets stronger as a result. Models are an investment validated over long-run gross margins; ROI is low for early-stage companies.",
+          "timestamp": 3332
+        },
+        {
+          "text": "Security boundaries are the crux of shipping agent products",
+          "detail": "Shared multi-user agents must encode security boundaries into the logic: separate public/private permissions, prevent agents from bypassing code-review processes, and ensure 'what you told the agent today, your boss can't get tomorrow'—trust determines how much data users dare to share.",
+          "timestamp": 3851
+        }
+      ],
+      "title": "Playbook"
+    },
+    {
+      "id": "chapters",
+      "kind": "chapters",
+      "items": [
+        {
+          "text": "Opening and Harvey company overview",
+          "detail": "Harvey: $15B valuation, 3,500 customers, 85 countries, 80% of the top 100 US law firms using it; Joey's background (Uber, Figma) and why he joined early-stage Harvey in 2023.",
+          "timestamp": 12
+        },
+        {
+          "text": "Working at a big company vs. an early-stage AI startup",
+          "detail": "From fast decision-making to approval bottlenecks and tug-of-war—why builders choose to return to startups.",
+          "timestamp": 301
+        },
+        {
+          "text": "Harvey's product shape: embedded in lawyers' workflows",
+          "detail": "Beyond the chat box: Word/email/document system integrations; NDA review and playbook learning; redline delivery with an audit trail.",
+          "timestamp": 443
+        },
+        {
+          "text": "The company-name debate and product positioning",
+          "detail": "Why 'Harvey' and not 'Mike' (the associate); positioning around decision-grade insight rather than purely mechanical work.",
+          "timestamp": 940
+        },
+        {
+          "text": "Vertical apps vs. model iteration",
+          "detail": "Harvey got its start on a GPT-3.5 demo that earned early GPT-4 access; Workflow Builder evolving into Agent Builder.",
+          "timestamp": 1080
+        },
+        {
+          "text": "Where in-house models start, and the benchmark moat",
+          "detail": "Why commercialization only happened this year; using synthetic data to simulate legal scenarios for evals; taste for data; benchmarks as a vertical company's strongest moat.",
+          "timestamp": 1337
+        },
+        {
+          "text": "Model selection and the small-but-excellent specialist strategy",
+          "detail": "Picking the best open-source model per niche (Kimi, Gemma, DeepSeek, etc.) and post-training each, orchestrated by an agent layer; the partnership ecosystem with the labs.",
+          "timestamp": 1696
+        },
+        {
+          "text": "Building legal evals: talent pools and labeling",
+          "detail": "Yes/No accumulation by the internal legal team (like Cursor Tab), expanding via an external benchmark crowd, and cross-validation with LLM-as-judge.",
+          "timestamp": 2367
+        },
+        {
+          "text": "Talent structure: from application company to model company",
+          "detail": "The gap isn't researchers but domain understanding; lawyers writing eval engines themselves with coding agents; pitfalls of model training and the open-source floor test.",
+          "timestamp": 2759
+        },
+        {
+          "text": "Engineering vs. model investment and the business logic",
+          "detail": "Low-hanging fruit first; models matter for long-term gross margins and IPO logic; OpenAI investors don't interfere with model choices.",
+          "timestamp": 3189
+        },
+        {
+          "text": "Specter: cloud-shared agents and organizational change",
+          "detail": "A multi-user collaborative agent inside Slack; the rollout challenges of permissions and security boundaries; thinking about organization products for the AI era.",
+          "timestamp": 3509
+        },
+        {
+          "text": "Small-firm strategy and closing",
+          "detail": "Why Harvey sticks with institutional large customers rather than self-serve small firms; preview of the AI Engineering conference in Shanghai.",
+          "timestamp": 4023
+        }
+      ],
+      "title": "Chapters"
+    }
+  ],
+  "summary": "This episode features Joey Wang from Harvey sharing a front-line account of training large models at this legal AI company valued at $15 billion, serving roughly 3,500 customers across 85 countries (about 80% of the top 100 US law firms use it). Harvey's core product is more than a chat box—it is deeply embedded in lawyers' real workflows: connecting to email, Word, Excel, and document management systems, learning each firm's own playbook, and delivering results as redlines (suggested edits plus explanations plus source citations) rather than direct overwrites, keeping lawyers in review and in trust at every step.\n\nHarvey's relationship with models is mutually reinforcing: its founders used GPT-3.5 to build a legal demo that impressed OpenAI, earning early GPT-4 access as the company's launchpad. Today Harvey has in turn become the evals expert on legal matters for model providers, collaborating deeply with the major labs. Facing the classic question of whether model progress will steamroll vertical applications, Joey sees model advancement as a tailwind rather than a threat—some features (like Workflow Builder) are naturally superseded by improving agent capabilities and upgraded into Agent Builder.\n\nOn in-house models: Harvey didn't just start this year—it has been doing legal model research all along, and only reached commercial viability this year. The key prerequisites are: enough customers, deep understanding of customer scenarios, and the ability to build benchmarks reflecting real legal work via simulation (synthetic data). With benchmarks in place, you can see which open-source model (Kimi, Gemma, DeepSeek, etc.) performs best in which niche, then do post-training on those small-but-excellent specialized models, orchestrated and dispatched by a strong agent layer—much like how companies organize work across teams.\n\nJoey stresses that benchmarks are a vertical company's deepest moat: general-purpose benchmarks gradually drift from real-world usage, while Harvey keeps its evals aligned with—even ahead of—user scenarios through Yes/No judgments accumulated by its internal legal team, labeling from an external legal talent pool, and cross-validation with LLM-as-judge. Whether a model is good is ultimately proven by whether users use it; understanding domain taste—like knowing that lawyers want long, thorough answers with citations—matters more than simply piling on data.\n\nOn the split between engineering and model investment, Joey believes users perceive engineering improvements far more than model gains, and lots of low-hanging fruit (search dropping from 2 seconds to 200ms, parallel file retrieval going from 30 to 3,000 files) immediately amplifies any model's effectiveness; models, meanwhile, are a long-term investment tied to future gross margins and the logic of being a public company. He also discusses Specter, an internal product he built: packaging coding agent harnesses into cloud-hosted, Slack-based collaborative teammates—where the hard part isn't the implementation but the organizational design of permissions and security boundaries."
+}
