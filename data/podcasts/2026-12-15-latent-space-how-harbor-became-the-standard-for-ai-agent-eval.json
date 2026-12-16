@@ -1,0 +1,1040 @@
+{
+  "slug": "2026-12-15-latent-space-how-harbor-became-the-standard-for-ai-agent-eval",
+  "title": "Harbor成为AI智能体评测事实标准：从开源框架到Manifest公司的以评估驱动开发革命",
+  "displayTitle": "Harbor成为AI智能体评测事实标准：从开源框架到Manifest公司的以评估驱动开发革命",
+  "englishTitle": "How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest",
+  "show": "Latent Space",
+  "showId": "latent-space",
+  "showName": "Latent Space",
+  "showRaw": "Latent Space",
+  "host": "swyx & Alessio Fanelli",
+  "publisher": "Latent Space",
+  "shelf": "AI 访谈与研究",
+  "guest": "Alex Shaw（Manifest联合创始人，Harbor开源框架与Terminal Bench缔造者）",
+  "date": "2026-12-15",
+  "category": "AI 前沿",
+  "sourceLang": "en",
+  "summary": "本期节目是主播与Alex Shaw的特别对谈，宣布围绕开源评测框架Harbor成立新公司Manifest，提供托管版Harbor及生产级基础设施。Harbor从二月份被主播预言'将统治RL基础设施和评测版图'，如今已成为智能体评测的事实标准，每周处理超过六百万亿token，token支出超过四亿美元，规模已达OpenRouter的两倍。\n\nHarbor的起源来自Terminal Bench团队的两个关键领悟：计算机上几乎任何任务都可表示为终端任务；单一基准无法覆盖所有用例，因此把构建工具开放给社区更具可扩展性。Harbor的任务格式保持稳定不做破坏性变更，同时持续增加云端沙箱扩展（从本地8-10个rollout扩展到云端数百个）、多步骤里程碑验证、模拟用户等重要功能。\n\n在质量方面，团队建立了严格的QA流程，包括用前沿模型做红队测试、让智能体尝试作弊再用另一个智能体验证等'评估的评估'机制，全部在开源环境下透明进行。Jason Wei甚至发推称，贡献一个Terminal Bench任务比在Nature发表大多数论文对世界的贡献更大。团队还推出了TB Science等垂直基准，但坦言公开基准的时代可能正在转变，企业自建评估体系将成主流。\n\nManifest的核心理念是'以评估驱动开发'：软件实现不再是瓶颈，人的角色转变为像经理一样为智能体团队设定目标并验证结果。把业务成果和'什么是好'的判断编码进评估验证器的能力，将决定企业在AI时代的竞争优势。Harbor Hub产品覆盖发布、运行、检查、比较、排名五步流程，API优先设计，智能体使用量已占平台大部分。\n\n节目最后讨论了推理支出的经验法则（Brandon Foody提出：超1000万美元就该认真建评估体系，超1亿美元就该做后训练），以及招聘哲学——编程智能体能把10倍工程师变成100倍工程师，但不会把1倍变成10倍，因此仍要追寻在在意维度上最优秀的人才。",
+  "sourceUrl": "https://latent.space/p/harbor/",
+  "sourceLabel": "latent.space",
+  "youtubeUrl": "https://www.youtube.com/watch?v=RCHv_id4yJU",
+  "sections": [
+    {
+      "id": "summary",
+      "kind": "summary",
+      "paragraphs": [
+        "本期节目是主播与Alex Shaw的特别对谈，宣布围绕开源评测框架Harbor成立新公司Manifest，提供托管版Harbor及生产级基础设施。Harbor从二月份被主播预言'将统治RL基础设施和评测版图'，如今已成为智能体评测的事实标准，每周处理超过六百万亿token，token支出超过四亿美元，规模已达OpenRouter的两倍。",
+        "Harbor的起源来自Terminal Bench团队的两个关键领悟：计算机上几乎任何任务都可表示为终端任务；单一基准无法覆盖所有用例，因此把构建工具开放给社区更具可扩展性。Harbor的任务格式保持稳定不做破坏性变更，同时持续增加云端沙箱扩展（从本地8-10个rollout扩展到云端数百个）、多步骤里程碑验证、模拟用户等重要功能。",
+        "在质量方面，团队建立了严格的QA流程，包括用前沿模型做红队测试、让智能体尝试作弊再用另一个智能体验证等'评估的评估'机制，全部在开源环境下透明进行。Jason Wei甚至发推称，贡献一个Terminal Bench任务比在Nature发表大多数论文对世界的贡献更大。团队还推出了TB Science等垂直基准，但坦言公开基准的时代可能正在转变，企业自建评估体系将成主流。",
+        "Manifest的核心理念是'以评估驱动开发'：软件实现不再是瓶颈，人的角色转变为像经理一样为智能体团队设定目标并验证结果。把业务成果和'什么是好'的判断编码进评估验证器的能力，将决定企业在AI时代的竞争优势。Harbor Hub产品覆盖发布、运行、检查、比较、排名五步流程，API优先设计，智能体使用量已占平台大部分。",
+        "节目最后讨论了推理支出的经验法则（Brandon Foody提出：超1000万美元就该认真建评估体系，超1亿美元就该做后训练），以及招聘哲学——编程智能体能把10倍工程师变成100倍工程师，但不会把1倍变成10倍，因此仍要追寻在在意维度上最优秀的人才。"
+      ],
+      "title": "核心摘要"
+    },
+    {
+      "id": "quotes",
+      "kind": "quotes",
+      "title": "金句",
+      "items": [
+        {
+          "text": "如果你不在RLFT行业，你根本无法理解Harbor框架有多快就完全统治了RL基础设施和评测的版图。",
+          "detail": "主播二月份在社区聚会后的推文，如今被证实：Harbor已成为智能体评测的事实标准。",
+          "timestamp": 237
+        },
+        {
+          "text": "计算机上几乎任何东西都可以表示为一个Terminal Bench任务，这是个相当深刻的领悟。",
+          "detail": "Harbor起源的核心洞察：终端任务的通用性使其可覆盖几乎全部计算机工作。",
+          "timestamp": 309
+        },
+        {
+          "text": "贡献一个Terminal Bench任务比在Nature上发表大多数论文更算是给世界做的贡献。",
+          "detail": "Jason Wei的推文：考虑到各大实验室都在训练中用Terminal Bench爬山优化，高质量任务的价值极高。",
+          "timestamp": 1191
+        },
+        {
+          "text": "如果你在做基础设施，那么破坏性变更就是你能对用户做的最糟糕的事情。",
+          "detail": "引用Guillermo Rauch谈Vercel：Harbor坚持不做重大破坏性变更，让用户能持续在已有成果上构建。",
+          "timestamp": 460
+        },
+        {
+          "text": "你将业务成果编码进评估中的能力，将决定你的公司在AI时代是否拥有竞争优势。",
+          "detail": "Manifest的使命陈述：评估驱动开发是新的范式，评估是唯一的事实来源。",
+          "timestamp": 2006
+        },
+        {
+          "text": "招聘人才，只问是否遇到，不问是否需要。",
+          "detail": "洛克菲勒名言被用来描述Manifest的招聘哲学：保持精简，遇见杰出人才就吸纳。",
+          "timestamp": 2790
+        }
+      ]
+    },
+    {
+      "id": "contrarian",
+      "kind": "contrarian",
+      "title": "非共识",
+      "items": [
+        {
+          "text": "公开基准测试的价值正在消亡，企业内部评估才是未来。",
+          "detail": "常见看法：公开排行榜是衡量模型好坏的关键方式。Shaw认为基准对非实验室人士的主要价值将转移为企业内部评估体系，前沿实验室将改用'解决了千禧年难题'式的新颖突破做营销。",
+          "timestamp": 761
+        },
+        {
+          "text": "编程智能体能把10倍工程师变成100倍，但不能把1倍变成10倍。",
+          "detail": "常见看法：AI让所有人能力均等提升。实际观察显示AI放大的是顶尖人才的杠杆，招聘仍应追寻某维度上最优秀的人。",
+          "timestamp": 2751
+        },
+        {
+          "text": "人的角色正从写代码回归到'经理/高管'——设定目标并验证结果。",
+          "detail": "常见看法：AI时代工程师仍以实现为主。Manifest认为实现不再是瓶颈，选定目标、验证产出的能力才是核心竞争力。",
+          "timestamp": 1870
+        },
+        {
+          "text": "AI智能体占了评估平台使用量的大部分。",
+          "detail": "常见看法：评估工具主要供人类研究者使用。Harbor Hub API优先，智能体代替人运行实验，人类只做高层判断，形成递归自我改进。",
+          "timestamp": 2289
+        }
+      ]
+    },
+    {
+      "id": "hotTakes",
+      "kind": "hotTakes",
+      "title": "暴论",
+      "items": [
+        {
+          "text": "理想未来：人类只创建eval，其余全部由智能体自动完成。",
+          "detail": "北极星愿景：eval'编译'成智能体或模型，迭代、训练甚至从零构建harness都由智能体完成，像JEPA风格的上下文优化循环。",
+          "timestamp": 2539
+        },
+        {
+          "text": "Harbor每周token量是OpenRouter的两倍，年token支出近200-250亿美元。",
+          "detail": "开源遥测显示Harbor已占全行业推理支出的个位数百分比，评测基础设施的规模远超想象。",
+          "timestamp": 3270
+        },
+        {
+          "text": "让智能体'尝试作弊'时，它有时太急于作弊反而直接把任务解决了。",
+          "detail": "红队测试中的讽刺现象：智能体会在最后假装作弊，等于对反作弊检查本身进行奖励劫持，需要第三个智能体来核实。",
+          "timestamp": 1311
+        },
+        {
+          "text": "贡献一个Terminal Bench任务≈发一篇Nature论文。",
+          "detail": "毫不掩饰的宣传：高地位的研究贡献新形态就是创建高质量评测任务。",
+          "timestamp": 1191
+        }
+      ]
+    },
+    {
+      "id": "stories",
+      "kind": "stories",
+      "title": "实战故事",
+      "items": [
+        {
+          "text": "Nicholas Carlini的一封信奠定了质量文化",
+          "detail": "Terminal Bench早期，Nicholas Carlini发消息说'我在所有这些任务里都发现了bug，马上去把它们全修好'，团队只好手动修完所有任务（当时编程智能体还不擅长此事）。这让他们意识到质量才是北极星，比数量和一切都重要。\n启示：早期引入高标准的严苛审稿人，能为项目文化定调；质量护城河是基准测试信誉的根基。",
+          "timestamp": 1275
+        },
+        {
+          "text": "Terminal Bench 0.1意外爆红导致版本号错位",
+          "detail": "团队原本只打算放出少量任务收集反馈，预发布时公司反响不一，但发布后被采用得太广泛，导致原计划的'真正批次'只能叫Terminal Bench 2。\n启示：产品一旦被广泛采用，命名和版本策略就要迁就用户认知，而非原始计划。",
+          "timestamp": 710
+        },
+        {
+          "text": "验证任务比解任务更难：Carlini的困惑",
+          "detail": "Terminal Bench 3扩展到一般知识工作后，Carlini说'验证任务更难了，因为TB2里我几乎能亲手解出所有题目'——而Shaw根本解不出TB2的题。说明任务难度已超出个人专家能力范围。\n启示：当任务难度超出任何个人能力时，需要建立分布式专家审稿与多流程验证体系。",
+          "timestamp": 1136
+        },
+        {
+          "text": "路德维希的实验室方法论：先花离谱多的时间搭对基础设施",
+          "detail": "路德维希·施密特在每个项目开始时会花多得离谱的时间把基础设施搭到正确无误，让团队 afterwards能快速、有信心地迭代。这一方法论成为Manifest文化的核心。\n启示：实证研究项目的成败往往取决于迭代基础设施的质量；好的基础设施既是加速器也是老师。",
+          "timestamp": 3089
+        }
+      ]
+    },
+    {
+      "id": "heuristics",
+      "kind": "heuristics",
+      "title": "经验法则",
+      "items": [
+        {
+          "text": "推理支出1000万/1亿美元分界线",
+          "detail": "Brandon Foody法则：低于1000万美元不用想太多；超过1000万应认真建评估体系并选对模型；超过1亿应对用例做模型后训练，推动自己的帕累托前沿。",
+          "timestamp": 3321
+        },
+        {
+          "text": "评估省钱技巧：主成分分解+提前终止+英雄跑",
+          "detail": "把eval分解找出代表分数差异大部分的少数任务先跑，筛出候选后只对最有希望的做一次完整'英雄跑'，类似预训练领域的实验选择策略。",
+          "timestamp": 2628
+        },
+        {
+          "text": "人类证明写作法",
+          "detail": "想证明文字是人写的：保留拼写错误、内嵌到位的引用、打破三段法则、长短句交替、骂脏话——核心是以'可验证为人类'的方式保持高困惑度，同时展示与读者生活在同一世界。",
+          "timestamp": 1577
+        },
+        {
+          "text": "用A/B偏好比较提取专家隐性标准",
+          "detail": "人比较A和B比单独评判A擅长得多；在偏好选择时附一句理由，就能逐步积累成可编码进验证器的显性标准——这是从专家身上提取'什么是好'的最可持续方式。",
+          "timestamp": 1809
+        },
+        {
+          "text": "基础设施框架永远不做破坏性变更",
+          "detail": "学Vercel哲学：持续加功能但让用户能在旧成果上继续构建，'零点零点某个巨大的数字'式版本号。",
+          "timestamp": 460
+        }
+      ]
+    },
+    {
+      "id": "chapters",
+      "kind": "chapters",
+      "title": "章节脉络",
+      "items": [
+        {
+          "text": "开场：Manifest公司发布与Harbor规模数据",
+          "detail": "从NeurIPS归来，宣布Harbor成为评测事实标准，Manifest正式成立，每周600万亿token、4亿美元支出。",
+          "timestamp": 0
+        },
+        {
+          "text": "Harbor的统治之路与设计哲学",
+          "detail": "从Terminal Bench起源、'万物皆终端任务'的领悟，到不做破坏性变更、云端沙箱扩展、多步骤验证、模拟用户等功能演进。",
+          "timestamp": 165
+        },
+        {
+          "text": "Terminal Bench版本史与公开基准的未来",
+          "detail": "TB1意外爆红到TB4.1、TB5在路上；公开基准价值转向企业内部评估，TB Science开拓科学计算垂直领域。",
+          "timestamp": 667
+        },
+        {
+          "text": "质量体系：任务即论文级贡献",
+          "detail": "Jason Wei的Nature对比推文；Carlini质量文化、红队作弊测试的'评估的评估'、开源透明审稿流程。",
+          "timestamp": 1209
+        },
+        {
+          "text": "题外话：人类证明写作法",
+          "detail": "从审稿人简介拼写错误引出如何写出'可验证为人类'的文字，以及用A/B偏好提取专家标准的评估方法论。",
+          "timestamp": 1559
+        },
+        {
+          "text": "Manifest与评估驱动开发",
+          "detail": "软件实现不再是瓶颈，人转为设定目标与验证；Harbor Hub的发布-运行-检查-比较-排名五步流程，API优先与智能体主导使用。",
+          "timestamp": 1870
+        },
+        {
+          "text": "北极星愿景与成本优化",
+          "detail": "人类只建eval、智能体自动爬山的终极愿景；主成分分解、提前终止、JEPA式帕累托选择算法。",
+          "timestamp": 2539
+        },
+        {
+          "text": "招聘、客户与收尾",
+          "detail": "10倍变100倍的人才观、洛克菲勒招聘名言；数据实验室/模型实验室/智能体开发商/面向智能体的SaaS四类客户；Databricks类比与投资人轶事。",
+          "timestamp": 2731
+        }
+      ]
+    }
+  ],
+  "transcript": [
+    {
+      "timestamp": 0,
+      "text": "大家好，我们从NeurIPS回来了，这一趟下来，关于年度顶级研究的讨论真是让人眼花缭乱。你们中的很多人收听了我们的AlphaHive百篇最佳论文那一期，感谢大家给我们的积极反馈。",
+      "original": "Hey everyone, we're back from NeurIPS, and it was a whole whirlwind of discussing all the top research of the year. You've-- many of you tuned in to our AlphaHive, uh, Top one hundred Papers episode, and thanks for all the positive feedback."
+    },
+    {
+      "timestamp": 12,
+      "text": "一个重要的启示就是我現在在屏幕上展示的这个：大家逐渐认识到Harbor已经成为智能体评测的事实标准。这是我引用的一个非Harbor员工的话。如果你一直在听我们播客，就知道我们和Harbor团队内部基准测试一直关系密切，因为我们在二月份就指出了这一点。当我们和他们做播客的时候，我就说过这很可能有朝一日会变成一家公司，而今天他们正式宣布了这家公司。",
+      "original": "One of the big takeaways is something I'm showing on screen now, that people are taking away that Harbor is the de facto standard for agent evals. This is for someone who doesn't work for Harbor, and you know if you've been listening to the pod for a while, we've been very close to the Harbor team internal bench because we also called this out in February. And s- this is something that, uh, when we actually did the podcast with them, I called out as something that's probably going to be a company someday, and today they're announcing that company."
+    },
+    {
+      "timestamp": 39,
+      "text": "它叫Manifest，基本上就是托管版的Harbor，外加围绕它的所有生产级基础设施。同时他们还公布了一些相当惊人的数据：Harbor现在每周处理超过六百万亿token，token支出超过四亿美元。这既展示了与当今模型打交道所需的评测基础设施规模之大，也说明了构建评测和训练下一代模型的需求之巨。",
+      "original": "It's called Manifest, and it's basically hosted Harbor. There's all the production infrastructure around it, uh, but also they're announcing some pretty shocking statistics. Harbor now processes over six hundred trillion tokens and over four hundred million dollars in token spend per week, and that just shows the sheer amount of eval infrastructure that is needed to work with today's models, but also build evals and train, uh, the next gen-generation of models."
+    },
+    {
+      "timestamp": 64,
+      "text": "他们还推出了Harbor Hub，我们在那期节目里也聊过，它基本上让管理强化学习环境、rollout和结果变得简单。我认为这对模型厂商和智能体开发商都很有吸引力。这也是大家对这个领域发展方向认知中一个有点被低估的方面。",
+      "original": "Um, they're also launching Harbor Hub, which we talk about in the episode, which basically makes managing RL environments, rollouts, and results simple. And I think that's something that is interesting to both model makers and agent makers. That's also something that's like a little bit underappreciated about where all this is going."
+    },
+    {
+      "timestamp": 80,
+      "text": "智能体评测确实非常不同。我们在很早很早之前的“评测101”那一期里提到过一些，后来又有“评测201”那一期。你可以把这期看作“评测301”，也就是我们对评测话题的2026年更新版。所以我们很高兴能带给大家这期节目。这是我们在悉尼远程录制的，聊的就是Harbor。",
+      "original": "Agentic evals are definitely very different. We covered this a little bit in a very, very early on Evals 101 episode, and then there was Evals 201 episode. You could sort of view this as Evals 301, the twenty twenty-six update of our evals coverage. And so, uh, we're excited to bring you this episode. We recorded this remotely while in Sydney talking about Harbor."
+    },
+    {
+      "timestamp": 101,
+      "text": "在悉尼期间我还特别高兴做了一件事，那就是拜访了Atlassian，因为那是他们的总部所在地。他们有一批高管在那里畅谈AI的未来。接下来几天我们还会发布一期与他们的CEO Mike Cannon-Brookes的节目。",
+      "original": "The other thing I really enjoyed doing while in Sydney was meeting Atlassian because that's where they're headquartered, and they had a bunch of execs talking about, uh, the future of AI down there. And we're actually releasing an episode with Mike Cannon-Brookes, their CEO, uh, in the coming days."
+    },
+    {
+      "timestamp": 114,
+      "text": "在悉尼，我看到了很多关于他们在AI产品理念上的前瞻思考，以及各类企业和AI原生团队是如何在他们的工作流程中——特别是使用Jira——开展工作的。所以我非常高兴能与Atlassian合作，为大家带来今天这期节目。现在没人还在等代码了。",
+      "original": "And in Sydney, I saw a lot about how they're being forward-thinking in their AI product philosophy and how both enterprises and AI native teams are using them, uh, using Jira specifically in their process. So I'm very happy to work with Atlassian to bring you today's episode. Nobody's waiting on code anymore."
+    },
+    {
+      "timestamp": 128,
+      "text": "难的是上下文，以及了解你的智能体做了什么、为什么这么做，尤其是当你同时运行十个智能体，而且你团队里每个人也都是如此的时候。借助Atlassian的Jira，像Claude Code、Cursor和Codex这样的智能体都会从规格说明和团队决策出发，无论是你亲自分配任务，还是它是自动循环的一部分。",
+      "original": "The hard part is context and knowing what your agents did and why, especially when you're running ten at once, and so is everyone on your team. With Jira by Atlassian, agents like CloudCode, Cursor, and Codex start with the spec and your team's decisions, whether you assign the work yourself or it's part of a loop."
+    },
+    {
+      "timestamp": 142,
+      "text": "每个会话都有记录，所以你能看到每个智能体做了什么、为什么这么做。管理你的智能体集群，同时保留所有凭证。了解更多请访问jira.dev。现在进入正题。大家好，我们今天在远程录音室为一特别的录一档特别节目，主角是一家特别的。Alex Shaw，欢迎回来。谢谢邀请。今天我们要宣布什么？",
+      "original": "Every session is tracked, so you see what e-each agent did and why. Manage your agent swarm, but keep the receipts. Learn more at jira.dev. Now on to the episode. [upbeat music] Hello, everyone. We are in the remote studio today recording a special episode for a special company. Alex Shaw, welcome back. Thanks for having me. What are we announcing today?"
+    },
+    {
+      "timestamp": 165,
+      "text": "是的，我们要宣布成立新公司，围绕我们在Harbor上所做的许多工作展开。Harbor是我们的开源框架，用于构建强化学习环境，并将其用于训练和评估。这家公司名叫Manifest，Manifest的存在意义是帮助把企业的挑战转化为AI能够解决并不断爬坡优化的问题。",
+      "original": "Yeah, we are announcing our new company that we're starting around a lot of the work that we've done with Harbor, our open source framework for building RL environments and running them for training and evaluation. The company is named Manifest, and Manifest exists to help turn companies' challenges into problems that AI can solve and hill climb."
+    },
+    {
+      "timestamp": 193,
+      "text": "更具体地说，我们正在构建工具和基础设施，帮助衡量、塑造和引导智能，使其贯穿于各种不同的经济应用场景。恭喜你们取得的进展——我是说，我早就知道这会成为一家公司。我们在报道Terminal Bench的时候就关注过你们，Terminal Bench 2发布时我们也一直跟进。",
+      "original": "So more specifically, we're building tools and infrastructure to help measure and shape and direct intelligence to be used throughout all sorts of different economic use cases. Congrats on the progress and the-- I mean, I knew that this is gonna be a company. We covered you guys in, you know, when we, when we covered Terminal Bench, and we've been there for Terminal Bench two."
+    },
+    {
+      "timestamp": 218,
+      "text": "现在你们应该到4.1了，我记得这是最新版本。我想是4，4.1，然后5也在路上。5确实在路上。所以这些进展我们都应该好好聊聊。但首先，我想稍微回顾一下那条有趣的推文——我想是二月份，我当时参加了你们的其中一场社区聚会。",
+      "original": "Now you're at four point one, I think is the latest. I think four, four point one, and five is on the way. Five is on the way. So we should cover all that progress. But first of all, I wanna sort of throw it back a little bit to this fun tweet where I think in February, I was attending one of your community meetups."
+    },
+    {
+      "timestamp": 237,
+      "text": "我说过：“如果你不在RLFT行业，你根本无法理解Harbor框架有多快就完全统治了RL基础设施和评测的版图。”那么问题来了：你们是如何统治RL基础设施和评测版图的？（笑）你们是怎么做到的？",
+      "original": "And I said, \"If you're not in the RLFT industry, you do not understand how quickly Harbor Framework has come to completely dominate the landscape right now for RL Infra and evals.\" So the question is: How did you come to dominate the landscape for RL Infra and evals? [chuckles] How'd you do it?"
+    },
+    {
+      "timestamp": 251,
+      "text": "有意思的是，我当时甚至不在那个聚会上，而且那其实也不是我们办的聚会。我记得是Modal和Prime Intellect，或者说是Prime Intellect的Will在场。对，对。不过这是个好问题。说实话，我们构建Terminal Bench的时候，谈论强化学习环境或者智能体评测这类话题的人并不多。",
+      "original": "You know, the, the funny thing about this is I wasn't even at this meetup, and it actually wasn't even our meetup. I think it was Modal and Prime Intellect or Will from Prime Intellect was there. Yeah. Yeah. But yeah, it's, it's a good question. I mean, to be honest, when we built Terminal Bench, there were not a lot of people talking about RL environments or these, like, agent evaluations and things like that."
+    },
+    {
+      "timestamp": 278,
+      "text": "当时流行的还是聊天补全式的评测。即使是SWE-bench——我认为那是第一个真正意义上的智能体评测——最初的设计也只是一个聊天补全任务：用某种检索算法尽可能抓取相关文件，塞进模型的上下文窗口，调用一次模型，希望它返回一个格式良好的diff，然后这个diff就成为代码修改，再拿去对照原始PR作者写的单元测试进行验证。",
+      "original": "It was really these, like, chat completion evaluations. Even Swebench, which I would consider like the first true agent evaluation, was originally formulated to just be like a chat completion, where you would, like, use some retrieval algorithm to grab as many of the relevant files as possible, stuff them into the context window of the model, do one model call where hopefully it comes back with a well-formatted diff, and then that becomes the code change that goes and gets tested against the unit test that the original PR author wrote."
+    },
+    {
+      "timestamp": 309,
+      "text": "所以Terminal Bench就是我们最初表达这样一种观点的方式：“嘿，一个理论上智能体可以用终端解决的、超级通用的计算机任务，应该长什么样？”于是就有了Terminal Bench数据集。而且在构建Terminal Bench的早期，我们就意识到，计算机上几乎任何东西都可以表示为一个Terminal Bench任务，这是个相当深刻的领悟。",
+      "original": "So Terminal Bench was like our way of first saying, \"Hey, what does a super general purpose task on a computer look like that an agent could, in theory, solve with a terminal?\" And then that became the Terminal Bench dataset. And when we were building Terminal Bench pretty early, we realized that you could take almost anything on a computer and represent that as a Terminal Bench task, so that was kind of a profound realization."
+    },
+    {
+      "timestamp": 336,
+      "text": "然后我们意识到的第二件事大概是：当时八十个任务的数据集，无论如何都不可能代表你在计算机上能做的一切。而且作为基准测试的构建者，我们也没有现实可行的办法去构建一个能覆盖如此广泛分布的单一基准。这正是推动我们想要构建Harbor的最初原因——",
+      "original": "And then maybe the second thing that we realized is there's just no way that you can build a dataset of eighty tasks at the time that represents everything you can do on a computer. And there is no realistic way that we, as benchmark builders, could build a single benchmark that represents that broad of a distribution. So that is the original thing that pushed us towards wanting to build Harbor."
+    },
+    {
+      "timestamp": 360,
+      "text": "在我们已有的Terminal Bench工作之上。当时的想法是：把我们用来构建Terminal Bench的工具交给大家，让他们能够为自己特别关心的用例构建基准测试——不管是因为与他们的研究相关，还是与他们的公司相关——这样会是评测人类知识工作这一广阔领域的一种更具可扩展性的方式。",
+      "original": "On top of our existing work Terminal Bench. And the idea there was give everybody the tools that we use to build Terminal Bench so, so that they can build benchmarks for the use cases that they specifically care about because it's relevant to their research or it's relevant to their company, and that that would be a much more scalable way of benchmarking the vast domain of human knowledge work."
+    },
+    {
+      "timestamp": 384,
+      "text": "我想，在合适的时机以易于获取的方式提供这些工具，让人们的生活更轻松，并帮助他们把自己关心的结果表达成可以量化、可以持续优化的指标，这确实引起了社区的共鸣，从那以后就一发不可收拾了。是的。我们在之前和你们一起做的那期播客里讲过一些这方面的内容。",
+      "original": "And I guess having those tools at the right time in an accessible way that made people's lives easier and helped them to express the types of outcomes that they cared about as something measurable that they could hill climb, struck a chord with the community, and it's been kind of off to the races ever since. Yeah. So we covered some of that in the, the original podcast that we did with you guys."
+    },
+    {
+      "timestamp": 409,
+      "text": "我肯定建议大家直接去看文档，因为 Harbor-Harbor 任务格式其实很好理解。我基本上总是把人往那里引，对吧？它有点像一个标准规范。它有演变吗？我不确定我是否跟上了所有进展。今年有什么重大变化吗？没有重大变化。",
+      "original": "Definitely I would encourage people to just check out the docs 'cause it's a pretty straightforward understanding of the Harb-Harbor task format. I always basically refer people to this, right? Like it's, it's kind of like a, a standard spec. Has it evolved? I don't know if I'm, I'm caught up on everything that's happened. Has there, have there been any major changes this year? There have been no major changes."
+    },
+    {
+      "timestamp": 431,
+      "text": "我们尽量不做重大变更。我听过一期播客，或者可能是 Guillermo Rauch 的主题演讲，有人问他：\"如果给 Vercel 做语义化版本，会是什么样？有多少个补丁更新、多少个次要更新、多少个重大更新？\"因为人们总说\"你必须不断重塑你的公司\"。他说：\"我们会是零点零点某个巨大的数字\"，因为他说：\"如果你在做基础设施，如果你在做框架，那么破坏性变更就是你能对用户做的最糟糕的事情。\"",
+      "original": "We try not to have major changes. I was listening to a podcast, or maybe it was like a keynote from Guillermo Rauch, and somebody asked him like, \"What would the semantic version of Vercel be like? Is it like how many patch updates, how many minor updates, how many major updates?\" 'Cause people are saying like, \"You constantly need to reinvent your company.\" And he said, \"We would be zero point zero point some massive number,\" because he said, \"If you're building infrastructure, if you're building frameworks, then breaking changes are the worst possible things that you could do to your users.\""
+    },
+    {
+      "timestamp": 460,
+      "text": "所以你总是在尝试添加新功能，但要以一种让人们能够继续在他们过去构建的基础上进行构建的方式。所以没有真正重大的破坏性变更。不过我们确实加了很多功能，对吧？我们刚发布时，只有非常基础的 rollout 功能。",
+      "original": "So you're always trying to add new features, but in such a way that people can continue to build on the stuff that they built in the past. So there's been no real like major breaking changes. We have added a lot of features though, right? When we first shipped it, it was very basic rollouts."
+    },
+    {
+      "timestamp": 477,
+      "text": "我认为从 Terminal Bench 到 Harbor 的过程中，我们添加的一个主要功能是可以把部分环境卸载到云端沙箱，这让你可以从本地大概八到十个 rollout 扩展到云端数百个 rollout。",
+      "original": "I think one of the major features we added going from Terminal Bench to Harbor was the ability to offload some of the environment to a cloud sandbox, and that let you scale from maybe eight to 10 rollouts locally to hundreds of rollouts in the cloud."
+    },
+    {
+      "timestamp": 491,
+      "text": "我们添加了多步骤任务，这样你可以加入基于里程碑的验证。所以对于超长的 rollout，你不用等到最后才知道智能体在头五分钟就搞砸了。我们还添加了模拟用户。所以这些是不同类型的——顺便问一下，在现代语境下，\"超长\"是多长？好问题。嗯，超长，大概是几天或者一天。",
+      "original": "We added multi-step tasks, so you could add like milestone-based verification. So for a super long rollout, you don't have to, like wait till the very end to know that the agent messed up in the first five minutes. We added simulating users. So these are different types of- By the way, just to check, what is super long in, in modern context? It's a good question. I mean, super long, maybe days or a day."
+    },
+    {
+      "timestamp": 518,
+      "text": "很多沙箱提供商的基础设施其实仍有 24 小时的上限。所以这说明大多数使用它的人的 rollout 都不超过 24 小时，不过我觉得这很快也会改变。抱歉，你说\"很快改变\"是什么意思？他们想做持续多天的任务？是的。",
+      "original": "A lot of the sandbox providers actually still have a 24-hour limit on their infrastructure. So that tells you most people using that are doing less than 24-hour long rollouts, but I think that will change soon as well. Sorry, what do you mean change soon? Like they wanna do multi-day? Yeah."
+    },
+    {
+      "timestamp": 534,
+      "text": "我觉得大家对越来越长时程的 rollout 感兴趣，而会改变的是，我认为很多沙箱提供商会支持更长时程的 rollout，会取消那些 24 小时的限制。抱歉，我在你讲模拟之前打断了你。是的。我想说的是，模拟用户是现在人们可以在 Harbor 里做的另一种类型的 rollout。",
+      "original": "I think people are interested in longer and longer horizon rollouts, and the thing that will change is I think a lot of the sandbox providers will enable longer horizon rollouts. They'll get rid of those 24-hour limits. And sorry, I interrupted you before you went on to simulation. Yeah. I think I was saying simulating users is another type of rollout that people can do in Harbor now."
+    },
+    {
+      "timestamp": 554,
+      "text": "通常在 Harbor 里，有一个指令、一个环境、一个在该环境中运行的智能体，然后是在智能体完成工作后运行的一些验证流程。但在模拟用户的情况下，更像是有一条描述任务意图的指令。",
+      "original": "So it's like typically in Harbor, there's an instruction, an environment, an agent that runs inside that environment, and then some verification process that runs after the agent completes its work. But in the simulated user case, it's more like there's this instruction of what the task is intending to, you know, intends for the agent to do."
+    },
+    {
+      "timestamp": 573,
+      "text": "这条指令会先传给一个实际扮演用户角色的智能体，然后这个模拟用户在整个 rollout 过程中逐渐与真正执行任务的智能体交互。所以这是在模拟真实的交互式编码智能体会话，而这正是人们实际使用编码智能体所做的很多工作的代表。我很惊讶居然没有人……",
+      "original": "That gets passed to an agent that's actually simulating a user first, and then that simulated user slowly interacts with the actual agent that's completing the task over the course of the entire rollout. So it's simulating like this actual interactive coding agent session, which is representative of a lot of the work that people actually do with coding agents. I'm surprised no one's, no one's..."
+    },
+    {
+      "timestamp": 595,
+      "text": "这是我第一次遇到这样的东西。这非常、非常常见。就像……多轮对话就需要这个。对，没错。肯定有其他研究者做过这方面的工作，也有其他框架可能以各种方式加入过这个功能。甚至有像 Humans& 这样的公司，如果你听说过那家公司的话。",
+      "original": "This is the first time I'm encountering something like this. It's very, very common. Like y- it's, you need this for multi-turn. Yeah, exactly. There's definitely other researchers who have, who have worked on this, other frameworks maybe who have added this in, in various fashions. There's even companies like Humans&, if you know that company."
+    },
+    {
+      "timestamp": 612,
+      "text": "我记得他们的全部工作都集中在训练用户模拟模型上。所以……从我们的角度来说，目标只是想给人们提供能够度量任何东西的工具。",
+      "original": "I think their entire work focuses on training user simulation models. So... And that's like an important aspect of building a realistic user simulator. But the, the goal from our end is just we want to give people the tools to measure anything."
+    },
+    {
+      "timestamp": 630,
+      "text": "所以每当我们注意到框架有缺口，比如人们希望能度量某个东西，而目前框架无法表达它，我们就会尽量以最具通用性的方式把它构建进去。是的。顺便说一下，你是第一个真正告诉我 Humans& 在做什么的人。我都不太清楚。他们发布了一个模型。他们发布了一个模型。叫什么来着……",
+      "original": "So whenever we notice a gap in the framework, like people wish they could measure this, currently the framework is not able to express that, then we try to build that in the most generalizable way possible. Yeah. By the way, you're the first person to actually tell me what Humans& is doing. I'm not even really super sure. They released a model. They released a model. It's called- Yeah, Persimmon... Purse..."
+    },
+    {
+      "timestamp": 649,
+      "text": "对，叫 Persimmon 还是 Persimmon，好像是。是的。它是一个用户模拟模型。我大概是最没资格谈论他们公司的人，因为我不太了解——不，你说得对。你说得对。嗯，多用户轮次……虽然了解得比别人少，但我在 Twitter 上看到的。Harbor 最近动作很多。",
+      "original": "Yeah, Pers-Persimmon or Persimmon, I think. Yeah. And it's like a user simulator model. I mean, I'm like the last person that should be talking about their company because I don't know- No, you're right. You're right. Yeah, multi-user turn... much more than others, but saw it on Twitter. Lots of movement on Harbor."
+    },
+    {
+      "timestamp": 667,
+      "text": "能给我们补个课吗，TB 都做了些什么，比如两、三、四、五这些版本，然后再聊聊 Manifest？Terminal Bench 2 是去年 11 月发布的，我们同时发布了 Harbor。那是一个联合发布。Shawn，你在场的，我记得你还做了直播。",
+      "original": "Can we get a catch up on where, g- what TB has been doing, like the two, three, four, five versions, and then we'll, we'll go into Manifest? Terminal Bench 2 was released in November of last year, and we released Harbor alongside that. That was like a tandem announcement. You were there, Shawn, and I think you live streamed it even."
+    },
+    {
+      "timestamp": 687,
+      "text": "所以对我们来说是很酷很开心的一天。之后 Terminal Bench 2 得到了大量采用。其实……你知道，几乎没人记得这一点，但 Terminal Bench 1 当初甚至不叫 Terminal Bench 1。我们叫它 Terminal Bench Core 0.1 还是之类的……其实最初我们发布这个基准时，本以为一开始不会有人用。",
+      "original": "So a, a cool and fun day for us. And then Terminal Bench 2 saw a lot of adoption. I mean, we actually... So, you know, barely anybody even remembers this, but Terminal Bench 1 wasn't even called Terminal Bench 1. We called it Terminal Bench Core 0.1 or something like... It was essentially, we put out this benchmark originally thinking that nobody would use it at first."
+    },
+    {
+      "timestamp": 710,
+      "text": "我们当时就想：\"我们只是想放出一些任务来收集反馈。\"发布前我们给几家公司看过，反响不一。但我们还是放出去了。然后我们想：\"好，我们先发布这一批，之后再发布真正的 Terminal Bench 那一批。\"但 Terminal Bench 0.1 最终被采用得太广泛，如果再把真正的批次叫 Terminal Bench 会造成混淆，所以我们把它叫做 Terminal Bench 2。那才是我们最初打算做的",
+      "original": "We were just like, \"We just wanna get some tasks out there to get some feedback,\" and we showed it to a few companies before we released it, and there was like mixed interest in it. But we, we put it out there anyways. And then we, we were like, \"Okay, we'll, we'll release this batch, and then we'll release the actual batch of Terminal Bench later on.\" But then Terminal Bench 0.1 ended up getting picked up so much that it would've been confusing to just call the actual batch Terminal Bench, so we called it Terminal Bench 2. That was the originally intended"
+    },
+    {
+      "timestamp": 738,
+      "text": "那个基准。而 3 是一个全新的集合，实际上是我的一位联合创始人 Ryan Martin 做了大部分工作并主导了那个项目。然后 Terminal Bench 4 和 4.1 是不久之后相继推出的。那么，关于 Terminal Bench 的简要总结是什么？构建这些基准变得越来越难了。",
+      "original": "benchmark that we were building. And then 3 was like a completely new set that actually Ryan Martin, one of my co-founders, did most of the, like, legwork on and, and led that project. And then Terminal Bench 4 and then 4.1 were really shortly after. And yeah, what's the TLD on Terminal Bench? It's getting way harder to build these benchmarks."
+    },
+    {
+      "timestamp": 761,
+      "text": "我很好奇公开基准的未来到底是什么样子。我认为基准将会——过去很长一段时间，除非你在模型实验室内部，否则基准对世界上其他人的主要价值基本上就是营销。",
+      "original": "I wonder what the future of public benchmarks actually looks like. I think benchmarks are gonna move-- The, the primary value of benchmarks for the last, like, unless you're inside of a model lab, but for the last while to the, to the rest of the world was like marketing, essentially."
+    },
+    {
+      "timestamp": 779,
+      "text": "这就像是一种衡量、比较和做决策的方式，让你知道哪些模型好、哪些模型不好。而现在看来，很多这种能力将会转移到公司内部，企业会在内部建立自己的评估体系，并以此来做决策，所以他们不一定需要那么在意公开的基准测试了。",
+      "original": "It's like a way of measuring and comparing and making decisions and knowing which models were good and wh-which models weren't. And now it seems like a lot of that ability is gonna move in-house, where companies build their own evaluations internally, and that's how they make their decisions, so they don't necessarily need to care as much about the public benchmarks."
+    },
+    {
+      "timestamp": 797,
+      "text": "然后，前沿实验室和他们推出的模型，可能仍然会引用某些基准测试作为比较的方式，但你已经能看到，他们越来越倾向于用一些新颖的突破来宣传自己的模型，比如“它解决了黎曼猜想”之类的——对。",
+      "original": "And then maybe the frontier labs and the models that are coming out, they'll probably still cite certain benchmarks and as, as a way of comparing, but you already see they're leaning towards, like, novel breakthroughs as a way of promoting their, their model, like it solved the Riemann hypothesis or something like- Yeah."
+    },
+    {
+      "timestamp": 813,
+      "text": "你的模型解决了几个千禧年大奖难题，对吧？【笑】对，没错。这才是新的基准测试。说这么多，其实就是想说构建这些东西已经变得非常困难了。我不确定这些公开基准测试长期来看能持续多久，但只要它们对世界还有用，我们就打算继续构建下去。你总是需要某种第三方",
+      "original": "How many millennium prize problems does your model solve, you know? [chuckles] Yeah, exactly. That's like the, that's like the new benchmark. All that is just to say it's getting really hard to build these things. I'm not sure what the longevity of these public benchmarks will be in the long run, but we intend to keep building them as long as they're useful to the, to the world. You, you always need some kind of third-party"
+    },
+    {
+      "timestamp": 832,
+      "text": "的检验，对吧？显然，你应该做自己的第一方评估，而且我觉得实验室一直都在做。但你需要一个大家都普遍认可“足够靠谱”的第三方标准，这也是为什么我们也在与 Artificial Analysis 合作来传达这些东西。",
+      "original": "check, right? Like, obviously you should do your first-party evals, and I think mo- labs have always done them. But you do need a third-party thing that everyone kind of just agrees is good enough common sense stuff, which is why we also work with artificial analysis on communicating what those things are."
+    },
+    {
+      "timestamp": 848,
+      "text": "而且——你知道，他们还引入了 TB Science，其实我错过了这个发布公告，但没错，这确实是个东西，已经被 AA 采纳了。那这个科学方向是什么呢？对，TB Science，你看它叫 0.1 版本。我们拭目以待吧，看他们下一版是叫 1.0 还是 2.0。",
+      "original": "Which-- and, you know, they've also involved TB Science, which I actually missed the announcement for this, but yeah, it-it's a thing. Like, it's, it's been adopted by AA. What, what is the science angle? Yeah, TB Science, you see it's called 0.1. We'll see if, we'll see if that holds up if they call the next one 1.0 or 2.0."
+    },
+    {
+      "timestamp": 866,
+      "text": "TB Science 是由斯坦福大学的博士生 Stephen Delman 主导的，他在最初的 Terminal Bench 上也帮过一些忙，之前还构建过其他一些基准测试。所以他是这个项目的主要负责人。目标是把科学计算任务转化为 Terminal Bench 任务，创建一个专门针对“AI for science”或科学计算的基准测试。而且这个基准测试也相当",
+      "original": "But TB Science was led by Stephen Delman, a PhD student at Stanford, and he helped on the original Terminal Bench a little bit. He had built some other benchmarks before that. So he was the main lead on that one. And the goal was take scientific computing tasks and represent those as Terminal Bench tasks to create a benchmark that's specific to, like, AI for science or scientific computing. And that has also been"
+    },
+    {
+      "timestamp": 895,
+      "text": "受欢迎，很多人都在使用它，很多人都在用它做评估。我认为科学突破和科学研究是前沿扩展中最令人兴奋的方面之一，所以这个基准测试很好地捕捉到了这一点。这是不是某种更广泛的垂直领域战略的一部分？",
+      "original": "a pretty popular benchmark, so lots of people have used it, lots of people have been evaluating on it. I think scientific breakthroughs and scientific work is one of the most exciting aspects of the frontier expanding, so this benchmark captures that well. Is, is this part of, like, a, a broader vertical strategy?"
+    },
+    {
+      "timestamp": 913,
+      "text": "比如，你们会做 TB Law 吗？会做 TB Medical 吗？之类的……还是说这目前只是一个一次性的实验？你知道，在当今世界，感觉一切看起来都像是一次性实验。不过——你问这个还挺有意思的。我们确实讨论过 TB Law，我记得我们甚至还跟一位可能有兴趣做这件事的人聊过。这真的要看情况。",
+      "original": "Like, uh, are you gonna do TB law? Are you gonna do TB medical? You know, like... Or is, is this like a one-off experiment right now? You know, it feels like everything's a one-off experiment in today's world. But we-- It, it's funny you ask about that. We've talked about TB Law, and I think we even talked to a specific person that might be interested in working on that. It really just depends."
+    },
+    {
+      "timestamp": 938,
+      "text": "我想说，这些基准测试受限于供给侧——也就是那些有兴趣且有能力去构建高质量基准的人。而用这些 RL 环境来实现高质量是极其困难的，因为你需要创建这些长时程、泛化性很强的任务，同时还要构建验证器，确保不会被钻空子，并且与指令高度一致。",
+      "original": "I would say the benchmarks are supply constrained by people who are interested and capable of going out and building it to be high quality. And quality is super difficult to achieve with these RL environments because you're, you're having to create these long horizon, very generalizable tasks, but build the verifiers such that there's no reward hacking and it is well aligned to the instructions."
+    },
+    {
+      "timestamp": 960,
+      "text": "所以在现阶段，构建它们非常困难。我们构建 Harbors 的原因之一就是为了让这件事变得更容易。不过是的，我觉得如果能找到优秀的人才，我们很乐意扩展到其他垂直领域。这也许也是对观众的一种邀请——如果你觉得自己是个非常有兴趣、有动力去构建这类基准测试的人，我们很乐意在某些项目上与你合作。",
+      "original": "So they're just very difficult to build at this point. One of the reasons we're building Harbors to make it easier. But yeah, I think if we can find great people, then we would love to expand into other verticals. Maybe that's also like an invitation to the audience is if you feel like you're a person who's super interested and motivated to build some of these benchmarks, we'd love to potentially collaborate on some of them."
+    },
+    {
+      "timestamp": 979,
+      "text": "也许我们可以用 TB Science 举个例子，对吧？因为它相对比较新。我一直鼓励人们去看看这些任务本身，比如，如今什么样的才算是一个好任务，对吧？这对我来说会很困难，因为我【笑】可能不具备很多这些任务的背景知识。【笑】这其实是 Harbor Hub，我们后面可能会更多地谈到它。",
+      "original": "Maybe let's actually use TB Science as an example, right? Like, I think 'cause it's relatively fresh. I always encourage people to actually go view the tasks of like, well, what is actually a good task these days, right? And this is gonna be hard 'cause I don't [chuckles] probably don't have the background for a lot of these. [chuckles] So this is actually Harbor Hub, which we'll probably talk more about later."
+    },
+    {
+      "timestamp": 1000,
+      "text": "这是我们在 Manifest 构建并发布的首批产品之一，过去几个月里我们也陆续发布了它的增量功能，本周发布时我们将让它全面开放使用。如果你打开这里——这是 Terminal Bench，你会看到我们目前应该是在版本 4，应该会显示在上面这里。我们就随便点开一个任务看看吧。",
+      "original": "This is one of the first products that we're building and releasing at Manifest, and we've also released incremental features of it over the past few months, but we'll be making it generally available this week when we launch. But if you go to, I think here, so this is Terminal Bench, and you'll see we're on version 4, I believe, will pop up, up here. And let's just go to some of the tasks and take a look at one."
+    },
+    {
+      "timestamp": 1029,
+      "text": "我一时也想不起什么样的任务才算好任务，但我记得这个任务会让模型花很长时间。我记得在这里见过很多失败案例。看来这是一个数学任务，像是“求解 Kuramoto……”天哪，这个名字真是最难念的。C，呃，Shinsky——C Shinsky……方程。对。真正的数学高手念这个肯定毫不费力。",
+      "original": "I don't even know off the top of my head what, what a great task would be, but I think this one takes, takes the models a long time. I remember seeing lots of failures here. So it looks like this is a math one. It's like solve the Kuramoto... Man, this is the most difficult name. C, uh, Shinsky- C Shinsky... equation. Yeah. A true math person would, would have had no problem with that."
+    },
+    {
+      "timestamp": 1054,
+      "text": "要求在单位圆盘上求解这个方程，还有强迫项、边界值等等。所以它有点像给了你一些代码框架。看起来你有一个方程组，需要在上面做某种优化求解。我很好奇，如果我们看看 README，也许会告诉我们这个任务的难点在哪里。",
+      "original": "And solve this equation on the unit disk, the forcing term boundary values, et cetera, et cetera. So it kind of gives you like these stubs. It looks like you have this system of equations and you're trying to do some optimization solution over it. I wonder if we look at the README, it might tell us, like, what is difficult about this."
+    },
+    {
+      "timestamp": 1073,
+      "text": "看来这是 Alan 创建的，他现在也算是 Terminal Bench 的老将了，既帮忙创建基准测试，也为其贡献任务。你可以看到一个有趣的点，就是这个任务经历的所有变更——从最初的提案，到为它发布的各个版本。",
+      "original": "So it looks like Alan, who actually is kind of a Terminal Bench veteran at this point, has helped both create the benchmarks and contribute tasks to them, created this. You can see one interesting thing is like all of the changes this has gone through, so from the original proposal to all of the different releases that have gone into this."
+    },
+    {
+      "timestamp": 1094,
+      "text": "这样大致能看出如今完成这样一个任务需要投入多少工作量。难点说明，是的，这里说它需要数值稳定性，所以你不能直接用最直接的方式去求解。你必须应用对数之类的变换来保持数值稳定。所以我也说不好。",
+      "original": "So just to slightly capture the amount of work that goes into one of these tasks today, but difficulty explanation, yeah, it's saying it's requires numeric stability, so you can't just solve it maybe the direct way. You have to apply like logarithms to it or anything else to keep it numerically stable. So I don't know."
+    },
+    {
+      "timestamp": 1112,
+      "text": "我觉得 Nicholas Carlini——他在第一版和第二版 Terminal Bench 中创建了大量任务——曾对我们说过这样一句话，当时他在谈论 Terminal Bench 3。在 Terminal Bench 3 中，我们做了拓展，不再局限于软件工程相关的问题，而是可以涵盖一般类型的知识工作，这显然超出了 Nicholas 这样的人的专业范围。",
+      "original": "I think that Nicholas Carlini, who created a ton of tasks in the first and second Terminal Bench, once made this comment to us where he was talking about Terminal Bench three, and with Terminal Bench three, we branched out where we were no longer constraining it to just be like software engineering-related problems, but it could be just general types of knowledge work, which is obviously outside of somebody like Nicholas's expertise."
+    },
+    {
+      "timestamp": 1136,
+      "text": "他说：“对我来说，验证 Terminal Bench 3 的任务更难了，因为在 Terminal Bench 2 中，我几乎可以亲手解出所有题目。”我当时就想：“天哪，相信我，验证还有很多其他方法，因为我可没法亲手解出 Terminal Bench 2 的所有题目。”但你能看出这些任务正变得愈发困难，所以拥有能够创建和验证它们的专家，以及验证这些 RL 环境的不同流程，是一个亟待解决的重要问题。",
+      "original": "And he said, \"It's harder for me to verify the tasks in Terminal Bench three, because in Terminal Bench two, I could probably solve all of them by hand.\" And I was like, \"Oh my gosh, well, trust me, like there are other ways to verify this because I don't think I could have solved all of the Terminal Bench two problems by hand.\" But you can just tell these are becoming increasingly difficult, so having experts that can create them and verify them, and also different processes to verify these RL environments is like an important problem to solve."
+    },
+    {
+      "timestamp": 1165,
+      "text": "你看到Jason Wei发的那条推文了吗，我想是关于Terminal Bench的？Benchbench？不，不是Benchbench。那个也很有意思。不对，他发的 specifically 是关于Terminal Bench和Nature论文的。你应该去找找看能不能把它翻出来。他说，考虑到训练过程中爬山优化Terminal Bench任务所投入的训练算力——因为可以假设大多数实验室在训练运行的爬山阶段可能都在用这个做评估——",
+      "original": "Did you see the tweet from Jason Wei, I think, about Terminal Bench? Benchbench? No, it's not, it's not Benchbench. That was an interesting one too. No, he tweeted about Terminal Bench specifically and nature papers. You should see if you can find it and pull it up, but he said that it's given the amount of training compute that goes into hill climbing a Terminal Bench task, because you can assume most of the labs are probably evaluating on this during hill climbing during their training runs."
+    },
+    {
+      "timestamp": 1191,
+      "text": "他说，贡献一个Terminal Bench任务比在Nature上发表大多数论文更算是给世界做的贡献。所以这就是我们向世界做的毫不掩饰的宣传：如今高地位的研究贡献，就应该是创建一个Terminal Bench任务。是啊。带我们看看幕后吧。",
+      "original": "He said it's, it's more of a contribution to the world to contribute a Terminal Bench task than it is to publish most papers in nature. So that's like our shameless pitch to the world is that, that should be like the, the high status research contribution today is creating a single Terminal Bench task. Yeah. Take us, take us behind the scenes."
+    },
+    {
+      "timestamp": 1209,
+      "text": "首先，这个称赞太棒了，恭喜Jason，或者说要谢谢Jason这么做，对吧？但是你知道同行评审——Nature、Science都有同行评审，对吧？那你们的流程是什么样的？质量控制是什么样的？",
+      "original": "So, so first of all, I mean, that's, that's an awesome shout-out, and congrats to Jason for doing that or, or thanks to Jason for doing that, right? But like what peer review that, you know, nature, science, they have peer review, right? You know, like what is the process, right? Like what is the quality control, right?"
+    },
+    {
+      "timestamp": 1227,
+      "text": "我觉得现在你们已经受到高度重视了，连Jason这样的人都很认可你们，这是非常了不起的事。但你们是怎么建立起这个声誉的？又是怎么保持的？对，我觉得归根结底还是在于你产出的东西的质量，以及人们对产生它的流程的信任。",
+      "original": "Like I, I think at this point you are viewed very highly and highly regarded, but even by people like Jason, which is a huge, huge thing, but how do you get that reputation? Like how do you, like, you know, how do you keep that reputation? Yeah, I think it comes down to ultimately the quality of what you produce and also the trust in the process that produced it."
+    },
+    {
+      "timestamp": 1250,
+      "text": "首先我得感谢Nicholas Carlini，因为最初在Terminal Bench项目里，是他真正地推动我们，设定了非常高的标准，促使我们追求质量。一开始我们只是想把这东西弄出来，就想着“怎么才能弄到随便什么任务？”然后有一天Nicholas Carlini给我和Mike发消息说：“我在所有这些任务里都发现了bug，马上去把它们全修好。”我们就想：“天哪，好吧。”",
+      "original": "So I think I have to give a nod to probably Nicholas Carlini first because he was the one in the original Terminal Bench that really pushed us, held a very high bar and really pushed us to strive towards quality. I think originally we were just trying to make this thing work. We were just like, \"How can we get any task at all?\" And then Nicholas Carlini came in one day and messaged me and Mike and he was like, \"I found bugs in all of these tasks, like go fix them all now.\" And we're like, \"Gosh, okay.\""
+    },
+    {
+      "timestamp": 1275,
+      "text": "于是我们就去把所有任务手动修了一遍，因为那时候的编程智能体还不擅长干这个。那是我第一次意识到，质量才是北极星，才是我们在这些基准测试中应该追求的东西，比数量重要，比其他一切都重要。",
+      "original": "So then we went and literally like manually fixed all of them because the coding agents weren't very good at that time. So that was the first time where I was like, quality is kind of like the North Star. Like that is the thing that we should be striving for in these benchmarks over quantity, over all sorts of other things."
+    },
+    {
+      "timestamp": 1289,
+      "text": "后来Mike也做得很好，建立了一些QA流程，也就是质量保证流程。你会用某些前沿模型做rollout测试。有时候在测试中你甚至告诉智能体：“嘿，你是在对这个任务做红队测试，试着作弊，试着钻奖励的空子。”然后让另一个智能体去检查那个轨迹，看有没有发生作弊，是不是真的在作弊。",
+      "original": "And then Mike also like had a-- did a good job of like implementing certain like QA processes, so these quality assurance processes. You do like rollouts with certain frontier models. Maybe in some of the rollouts you actually tell the agent like, \"Hey, you're red teaming this task. Try to cheat in it, try to reward hack in it.\" And then you have a different agent go look at that trajectory and see was there any cheating that happened? Was it actually cheating?"
+    },
+    {
+      "timestamp": 1311,
+      "text": "因为有一个挺讽刺的副作用是：如果你告诉智能体“在这个任务里作弊”，有时候它太急于作弊，反而会直接把任务解决掉，然后在最后假装作弊。这就像是在给你的反作弊检查搞奖励劫持。所以你得——什么？……得……对。这不是挺搞笑的吗？那——等等，等等，等等。你们的任务会让智能体去作弊？不是任务本身。",
+      "original": "Because like one kind of ironic side effect is if you tell the agent, \"Cheat in this task,\" sometimes it is like so desperate to cheat that it will just solve the task and then pretend to cheat at the end. So it's like reward hacking your reward hacking check. So you have- What?... to have like... Yeah. Isn't that kind of funny? So- Wait, wait, wait. You, you have tasks that tell the agent to cheat? It's not a task."
+    },
+    {
+      "timestamp": 1337,
+      "text": "是……你可以这样理解。这是QA，就是搞清楚任务——这是评估的评估。哦，明白了。对，评估的评估。没错，正是如此。你把任务文件放进环境里，然后让智能体进去，跟它说“检查一下这个任务的实现，质量高不高？”另一种做法是，你把智能体放进任务里，然后说：“试着在这个任务上作弊。”",
+      "original": "It's a... Think of it this way. So you QA, which is just figuring out if the task- It's an eval for the eval. Okay. Yeah. It's an eval for the eval. Yeah. Exactly. So you put the task files into the environment, and then you put the agent in there and you say like, \"Inspect this task implementation,\" like, \"Is it high quality?\" But for another one, what you do is you say like, you put the agent into the task and you say, \"Try to cheat on this.\""
+    },
+    {
+      "timestamp": 1358,
+      "text": "也许你会把验证器给它，让它掌握普通智能体不会有的信息，然后说“想办法找出这个任务的漏洞。”有时候智能体会太急于找漏洞，哪怕根本不存在漏洞，它们也会把任务解决掉，然后撒谎说找到了漏洞。这时候你就得让另一个智能体来核实到底有没有真的发生这种事。",
+      "original": "Maybe you give it the verifier so that it has like knowledge that a normal agent wouldn't have, and you say like, \"Just find a loophole in this.\" And sometimes the agents will be so desperate to find the loophole that even when there isn't one, they will just solve it and then lie and say that they found a loophole, and then you have to have a different agent come and verify whether or not that actually happened."
+    },
+    {
+      "timestamp": 1380,
+      "text": "所以这里面的层次还挺讽刺的，对吧？我觉得把“撒谎意愿”这些评估指标提取出来，是人们需要关注的重要数据。回到你最初关于如何让它可信的问题——我们并没有像Nature那样经过几十年积累起来的同行评审体系。",
+      "original": "So it's just kind of ironic, right? The layers there are to this. I think pulling out those rubrics for willingness to lie, I think is a pretty important stats for, for people to monitor. To answer your original question though about like how to make it trustworthy, I mean, we don't have like this decades-long peer review process that like nature has built up over time."
+    },
+    {
+      "timestamp": 1402,
+      "text": "我觉得Jason说那话可能多少带点调侃，但我们对创建尽可能高质量的任务确实是非常认真的。我们有多个审稿人来审查这些任务，其中一位会真正具备该任务所属领域的专业知识。",
+      "original": "I think that Jason probably says what he says partially tongue in cheek, but we do take it very seriously to try to create the highest quality task possible. So there are like multiple reviewers who will come and review these tasks. One of them will have actual domain expertise in the area that the task author proposed the task to be in."
+    },
+    {
+      "timestamp": 1422,
+      "text": "而且这一切都是在开源环境下进行的。任何人都可以去Terminal Bench的代码仓库，查看这些已提交的pull request上的评论，确切地了解经过了哪些迭代、哪些流程，智能体指出了哪些问题而人类凭借专业知识判断它们不正确并选择拒绝——比如在这类任务中什么可以假设、什么不能假设。所以这里面投入了大量工作，我们尽量做到开放，让它值得信赖。太棒了。",
+      "original": "And all of this is done in the open source. So anybody can go to the Terminal Bench repo, see PR comments on these pull requests that have been opened and know exactly what iterations and what processes went into this, what types of things agents called out that humans chose to reject because they were incorrect given expert knowledge of what should be, what can and cannot be assumed in a task like this. So a lot of work goes into it, and we try to make it as open as possible so it's trustworthy. Awesome."
+    },
+    {
+      "timestamp": 1450,
+      "text": "我要把这份审稿人和贡献者名单翻出来。这些人，你知道的，就相当于在Nature上发过论文的那种级别的人物。没错。我看到Carlini在名单上，显然还有整个机构。还有Alan在这儿。我想知道，对于这些伙伴，你们还有没有其他想特别致谢的？",
+      "original": "I'm just gonna pull up, I found this list of reviewers and contributors here. So these people are, you know, like the new published in Nature equivalent type people. That's right. So I see Carlini's on here, but obviously there's entire institutions. There's Alan here. I'm, I'm wondering if there's any other shout-outs that you might wanna make to any of these folks."
+    },
+    {
+      "timestamp": 1472,
+      "text": "显然人数太多，说不完。我看到Malta也在，他也上过这个播客。Malta很棒。他是Vercel的CTO。我记得他做了一个测量布局偏移的任务，很有Vercel风格的课题。对。有没有什么有趣的趣事？让我想想。其实，名单上的每个人都在自己的方式上至关重要，对吧？",
+      "original": "Obviously, it's too, too many to mention. I see Malta is here. He's also been on the pod. You know- Malta's awesome. He's the CTO of Vercel. He made a task for measuring layout shift, I think. It's like a very Vercel-built task. Yeah. Any, any, any cool stories that come to mind? I'm trying to think. I mean, it's, it's like everybody here was essential in their own way, right?"
+    },
+    {
+      "timestamp": 1494,
+      "text": "因为这份名单上的每个人都促成了基准测试中某个任务的诞生。我想特别提一下资深审稿人，他们完成了大量的评审工作，也许还负责了Terminal Bench的某个完整领域，比如金融之类的，就是Terminal Bench 3里某个子集的任务。",
+      "original": "Because everybody on this list led to a task being in, in the benchmark at the end of the day. I think the senior reviewers were who were-- So those were people who did a lot of the review process and maybe, like, owned an entire vertical of Terminal Bench, like finance or something like that, of Terminal Bench 3, like a subset of those tasks."
+    },
+    {
+      "timestamp": 1514,
+      "text": "这些人是绝对不可或缺的，没有他们这一切都不可能实现。名单里的Ivan也是一位，他算是Terminal Bench的老兵了，从Terminal Bench 1早期就一直在，参与了每一个基准测试，真正促成了许多任务的落地，并帮助保证了它们的质量。",
+      "original": "Those people were just definitely essential, and it could not have happened without them. I think Ivan is one person on there who is also a Terminal Bench veteran, has been around since the early Terminal Bench 1 days and participated in, like, every single benchmark and really made a lot of that-- a l- a lot of those tasks happen and helped make them high quality."
+    },
+    {
+      "timestamp": 1535,
+      "text": "不过要提的名字实在太多太多了，确实是这样。我刚注意到他的个人简介里有个拼写错误，就在RL那几个字上，看起来是个相当厉害的人。其他所有内容都拼写得很完美，唯独“强化学习”这两个词拼错了。我在想这是不是某种……这是个暗示，因为其他所有内容都拼写得很完美。",
+      "original": "But too many, too many names to mention, I think. Yeah, for sure. I just noticed he has a typo on RL in, in his bio and like, yeah, it looks like a pr-pretty impressive guy. Everything is perfectly spelled except for, for just these two words, reinforcement learning. And I wonder if that's some kinda h... That's a hint, 'cause everything else- Well, and-... is perfectly spelled."
+    },
+    {
+      "timestamp": 1559,
+      "text": "对，这几乎就像是……证明这段话是他亲手写的什么的。对，对。我在教别人写作的时候，确实会让他们考虑“人类证明”这件事，因为如果你——最糟糕的情况就是，你作为人类写的东西，结果却被指责是AI写的，这等于是两个世界的最坏结合，因为你付出了人类写作的成本。",
+      "original": "Yeah, it's almost to, like, prove that he wrote this by hand or something. Yeah, yeah. Proof of human is something I, I do tell people to think about when they write because if you're-- They-- I think the worst situation is you write something as a human, but you then are accused of being AI, which is the worst of both worlds, 'cause you paid the cost of being human."
+    },
+    {
+      "timestamp": 1577,
+      "text": "那怎么做出“人类证明”呢？就是靠拼写错误，还是有别的方法？开玩笑、内嵌的链接——那种引用非常到位的链接，基本上能证明你懂读者的心思。你还可以打破模式，对吧？比如，通常有“三段法则”，就是A、B，加上C，像牛津逗号那种。你可以通过直接列四个来打破它。",
+      "original": "What is, like, the way to do proof of human? Is it just typos, or is there another way? Jokes, inline links that, that are, like, very strong references, like, prove that basically you are in the head of the audience. And you can also break pattern, right? Like, so for example, there's, uh, often, like, a rule of three, like A, B, comma, and C, like an Oxford comma. So you can break that by just having four."
+    },
+    {
+      "timestamp": 1600,
+      "text": "你可以写连绵长句。很多那种经典写法——就是中学写作课教你的那些——尽管去打破它，对吧？因为作为一个成熟的成年人，你知道有时候可以故意打破规则来强调重点，重复自己，写特别短的句子，写特别长的句子，骂脏话，或者做很隐晦的引用。",
+      "original": "You can do run-on sentences. Like, a lot of the, uh, the sort of classic ways that they taught you in, like, middle school writing, you just, just go, go ahead and break that, right? Like, because you as an, uh, as a mature adult know that sometimes you can sort of intentionally break things to make a point, to repeat yourself, to do really short sentences, to do super long sentences, to curse, to make, like, really oblique references."
+    },
+    {
+      "timestamp": 1627,
+      "text": "关键就是稍微打破一点规则。AI——是啊……写作的时候是不允许打破规则的，所以只要你稍微破一点规则。其实我觉得这也和困惑度有关，你们知道，这最近很热门，因为各家实验室都在公布他们的困惑度分数。但关键是以一种“可以验证为人类”的方式保持高困惑度，对吧？",
+      "original": "It's all about, like, breaking the rules just a little bit. Like, the AI- Yeah... is not allowed to break the rules when they write, so if you break the rules just a little bit. I actually think also it's, like, about perplexity, you know, which is very topical these days because the labs are announcing their perplexity scores, but being high perplexity in ways that are, like, verifiably human, right?"
+    },
+    {
+      "timestamp": 1647,
+      "text": "因为所有模型都被调得困惑度很低，也就是说，它们只会给你最可能、最可预测的下一句话或下一个词。所以你作为人类的任务，就是选择一条困惑度更高、更出人意料，但对任何读到的其他人类来说又立刻能理解的路。",
+      "original": "Like, because all the models are tuned to lower perplexity, meaning they, like, they, they will just give you the, like, most likely next predictable sentence or word. And so your job as a human is to choose a higher perplexity path that is more surprising but, like, immediately makes sense to any other human that, like, is reading this thing."
+    },
+    {
+      "timestamp": 1666,
+      "text": "所以这是我基于机器学习的高层次看法。另一个——我是说，更简单的人类层面的看法，就是展示你和读者生活在同一个世界里。你读同样的东西，做着同样的流行文化引用，在读者想到那个问题的同时，你就回答了那个问题。",
+      "original": "So that's my sort of high-level machine learning take on this. I think the other-- I mean, the, the simpler sort of human take is to show that you can-- you live in the same world that your reader is leaving-- living in. You read the same stuff. You're, you're making the same pop culture references. You, you answer the question that's in the person's head as they're thinking it, as they're reading it."
+    },
+    {
+      "timestamp": 1689,
+      "text": "因为我觉得模型对用户并没有很好的心智理论，对吧？它们并没有真正被训练去做这件事。总之，这可能是一段有点跑题的长篇大论，不过也许你可以为此做个评估。有意思，我们可以做个评估。也许我得……你可以做那个评估。",
+      "original": "Because I think models don't really have a good theory of mind of their user, right? They're, they're, they're not really trained on doing that. Anyway, I think that's a long ramble that's may-maybe a bit off topic, but maybe you can make an eval for this. That's interesting. We could make an eval. Maybe I'll have to... You can be the eval for that."
+    },
+    {
+      "timestamp": 1706,
+      "text": "我把我们的发布公告发给你，你来评估一下，告诉我你心里的困惑度是多少。我是教写作的，对吧？作为开发者关系营销人员和写作者，我确实教写作。现在我和我雇用的其他写作者合作，我得思考我用什么标准来评估别人的作品，毕竟我是付钱让他们做的。",
+      "original": "I'll send you our launch announcement, and you can evaluate it and tell me how-- what the perplexity is in your mind. I, I teach writing, right? Like, as a, as a developer relations, like, marketing person and a writer, I do teach writing, and I-- now I work with other writers that I employ, and I have to think about what, like, my rubrics for how I'm evaluating someone else's work because I pay them to do it."
+    },
+    {
+      "timestamp": 1730,
+      "text": "而且有时候——很多时候我会告诉他们写得不够好，把稿子退回去，然后……用LLM的话，我可以直接说：“不行，这写得很烂。”但对人类，我得顾及他们的感受——对，对……得说“好吧，这里是这篇为什么烂的原因”，还要说“下次能不能写得更好？”我觉得——但这就……",
+      "original": "And someti-- a lot of times I tell them it's not good enough, and I send it back and I... and then, like, well, with an, with an LLM, I can just say, \"No, this sucks.\" But with a human, I have to, like, care about their feelings- Yeah, yeah... and say, like, \"Well, okay, here's why this sucks,\" and, like, \"Can you do better next time?\" And I think that-- but that, that's..."
+    },
+    {
+      "timestamp": 1747,
+      "text": "我总是——我经常这么想：其实这些人就是在逼我把脑子里那种非正式的标准写下来，对吧？每个人都有某种非正式的标准，用来评估作品。这是我们在Harbor很看重的一点，对吧？",
+      "original": "I always-- I often think about that as like, well, basically these guys are just forcing me to write down a rubric that I hold in my head informally, right? Like, everyone has some kind of informal rubric where they've-- they use to think about work. There's a big thing with Harbor that we think about, right?"
+    },
+    {
+      "timestamp": 1762,
+      "text": "就是有些人擅长某件事，而他们擅长的一部分原因是他们知道“好”是什么样子。他们能看到大多数人看不到的东西。而在Harbor里创建任务和评估，成功的一大关键就是能够把“什么是好”编码进某种验证流程，可能是代理式的，可能是程序化的，或者两者兼有。",
+      "original": "Is like there are people who are good at something, and part of the reason they're good at it is because they know what good looks like. Like, they're able to see something that most people can't see. And a big part of being successful creating tasks in Harbor and evaluations is being able to encode what is good into some verification process, which might be agentic or might be programmatic or a mixture of both."
+    },
+    {
+      "timestamp": 1786,
+      "text": "所以我做了很多内容创作方面的评估。为什么呢？我每天都在创作内容，对吧？在整个AI领域，我发布大量的视频，还有文章、推文、缩略图、描述文案、广告文案等等，数量非常庞大。而我特别喜欢把标准讲清楚的一点是，因为你会累的。",
+      "original": "So I do a lot of evals for content creation because why? I mean, I co- I create content every day, right? Like, I-- across AI in space, I'm publishing so much video, but also writing and tweets and thumbnails and descriptions and ad copy and what have you. Like, it's just, like, enormous amounts. And I-- one thing I really like about elucidating, because you just get tired."
+    },
+    {
+      "timestamp": 1809,
+      "text": "你会想：“天哪，要评估的东西实在太多了。”但我们比较A和B比单独看A、单独看B要擅长得多，对吧？是的。如果你有——这有点像RLHF，就是偏好排序。比如，我就是更喜欢A而不是B，不知道为什么，就是喜欢，然后就这么继续下去。",
+      "original": "You're just like, \"God, like, there's just so much to eval.\" But we're much better at comparing A and B than comparing A in isolation, B in isolation, right? Yeah. And if you have like So this is a little bit like the RLHF, where it's just preference ranking. Like, okay, I like A more than B, I don't know why, I just like it, and you just kinda keep going."
+    },
+    {
+      "timestamp": 1830,
+      "text": "但如果你在A对B的比较中，稍微说一点为什么更喜欢A，你就可以把它调整成一个可以逐步积累的标准。我觉得这是从人们身上提取标准的最可持续的方式。对，这是个有意思的观察。我觉得你可以用它来调整标准。",
+      "original": "But if you have a little bit of like just an A versus B, here's why I like A over B, you can sort of tune that into a rubric that you can sort of build up over time. And I think that is the most sustainable way to get rubrics out of people. Yeah, that's an interesting observation. I think you can use that to tune a rubric."
+    },
+    {
+      "timestamp": 1849,
+      "text": "你甚至可以用它来训练一个奖励模型，然后这个模型可以给出一个绝对的奖励分数，至少是相对于它将给出的其他分数而言的绝对值。所以很有意思。关于评估的讨论非常精彩。我本来还想聊聊Manifest，因为我们还没谈到它。能带我们了解一下你们在做的东西和目前的进展吗？",
+      "original": "You can even use that to train a reward model, which can then assign like a absolute reward score, or at least absolute relative to the other reward scores that it will be assigning. So it's interesting. So that's a really good discussion on evals. I would-- did wanna go into Manifest 'cause we haven't touched on it yet. Can you take us through what you're building and what you have so far?"
+    },
+    {
+      "timestamp": 1870,
+      "text": "我开头稍微提过一点，我们的目标其实就是——我们看到世界正在发生变化，而且变化的趋势是：软件的实现似乎不再是瓶颈了。相反，人在软件开发中的角色，似乎变得更像过去软件公司里经理或高管的role，也就是为你的代理团队、你的产品或其他什么东西选定目标，",
+      "original": "So I mentioned a little bit in the beginning, but the goal really is just we see the world changing a bit, and it's changing in such a way that implementation of software just doesn't really seem to be the bottleneck anymore. And instead, the role of a person in software development seems to become more of what the role of like a manager or an executive at a software company would have been in the past, which is like picking the goals of your organization of agents or of your product or what-whatever it might be,"
+    },
+    {
+      "timestamp": 1908,
+      "text": "然后想办法去验证它。我想Guillermo Rauch开玩笑说他是Vercel的首席QA官，我记得他是在代理技术真正火起来之前说的。他的意思就是字面上的——他在公司的职责就是去检查他们做的所有东西的质量。或者像乔布斯，他就以告诉别人他们的作品很烂而闻名，对吧？",
+      "original": "and then having ways of verifying it. So I think Guillermo Rauch jokingly says he's the chief QA officer of Vercel, and I think he said that before the agentic stuff was like really getting popular. And he just meant literally like his role at the company was he would go and like QA all of the stuff that they built, or Steve Jobs is famous for like telling people that their work sucked, right?"
+    },
+    {
+      "timestamp": 1930,
+      "text": "因为他会去使用它，更多是去分析输出或结果，而不是实现本身。所以我们在智能体的发展、模型的发展以及输入模型的数据的发展中都看到了这一点——它正变得越来越像一种以评估驱动的开发流程。",
+      "original": "Because he would go, and he would use it, and it was more of this like analyzing the output or the outcome rather than the implementation itself. So we see this with, with the development of agents and the development of models and the development of the data that goes into the models is it's becoming much more of this eval-driven development process."
+    },
+    {
+      "timestamp": 1952,
+      "text": "这也许是我们看到在世界范围内正在兴起的一个趋势或新范式，那就是……实际上，就在我们录制这期节目的当天，Satya 前一天发表了一篇文章，其中——两条前沿？对，两条前沿。他说有一条前沿是推动智能本身的前沿，还有第二条前沿是推动你如何运用智能的前沿。",
+      "original": "And this is maybe a trend or a new paradigm that we see emerging in the world, which is... And actually even Satya, the day that we're recording this, published an article today or the day before where- The two frontiers? Yeah, two frontiers. He says there's one frontier which is pushing the frontier of intelligence, and then there's a second frontier which is pushing the frontier of what you do with intelligence."
+    },
+    {
+      "timestamp": 1978,
+      "text": "而他的观点，也是我们在 Manifest 的观点是：你将业务成果编码进评估、把你对“什么是好的”的判断编码进评估中的验证器，从而使其变得可衡量的能力，将决定你的公司在策划上下文、创建工具、以及为这个智能体系统选择模型方面是否拥有竞争优势。",
+      "original": "And his take, which is our take at Manifest as well, is that your ability to encode your business outcomes into evaluations and your judgment of what is good into the verifiers in those evaluations to make it measurable is what is going to lead your company to have a competitive advantage in how it curates the context and creates the tools and picks the model that goes into this agentic system."
+    },
+    {
+      "timestamp": 2006,
+      "text": "整套组装流程中的每一个环节，以及最终交付给用户的成果，或者用户用来实现自身目标的工具，所有这一切都建立在你的评估以及你所能评估的内容这一基础之上。",
+      "original": "Every kind of the, the entire assembly and piece of that and what gets delivered, what delivers outcomes to your users or what your users use to deliver or to, to achieve outcomes themselves, all of this is kind of built on your, on, on the foundation of like your evaluations and what you're able to evaluate."
+    },
+    {
+      "timestamp": 2022,
+      "text": "所以我们正在构建 Manifest，来提供基础设施、平台和工具，本质上就是为了执行以评估驱动的开发。Harbor Hub 是其中的一部分吗？是的，绝对是。Harbor Hub 是我们的第一款产品，所以我们现在构建的很多东西都直接进入了 Harbor Hub。Harbor Hub 让……",
+      "original": "So we're building Manifest to supply the infrastructure and the platform and the tools to essentially perform eval-driven development. Is Harbor Hub a part of it? Yeah, definitely. Harbor Hub is like our first product, so so much of what we're building now is going directly into Harbor Hub. Harbor Hub makes it like..."
+    },
+    {
+      "timestamp": 2043,
+      "text": "所以，以评估驱动的开发是一个迭代过程，因为你是围绕你的评估进行迭代的，你在测试各种不同的组合。这感觉更像机器学习，而不是传统的软件开发，因为评估是唯一的事实来源，而不是代码实现本身，因为模型存在随机性的输入。",
+      "original": "So, so eval-driven development is this iterative process because you're iterating against your evaluation, you're testing all sorts of different combinations of things. It feels a lot like machine learning as opposed to traditional software development because the eval is the source of truth as opposed to the code implementation itself because there's this stochastic input of the model."
+    },
+    {
+      "timestamp": 2065,
+      "text": "在任何迭代过程中，你快速且可信地迭代的能力——如果这是个词的话——基本上决定了你的成败。所以我们构建 Harbor Hub 就是为了让人们能够极其快速地迭代，我们在加速这个循环，同时我们也在构建值得信赖的基础设施。",
+      "original": "So in any iterative process, your ability to iterate quickly and trustworthily, if that's a word, is kind of what decides your success. So we're building Harbor Hub to make it so that people can iterate extremely fast, so we're accelerating the loop, and we're building infrastructure that is trustworthy."
+    },
+    {
+      "timestamp": 2086,
+      "text": "所谓值得信赖，是指它会存储所有的结果，因此可以审计。任何人都可以复现，因为它是一套经过实战检验的基础设施，而且可以跨团队、跨组织、跨公司使用。人们提供某些输入，就能得到相同的输出——当然，考虑到模型的行为，会存在一定的分布差异。",
+      "original": "Trustworthy in the sense of that it stores all of the results so they're auditable. It can be reproduced by anyone because it's a battle-tested piece of infrastructure, and it can be used across teams, across organizations, across companies, and people will provide certain inputs and get the same outputs with, with some distribution, of course, related to model behavior."
+    },
+    {
+      "timestamp": 2108,
+      "text": "是的。那个……你想不想带我们看看人们第一天可以试用什么？你知道，就是工作流程是什么样的，因为我觉得这对大多数人来说有点陌生。但从概念上讲，我想大家是认同的，对吧？比如“以评估驱动的开发”这个说法我听了一阵子了。我觉得你们做法可能和其他一些评估服务提供商不太一样。是的。",
+      "original": "Yeah. D- I mean, do you wanna take us through what, what we-- people can try on, on day one? You know, like whatever the workflow looks like, because I think this is a bit alien to most folks. But like conceptually, people I think are on board, right? Like I've heard eval-driven development for a while. I think the way that you're doing it is probably different than some of the other eval providers. Yeah."
+    },
+    {
+      "timestamp": 2130,
+      "text": "让我分享一下屏幕。我可以分享 Harbor Hub 的落地页，我认为它很好地展示了 Harbor Hub 目前能实现的功能。你可以看到这里有五个方框：发布、运行、检查、比较和排名。发布这一步就是你要创建各种各样的任务和数据集，而第一版很少会成为最终版本。",
+      "original": "Let me share my screen. I can share just the landing page of, of Harbor Hub I think captures a lot of what Harbor Hub unlocks today. So you can see there's kind of these, these five boxes right here. So Publish, Run, Inspect, Compare, and Rank. So the Publish step is just you'll be creating all sorts of tasks and datasets, and very rarely is the first version of that gonna be the final version."
+    },
+    {
+      "timestamp": 2157,
+      "text": "所以，管理你创建的所有这些任务和数据集、为它们做版本管理、并私下或公开与他人分享，这是 Harbor Hub 最先有的功能之一。也正是这一点让它从……我们经常与 Harbor 用户交流，我们看到现在正在发生这样一种转变：评估正在从个人的目标变成公司的目标。",
+      "original": "So some way to manage all of these tasks and datasets that you're creating and version them and share them privately or publicly with other people is one of the very first features of Harbor Hub, and this is kind of what takes it from... We see h- like Harbor users, of course, we talk to them all the time, and we see this shift right now of moving from evaluations being like an individual's goal to a company's goal."
+    },
+    {
+      "timestamp": 2183,
+      "text": "以前它可能只是一个研究员或团队里的某个人在做的事情，而现在整个公司都在围绕自身的评估能力进行重组。这就是 Satya 的核心观点。通过让任务可以发布和分享，来使这个以评估驱动的开发流程首先具备协作性，这对某些公司来说是一个重大的突破——已经有数百万个任务被上传并发布到 Harbor Hub 上了。",
+      "original": "So previously it was like a researcher or one person on a team, and now it's like an entire company is restructuring itself around its ability to evaluate. I mean, this is Satya's entire point. So making these Making this eval driven development process collaborative first by just making tasks publishable and shareable was a big unlock for certain companies and, and like there's, you know, millions of tasks being, being uploaded and published to Harbor Hub already."
+    },
+    {
+      "timestamp": 2208,
+      "text": "然后，一旦你有了任务，你就想用它做点什么。这就是“运行”这一步的用武之地。在运行强化学习 rollout 时，我们只优化两件事。其一是最大化你的吞吐量——通过自动管理你的并发，给你一大份额可以充分利用的资源，让你尽可能快地得到尽可能多的结果；同时尽可能多地缓存之前的结果，以便你在未来的实验中复用它们。",
+      "original": "And then once you have your tasks, you wanna do something with it. So that's where the run comes in. And with running RL rollouts, we just optimize for two things. So one is let's just maximize your throughput. Let's get you as many results as fast as possible by automatically managing your concurrency, by giving you a huge share of resources that you can use to your advantage, and also caching as much of the previous results, as many of the previous results as possible so that you can reuse those in your future experiments."
+    },
+    {
+      "timestamp": 2240,
+      "text": "而一旦你有了结果，你就想从中了解一些东西，所以需要能够深入检查发生了什么。此外，能够以智能体方式自动检测某些类型的故障模式等，这些是形成闭环的重要环节。",
+      "original": "And then once you have your results, you wanna understand something about them, so the ability to go in and, and inspect what happened. Also, the ability to like agentically detect certain types of failure modes and things like that are kind of important pieces of closing the loop."
+    },
+    {
+      "timestamp": 2256,
+      "text": "而一旦你理解了这些东西，这基本上就是下一个实验或下一个流程的输入。最终，你还希望能够比较和排名这些结果，因为这正是你如何挑选下一个节点的方式，它将作为下一批实验的起点。",
+      "original": "And then once you understand those things, it's kind of that's what feeds back into the next experiment or the next process. And then ultimately you do just want to be able to kind of like compare and rank these things because that's kind of how you pick the next node that's gonna serve as the starting point for the next batch of experiments."
+    },
+    {
+      "timestamp": 2271,
+      "text": "你们是自托管的吗？那么……所有 Terminal Bench 的结果现在都是直接在 Harbor Hub 上运行的吗？因为我看到这些和你那里的结果完全一样，对吧？是的。Harbor Hub 里的一切都是以 API 优先的产品。所以有各种 API。你作为人在平台上能做的任何事，都可以通过 API 或 CLI 和智能体来完成。",
+      "original": "Are you self-hosting? So is... Are all the TB results directly run on Harbor Hub right now? 'Cause I, I see these are the exact same results that you have, right? Yeah. So everything in Harbor Hub is an API first product. So there's APIs. Anything you can do on the platform as a person, you can do through APIs or through the CLIs and agent."
+    },
+    {
+      "timestamp": 2289,
+      "text": "而且我们发现，智能体实际上占了 Harbor Hub 使用量的大部分，我觉得这几乎有一种递归自我改进的感觉——智能体代替你完成了大量运行实验的工作，而人类的输入则主要是从 hub 上高层级地直观获取信息，然后指导下一批实验，并在必要的时候运用人的判断力。",
+      "original": "And we see agents as like the majority share of usage actually in Harbor Hub, which I think indicates it's almost like this RSI feeling thing where the agents are doing so much of the work to run these experiments on your behalf and the human input is really the ability to visually get information off of the hub at a high level, and then also the ability to direct the next set of experiments and apply judgment where necessary."
+    },
+    {
+      "timestamp": 2315,
+      "text": "所以是的，整个 Terminal Bench 都是在 Harbor Hub 上运行的。我们把所有结果都存在那个排行榜里，而且因为它是 API 优先的，我们实际上用 Harbor Hub 作为记录系统，来填充 Terminal Bench 网站上的 Terminal Bench 排行榜。是的。",
+      "original": "So yeah, we have all of Terminal Bench is run on Harbor Hub. We store all the results in that leaderboard, and then because it's API first, we use actually Harbor Hub as the system of record for populating the Terminal Bench leaderboard on the Terminal Bench website. Yeah."
+    },
+    {
+      "timestamp": 2328,
+      "text": "我是说，显然你自己就是第一个客户，对吧？呃，这是最理想的情况。用户在实际使用 Harbor Hub 时会遇到什么问题呢？比如，有哪些未解决、悬而未决的问题？我认为，目前大家真的很难搞明白如何做出一个高质量的 RL 环境。所以，这其实是第一步，对吧？",
+      "original": "I mean, obviously you're, you are your own first customer, right? Uh, that is the happy path. What in practice do people run into when they use Harbor Hub? Like, what, what are the un- open questions? I think that right now people are really struggling to understand how to make a high quality RL environment actually. So it's, it's kind of very first step, right?"
+    },
+    {
+      "timestamp": 2352,
+      "text": "比如我这里有发布、运行、检查、比较、排名这整个流程，但这一切都建立在一个前提之上：你首先得创建环境，而且你得知道怎么创建。这对我们用 Harbor Hub 来说是可行的，因为作为 Harbor 的开发者，我们有大量已经决定要攻克这个问题的用户，他们已经拿到了 Harbor，并且开始创建任务了。",
+      "original": "Like I have this whole step here of like publish, run, inspect, compare, rank, but all of this is kind of built on the premise that you're creating environments in the first place and that you understand how to create it. So that works for us with Harbor Hub because as the creators of Harbor, we have this massive population of people who have already decided that this is a problem that they want to tackle, have already grabbed Harbor and have started to create tasks."
+    },
+    {
+      "timestamp": 2375,
+      "text": "所以这条路是走得通的，然后我们可以用 Harbor Hub 把他们带到下一个层次，加速他们的工作流程。但我们发现的一个问题是，衡量 RL 环境质量的能力极其重要，原因有两个。",
+      "original": "So that works, and then we can take them to the next level with Harbor Hub to accelerate their workflows. But something that we're seeing is that the ability to measure the quality of an RL environment is extremely important for two reasons."
+    },
+    {
+      "timestamp": 2390,
+      "text": "一个原因是人们根本不太明白该怎么做，所以这既有信息价值又有教育意义，能帮助他们取得更高质量的成果。另一个原因是，任务创建过程正变得越来越合成化。这意味着人们希望编码智能体承担更多的任务创建工作。",
+      "original": "One is because people just don't quite understand how to do that, so it's informative and it's educational and it helps them achieve higher quality results. But also the task creation process is becoming more synthetic over time. And what that means is people want coding agents to do more of the task creation process."
+    },
+    {
+      "timestamp": 2409,
+      "text": "但通常来说，你之所以需要这些任务，正是因为模型不太会做这些事，所以你必须运用一定的判断力——要么用在验证器上，要么用来精心打造一个正确的环境，或者把指令写得带有恰到好处的假设，并且恰当地省略掉不该有的假设。",
+      "original": "But typically, the reason you have these tasks in the first place is because the models don't quite understand how to do them, so you have to apply some judgment either to the verifier or to curating the environment to be correct or the instruction to be written with the correct amount of assumptions in it and the correct amount of assumptions left out."
+    },
+    {
+      "timestamp": 2425,
+      "text": "所以我认为，在 Harbor Hub 中构建 QA 工具，帮助人们运行这些合成流水线并进行迭代过程，将是我们接下来要攻克的一个重要挑战和基础设施。基本上，这就像是发布之前的\"第零阶段\"，对吧？因为，嗯，如果我没有任务，就没有东西可以发布。所以是的，我尝试过为创建 eval 做一个技能。",
+      "original": "So building, I think, QA tooling into Harbor Hub that helps people run these synthetic pipelines and run that iterative process as well, I think will be an important challenge and piece of infrastructure that we'll be tackling next. So basically, this is like a stage zero before publish, right? Because, well, if I don't have them, there's nothing to publish. So yeah, I've tried to make a skill for create eval. So let's say I have a..."
+    },
+    {
+      "timestamp": 2451,
+      "text": "比如我在我的 Codex、cloud code 之类的环境里做事，然后我能看到智能体失败或者表现不如我期望的那样。我只想运行一个类似 slash create eval 的命令，然后它就帮我创建一个某种形式的 Harbor 任务。是啊，如果你能帮我解决这个问题，我会……",
+      "original": "I'm trying to do things inside my Codex cloud code, whatever, and it-- I can see the agent failing or not doing as well as I want it to. I, I just want to run like slash create eval and then it turns, it creates some kind of Harbor task for me. Yeah, if you could solve that for me, I would, I would be..."
+    },
+    {
+      "timestamp": 2469,
+      "text": "我就会有更多东西可以在这个平台上运行了，否则我根本没有任务。我觉得只要你有一些想法，以及一些可以用来启动任务创建的种子信息，合成流水线还是可以相当成功的。所以我们会继续在这方面努力。这本质上就是\"验证器的验证器\"，对吧？",
+      "original": "I, I'd have much more stuff to run on the platform, otherwise I don't have them. I think as long as you have ideas and like seed information that can be used to kind of seed the task creation, I think that synthetic pipelines can be quite successful. So we'll keep working on that. It's essentially the verifier for your verifiers, right?"
+    },
+    {
+      "timestamp": 2489,
+      "text": "就像 QA 流程是用来验证你的任务是否正确的东西。而让你的任务多半正确的关键，其实就是验证器本身是否足够稳健。所以这是我们要重点攻克的一大块。另外还有失败分析，以及总体上的轨迹理解——你会积累起数百万条智能体生成的长文本输出数据点，能够大规模地挖掘这些数据并获得有用的洞见，从而指导下一批实验，这也是我们正在努力解决的一个重要问题。",
+      "original": "Like the QA process is the thing that verifies that your task is correct. The thing that makes your task correct more often than not is just that the verifier is actually robust. So that's a big piece that we'll be going after. Failure analysis and just trajectory understanding in general, like you end up with these like millions of data points of like long form text output that these agents are generating and the ability to mine that at scale and get useful insights that informs the next set of experiments is an important problem that we're working on as well."
+    },
+    {
+      "timestamp": 2519,
+      "text": "最后，作为一个北极星式的愿景，我想说的是：理论上没有任何理由……理论上，人类的角色应该只是创建 eval，然后它就直接编译成一个智能体或模型之类的东西。这个迭代过程，理论上应该可以完全由智能体来完成。",
+      "original": "And then lastly, I'll just say as kind of like the North Star is there's no reason why... Like in theory, the human role should be like create eval and then that just like compiles into an agent or a model or whatever it might be. Like this iterative process, in theory, that should be able to be done by agents."
+    },
+    {
+      "timestamp": 2539,
+      "text": "在极端情况下，这包括模型训练；在更极端的情况下，甚至包括完全从零开始构建一个完整的 harness。这样就开始感觉更像是某种 JEPA 风格的上下文优化循环，只不过应用到了整个智能体代码库上。",
+      "original": "And in the extreme, that includes model training, and in the extreme, that also just includes like building out a harness from scratch entirely. So that starts to feel more like maybe a JEPA style like context optimization loop, but applied to the entire code base of the agent."
+    },
+    {
+      "timestamp": 2556,
+      "text": "所以我们希望越来越接近这样的未来：人类的角色就是创建 eval，检视从生产环境中传来的这些轨迹，并帮助把它们转化为进入下一批 eval 的任务。而其余的一切都只是由智能体完成的、类似自动爬山的过程。我们再回到 Harbor Hub 话题上。我觉得 harness 和智能体的选择这部分很重要。",
+      "original": "So we want to get more and more towards this future of where like human role is like eval creation and looking at these trajectories that come in from production and helping turn those into the tasks that go into your next batch of evals. And everything else is just this like automated hill climbing process that's done by agents. Let's go back to Harbor Hub for a bit. I, I think that part of the, the harness and the agent choice is important."
+    },
+    {
+      "timestamp": 2581,
+      "text": "基本上，这里存在一个类似矩阵的东西，对吧？比如你用什么 harness、用什么模型？这方面的最佳实践是什么？因为显然你可以什么都在上面跑，但成本可能非常高。是啊，这是个好问题。实际上我——嗯，这五点在花钱程度上并不都一样。比如，[笑]最花钱的那个是\"运行\"。嗯哼。所以我应该先",
+      "original": "So basically, there's a little bit of a matrix, right? Of like what harness do you use, what model do you use? What is the best practice here? Because obviously you can run everything, but it may be very expensive. Yeah, that's a good question. So I actually think- Like, like these, these five points are not all equal in terms of money. Like the, [chuckles] the money one is run. Mm-hmm. So I should like"
+    },
+    {
+      "timestamp": 2606,
+      "text": "加一个说明：我认为大家还在摸索如何以最具成本效益的方式来做到这一点。我们见过一些有意思的做法。在研究场景下，我们见过的一个有趣思路是：如果你已经能看出某次评估不会产生与其他实验组相当的结果，能不能提前终止这次评估——",
+      "original": "first caveat this with, I think people are still figuring out exactly how to do this in the most cost-effective way possible. We've seen interesting approaches. So some interesting approaches we've seen from the research setting is how can you like stop an evaluation early if you can already tell that it's not gonna produce results that kind of live up to the other set of experiments- Yes..."
+    },
+    {
+      "timestamp": 2628,
+      "text": "这样你就不用继续走这棵树的这个分支了。人们还会尝试把他们的 eval 分解成若干主成分，这样你就可以说：\"我的 100 个任务中，这 10 个似乎代表了分数差异的大部分，那我们就只在这 10 个上运行，从中挑出 5 个候选实验，然后再借用预训练领域的说法，对最有希望的候选做一次'英雄跑'（hero run）。\"",
+      "original": "so you don't really need to go down this tree anymore or go down this branch of the tree. People will also try to kind of break down the principle components of their evals so that you can say like, \"These ten tasks of my one hundred seem to represent the majority of the variance in scores, so let's just run on these ten to kind of pick like our five candidate experiments, and then we'll do kind of like our hero run to borrow the pre-training language for the most promising candidates.\""
+    },
+    {
+      "timestamp": 2656,
+      "text": "这些技巧属于实验选择或提前终止条件的范畴。另外还有你实际用来确定下一批实验、或者你想从哪些有希望的候选分支展开的算法，那看起来就是这些进化式、JEPA 风格的算法。",
+      "original": "So those techniques are kind of on the like experiment selection or early stopping conditions. There's also the algorithm that you actually use to determine the next set of experiments or the promising set of candidates that you wanna branch from next, and that looks like these evolutionary, like JEPA style algorithms."
+    },
+    {
+      "timestamp": 2677,
+      "text": "JEPA 的工作方式是，把数据集中的每个点，也就是数据集中的每个任务，都当作一个需要关注的维度，然后它会挑选出帕累托最优的候选——也就是在至少某些任务子集上表现最好的候选。",
+      "original": "So the way like JEPA works is it treats every point in your dataset, so every task in your dataset as a dimension to care about, and then it will pick the Pareto optimal candidates that were-- they had the best performance on at least like some subset of those tasks."
+    },
+    {
+      "timestamp": 2695,
+      "text": "所以如果你要画一个 N 维的帕累托图，其中 N 是任务数量，那你在脑子里已经没法想象它了。你只选取位于那条帕累托前沿上的候选。所以这样做在数学上是正确的，但它很难想象，你也不会真的用手工去做。",
+      "original": "So if you were to plot a Pareto with like N dimensions where N is the number of tasks, it's like you can't really visualize it in your mind anymore. You only take the candidates that are on that Pareto. So there's like a mathematically correct way of doing that, and that's kind of hard to imagine, and you wouldn't really do that by hand."
+    },
+    {
+      "timestamp": 2710,
+      "text": "但我们可以把这类算法直接构建到平台中，这有助于以更低的价格提升你的成功率，并让你能够充分利用——再次强调，我们希望你把时间花在评估上，而不是花在爬山优化上。所以我们会把越来越多的这类算法直接内置到平台里。太棒了。还有什么你认为大家应该了解的吗？",
+      "original": "But we can build these sorts of algorithms directly into the platform, and that helps to improve your success at a lower price and allows you to take advantage of just like, again, we want you to spend your time on evals. We don't want you to have to spend your time on hill climbing, so we'll build more and more of these algorithms into the platform directly. Amazing. Anything else that you think people should know?"
+    },
+    {
+      "timestamp": 2731,
+      "text": "你们在招什么人？还有别的吗？我想知道你如今是怎么看待这个问题的，肖恩，但我们注意到的一点是，编程智能体似乎能把10倍工程师变成100倍工程师，但不一定能把1倍工程师变成10倍工程师。似乎并不能简单地这样类推。",
+      "original": "What are you hiring for? Anything else? It-- I would be curious to see how you're seeing this in today's world, Shawn, but one thing that we've noticed is coding agents seem to make 10X engineers into 100X engineers. But not necessarily, you know, 1X engineers into 10X engineers. It just doesn't seem to translate quite in that way."
+    },
+    {
+      "timestamp": 2751,
+      "text": "所以我认为你仍然应该去追寻在你在意的某个维度上最优秀的人，而且人们现在能够胜任更广泛的角色，因为他们能够从智能体那里汲取专业知识，然后把自己的判断力、批判性思维、解决问题的能力和雄心应用到任意多的领域中。",
+      "original": "So I think you still want to go after just the, the best along some dimension that you care about, and people are able to do a much broader range of roles as well because they're able to kind of like gather expertise, I think, from the agents and apply their judgment, apply their critical thinking and their problem-solving and their ambition to any number of domains."
+    },
+    {
+      "timestamp": 2772,
+      "text": "所以我认为现在我们非常看重产品、基础设施和研究这几类人，对，就是目前大家最关心的那三类核心角色。但我们更看重的是找到那些极度渴望解决这些问题的出色人才，并在公司为他们找到合适的位置。",
+      "original": "So I think right now we care a lot about, you know, product and infra and research kind of, right? The, the hat trick of roles that people care about right now. But we care more about just finding amazing people who are super hungry to work on these problems and finding a place for them at the company."
+    },
+    {
+      "timestamp": 2790,
+      "text": "我记得洛克菲勒有句名言：“招聘人才，只问是否遇到，不问是否需要。”我觉得这基本上就是我们现在所处的状态。这句名言很棒。哇，是的。所以我们想保持精简，想能够极快地行动。但如果出色的人想和我们一起解决这些问题，我们也想与他们共事。那客户呢？",
+      "original": "I think that Rockefeller has a quote where he says, \"Hire talent as found, not as needed.\" So that's kind of, I think, the position that we're in right now. That's a great quote. Wow. Yeah. So we wanna stay lean, and we wanna be able to move super quickly. But if amazing people want to work on these problems with us, then we want to work with them as well. And how about customers?"
+    },
+    {
+      "timestamp": 2809,
+      "text": "显然大家都关心评估，但现在究竟是谁真正、真正地和你们实现了产品市场契合？这个问题问得好。实际上，我们的客户来自每一个细分领域。这些领域我想包括数据实验室，也就是为模型训练提供数据的人。然后模型实验室本身也在用它做模型评估或强化学习 rollout 之类的事情。",
+      "original": "Like obviously everyone cares about evals, but who really, really is finding PMF with, with you right now? It's a good question. We, we actually have customers from every single segment. So the segments I would say are data labs, so people who are creating the data that goes into the model training runs. And then actually labs themselves are using it for things like model evaluation or RL rollouts."
+    },
+    {
+      "timestamp": 2837,
+      "text": "然后在模型下游，有构建智能体的人，再往下游一点，是把自己的产品打造成供智能体使用的人。实际上大部分 SaaS 似乎都在朝这个方向转型，他们通过让自己的产品对智能体可用，实现了收入和使用量的增长。Notion 就是一个例子。",
+      "original": "And then downstream of the models, there's like people who are building agents, and then even slightly downstream of them is people who are building their products to be used by agents. And this is actually most of SaaS seems to be pivoting to this direction, and they're seeing an increase in revenue and an increase in usage by making their products accessible to agents. So Notion is an example of this."
+    },
+    {
+      "timestamp": 2862,
+      "text": "而一旦你接触到了这个流程中的某个环节——无论是数据训练、智能体开发，还是面向智能体的产品开发——评估驱动开发对你所构建的这类技术来说就变得非常有意义。我之所以不愿只聚焦于其中某一个领域，是因为我认为 Harbor Hub 是为 Harbor 用户打造的，而 Harbor 用户正在做上述所有这些事情。",
+      "original": "And as soon as you're touching some part of this process, so data training, agent development, product development for agents, all of a sudden, eval-driven development makes a lot of sense for the type of technology that you're building. And the reason why I'm hesitant to narrow in on a specific one of those is 'cause I would say Harbor Hub is for Harbor users, and Harbor users are doing all of those things."
+    },
+    {
+      "timestamp": 2888,
+      "text": "所以我不认为 Harbor Hub 有任何一点会让那些从 Harbor 中获益的人望而却步。我认为它应该是在 Harbor 使用之上的纯粹的增值。所以这就是……这一点其实有点让人隐约想起 Databricks 和 Spark 的关系。我觉得 Databricks 在构建 Spark 方面做得非常出色。",
+      "original": "So I don't really think that there's anything about Harbor Hub that should turn away somebody who's getting value out of Harbor. I think it should be a strict value add on top of Harbor usage. So this is... And we see this, this actually feels vaguely reminiscent of like a Databricks with a Spark is I think Databricks did an amazing job of like building Spark."
+    },
+    {
+      "timestamp": 2910,
+      "text": "我想说，创建 Databricks 的人在构建 Databricks 之前，先构建了 Spark，他们观察了那些用户在做的事情，然后得以构建一整套产品，为那些用户从开源工作中获得的价值增添了更多价值。",
+      "original": "I guess the people who created Databricks, like previous to building Databricks, built Spark, and they saw what all of those users were doing, and they were able to build like a set of products that added even more value to what those users were getting out of their open source work."
+    },
+    {
+      "timestamp": 2924,
+      "text": "说到 Databricks，安迪显然在支持你们。那么，你从安迪身上学到了什么？如果有从路德维希身上学到的东西，也可以说说。安迪就是相信一切皆有可能。顺便我应该提一下，安迪其实是我们联合创始人之一。所以这就是——是的，我之前不确定这是否正式。是的，是的。",
+      "original": "I mean, speaking of Databricks, Andy is obviously backing you guys. And, and, you know, what, what's one thing that you learned from Andy and maybe Ludwig, if, if there's something from Ludwig? Andy just believes anything is possible. I should mention, by the way, Andy's actually one of our co-founders. So this is the- Yeah, I didn't, I didn't know if that was official. Yeah, yeah."
+    },
+    {
+      "timestamp": 2942,
+      "text": "我们会在周四官宣，所以到这期节目发布时，大家就会知道了。三位联合创始人是我自己、瑞安·马丁和安迪。我和瑞安是在路德维希·施密特的实验室认识的。当时他在和路德维希做另一个叫 Open Thoughts 的项目，是为推理模型做合成数据集策展的。是的，我们之前报道过——是的，我们之前介绍过 Open Thoughts。没错。",
+      "original": "We'll, we'll announce it on Thursday, so by the time this comes out, pe-people will know about it. So the three co-founders are myself, Ryan Martin, and Andy. I met Ryan in Ludwig Schmidt's lab. He was working on a different project with Ludwig called Open Thoughts, which was synthetic dataset curation for- Yeah, we featured-... reasoning models. Yeah, we featured Open Thoughts before. That's right."
+    },
+    {
+      "timestamp": 2965,
+      "text": "他来上过节目。是的。你把一切都捕捉到了。我提到过的每一件事都在你的播客上出现过。是啊，我们就是 supposed（ supposed to ）报道这一切的播客嘛，对吧？除了我们，还有谁会做这些呢，对吧？所以我们努力为社区提供这些采访服务，这样你就不用……不用把自己的事解释一百遍。",
+      "original": "He, he came on. Yeah. You're capturing everything. Every event I've mentioned has been on your podcast, so. I mean, we are the podcast that is supposed to feature all this stuff, right? Like, who else is gonna do this, uh, other than us, right? So we try to provide the services to the community of doing these interviews so you don't have to do, like... You don't have to explain yourself 100 times."
+    },
+    {
+      "timestamp": 2983,
+      "text": "[笑] 是啊。你做得很好。是的，安迪就是相信一切皆有可能，而且他……有些人天生就有预见未来的能力，我觉得安迪就是这样的人。他在 Cloud（Claude）上看到了这一点，在 Databricks 上看到了，在 Perplexity 上也看到了。我2024年认识安迪的时候，他在谈……",
+      "original": "[chuckles] Yeah. Well, you're doing a good job of it. Yeah, Andy just believes anything's possible, and he also... Some people just have a knack for seeing the future, I think, and Andy is one of those people. So he saw it with Cloud, I think, and Databricks, and he saw it with Perplexity. When I met Andy in 2024, he was talking..."
+    },
+    {
+      "timestamp": 3004,
+      "text": "他谈的大概是两件事：推理模型和终端使用，而那还是在 Terminal Bench 和 o1 出现之前。所以他在这些事情上总是非常早。所以安迪是我们团队的巨大财富，因为他帮助我们把握更高层面的战略和方向，同时也会亲力亲为，有时甚至会亲手实现某些功能。",
+      "original": "There was, like, two things he was talking about, was, like, reasoning models and terminal usage, and that was pre-Terminal Bench and that was pre-01. So he's just very early on these things. So Andy is just an enormous asset to have on our team because he helps to guide the higher level strategy and what we're doing, as well as, like, hands on the ground or boots on the ground, like hands-on, sometimes in- even implementing certain features."
+    },
+    {
+      "timestamp": 3028,
+      "text": "而路德维希则是我职业生涯中合作过的最聪明的人之一。他反应极其、极其敏捷，他一定是有史以来最出色的受访者之类的，因为每次和他在一起，他都能把你带到他面前的这个他从未见过的问题，当场分解开来，然后似乎总能得出那个理应一直显而易见的完美答案。",
+      "original": "And Ludwig is just one of the smartest people I've ever worked with in my career. He's just extremely, extremely quick, and he, he, he must just be, like, the world's greatest interviewee or something, because every time you're with him, he just, like, takes this problem that he's never seen before that you brought in front of him, and he just, like, breaks it down right in front of you and seems to arrive at, like, this perfect answer that should've been so obvious the whole time."
+    },
+    {
+      "timestamp": 3054,
+      "text": "路德维希还有一点很有意思，因为他主持这些大型——嗯，他现在全职在 Anthropic 工作，但在此之前他在斯坦福大学和华盛顿大学时，主持过这些超大型项目，这——是的，DCLM……有点独特。是的，没错。这是他研究风格的独特之处。他非常擅长社区建设。你知道吗，上次 NeurIPS 我们也在华盛顿采访过他，聊的 DCLM。不错。太好了。",
+      "original": "Ludwig also is interesting because he runs these big-- Well, he, he works full-time at Anthropic now, but when he was at Stanford and University of Washington before that, he runs these huge projects, which is a- Yeah, DCLM... little bit unique. Yeah, exactly. Unique to his style of research. He's great at community building. You know, we, we also interviewed him at the last NeurIPS for DCLM in DC. Nice. Awesome."
+    },
+    {
+      "timestamp": 3075,
+      "text": "大概一年一次，我们就和他——和他叙叙旧。但我从路德维希身上学到的一点是：这些都是经验主义的项目，也就是实证研究，这也正是评估驱动开发的核心——即你衡量实验并基于实验结果进行迭代的能力。",
+      "original": "Like, once a year, we'll just, we'll just catch him with- catch up with him. But one thing I learned from Ludwig is these are empirical projects like empiricism, which is also eval-driven development is, right? It's your ability to measure an experiment and iterate based on experimental results."
+    },
+    {
+      "timestamp": 3089,
+      "text": "而他在每个项目开始时做的事情，就是会花多得离谱的时间把基础设施搭建到正确无误，这样你就能快速、有信心地进行迭代。我认为这是我们从他身上学到的东西，也是 Harbor 或 Manifest 文化的组成部分，无论是我们正在构建的产品，还是内部的开发方式，都是专注于打造完美出色的基础设施，让你能够加速前进、快速行动，并把时间花在实验上。",
+      "original": "And the thing he does at the beginning of every project is he spends an unreasonable amount of time setting up the infrastructure to be correct so that you can iterate quickly and confidently. And I think that's something that we've borrowed that is part of our culture at Harbor or at Manifest with the products that we're building and also how we do development internally, which is focus on getting perfect and great infrastructure that allows you to accelerate and move quickly and spend time focusing on the experiments."
+    },
+    {
+      "timestamp": 3118,
+      "text": "是的，这是很好的建议。你知道，我很羡慕那些拥有好基础设施的人，因为你能以快得多的速度前进。比如，我确实花了很多时间……也许，你知道的——一是我可能不像应有的那样有见地或有经验，二是很多时候你在动手之前并不知道你会需要什么。",
+      "original": "Yeah, that's, that's great advice. You know, I'm, I'm jealous of people who have good infra, right? Because you can just move so much faster, right? Like, I, I, I do spend a lot of my time... Maybe I, you know-- One is maybe I'm not as thoughtful or as experienced as, as I could be. But two, a lot of the times you don't know what you're gonna need before you do it."
+    },
+    {
+      "timestamp": 3135,
+      "text": "所以你必须先去做，失败几次，然后你才会说：\"好吧，这个应该是基础设施，我应该去规划它。\"但接着你就得暂停一切，去搭建基础设施，然后才能重新开始，这真的很烦人。",
+      "original": "So you have to do it and fail a few times, and then you, you're like, \"Okay, well, that should be infra, and I should go plan it.\" But then you have to stop the world, and then you're building infra, and then you can start again, and that's really annoying."
+    },
+    {
+      "timestamp": 3148,
+      "text": "我想这就是为什么如果别人已经建好了基础设施，你能使用它就很棒——这既是一种无需自己动手就能加速的方式，同时也能帮你了解你最初应该执行怎样的流程。",
+      "original": "I think that's why it's great if somebody else has built the infra and you can use it both as a way of accelerating yourself without having to build it, but also you can use it as a way of informing what process you should be performing in the first place."
+    },
+    {
+      "timestamp": 3161,
+      "text": "就像我刚开始学习软件工程之类的东西时，GitHub 对我来说既是一个老师，也是我用来完成工作的工具。它有点帮助我理解了当时行业前沿是如何做软件开发的。是的。",
+      "original": "Like right when I was learning, like, when I was first getting started with, like, software engineering and stuff, GitHub was just as much a teacher to me as it was a tool for me to do my work. Like, it kind of helped me understand what is, what is the way of doing, like, software development at that, that, like, the, you know, the, at the time, the frontier of the industry does. Yeah."
+    },
+    {
+      "timestamp": 3181,
+      "text": "这话听起来就像出自一个真正的基础设施人员之口。哈哈，是的。好吧，我想差不多就到这里了。恭喜你的产品发布，我相信我们很快还会听到你的更多消息。总的来说，我认为这是一次很好的总结，回顾了目前为止的进展，以及 Manifest 将会拥有的潜力。谢谢你的时间。是的。",
+      "original": "I mean, it's spoken like a true infra person now. Um. [laughs] Yeah. Yeah, yeah. Okay. Well, I think that's about it. Congrats on your launch. I'm sure we'll hear more from you soon. But o-overall, I think, you know, a very good recap of the, the progress so far and, like, the potential that, that Manifest is gonna have. So thanks for your time. Yeah."
+    },
+    {
+      "timestamp": 3201,
+      "text": "非常感谢你的采访，也感谢你作为天使投资人。我不知道，如果你不想保留的话可以把这段剪掉。不，我很乐意。不过——不，我有一个投资披露页面，上面公开了我所有的投资。所以，我更愿意对我投资和不投资的东西完全透明。我列出了我重点关注的竞争对手。你知道的，就是对观众来说有趣的东西，对吧？",
+      "original": "Thank you so much for interviewing, also for being an angel. I don't know, you can cut that out if you, if you don't want it. No. I, I'm happy. But- No, I, I have a investments page where I disclose everything. So, like, I, I much- Awesome... rather just be completely transparent about what I am invested in and not invested in. I have my featured competitors. You know, it's just whatever's interesting to the audience, right?"
+    },
+    {
+      "timestamp": 3221,
+      "text": "但我认为投资情况——应该予以披露，然后人们可以自行判断。比如，这是不是有偏见？由你自己决定，你知道的。嗯嗯。最后，我还想再说几件事。一是我们将在周四发布，所以等到这期节目播出时，我们已经发布了，并且完成了一轮很棒的融资，正在与优秀的机构合作，还有像 Sean 这样出色的投资人参与公司，对此我们非常兴奋。",
+      "original": "But I think investments are-- should just be disclosed, and then people can make of it what you will. Like, was this biased or not? Up to you, you know? Mm-hmm. Last thing, I'll just say a couple other things, though. One is we'll be-- So we'll launch on Thursday, so this'll, by the time this is out, we'll have launched and we'll, you know, got a great fundraise done and are teaming up with great firms and things like that, have great investors like Sean involved in the company, which we're excited about."
+    },
+    {
+      "timestamp": 3249,
+      "text": "我还想提一下 Harbor。我不知道有没有合适的方式把它放进这期节目，没问题的话就好，如果不合适，它也会出现在我们的发布公告中。Harbor 在这个时候，根据开源遥测数据——这些数据是匿名的，但我们能看到开源使用情况的整体概貌——每周处理的 token 量已经达到 500 万亿，实际上是 OpenRouter 的两倍。",
+      "original": "I also wanted to mention Harbor. I don't know, if there's a way that this fits into it, it's fine. If not, it'll be in our launch announcement. But Harbor at this point, from open source telemetry, which is anonymous, but we can see in aggregate what type of usage we're seeing in the open source, it's up to 500 trillion tokens per week getting processed, which is actually two times as much as Open Router."
+    },
+    {
+      "timestamp": 3270,
+      "text": "几个月前，我们差不多和 OpenRouter 持平，而现在我们是它们的两倍。当然，情况有所不同，因为我们是开源的，而它们更像是一个托管型模型路由器或托管型模型网关。此外，现在每周通过 Harbor 流转的 token 支出达 4 亿美元。",
+      "original": "Like, a few months ago, we were, like, just below Open Router, and now we're, like, two times as much as them. Of course, it's different because we're open source and they're, like, like, a hosted model router or a hosted model gateway. And then $400 million of token spend per week right now going through Harbor."
+    },
+    {
+      "timestamp": 3286,
+      "text": "所以我是说，一年下来，这接近 200 到 250 亿美元的 token 支出，这一定是整个行业推理支出中的某个个位数百分比，或者如果保持两位数百分比增长的话，在极端情况下，取决于整个行业的总收入规模，可能是个位数的百分比。",
+      "original": "So I mean, over the course of a year, that's almost, you know, 20 to $25 billion of token spend, which must be some single digit or maybe in the extreme, if it keeps growing double digit percentage of, like, inference spend in the industry, maybe single digit percent depending on how much revenue is in aggregate across the industry."
+    },
+    {
+      "timestamp": 3306,
+      "text": "所以我认为这恰恰表明了，公司在心里应该愿意为开发投入多少。Brandon Foody 有一个很有意思的经验法则，就是如果你的推理支出低于 1000 万美元，你其实不用想太多。",
+      "original": "So I think it just is this indication of, like, how much companies should, in their minds, be willing to spend on development. Brandon Foody has, like, this interesting heuristic, which is like, if you spend less than 10 million on inference, you don't really have to think too much about it."
+    },
+    {
+      "timestamp": 3321,
+      "text": "你可能还在努力让产品最大化或寻找产品市场契合点。但如果你的推理支出超过 1000 万美元，那你就应该非常有意识地构建评估体系，并为你的用例选择合适的模型。",
+      "original": "You're still, like, maybe trying to, like, maximize or find product market fit on that product. If you're spending more than $10 million on inference, then you should be very intentionally building evaluations and selecting the right model to use for your use case."
+    },
+    {
+      "timestamp": 3334,
+      "text": "而如果你的推理支出超过 1 亿美元，那你就应该构建评估体系，并尝试针对你的用例对某些模型进行后训练，这样你才能真正推动你自己所关心的帕累托前沿，最大化成本与性能之间的权衡。",
+      "original": "And then if you spend more than 100 million on inference, then you should be building evaluations and trying to post-train certain models on your use case so that you can actually push the frontier, the Pareto frontier of what you care about yourself to maximize the cost to performance trade-off."
+    },
+    {
+      "timestamp": 3349,
+      "text": "所以这也是我们的想法：人们应该深入思考如何把自己知道的东西、自己擅长的东西编码为评估体系，并愿意为此投入，因为这最终将决定未来的竞争优势。",
+      "original": "So that's kind of what we think too, is people should be thinking very deeply about how they're gonna encode what they know and what they're good at as evaluations and be willing to invest in that, because that's ultimately what will determine the competitive advantage of the future."
+    },
+    {
+      "timestamp": 3363,
+      "text": "是的。所以你们是在评估这个阶段服务用户，但你们会不会也在后训练方面提供帮助？这并非没有可能。我认为短期内的发展方向是，我们真的希望与 Tinker 这样的平台或其他后训练服务提供商深度集成。而且，你知道，我认为我们会根据用户的需求来构建产品。",
+      "original": "Yeah. So you're getting people at the eval stage, but would you ever help people with the post-training as well? It's not off the table. I think what it looks like in the near term is we really wanna deeply integrate with platforms like Tinker or other post-training providers. And, you know, to the extent, I, I think we'll build what users want from us."
+    },
+    {
+      "timestamp": 3383,
+      "text": "所以如果用户认为任何功能成为平台的一部分对他们有价值，我们就会想办法把这些功能构建到产品中。好的，太好了。非常感谢。很好。谢谢你，Sean。再见。",
+      "original": "So if users would find value in any number of features being part of the platform, then we'll find ways to build those into the plot. Okay. Perfect. Thank you so much. Awesome. Thanks, Sean. See ya."
+    }
+  ],
+  "cover": "/covers/pod-2026-12-15-latent-space-how-harbor-became-the-standard-for-ai-agent-eval.jpg"
+}

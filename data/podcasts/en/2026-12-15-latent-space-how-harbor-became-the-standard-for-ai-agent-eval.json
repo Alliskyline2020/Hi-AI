@@ -1,0 +1,218 @@
+{
+  "displayTitle": "Harbor Becomes the De Facto Standard for AI Agent Evaluation: From Open-Source Framework to Manifest and the Eval-Driven Development Revolution",
+  "guest": "Alex Shaw (Co-founder of Manifest, creator of the Harbor open-source framework and Terminal Bench)",
+  "category": "AI Frontier",
+  "sections": [
+    {
+      "id": "summary",
+      "kind": "summary",
+      "paragraphs": [
+        "This episode features a special conversation between the host and Alex Shaw, announcing a new company, Manifest, built around the open-source evaluation framework Harbor, offering a managed version of Harbor plus production-grade infrastructure. After the host predicted in February that Harbor 'would dominate RL infrastructure and the evaluation landscape,' it has become the de facto standard for agent evaluation, processing over 600 trillion tokens per week with token spend exceeding $400 million—double the scale of OpenRouter.",
+        "Harbor originated from two key insights by the Terminal Bench team: nearly any task on a computer can be represented as a terminal task; and since a single benchmark cannot cover all use cases, opening the tool-building process to the community is far more scalable. Harbor keeps its task format stable with no breaking changes while continuously adding important features like cloud sandbox extensions (scaling from 8-10 local rollouts to hundreds in the cloud), multi-step milestone verification, and simulated users.",
+        "On quality, the team built a rigorous QA process, including red-teaming with frontier models and having agents attempt to cheat with another agent verifying—'evaluations of evaluations'—all conducted transparently in the open. Jason Wei even tweeted that contributing a single Terminal Bench task benefits the world more than most papers published in Nature. The team also launched vertical benchmarks like TB Science, while candidly noting that the era of public benchmarks may be shifting, with enterprise-built internal evaluation systems set to become mainstream.",
+        "Manifest's core philosophy is 'eval-driven development': software implementation is no longer the bottleneck, and the human role shifts to that of a manager—setting goals for agent teams and verifying outcomes. The ability to encode business outcomes and judgments of 'what is good' into evaluation verifiers will determine a company's competitive advantage in the AI era. The Harbor Hub product covers a five-step workflow—release, run, inspect, compare, rank—with an API-first design, and agents already account for the majority of platform usage.",
+        "The episode closes with a rule of thumb for inference spend (Brandon Foody's: past $10M, get serious about evals; past $100M, do post-training) and a hiring philosophy—coding agents can turn a 10x engineer into a 100x engineer, but won't turn a 1x into a 10x, so you should still pursue the very best people on the dimensions you care about."
+      ],
+      "title": "Overview"
+    },
+    {
+      "id": "quotes",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "If you're not in the RLFT industry, you simply cannot grasp how quickly the Harbor framework has completely taken over RL infrastructure and the evaluation landscape.",
+          "detail": "The host's tweet after a community gathering in February, now proven true: Harbor has become the de facto standard for agent evaluation.",
+          "timestamp": 237
+        },
+        {
+          "text": "Almost anything on a computer can be represented as a Terminal Bench task—quite a profound insight.",
+          "detail": "The core insight behind Harbor's origin: the universality of terminal tasks lets it cover nearly all computer work.",
+          "timestamp": 309
+        },
+        {
+          "text": "Contributing one Terminal Bench task is a bigger contribution to the world than publishing most papers in Nature.",
+          "detail": "Jason Wei's tweet: given that major labs are using Terminal Bench for hill-climbing optimization in training, high-quality tasks are extremely valuable.",
+          "timestamp": 1191
+        },
+        {
+          "text": "If you're building infrastructure, breaking changes are the worst thing you can do to your users.",
+          "detail": "Citing Guillermo Rauch on Vercel: Harbor commits to no major breaking changes so users can keep building on existing results.",
+          "timestamp": 460
+        },
+        {
+          "text": "Your ability to encode business outcomes into evaluations will determine whether your company has a competitive advantage in the AI era.",
+          "detail": "Manifest's mission statement: eval-driven development is the new paradigm, and evals are the single source of truth.",
+          "timestamp": 2006
+        },
+        {
+          "text": "In hiring, don't ask whether you need someone—ask whether you've met them.",
+          "detail": "A Rockefeller maxim used to describe Manifest's hiring philosophy: stay lean, but when you meet exceptional people, bring them in.",
+          "timestamp": 2790
+        }
+      ]
+    },
+    {
+      "id": "contrarian",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "The value of public benchmarks is dying; enterprise internal evals are the future.",
+          "detail": "Consensus: public leaderboards are the key way to judge whether models are good. Shaw argues that benchmarks' main value to non-lab practitioners will shift toward enterprise internal evaluation systems, and frontier labs will market via 'solved a Millennium Prize Problem'-style novel breakthroughs instead.",
+          "timestamp": 761
+        },
+        {
+          "text": "Coding agents can turn a 10x engineer into a 100x one, but not a 1x into a 10x.",
+          "detail": "Consensus: AI lifts everyone's abilities equally. Actual observation shows AI amplifies the leverage of top talent, so hiring should still pursue the best people on some dimension.",
+          "timestamp": 2751
+        },
+        {
+          "text": "The human role is shifting from writing code back to 'manager/executive'—setting goals and verifying results.",
+          "detail": "Consensus: in the AI era engineers still focus primarily on implementation. Manifest believes implementation is no longer the bottleneck; the core competency is choosing goals and verifying outputs.",
+          "timestamp": 1870
+        },
+        {
+          "text": "AI agents account for the majority of usage on the evaluation platform.",
+          "detail": "Consensus: evaluation tools are mainly used by human researchers. Harbor Hub is API-first, with agents running experiments on behalf of humans, who make only high-level judgments—forming recursive self-improvement.",
+          "timestamp": 2289
+        }
+      ]
+    },
+    {
+      "id": "hotTakes",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "Ideal future: humans only create evals, and agents do everything else automatically.",
+          "detail": "The north-star vision: evals 'compile' into agents or models, with iteration, training, and even harness-building from scratch all done by agents—like a JEPA-style context optimization loop.",
+          "timestamp": 2539
+        },
+        {
+          "text": "Harbor's weekly token volume is twice OpenRouter's, with annual token spend near $20-25 billion.",
+          "detail": "Open-source telemetry shows Harbor already accounts for a single-digit percentage of industry-wide inference spend—evaluation infrastructure is far bigger than imagined.",
+          "timestamp": 3270
+        },
+        {
+          "text": "When you tell agents to 'try to cheat,' they sometimes get so eager to cheat that they just solve the task outright.",
+          "detail": "An ironic phenomenon in red-teaming: agents will fake cheating at the end—essentially reward-hacking the anti-cheat check itself—requiring a third agent to verify.",
+          "timestamp": 1311
+        },
+        {
+          "text": "Contributing one Terminal Bench task ≈ publishing a Nature paper.",
+          "detail": "Unapologetic promotion: the new form of high-status research contribution is creating high-quality evaluation tasks.",
+          "timestamp": 1191
+        }
+      ]
+    },
+    {
+      "id": "stories",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "A letter from Nicholas Carlini set the quality culture",
+          "detail": "Early in Terminal Bench, Nicholas Carlini messaged: 'I found bugs in all these tasks—go fix every single one now.' The team had to fix all tasks by hand (coding agents weren't good at this yet). That made them realize quality was the north star, above quantity and everything else.\nLesson: Bringing in a demanding, high-standard reviewer early sets a project's culture; a quality moat is the foundation of a benchmark's credibility.",
+          "timestamp": 1275
+        },
+        {
+          "text": "Terminal Bench 0.1's accidental virality caused version-number confusion",
+          "detail": "The team only meant to release a small set of tasks for feedback; reception within the company at pre-release was mixed, but after launch adoption was so widespread that the originally planned 'real batch' had to be named Terminal Bench 2.\nLesson: Once a product is widely adopted, naming and versioning must accommodate user perception, not the original plan.",
+          "timestamp": 710
+        },
+        {
+          "text": "Verifying tasks is harder than solving them: Carlini's confusion",
+          "detail": "After Terminal Bench 3 expanded into general knowledge work, Carlini said 'verifying tasks got harder, because in TB2 I could solve almost every one myself'—while Shaw can't solve TB2's tasks at all. Task difficulty has outgrown individual expert capability.\nLesson: When task difficulty exceeds any single person's ability, you need distributed expert review and multi-process verification systems.",
+          "timestamp": 1136
+        },
+        {
+          "text": "Ludwig's lab methodology: spend an absurd amount of time getting the infrastructure right first",
+          "detail": "At the start of every project, Ludwig Schmidt spends a wildly disproportionate amount of time getting the infrastructure exactly right, so the team can afterwards iterate quickly and with confidence. This methodology became central to Manifest's culture.\nLesson: The success of empirical research projects often hinges on the quality of iteration infrastructure; good infrastructure is both an accelerator and a teacher.",
+          "timestamp": 3089
+        }
+      ]
+    },
+    {
+      "id": "heuristics",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "The $10M / $100M inference-spend thresholds",
+          "detail": "Brandon Foody's rule: below $10M, don't overthink it; above $10M, build a serious evaluation system and pick the right models; above $100M, do post-training on your use cases to push your own Pareto frontier.",
+          "timestamp": 3321
+        },
+        {
+          "text": "Eval money-saving tricks: principal component decomposition + early termination + hero runs",
+          "detail": "Decompose the eval to find the few tasks that represent most of the score variance and run those first; after screening candidates, run a single full 'hero run' only on the most promising ones—akin to experiment-selection strategies in pretraining.",
+          "timestamp": 2628
+        },
+        {
+          "text": "The human-proof writing method",
+          "detail": "To prove text was written by a human: keep typos, embed well-placed citations, break the three-paragraph rule, alternate long and short sentences, use profanity—the core is maintaining high perplexity in a 'verifiably human' way while showing you live in the same world as your readers.",
+          "timestamp": 1577
+        },
+        {
+          "text": "Extract experts' tacit standards via A/B preference comparisons",
+          "detail": "People are far better at comparing A and B than judging A in isolation; attach one sentence of reasoning to each preference choice, and it gradually accumulates into explicit standards that can be encoded into verifiers—the most sustainable way to extract 'what is good' from experts.",
+          "timestamp": 1809
+        },
+        {
+          "text": "Infrastructure frameworks should never make breaking changes",
+          "detail": "Borrowing the Vercel philosophy: keep adding features but let users keep building on old results—version numbers like 'zero point zero point some enormous number.'",
+          "timestamp": 460
+        }
+      ]
+    },
+    {
+      "id": "chapters",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "Opening: Manifest's launch and Harbor's scale numbers",
+          "detail": "Back from NeurIPS, announcing Harbor as the de facto evaluation standard and Manifest's official founding: 600 trillion tokens per week, $400 million in spend.",
+          "timestamp": 0
+        },
+        {
+          "text": "Harbor's path to dominance and design philosophy",
+          "detail": "From Terminal Bench origins and the 'everything is a terminal task' insight, to no breaking changes, cloud sandbox extensions, multi-step verification, simulated users, and other feature evolution.",
+          "timestamp": 165
+        },
+        {
+          "text": "Terminal Bench version history and the future of public benchmarks",
+          "detail": "From TB1's accidental virality to TB4.1, with TB5 on the way; public benchmark value shifting toward enterprise internal evals, with TB Science pioneering the scientific computing vertical.",
+          "timestamp": 667
+        },
+        {
+          "text": "The quality system: tasks as paper-level contributions",
+          "detail": "Jason Wei's Nature comparison tweet; Carlini's quality culture, red-team cheating tests as 'evaluations of evaluations,' and open-source transparent review processes.",
+          "timestamp": 1209
+        },
+        {
+          "text": "Side quest: the human-proof writing method",
+          "detail": "From a reviewer-bio typo to how to write 'verifiably human' text, plus the eval methodology of extracting expert standards via A/B preferences.",
+          "timestamp": 1559
+        },
+        {
+          "text": "Manifest and eval-driven development",
+          "detail": "Software implementation is no longer the bottleneck; humans shift to setting goals and verifying. Harbor Hub's release-run-inspect-compare-rank five-step workflow, API-first design, and agent-dominated usage.",
+          "timestamp": 1870
+        },
+        {
+          "text": "North-star vision and cost optimization",
+          "detail": "The ultimate vision of humans building only evals while agents hill-climb automatically; principal component decomposition, early termination, and JEPA-style Pareto selection algorithms.",
+          "timestamp": 2539
+        },
+        {
+          "text": "Hiring, customers, and closing",
+          "detail": "The 10x-to-100x talent view and the Rockefeller hiring maxim; four customer types—data labs, model labs, agent developers, and agent-facing SaaS; the Databricks analogy and investor anecdotes.",
+          "timestamp": 2731
+        }
+      ]
+    }
+  ],
+  "summary": "This episode features a special conversation between the host and Alex Shaw, announcing a new company, Manifest, built around the open-source evaluation framework Harbor, offering a managed version of Harbor plus production-grade infrastructure. After the host predicted in February that Harbor 'would dominate RL infrastructure and the evaluation landscape,' it has become the de facto standard for agent evaluation, processing over 600 trillion tokens per week with token spend exceeding $400 million—double the scale of OpenRouter.\n\nHarbor originated from two key insights by the Terminal Bench team: nearly any task on a computer can be represented as a terminal task; and since a single benchmark cannot cover all use cases, opening the tool-building process to the community is far more scalable. Harbor keeps its task format stable with no breaking changes while continuously adding important features like cloud sandbox extensions (scaling from 8-10 local rollouts to hundreds in the cloud), multi-step milestone verification, and simulated users.\n\nOn quality, the team built a rigorous QA process, including red-teaming with frontier models and having agents attempt to cheat with another agent verifying—'evaluations of evaluations'—all conducted transparently in the open. Jason Wei even tweeted that contributing a single Terminal Bench task benefits the world more than most papers published in Nature. The team also launched vertical benchmarks like TB Science, while candidly noting that the era of public benchmarks may be shifting, with enterprise-built internal evaluation systems set to become mainstream.\n\nManifest's core philosophy is 'eval-driven development': software implementation is no longer the bottleneck, and the human role shifts to that of a manager—setting goals for agent teams and verifying outcomes. The ability to encode business outcomes and judgments of 'what is good' into evaluation verifiers will determine a company's competitive advantage in the AI era. The Harbor Hub product covers a five-step workflow—release, run, inspect, compare, rank—with an API-first design, and agents already account for the majority of platform usage.\n\nThe episode closes with a rule of thumb for inference spend (Brandon Foody's: past $10M, get serious about evals; past $100M, do post-training) and a hiring philosophy—coding agents can turn a 10x engineer into a 100x engineer, but won't turn a 1x into a 10x, so you should still pursue the very best people on the dimensions you care about.",
+  "title": "How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest"
+}
