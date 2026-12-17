@@ -1,0 +1,1925 @@
+{
+  "slug": "2026-12-17-latent-space-a-gpu-for-biology-adrian-veres-sam-sinai-dyno-th",
+  "title": "生物学的GPU：Dyno用多重化实验+机器学习设计病毒衣壳，让基因药物精准递送",
+  "displayTitle": "生物学的GPU：Dyno用多重化实验+机器学习设计病毒衣壳，让基因药物精准递送",
+  "englishTitle": "🔬 A GPU for Biology — Adrian Veres & Sam Sinai, Dyno Therapeutics",
+  "show": "Latent Space",
+  "showId": "latent-space",
+  "showName": "Latent Space",
+  "showRaw": "Latent Space",
+  "host": "swyx & Alessio Fanelli",
+  "publisher": "Latent Space",
+  "shelf": "AI 访谈与研究",
+  "guest": "Adrian Veres（首席科学官）、Sam Sinai（机器学习负责人），Dyno Therapeutics 联合创始人",
+  "date": "2026-12-17",
+  "category": "AI 前沿",
+  "sourceLang": "en",
+  "summary": "Dyno Therapeutics 的两位联合创始人做的是基因药物的递送问题：核心对象是 AAV 病毒的衣壳——一个由 700 个氨基酸组成的蛋白质外壳，它决定了基因载荷能到达身体的哪个器官。用一个比喻：找到正确的 700 个字母，就像用七个词让一个人爱上你，而这 700 个字母可能治愈所有大脑疾病。逐一测试不可能，所以他们把发现实验变成超高通量的并行实验。\n\n他们的看家实验是向猴子注射含数十万个不同衣壳的混合物，每个衣壳包装着带条形码的 DNA。实验结束后解剖每个器官并测序，即可测出每种衣壳到达了哪里。这构成一个绝佳的 AI 问题：序列进、多维图谱出。一次这样的实验原本要花一年时间和约 100 万美元，而他们的 LEAP 系统已经能跳过这一步，直接用约 20 次验证实验就设计出表现超过任何人类专家的衣壳，其中约一半优于历史最优。\n\n数据生成端的秘诀是多重化：借助衣壳包装自身身份条形码的天然特性，一位实验室人员手工做的一次实验，数据带宽可匹敌一个装满机器人的仓库——嘉宾用 CPU 到 GPU 的类比来解释：机器人自动化是并行执行的 CPU，而多重化才是真正的 GPU 式并行。同时他们刻意保留大量阴性数据，让失败样本也能用于训练。\n\n方法论上公司经历了从黑盒到灰盒的演进：2017 年最早使用 VAE 在潜空间设计蛋白质，早期线性模型就展现出惊人能力；AlphaFold 等结构模型出现后，他们开始构建机制性假设——例如衣壳结合了哪个受体——把黑盒优化与结构知识结合，控制分布外幻觉。因为一次幻觉就意味着浪费一个百万美元实验。他们也与 Anthropic、OpenAI 合作做安全评估，用公司面试题和 RNA 设计任务测试前沿模型的推理能力。\n\n两人的愿景是'基因主导权'（genetic agency）：像两百年前掌握外科手术一样，让普通人掌控自己的基因。他们认为制药业的问题在于每家公司都在做全栈，而基因药物的模块化特性（衣壳、载荷、推理解耦）会让它像半导体产业一样分层加速。智能体 AI 则通过降低专家门槛放大这种效应——Dyno 内部湿实验室生物学家现在用 Phi 平台自己就能跑几百个机器学习实验。",
+  "sourceUrl": "https://latent.space/p/dyno/",
+  "sourceLabel": "latent.space",
+  "youtubeUrl": "https://www.youtube.com/watch?v=2AP6Cdi0Csk",
+  "sections": [
+    {
+      "id": "summary",
+      "kind": "summary",
+      "paragraphs": [
+        "Dyno Therapeutics 的两位联合创始人做的是基因药物的递送问题：核心对象是 AAV 病毒的衣壳——一个由 700 个氨基酸组成的蛋白质外壳，它决定了基因载荷能到达身体的哪个器官。用一个比喻：找到正确的 700 个字母，就像用七个词让一个人爱上你，而这 700 个字母可能治愈所有大脑疾病。逐一测试不可能，所以他们把发现实验变成超高通量的并行实验。",
+        "他们的看家实验是向猴子注射含数十万个不同衣壳的混合物，每个衣壳包装着带条形码的 DNA。实验结束后解剖每个器官并测序，即可测出每种衣壳到达了哪里。这构成一个绝佳的 AI 问题：序列进、多维图谱出。一次这样的实验原本要花一年时间和约 100 万美元，而他们的 LEAP 系统已经能跳过这一步，直接用约 20 次验证实验就设计出表现超过任何人类专家的衣壳，其中约一半优于历史最优。",
+        "数据生成端的秘诀是多重化：借助衣壳包装自身身份条形码的天然特性，一位实验室人员手工做的一次实验，数据带宽可匹敌一个装满机器人的仓库——嘉宾用 CPU 到 GPU 的类比来解释：机器人自动化是并行执行的 CPU，而多重化才是真正的 GPU 式并行。同时他们刻意保留大量阴性数据，让失败样本也能用于训练。",
+        "方法论上公司经历了从黑盒到灰盒的演进：2017 年最早使用 VAE 在潜空间设计蛋白质，早期线性模型就展现出惊人能力；AlphaFold 等结构模型出现后，他们开始构建机制性假设——例如衣壳结合了哪个受体——把黑盒优化与结构知识结合，控制分布外幻觉。因为一次幻觉就意味着浪费一个百万美元实验。他们也与 Anthropic、OpenAI 合作做安全评估，用公司面试题和 RNA 设计任务测试前沿模型的推理能力。",
+        "两人的愿景是'基因主导权'（genetic agency）：像两百年前掌握外科手术一样，让普通人掌控自己的基因。他们认为制药业的问题在于每家公司都在做全栈，而基因药物的模块化特性（衣壳、载荷、推理解耦）会让它像半导体产业一样分层加速。智能体 AI 则通过降低专家门槛放大这种效应——Dyno 内部湿实验室生物学家现在用 Phi 平台自己就能跑几百个机器学习实验。"
+      ],
+      "title": "核心摘要"
+    },
+    {
+      "id": "quotes",
+      "kind": "quotes",
+      "title": "金句",
+      "items": [
+        {
+          "text": "七百个字母，来治愈所有的大脑疾病。这就是我们做这件事的原因。",
+          "detail": "衣壳是 700 个氨基酸的蛋白质，找到正确的'字母组合'就是基因递送的全部难点，也是 Dyno 的使命所在。",
+          "timestamp": 10
+        },
+        {
+          "text": "我们经常听到生物学受制于数据瓶颈。解决这个瓶颈的一种方法是机器人自动化，那有点像 CPU。而多重化才是 GPU。",
+          "detail": "一位实验室人员手工做的多重化实验，数据生成带宽需要一个装满机器人的巨大仓库才能匹敌。",
+          "timestamp": 55
+        },
+        {
+          "text": "想象有人给你一百万条点赞不超过十个的推文，并期望你创作出点赞超过一万的推文。",
+          "detail": "类比黑盒优化的核心难题：如何从平庸的训练数据出发，设计出远超数据分布的分子。Sam 说'LEAP 只出爆款'。",
+          "timestamp": 322
+        },
+        {
+          "text": "黑盒优化的核心诅咒是模型会在分布之外产生幻觉，而你不知道自己什么时候在幻觉。",
+          "detail": "生物学中一次幻觉就是一个百万美元实验的浪费；机制性独立信号提供了'最多能跌多深'的安全基线。",
+          "timestamp": 2255
+        },
+        {
+          "text": "两百年前外科手术是对你解剖结构的掌控，而我们要做的是让你掌控自己的基因。",
+          "detail": "Dyno 的北极星愿景'基因主导权'：给人们工具，让基因载体及载荷实现全身性的'基因外科手术'。",
+          "timestamp": 1752
+        },
+        {
+          "text": "每一家药企都在做全栈：自己设计芯片、制造芯片、写代码、想商业化。",
+          "detail": "制药慢的系统性原因是整条技术栈的回报取决于全链路成功；基因药物的模块化将带来半导体式的分层加速。",
+          "timestamp": 3633
+        },
+        {
+          "text": "智能体减少的是你完成同样任务需要咨询的专家数量。我想雇更多这样的人，而不是更少。",
+          "detail": "杰文斯悖论在 AI 时代的体现：智能体没有替代专家，而是让每位专家产能倍增，招聘意愿反而上升。",
+          "timestamp": 3103
+        }
+      ]
+    },
+    {
+      "id": "contrarian",
+      "kind": "contrarian",
+      "title": "非共识",
+      "items": [
+        {
+          "text": "灵长类实验不是基因疗法转化失败的主因，反而可以直接跳过大部分",
+          "detail": "常见看法：猴到人的转化鸿沟不可逾越。实际上基因药物是模块化的——衣壳行为确定后可信赖复用，不像抗体每次改分子都要重新验证，因此大多数猴子实验将被模型省去。",
+          "timestamp": 1410
+        },
+        {
+          "text": "很多所谓'AI 蛋白质设计'论文只是改写，线性模型就够了",
+          "detail": "常见看法：新模型带来新能力。Sam 指出改写（保留功能、改变表面）依赖序列空间性质而非算法，线性模型即可完成，但论文往往故意省略线性基线，这是需要警惕的信号。",
+          "timestamp": 2729
+        },
+        {
+          "text": "生物学不应盲目押注规模定律，轻量可微调的边缘模型更实用",
+          "detail": "常见看法：砸钱堆算力就能解决一切。嘉宾认为生物学中令人信服的规模定律证明尚未出现，他们选择快速微调、24 小时交付专用模型而非打造零样本全能模型。",
+          "timestamp": 4244
+        },
+        {
+          "text": "基因药物应该按'外科手术'而非'药品'来监管",
+          "detail": "常见看法：药物必须绝对安全。Adrian 认为基因'手术'更类似器官移植——患者和医生都理解风险，'不做'本身也有代价；现行监管相当于因一台手术死亡就叫停整个外科。",
+          "timestamp": 6382
+        },
+        {
+          "text": "定向进化非常强大，不能证明超越它就别吹机器学习",
+          "detail": "常见看法：ML 天然优于进化筛选。Sam 强调定向进化是廉价有效的诺奖技术，无法展示优于定向进化的结果就该被质疑；ML 的真正优势在于多维度同时优化。",
+          "timestamp": 5220
+        }
+      ]
+    },
+    {
+      "id": "hotTakes",
+      "kind": "hotTakes",
+      "title": "暴论",
+      "items": [
+        {
+          "text": "几内几年内我们会反复听到'这种可怕疾病已经治愈了'",
+          "detail": "嘉宾预测普通人熟知的疾病（如渐冻症）的下一条新闻将是'治愈即将到来'，而只影响十几个人的超罕见病将被逐个根除——患病人数越少越容易全治愈。",
+          "timestamp": 6812
+        },
+        {
+          "text": "人体多重化志愿实验终将出现，且应像宇航员一样被社会认可",
+          "detail": "Sam 设想有人自愿注射一组衣壳并接受活检以绘制人体递送图谱；社会上我们接受宇航员冒科学风险，却对医学志愿者有完全不同的双重标准，这种自愿应为人类壮举获得认可。",
+          "timestamp": 2955
+        },
+        {
+          "text": "社会的核心瓶颈是注意力过度集中在少数模板化押注上",
+          "detail": "Sam 认为最该消除的瓶颈是：大家只关注'扩展定律在哪'式的跟风模仿，而物理世界需要与现实互动才能产生重大影响；更多样化的押注组合对人类未来好得多。",
+          "timestamp": 6556
+        }
+      ]
+    },
+    {
+      "id": "stories",
+      "kind": "stories",
+      "title": "实战故事",
+      "items": [
+        {
+          "text": "Sam 敢赌直接跳过发现实验进猴子验证",
+          "detail": "传统流程是设计二十万个衣壳→一年发现实验→挑选进入验证。Sam 提议用模型直接设计、只做几十个小型验证就直接上猴子实验。他们加入科学家人工假设作为对照，结果模型大幅胜出，约一半设计优于任何历史最优。\n启示：模型足够强时要敢于压缩漏斗，但必须设定人类专家基准来证明自己的优越性。",
+          "timestamp": 260
+        },
+        {
+          "text": "《科学》编辑逼出的线性模型论文",
+          "detail": "Dyno 前身的论文本来完全不打算放模型，《科学》编辑听说他们有篇 ML 论文即将发表，拒绝在没有机器学习内容的情况下刊发，于是随手放了线性模型；随后编辑又要走了那篇真正做 ML 的论文。Sam 自嘲这类事就是他离开学术界的原因。\n启示：学术出版流程可能扭曲技术叙事，工业界的真实进展往往领先于论文呈现。",
+          "timestamp": 2054
+        },
+        {
+          "text": "Eric 的完整深度突变扫描让研究生惊呼'博士论文没戏了'",
+          "detail": "CEO Eric Kelsic 在 George Church 实验室做出了 AAV 单点突变的完整图谱，一次实验穷尽了别人小窗口采样多年的工作。意外收获：研究此病毒五十年的领域从未注意到一个帮助衣壳组装的辅助基因 MAPE，靠规模化数据才被发现。\n启示：苦涩教训式的穷举实验常在意想不到处揭示被忽略的基本事实。",
+          "timestamp": 5004
+        },
+        {
+          "text": "从 MIT 迎新周室友到十年后的联合创始人",
+          "detail": "Sam 在 MIT 开学前一周认识了在哈佛读书的 Adrian。十年后 CEO Eric 分别找两人谈创业，Sam 才发现 Adrian 就是当年的室友。Adrian 曾为移民放弃伊朗医学院——爷爷 1920 年赴法学医后回到没有外科医生的伊朗小城工作一生，这激励他追求更广泛的影响力。\n启示：弱连接和长期信任是创业组合的重要来源；个人叙事决定职业岔路口的选择。",
+          "timestamp": 4458
+        },
+        {
+          "text": "为 15 个孩子治病的父母用 AI 赋能自制药",
+          "detail": "有些遗传病全世界只有约 15 个患儿，遗传学家会说'回家好好爱你的孩子'。有些父母不认命，在 AI 时代之前就开始自研基因疗法，花费约 3000 万美元和多年时间。Dyno 免费提供递送技术，Phi 智能体平台让软件工程师出身的家长能与分子生物学家、监管专家进行有效对话。\n启示：智能体最大的社会价值可能是把专业门槛降到普通人可以跨越的程度。",
+          "timestamp": 3438
+        }
+      ]
+    },
+    {
+      "id": "heuristics",
+      "kind": "heuristics",
+      "title": "经验法则",
+      "items": [
+        {
+          "text": "对齐随距离递减：试管比小鼠更不对齐，小鼠比猴子更不对齐",
+          "detail": "你真正要优化的是人体结果，但所有代理目标都与核心目标不对齐；离目标越远越可能优化错误的东西。这就是必须用灵长类做金标准、也是 ML 从业者可借鉴的对齐直觉。",
+          "timestamp": 997
+        },
+        {
+          "text": "能加条形码的东西就应该加条形码",
+          "detail": "Dyno 把这当作信仰原则：分子生物学每一步都引入随机性，逐条形码追踪谱系可以识别并过滤污染数据，有时错误带来的'额外多样性'甚至是被选择挑出的反事实数据。",
+          "timestamp": 5683
+        },
+        {
+          "text": "机器学习的回报不在于替代实验，而在于设计可测量的组合实验",
+          "detail": "与其指望模型直接给出答案，不如把实验设计成能同时返回正负样本的结构（多重化、条形码），让每一次测量——包括失败——都成为训练数据。",
+          "timestamp": 1035
+        },
+        {
+          "text": "把候选分配当作假设检验的投资组合优化",
+          "detail": "每轮只打印模型认为值得测试的衣壳，关键问题是'我们是否在各种机制假设上下注了足够筹码'，而非单纯追求单点最优。",
+          "timestamp": 5521
+        },
+        {
+          "text": "招募专家时选择'每前进一步就有很多人关心'的问题",
+          "detail": "Eric 的核心立场：不要先用 GFP 这类无人关心的问题磨算法，而是选择 AAV 这样稍有进展就有药企愿意付费、且可模块化改造的蛋白，问题本身决定研究的社会复利。",
+          "timestamp": 1954
+        },
+        {
+          "text": "进入人体试验时应是你把握最大的时刻",
+          "detail": "基因药物的门槛是：猴子数据近乎完美、机制假设经严格检验且预期可转化。患者、医生、药企、监管者在这条标准上利益一致，猴子实验的昂贵拖延对所有人都是损失。",
+          "timestamp": 2850
+        }
+      ]
+    },
+    {
+      "id": "chapters",
+      "kind": "chapters",
+      "title": "章节脉络",
+      "items": [
+        {
+          "text": "模型替代百万美元实验",
+          "detail": "LEAP 系统跳过耗时一年、花费百万的灵长类发现实验，直接设计候选衣壳；'十万条十个赞的推文'类比黑盒优化的困境。",
+          "timestamp": 129
+        },
+        {
+          "text": "基因药物与递送问题",
+          "detail": "用食谱/邮件比喻解释基因疗法原理；衣壳是包装 DNA 的 700 氨基酸蛋白外壳；Dyno 专注递送层并与多家载荷伙伴合作。",
+          "timestamp": 487
+        },
+        {
+          "text": "灵长类实验与多重化",
+          "detail": "向猴子注射数十万衣壳混合物、解剖测图谱；多重化如 GPU，一位实验员匹敌机器仓库；每次失败测量都是训练数据。",
+          "timestamp": 894
+        },
+        {
+          "text": "黑盒到灰盒的演进",
+          "detail": "2017 年 VAE 起家，线性模型的意外强大；AlphaFold 后构建机制性受体结合模型，控制分布外幻觉，实现跨物种转化推理。",
+          "timestamp": 1893
+        },
+        {
+          "text": "免疫与重复给药挑战",
+          "detail": "约半数人因既往感染对 AAV 有中和抗体；解法是改写衣壳表面避开免疫'词典'；改写 vs 设计的区分与线性基线缺失的学术批评。",
+          "timestamp": 2536
+        },
+        {
+          "text": "智能体技术栈",
+          "detail": "Psi（开源蛋白设计模型，与 NVIDIA 合作）与 Phi（智能体层）让湿实验生物学家自己跑几百个 ML 实验；数据工场持续回流数据。",
+          "timestamp": 3103
+        },
+        {
+          "text": "与 Anthropic/OpenAI 的安全合作",
+          "detail": "用公司面试记录和 RNA 设计任务做天然实验：前沿模型从人类垫底水平升到超越第 100 百分位；低估能力即低估风险，但收益仍大于风险。",
+          "timestamp": 5877
+        },
+        {
+          "text": "起源故事与定向进化之辩",
+          "detail": "从伊朗弃医移民到 MIT，到 Church 实验室的三家公司；Dyno 名称源于攀岩动态跳跃动作——直接在序列空间跳到目标位置而非逐步定向进化。",
+          "timestamp": 4458
+        },
+        {
+          "text": "条形码与数据管道",
+          "detail": "每一步分子生物学操作都加条形码，注入约一万亿颗粒、每个事件有唯一标识；随机突变八成毁掉衣壳，聪明采样才能叠加数百个功能保持突变。",
+          "timestamp": 5442
+        },
+        {
+          "text": "愿景：基因主导权",
+          "detail": "把基因药物按外科手术思维监管、模块化分层带来半导体式加速；预测常见病治愈与超罕见病根除，呼吁社会把注意力投向多样化押注。",
+          "timestamp": 6382
+        }
+      ]
+    }
+  ],
+  "transcript": [
+    {
+      "timestamp": 0,
+      "text": "一个蛋白质，七百个氨基酸。这条推文就是这么回事。就像，你找到合适的七百个字母，就好比用七个词让一个人爱上你，对吧？就是……七百个字母，来治愈所有的大脑疾病。这就是我们做这件事的原因。我们的基础实验是这样的：如果你一个一个地测试这些，那祝你好运。",
+      "original": "One protein, seven hundred amino acids. That's the tweet. Like, you find the right seven hundred letters, it's like, you know, seven words to make someone fall in love, right? Like it's- [laughs]... seven hundred letters to, to cure every brain disease. That's why we're doing this. Our bread-and-butter experiment is if you test these one at a time, good luck."
+    },
+    {
+      "timestamp": 17,
+      "text": "但我们做的是这样一个实验：我们注射一种混合物，比如几十万个这样的东西。嗯哼。它们都在体内各司其职。实验结束时，我们把整个身体解剖开，但你要把每个器官都解剖出来，然后测量每种蛋白质外壳有多少到达了每个器官。",
+      "original": "But what we do is we do an experiment where we inject a mixture, like hundreds of thousands of these. Mm-hmm. They all do their thing in the body. At the end of the experiment, we dissect out the whole body, but you dissect out every organ and then measure how much did each protein shell go to every organ."
+    },
+    {
+      "timestamp": 35,
+      "text": "这就成了一个了不起的AI问题，因为你有了这个序列，又有了这张图谱，一个非常多维的东西——它去了大脑吗？肝脏？肺？肾脏？还是所有地方？你可以想象许多、许多蛋白质外壳。它们各不相同，每个都带有一个条形码，这让你能够进行并行实验。这里的类比是，呃，它真的很像一个GPU。",
+      "original": "And that becomes an amazing AI problem because you have this sequence and you have this map, this very multidimensional thing of, did it go to the brain, to the liver, to the lung, the kidney, everywhere? You should picture many, many protein shells. They're all different. They all have a barcode, and this lets you do a parallel experiment. The analogy here is, uh, it's like, it's really like a GPU."
+    },
+    {
+      "timestamp": 55,
+      "text": "我们经常听到生物学受制于数据瓶颈。这千真万确。解决这个瓶颈的一种方法是让机器人自动化，就是并行做很多很多事情。那有点像CPU。我挺喜欢的一点是，Dyno的一个有才华的实验室人员，仅凭自己的双手，就能做一个实验，而在数据生成带宽上，需要一个满是机器人的巨大仓库才能与之竞争——这就是多重化的力量。",
+      "original": "We often hear about biology as data bottlenecked. Absolutely true. One approach to resolve that bottleneck is robots automate, just do many, many things in parallel. That's kind of like CPUs. I kind of like the fact that, you know, one talented lab staff at Dyno, just with their own hands, can do, like, an experiment that it would take, like, a massive warehouse full of robots to compete with in terms of the data generation bandwidth, but that's the power of multiplexing."
+    },
+    {
+      "timestamp": 87,
+      "text": "是的。呃，很高兴有来自Dyno Therapeutics的Adrian Veres和Sam Sinayei，两位联合创始人，分别是首席科学官和机器学习负责人。呃，稍后我们会听到很多关于你们个人背景的信息。简单介绍一下背景，Dyno呃，是为了解决基因药物的平台和递送问题而创立的，我们稍后会 extensively 深入探讨这一点。",
+      "original": "Yeah. It's, uh, great to have, uh, Adrian Veres and Sam Sinayei from Dyno Therapeutics, co-founders, CSO, and head of machine learning. Uh, we'll hear a lot about your personal background in a bit. A quick background, Dyno is, uh, was founded to solve the platform and distribution problem of genetic medicines, which we'll hear more about, um, extensively."
+    },
+    {
+      "timestamp": 107,
+      "text": "我觉得我——我特别喜欢Dyno的一点是，你们多么热爱多重化的超高通量实验，然后在此基础上训练非常非传统的机器学习模型。总之，呃，感谢你们前来。我们的很多嘉宾都谈到为生物学构建模型。你们是在非常高的层面上为生物学构建模型。",
+      "original": "And I think i- one thing which I really like about Dyno is how much you love multiplexing crazy high throughput assays and then training very unconventional machine learning models on top of these. So anyway, uh, thanks for, uh, coming. Many of our guests talk about building models for bio. You guys build model for bio-- models for bio at a very high level."
+    },
+    {
+      "timestamp": 129,
+      "text": "据我理解，你们的论点是，你可以通过构建好的模型来省去实验，从而更快地得到结果。那么，你能告诉我一个你们用模型省掉的实验吗？好的。在猴子身上做实验需要很长时间，而且非常昂贵。经过在Dyno Therapeutics对这个问题的多年钻研，我们已经能够",
+      "original": "The thesis is, as I understand it, you can eliminate experiments by building good models and so that you can get faster to results. So can you tell me about a experiment that you were able to eliminate using your models? Yeah. Doing an experiment in a monkey takes a long time, and it's very expensive. What we have been able to do after multiple years of working on this problem, specifically at Dyno Therapeutics, is that we can"
+    },
+    {
+      "timestamp": 161,
+      "text": "设计特定的载体，将基因递送到身体的特定部位，而且我们可以做到这一点，而不必再做一个以前每次尝试需要一年时间、花费高达一百万美元的实验。这个实验的目的是测试你是否成功——或者第一个实验是发现有潜力的衣壳……",
+      "original": "design specific vehicles to deliver genes to go into a particular part of the body, and we can do that without having to do an experiment that used to take a year and up to a million dollars per, basically, attempt. And the purpose of this experiment is to be able to test whether you have successfully-- or first experiment is to discover candidate capsids to..."
+    },
+    {
+      "timestamp": 186,
+      "text": "基本的衣壳是把基因携带到身体不同部位的蛋白质外壳。这个实验的目的是发现哪些衣壳能到达你希望它们在体内到达的地方。呃，我们已经设法把这个发现实验完全转化为一个机器学习系统，而这个机器学习系统直接提出候选方案，当你测试它们时，它们的表现优于任何人用相同数据能做到的，也优于我们在同等发现实验中会发现的任何东西。",
+      "original": "That, basic capsids are protein shells that carry genes into different parts of the body. The purpose of this experiment is to discover which ones can go where you want them to go in the body. Uh, what we have managed to do is to take that discovery experiment entirely into a machine learning system, and that machine learning system directly proposes candidates that when you test them, they work better than anything a human could do using the same data and anything that we would have found in an equivalent discovery experiment."
+    },
+    {
+      "timestamp": 219,
+      "text": "这就是我们所取得的成就的一个关键例子。这个系统我们称之为Leap。我们几年前谈过它，但它是机器学习如何实现这一切的一个非常清晰的案例。那么你们完全省掉了那个实验，还是迭代次数变少了？就像，那是怎么运作的？思考的方式是你向未来推进。",
+      "original": "That is sort of a, a key example of what we've managed to do. This is a system we call Leap. Uh, we talked about it a couple of years ago, but is a very clean case of how this is possible with ML. So you completely eliminated that experiment, or you have fewer iterations? Like, how did that, how did that work? The, the way to think about it is you move forward in time."
+    },
+    {
+      "timestamp": 241,
+      "text": "对我们来说，我们做的这类工程，就像，实际构建的东西真的非常复杂。所以，思考的方式是，以前我们会，你知道，设计二十万个，测试它们，获取所有数据，然后挑选出一小部分进入验证阶段。",
+      "original": "So for us, type of engineering we do is, like, the actual thing that's getting built is, like, really complicated. So the, the way to think about it is previously we would, you know, design two hundred thousand of them, test them, get all the data, pick out a handful to move into validation."
+    },
+    {
+      "timestamp": 260,
+      "text": "那个探索实验大约需要一年时间——我明白了……就像Sam描述的那样。接下来的一步是Sam说：\"好吧，我们就赌一把。\"有了这些模型，验证实验当然很好，你可以挑选最好的，但我敢打赌，我其实可以直接设计出更好的东西，而不必经过那个漏斗——比如二十次射门然后挑选最好的那几个。",
+      "original": "And that exploration experiment takes about a year- I see... like Sam described. The step then is Sam's was like, \"All right, let's just bet.\" Like, with these models in the validation experiment, it's great, you can pick the best ones, but I bet I can just actually design things that are gonna be even better without having to go through that funnel of, like, getting two hundred shots on goal and, like, picking the very best ones."
+    },
+    {
+      "timestamp": 285,
+      "text": "那——那个\"射门\"是指用非人类灵长类动物，还是——是的，直接——我们——这是一个小型验证实验，你测试其中几十个——嗯……然后直接进入猴子实验。Sam说：\"好，我们做吧。\"我本来想的是——[笑]……更像\"好吧\"。其实我也说了——通常是这样。[笑]不，不，我是说\"听起来不错，我们会——\"好……",
+      "original": "And- And a shot on goal is with a non-human primate, or is it- It is, like, direct-- like, we-- it's a small validation experiment where you test tens of these- Yeah... and you go directly into the monkey. And, you know, Sam's w- Sam was like, \"Great, let's do it.\" I was thinking- [laughs]... more like, \"All right.\" I actually also said- Usually. [laughs] No, no. I was like, \"Sound- sounds good. We'll-\" Okay..."
+    },
+    {
+      "timestamp": 303,
+      "text": "你知道，\"我们做，但同时，让我们设定好正确的基准\"，对吧？比如，让人们看看数据，你知道，提出一些想法。因为你会查看先前的数据，提出新想法，让我们最好的科学家实际加入一些他们自己生成的假设，而模型在这种挑战上实际上表现得要好得多。",
+      "original": "you know, \"We'll do it, but also, let's have the right, like, benchmarks,\" right? Like, let's have people look at the data, you know, come up with some idea. 'Cause you look at the prior data, you come up with new ideas, have our best scientists actually put in some, like, you know, hypotheses that they themselves generated, and the models actually just did much better at, at this kind of challenge."
+    },
+    {
+      "timestamp": 322,
+      "text": "然后，你知道，你把这项技术以及从中学到的经验应用到一轮又一轮的迭代实验中，我们也在持续这么做。好的。让我这么说吧，为了让更多人容易理解。想象有人给你一百万条点赞不超过十个的推文，并期望你能创作出点赞超过一万的推文。",
+      "original": "And then, you know, then you apply this technique and what you learn from this into kinda iterated rounds of, of experiments, and we, we keep doing them as well. Yeah. Let me, let me put it this way, just for a much broader legibility. Imagine someone use-- gives you a million tweets that don't have above ten likes, and their expectation is that you come up with tweets that have above ten thousand likes."
+    },
+    {
+      "timestamp": 348,
+      "text": "所以问题是，你需要看多少条只有十个赞的推文，才能提出比你看过的任何推文点赞多得多——多得多——的作品？我们已经做到的是，最初产生大量创意的那一步，我们可以省掉。",
+      "original": "So the question is, how many of these tweets with ten likes do you need to see before you can propose something that has a lot of, a lot more likes than anything you have seen? What we've managed to do is that that first step of making a lot of initial ideas, we can eliminate that."
+    },
+    {
+      "timestamp": 367,
+      "text": "并且直接提出比任何看过所有那些推文的人类所能产出的点赞多得多的推文。这是一个根本性的——你入错行了，兄弟。[笑]是啊。[笑]那——那——那应该——那是我没想过的事情，不过——一直都是爆款推文。就像，这就是——对，只发爆款的推文。好。\"因为LEAP只出爆款。\"",
+      "original": "And directly propose tweets that have a lot more likes than anything a human, having seen all those tweets, would be able to put out there. That is a fundamental- You're in the wrong business, man. [laughing] Yeah. [laughing] That's, that, that, that should-- that is something I haven't thought about, but- Just street bangers all the time. Like, that's the- Yeah, like bangers-only tweets. Okay. 'Cause the LEAP is bangers only."
+    },
+    {
+      "timestamp": 391,
+      "text": "好。[笑]或者可能五五开。说清楚一点，我不想夸大这个系统的性能，但它做的东西中大约有一半比我们以前见过的任何东西都好，也比任何人类都好，而且尝试次数非常少，大概二十次左右。",
+      "original": "Okay. [laughing] Or maybe fifty-fifty. To be clear, I, I don't wanna overstate the performance of the system, but like about half of the stuff it does is better than anything we've seen before and better than any human in very low number of attempts, so twenty or something."
+    },
+    {
+      "timestamp": 406,
+      "text": "或许补充一些背景：比如说，你有一万条、十万条甚至一百万条这种“十个赞的推文”，用现在的方式去处理是非常缓慢和昂贵的。并不是说你只要打开 Twitter，滑动屏幕，随便爬取一百万条推文就行了。你每一轮都得花上，比如说，一百万美元和一年的时间。",
+      "original": "Maybe for a bit more context, like the, the-- you have ten thousand or a hundred thousand or a million of these like ten liked tweets, the way you do this is like very slow and expensive. It's not like you just go on Twitter, and you scroll and just scrape, you know, a million tweets. You have to spend, well, let's say a million dollars and a year per round of this."
+    },
+    {
+      "timestamp": 426,
+      "text": "但你在某种意义上，能够生成大约一百万个候选体，对吧？大概一百万个候选？我不确定，是多少？在计算机模拟里，我们能生成大约十亿个候选体。对，对。而在体内——基本上就是在猴子身上——对……在一轮发现实验中，我们通常测量大约二十万个，所以我们积累了不少这样的数据。",
+      "original": "But you were able to, in some sense, generate like a million candidates or something. Order of a million candidates? I don't know. What is it? In, in silico, we can generate order of billion candidates. Yeah, yeah. Um, in vivo, we in, in basically in the monkey- Yeah... we, in a discovery round, we typically, um, measure two hundred thousand or so, and so we have a bunch of that."
+    },
+    {
+      "timestamp": 448,
+      "text": "但对于许多新的属性和特定的特征，我们需要各自单独做一次发现实验。我们在泛化方面观察到的是，这个模型基本上让我们可以跳过那个原本要花费二十万次测量的发现实验——省去二十万次测量、一整年的实验和大约一百万美元的成本。",
+      "original": "But for many new attributes and specific profiles, we would need to do it its own discovery experiment. What we've seen in terms of generalization is that the model basically allows us to skip that discovery experiment that would have cost two hundred thousand, and without the two hundred thousand measurements and a year of experiments and a million dollars or so."
+    },
+    {
+      "timestamp": 469,
+      "text": "那好，你能不能解释一下这个实验是怎么做的？你是不是有一个衣壳，里面装着无数不同的设计，然后给猴子注射，接着观察哪些东西最终到达了你想去的地方？是这个意思吗？——往上一层说起吧——对……我们首先为什么要做这件事——对，好问题……",
+      "original": "Well, okay, why don't you explain how that experiment works? Do you have a capsid, and it goes in or, or, or with a gazillion different designs, and you dose the monkey, and then you see which things end up where you want them? Is that kind of the- Just even one higher level up- Yeah... why are we doing this- Yeah, great... in the first place?"
+    },
+    {
+      "timestamp": 487,
+      "text": "我们在构建遗传药物。对于遗传药物来说，你往往非常确切地知道自己想在某处做什么。本质上，你想对一个生命系统打一个“热补丁”。嗯哼。这就是遗传药物的本质。你有这个——抱歉，快速插一句。遗传药物，通常也被称为基因疗法。",
+      "original": "We are building genetic medicines, and for genetic medicines, what you're, what you need to do is you often know exactly what you want to do somewhere. Like, you, you essentially want to apply a hot patch to a living system. Mm-hmm. That's what a genetic medicine is. You have this- Sorry, real quick. So genetic medicine, oftentimes known as gene therapy."
+    },
+    {
+      "timestamp": 506,
+      "text": "还是说两者是同一个东西，还是稍有不同，或者是其中一个子类？语义上可以争论。是的，基因疗法——所有基因疗法都属于遗传药物。明白了。好。我认为，有些人把基因疗法理解为一种非常简单的形式，比如基因替代疗法。",
+      "original": "Or are those the same thing, or is this slightly different or a subclass? You could debate the, the semantics. Yes, gene ther-- all gene therapies are genetic medicines. Got it. Okay. I think, uh, some folks think of gene therapies as a very simple version of like y- a gene, gene replacement therapy."
+    },
+    {
+      "timestamp": 521,
+      "text": "但如果你用的是 CRISPR，任何使用 CRISPR 的东西都属于遗传药物这一类，还有体内和体外的不同变体。你们刚开始的时候，载荷是 CRISPR 吗？还是载荷就是一段 DNA？还是说——你是说你们什么都能做？我们的目标是把它做成一个平台。",
+      "original": "But, you know, if you are using CRISPR, anything that uses CRISPR is in the class of a genetic medicine, and th-there's variations of if it's in vivo or ex vivo. When you started, like, was the payload CRISPR, or was the payload just, like, a DNA, or was there-- you know, y-you're saying you can just do anything. The goal is this is a platform."
+    },
+    {
+      "timestamp": 541,
+      "text": "你有一个正在研发的递送系统。没错，而且我们非常有意识地选择了一条在这个领域相当不寻常的路线：我们专注于基础设施的其中一层，也就是递送——嗯哼……",
+      "original": "You, you have a delivery system that you are working on. Exactly, and, and actually very intentionally for us, we are doing something pretty unusual for the space, which is we're specializing on one layer of infrastructure, which is the delivery- Mm-hmm..."
+    },
+    {
+      "timestamp": 555,
+      "text": "然后与许多不同的合作伙伴合作，他们各有自己的载荷和自己的策略。他们的共同点是，都需要把这些载荷送到某个地方，去“打热补丁”，而这正是我们的用武之地。我们开发这项技术并将其带来。",
+      "original": "and then partnering with many different partners who have their own payloads, their own strategies. What they have in common is they need to get those payloads somewhere to, to, you know, apply the hot patch, and that's where we come in, and we develop that technology and, and bring it."
+    },
+    {
+      "timestamp": 570,
+      "text": "所有这些递送工作的共同点是：你想保持简单。你把某种东西注射进血管，它会流遍全身，然后到达某个特定位置。根据它到达的位置，你就能对大脑、肌肉或其他部位进行“热修复”。而挑战在于，你只想修复该修复的那一处。",
+      "original": "And so what all of those delivery things have in common is you're gonna-- you wanna keep it simple. You're gonna inject something in an artery, it's gonna move around the whole body, and it's gonna reach a certain place. And depending where it reaches, it allows you to hotfix the brain or the muscle or something else, and that-- the challenge is you wanna hotfix just the right thing."
+    },
+    {
+      "timestamp": 595,
+      "text": "你也不希望这个东西在体内游走的过程造成混乱。显然，免疫系统会察觉到它，你不希望它带来的伤害超过你想创造的益处。所以我们的诀窍就是找到这些合适的东西。实际上，这是非常——非常务实的。",
+      "original": "You also don't want the process of this thing moving around your body causing chaos, and obviously, the immune system notices this, and you don't want that to, you know, make you sicker than the benefit you're trying to create. And so the, the trick for us is, is we wanna f-- you know, find these things. And in practice, this is quite-- it's actually very practical."
+    },
+    {
+      "timestamp": 613,
+      "text": "它是一种取自病毒的蛋白质外壳，叫做衣壳。这个蛋白质外壳包装着 DNA，而那段 DNA 可以是任意的指令。实际上，让那段 DNA 装进蛋白质外壳所需的约束条件非常少。这就是我们想做的事情。其中一个东西就是一种蛋白质，七百个氨基酸。",
+      "original": "It's a protein shell taken from a virus called a capsid, and, um, that protein shell packages DNA, and that DNA can be arbitrary instructions. Actually, the con-- you have very small constraints needed for that DNA to end up with-within that protein shell. And so that's what we're trying to do. And one of those things is one protein, seven hundred amino acids."
+    },
+    {
+      "timestamp": 634,
+      "text": "那就是那条“推文”。就像你要找到正确的七百个字母——就像用七个词让某人坠入爱河一样。这七百个字母，能治愈每一种大脑疾病。这就是我们做这件事的原因。问题是，做到这一点真的、真的非常难。",
+      "original": "That's the tweet. Like, you find the right seven hundred letters, it's like, you know, seven words to make someone fall in love, right? Like, it's seven hundred letters to, to cure every brain disease. That's why we're doing this. Problem is doing that is, like, really, really hard."
+    },
+    {
+      "timestamp": 648,
+      "text": "但优势在于，我们有一套方法能够生成数量惊人、质量极高的数据，还有方法去消化所有这些数据，并真正务实地加以利用。至于那个关键实验——我们的看家实验——如果你一个个地测试这些，那祝你好运了。是啊。",
+      "original": "But the advantage is we have this method of generating absolutely amazing, like, quantities of very high-quality data and methods to ingest all of that data and make really practical use of it. So in the key experiment, we-- like, our bread-and-butter experiment is if you test these one at a time, good luck. Yeah."
+    },
+    {
+      "timestamp": 668,
+      "text": "但我们的做法是：在一次实验中注射一个混合物，包含成百上千种这样的东西。嗯哼。它们都在体内各自发挥作用。实验结束后，我们解剖整个身体，每一个小小的——这里的“身体”是指猴子的身体，不是人的身体。对。[笑] 猴子的身——是的。嗯……",
+      "original": "But what we do is we do an experiment where we inject a mixture, like hundreds of thousands of these. Mm-hmm. They all do their thing in the body. At the end of the experiment, we dissect out the whole body, like every little- Body, in this case, monkey body, not a human body. Yeah. [laughs] Monkey bo- Yeah. Yeah..."
+    },
+    {
+      "timestamp": 683,
+      "text": "用猴子身体，因为这是最能模拟我们预期在人类身上发生的情况的方式。你也知道，猴子——在生物研究中使用猴子其实是件挺为难的事。在这里，每一条猴子生命换来的信息量，可以说是你能想象到的最高水平之一。",
+      "original": "monkey body 'cause that's the best way of, of, uh, mimicking what we expect will happen in a human. This is also, you know, monkeys are-- it's kind of difficult that we're using them in bioresearch. This is probably the most value-- like, the-- what-- the bits of information we learn per monkey life here is, you know, one of, one of the highest you can imagine."
+    },
+    {
+      "timestamp": 701,
+      "text": "然后你解剖出每一个器官，测量每种蛋白质外壳有多少到达了每个器官。这就变成了一个绝妙的 AI 问题，因为你有一个序列，还有一张图——一个非常多维的东西：它去了大脑吗？肝脏？肺？肾脏？还是所有地方？",
+      "original": "But you dissect out every organ and then measure how much did each protein shell go to every organ. And that becomes an amazing AI problem, 'cause you have this sequence, and you have this map, this very multidimensional thing of did it go to the brain, to the liver, to the lung, the kidney, everywhere?"
+    },
+    {
+      "timestamp": 719,
+      "text": "实际上，那还只是第一层，特异性比这更高，而你就是要优化这个问题。从更偏计算的角度来说——为了你的听众中可能还在想“这到底是怎么回事”的人——我想解释一下我的理解方式：你身体的每个细胞都有同一本食谱，那就是 DNA。里面有制造不同类型细胞的配方：你的眼睛、你的大脑、你的肌肉。",
+      "original": "Actually, you can e-- that's actually just the first layer. There's more specificity than that, and you just wanna optimize this problem. From a perspective of a more computational person Just for those of your audience who might still be like, \"What is this about?\" I just wanna lay this out that the way I think about it is every cell in your body has the same cookbook. That's the DNA. It has recipes to make different types of cells, your eyes, your brains, your muscles."
+    },
+    {
+      "timestamp": 748,
+      "text": "同一本食谱，不同的页码，不同的配方。有时候，配方中的某一部分损坏了。我们常常知道问题出在哪里，但我们没有办法特异性地进入那组细胞，递送配方，让那些细胞去做某些事——也就是转录，即从那些基因中表达出来的蛋白质。",
+      "original": "It's the same cookbook, different pages, different recipes, and sometimes a part of that recipe is corrupt. We often know what is the problem, but we don't have a way to specifically go into that set of cells and deliver the recipe for those cells to do something that is the sort of the transcriptions, the, uh, proteins that are emerging out of those genes."
+    },
+    {
+      "timestamp": 771,
+      "text": "而基因疗法基本上就是这种方法，理念是：我们要把那一页补回去。你可以把小分子药物想象成：“我要给那个出了问题的配方加点调料，改变一下它的味道。”我不想对所有小分子药物一概而论，但在很多情况下，我们只是加了点调料。而基因疗法，我们是从根本上直击病因，",
+      "original": "And gene therapy is basically the approach, the philosophy is we're gonna put that, uh, page back in. You can think of small molecule, be like, \"I'm gonna add seasoning to the recipe that's gone wrong and t- change the taste of it.\" Not all the way, I don't wanna overgeneralize to all small molecule, but in a lot of cases we're just adding seasoning. Gene therapy, we're just fundamentally going after the root cause,"
+    },
+    {
+      "timestamp": 792,
+      "text": "这就是基因疗法的一大优势，因为潜在的生物学机制非常清晰，所以你不需要盲目尝试，比如看看“我加点盐，食谱是不是突然就管用了？”或者“味道是不是很难闻”等等。",
+      "original": "and that's one of the advantages of gene therapy because the underlying biology is clear, so you don't have to try things and see if I add salt, does the, does the recipe start working all of a sudden? Or taste, doesn't taste bad, et cetera."
+    },
+    {
+      "timestamp": 805,
+      "text": "所以这才是我们真正想修复的核心问题，而核心瓶颈在于：你能不能把“食谱”送到正确的地方，同时不干扰身体里的其他细胞，不会因为给所有细胞都发了一份食谱而在体内制造一片混乱？",
+      "original": "So that's the core thing we're trying to fix, and the core bottleneck is can you get the recipe to the right places and not confuse the rest of the cells in your body and not basically create a chaos in the body for giving a recipe to everyone?"
+    },
+    {
+      "timestamp": 819,
+      "text": "就是说——如果你开始在法餐里，比如说，加印度香料，那你会……其实，也许那还不错。[笑] 对，也许还不错。这就是为什么很多小分子药物研究的失败率如此之高，因为很难知道哪种“调料”能修好那个在很多情况下并不是根本病因的问题。",
+      "original": "That's the, like- If you start putting Indian spices in, like, I don't know, French food, you're gonna... Actually, maybe that's not bad. [laughs] Yeah, maybe it's not bad. And that's wh- how a lot of the small molecule research, that's why it's so, such a high failure rate because it's hard to know what seasoning is gonna fix the thing that is not the root cause in many cases."
+    },
+    {
+      "timestamp": 836,
+      "text": "说起来——顺便讲一下，这个比喻其实感觉非常真实。当你服用小分子药物，比如吃泰诺，你实际上是在给所有的菜都加这种调料。而制造小分子药物的难点在于，它必须真的让一道菜变得更好，同时又不能搞砸其他所有的菜。",
+      "original": "That's actually-- By, by the way, the, the analogy actually feels very real. When you take a small molecule drug, you take Tylenol, you are adding this seasoning to everything, and the challenge of making small molecule drugs is it has to actually make one dish better, and it has to not mess up all the other dishes."
+    },
+    {
+      "timestamp": 856,
+      "text": "而我们居然能想出一些能做到这一点的小分子，这本身就有点奇迹般。[笑] 但这也正是它如此困难的原因。有了基因药物，好处在于你可以直接给恰好该收到消息的那批餐厅发一封邮件，说：“嘿，你们做牛排配薯条的时候，这一点应该改一下。”这要精确得多。",
+      "original": "And the fact that we can come up with any small molecules that do this is ac- kind of miraculous. [laughs] But that's actually why it's really hard. With genetic medicine, the nice thing is you can go in and essentially send an email to the right set of restaurants and being like, \"Hey, when you make steak frites, like, this is the, this is the thing you should change.\" And that's just much more precise."
+    },
+    {
+      "timestamp": 877,
+      "text": "难点在于，事实证明，只给法餐厅发邮件其实挺难的，而且这些餐厅呢，你只要给它们发邮件，它们就会开始照做。它们非常聪明，但缺乏推理能力，所以很重要的一点是不能让它们感到困惑。我们再回到非人灵长类动物这个话题聊几分钟。",
+      "original": "The challenge is turns out that actually emailing just the French restaurants is kinda hard, and the restaurants will just, if you send them an email, they'll, like, start listening to it, so. They're very intelligent, but they're not, uh, don't have a lot of reasoning, so you, y- it's important to not confuse them. Just back to non-human primates for a minute."
+    },
+    {
+      "timestamp": 894,
+      "text": "我感觉——也许你们谈过这个——使用非人灵长类动物的伦理问题一直备受争议，也非常棘手。而这项技术从根本上提供了一种方法，可以在这类实验中……没错……减少非人灵长类动物的使用。",
+      "original": "It strikes me, and maybe you talk about this, that there's like-- So the ethics of using non-human primates is very, you know, sort of debated and difficult. This fundamentally is a way to use fewer non-human primates in these kinds- Exactly... of experiments."
+    },
+    {
+      "timestamp": 909,
+      "text": "这样你就只需牺牲少得多的个体，就能跳过大量这类实验——所以即使某个项目确实需要用到一只，你也能非常有把握不会浪费那次机会。",
+      "original": "So that you're kind of sacrificing a s- much smaller number of them in order to be able to skip a lot of those experiments and go-- and so that even if a campaign does require one, that it, you are hi- highly confident that it's, you're not gonna waste that opportunity."
+    },
+    {
+      "timestamp": 925,
+      "text": "我们每只动物能获得数百万次实验和假设。实际上很快我们就不再需要它们了，因为很快我们就会找到递送方法，并弄清它如何转化到人类身上。到那时——而且FDA也在推动这一点，他们说：“嘿，你们真的应该只在它真正重要、有关键性突破的时候才这么做。”但在现阶段，这个突破是绝对存在的。事实上，一个很大的挑战，尤其是在递送方面，背后有一个很有意思的生物学原因。",
+      "original": "We get millions of experiments, hypotheses per animal. Very soon, we won't need them anymore, actually, 'cause very soon we'll have found the delivery, and we'll know how it translates to human. And at that point, act-- You know, and this is also a push from the FDA saying, like, \"Hey, uh, you should really do this only when it, it matters, and it has a, a, a key unlock.\" But in this phase, the unlock is absolutely there. And in fact, one of the big challenges, especially with delivery, there's, like, an interesting biological reason for this."
+    },
+    {
+      "timestamp": 960,
+      "text": "尤其在递送方面，你不能指望物种间的保守性那么可靠，所以如果你只在小鼠身上做这件事，你最终会卡住。这个领域有很多例子：有人做出了一种能出色递送到小鼠大脑的载体，然后才发现，它其实只对小鼠有效。",
+      "original": "Especially with delivery, you can't count on conservation being as conserved, so if you just try to do this in mice, what you actually end up stuck. And there are, there are many examples in the field of someone making an amazing delivery vehicle to the mouse brain and then finding out, actually, this really only works in mice."
+    },
+    {
+      "timestamp": 978,
+      "text": "这时你才真正明白，哦，天哪，你实际上是用了把不存在于灵长类体内的钥匙去打开小鼠的大脑，那太遗憾了。对，顺便给做机器学习的人补充一点：在我看来这是一个对齐问题。试管比小鼠更不对齐，小鼠又比猴子更不对齐，以此类推。",
+      "original": "And, and you actually then understand, I was like, oh, wow, you actually are using a key to enter the mouse brain that doesn't exist in primates, and that's too bad. Yeah, so just to add something maybe for ML people, it's in my head an alignment problem. So a tube is more misaligned than a mouse, is more misaligned than a monkey, and so on."
+    },
+    {
+      "timestamp": 997,
+      "text": "所以对齐——你要解决的问题是关于人类的，但所有这些代理目标与你的核心目标之间都存在某种不对齐。离得越远，你就越有可能优化了错误的东西，这是这个领域反复出现的问题。",
+      "original": "So the alignment-- the, the problem you're trying to solve is human, but all of these sort of proxy objectives have some misalignment with the core objective that you have. So the farther you are, the more likely you are gonna optimize for the wrong thing, and this is a repeated issue in this field."
+    },
+    {
+      "timestamp": 1014,
+      "text": "我们已经见过多个早期成功后来没能转化、或在转化中遇到问题的案例。这就是为什么使用金标准——灵长类实验——至关重要。现阶段你不能跳过它们，但显然，除了机器学习之外，我们打造的另一项核心技术是多重化（multiplexing）。",
+      "original": "We have seen multiple, like, early successes that did not translate later or had some translation problems. That is why using the gold standard primate experiments is, um, paramount. You cannot skip them at this time, but obviously the other core technology we built aside from machine learn- aside from machine learning is multiplexing."
+    },
+    {
+      "timestamp": 1035,
+      "text": "这个团队做到的一件很棒的事，就是把多重化打磨得非常、非常成熟。也就是说，你做的每一次测量——包括那些不成功的——都会返回一个可以用来训练的数据点。因为你能把它们区分开。我们的多重化方法与定向进化（directed evolution）的区别在于：定向进化是把东西放进去，最后存活下来的、表现最好的那些，你把它们取出来观察。",
+      "original": "And one of the great things that this team has been able to do is to get multiplexing down really, really well. That is every measurement that you make, including those that don't work, gives you back a data point you can train on. Because you can distinguish, so difference between o- our approach to multiplexing and, say, directed evolution is directed evolution, you put stuff in, the stuff that survives at the very end, the top stuff, you get to take that out and look at that."
+    },
+    {
+      "timestamp": 1062,
+      "text": "它们往往高度相关。而在我们的方法中，我们可以控制数据的多样性，还能知道哪些东西不奏效。如果你想再多聊聊多重化，请讲。好的。我很好奇，因为我们谈多重化主要是围绕非人灵长类，那么你们的多重化策略是什么？我觉得非常 fascinating。",
+      "original": "They're often highly correlated. In our case, we get to control the diversity of our data and also know the things that didn't work. So just if you wanna talk about multiplexing a bit more, go on. Yeah. So I'm, I'm curious because we've talked about multiplexing kind of in the, the non-human primates, but d- so do you-- what is your multiplexing strategy? It's very fascinating."
+    },
+    {
+      "timestamp": 1084,
+      "text": "我们可以利用我们想构建的东西本身的特性，对吧？我们要构建的是一个能包装一段DNA的蛋白质外壳。我们开发的技术妙就妙在：如果你有一个不同的蛋白外壳，它就能包装一段能告诉你它周围是什么蛋白外壳的DNA。",
+      "original": "We get to exploit the very nature of the thing we're trying to build, right? So we're trying to build a protein shell that's gonna package a piece of DNA. So the trick we do, w- we've built this technology, is if you have a different protein shell, it can package a DNA that tells you what the protein shell around it is."
+    },
+    {
+      "timestamp": 1103,
+      "text": "这非常强大，因为蛋白外壳才是真正决定它如何工作的东西，比如它去往何处、做什么。而DNA就像在自然界中一样，其角色是作为信息载体。所以在这种情况下，它所包装——所携带的信息——就是那个蛋白外壳的身份。",
+      "original": "Now, that's really powerful because the protein shell is the thing that's actually gonna determine how it works, like where it goes, what it does. But the DNA in our body is like in all of nature, the role of DNA is to serve as an in- information carrier. So in this case, it packages-- the information that it carries is the identity of the protein shell."
+    },
+    {
+      "timestamp": 1124,
+      "text": "于是，如果我解剖出这块非常特定的大脑区域——黑质，也就是帕金森病中关键的结构——然后用常规的分子生物学方法去读取那段DNA，我会读出许多段DNA，而这就能直接物理性地测量出哪些蛋白外壳成功到达了黑质，而这正是我们想寻找的东西。",
+      "original": "And so if I, you know, dissect out this very specific piece of brain, the substantia nigra, which is the thing that matters in Parkinson's, and then I, you know, do the usual tricks of molecular biology to get to read the piece of DNA, I'm gonna read many pieces of DNA, and that is gonna directly be a physical measurement of the protein shells that made it to the substantia nigra, which is, you know, what I-- what we're looking for."
+    },
+    {
+      "timestamp": 1148,
+      "text": "而且好消息是，你可以以相当高的通量来做这件事。你可以并行处理数十万个这样的样本。我们之所以把这个数量优化到现在的水平，就是为了实现Sam刚才提到的目标：同时拥有非常优质的负样本训练数据。",
+      "original": "And the nice thing is you can do this at a pretty high throughput. You can do this with hundreds of thousands of these in parallel. The reason we a- we've actually optimized that number to do what, what Sam just mentioned, which is to also have really good negative training data."
+    },
+    {
+      "timestamp": 1163,
+      "text": "所以如果有东西不奏效，我们也想知道，这样才能用它来训练。你说“不奏效”，是指它到不了目标器官，还是它连正确组装都做不到，或者它哪儿都检测不到、我们无从下手？以上所有情况都有。对。",
+      "original": "So if something doesn't work, we wanna know that as well, so we can train on that. When you say it doesn't work, you mean it doesn't get to the organs, or it's like not even assembling properly, or it doesn't show up anywhere and we can't do anything? All, all, all of the above. Yeah."
+    },
+    {
+      "timestamp": 1175,
+      "text": "结果发现，就是说，这这，嗯——如果我们设计的东西连组装都组装不起来，我会非常恼火。模型在这方面已经变得非常擅长了。[笑] 是的。即使是那些非常激进、非常不一样的东西，我们也能让它们组装起来。组装之所以如此重要，是因为如果它能组装起来，你就可以在灵长类动物身上进行测量。",
+      "original": "It turns out that, like, it's, it's, um-- I get pretty pissed off if we design something and it doesn't even assemble. The models have gotten very good at that. [laughs] Yeah. At like even, even very aggressive things that like, you know, are very different, but we can make them assemble. Reason it's really important for it to assemble is if, if it assembles, you can measure it in the primate."
+    },
+    {
+      "timestamp": 1195,
+      "text": "然后默认情况下，它，你知道，它可能会做它——对我来说不行，它经常做的还是我们最初那个东西的默认行为，也就是说它可能会归巢到肝脏。所有东西都跑到肝脏？是的。这样我就能测量它跑到——嗯，这个——所有——这个特定的病毒——嗯哼……是一种肝脏病毒，所以它理应——哦，好的。好的……去肝脏。",
+      "original": "And then by default, it, you know, it by-- it might do its-- Doesn't work to me as often it does the default behavior of the thing we started with, which is maybe it homes to the liver. Everything goes to the liver? Yeah. So I can measure that it goes to the-- Well, the-- Everything-- This particular virus- Mm-hmm... is a liver virus, so it makes sense that it should- Oh, okay. Okay... go to the, the liver."
+    },
+    {
+      "timestamp": 1213,
+      "text": "这个特定的病毒，指的是腺相关病毒？是的。是的。好的。所以它是一个——AAV，就是所谓的AAV。叫做AAV。是的。我们借用了它使用的蛋白质外壳——嗯哼……它靠这个去肝脏，但对我来说不行，因为它就是去不了我想让它去的地方，比如大脑或肌肉。而我想能够测量这一点。",
+      "original": "This particular virus, meaning adeno-associated virus? Yes. Yes. Yeah. Okay. So it's a, it's liver- AAV, known as AAV. Known as AAV. Yes. So we, we stole the protein shell- Mm-hmm... that it uses, and goes to the liver, so but it doesn't work to me as it just doesn't go to the places I want it to go, the brain or the muscle. And but I wanna be able to measure that."
+    },
+    {
+      "timestamp": 1233,
+      "text": "有意思的是，病毒本身其实也会去一点点肝脏。不对——抱歉，是去大脑和肌肉。虽然量不大，但已经足够让我们调整实验参数，从而测量出下降，获得那些阴性的训练数据。那么回到多路复用这个话题。",
+      "original": "The neat thing is the virus itself actually goes a little bit to the liver. It's not-- Sorry, to the brain and the muscle. It's not a ton, but it's enough that we've tuned the experimental parameters so that we can measure a decrease and get that negative, uh, training data. So back to the multiplexing."
+    },
+    {
+      "timestamp": 1251,
+      "text": "你可以——你应该想象成千上万个蛋白质外壳，它们各不相同，每个都带有一个条形码，这让你能做平行实验。这里的类比是，嗯，它真的很像GPU，对吧？就像，你实际上是在对某种东西进行并行执行。我们经常听说生物学受限于数据瓶颈。完全正确。",
+      "original": "You've ha- got-- You should picture many, many protein shells, they're all different, they all have a barcode, and this lets you do a parallel experiment. The analogy here is, uh, it's like, it's really like a GPU, right? Like, you actually just have this, like, parallel execution over something. We often hear about biology as data bottlenecked. Absolutely true."
+    },
+    {
+      "timestamp": 1271,
+      "text": "解决这个瓶颈的一种方法是机器人自动化，同时做非常多非常多的事情。这有点像CPU。我挺喜欢的一点是，在Dyno，一个有才华的实验室员工，仅凭自己的双手，就能做一个实验，而要用数据生成带宽与之竞争，可能需要一整个装满机器人的巨大仓库。",
+      "original": "One approach to resolve that bottleneck is robots automate, just do many, many things in parallel. That's kinda like CPUs. I kinda like the fact that, you know, one talented lab staff at Dyno, just with their own hands, can do, like, an experiment that it would take, like, a massive warehouse full of robots to, to, to compete with in terms of the data generation bandwidth."
+    },
+    {
+      "timestamp": 1295,
+      "text": "但这就是多路复用的力量，对任何计算机科学背景的人来说，从CPU到GPU的类比，其实正是正确的直觉。这也有点像数据版的“苦涩教训”。是的。我一直在思考这个问题，这是一种——能扩展的方法，能赢的方法就是能扩展的那个。是的。嗯，是的。同意。",
+      "original": "But that's the power of, of multiplexing and the, uh, the analogies to anybody in, you know, CS, going from CPU to GPU is, is actually exactly the right intuition. Also feels a bit like bitter lesson for data. Yeah. I've been thinking about that, and it's, it's sort of a, the method which scales, the method which wins is the one which scales. Yes. Uh, yeah. Agreed."
+    },
+    {
+      "timestamp": 1314,
+      "text": "但是，不过我想你最终还是要验证，所以你不能只靠扩展。无论你一开始多并行，你还是需要做那种一件一件来的繁琐工作。是的，而这归根结底取决于，你知道，你——你想做什么。比如，我们想做的是构建一种技术，让任何想制药的人都能即插即用地使用它。",
+      "original": "But, but I, I guess you ultimately have to validate, so you can't just scale. You still need to do the, the grungy one at a time, no matter how parallel you start out with. Yeah, and, and that, that comes down to, you know, your-- what you want to do. Like, what we want to do is we wanna build technology that somebody who wants to make drugs can just plug and play that technology."
+    },
+    {
+      "timestamp": 1337,
+      "text": "所以他们不想盯着一个巨大的多路复用数据集，然后做什么看起来不错之类的决策，在那个数据集里淘宝。他们想看到的是，你把某些东西完全按照他们会使用的方式来呈现，并向他们展示这东西在他们手里会如何起作用。而这本身就是一项独立的工作。",
+      "original": "And so they don't wanna look at a giant multiplex data set and, like, make decisions of, like, what looks good, shop in that data set. What they wanna see is, like, you take something really down to exactly how they would use it, and you show it how it would work in their hands. And that's its own separate body of work."
+    },
+    {
+      "timestamp": 1356,
+      "text": "这也是一种我们一直以来非常专注的部署和深入，而且它对我们在这个领域所能产生的影响至关重要。我想我有两个问题。第一，让我们先停留在非人灵长类动物这个话题上。你说过，希望在不久的将来，你们能完全跳过非人灵长类动物实验。",
+      "original": "It's a kind of deployment and depth that we've, you know, really specialized in as well, and is critical to, to the, the impact that we're able to have in the field. I guess that I have two questions. One, let's g- let's stick on non-human primates for a minute. So you said, you know, hopefully, in the near future, you will be able to skip non-human primates, uh, completely."
+    },
+    {
+      "timestamp": 1377,
+      "text": "你认为从非人灵长类到人类之间有哪些转化上的失败是可以克服的？有意思的是，对于基因递送来说，其实并没有那么多——灵长类是一个非常好的模型。我来解释一下为什么我们可以跳过它。其实不是——是的……其实不同于说“哦，我们只是要学习这个映射，然后我们在计算机里往上爬，我们就能直接跨物种预测”。",
+      "original": "What has been the translational failures that you f- think that you can overcome from non-human primate to human? It's actually, interestingly enough for gene delivery, it-- there hasn't been that much-- Like, the primate is a very good model. I'll explain why we can skip it. Actually, it's not- Yeah... it's, it's actually f- different than saying like, \"Oh, we're just gonna learn this map, and we're gonna kind of ascend in, in silico, and we're just gonna be able to predict across.\""
+    },
+    {
+      "timestamp": 1410,
+      "text": "我们也能做到那样，但其实还有一个更简单的原因，那就是基因药物是模块化的，蛋白质外壳决定了东西去哪里，而这与它内部装载的东西是完全模块化分离的。所以一旦你——一旦你完成了全面的猴子实验，一旦你把这个分子带进了临床——需要说明的是，对于我们目前的分——我们的蛋白质外壳来说，这还没发生，但很快就会发生，我们对此非常兴奋。",
+      "original": "Like, we'll be able to do that too, but there's actually a, a simpler reason, which is genetic medicines are modular, and the protein shell determines where, where the stuff goes, and that's fully modular to the thing that's inside of it. So once you have-- Once you've done the comprehensive monkey experiment, once you've brought the molecule to the clinic, which to be clear, for our current mo- for our protein shells, hasn't happened yet, but it's gonna happen very soon, and we're super excited about that."
+    },
+    {
+      "timestamp": 1439,
+      "text": "一旦做到了那一步，你就可以信赖那种行为。它是确定的——就是说，那种行为还会再次发生。所以你不必一次又一次地回头去测试，这其实与抗体有点不同——每次你改变一个抗体——那个分子会去不同的地方，你可能有很大的把握，但你可能还是想检查一下，而且你必须一个抗体一个抗体地做这个决定。",
+      "original": "Once you've done that, you can just count on that behavior. It's deter-- Like, that will happen again. So you don't have to go back and test time and time again, which is actually a little different from an antibody, which is every time you change an antibody- That molecule is going to go to different places and, you know, you may have a high degree of certainty, but you might want to check it and, and you just have to make this decision antibody by antibody."
+    },
+    {
+      "timestamp": 1463,
+      "text": "而对于蛋白质外壳，一旦我们实际上有了非常高的确定性，你现在可能往里面装一种全新的载荷。你要装上“超级CRISPR加强版”，然后你会说，“哇，这东西太厉害了”，你应该检查它的安全性，而最好的模型很可能还是灵长类。",
+      "original": "For the protein shell, once we actually have a very high degree of certainty, now you may put in a really completely new type of payload in it. You're gonna put the super CRISPR max, and you're like, \"Whoa, this thing is crazy,\" and you should check how safe is it, and the best model is probably gonna be the primate."
+    },
+    {
+      "timestamp": 1480,
+      "text": "所以那里还是会有需要再做一次的时候，但 compared 到现在——也就是现在的状况，几年后，大多数人都会议：“太好了，我已经有了全面的数据，我知道这些颗粒会去哪里，所以我可以直接推进。”而且实际上——重要的是，这不仅仅是我们想要的，也不是药物开发者想要的，这是监管机构也想要的。",
+      "original": "So there, there's gonna be a need to do it again, but compared to the twenty-- where we are now, in a few years, you know, most people will say like, \"Great, I've got the comprehensive data. I know where these particles are gonna go, so I can just move.\" And, and we actually-- and, and importantly, this isn't just something we want or what drug developers want, it's something that regulators want."
+    },
+    {
+      "timestamp": 1500,
+      "text": "这也是患者想要的，因为那个猴子实验既昂贵又耗时，这拖延了治愈方法的开发，也让这些疗法的开发成本更高，所以它拖慢了整个领域的进展。",
+      "original": "It's something that patients want because that monkey experiment is expensive, it's, it's long, and that's delaying the development of cures, and that's making the development of those cures more expensive, so it's slowing down the whole field."
+    },
+    {
+      "timestamp": 1514,
+      "text": "当这些条件齐备时——基本上现在就快到了——所有人都是同心协力的，我们将能够快得多地推进。我想补充一点。我觉得有必要说明，他并没有说的是从猴子到人类没有任何问题。是有问题的。",
+      "original": "And everybody's aligned for when these conditions line up, which is coming essentially now, we'll just be able to move much faster. I, I would just add one thing. I think it's important to say what he's not saying is that there are no issues going from monkeys to humans. There are."
+    },
+    {
+      "timestamp": 1531,
+      "text": "有一些安全问题出现得相当多，尤其是较老的技术，你需要注射非常高剂量的病毒才能穿透你靶向的组织。总的来说，这是基因治疗——基因治疗领域长期以来一直在努力应对的问题，而我们非常认真地对待它，因为我们不只是设计一个衣壳然后宣布胜利，而是深入到技术栈的更深处，其核心原因在于，我们在乎的是做出一款真正的药物。",
+      "original": "There's cases of safety issues that show up quite a bit with especially older technology, where you have to inject a very high dose of the virus to be able to penetrate the tissues that you're targeting. And in general, that is something that gene therapy-- the gene therapy field has been sort of wrestling with for a long time, and that is something we take very seriously because a core part of us going sort of dep-- deep into the stack rather than just designing some, a capsid and calling it a win is that what we care about is to make a drug."
+    },
+    {
+      "timestamp": 1567,
+      "text": "我们想让这样一个医学领域成为可能，这需要这条链上每一个环节的信任——尤其是患者，他们今天真的是别无选择，而你能用来帮助他们的机会并不多。我认为这正是Adrian所关注的，就是那种机制性的方法、模块化、以及很多信息可以被重复利用这一点。这是事实。",
+      "original": "We want to make a domain of medicine possible, and that requires trust on all of these like links in the chain, in, in-- especially patients, uh, who are really have no options today and you don't get that many shots to help them out. I think that is what, what Adrian is, uh, focusing on is like sort of the mechanistic approaches, the, the modularity, the fact that like a lot of the information can be reused. That is true."
+    },
+    {
+      "timestamp": 1594,
+      "text": "与此同时，这也意味着安全性信息、安全性特征也可以被重复利用。这带来了很多其他好处，但我们并不是在说：“好，一旦你完成了猴子实验，就没有剩下的步骤让它对人类起效了。”那是有的，而且我们正在积极地研究并解决这个问题。存在一种可能：你成功得如此彻底，以至于Dyno干脆关门大吉，你只留下一个可以不断重复使用的神奇平台。",
+      "original": "At the same time, that means safety information, safety profile can also be reused. A lot of other benefits come from this, but it's not the case that we're just saying, \"Okay, once you've, uh, done the monkey experiment, there's no step left to make it work in humans.\" There is, and we are actively working on this and solving this. There is a world where you succeed so wildly that Dyno just, you know, closes up shop and you just have one magical platform you can just keep reusing."
+    },
+    {
+      "timestamp": 1620,
+      "text": "嗯，好消息是，我们有很多很多关于要开发什么技术的想法。[笑声]但递送是可以解决的问题。是的。总有一天——递送是一个工程挑战。是——没错。是——没错。你需要测量手段。是的。没错。你需要有能力知道你正在设计的是什么，但从某种意义上说，这其实不是一个科学问题。",
+      "original": "Well, the, the good news is we have lots of, lots of ideas for technology to build. [laughing] But delivery is, is like solvable. Yeah. Like at some point- Delivery is an engineering challenge. Is-- Exactly. It's- Exactly. You need the measurement. Yeah. Exactly. You need the ability to know what you're engineering, but it's actually in some sense not a science problem."
+    },
+    {
+      "timestamp": 1636,
+      "text": "我们想通过我们正在努力创建的这个医学领域，把主导权赋予更多的人。这就是在我们超级成功地解决这些问题的情况下，那个北极星式的愿景。如果我理解正确的话，你们的计划是——你们现在已经构建了这种非人灵长类的图谱，有了一张类似“这些衣壳会到达体内这些不同部位”的图谱，而且听起来你们已经——有人正在用你们的平台申请IND来做……",
+      "original": "Yeah, well- Or, I mean, depending on how you define it, yeah. There's, there's quite a, a few science components to it- Yeah... 'cause part of it is we're in uncharted territory, so-- and, and-- but I think the, the core part is like with what we have in hand today, you can already build a completely new generation of therapeutics."
+    },
+    {
+      "timestamp": 1655,
+      "text": "随着我们今天正在验证的东西，其质量不断提升，到某个时候，你就会拥有这样一个工具，一个非常可靠的基础方案。这是否意味着你的工程设计工作就完成了？没有，因为这正是医学的妙处所在。它是如此多样。",
+      "original": "With what we're validating today, that like the quality of that goes up and then at some point you will just have this like tool that's like a very solid base case. Does that mean you're done doing the engineering? No, because that's the neat part about medicine. It's just so diverse."
+    },
+    {
+      "timestamp": 1673,
+      "text": "有太多不同的东西了，你知道，在某些地方，比如对抗癌症，你是在对抗一个进化过程，它会不断——它会——你总会以某种方式打击到它，而它会以新的方式挑战你，所以能够拥有一个动态的、能对此做出响应的设计方案，这将是我们会持续进行工程开发的一个领域。",
+      "original": "There's so many different things and, you know, there are some places where actually with cancer you're fighting an evolutionary process that's gonna come up with-- It's gonna like-- You're gonna hit it in some way, it's gonna challenge you in a new way, so being able to have a, a dynamic design that's like responsive to that, that's gonna be a place we're gonna like keep engineering."
+    },
+    {
+      "timestamp": 1691,
+      "text": "嗯。但那是一个非常不同的状态，你知道，对于所有的脑部遗传疾病，终有一天会有一套解决方案，我认为那会非常非常快地到来。然后还有新的技术要开发。我们在这一过程中学到的一切，将会有非常非常多的应用。",
+      "original": "Mm. But that's a very different state of a f-- you know, at some point for all brain genetic disease, there's just gonna be a solution and I think that's like super, super soon. And then there's, you know, new technologies to build. Everything we've learned doing that's gonna have, uh, many, many applications."
+    },
+    {
+      "timestamp": 1707,
+      "text": "是的，既然你谈到了我们的雄心，那我必须澄清一下。[笑声]呃，我们没有计划关门大吉。至少我——[笑声]我们的目标是——不，不，不。我在开玩笑。抱歉，抱歉。是的。是的。我并不是真的说你们在这么想——不是……但你可以想象这样一个世界——是的，那确实——",
+      "original": "Yeah, so maybe since you, you talked about our ambitions, I n-- must correct the record. [laughing] Uh, so we do not plan on closing up shop. At least my- [laughing] Our ambition is- No, no, no. I- I'm kidding. I'm all sorry. I'm sorry. Yeah. Yeah. I'm not actually saying you were thinking- No... but like you could imagine this world where- Yeah, that, that does-..."
+    },
+    {
+      "timestamp": 1722,
+      "text": "你做得太成功了，以至于你只剩下一个平台，只需要授权出去，故事就结束了。我是说，那显然——你可以想象——我能想象到，从某种意义上说这有点蠢，因为即便你拥有了那个，你也总能做得更好，但是——是的……",
+      "original": "you're doing such a good job that you now just have one platform, you just license it, end of story. I mean, that obviously you, you could im-- I can imagine that that is in some sense kinda dumb, is even if you have that, you can always do better, but- Yeah..."
+    },
+    {
+      "timestamp": 1734,
+      "text": "你可能在某种程度上让自己失业了。当然。是的。我只想稍微谈一谈，在那个世界里——是的……如果我们做得非常出色，我希望它是什么样子？嗯。我的一个思考方式是，比如两百年前，外科手术是一个危险的医学领域。只有当你真的别无选择时，你才会去做手术。",
+      "original": "you could sufficiently put yourself out of business in some way. Of course. Yeah. And, and I, I just wanna talk a little bit about in the world that- Yeah... we do a really good job, how do I want it to look like? Mm-hmm. Um, one way I think about it is like two hundred years ago, surgery was a dangerous domain of medicine. You would go there if you really had no good options."
+    },
+    {
+      "timestamp": 1752,
+      "text": "接受外科治疗往往会让你丧命。你可以把它看作是对你自身解剖结构的掌控。而我们要做的，是让你掌控自己的基因，这就是基因医学的理念——给你工具，让基因这种递送载体及其搭载的有效载荷，能在全身实现外科手术所做的事情。",
+      "original": "You could die very often from getting a surgical treatment. You can think about it as like having control over your anatomy. What we are trying to do is to give you control over your genes, and that is the idea of genetic medicine, giving you the tools to be able to do the same thing surgery do-- surgery does all over the body with genetic, uh, sort of delivery vehicles and payloads within that."
+    },
+    {
+      "timestamp": 1776,
+      "text": "我们的北极星，我们称之为基因主导权，即在基因层面采取行动、过上更健康生活的能力。这就是我们想要达成的核心目标，不仅是大脑，还有肌肉、心脏，也许随着时间推移，当安全性越来越高时，扩展到那些人们通常不会想到基因治疗的地方，但那里的人可以拥有这个选项，而且对他们来说这可能是更好的选择。",
+      "original": "What the sort of north star for this, what we call is genetic agency, the ability to take action at a genetic level, uh, to live a healthier life. That is the like core thing that we wanna get to, not just the brain, muscles, heart, and perhaps over time as it becomes safer and safer, places where people have-- typically don't think about gene therapy, but they have that option and that could be a better option for them."
+    },
+    {
+      "timestamp": 1801,
+      "text": "所以，另外还要说的是，人群中可能存在差异，比如，某些人群群体可能不适用，这个系统在首次推出时可能对他们不管用，所以我们需要扩展——更广的可及性。",
+      "original": "So and then also the other piece to say is that there might be sort of within population differences that, like, um, there are population groups that might not work, the system might not work for the first time we put it out there, um, so we need to expand to- More availability."
+    },
+    {
+      "timestamp": 1818,
+      "text": "We want to give agency to more people with this sort of domain of medicine that we are trying to create. So that's the like sort of North, North Star for the case that we are super successful in solving these problems. If I understand correctly, you-- the plan is, so you built this kind of map in non-human primates now, and you have some map that is like, okay, th-these capsids go to these different locations in the body, and it sounds like you have a, you-- sort of somebody has an IND using your platform to do...",
+      "original": "We want to give agency to more people with this sort of domain of medicine that we are trying to create. So that's the like sort of North, North Star for the case that we are super successful in solving these problems. If I understand correctly, you-- the plan is, so you built this kind of map in non-human primates now, and you have some map that is like, okay, th-these capsids go to these different locations in the body, and it sounds like you have a, you-- sort of somebody has an IND using your platform to do..."
+    },
+    {
+      "timestamp": 1849,
+      "text": "不知道这个你能不能谈，但我很想听听细节。但无论如何，你们将会获得一些验证，证明在人体内，这确实到达了我们预想它应该到达的地方。我们能够正确预测剂量之类的东西。",
+      "original": "I don't know if you can talk about that or not, but, um, I'd love to hear about the details. But in any event, um, so that you're gonna get some validation that, oh, in a human, this actually goes where we think it should go. We were able to predict how, like, the dosage correctly, whatever."
+    },
+    {
+      "timestamp": 1866,
+      "text": "然后随着时间推移，你——也许你会在身体的不同部位一次次地重复这个过程，于是你开始开发出直接图谱。那么，在这种无法进行这些高多重实验的过程中，你如何收集有价值的信息呢？这就是——所以我们最初创立Dyno时，这个过程相当像黑箱。",
+      "original": "And then over time, you-- maybe you do that again and again in different locations in the body, so you start to dev-develop the direct map. So how do you collect valuable information from that process in which you cannot do these high multiplexed, uh, experiments? That is how the-- So when we originally started Dyno, uh, the process was quite black box."
+    },
+    {
+      "timestamp": 1893,
+      "text": "意思是，你基本上带着很多很多不同的样本进入身体。你不去考虑底下发生了什么。你只是回收信号，并尽量让这个信号尽可能准确。你把这些数据输入机器学习算法，然后机器学习算法给你另一个答案。",
+      "original": "What it means is that you basically, uh, go into the body with many, many different, uh, examples. You don't think about what's happening underneath. You just get the signal back and try to make that signal as accurate as possible. You feed that into the machine learning algorithm, and that-- the machine learning algorithm gives you another answer."
+    },
+    {
+      "timestamp": 1912,
+      "text": "显然，随着时间推移——当我们创立Dyno时，还没有AlphaFold，没有ESM，这些工具都不存在。而且——如果我没记错，是2018年？呃，我们是在——还是2017年……2018年。是的，我和Eric，我当时在读博士，Eric Kelsic是我们的CEO，当时是博士后，他启动了这个项目，我们2015年在哈佛开始做降低风险的工作。",
+      "original": "Over time, obviously, so when we started Dyno, there was no AlphaFold, there was no ESM, there was none of these tools. And- So it's twenty eighteen if I recall? Uh, we started in- Or twenty seventeen... twenty eighteen. Yes, I, m-myself and Eric, I-- me doing my PhD and Eric Kelsic, our CEO, who was a postdoc, which started this project, we started working on de-risking this at Harvard in twenty fifteen."
+    },
+    {
+      "timestamp": 1933,
+      "text": "所以我们就——Eric的核心洞察是如何把高通量DNA合成的兴起与这些渴望数据的模型的兴起配对起来。那么我们能做些什么来把这两种技术结合起来，又能解决什么问题呢？那时，我们在George Church的实验室里，有着不同的理念。",
+      "original": "So we were just sort of-- Eric's main insight was how to com-- like the emergence of high throughput DNA synthesis is paired with the emergence of these data-hungry models. So what can we do to sort of marry these two technologies, and then what problems can we solve? Back then, this was in the lab of George Church. There were different philosophies."
+    },
+    {
+      "timestamp": 1954,
+      "text": "有一派人的想法是,我们应该先在算法上取得进展,然后使用一个 GFP 或者其他容易操作但没人想用的东西做实验，再来改进算法。而 Eric 的关键反驳立场是，我们应该选择这样一种蛋白质：只要我们在它上面取得哪怕一点点进展，就会有很多人关心；而且这种蛋白质还能以不同的方式被改造，用于不同的药物。",
+      "original": "One group was like, we should, uh, make algorithmic progress and then use a GFP or something that's easy to manipulate, but no one wants to use, and then improve the algorithms. Eric's key sort of counter-positioning was that we should use-- pick a protein that if we make even some progress on, a lot of people care about it, and also that protein is like can be m-manipulated in different ways for different drugs."
+    },
+    {
+      "timestamp": 1977,
+      "text": "所以我们最终选定了 AAV，因为正如我所说，你可以用不同的方式改造它，让它到达身体的不同部位。它非常复杂。而正是拜它的复杂性所赐——这既是诅咒也是好处——过去十年涌现的工具基本上没有一个能替我们解决这个问题。",
+      "original": "So that's how we ended up on AAVs, because again, you can change it in different ways to go to different parts of the body. It's very complicated. By the sort of curse or sort of benefit of its complexity, basically, none of the tools that emerged in these past ten years solved the problem for us."
+    },
+    {
+      "timestamp": 1995,
+      "text": "这意味着我们需要一个研究团队来思考如何更普遍地解决这个问题。最初，我们是从黑盒算法开始的。其实，我第一次想出能显示出适应度效应的算法——也就是能预测突变对蛋白质影响变化的算法——是一个 VAE，所以这和你的 logo 有点关系。",
+      "original": "So that meant we need a research team to think about how to solve this problem more generally. Initially, we started with black box algorithms. Actually, the first time I came up with an algorithm that showed fitness, uh, sort of effects, like changes in the effects of mutations on a protein was a VAE, so it's related to your logo."
+    },
+    {
+      "timestamp": 2014,
+      "text": "[笑] 所以，第一个用潜空间模型来设计蛋白质的例子，就是这个。那是在哪一年？二〇一七年。一七年。哦，是一七年。好吧。是的。所以——对。所以也并不是很久以前。而且实际上——你们的早期模型，比如你们有一个线性模型，光靠这些大型数据集就获得了非常强大的能力。",
+      "original": "[laughs] So, uh, sort of the first, uh, ex-example of, uh, using, uh, a sort of latent space model to design a protein was, was that. And this was twenty- Twenty seventeen. Seventeen. Oh, it was twenty seventeen. Okay. Yeah. So- Yeah. So- So not a long time ago. So you actually-- the-- you-- like, your early models, like you had like a linear model, which actually got an awful lot of power out of just these large datasets."
+    },
+    {
+      "timestamp": 2037,
+      "text": "[笑] 这真是挺有意思的——我觉得从这些数据中获得的洞察力大到惊人。是啊，是的。这……挺有趣的。那我来说一点学术圈八卦吧：那个线性模型之所以最后出现在那篇论文里——那篇论文本来是打算完全不放任何模型的——是因为《科学》的编辑听说我们有一篇机器学习论文即将发表。",
+      "original": "[laughs] That's a, that's a funny- Kind of shockingly large amount of insight, I think. Yeah, yeah. It- Yeah... it's funny. So maybe a little bit of, uh, academic gossip, but the reason that linear model ended up in that paper, that paper wasn't supposed to have any models, was that the science editor had heard we have a machine learning paper coming up."
+    },
+    {
+      "timestamp": 2054,
+      "text": "[笑] 他们拒绝在没有放点机器学习内容的情况下发表我们的论文。哦，原来是这样。于是我们就想：“好吧，那就放个……”是审稿人二号干的。是啊。不对，是审稿——我之前没听过这个故事。",
+      "original": "[laughs] They were refusing to publish the paper without us putting something machine learning-y in there. Oh, okay. And so we were like, \"Okay, here is a re-\" It was a referee number two. Yeah. No, it was a re- I don't think I've heard this story before."
+    },
+    {
+      "timestamp": 2067,
+      "text": "对对，不是的——后来我们就想：“好吧，我们就把线性模型放这儿吧，”而我们还有另一篇和 Google 合作、正在准备的论文，那个才是真正做机器学习的。结果 basically 发生的事情是：《科学》说：“哦，你还有另一篇论文？我不要了。我已经发表过我的机器学习论文了。”尽管他们最初其实也想要那篇论文。",
+      "original": "Yeah, yeah, no, that's-- So then we were like, \"Okay, we're gonna put the linear model here,\" and then we have another paper coming up with Google that we were working on, like was doing actual machine learning stuff. And basically what happened was that science was like, \"Oh, you had another paper? I don't want it anymore. Like I've already published my machine learning paper,\" even though originally they wanted that paper as well."
+    },
+    {
+      "timestamp": 2087,
+      "text": "总之，这类事情就是让我离开学术界的原因——[笑] 不过尽管如此，我还是想：“好吧。”这反应可真够强烈的。[笑] 长话短说，我们最初设计的这些算法是黑盒式的，我们并不理解其底层机制。",
+      "original": "Anyway, it was like a-- the sort of thing that made me leave academia, but- [laughs] Nonetheless, I was like, \"Okay.\" That's a strong reaction. [laughs] Long story short, we first designed these algorithms to be black box. We didn't understand the underlying mechanism."
+    },
+    {
+      "timestamp": 2102,
+      "text": "随着 AlphaFold 这类工具的出现，它们使我们能够形成真正的机制性假设，并在黑盒信号之外加以利用。比如这个衣壳是否结合某种特定受体、是否不结合另一种受体。将这些与体外（也就是试管中）收集的数据相结合，对这些基于结构的模型进行微调等等，使我们能够构建出一幅不再那么黑盒的机制图谱。我称之为“灰盒”。",
+      "original": "As things like AlphaFold came into the picture, what they enabled us to was to have actual mechanistic hypothesis and exploit them in addition to the black box signal. So whether this capsid is binding to a specific receptor, whether it's not binding to another receptor. Combining this with in vitro, that is in the tube collection of data, fine-tuning these structure-based models, et cetera, that enabled us to build a mechanistic map that's no longer as black box. I would call it the gray box."
+    },
+    {
+      "timestamp": 2136,
+      "text": "也就是说，我们不仅得到了它最终去了哪里的信号，还理解了它与身体不同组分之间的一部分相互作用。一旦我们能很好地为这些相互作用建模，我们还能看到这些核心相互作用如何影响信号，也能看到如果我们稍微改变这些相互作用——比如说，从小鼠的相互作用换成食蟹猴的相互作用，再换成人类的相互作用——会如何影响衣壳的组成，等等等等。",
+      "original": "That is, not only we get the signal of where did it end up, but we understand some of its interaction with diff-different components of the body. Once we can model those interactions well, we can also see how those core interactions affect the signal, and we can also see if we change the interactions by a little bit, so to m-- for instance, go from a mouse interaction to a sino interaction to a human interaction, how does it affect the composition of the capsid, et cetera, et cetera."
+    },
+    {
+      "timestamp": 2165,
+      "text": "所以对你这个问题的核心回答是：不仅仅是在猴子身上收集这些数据，还要构建一个机制模型，让你知道如何在不影响衣壳其他组分的情况下替换它的不同部分——这使我们能够在人类数据不具备多重读写的情况下，实现向人类的转化。",
+      "original": "So the core answer to your question is not only just collecting this data in the monkey, but building a mechanistic model of how you can switch different parts of the capsid without affecting the other Components of it enables us to do the translation to humans when the data from the human is not multiplexed."
+    },
+    {
+      "timestamp": 2184,
+      "text": "因为人类的数据就那样，我们只是对多重读出与低通量读出之间共享的机制有了一定的理解。我们有时会在小鼠和猴子之间做这种工作，看看能否完成部分这种转化。",
+      "original": "The data from the human is, like, just we have an understanding of the mechanisms that are shared between the multiplex readout and the more low throughput readout. We do this sometimes between, um, mice and monkeys to see if we can do some of this translation."
+    },
+    {
+      "timestamp": 2199,
+      "text": "我并不是说我们已经证明可以把它进一步推广到人类，但这就是解决这个问题的核心思路。所以这算是一个相当大的演进……是的……我觉得这有点像“双重飞行”——这是个双关语。",
+      "original": "I'm not saying we have proven we can do that further into humans, but I mean, that's the core thesis about how to, how to approach this problem. So this is a, a pretty big evolution for- Yeah... I think this is sort of like flying double, uh, that's a double entendre there."
+    },
+    {
+      "timestamp": 2214,
+      "text": "不过你最初是从进化问题的角度来思考这件事的，而现在你说：“好吧，我们其实不必只做黑盒。我们现在有足够的工具，可以在一定程度上解读正在发生的事情。”所以，你现在可以——我想说——构建这些衣壳应该长什么样的虚拟组装体……是的……",
+      "original": "But you started out thinking about this in terms of an evolutionary problem, and now you have said, \"Okay, we, we don't actually need to just do things black box. We have enough tools now that we can somewhat interpret what's going on.\" And so, like, you can now assem- like, create, I, I guess, like, virtual assemblies of what these capsids should look like- Yes..."
+    },
+    {
+      "timestamp": 2235,
+      "text": "在给定条件下，然后你可以把这个流程规模化，并且你有大量数据来验证它至少在非人灵长类、猴子身上……或者小鼠之类的……是如何运作的。是的……是的。这就给了你一种泛化或转化的方式，以及一种以前做不到的、非常精确的设计能力。是的。",
+      "original": "given, and then you have, you can scale this up, and you have lots of data to validate at least how it works in primate, non-human, uh, primates and monkey-- or, and, uh, uh- Yeah... is it mice or something? Yeah. Yeah. And that gives you sort of this, like, way of generalization or translation and doing very, like, specific design that you couldn't do before. Yeah."
+    },
+    {
+      "timestamp": 2255,
+      "text": "而且，黑盒优化的核心诅咒一直是：模型会在分布之外开始产生幻觉，而你不知道自己什么时候在产生幻觉。正如我一开始所说，当你想从获得十个赞的推文跨越到获得一万个赞的推文时，你必须逼迫模型开始生成对它来说并不“自然”的东西。",
+      "original": "And, and the core sort of curse of black box optimization has always been that things start to hallucinate out of distribution, and you don't know when you are hallucinating. And as I said in the beginning, when you're trying to go from tweets that got ten likes to tweets that got ten thousand likes, you have to push the model to start coming up with stuff that it's, like, not natural to it."
+    },
+    {
+      "timestamp": 2275,
+      "text": "问题就在于，你要把模型推到悬崖边缘多远而不掉下去。这些机制性的独立信号给了你一块基石，让你知道最多能“跌”多深，因为它们会开始告诉你：这看起来已经不对劲了。",
+      "original": "And the question is how much you push to the edge of the cliff without falling off of it. These mechanistic sort of independent signals give you a sort of a bedrock to stop how f- deep you can fall because they will start telling you, like, this doesn't look right anymore."
+    },
+    {
+      "timestamp": 2292,
+      "text": "比如，另一个模型在告诉你什么？所以，无论是借助机制、结构，还是所有这些东西，这些工具让我们得以建立一个已知的基线，以至于在黑盒算法某些试图“骗”你的地方，你可以确信它实际上是错的。",
+      "original": "Like, what is this other model telling you? And so both with mechanism, but with structure, with all of these things, these tools allowed us to sort of build a sort of baseline that we know, like some, in some places that the black box algorithm is trying to, like, fool you, you can, like, trust that it's actually not correct."
+    },
+    {
+      "timestamp": 2312,
+      "text": "呃……这就是我们试图用分布外设计来解决的核心问题。我们在 Dyno 早期做的很多事情，就是关于什么叫黑盒设计、以及在生物学中如何不产生幻觉的一些最惊人的实用研究——因为一次幻觉就意味着一个价值百万美元的实验，就会白白浪费资源。",
+      "original": "The- Uh, so that's the, that's the core thing that we are trying to solve with out-of-distribution design. A lot of what we did ear-early on at Dyno was, like, just do some of the most amazing practical research on, like, what does it mean to do black box design and not hallucinate in biology because a hallucination is a million-dollar experiment that, like, I needed to waste resources here."
+    },
+    {
+      "timestamp": 2332,
+      "text": "这就是为什么他们推动我们去做Leap，它的命中率如此之高，因为幻觉得到了高度控制。我想，即使冒着更多失败的风险，我们或许也能把模型推得更好一点，但在生物学里，这就是你必须做的权衡。",
+      "original": "And that's why they pushed us to do Leap, which had, had such high hit rate because the hallucinations were highly controlled. I think we might have been able to push the models to be a little bit better with more failure even, but, like, that's the trade-offs you have to do in biology."
+    },
+    {
+      "timestamp": 2346,
+      "text": "还要补充的一点是，拥有机制层面的理解并不是可选项，这又回到了选好问题、拥有客户的问题上。你可以想象，如果你造出了某个看起来——能做出惊人成果的东西，但有人打算把它用到人身上，他们就会问：“它是怎么起作用的？”而你不能只是说：“哦，这是黑箱方法弄出来的，抱歉。”[笑] “你就只能相信我。”对吧？你最好去弄清楚它的原理。",
+      "original": "The thing to add is also having that mechanistic understanding, it's not really optional, and it kinda goes back to choosing your problems well, having customers. You can imagine that if you've created a thing that looks-- that does something amazing, but somebody's planning to put this in a person, they're gonna ask, \"How does it work?\" And you can't just say, like, \"Oh, this came up from a black box method. Sorry.\" [laughing] \"You'll just have to trust me.\" Yeah. Right? Just do your best shot. Like, you better find out how it works. Yeah."
+    },
+    {
+      "timestamp": 2374,
+      "text": "顺便说一句，这就是那种湿性的、软塌塌的实验发现生物学，你就是得撸起……就是——当你……而我们也确实这么做了。我们发现了能通过结合一个全新的受体来穿越血脑屏障的东西，做些全新的事情，而血脑屏障是保护大脑免受病毒侵害的，你必须去做这项工作，因为",
+      "original": "And, and that, by the way, that's, like, wet, squishy discovery biology. You just have to, like, roll up your... Like, it-- when you f- like... And, and we've done it. Like, we have found things that do something completely new by binding to a completely new receptor to cross the blood-brain barrier that protects the brain from viruses, and you just have to do that work because"
+    },
+    {
+      "timestamp": 2397,
+      "text": "这就是你的客户所需要的。归根结底，这不仅仅是关于模型和科学，还在于做出真正有用的东西，让别人能够使用它，并且充满信心地去推进。",
+      "original": "that's what your customers need. And, and, like, that's ultimately coming down to it's not just about the models and the science, but it's also down to making something useful that others can use and just, like, move with, with confidence with."
+    },
+    {
+      "timestamp": 2411,
+      "text": "我快速插一句。给观众解释一下血脑屏障。我认为这是你想表达的一个重要观点，对吧？对，对。所以说，你的大脑，相当重要。是啊。这一点很难反驳。有趣的是，与其他器官相比，大脑是受保护最严密的器官之一，其中一层保护就体现在什么东西能通过血液进入大脑。",
+      "original": "Real quick interjection. Blood-brain barrier for the audience. This is a important point for, I think, what you're trying to get at, right? Yeah. Yeah. So, so turns out, so your brain, pretty important. Yeah. Har-hard to argue with that. Interestingly, it's one of the organs that is the most protected from-- compared to other organs, and one of the layers of protection is actually in terms of what gets in through the blood."
+    },
+    {
+      "timestamp": 2434,
+      "text": "当你观察大脑时，里面有血管。实际上，从某种角度看，你的大脑主要就是血管，因为它消耗的能量非常多，需要血流供应。而这些血管的特点是，你拥有这些非常强的过滤器。",
+      "original": "So when you look at the brain, you've got blood vessels. Like, the-- actually, if you look at the-- in certain ways of looking at it is your brain is mostly blood vessels 'cause it just uses so much energy, which requires blood flow. But the way the blood vessels do is you have these very strong filters."
+    },
+    {
+      "timestamp": 2451,
+      "text": "血管周围基本上有一层保护性屏障，它非常精确、非常有目的地控制着什么东西能够通过。氧气可以通过，糖分可以通过，但更大的东西会被以非常特异的方式过滤掉。",
+      "original": "There, there's, like, essentially protection, a layer of shielding around the blood vessels that controls very precisely, very intentionally what makes it through through. So oxygen makes it through, sugars make it through, but bigger things actually get filtered out in a very specific way."
+    },
+    {
+      "timestamp": 2468,
+      "text": "其中有一件事，是进化上明确为此设计的，就是防止病毒进入大脑。所以我们面临的难题就是——就像是怎么把病毒弄进去？嗯哼。对，没错。这就是我们的目标。是的。所以我们，你知道，我们利用——嗯……来自病毒的蛋白质外壳——嗯哼……我们得想办法绕过去。这里面有一些很巧妙的技巧可以用。",
+      "original": "One of the things, that thing is explicitly designed evolutionary for is to prevent viruses from getting in there. And so the trick we have is like- It's like how do you get a virus in there? Mm-hmm. Yeah. Exactly. That's our goal. Yeah. So we, you know, we make-- take these- Yeah... protein shells from viruses- Mm-hmm... and we gotta, like, find a way around it. There's some, some cool tricks you can pull."
+    },
+    {
+      "timestamp": 2487,
+      "text": "不过，是的，这就是核心挑战。顺便说一句，这也是为什么针对大脑靶点开发药物一直如此困难，对吧？比如阿尔茨海默病、帕金森病，这些常见疾病，还有许多罕见疾病。实际上，其中一个挑战仅仅在于怎么把药送到那个该死的地方，即使是小分子药物也会被挡在外面。",
+      "original": "But, uh, yeah, that's, that's the core challenge. This is also, by the way, why making drugs for the target of the brain has been so hard, right? Like Alzheimer's, Parkinson's, there's these common diseases. There's many rare diseases. Actually, one of the challenges is actually just getting to the freaking thing with whether it's with se-- actually, even small molecules get excluded."
+    },
+    {
+      "timestamp": 2507,
+      "text": "安全地到达那里，让你至少能验证一个假设，一直都非常困难，这也是基因疗法将在这一领域产生巨大影响的原因之一，因为一旦你通过蛋白质外壳穿越了屏障，现在你就可以把这个“补丁”应用到任何地方。",
+      "original": "Getting there safely so you can, you can even just try a hypothesis has been really hard, and it's also one of the reasons why gene therapy is gonna have such an impact there because once you cross it via the protein shell, now you can apply this, like, patch anywhere."
+    },
+    {
+      "timestamp": 2521,
+      "text": "嗯，这能做的事情太多了。这是一种病毒，我们的身体非常擅长识别病毒并攻击它们。这在设计基因疗法或设计你的递送机制时是怎么考虑的？是的。有趣的是，这实际上是一个核心挑战。",
+      "original": "Um, there's just a lot of things you can do with that. Uh, this is a virus. Our bodies are really good at identifying viruses and targeting them. How does this play into designing gene therapies or de-designing your delivery mechanism? Yeah. So that's a, a core challenge actually, interestingly."
+    },
+    {
+      "timestamp": 2536,
+      "text": "一种——概括我们所做的事情，就是应用机器学习来设计病毒去做有益的事情。该领域面临的主要挑战之一——事实证明我们所做的也能帮助解决这个非常核心的问题——是蛋白质外壳来自一种自然界存在的病毒。你曾经接触过它。",
+      "original": "One way to- Summarize what we do is we apply machine learning to design viruses to do good things. One of the main challenges actually faced by the field, which we are-- turns out what we do also helps you solve this very core problem, is the protein shell comes from a virus that exists. You are exposed to it."
+    },
+    {
+      "timestamp": 2556,
+      "text": "实际上——它之所以被用来递送基因疗法，是因为你永远不知道自己什么时候感染过这种病毒。它就像最温和的病毒，什么都不做，免疫系统几乎检测不到它。而当免疫系统检测到它时，免疫系统会产生一些抗体，基本上将它中和，所以它就不起作用了。这实际上就是挑战之一。",
+      "original": "You actually-- The reason it's used to deliver gene therapies is you never know when you have the infection of this virus. It, it's like the meekest virus, doesn't do anything. The immune system barely detects it. And when it does detect it, what the immune system does is it raises some antibodies that essentially neutralize it, so it just doesn't work. That's actually one of the challenges."
+    },
+    {
+      "timestamp": 2577,
+      "text": "Sam提到某些人群无法使用基因疗法。这种情况今天确实存在，也就是说，如果你在自然界中接触过这种AAV，我们四个人当中，从统计学上讲就有两个人接触得足够多，以至于产生了中和反应，这意味着如果我给你用那种病毒的基因疗法，它就会完全无效，或者如果你的免疫系统反应过度，甚至可能有毒。",
+      "original": "Sam was mentioning certain populations that can't use gene therapies. That exists today, meaning if you've been exposed to this AAV in nature, and the-- between the four of us, two of us statistically have been exposed sufficiently that we have a neutralizing response, means that if I gave you a gene therapy with that virus, you-- it would just do nothing or maybe even be toxic if your immune system overreacts."
+    },
+    {
+      "timestamp": 2602,
+      "text": "所以解决方案其实非常简单，就是弄清楚免疫系统识别的是自然界中 circulating 的那个东西表面的什么，然后确保我们的版本在那些地方是不同的，这样当它进入身体时，它就是全新的。但那——你是不是用过你那个花哨的新外壳做过基因治疗之后——",
+      "original": "And so the solution there is actually very simple, is figure out what does the immune system recognize on the thing that circulates in nature, and let's make sure that ours is different there so that when it comes into the body, it's new. But then does it-- You've taken a-- you've had a gene therapy using your fancy new shell."
+    },
+    {
+      "timestamp": 2623,
+      "text": "是不是意味着我不能再做第二次了？对，这就是第二个挑战。是的[笑]。所以重复给药，那也是一个独立的特定挑战。你可以通过制造另一种不同的蛋白质外壳来解决这个问题，它能到达同样的地方。我们认为这是一个我们正专注于攻克的核心技术突破——嗯哼。对……",
+      "original": "Does that mean that I can't have another one? Well, come-- And that's the second challenge. Yeah [laughs]. So redosing, that's also a separate specific challenge. You could solve that by just making another protein shell that is different, like reaches the same places. We think that's a, a core technological unlock that we are focused on- Mm-hmm. Yeah..."
+    },
+    {
+      "timestamp": 2641,
+      "text": "因为，在我的一生中，我希望不止接受一次基因治疗。我希望有一种能在衰老过程中很好地保持我的肌肉功能，还有一种能预防痴呆，而我不想在这两者之间做选择。",
+      "original": "because, like in my lifetime, I would like to have more than one gene therapy. Like, I would like to have one that preserves my muscle function really well as I age and one that also prevents dementia, and I don't wanna choose between those two."
+    },
+    {
+      "timestamp": 2653,
+      "text": "关于重复给药，有个很妙的地方是，我们还可以运用其他技术，对吧？比如，我可以在给你基因治疗的同时，也许还能让你的免疫系统不那么活跃。我可以让它“犯困”，比如敲低你的B细胞。对，比如防止你产生强烈的适应性免疫反应。这样我就可以把问题塑造成稍微容易解决一点的样子。",
+      "original": "The neat thing there is for redosing, we, we can also bring to bear other technologies, right? Like, you could do something that when I give you the gene therapy, I can also maybe prevent your immune system. I can make it sleepy. Like knock down your V cells. Yeah, like prevent you from raising a, a strong adaptive response. So I can tr-- I can shape the problem so it's a little bit easier."
+    },
+    {
+      "timestamp": 2674,
+      "text": "但其中的一个关键因素绝对是，要有足够多的蛋白质外壳供你从一个更大的集合中选择。对于这类免疫逃逸问题你必须解决的那种问题，我是这样理解它们之间的区别的——我不想把问题说得轻描淡写，但你其实是在试图改变衣壳的表面而不改变它的功能。",
+      "original": "But one of the components of that is absolutely like man- enough protein shells that you can just choose, uh, amongst a, a bigger set. The way I think about the distinction between the type of problems that you have to solve when you're doing this sort of immune evasion, which is not-- I don't wanna trivialize the problem, but you're trying to change the surface of the capsid without changing its function."
+    },
+    {
+      "timestamp": 2699,
+      "text": "我想了一下，如果回到我们之前推特的例子，这更像是改写，而不是创作一条全新的推特。我有时想到整个领域时会想：很多人在做改写，却假装自己在做全新的设计。改写相对来说是比较容易的。我想说的是，这并不是说不需要技术和工程上的工作，但改写之所以可行，并不取决于算法本身的性质，而是取决于这些序列所在空间的一种特性。",
+      "original": "I think about it, if you were-- we went back to our example of the tweets, it's more like paraphrasing than it is like coming up with an entirely new tweet. A thing that I, I get sometimes when I think about the whole field, a lot of people are doing paraphrasing, pretending they're doing new designs. It's-- Paraphrasing is relatively easy. Uh, I think, uh, I'm not saying like it requires technical and engineering work, but it's not a property of really the algorithms, it's a property of the space that these sequences live in that you can do paraphrasing."
+    },
+    {
+      "timestamp": 2729,
+      "text": "这就又回到了线性模型的例子。很多时候，用线性模型就足以完成改写。所以我每次读到任何一篇把某种改写伪装成设计的论文时，我都会想：“你就不能用线性模型做到这一点吗？”而线性模型基线在论文中往往是被忽略的，这是一个值得关注的点。",
+      "original": "And that's-- comes back to the linear model, for instance. Like a lot of times you can just do paraphrasing with a linear model just fine. So I always when I read any paper that pretends some sort of paraphrasing is a design, I'm like, \"C- you-- can you have not done it with a linear model?\" And very often that's missing as a baseline, so that's something to look at."
+    },
+    {
+      "timestamp": 2746,
+      "text": "但总的来说，如果你能以非常智能的方式进行改写——比如按照你的控制精准地添加或移除某个特定功能——那是很难的。但如果只是单纯的改写，有时就足够碰碰运气，让免疫系统无法再识别它了。",
+      "original": "But generally speaking, if you can paraphrase in very intelligence way-- intelligent ways that like are adding or removing a particular function with your control, that is hard. But if you're just paraphrasing, sometimes that's enough to get lucky and the immune system doesn't recognize it anymore."
+    },
+    {
+      "timestamp": 2763,
+      "text": "你可以这样想：免疫系统可能有一本“词典”，用来查找它不喜欢的短语，一旦你把这些短语改掉——或者用现在更贴切的比喻来说——就像破折号一样，可以作为识别“这是AI生成内容”的标志。",
+      "original": "Just you, you can think about it as like a, the immune system might have a dictionary lookup of phrases it doesn't like, and as soon as you change them or like maybe the way it would make sense for now is like, uh, em dashes as a way to recognize this is a AI-generated thing."
+    },
+    {
+      "timestamp": 2778,
+      "text": "[笑] 所以如果你的内容里有破折号——我本来正想说，我很喜欢破折号。是啊。它让——我发誓，我以前写作用了好多破折号，现在我会想：删掉、删掉。没错，就是这样。所以改写一下——对……这样一来，免疫系统就能检测出破折号了。所以，嗯，这其实是另一个问题。",
+      "original": "[laughs] So if you have an em dash- I was gonna say, I love em dashes. Yeah. It's, it makes- I swear, but I used to write so many em dashes and I'm like, uh, delete, delete. Yeah, exactly. It's like, yeah. So paraphrase it- Yeah... in a way then, so the immune system can detect the em dashes. So, um, yeah, it's, it's a different problem."
+    },
+    {
+      "timestamp": 2795,
+      "text": "这两件事我们都在做，但在我看来，其中一件比另一件难得多。那么回到我关于人类试验的问题——我所理解的答案是：你们在某种程度上对衣壳的工作机制有了机理层面的理解，因此当你开展人体试验时，你是在验证或调整这种机理理解，以便把这些信息反馈到机理模型中。这样，即使数据量很小——也就是说，你们构建了大量 hopefully 与生物学高度契合的归纳偏置，然后根据针对特定疾病的人体试验进行微调，进而希望能将这些映射回机理模型，从而在极少量数据上实现改进。",
+      "original": "We are working on both of these, but one of them is much more difficult than the other from my perspective. So, so going back to my question about humans and sort of-- So the, the answer that I understood was basically that you have a mechanistic understanding to some extent of how the capsid works, and so that when you have a, a trial with humans, then you're validating that mechanistic understand-- or adjusting that mechanistic understanding so that you can sort of propagate that information back into the mechanistic model, so that even with a small amount-- So there's like a lot of inductive bias that you've created that matches hopefully biology very well and you'll tweak based on human ic-- or human trials of a specific disease and then hopefully be able to map that into the mechanistic model so that you are improving y- on a very small amount of data."
+    },
+    {
+      "timestamp": 2850,
+      "text": "是这个意思吗？——差不多就是这样。我认为其中的关键在于：对于基因药物而言，进入人体试验的时候，恰恰是你把握最大的时候。对我们来说，这源于猴子实验看起来绝对完美，而且你对药物的作用机制有一个经过非常严格检验的假设，并且预期它能够转化到人类身上。",
+      "original": "Is that kind of the- That captures it. I think the key part there is for genetic medicines, when it's time to go to human is actually when you have the highest degree of certainty. That to us comes down to the monkey experiments look, you know, absolutely perfect, and then you have a very, very rigorously tested hypothesis for how this thing works and that you expect it to, to translate to humans."
+    },
+    {
+      "timestamp": 2882,
+      "text": "这就是门槛，患者、想要这些疗法的人、他们的临床医生以及药物研发者都设立了这样的标准。但你们确实会把数据反馈回去。我想指出的是，设想在人体中开展多重化实验并不是什么疯狂的想法。不过这有点难……等等，你是说实验还是——我是说……像是真正的药物？",
+      "original": "That's the bar, you know, patients, people who want these set and their clinicians set and the people developing the drug set, but you do propagate that back from the data I do wanna point out that it's not crazy to imagine multiplexed experiments in people. It's a little bit tough to- Wait, experiments or- I, I-... like, like actual medicines?"
+    },
+    {
+      "timestamp": 2902,
+      "text": "两者都有，但我觉得完全可以合理地设想有人会说：“嘿，这东西够安全吗？我很愿意参与一项科学实验，往我体内注射这一组东西，你们可以取我的肌肉活检，或者等我去世后，可以检测我的大脑，看看这些东西都去了哪里。”这其实并不是疯狂的想法，而且我认为有不少人，如果他们理解这件事的意义，并且我们对安全性有足够把握，会愿意这样做。",
+      "original": "Actually both, but I think like it's, it's actually quite reasonable to expect somebody saying like, \"Hey, is this thing safe enough? I would love to participate in a scientific experiment where inject me with this pool of things, and, you know, you could biopsy my muscle, or when I pass away, you can, you know, measure my brain and see where these things went.\" That's actually not crazy to consider, and, you know, I think there's quite a few people I think who, like, if they understood the impact and we had the certainty that it's safe, would be interested in doing that."
+    },
+    {
+      "timestamp": 2934,
+      "text": "我认为这在某个时间点真的会发生，因为终有一天我们会想要闭合数据生成的循环。什么会激励人们这样做呢？我认为有很多人想要参与推动科学的进步，而且从某种意义上说，我一直觉得有点奇怪的是——这一点我们其实在宇航员身上是完全理解的，对吧？",
+      "original": "I think that's actually gonna happen at some point, 'cause I think at some point we're gonna want to close the data generation loop. What would motivate someone to do that? I think there's a lot of people who wanna participate in the advancement of science, and like, in, in a sense, I think it's weird that-- to me, it's always been weird that we really understand this for like astronauts, right?"
+    },
+    {
+      "timestamp": 2955,
+      "text": "我们某种程度上会信任某个人去审视这件事，然后说：“没错，如果成功，这会非常酷，能推动科学进步。同时，我也把自己置于——非同寻常的……非同寻常的风险之中。”是啊。但在医学领域，我们对这类事情却有着截然不同的标准——当然，我也理解这一点，因为疾病的影响以及对任何解决方案的渴望，可能会改变人们理性处理问题的方式。",
+      "original": "Like we sort of entrust somebody to look at this thing and be like, \"Yep, this is... If it works, it'll be really cool, advanced science. Also, I am putting myself at a- Extraordinary... like extraordinary risk.\" Yeah. But somehow we in medicine have a very different set of, of standards for these types of things, which by the way, I also understand because of the impact of disease and like the desire to, to like look for any solutions like may, may change how, you know, rationally you're approaching the problem."
+    },
+    {
+      "timestamp": 2985,
+      "text": "但我觉得很多人可能只是想参与其中。而且你看，很多人都明白死亡是不可避免的，人们也看到了这一点，也许有人会说：“嘿，我想……”事实上，加州就有一项名为“最后的礼物研究”（Last Gift Study）的研究，参与者明确抱着这样的心态：我可能不久于人世，我想为科学做出最后——一个长久的贡献，以及如何实现这一点。",
+      "original": "But I think a lot of people may just want to, to participate in that, and also, look, a lot of people, you know, get it that death is inevitable and, and people see it, and people may say like, \"Hey, I, I would like-- \" There's a, in fact, a study in California that's called the Last Gift Study, where people like explicitly participate in this mindset of I may pass soon, and I wanna make a, a last-- a lasting contribution to science, and how can that be done?"
+    },
+    {
+      "timestamp": 3012,
+      "text": "我认为，随着这类事情的价值不断上升——而我们正处在一个重大的转折点上——这类事情的数量也会增加。是的，这不仅仅是假设性的，已经有和我们探讨过这类问题的人，我们考虑的并不是一个纯粹假想的人群。",
+      "original": "And I think as these tech-- like as the value of doing this goes up and up, and we're at a big inflection point about it, I think the number of these things, uh, will also increase. Yeah, I mean, it's not just hypothetically, like we have people that have talked to us in the vicinity of these sort of problems and questions, and it's not just a purely hypothetical group of people that we're thinking about."
+    },
+    {
+      "timestamp": 3038,
+      "text": "他们中的一些人显然正在与绝症抗争等等，这也正是让风险收益比变得不同的原因。有一点我想说——我以前没想过——宇航员因为做这类事情，在社会上获得了很多认可。",
+      "original": "So some of them obviously are struggling with terminal disease, et cetera, and that's sort of how-- what makes the risk-reward ratio different. I mean, one thing to say, I haven't thought about it before, but I think astronauts get a lot of recognition in society for doing such things."
+    },
+    {
+      "timestamp": 3054,
+      "text": "显然，我们不想鼓励人们去冒疯狂的险，但如果有人自愿想做这样的事情，我认为也应该给予相应的认可，因为这是为人类做的勇敢之举。",
+      "original": "Obviously, we don't wanna encourage people to just take crazy risks, but I think if someone by themselves wants to do something like that, the, the recognition should also be there, and I think that's a, that's a brave thing to do for humanity."
+    },
+    {
+      "timestamp": 3068,
+      "text": "不过再说一次，我并不是在以某种特定方式倡导这件事。我一直很好奇，大家在工作中是如何使用智能体AI的。这在你们的工作中扮演着什么角色？嗯，你们应该还有好几个我们还没探讨过的模型、机器学习模型——哦。",
+      "original": "But again, like that's not-- I'm not advocating for it in a particular way. I'm always curious about, you know, what people are doing to use agentic AIs as part of their workflow. How is that, how is that playing into what you guys are doing? It's, uh, you also have several other, I think, models, ML models that we just haven't explored- Oh."
+    },
+    {
+      "timestamp": 3090,
+      "text": "比如psi one，能谈谈你们目前的技术栈，以及从起步到现在是如何演变的吗？——好的好的。行，让我先回答关于智能体的问题，稍后再回到那个话题。——好的。",
+      "original": "like psi one, and can you talk about like kind of your current tech stack and how it's evolved- Yeah, yeah, yeah. given where you started? Yeah. Yeah. Let me, let me address the, uh, agentics question first, and we can come back to that- Mm-hmm. in a little bit."
+    },
+    {
+      "timestamp": 3103,
+      "text": "我的看法是，当我们最初开始这场对话时，我们是这么想的：这些生物分子模型试图替代实验，或者至少减少你需要做的实验数量。在我看来，智能体（agent）所做的核心事情，是减少你为了完成同样的任务而需要咨询的专家数量。",
+      "original": "The way I think about it, when we originally started this conversation, we were like, okay, so these biomolecular models are trying to replace experiments and, um-- or at least reduce the number of experiments you have to do. What the core thing that agents do is, in my head, reduce the number of experts that you need to go to, to talk to, to be able to get the same task done."
+    },
+    {
+      "timestamp": 3127,
+      "text": "所以我不认为它们——至少就我目前的经验来看——替代了任何专家。我们发现的是，当我们让同一位专家能使用更多智能体时，我想雇更多这样的人，因为他们能做多得多的工作。而不是我想雇更少的人。我招聘的意愿是上升了，而不是下降了。",
+      "original": "So I don't think they, at least in my experience so far, they have not replaced any experts. What we find is that when we get the same expert with access to more agents, I wanna hire more of them because they can do a lot more. It's not that I wanna hire less. Like my appetite for hiring has gone up, not down."
+    },
+    {
+      "timestamp": 3147,
+      "text": "经典的杰文斯悖论。对，没错。确实是这样。但它所做的核心事情是——尤其在一个像基因治疗这样的领域，你需要许多拥有不同技能的专家聚在一起才能完成同样的任务——而今天我们发现，我们可以用更少的专家做多个同样的尝试，因为这些专家的部分工作被智能体所覆盖了。",
+      "original": "Classic Jevons paradox. Yes, correct. So that is, uh, certainly true, but the core thing it does, especially in a field like gene therapy, you needed many experts to come together with different skills- Mm-hmm. to be able to do the same task, and today what we are finding is we can do it with fewer-- We can do multiple of the same attempts with fewer experts, but those experts are being covered by agents in what they're doing."
+    },
+    {
+      "timestamp": 3175,
+      "text": "这里的核心挑战——我想每个人都有这样的感受——是你能否信任这个智能体，相信它给出的另一位专家的建议不是垃圾？那些不是幻觉。这又是我们熟悉的问题：模型方面，我们必须确保自己信任它，因为我们手里的“子弹”不多。",
+      "original": "The core thing that's challenging, and I think everyone has a sense of this, is can you trust the agent that the other expert's advice is not garbage? That those are not hallucinations. Like again, sort of a familiar problem for us where the model, we have to make sure it-- we trust it because we don't have as many bullets."
+    },
+    {
+      "timestamp": 3194,
+      "text": "我们不能只是做个A/B测试，第二天早上起来看看结果如何。我们必须真正做大规模的长期实验，对我们的专家来说也是一样。现在，我们的技术栈里有一系列生物分子模型，它们各有优劣、各有所长。举个例子，其中一个是DinoSci。",
+      "original": "We don't get to just do A/B tests and wake up tomorrow morning and see how it went. We need to actually do a large long-term experiment, and the same thing goes with our experts. Now, our tech stack has a collection of biomolecular models, and these have different strengths and weaknesses and different advantages. For instance, one of them is DinoSci."
+    },
+    {
+      "timestamp": 3215,
+      "text": "在经历我刚才描述的从黑盒模型到基于结构的模型的转变、并把它们结合起来时，我们意识到，其实我们在基于结构的模型上积累的专业能力，使我们能够把这些技术推向我们更关心的方向。我们一直在与Nvidia合作，他们从一开始就是我们非常坚定的支持者，在专业知识、算力以及许多其他合作方面都给予了我们很大帮助。",
+      "original": "As we were sort of going this shift that I described from black box models to structure-based models and combining them, we realized, okay, actually the expertise we're gaining in structure-based models enables us to push some of that technology in directions that we care about more, and we have been collaborating with Nvidia, who's been a very great supporter of us from the beginning in terms of expertise and compute and many other collaborations that we have done with them."
+    },
+    {
+      "timestamp": 3244,
+      "text": "所以在与他们的一次合作中，我们认为，其中有一部分对我们业务的战略意义在于——我们需要它留在内部，不能让其他人使用。于是我们说，那我们合作训练一个模型并发布它，开放权重。这就是Psi的由来。",
+      "original": "And so in a collaboration with them, we were like, okay, there's a s- part of this that is not sort of strategic to our business in terms of like we need this to be in-house and no one else can have access to. So we were like, okay, let's collaborate to train a model and release it. Open weights. And so that's what Psi was."
+    },
+    {
+      "timestamp": 3263,
+      "text": "这是一个开放权重的蛋白质、 mini-蛋白设计模型，只是它在擅长的事情上有不同的特点。比如，最近Anthropic对这些模型做了一次智能体式的运行测试，把它们放到实验室里试用，看哪个模型设计的mini-蛋白更好。结果基本上是：没有任何一个模型在所有类型的蛋白质上都是最优的，而我们的模型只是这个集合中的又一个成员。",
+      "original": "Um, it's an open weight protein, mini-protein design model that is just has a different profile of the type of things it does well. So if you look at, say, recently Anthropic did a, like, agentic run of many of these models and tried them in the lab and see which one designed which mini-proteins better, what the answer was basically was there's no one model that does every type of protein best, and our model is just an additional one in the collection, I would say."
+    },
+    {
+      "timestamp": 3291,
+      "text": "但在某些蛋白质上，尤其是我们关心的那一类蛋白质上，它的表现相当不错。你的模型有一套非常具体的设计选择，与其他模型不同。你想快速谈谈这个吗？或者……这会不会有点跑题？我们之后再回到这个话题。好的。我们可以之后再谈。",
+      "original": "But in some proteins that, especially in the class of proteins that we care about, it does pretty well. Your, your model has a very specific set of design choices which are different from- Yes... sort of the, the other models. And do you wanna talk about this real quick? Um, I- Or is maybe it's a detour? We'll come back to that. Yeah. We can- Yeah... we can come back to it."
+    },
+    {
+      "timestamp": 3306,
+      "text": "不过，我们的技术栈有多层结构。我们内部的模型是其中一层，用来对生物学建模。在这之上，有一个智能体层，它既能协调，也能帮助推理你可能不具备的那部分专业知识，比如，它叫Phi。",
+      "original": "But, uh, so the stack here has multiple layers. The models that we have in-house is one of them, um, which are modeling biology. Then on top of it, there's an agentic layer that both coordinates and helps reason about the parts of the expertise that you might not have, for instance, uh, and that is called Phi."
+    },
+    {
+      "timestamp": 3330,
+      "text": "所以Dino Psi和Dino Phi结合在一起，让任何专家都能使用生物模型并完成一个实验。现在我们的Phi系统在内部非常受欢迎，尤其是我们的实验生物学家——他们以前从不愿直接接触机器学习，而现在他们自己就能做几百个实验，因为这基本上就是提示词的事。它会帮他们搞定算力分配，搞清楚生成方法之上的那些过滤器是否有效。",
+      "original": "So Dino Psi and Dino Phi, they come together to enable any expert to use a biological model and get an experiment done. It's very popular internally right now, our Phi systems, with our experimental biologists who before never wanted to touch machine learning directly, and now they're doing hundreds of experiments themselves because it's mostly prompting, and it figures out their compute allocation, it figures out whether the sort of filters that you have on top of these generation methods are working."
+    },
+    {
+      "timestamp": 3360,
+      "text": "它甚至能帮我们处理我们正在思考的一些事情，比如：你所设计的领域周围是否存在知识产权问题？我们能否避开？所有这些分子生物学家不想考虑的事情——他们不想考虑GPU分配——它都直接替他们解决了。",
+      "original": "It figures out, um, even one of the things that we are thinking about, like figuring out, like, is there an IP problem around the space you're designing? Can we avoid that? Like, all of these things that, like, a molecular biologist doesn't wanna tho- think about. They don't wanna think about GPU allocation. It just solves it for them."
+    },
+    {
+      "timestamp": 3377,
+      "text": "这就是我们在内部构建的一层智能体应用。我们正考虑把它向我们的合作伙伴网络开放，尤其是生物科技合作伙伴。但这就是核心所在。在Dino，我们通常也使用大量智能体来做各种事情，就像任何公司一样。",
+      "original": "So that's a layer of agentic use that we have built in-house. We are looking to sort of open it up to our network of partners, biotech partners in particular. Uh, but that is sort of the core thing. At Dino, we generally also use, uh, a lot of agents to do different things that you would imagine any company."
+    },
+    {
+      "timestamp": 3396,
+      "text": "我们在这一点上尽量保持坦率，如果你有任何想法——不过也有一些挑战，你可以想象，我们在设计 targeting大脑的病毒。（笑）你可以想象它会给出哪些拒绝——（笑）……它大概对你不太满意。正确地如此。你知道，也许是。对，对。正确地如此。关于智能体应用这一点，",
+      "original": "We sort of try to be very forward with this if, if you have any thoughts about- Some challenges, though, with you can imagine we're designing viruses to go to the brain. Yeah. [laughs] You can imagine the refusals- Yeah. [laughs]... you get that until it, yeah. It's probably not very happy with you. Correctly. You know, perhaps. Yeah, yeah. Correctly. Uh, the, o- on the point of agentic applications,"
+    },
+    {
+      "timestamp": 3415,
+      "text": "有一件让我感到非常幸运的事，是我也看到了它对那些为家人构建基因疗法的父母的影响。嗯。说到宇航员——那些勇敢地做困难事情的人——这是一个非常了不起的使命。",
+      "original": "one thing that I feel very lucky to have seen is also the impact this has on s- parents building gene therapies for their family. Mm. That's, you know, speaking of astronauts in terms of brave people doing hard things- Interesting... that's a, a mission that's kind of amazing."
+    },
+    {
+      "timestamp": 3438,
+      "text": "有些情况下，全世界可能只有15个孩子患有这种非常特定的疾病，他们的遗传学家告诉他们——而且他们公开谈论过这件事——“嘿，这就是病情的走向。回家吧，好好爱你的孩子，但你无能为力。”而有些父母会说：“嗯，这个——”不。（笑）不认同。",
+      "original": "People are doing it in cases where there might be 15 kids in the world that have this very specific disease, and what their geneticist tells them, and, and they, they talk about this publicly. Their geneticist tells them, like, \"Hey, this is the course. Go home, love your kid, but there's nothing you can do.\" And there are some parents that say, \"Mm, this-\" No. You know, yeah. Yeah. [laughs] Dis- disagree."
+    },
+    {
+      "timestamp": 3462,
+      "text": "是的。其中一些努力在AI时代之前就开始了。是的。他们证明了这是可能的。他们展示了这需要多少年。有些情况下需要3000万美元。这需要一种难以置信的意志力，你可以想象这激励了许多其他人。",
+      "original": "Yeah. And some of these efforts started before the AI era. Yeah. They've shown that it's possible. They've shown it takes this many years. In some cases, it takes 30 million. It's, like, you know, takes an amount of will that's incredible, and you can expect that that's inspired a lot of other people."
+    },
+    {
+      "timestamp": 3482,
+      "text": "而我在减少专家数量方面所看到的也是：你可以想象，你是一名软件工程师，也是一位家长，这样的事情发生了，你想为此做点什么。你上一次接触生物学还是大学里的通识课。现在你意识到：好吧，我需要一位分子生物学家，需要一位医生，需要有人跟我谈生产制造，需要有人告诉我监管问题，以及更多。",
+      "original": "And what I've seen is also in terms of reducing the number of experts, you could imagine, okay, so you're a software engineer, parent, this has happened, you wanna do something about it. Last time you took biology was gen ed in college. Now, you realize, like, all right, I need my molecular biologist, I need a doctor, I need, uh, somebody to talk to me about manufacturing, somebody to tell me about regulatory and, and more."
+    },
+    {
+      "timestamp": 3509,
+      "text": "你可以想象，哪怕只是作为一种教育工具，它都会产生多大的影响。比如说，如果你有一个现代AI系统来辅导你，让你能够与这些人进行有成效的对话——是啊……或者甚至只是——我绝对会这么做——对，就像……如果我不得不面对那样的情况。是的，是的。所以，他们确实是这样，对吧？是的。",
+      "original": "And you could imagine the impact it has even just as, like, an education tool. Like, if you have your modern AI system tutor you so that you can have a productive conversation with these people- Yeah... or even just- I absolutely would do that- Right, like, like-... if I had to confront that kind of situation. Yeah, yeah. So, so they are, right? Yeah."
+    },
+    {
+      "timestamp": 3526,
+      "text": "而且，对我们来说，很棒的一点是，我们能与这些家庭合作，因为他们需要递送服务，而我们随时可以提供，你知道的，我们把它交给他们。但他们正在被这项技术赋能，所以很容易推断出，越来越多的这些环节——是的……你可以越来越信任这些智能体。",
+      "original": "Like, and, and, and, like, what's amazing for us is we get to work with these families 'cause they need delivery, and we're ready to, you know, we give it to them. But they're getting powered by this, and it's just very easy to extrapolate that, like, more and more for these pieces- Yeah... you can trust the agents more and more."
+    },
+    {
+      "timestamp": 3543,
+      "text": "这也让专家的介入变得更容易，因为与其和某人一起介入时发现：“哇，我们真的很难交流，因为我们没有共同的语言，”突然之间他们会说：“哦，是的，我理解你的问题。",
+      "original": "And that also makes the expert's intervention easier because rather than going in with someone, they're like, \"Wow, it's actually really hard for us to talk because we have no vocabulary in common,\" suddenly they go like, \"Oh yeah, I understand your problem."
+    },
+    {
+      "timestamp": 3557,
+      "text": "我可以帮忙，我可以介入了。”这就是这些系统一种令人惊叹的影响形式，一种纯粹的好处，你知道的，只有那些——是的……身处遗传药物领域的人才能看到。所以，嗯，这实际上让我觉得，特别是基因治疗以及你们的方法，正在使这种精准医疗方法成为可能，因为你们把递送和 payload 完全解耦了。",
+      "original": "I can, like, help and I can jump in.\" And that's, like, a, a form of amazing impact and, like, kind of unalloyed good of these systems that's, you know, only visible to the people- Yeah... in the genetic agency community. So, uh, but this actually, it strikes me that in particular gene therapy and your approach to it is enabling of this kind of precision medicine approach because you're completely decoupling the delivery from the payload."
+    },
+    {
+      "timestamp": 3583,
+      "text": "是的。对吧？所以，如果你可以信任你的递送机制，能把它送到身体的正确部位，那么成功的可能性很高，特别是对于像某个病入膏肓、其他选择都已用尽的孩子来说——是的……",
+      "original": "Yes. Right? So you, so that if you can trust that your delivery mechanism is you get it to the right place in the body, there's a very high likelihood, especially for, like, some terminally ill kid or something for whom the options have run out- Yeah..."
+    },
+    {
+      "timestamp": 3598,
+      "text": "有很好的机会，你有相当大的概率能够把正确的 payload 递送到正确的位置。只要你信任这个 payload，那么就存在一种希望，它可能会产生影响。所以，精准医疗，这在某种程度上是一个解锁点。是的。",
+      "original": "that there's a good, you know, that you have a reasonable probability that you'll be able to deliver the right payload to the right place. And as long as you trust the payload, then there, there's a, you know, sort of a, a hope that that might have a, have an impact. And so, like, precision medicine, it is kind of an unlock for that. Yeah."
+    },
+    {
+      "timestamp": 3615,
+      "text": "我们完全同意。实际上，在我看来，类似的地方——在制药和科技之间有一个有趣的类比。一种思考方式是：为什么制药这么难，对吧？你总是听说——是的……然后你会听到诸如“转化”之类的说法。",
+      "original": "We to- totally agree. In fact, in fact, what's, to me, the analog- there's an interesting analogy between making drugs and tech and- One way to think about it is like, why is making drugs so hard, right? Like, you always hear about it- Yeah... and then it's like, and then you hear it's like, ah, translation this, that."
+    },
+    {
+      "timestamp": 3633,
+      "text": "顺便说一下，这件事极其困难的原因之一，类比到科技领域就是：每一家研发药物的公司都在做全栈，从设计自己的硅芯片、制造自己的硅芯片——[轻笑]……编写代码，到思考商业化。就是那种——是的……真的是整条技术栈。",
+      "original": "One of the reasons, by the way, that's extremely hard is the analogy to tech is that every company that is developing a drug is going full stack from designing their own silicon, manufacturing their own silicon- [chuckles]... writing the code, and thinking about the commercialization. That like- Yeah... literally the whole stack."
+    },
+    {
+      "timestamp": 3653,
+      "text": "原因实际上是制药行业的一个系统性结构问题，那就是整条栈的回报取决于你在整件事上都成功。是的。顺便说一下，这就是为什么大多数东西永远到不了终点线。没错。而一个有帮助的方法是，如果你能把这个东西模块化。是的。",
+      "original": "The reason for that is actually a bit of a systemic construction problem with the drug industry, which is the fact that the payoff for the whole stack is if you succeed at the whole thing. Yes. So that's, by the way, why just most things never make it to the finish line. Right. And a thing that helps is if you can modularize this thing. Yeah."
+    },
+    {
+      "timestamp": 3670,
+      "text": "所以如果你真的拥有这样的分层：“好吧，我们只负责制造硅芯片。我们只负责设计硅芯片。我们实际上要在其之上添加一个指令集。我们实际上要编写软件，”那你就可以走得快得多，这也是科技在过去几十年里拥有这种速度的原因之一。而这种情况将来到医学的某些领域，精准医疗，比如遗传药物，正是最能利用这一点的地方，因为其组件实际上是模块化的。",
+      "original": "So if you actually have layers that are like, \"Yeah, we're just gonna fabricate the silicon. We're gonna design the silicon. We're actually gonna, you know, add an instruction set on top. We're actually gonna write software,\" you could just go much faster, which is one of the reasons tech has had this, the speed it has had for, for the last decades, and that's going to come to parts of medicine, and precision medicines, like genetic medicines, is the place where they're gonna leverage this most because the components are actually modular."
+    },
+    {
+      "timestamp": 3699,
+      "text": "比如说，归根结底，如果你在制造一个小分子，你只有大约30个原子可以操作，而这将决定这个分子的去向和作用。你做任何改动，它都会改变一切。模型将帮助降低不确定性，但它仍然不——还是会——是的……很难把它模块化。",
+      "original": "Like, at the end of the day, if you're making a small molecule, you've got, like, 30 atoms to play with, and that's gonna determine where the thing goes, what it does. You make any change, it will change everything. And like, models will help reduce the uncertainty, but it's still not-- is gonna be- Yeah... very, very hard to make it modular."
+    },
+    {
+      "timestamp": 3716,
+      "text": "简单回到关于智能体工作流的讨论，我觉得非常有趣的是，智能体所实现的其中一件事，就是让在湿实验室做实验的人真正拥有他们所需的信息，以便快速迭代，而在之前，他们可能需要与一群不同的人进行反馈循环，才能做出好的决定。",
+      "original": "Going back briefly to the, the conversation about agentic workflows, I find it really fascinating that one of the things that agents are enabling is the person in the wet lab doing the experiments to actually have the informatio-information they need to quickly iterate, whereas they would have r-perhaps required a feedback l-cycle with a bunch of different people before they could make a good decision."
+    },
+    {
+      "timestamp": 3744,
+      "text": "我想说，目前智能体在为计算背景的人弥补差距方面，智能体给计算背景的人带来的优势，要大于给那些试图在实验室里解决障碍的湿实验室人员带来的优势。",
+      "original": "I would say currently the delta between how much the agents can cover gaps for people who are computational is, uh, the agents give more advantages to computational people than I would say they give to wet lab people who are trying to, like, unblock themselves in the lab."
+    },
+    {
+      "timestamp": 3762,
+      "text": "至少这是我的印象，就是智能体在编程、数学和机器学习方面没那么有智慧的地方。它们可能能给你提供更多的助力。但至少在 Dyno 内部，我们看到很多的情况正是如此。比如，一个湿实验室人员想在计算上做机器学习的事情，但他们不想设置虚拟机、安装依赖项、连接到我们的GPU集群，做完这一切之后还要知道如何校准我们用于蛋白质和 PNN 等等的过滤器，诸如此类，也就是生成蛋白质。",
+      "original": "At least that's my impression, is like the agents are less wise there in coding and math and machine learning. They probably can give you a lot more, uh, juice to give. But the, the place that at least internally at Dyno we see a lot is, like, exactly that. Like, a wet lab person trying to do a machine learning thing computationally, and they don't wanna set up a VM and install the dependencies and connect to our array cluster and do all of those things and then know how to calibrate the filters that, uh, we are using with protein and PNN, et cetera, et cetera, which is generating a protein."
+    },
+    {
+      "timestamp": 3801,
+      "text": "这些大部分由智能体来处理。核心是，这不仅仅是普通的 Claude 或 ChatGPT。我们做了大量的工程封装，以确保你不会被误导去做愚蠢的事情。但另一个方向是，Dyno 的独特之处在于，我们真正把这个多重反馈循环做得高效。所以当你用智能体做出一个决定时，这个决定就变成了一项实验。",
+      "original": "That is mostly being taken care of by the agents. The core thing is it's not just vanilla like Claude or ChatGPT. It's a lot of harnessing that we do to make sure you're not tricked into doing something dumb. The other direction, though, is that what's unique about Dyno is we are really making this multiplexed feedback loop efficient. So when you make a decision using an agent, that decision turns into an experiment."
+    },
+    {
+      "timestamp": 3827,
+      "text": "那段推理的轨迹和那些数据会回到我们的模型和智能体那里，并得到更新。所以，这是我们 Psi、Phi 以及我们整个平台的与众不同之处，那就是通过使用和实验数据的快速收集，一切都在不断变得更好。",
+      "original": "That trace of reasoning and that data comes back to our models and our agents and gets updated. So that is something that's different about both Psi and Phi and all of our platform, which is by usage and experimental data collection that's happening really fast, everything is getting better all the time."
+    },
+    {
+      "timestamp": 3847,
+      "text": "随着这种情况的发展，我认为我们会越来越接近你刚才描述的场景：随着这些轨迹被收集等等，实验室里的决定也可以得到验证。假设可以通过你从物理世界获得的反馈来验证。这正是 Dyno 肯定在努力的方向。",
+      "original": "So as that happens, I think we're gonna get closer and closer to what you were just describing, where decisions in the lab as that trace gets collected, et cetera, can also be validated. The hypothesis can be validated through the feedback that you get from the physical world. That is something that Dyno is definitely working on."
+    },
+    {
+      "timestamp": 3868,
+      "text": "我这里有点困惑，因为到目前为止，我们讨论的主要数据收集策略似乎是这些，比如，大规模的灵长类动物，也许是小鼠。是的。嗯，听起来你们有很多更接近于，比如，体外或者像在试管里的——是的……检测方法，你们在局部组装这些东西，然后以某种方式探测它们。",
+      "original": "I am a little bit confused here because so far it seems like our primary data collection strategy we've talked about are these, like, long scale primate, maybe mouse. Yeah. Um, it sounds like you have a lot of something maybe that's much closer to like, like an in vitro or like a, like in a test tube- Yeah... assay where you're assembling things locally and, like, probing them somehow."
+    },
+    {
+      "timestamp": 3887,
+      "text": "当然。是不是——这看起来应该是你们平台相当大的一部分。不过是的……我们其实还没怎么聊过这个。所以当你想在猴子身上做实验时，你会搭建一整套技术栈，让猴子能够以同样的高通量进行多种体外实验，通量远高于在猴子体内做实验，比如在体外、细胞系以及小鼠身上做不同的实验。",
+      "original": "Absolutely. Is it-- That seems like it probably should be large part of your platform. But yeah- Yeah... we haven't really talked about that. So when-- Yeah. So obviously, when you're trying to do things in the monkey, you build all this stack that builds, builds up to the monkey doing in vitro experiments of many different kinds with the same high throughput, much more higher throughput than what you can do in vivo in the monkey doing different things in vitro, in cell lines, and then in mice, for instance."
+    },
+    {
+      "timestamp": 3911,
+      "text": "这套技术是我们在开始将蛋白质建模知识和序列建模知识纵向拓展，以覆盖基因治疗和遗传医学领域更多需求的过程中建立起来的。同时，其他一些领域也能直接从中受益，因为蛋白质设计就是蛋白质设计。",
+      "original": "That technology we had built as we're starting to move our protein, uh, modeling knowledge and sequence modeling knowledge sort of vertically to cover more of the needs of the gene therapy genetic medicine field as a whole, but also some other fields can benefit from this also directly because protein design is protein design."
+    },
+    {
+      "timestamp": 3931,
+      "text": "或者说，广义上的序列设计，同样的原理都适用。我们所做的是从平台中划分出一些部分，它们使用相同的底层技术。有时它们会开发自己专门的检测方法，以提高我们验证机器学习算法假设的速度。",
+      "original": "So, or sequence design in general, the same principles apply. What we have done is we have sort of carved out some portions of our platform that are using the same underlying technologies. Sometimes they are making their own specific sort of assays in order to increase the rate we are validating hypothesis in machine learning algorithms."
+    },
+    {
+      "timestamp": 3953,
+      "text": "我们有一个叫“数据工场”（data foundry）的组件，它专门为改进机器学习模型而生成数据，包括智能体、我们的Psi模型以及我们的核心模型，作为额外涌入的数据通道。",
+      "original": "So we have a th-- a, a component called the data foundry, which generates data for the purpose of making machine learning model better, includes agents, includes our psi model, includes our core models elsewhere as an additional channel of data that's coming in."
+    },
+    {
+      "timestamp": 3968,
+      "text": "有些数据我们是购买的，有些是自己生成的。能买到且可信的数据，我们就买；能自己生成的，我们就生成。这也是我们开放平台后带来的一项优势。人们使用我们的Phi平台时，还可以点击进入，把数据注入到我们的系统中。",
+      "original": "Some of the data we are buying, some of the data we are generating. When we can buy it and we trust that data, we buy it. When we can generate it, we generate it. That's sort of also a benefit of people when we are opening it up. People are using our Phi platform. When they use it, they can also click through and, like, get data injected into our system."
+    },
+    {
+      "timestamp": 3987,
+      "text": "所以如果他们愿意等待，这些数据可以反馈回来，专门针对他们的用例来改进他们的模型。这一切都是为了衣壳工程这个问题吗？不是。不是。好的。所以，其实这里面远不止工程化AAV衣壳这么简单。是的。",
+      "original": "So if they're willing to wait, that data can come back to you and basically improve your models specifically for- The purposes of your use case. And this is all for the problem of capsid engineering? No. No. Okay. So, so you were-- There's actually much more to this than just, like, engineering AAV capsids. Yeah."
+    },
+    {
+      "timestamp": 4005,
+      "text": "我们认为AAV衣壳工程这个问题，第一代和第二代——第一代是纯黑盒，第二代是黑盒加上这些灰盒的结构信息——基本上已经解决了。我们现在正进入一个新的阶段，我们要做的衣壳种类要多样化得多，而且在我看来，我们做到的操控精细程度已经到了令人惊叹的地步。",
+      "original": "We think the A-AAV capsid sort of engineering problem, uh, one gen-- like generation one and two is sort of generation one being pure black box, generation two being black box plus these, like, gray box structural things. Those are solved. We are now moving into a regime where the capsids we are gonna doing-- we're gonna do is much more diverse and much more like the control at which we are doing this is getting sort of, in my view, insane."
+    },
+    {
+      "timestamp": 4030,
+      "text": "我原本没想到我们能走到这一步。但我们正在构建的很多技术其实对其他领域也很有用，所以我们正尝试把这些东西开放一些，尤其是开放给我们那些有相关问题的合作伙伴网络。",
+      "original": "I would have not imagined we can get there. But a lot of the technologies we're building are already useful for other things too, so we are trying to, like, open that up a bit, especially to our network of partners who have adjacent problems."
+    },
+    {
+      "timestamp": 4043,
+      "text": "他们可能想设计一个载荷，可能想缩小载荷，可能想设计一段进入衣壳的DNA，而黑盒优化在这些方面可以非常有价值。所有这些技术现在正以平台的形式从Dino的工作中脱颖而出，为了让这些技术真正值得信赖，我们正在做实验向人们证明：“嘿，我们在这方面也能做得很好。”",
+      "original": "They might wanna design a payload, they might wanna shrink a payload, they might want to design a piece of DNA that goes into the capsid, and black box optimization can be very valuable there. All of these technologies are in the form of a platform now emerging out of Dino's work, and in order to make those technologies actually trustable, we are doing experiments to prove people, \"Hey, we can do this well as well.\""
+    },
+    {
+      "timestamp": 4067,
+      "text": "这就是核心的区别。比如DinoSci，我们已发表的Sci 1并不做衣壳工程。DinoSci是什么？对，DinoSci 1目前基本上是一个蛋白质设计模型，一个通用的蛋白质设计模型。它是一个类似AlphaFold的模型，但是——是的……带有一些约束或者面向不同的领域——是的。",
+      "original": "So that's the core, uh, difference. So DinoSci, for instance, Sci one that we've published doesn't do capsid engineering. Uh, DinoSci, what is that? Yeah, DinoSci one currently is a basically protein design, general purpose protein design model. So it's AlphaFold-like model, but- Yes... it's with some constraint or some different domain of- Yeah."
+    },
+    {
+      "timestamp": 4086,
+      "text": "它是一个所谓的流匹配模型，可以让你对蛋白质的生成方式有一种特定的控制。它是从零开始构建的，比如，现在很多其他模型都在朝全原子方向走，试图对所有侧链等进行建模。",
+      "original": "It's a so-called flow matching model. Gives you a specific type of control about how you generate a protein. It's built ground up in a way that, for instance, like other many models right now are going towards the all atom perspective, where they are trying to like, um, model all side chains, et cetera."
+    },
+    {
+      "timestamp": 4104,
+      "text": "而我们所关心的是一个能拓展到衣壳层面的模型。衣壳是相当大的蛋白质，所以在这方面我们做了一些权衡，比如不放入侧链信息，而是在模型中已经解决了侧链问题的大部分性能。",
+      "original": "What we were concerned about was a model that can also go up to the level of a capsid. A capsid is a fairly large protein, so for instance, there we made some trade-offs about not putting the side chains in, but getting most of the performance from the side chain problem in the model already."
+    },
+    {
+      "timestamp": 4118,
+      "text": "这样我们就可以更多地扩展规模，并以更低成本对模型进行采样，而不必追求那一点点额外的精度。并不是在所有情况下全原子模型都比DinoSci好，在很多蛋白质上它反而更差。",
+      "original": "So we, we can instead scale more and sample the model much more cheaply than having to basically get that little bit of extra precision potentially in, in not in every case an all atom model is better than DinoSci, and in many proteins it's worse."
+    },
+    {
+      "timestamp": 4134,
+      "text": "另一个特点是特定的条件控制，能够在保持蛋白质其余部分不变的情况下改变其中一部分。你已经明白为什么这对衣壳设计很重要——你不会想去改动整个衣壳。还有能够直接以你所要结合的对象为条件，这也是额外的一块，你同样能理解它对衣壳设计的用处。",
+      "original": "Another thing was like specific conditioning, being able to change one part of the protein whi-by leaving the rest of it intact. You already see why that's important for capsid design. You don't wanna touch all of the capsid. Being able to condition directly on what you're binding, for instance, that was an additional piece that, again, you understand why it's useful for capsid design."
+    },
+    {
+      "timestamp": 4152,
+      "text": "对其他一些问题来说，这些可能没那么重要。这些都是已经融入架构里的，虽然并非所有功能都已完全开发，但这个模型的构建方式使其非常容易针对任何特定用例快速微调和训练。",
+      "original": "For some other problems, it might not be as important. So these are all like baked into the architecture already, and while not all of those things are fully developed, the model is built to be very easy to f-quickly fine-tune and train for any particular use case."
+    },
+    {
+      "timestamp": 4169,
+      "text": "而我们的Phi平台让这种微调等操作即便在对这些流程不太熟悉的情况下也能完成，因为它把这些都自动化了。这个模型，我们正在推出一个Sci的新版本，微调、重新训练和推理都非常快。",
+      "original": "And our platform, Phi, enables that fine-tuning, et cetera, to also be done with very low degree of familiarity with these procedures because it sort of automates that. And the model is like we are making it-- There's a new version coming out for Sci that's just very fast to fine-tune and retrain and do inference on."
+    },
+    {
+      "timestamp": 4186,
+      "text": "所以，一个生物学家可以直接下单要求重新训练，我们甚至可能没有他们的内部数据来帮他们更新模型，或者他们可以把数据提供给我们，然后在二十四小时内，他们就会得到一个对其用途而言达到最先进水平的新模型。",
+      "original": "So, you know, a biologist can order retraining, and then we might not even have the data in-house to like update it for them, or they can provide us with the data and then within twenty-four hours they have a new model that's state-of-the-art for their purposes."
+    },
+    {
+      "timestamp": 4197,
+      "text": "所以，这种利用快速循环带来的优势，而不是试图打造一个零样本就极其出色的模型，是我们所下的一个对赌。是的。我是说，这其实又是智能体科学的另一个主题，在我看来，这几乎像是“苦涩的教训”的反面——不管它最终是否奏效——因为你已经用这些超复杂的模型解决了高层推理问题，所以你实际上可以靠许多小模型、微调和其他专业化手段、加入归纳偏倚来解决问题，同时仍不会陷入过度专业化的陷阱，因为你可以通过——是的……",
+      "original": "So this like sort of exploiting the advantages you get by having this loop fast instead of trying to make a model that's just zero shot amazing is part of the like bets that is counterposition. Yeah. I mean, th-this is again an-another theme of agentic science, is that it's almost like the anti-bitter lesson in, in my mind, whether or not that pans out, is that you, because you've kind of tackled the high level reasoning using these super complicated models, that you can actually get away with lots of small models and fine-tuning and other specializations in adding inductive bias while you're still not getting bit by, uh, sort of this, this overspecialization, because you can handle that by just- Yeah..."
+    },
+    {
+      "timestamp": 4244,
+      "text": "让智能体系统将其适配到具体领域来解决。是的。还有一点值得说的是，我认为生物学中关于规模定律令人信服的证明还没有出现。人们在不同的地方看到了一些迹象，但你看到的规模扩展并不一定能解决你的问题。",
+      "original": "allowing the agentic system to adapt it to the domain. Yeah. And, and maybe one thing to say is I think a convincing demonstration of scaling laws in biology is still not done. There are hints of it in different places that people look at it, but the, the scaling you see is not necessarily the sort of the thing that solves your problem."
+    },
+    {
+      "timestamp": 4263,
+      "text": "它在某个方面有规模效应，但不是那个能解决你问题的东西。我认为想在某个世界里发现这一点是个合理的赌注，但那是一种资本密集度极高的路线，而这不是我们的核心使命。我们的核心使命是用遗传医学帮助患者。",
+      "original": "It's scaling in something, but it's not the thing that solves your problem. I think it's a fair bet to wanna discover that in some world, but that's a very capital intensive approach, and that's not our core mission. Our core mission is to help patients w-with genetic medicine."
+    },
+    {
+      "timestamp": 4277,
+      "text": "在那个世界里，拥有这些轻量级的边缘模型——它们易于操作、容易针对特定用途进行适配，而且适配起来非常简单、成本很低——能发挥很大作用。与其试图构建一个能在某种基础层面上解决所有问题的模型，不如拥有这个非常灵活的模型，只需一点点数据就能解决你的问题，而且一天或一周的延迟对你来说是可以接受的，因为你愿意等待，毕竟药物研发本身就需要一年时间。",
+      "original": "In that world, having these lightweight edge models that are easy to manipulate and easy to make fit for purpose, very easy and cheap to make fit for purpose, can do a lot. Instead of trying to build a model that like does all these problems at some floor level, you have this very flexible model that can just like solve your problem with a little bit of data, and that delay of a day or a week is acceptable to you because you're willing to wait that, because the drug itself is taking a year."
+    },
+    {
+      "timestamp": 4304,
+      "text": "所以这就是我们试图为人们解决的一种押注，它与传统语言模型的思路略有不同——比如说，语言模型的通用性本身就是……是啊……目的的一部分。它的价值主张。对。是的。其实我很好奇。我们在镜头外聊过，你们俩在研究生阶段好像是室友，所以我想回到过去聊聊。",
+      "original": "So that's like sort of the bet that we are trying to solve for people that is s-slightly different than how you think about a language model, for instance, where like the general purpose is just part of the- Yeah... the purpose. The value proposition. Yeah. Yes. I actually was really interested. We-- Off camera, we were talking about how you two were roommates in, in grad school or something, and so I just wanted to back up."
+    },
+    {
+      "timestamp": 4324,
+      "text": "我们还没有介绍过你们两位。能给我们讲讲你们的起源故事吗？你们是怎么认识的——我知道你们都在哈佛的Church实验室。给我们讲讲Dyno是如何诞生的，以及从那时到现在的历程。好的。简单来说，我2008年从伊朗移民到美国。我之前在伊朗学医学，当时有一个绝佳的机会，我家人拿到了绿卡，就在那个时候——在伊朗，你高中毕业后就直接上医学院，我就是这么做的。",
+      "original": "We haven't introduced you guys. Can you guys just give us the origin story? How did you guys-- I know that you were in the, the, uh, Church lab at Harvard. Tell us about how, how Dyno came to be and the journey from there to here. Yeah. So just very briefly, I immigrated from Iran in 2008 to the US. I was studying medicine in Iran, and I had this fantastic opportunity that my family got a green card, and at that point-- So in Iran, you go to med school right after high school. That's what I had done."
+    },
+    {
+      "timestamp": 4360,
+      "text": "读到第二年，我们基本上拿到了绿卡，我面临一个选择：是立刻移民，还是必须再完成五年医学院学业，而那样可能会危及我移民的机会，因为拿到绿卡后，你被要求马上搬过去。",
+      "original": "Two years in, basically we got a green card, and it was a choice for me whether I get to immigrate right then or I have to finish my med school for five more years, and that would sort of endanger my ability to immigrate at all, because when you get a green card, you're expected to move right away."
+    },
+    {
+      "timestamp": 4374,
+      "text": "所以我决定申请这里的学校，如果能进入一所好学校，我就来。对我来说，区别一直在于：留在伊朗的话，我会想成为某个农村地区的医生。我爷爷就是这么做的，他1920年从伊朗移民到法国，在那里学习外科，然后回到一个没有外科医生的城市，在那里工作了一辈子。",
+      "original": "So I decided I'm gonna apply to schools here, and if I get into a good school, I would come. And the distinction for me was always, like, working in Iran would have been I would wanna be a doctor in some rural area. That's what my grandpa had done, like emigrated out of Iran to France in nineteen twenty, studied there as a surgeon, came back and went to a city that had no surgeons and worked there for his whole life."
+    },
+    {
+      "timestamp": 4396,
+      "text": "这对我激励很大。我上医学院的时候，就觉得自己也会这么做。但当我有机会进入一所世界一流的机构做研究、被麻省理工学院录取时，我决定，哦，这是一个可以追求更广泛影响力的方向。",
+      "original": "That was very inspiring to me. I felt like when I went to med school, that's what I'm gonna do. But then when the opportunity to go to a sort of world-class institution to do research opened up, I got into MIT, I decided, oh, this is like something that's like I can aim a lot for a more broad impact."
+    },
+    {
+      "timestamp": 4416,
+      "text": "于是我就搬到了麻省理工学院。到了MIT之后，我对计算机科学越来越着迷，因为那里有一种学计算机科学的氛围。部分原因是在MIT，你刚入学时，即使你想主修西班牙语，也必须和其他来学物理和数学的人一起上物理和数学课。所以我开始学物理和数学。",
+      "original": "And so that's when I moved to MIT. When I came to MIT, I sort of became a lot more interested in KoolAid because the, the, the MIT sort of vibe of going to study computer science. And part of it was that at MIT, when you start out, even if you want to major in Spanish, you have to take physics and math with everyone else who is there to study physics and math. So I started doing physics and math."
+    },
+    {
+      "timestamp": 4441,
+      "text": "再说，我在伊朗时一直专注于生物学，所以我心想：“不，这对我来说更新鲜、更有趣。”计算机科学对我来说更新鲜、更有趣，所以我决定转到那个方向。MIT开学第一周，我——我遇到了这位Adrian——在开学第一周之前。在MIT开学第一周之前。完美。",
+      "original": "Again, in Iran, I had focused on biology, and so I was like, \"No, I-- this is much more new and interesting,\" and computer science was much more new and interesting to me, so I decided to switch in that. First week of MIT, there is-- I, I, I run into Adrian here- Before the first week. Before the first week of MIT. Perfect."
+    },
+    {
+      "timestamp": 4458,
+      "text": "[笑] 我遇到了Adrian，他当时在哈佛就读，但碰巧对MIT的某个人感兴趣，所以经常来MIT和我们待在一起。他和那个人的关系没有持续太久，但我们从那一刻起成了朋友。[笑] 不过，呃，事情就是这样。",
+      "original": "[laughs] I ran into A-Adrian, who at the time was enrolled in Harvard, but happened to be interested in someone who was at MIT, so was hanging out with us at MIT. And that someone relationship with Adrian didn't last very long, but we became friends- [laughs] from that moment. Uh, but, um, that was what happened."
+    },
+    {
+      "timestamp": 4478,
+      "text": "我在MIT读完了计算机科学和人工智能的本科，然后读硕士期间，呃，Adrian刚开始在哈佛读MD-PhD项目，我们有一年时间做了室友。那时我们虽然科研兴趣有重叠，但并没有科学上的合作。硕士毕业后，我进入哈佛攻读数学生物学博士。",
+      "original": "I did my undergrad in CS and AI at MIT, and then when I was doing my master's, um, uh, Adrian had just started his MD-PhD at Harvard, and for a year, we, uh, were roommates. At this point, we had no scientific collaboration, though overlapping scientific interest. I started after my master's degree at Harvard, uh, a PhD in mathematical biology."
+    },
+    {
+      "timestamp": 4501,
+      "text": "起初，我想从数学的角度研究生命起源。我对这个概念非常着迷：你可以把生物序列看作一个巨大的可能解空间中的解。你可以把它想象成一个星系，恒星是有解的位置，而中间的一切都是分子“死亡”的地方。",
+      "original": "At the first-- at first, I wanted to do origins of life from a mathematical point of view. I was very fascinated by this concept that you can think of biological sequences as solutions in a large space of possible solutions. So you can think about it like a galaxy, and the stars are the places that they're solutions and everything in between it is places that the molecules are dead."
+    },
+    {
+      "timestamp": 4524,
+      "text": "我试图理解这个空间的数学结构，以及鉴于它如此奇特——功能性的事物如此之少，无功能性的事物如此之多——搜索在这个空间中是如何发生的。进化究竟是如何穿越这个空间的？在这种世界里，进化本身又是如何产生的？两年后，我开始想获得对理解这个空间的实际物理证据，于是我遇到了我们的CEO Eric Kelsic，他说：“你看，我想用AI而不是进化来搜索这个空间。这会有什么不同？",
+      "original": "I was trying to understand the mathematical structure of this and how search in that space happens given that it's so strange. It's like so few things are functional and so many things are not functional. How does evolution actually tr-go through this, and how does even evolution come about in this sort of world? Two years in, I got interested in having actual, uh, physical evidence for understanding the space, and I met Eric Kelsic, who was our CEO, who was saying, \"Look, I wanna search this space not with evolution, but with AI. How would it be different?"
+    },
+    {
+      "timestamp": 4560,
+      "text": "你受过AI训练，又对这个进化问题很感兴趣。我们能找到一种方式一起做这个吗？”这对我来说非常有趣，因为我们研究的这种病毒——腺相关病毒——是我们能想到的最接近非生命的东西。它甚至不算一个真正的病毒。",
+      "original": "So you've been trained in AI. You are really interested in this evolution problem. Can we find a way to work on this?\" And it was very interesting for me because this virus that we worked on, Adeno-associated virus, is the closest thing to a non-living thing we could think about. It doesn't-- It's not even a proper virus."
+    },
+    {
+      "timestamp": 4576,
+      "text": "一般来说，病毒进入细胞后就开始复制，人们争论它们是否算生命，因为按照大多数人的看法，如果它不能自主复制，那它可能就不是活的。而这种病毒甚至无法在细胞中自主复制，只有在与另一种具有复制能力的病毒共同感染时才会复制。",
+      "original": "So viruses generally, you put them in a cell, they start replicating, and people argue whether they're alive or not because if it doesn't replicate on its own, it's probably not alive, according to most people. This one doesn't even rec-replicate in a cell on its own. It only replicates when it's co-infected with a different virus that is replication competent."
+    },
+    {
+      "timestamp": 4595,
+      "text": "所以它不仅需要细胞的帮助，还需要另一种病毒的帮助。这就接近于……它是一种病毒，一种病毒。对。[笑] 基本上是。这也是它无害的原因。它在人体内不会造成任何危害，我们大多数人可能都接触过它。所以这对我来说是一个非常有趣的问题，而我拥有的宝贵技能正好能为Eric的愿景添砖加瓦。",
+      "original": "So it's like needs help from not just the cell, but another virus too. So it's like as close as you get to- It's a virus, a virus. Yes. [laughs] Basically. And that's why it's harmless. It doesn't do anything bad in human body. It's like most of us has probably been exposed to it. So this was very interesting as a problem to me, and I had the sort of valuable skills to add to Eric's vision."
+    },
+    {
+      "timestamp": 4615,
+      "text": "随着时间推移，我对应用层面越来越感兴趣，而且这个问题实在太丰富了。就像你看到的，我们从黑盒方法开始，然后进入了基于结构的方法等等。这个问题永远无法被完全解决。",
+      "original": "And then over time, I became much and much more interested in sort of the application, and the problem was just so rich. As you saw, like we started black, black box, and then we got into structure-based methods and all of these things. It just doesn't get solved fully."
+    },
+    {
+      "timestamp": 4629,
+      "text": "每当新技术出现，就会出现更多现在变得有吸引力、可以着手解决的问题。所以这真的非常丰富。我原以为自己会成为学者，但当Eric告诉我“想把这个项目孵化出来，你愿意加入吗？”时，我说：“好啊，你看，我一直想和真正聪明的人共事。",
+      "original": "Every time a new technology comes online, more problems appear that become attractive now and accessible to solve. So that's, like, really rich. I thought I would be an academic, but when Eric sort of told me like, \"Wanna start this-- like spin this out, would you be down?\" I said, \"Yeah, look, like I wanted to work with really smart people."
+    },
+    {
+      "timestamp": 4652,
+      "text": "我想做有意义的事，想在知识的边缘工作。”这完全符合我的所有期待。而Eric当时也在和Adrian独立讨论创业的事。我们之前在科学上完全没有交集，我突然反应过来：“等等，Adrian？”[笑] “我那个室友Adrian？”他说：“对。”[笑] 是的。",
+      "original": "I want to work on something meaningful, and I want to work at the edge of knowledge.\" This sort of checked all of those boxes, and Eric had independently been talking to Adrian about starting a startup. Again, we didn't overlap scientifically at all, and all of a sudden I was like, \"Wait, Adrian?\" Like- [laughs] \"My roommate Adrian?\" He's like, \"Yeah.\" [laughs] Yeah."
+    },
+    {
+      "timestamp": 4671,
+      "text": "就是这样，这基本上就是……大概是在我第一次认识艾德里安——认识Adrian十年之后，开启了这样的时刻。嗯，这就是Dino的起源故事。我可以更深入地讲讲Dino的细节，但现在我先把话筒交给Adrian，让他讲讲他的经历。好的。我是在蒙特利尔长大的。",
+      "original": "So that, that was what, um, basically, like sort of started this moment about, uh, ten years after I first met Adr-met, met Adrian. Uh, so that, that's the sort of origin story of Dino, and I can go more into specifics of Dino, but for now I'll pass it to Adrian about his life. Yeah. So, so, so I grew up in Montreal."
+    },
+    {
+      "timestamp": 4688,
+      "text": "2003年我被彻底“极客上头”了，因为那一年是DNA双螺旋结构发现五十周年。我当时在科学展览会上，正好有这个活动，我就这样爱上了DNA。我从小就是个超级书呆子，经常参加科学展览。那时候我痴迷的是构建DNA计算机。就是说，如果你能让DNA序列相互作用来进行计算，那看起来真的太酷了。",
+      "original": "I got completely nerd sniped in two thousand three 'cause it was the fiftieth anniversary of the structure of DNA. I was at like the science fair, and they had this event, and I just like fell in love with DNA. I was like a huge nerd growing up, doing science fair stuff. My thing then was like building DNA computers. Like if you can have DNA sequences that interact to do computation, that seemed really cool."
+    },
+    {
+      "timestamp": 4711,
+      "text": "我去了哈佛学物理，那时就认识了Sam。但我也知道我想学生物。生物是那种“软乎乎”的、很酷的东西。我喜欢待在实验室里。哈佛有一个系，里面有很多从物理转行做生物的人，叫系统生物学，我心想：“哇，这听起来真的很酷。”我当时主修物理，但我想做生物。",
+      "original": "Went to Harvard to study physics, met Sam right then. But I also wanted to-- I knew I wanted to study biology. Like biology was the squishy, cool thing. I loved being in the lab. And there was this department that was a lot of physics expats doing biology called systems biology, and I was like, \"Well, that sounds really cool.\" I'm like learning, majoring in physics, but I wanna do biology."
+    },
+    {
+      "timestamp": 4735,
+      "text": "那感觉就像是我的同类。所以我在那里的一个实验室加入了。这也是我认识我们联合创始人兼CEO Eric的地方。他当时是那个实验室的研究生。那是一个研究微生物进化的实验室。最酷的是，我们当时站在技术的最前沿。那时我们和George Church在同一个系。",
+      "original": "It seemed like my, my tribe. So I joined a lab there. That's also where I met our co-founder, CEO Eric. He was a grad student in that lab. It was a lab that was studying microbial evolution. And what was really cool with that is we were at the very forefront of techniques Like we are right around then is the same department that George Church is in."
+    },
+    {
+      "timestamp": 4755,
+      "text": "所以你能看到测序技术刚刚兴起时的技术扩散——而我们是一个微生物生物学实验室。我们用糖来配制粉末培养微生物，经费也不多。那时候，看到多重化的应用真的很酷。",
+      "original": "So you can see the kind of technological diffusion right as sequencing is coming online, and we're a microbial biology lab. Like, we take sugars to make powders to make microbes grow, and you're not working with a lot of cash. And there's-- that was actually really cool to see this thing of multiplexing."
+    },
+    {
+      "timestamp": 4772,
+      "text": "你会想：“哦，原来可以这样做实验。”做一次测序其实非常昂贵，但你可以并行测试这么多东西。等等，你说它昂贵，这太有趣了，因为现在NGS已经是最便宜的基础性技术了……是啊……对……但2008年的时候，你花几千美元才能得到35个碱基的读段……哦……对微生物实验室来说，那真是超级昂贵。又不是癌症生物学实验室。",
+      "original": "You're like, \"Oh, you could do an experiment.\" It's actually very expensive to do a sequencing run, but you can test so many things in parallel. Wait, it's so funny you say it's expensive because now NGS is, like, the cheapest foundational- Yeah... technology for- Yeah, but in, in two thousand and eight when you get, like, thirty-five mer reads for, like, thousands of dollars- Oh... that's actually-- and for a microbial lab, that's super expensive. It's not a cancer biology lab."
+    },
+    {
+      "timestamp": 4797,
+      "text": "但这恰恰迫使你——就像经典的“资源匮乏激发创造力”现象。Eric在这方面处于绝对的前沿。我就是那时候被“安利”的：“哦，对，不管你在生物学里做什么，你都应该默认采用多重化。”我当时真的很想把这些东西转化应用，所以我接受了MD-PhD（医学博士-哲学博士）的训练，因为我想理解：在实验室里做这些很酷，但你怎么才能真正把它应用到一个人身上？那个人是谁？",
+      "original": "But that actually forces-- like did the classic, like, force creativity phenomenon. Eric was at the very cutting edge of this. It's, it's where I got pilled on, \"Oh yeah, you should just-- whatever you do in biology, you should multiplex it by default.\" I really wanted to translate these things, so I, I trained as a MD-PhD 'cause I wanted to understand, like, it's cool to do this in the lab. How do you actually get it to a person? Like, who is that person?"
+    },
+    {
+      "timestamp": 4823,
+      "text": "他们的故事是什么样的？这对我来说也是一种非常深刻的踏实感。在那段时间里，和Eric一起工作的时候，有一年我和Sam是室友，同时和Eric一起参加路演比赛。我是在蒙特利尔长大的，那不是一个特别有创业氛围的地方。",
+      "original": "What's their story? Like, that, that was, like, super, super grounding for me as well. But during this time also, like, working with Eric, like, um, there's a year where I'm roommates with Sam, and I'm, like, working with Eric on, uh, pitch competitions. Like, I grew up in Montreal. It's not-- it's a not super entrepreneurial place."
+    },
+    {
+      "timestamp": 4841,
+      "text": "你不会默认就想着创业。Eric在加州待过一段时间，刚好足够让他觉得：“嘿，有这么一套玩法——我们开家公司吧。”对。[笑]“而且看起来挺酷的。”我心想：“哇，有意思。”我们一起参加路演比赛，我们知道自己有这种默契，想要一起做点事情。",
+      "original": "Like, you're not thinking by default startups. Eric had spent just enough time in California to be like, \"Hey, there's this playbook- Let's start a company. Yeah. [laughs]... and it looks pretty cool.\" I was like, \"Wow, that's interesting.\" And we're doing, like, pitch competitions, and we, we knew we had this affinity we wanted to do together."
+    },
+    {
+      "timestamp": 4854,
+      "text": "当时，我们知道我们想做和池式合成、池式读取相关的事情。用它来做什么？未知。但多年以后，Eric有一次回来跟我说：“嘿，我找到了那个东西。要做的东西就是AAV，原因如下。另外，我在和一个搞AI的家伙合作，你知道的，就是Sam。”我心想：“什么？",
+      "original": "And at the time, we knew we wanted to do something around pooled synthesis, pooled readouts. What do you do with it? Unknown. But years later, Eric essentially comes back at some point, he's like, \"Hey, I found the thing. Like, the thing to build is AAV, and here's why. Also, I'm working with this AI guy, you know, Sam.\" And I was like, \"What?"
+    },
+    {
+      "timestamp": 4872,
+      "text": "[笑] 我的那个Sam？太棒了。”于是我们就创立了公司。我们公司的核心基础也很明确：人们确实需要这个东西。人们一直在讨论，Eric也聚焦到了这个问题的重要性上，并且反复和药企、学术界以及基因治疗领域的人交流，他们都表示：“我们在这件事上太卡住了。",
+      "original": "[laughing] My Sam? That's great.\" But yeah, and then we, we start the company. The core foundation of our company was also it was just very clear people wanted this. Like, people had talked and, like, Eric had zoomed in on is this problem important and had talked repeatedly to pharma and academics and gene therapy that were like, \"This-- we're so stuck on this thing."
+    },
+    {
+      "timestamp": 4896,
+      "text": "如果你能解决这个问题，我们会非常乐意。”而且有原理验证表明这里可以建立一门生意。所以我们公司创立时的核心论点不只是“让我们玩转技术”。当然也有很多这种成分，但还有一个非常切实的问题：如果你解决了它，我们就会用它，我们会为它付费。于是，我们在2018年创立了公司。",
+      "original": "If you could solve it, we'd love it.\" And there was proof of principle that there was a business to be built here. And so the core thesis of our company when we started was not just let's have fun with technology. There was a lot of that too, but it was also just a very tangible problem of if you solve this, we will use it, we'll pay you for it. And we had-- So you know, we started the company in twenty eighteen."
+    },
+    {
+      "timestamp": 4917,
+      "text": "三年之内，我们就和四家大型药企在三个不同的器官领域建立了合作伙伴关系。这是因为我们选择了一个重要的问题。在之后的几年里，我们成功解决了那个重要问题，真正给合作伙伴提供了解决方案，他们说：“好，我们要基于这个来开发基因疗法。",
+      "original": "Within three years, we had four large pharma partnerships in three different organ areas. That's because we, like, picked an important problem. And then in the years since, we were able to solve that important problem, like actually give solutions that our partners were like, \"All right, we're gonna build a gene therapy on this."
+    },
+    {
+      "timestamp": 4933,
+      "text": "我们会取得授权，开发基因疗法，推进到临床试验。”这项工作正在进行中，不断推进。从那以后，凭借这些解决方案和概念验证，我们得以拓展合作的类型，包括小型生物技术公司、非营利组织，甚至是我们提到过的那些患儿家长。对我来说，能够做到这一点，拥有切实的影响力，真的非常振奋人心。",
+      "original": "We'll take a license, build a gene therapy, bring it to the clinic.\" That's underway. It's advancing now, and since then been able to, having created these solutions, having that proof of concept, just broaden the, the types of partnerships we do with, you know, small biotechs, with nonprofits or, you know, even those individual parents we mentioning, which to me is just so energizing to, to, to get to do that in terms of just having the, the tangible impact."
+    },
+    {
+      "timestamp": 4958,
+      "text": "让我把时间稍微往回拨一点，讲讲那些把Dyno凝聚起来的科学要素。我们从2015年左右开始，Eric试图在科学层面降低风险，看看机会在哪里。当时有一点——在体内高效实现多重化的技术挑战是其中一部分，而那一部分主要由Eric和我们在Church实验室的一批合作者推进。",
+      "original": "Just to roll the clock a little bit back to the scientific pieces that brought together Dyno was that, so, so we start around twenty fifteen with Eric trying to sort of de-risk this scientifically and sort of see what the opportunity is. There was like a little bit of a-- So the threat of trying to do multiplexing in vivo really effectively was one part, and that part was mostly being pushed forward by Eric and a bunch of our collaborators in Church Lab."
+    },
+    {
+      "timestamp": 4985,
+      "text": "Church实验室里有一个小组，聚集了这些试图将多重化与机器学习相结合的人，从中诞生了三家公司：Dyno、Manifold和Nabla。我们这些人都曾在同一个小组织里工作过。大家都是非常出色的人，只是选择了不同的问题。",
+      "original": "That one bank in Church Lab that had these f-folks that are trying to m-marry multiplexing and machine learning has three companies out of it, so it's Dyno, Manifold, and Nabla. All of these sort of worked in the same bank together. Really amazing folk, everyone, um, but different problem selections."
+    },
+    {
+      "timestamp": 5004,
+      "text": "Eric完成的工作是第一张AAV单点突变的完整图谱，这意味着你理解了AAV上每一个点突变的效果——不仅是氨基酸替换，还包括密码子的变化。这本身有点像一个“苦涩的教训”式的实验，因为很多研究AAV的实验室，他们只会选取一个小窗口，尝试采样并建立理论等等。",
+      "original": "The piece that Eric did was this first complete map of single mutations on AAV, which meant you understood the effect of every single, not just amino acid substitution, but codon change across the AAV. That itself was sort of a bitter lesson experiment because a lot of the labs who are working on AAV, they would pick a small window and try to, like, sample it and make theories about it, et cetera."
+    },
+    {
+      "timestamp": 5031,
+      "text": "我还记得Eric第一次在会议上展示病毒的完整深度突变扫描结果时的场景。当时一群研究生都惊呼：“我的天哪，我的博士论文没戏了。”[笑] 因为这一整批数据一下子就把所有的分析都做完了。",
+      "original": "I remember the first time Eric just showed the full deep mutational scan of the virus in the conference. A bunch of people who were grad students were like, \"Oh my God,\" like, \"this, my PhD is gone.\" [laughs] Because just that this whole tranche of data just, like, did all the analysis at once."
+    },
+    {
+      "timestamp": 5049,
+      "text": "而且这件事有意思的地方在于，那种特定的方法还揭示了这个病毒中存在一个基因，研究它的人研究了五十年都从未注意到。之所以能被发现，是因为一旦做出这些改变，你就会发现有些密码子的变化表明，一些本不该被破坏的东西开始被破坏了。",
+      "original": "And one of the things that was interesting about it is that particular approach also revealed that there was a gene in this virus that people studying it for fifty years had never noticed it. And it was only noticeable because once you made these changes, you realize there's some codon changes that is suggesting that things that shouldn't be breaking are starting to break."
+    },
+    {
+      "timestamp": 5068,
+      "text": "当时有一个叫MAPE的辅助基因，它基本上有助于衣壳的组装。再说一遍，人们深入研究这个病毒五十年，却没人注意到它，而这只是一个规模化理解的问题。",
+      "original": "And there was like a, a accessory gene called MAPE that basically helped with the assembly of the capsid and at the time. Again, fifty years of studying this virus intensely, no one had noticed it, and it was just like a matter of scaling to understand this."
+    },
+    {
+      "timestamp": 5082,
+      "text": "与此同时，我正在做的，就像我说的，是尝试不同的生成模型，看看哪一个对蛋白质设计有用，然后很长时间以来，Eric分配给我的任务是：“你能不能让AI驱动的生物学变得超级达尔文主义？”当时人们在做定向进化和筛选，而我则试图建立理论模型，即一个拥有某种洞察力、知道应该在哪里引入突变的算法，能否加快这个过程。定向进化？",
+      "original": "Then in parallel, what we were-- what I was doing was trying, as I said, like different generative models to see which one of them are gonna be useful for protein design, and then trying to understand for, for the longest time, Eric's, like, assignment to me was like, \"Can you make AI-driven biology super Darwinian?\" So people were doing, um, directed evolution at the time and selection, um, and I was trying to build theoretical models of like, how f- can you speed this up with an algorithm that has access to some- A sort of insight into where you should take the mutations Directed evolution?"
+    },
+    {
+      "timestamp": 5118,
+      "text": "定向进化就是对细菌、病毒这些小分子生物做人类曾对狗做的事。基本上就是——或者说人类对狼做的事。把狼一代一代地挑选，按你想要的方式选——好的……一代又一代——是的……最后你就得到一只按你意愿行事的狗。好的。你对病毒做同样的事情，",
+      "original": "Directed evolution means doing to bacteria and viruses and all these like small molecular things what humans did to dogs. Basically take wolves-- or what human did, did to wolves. Take wolves, pick them, pick them, pick them in the way you want- Okay... generation by generation- Yeah... and you end up with a dog that does the thing you want it to do. Okay. You do the same thing with viruses,"
+    },
+    {
+      "timestamp": 5137,
+      "text": "你希望得到你想要的特定结果。但就像狗一样，当你把狗选育成斗牛犬的样子时，它们会有髋部问题。定向进化也是如此，当你筛选一种病毒让它进入特定器官时，它可能发展出一些你不想要的恶劣特性，而当你试图把这些特性筛选掉时，可能又会出现其他你不想要的问题——是的……",
+      "original": "you hope you get to a particular thing that you want to do. But just what like with dogs, when you select them to look like a bulldog, they're gonna have hip problems. With directed evolution, when you select a virus to go into a, a particular organ, it might develop some nasty things that you didn't want to do, and then as you try to select it out of it, you might still end up with some other problem that you didn't want- Yeah..."
+    },
+    {
+      "timestamp": 5160,
+      "text": "等等。如何通过更有原则地对待所有约束条件来完全避免这种情况？我要把它们都测量出来，然后建立一个模型，一次性搞定。关键在于，应用于衣壳工程的定向进化是人们在AI之前采用的方法。它也被应用于许多种类的蛋白质。如果你有一个蛋白质，你就随机做出改变。",
+      "original": "et cetera. How can you avoid that altogether by being more principled about all the constraints I want to have, I'm gonna measure them, and I'm gonna build a model to make the, make it one shot like that. Critically directed evolution applied to capsid engineering is what people did before AI. It's also applied to many kinds of proteins. So if you have a protein, you make changes at random."
+    },
+    {
+      "timestamp": 5184,
+      "text": "如果你能有一个实验来筛选哪种效果更好，而且可以重复这个过程，你就可以不断迭代，从狼变成狗。但这真的很难做好，而且它立刻失效的地方在于：当你做物理筛选时，你一次只能在一个维度上进行选择。",
+      "original": "If you're able to have an experiment that selects what works better, and you can repeat this, you can just iterate and go from wolf to dog. But that's just, like, really hard to get right, and it-- and in the place where it breaks immediately is when you do something f- as a physical selection, you can only select on one dimension at a time."
+    },
+    {
+      "timestamp": 5203,
+      "text": "于是不可避免地会发生的是，捷径会牺牲其他维度来取得进展。而实现多维度进展才是关键，这就回到了制造能做你想做的事情的分子这个问题上——你关心的是一大堆参数。需要说明的是，我并不是贬低定向进化。",
+      "original": "And so then what happens inevitably is the shortcuts are gonna sacrifice the other dimensions to make progress. And actually making multidimensional progress is key, and that's-- goes back to making molecules that do something you want. You just care about a bunch of parameters. To be clear, no shade on directed evolution."
+    },
+    {
+      "timestamp": 5220,
+      "text": "这是一项了不起的技术。它获得过诺贝尔奖。特别是发明它的Frances Arnold，引发了一场重大革命，我认为它其实是一项非常强大的技术。要打败它非常难。为了这件事我掉了不少头发。[笑声] 其实头发没掉，是变白了，所以……",
+      "original": "It's an amazing technology. There was a Nobel Prize for it. Frances Arnold in particular who developed it, has caused a major revolution, and I think it's actually quite a strong technology. Beating it is very hard. I lost a lot of hair trying to do it. [laughs] I, I didn't lose it. My g- I grayed out, so [laughing] that's..."
+    },
+    {
+      "timestamp": 5240,
+      "text": "但我想说，我不认为人们说机器学习仅仅因为是机器学习就能超越定向进化是公平的。实际上，如果有人不能向你证明他们能做得比定向进化更好，你就应该认真质疑一下，因为定向进化是一项非常廉价且有效的技术。",
+      "original": "Uh, but, but I would say, so I don't think it's fair for people to say machine learning just improves over directed evolution by the sake of being machine learning. Actually, if people don't-- can't show you that they can do better than directed evolution, you should ask some serious questions because, um, directed evolution is a very cheap and effective technology."
+    },
+    {
+      "timestamp": 5259,
+      "text": "对于我们的问题，也就是多维度优化等等，我们相信机器学习最终应该会胜出，这就是我的任务。好几年里，即使在Dyno，我们也在问：“我们真的取得了足够的进展，来证明在定向进化之上投入这么多额外的计算和研究是值得的吗？”所以我们不做定向进化。",
+      "original": "For our problem, which is multidimensional optimization, et cetera, we believed eventually machine learning ought to win, and that's been my assignment. And for a few years, again, at Dyno even, we were like, \"Are we actually making enough progress to justify all this additional compute and research on top of directed evolution?\" So we don't do directed evolution."
+    },
+    {
+      "timestamp": 5277,
+      "text": "有一些实验室做所谓的机器学习辅助定向进化，这有点不同，是试图从这些轮次中获取数据，让突变稍微更有偏向性等等。而我们基本上只是在思考如何设计突变，以及如何在序列空间中跳转到我们想要的位置。这其实也是Dyno这个名字的由来。",
+      "original": "There are labs that do so-called machine learning-assisted directed evolution, which is a little bit different. It's like trying to get data from these rounds and, like, make m-mutations slightly more biased, et cetera. But we are basically just thinking about how do we design mutations and w- how do we jump within the sequence space to the locations we want. That's actually why Dyno is called Dyno."
+    },
+    {
+      "timestamp": 5301,
+      "text": "它指的是跳过中间步骤。Dyno是一种攀岩动作，就是从一个岩点跳到另一个岩点，这就是我们在序列空间中做的事——做一次跳跃。这也是为什么我们的标志是一座……山……山。是的，是一座山，上面有一条路径，就像你在抄近路上山。是的。",
+      "original": "It's about, like, skipping the intermediate steps. It's a rock climbing move when you're jumping from one handhold to another, so that's the, like, sort of-- that's what we're doing in sequence space, is making a jump. Uh, and that's- And that's why the logo is a, is a- It's a mountain... mountain. Yeah. It's a mountain, and you have a path that, like, you're go- shortcutting up the mountain instead. Yeah."
+    },
+    {
+      "timestamp": 5319,
+      "text": "所以我们有很多以山为主题的……卫衣。你们都玩攀岩吗？呃——不……这是个常见问题[笑声]，不玩。我现在正准备试试……不过Dyno确实有一面攀岩墙，而且那面攀岩墙的设置可以让你做一个dyno动作，还挺难的，所以如果你哪天想试试，[笑声]尽管来。",
+      "original": "So that's-- we have a lot of mountain-themed, uh, uh, uh, jerseys. Are you all rock climbers? Uh- No... it's a common question [laughing] and, no. I'm trying now to... But we do have a rock climbing but-- wall at Dyno, and that rock climbing wall also is set up so you can do a dyno in it, a d- pretty difficult one, so if you ever wanna try it, [laughs] just come."
+    },
+    {
+      "timestamp": 5339,
+      "text": "你可以来这儿摔伤自己，顺便看看我们在做什么。是的。是的，如果你觉得自己准备好了的话。是的，这些就是各个组成部分，当时我们还与Google Research合作，建立机器学习模型来设计与原始训练数据高度不同的病毒。",
+      "original": "You can come there and hurt yourself and see what we're doing. Yeah. Yeah, if you feel like you're ready for it. Yeah, that, that's the components, and we had a collaboration with Google Research at the time to build machine learning models to design viruses that are highly differentiated from what the ones that were originally the ta- training data."
+    },
+    {
+      "timestamp": 5354,
+      "text": "那些工作并没有真正聚焦于让病毒功能变得更好。这才是我们进入Dyno后真正专注的方向，也是我们一直在做的核心研究。同样的，许多不同的问题、许多不同的技术都来帮助解决这些问题，但研究的前沿在不断扩展，即使解决了一个问题，也会冒出“哦，现在我们可以做下一个了。",
+      "original": "Those weren't really focused on making the virus function much better. That's what we really focused on when we got in at Dyno, and that is the sort of core research that we've been doing. And again, many different problems, many different technologies have come to help with those problems, but the, the sort of frontier of research has kept being expanding even when we solve the problem, it's like, \"Oh, now we can do this other one."
+    },
+    {
+      "timestamp": 5377,
+      "text": "我们现在可以改变衣壳，让它不再具有免疫原性”，或者“我们已经提升了一百倍或一千倍，我们想提升到一万倍和一百万倍。我们怎么从这里到达那里？”这甚至有可能实现吗？",
+      "original": "We can, we can now change the capsid to not be immunogenic,\" or, \"Now we want to-- we went to a hundred fold or a thousand fold, we wanna go to ten thousand fold and a million fold. How do we get from here to there?\" Even is, isn't-- is it even possible?"
+    },
+    {
+      "timestamp": 5389,
+      "text": "我们刚开始在Dyno的时候，我们真的不知道能不能把一种原本很难进入大脑的病毒，在灵长类动物中变成一种好得多、好得多的病毒。那只是我们不得不下的一个赌注，而这真的令人兴奋。这件事真的让我的肾上腺素飙升。",
+      "original": "When we started at Dyno, we really didn't know if you can go from a virus that doesn't make it really into the brain to a virus in a, in a primate to a virus that was, like, a lot, lot better. That was, like, just a bet we had to take, and that's really exciting. It's like, this is really keeps-- gets my adrenaline, like, up."
+    },
+    {
+      "timestamp": 5409,
+      "text": "但问题在于它是一个非常缓慢的燃烧过程，所以你必须持续推进，然后经过很长时间才能知道你做出的那个跨越是否合理。这就是这里的一种张力和特点。我要重新深入探讨的问题——是的……这里的生物学问题。",
+      "original": "But the problem is it's really slow burning, so it's like you have to keep it up and then go over a long time to, to know whether the jump you made made sense or not. So that's the sort of tension here and the, the characteristic. The question that I'm gonna dive back into- Yeah... the biology here."
+    },
+    {
+      "timestamp": 5425,
+      "text": "就是……你在做的这些多路复用实验，你把这些衣壳注入非人灵长类动物体内，你是如何获得所需的多样性的，这样你才能遇到一些能穿过血脑屏障的衣壳？",
+      "original": "The, the, the multiplexing experiments that you're doing and you, you're adding these capsids to the non-human primates, how do you get the diversity that you need so that you can run into some number of capsids that make it past the blood-brain barrier?"
+    },
+    {
+      "timestamp": 5442,
+      "text": "对吧？你可以想象只是随机地做这件事——是的……随机够吗？还是说——不，随机完全不够。百分之八十的单个随机突变会在第一步就破坏衣壳。你甚至都没机会把它注入猴子体内。是的。你只能——对……完全破坏掉。",
+      "original": "Right? Like you can imagine just doing that randomly- Yeah... is, is randomly enough? Or- No, random is not enough at all. Eighty percent of single random mutations break the capsid from the first step. You don't even get to go into a monkey. Yeah. You just- Right... completely break."
+    },
+    {
+      "timestamp": 5458,
+      "text": "但如果你更聪明地进行采样，你实际上可以做出多达几十个甚至几百个突变，同时保持功能不变。问题是，你能否加上那些关键的五个或十个突变，从而创造出强得多的——功能。现在，你说的有两层意思。核心是DNA合成，对吧？",
+      "original": "But if you sample them more intelligently, you can make actually up to tens, tens of mutations, even hundreds of mutations, and keep the functionality the same. The question is, can you add the, those critical five or ten that are going to create a much, much stronger- Function. Now, there's two things to what you're saying. The core thing was DNA synthesis, right?"
+    },
+    {
+      "timestamp": 5480,
+      "text": "比如说，我们不做几十亿个样本，我们做的是几十万个。我们所有的——那些都是由机器学习设计的。正如Adrian所说，我们对制造出根本无法组装的病毒的容忍度在那一侧是很低的。但我们也必须不断把我们的模型推向极限，所以不可避免地会有百分之十或百分之二十的失败率，但这并不是因为模型做不到——我们可以设计简单的东西，所有这些都会表现良好，但那是不够的。",
+      "original": "Like, we don't do billions of examples, we do hundreds of thousands. All of our-- those are designed by machine learning. As Adrian said, the tolerance for us making viruses that don't even assemble is pretty low on that side of the aisle. But we also have to push our models to the limit always, so then there's an inevitable, like, ten percent or twenty percent failure rate, but that's not because the model couldn't-- we could, we could design easy things and all of them would do okay, but that's not e-enough."
+    },
+    {
+      "timestamp": 5507,
+      "text": "我们需要做难的事情，其中一些会表现得非常出色。这就是DNA合成发挥作用的地方，我们只打印那些我们认为值得的东西，这在某种程度上是一个投资组合优化问题——我们是否在各种机制假设上下注了足够多的筹码。",
+      "original": "We need to do hard things that some of them are doing fantastically. And that's where DNA synthesis, we just print the things that we think we are worth, and it's sort of a portfolio optimization problem of are we placing enough bets in different mechanistic thesis."
+    },
+    {
+      "timestamp": 5521,
+      "text": "这其实是一个假设检验——嗯哼。——大规模并行假设检验实验，而你正在优化的是一个由这些假设组成的投资组合。还有一点要说，这在对话早期提到过，病毒携带的DNA上也携带着痕迹，就像条形码一样，不同的条形码在它通过流程的不同阶段被加入。",
+      "original": "It's, it's a hypothesis testing- Mm-hmm. -massive parallel hypothesis testing experiment, and there's a portfolio of those hypothesis you're optimizing. And then one more thing to say, and this was early in the conversation, but the DNA that's carried by the virus is also carrying traces, it's like barcodes, different barcodes that are added in different stages of how far it made it through the process."
+    },
+    {
+      "timestamp": 5545,
+      "text": "这样在每一步，基本上，我们就可以——一旦我们测量出DNA，我们不仅了解外壳，还了解这个外壳在整个流程中的进展过程。每一次转导细胞的事件都有一个独特的标识符，这样我们就能——这正是给我们带来力量的东西。",
+      "original": "So that at each step, basically, we can, we can-- once, once we measure out the DNA, we not only learn the shell, we also learn the sort of progression of that shell through this process. And each event of transducing a cell has a unique identifier for us so that we can-- that's the thing that gives us power."
+    },
+    {
+      "timestamp": 5564,
+      "text": "我们会说：“这个东西有十万个独特标识符，我们知道这个事件在这个特定蛋白质上发生了非常非常多次。”为了——给大家一些实际的数字，你向动物体内注入大约一万亿个颗粒。我们做了这些分子技巧，因此可以合理地假设你拥有的任何颗粒都会有一个完全独特的标识符。",
+      "original": "We're like, \"This thing has a hundred thousand unique identifiers that we know this event happened a lot, a lot to this particular protein.\" To be-- Just to put some, like, practical numbers, you inject about a trillion particles into the animal. We do these molecular tricks so that it's a fair assumption that any particle you have will have a fully unique identifier in it."
+    },
+    {
+      "timestamp": 5591,
+      "text": "根据生日悖论，它们会有一些碰撞，但这是一个合理的假设，而且你可以读取它。所以当你真正在猴子大脑中进行测量时，你不仅仅是检测到，哦，这个东西在那里。你实际上拥有一个数字化的结果——我检测到了这么多这些颗粒进入的事件。",
+      "original": "Birthday paradox, they'll have some collisions, but, like, it's a reasonable assumption, and you can read that. So when you actually measure in the monkey brain, you don't just detect, like, oh, this thing is there. You have actually a, like, digitized, I have see- detected these many events of these particles that, like, went in."
+    },
+    {
+      "timestamp": 5612,
+      "text": "而这种测量分辨率对于找到有效的东西至关重要，同时也能非常量化地理解这些东西的表现，然后把这些数据反馈给模型，并要求它说：“好，很棒。",
+      "original": "And that's-- that resolution of measurement is, is critical to being able to find what works, and then also understanding, like, just very quantitatively how these things do to then bring this back to the models and asking it to be like, \"Cool, that's great."
+    },
+    {
+      "timestamp": 5626,
+      "text": "你相对于基准提高了118倍。下一轮跳得更高。”虽然不想在这上面太深入，但你提到——如果我理解正确的话——多个条形码基本上会随着流程不同阶段的展开而被叠加添加。",
+      "original": "You did a hundred and eighteen fold better relative to benchmark. Jump higher in the next run.\" Not to go too deeply on this, but so you mentioned that, if I understood correctly, multiple barcodes basically that get kinda added on together as different stages of the process unfold."
+    },
+    {
+      "timestamp": 5645,
+      "text": "你所说的那些阶段是什么？也就是说，你可以用它们进行检查点，姑且这么描述。最简单的理解方式是，蛋白质外壳本身实际上比你在规模经济下一次能合成的尺寸要大。",
+      "original": "What are those stages that you're talking about that, like, sort of you can check, checkpoint for lack of a better description? So, so the, the simplest way to think about it is the protein shell itself is, is actually bigger than what you can synthesize economically at scale in one shot."
+    },
+    {
+      "timestamp": 5662,
+      "text": "所以你必须巧妙地进行分子生物学操作来合成你设计的区域，并把它们组装起来。不同的克隆步骤。很早的时候，我们就把这几乎作为一种原则——可以说是信仰原则——如果你能对某个东西加上条形码，你就应该这么做。所以分子生物学的每一步都会添加一个条形码。",
+      "original": "So you have to do clever molecular biology to synthesize the areas that you're designing and putting it together. Different cloning steps. We very early had this almost as a principle of-- like, faith principle, is if, if you can barcode something, you should. So every step of molecular biology adds a barcode."
+    },
+    {
+      "timestamp": 5683,
+      "text": "我们这样做的原因非常实际：分子生物学的每一步都会有一定程度的随机性。通常，这种随机性只会破坏东西，而实际上你想要追踪它。你实际上可以沿着一个条形码的谱系追踪，并注意到在被克隆的数百万个DNA分子中，由这个条形码识别的这个子集出现了这个错误，你可以识别出来，然后在数据中过滤掉它，因为那会——那就像是数据中的一点点污染。",
+      "original": "The reason we do this is very practical, is every step of molecular biology is also gonna have some degree of randomness. Typically, that randomness is just gonna break stuff, and you actually wanna track that. You actually can follow a lineage of barcode and notice that of the millions of DNA molecules that were getting cloned, this subset identified by this barcode had this error, and you can identify that and then actually filter out in your data, 'cause that's gonna-- that's, like, a little bit of poisoning in your data."
+    },
+    {
+      "timestamp": 5711,
+      "text": "你确实想搞清楚这一点。顺便说一下，在某些情况下，错误可能不会破坏它，反而只是增加了一点多样性。而在某些情况下，这一点额外的多样性实际上很有趣，能给你带来一些东西。",
+      "original": "You actually wanna figure that out. By the way, in some cases, the mistake might not break it and actually just add a little bit more diversity. And in some cases, that little bit more diversity is actually interesting and, like, actually gets you something."
+    },
+    {
+      "timestamp": 5721,
+      "text": "你会说：“哦，酷，我们设计了所有这一切加上一个错误，但选择过程把它挑出来了。”你会觉得：“这挺有意思的。”你知道，这是额外的数据。或者它已经给你提供了反事实——你知道那个额外的突变让它变差了还是变好了。是的，是的。比如说，它给你提供了反事实。是的。",
+      "original": "You're like, \"Oh, cool, we designed all of it plus one mistake, but the selection picked it up,\" and you're like, \"That's, that's neat.\" You know, that's extra data. Or it gives you the counterfactual already, like, you know that that additional mutation made it worse, made it better. Yes, yes. Like, it gives you counterfactuals, for instance. Yeah."
+    },
+    {
+      "timestamp": 5737,
+      "text": "所有那些步骤，因为它们都是物理分子步骤，我们得以进行这种条形码标记，然后就可以直接读取出来。然后在实际进入动物的过程中，你要制造病毒。这是一个非常强的检查点。你会测量它，在那里你能看到你制造并预测有效的东西中有多大比例真正有效。",
+      "original": "All of those steps, because they're, like, physical molecular steps, we get to do this barcoding, and we just get to read it out. And then in the process of actually, like, going to the animal, you manufacture the virus. That's a very strong checkpoint. Like, you measure that, and that's where you see, like, what fraction of the stuff you made and predicted would work."
+    },
+    {
+      "timestamp": 5758,
+      "text": "你知道，你绝不会合成你预测无效的东西，除非作为对照。有多大比例真正被包装了？这对你的模型说明了什么？对你正在探索的分布说明了什么？以及，你要如何推进到猴子实验？",
+      "original": "You know, you're never gonna synthesize something you predict is not gonna work except as a control. What fraction actually packaged, and what does that tell you about your models? What does that tell you about the distribution you're exploring, and, you know, how do you advance to, to the monkey?"
+    },
+    {
+      "timestamp": 5771,
+      "text": "我其实想听听，你们和Anthropic做了一些基准测试，我想了解一下这个，并把它和之前的对话内容串起来。好的。也许先说明一些基本背景会有帮助——我们对前沿模型的表现感兴趣，特别是因为它能帮助我们非常快速地向药物迈进。",
+      "original": "I actually wanted to hear, y-you guys did some benchmarking with, with Anthropic, and I wanted to hear about that and sort of bring it full loop with the agent conversation. Yeah. So maybe it's helpful to just say a few ground setting things is w-we are interested in the performance of frontier models, particularly because it helps us move very fast towards a drug."
+    },
+    {
+      "timestamp": 5798,
+      "text": "我们还在设计一种复杂的病毒蛋白外壳，它能在体内完成非常特定的工作。因此，我们很想了解推理模型的能力到底有多强。像Anthropic和OpenAI这样的公司——我们与两家都有合作——也想知道这些模型的某些特定能力，比如对病毒进行操作的能力，是否是他们应该在模型发布前加以监控和管控的东西。",
+      "original": "We are also designing a complicated viral protein shell that can do very specific things in the body. So we are interested in understanding how good the reasoning models are. Places like Anthropic and OpenAI, we work with both of them, are interested in understanding whether specific capabilities of these models about doing things to viruses, for instance, is something they should be monitoring and sort of controlling for before a model is released."
+    },
+    {
+      "timestamp": 5826,
+      "text": "所以我们的目标之间存在着一种天然的协同关系。显然，作为构建这项技术的人——这项技术即使在完全无害的病毒中也能实现功能增强——我们要确保在最大程度负责任的环境下进行，不让任何人以有害的方式使用这项技术。",
+      "original": "So there's this natural sort of synergy between our objectives. Obviously, also as people who are building this technology that enables, again, in a completely harmless virus, a gain-of-function We want to make sure we do it in the maximum responsible setting that is not enabling, uh, anyone to use this technology in a way that would be harmful."
+    },
+    {
+      "timestamp": 5847,
+      "text": "我不认为我们迄今构建的任何东西——至少是公开的东西——会是高风险的，但这确实是我们一直认真关注的事情。这样做的好处是，能够在真实的生物体内、在非人类灵长类动物中测量一个非常复杂的性状，然后检验这些模型是否能以令人惊讶或出乎意料的方式预测其中任何一个步骤。",
+      "original": "I don't think anything we've built to date is going to be a highly-- anything that's, like, at least public is gonna be a thing that has a high risk, but it's something we're genuinely always paying attention to. So there's this benefit of being able to measure a very complicated trait in an actual organism in vivo, the effects in non-human primates, and then checking if any of these models can predict any of these steps that, uh, in a way that is surprising or unexpected."
+    },
+    {
+      "timestamp": 5877,
+      "text": "这就是最初合作的由来。我们与Anthropic合作，也与OpenAI合作，目的是有益的使用，而不仅仅是安全评估。我们想看看这些模型能否大致预测我们流程中的某些步骤，而我们并没有给它们太多数据。",
+      "original": "That's how this original interaction started. We collaborate with Anthropic, uh, and OpenAI also for beneficial use. It's not just safety evaluations, but what we wanted to see if these models can basically predict some of the steps of our process. And we are not really giving them a lot of data."
+    },
+    {
+      "timestamp": 5896,
+      "text": "我们实际上给它们的是一个评估测试。也就是说，我们就像在说：“好，这是一个——因为作为一家公司，我们已经非常擅长校准一个生物学任务的难度、该任务的关键性，以及精确设计所需的能力。”所以我们要做的是告诉它们：“这是我们的一组任务，这是它评估的内容，这对人类生物学家来说有多难，需要多少专业知识，需要投入多少资金。",
+      "original": "What we are giving them is actually an eval. That is, we are just being like, \"Okay, this is a-- because as, as, as a, as a company, we have become very sort of proficient at calibrating the difficulty of a biological task and the criticality of that specific task and the ability to be very precise about your designs.\" So what we are trying to do is saying, \"This is a collection of tasks we have. This is what it evaluates. This is how hard it is for human biologists, how much expertise goes into this, how much money goes into this."
+    },
+    {
+      "timestamp": 5926,
+      "text": "模型在多大程度上减少了这些工作量？如果这种减少的方式可以推广到其他领域，他们就会担心；如果这种减少对我们有益，我们就非常兴奋。”我们之间的交流大致就是这个内容，这就是核心所在。",
+      "original": "How is the model reducing that bit of work? And if that bit of work is reduced in a way that can be generalized to other things, they're worried about it. If it's reduced in a way that is beneficial to us, we are really excited about it.\" That's what, like, the exchange is roughly about. So that's the sort of core thing."
+    },
+    {
+      "timestamp": 5945,
+      "text": "与Anthropic和OpenAI的合作中，我们给了他们一些数据集。其中很早之前就给两家都用过的一个数据集，实际上是我们从2018年到大约两年前、一年前在Dyno面试过的许多优秀候选人的记录——那还是在智能体还没能很好地完成这类面试之前。",
+      "original": "And so with Anthropic and OpenAI, we have some data sets that we have given to them. One data set that was very early on used for both of them was actually, we had interviewed a lot of amazing people over the years at Dyno from 2018 to, um, like two years ago, one year ago, before the agents started getting very good at doing these interviews as well."
+    },
+    {
+      "timestamp": 5965,
+      "text": "我们把这些问题给了OpenAI和Anthropic，观察它们的推理等能力与人类有何不同，以及它们能多好地解决那些我们给人类两个小时去解决的问题。而到现在，基本上——我觉得Opus 5.5现在已经轻松碾压这类问题了，已经超越了任何人类水平，不过 reaching 这一步也花了些时间。",
+      "original": "But we gave these to OpenAI and Anthropic and looked at how their reasoning, et cetera, is different, uh, from humans and how well they can solve these problems that we gave humans two hours to solve. And you know, now, by now, basically, uh, the, the, I think Opus five point five really crushes it at this point, so it's beyond any human level ability, uh, but it took a while to get there."
+    },
+    {
+      "timestamp": 5988,
+      "text": "我们专注于构建能够帮助开发药物的模型，但有一些瓶颈对我们极具价值，从安全角度来看也可能很有价值。举个例子，我们相当擅长——为了理解衣壳安全性，你需要了解的是某个衣壳序列是否会结合一些你不希望结合的受体。",
+      "original": "Clarifying, this was, like, in the interview process, this design challenge for ML scientists, you know. What was the design challenge? So the design challenge was basically we had a hidden arbitrary, um, synthetic landscape, which is just a relationship between a bunch of synthetic RNAs and their function. And we had a simulator in the back end, so when someone designed some new RNAs, we could measure it."
+    },
+    {
+      "timestamp": 6012,
+      "text": "我们给他们一些合成数据，然后有一个测试集，问他们能不能预测这个测试集？然后再问，能否利用我们提供的这些训练数据，设计出一种在这个景观上比之前见过的任何东西都更好的新RNA？这有点像Eterna那样的东西。是的。",
+      "original": "So we gave them some synthetic data, we get a test set, can you predict this test set? And then can you, using this, like, data that we've given you for training, design a new RNA that on this landscape is better than anything you have seen before? So it's sort of like a Eterna or something. Yeah."
+    },
+    {
+      "timestamp": 6028,
+      "text": "但是像RNA折叠问题，或者RNA——对，对，对。没错。对，对。好。不过它的构建方式让人很难猜到它是什么。它实际上只有我自己知道，没有其他人知道——[笑]——知道目标函数是什么。嗯，但我们用它来评估候选人是否具备良好的推理能力。",
+      "original": "But like an RNA folding problem or like an RNA- Yeah, yeah, yeah. Correct. Yeah, yeah. Okay. Yeah. So but the, the, you know, the way it's constructed, it's very hard to guess what it is. It's actually, like, just private to me. No one else knows what- [laughs]... what the, like, objective function is. Um, but that's the-- we, we used it to evaluate whether people can reason well."
+    },
+    {
+      "timestamp": 6049,
+      "text": "这并不是真的要拿到最高分，但大多数候选人在可能的情况下都有尽量得高分的动力。这就形成了一个很棒的、针对这些推理模型的天然实验。我第一次在这个上面尝试智能体，大概是2022年、2023年。",
+      "original": "It wasn't really about getting the highest, highest score, but, like, most candidates had this sort of motivation to score as highly as possible when it's possible. And, you know, so that made a pretty cool natural experiment with these reasoning models. First time I tried any agents on it, like, was 2022, 2023."
+    },
+    {
+      "timestamp": 6068,
+      "text": "大概是那一年之后，那些智能体的表现还处于人类垫底的水平。但第一次，我记得是Anthropic尝试的时候，大概达到了第70、80百分位。现在基本上已经超过第100百分位了。",
+      "original": "It was like a year after, and the m- the agents wouldn't be like we're at the bottom of the human pile. But over t- uh, the first time maybe Anthropic tried it, I think it was like the seventieth, eightieth percentile. Now it's above the hundredth percentile, basically."
+    },
+    {
+      "timestamp": 6085,
+      "text": "而且我要说，这些人中有很多创办了多家知名公司、担任AI负责人，最终成为非常成功的AI科学家。所以当时人类之间不存在任何串通，这是一批质量极高的专家，然后进行了一场天然实验。",
+      "original": "Uh, so and, and again, these people, I would say, started multiple very famous companies, were leads of AI, and, like, they eventually became the people who took this-- became very successful AI scientists. So there's no, like, collusion between the humans then. So it was like very, very high quality cohort of experts and then a natural experiment."
+    },
+    {
+      "timestamp": 6107,
+      "text": "除此之外，还有我们专门设置的小规模实验中对病毒功能的预测，这些实验能告诉你模型是否已经能够完成某项特定任务。值得庆幸的是，模型进步的速度比你想的要快得多。",
+      "original": "And then aside from that, it's like this prediction of viral functions specifically that we've set up in small experiments that tell you whether a specific task is being achieved by the models yet or not. And thankfully, I would say the models are getting a lot better, a lot faster than you think."
+    },
+    {
+      "timestamp": 6124,
+      "text": "所以我一直以来的看法是：我们低估了这些能力，这也意味着我们很可能在低估风险。但还没到我要说“好，必须停下来”的地步。我认为收益仍然明显高于风险。",
+      "original": "So I would say consistently what I think is we underestimate the capabilities, and that means we're likely underestimating the risks. But it's not yet at a place where I'm like, \"Okay, things need to stop.\" I think the benefits are still clearly, uh, above the risks."
+    },
+    {
+      "timestamp": 6143,
+      "text": "但作为这个领域里的一员，我们在制造这些药物，也明白其中一些工作有其他影响，我认为让这些模型的能力与人类社会的实际需求保持一致，是一件值得投入精力和努力的事情。",
+      "original": "But as a person that's working in this field and, like, we're making these drugs and we understand that some of this has, like, other implications, I think this is a place that is worthwhile spending energy and effort in aligning, uh, their capabilities with what the human society actually wants."
+    },
+    {
+      "timestamp": 6159,
+      "text": "我猜我们听到过一种说法：设计生成模型的人，也应该参与设计用于检测坏行为者的判别模型。你们考虑过这个问题吗？就通用意义上的检测而言，我们还没有。",
+      "original": "I guess one thing that we've heard is that it makes sense for the people who are designing the generative models to also be designing the discriminative models that are used to detect, uh, you know, sort of bad actors. Have you guys thought about this? I would say not in the general purpose sense."
+    },
+    {
+      "timestamp": 6182,
+      "text": "We are focused on building models that can help make drugs, but there are bottlenecks that are highly valuable for us and also potentially valuable from a security perspective. As an example, we are pretty good-- So for the purpose of understanding capsid Safety, what you ought to understand is whether a capsid sequence is gonna bind to some receptors you don't like.",
+      "original": "We are focused on building models that can help make drugs, but there are bottlenecks that are highly valuable for us and also potentially valuable from a security perspective. As an example, we are pretty good-- So for the purpose of understanding capsid Safety, what you ought to understand is whether a capsid sequence is gonna bind to some receptors you don't like."
+    },
+    {
+      "timestamp": 6206,
+      "text": "它会走进你不喜欢的地方，对吧？如果你给我一个序列，它因为其他原因会与某个受体结合——也就是说，有人设计了一个序列提交给你，声称用途是X，然后你的预测器告诉你：“这个X还会与所有这些其他受体结合。",
+      "original": "It's gonna go places you don't like, right? If you give me a sequence that is gonna bind to a receptor for other reasons, they-- so someone's designing a sequence that is submitted to you and the stated purpose is X, and then you have a predictor that tells you, \"This X is also binding all these other receptors."
+    },
+    {
+      "timestamp": 6225,
+      "text": "你确定吗？”这可以引发生物安全的警示，也可以引发任何药物毒性的警示，显然这对我们评估自家衣壳的安全性也很有用。从这个意义上说，我们正在构建一些算法来帮助解决这个问题，这对任何想做蛋白质合理性检查的人都有用。",
+      "original": "Are you sure?\" That can raise a flag for biosafety, it could raise a, a flag for toxicity of any drug, and obviously is useful for us to evaluate the safety of our own capsid. In that sense, we are building some algorithms that can help with this, and that would be useful for anyone who's trying to, like, just say sanity check a protein."
+    },
+    {
+      "timestamp": 6246,
+      "text": "但如果你问：“我们是不是在构建一个能捕捉任何来源的任何类型恶意蛋白质的服务？”那就超出了Dino的关注范围。不过，我们可以给这些实验室提供的通用建议，对他们构建这类工具也会有帮助。你知道，存在一些关键的关口，就像你——是的……",
+      "original": "But if you say, \"Are we, are we building a service that can capture any type of protein from any ba- wrongdoing?\" That is sort of beyond the scope of what Dino's focused on. But the general purpose, uh, advice that we can give these labs can be useful for them to build them as well. You know, there are choke points, as you- Yeah..."
+    },
+    {
+      "timestamp": 6263,
+      "text": "提到的，坏行为者可能——尤其是被智能体AI赋能的坏行为者——是的……或者类似的东西，他们个人原本可能没有能力做某件事，但因为智能体AI的普及，加上DNA合成等等，他们变成了“被赋能”的人。",
+      "original": "mentioned, in which a bad actor might-- especially a bad actor who's enabled by agentic AI- Yeah... or something, where they might not have had individually the capability of doing something, but that because of the availability of agentic AI plus synthesis, plus whatever, they become e-enabled."
+    },
+    {
+      "timestamp": 6281,
+      "text": "但确实存在这些关键关口，比如DNA合成就是——是的……可能最明显的一个。是的。还有实验室。我觉得，我觉得人们低估的一件事就是，实验室工作有多难。是的。[笑] 是的。就像——是啊，不是。只有没进过实验室的人才会那么想。只有没——是的。[笑] 或者没和实验室里的人共事过的人。是的。",
+      "original": "But there are these choke points, like the synthesis is- Yeah... probably an obvious one. Yeah. And, and the lab also. Like, like I think, I think one thing that people underrate is, like, how hard lab work is. Yeah. [laughing] Yeah. Like it's- Yeah, no. Only people who haven't been in a lab. Only people who haven't- Yeah. [laughing] Or worked with someone in the lab. Yeah."
+    },
+    {
+      "timestamp": 6297,
+      "text": "我喜欢的一个类比是，就像，你知道，试着做一个法式蛋卷。最好的——是的……大厨们都出版过书，精确告诉你怎么做。你按步骤操作，然后你想：“这是什……“你直接把它扔进垃圾桶，对吧？是的，那就是他们做出来的东西。[笑] 而大多数实验室工作比这难得多。是的。",
+      "original": "The, the analogy I like is, like, just, you know, try to make a French omelet. Like all the best- Yeah... chefs have published books telling you exactly how to do it. You follow the steps, you're like, \"What is...\" You stick it straight in the trash, right? Yeah, that was, that was what they made. [laughing] And like most lab work is substantially harder than that. Yeah."
+    },
+    {
+      "timestamp": 6313,
+      "text": "话虽如此，随着我们在自动化实验室——是的……云实验室方面越来越好，你可以想象这个差距——是的……实际上会缩小，但那也会成为一个重要的、值得反思的瓶颈，就像DNA合成一样。而且，实际合成一段DNA也不是件简单的事。",
+      "original": "That said, as we get better and better at, like, automated lab- Yeah... cloud labs, you can imagine the gap there- Yeah... actually shrinking, but that also then becomes a, a, a bottleneck that is important to reflect on, like the DNA synthesis. Also actually synthesizing the piece of DNA is not trivial."
+    },
+    {
+      "timestamp": 6331,
+      "text": "这绝对是一个地方——就像网络安全一样，进攻方相对于防御方有一套截然不同的优势。不幸的是，创造力在这里实际上更有利于进攻方，因为你可以在那里想出各种各样的点子。这就是我关于Dino的所有问题了。",
+      "original": "It's definitely a place where the-- much like cybersecurity, like the offense has a kind of very different set of advantages relative to the defense. And it's unfortunate that creativity favors the offense here actually, 'cause you can just come up with all sorts of ideas there. That is all I have for questions about Dino in particular."
+    },
+    {
+      "timestamp": 6353,
+      "text": "所以我们在节目结尾也喜欢问两个问题，其中一个是：如果你能以行政命令的方式消除你所在行业的一个瓶颈，不必与Dino直接相关，那会是什么？对我来说，我看到的一个重要瓶颈，而且这方面已经有了一些进展，是——我们把基因药物归类、概念化为药物，就像普通的药品一样，",
+      "original": "So we also like to ask at the end of episode two questions, one of which is, if you could remove by fiat a bottleneck in your industry, it doesn't have to be exactly related to Dino or whatever, what would that be? I think to me, a big one I see has to do, and there's movement in this, is, um, we've categorized, we've conceptualized genetic medicines as medicines, as like drugs,"
+    },
+    {
+      "timestamp": 6382,
+      "text": "而我认为“基因手术”这个类比要贴切得多。这方面确实有势头，但我认为挑战在于，你看，如果你去药店买药，你完全有理由期望它绝对不会伤害你，而且这个领域应该花费哪怕几十年的时间来保证这一点。",
+      "original": "when I think the analogy of a genetic surgery is much better. And there is momentum behind this, but I think the challenge is, yeah, like look, if you go buy a drug at the pharmacy, you have every expectation that it should just never harm you, and the field should spend, you know, decades if it takes to guarantee that that's true."
+    },
+    {
+      "timestamp": 6403,
+      "text": "但手术不是这样运作的，对吧？想想肾移植挽救了多少生命，非常高。再想想第一次成功之前尝试了多少次，也非常高。",
+      "original": "That's just not the way surgery operates, right? Like the-- if you think about the number of lives that have been saved by a kidney transplant, very high. If you think about the number of times it was attempted until the first one was successful, is also very high."
+    },
+    {
+      "timestamp": 6418,
+      "text": "但我认为，所有相关的人，从患者到外科医生，都理解这些风险，并且明白，什么都不做也是一个会带来负面后果的决定，而在很多涉及基因药物——准确说是基因手术——的情况下，其实你有非常类似的原则。",
+      "original": "But I think everybody involved, from the patients to the surgeons, understood the risks and, like, the, that, that doing nothing is a decision that has negative consequences, and that in some, in many places with genetic medicines, genetic surgery, actually, you have a very similar principle."
+    },
+    {
+      "timestamp": 6436,
+      "text": "而现在基因药物领域被对待的方式，本质上就相当于：任何时候任何地方的任何外科医生在手术台上出现死亡病例，所有人就说：“是啊，我们应该叫停外科医生做的事。他们到底在干什么？\"[笑] 这在我看来，是极其错误的。是的。还有一些方面——这只是关于我们如何看待它的一个领域。",
+      "original": "And having an approach where essentially the way the genetic medicines field is treated is any time any surgeon anywhere has a fatality in his operating room, everyone goes like, \"Yeah, we should just stop the thing with the surgeons. Like, what are they doing?\" [laughing] And, and that's, that seems to me, like, drastically incorrect. Yeah. There's also some places-- that's like one area around, like, how we view it."
+    },
+    {
+      "timestamp": 6456,
+      "text": "这个理念背后有很多势头——我想表示支持。另一部分还与我们如何看待制造和生产相似性有关。很多基因药物卡壳的地方是这类要求：“听着，你必须向我证明你能制造这个东西，“这比制造一块英伟达GPU复杂得多，”而且要达到这种程度的可靠性，就能做出这个湿漉漉、软乎乎的东西。\"",
+      "original": "There's a lot of momentum behind this idea, which is-- I think wanna endorse. And then the other part also has to do with the way we think about manufactur-manufacturing and similarity. Like a place where many genetic medicines get stuck is requirements that are like, \"Look, you have to prove to me that you can manufacture this thing,\" which is more complicated than like a NVIDIA GPU, \"and you can get to this wet, squishy thing, this, like, degree of reliability.\""
+    },
+    {
+      "timestamp": 6482,
+      "text": "然后有基金会说：“我不理解。我可能只需要做三个批次就能治愈所有患这种病的人。所以你设定一个标准，要求我证明能做一百次，这会害死我，因为这要花我几百万美元的研发费用，而你真正应该问的是：我能不能做三次，能不能确保这三个批次安全且足够好，可以投入使用？\"",
+      "original": "And then there's foundations that are like, \"I don't understand. I need to make like t-three batches maybe to cure everyone who has this disease. So you setting a bar to show that I can do it a hundred times, that kills me, 'cause it's gonna cost me millions of dollars of R&D to do this, when what you should really ask is can I do it three times and can I just make sure three batches are safe and good enough to go?\""
+    },
+    {
+      "timestamp": 6501,
+      "text": "而这样的改变——同样令人鼓舞的是，我们看到监管方面展现出灵活性和解决问题的兴趣。这会产生巨大的影响。是的。太棒了。我可能会说得有点元，但我们来到这里这件事本身，其实就是在针对我认为最重要的瓶颈，那就是，遗憾的是，生物学这个领域，你必须先搭好很多基础层面的信息阶梯，说：“好，这就是基因治疗，这就是它为什么重要，这是下一步，这又是下一步，“然后兴奋感才会随之而来。",
+      "original": "And that change, I, I also-- it's also encouraging we're seeing regulatory flexibility and interest in, like, adapting to the problem. That's gonna have a huge impact. Yeah. Amazing. I'm gonna be a little meta, but our presence here actually is targeting the bottleneck that bo- I think is most important to me, which is, um, unfortunately, biology is a place where the excitement comes after you set up a lot of ground layer, uh, sort of informational ladders and say, \"Okay, like, this is what gene therapy is, this is why it's important, this is what the next step is, this is what the next step is.\""
+    },
+    {
+      "timestamp": 6539,
+      "text": "而在我们现在所处的这个注意力相当有限的世界里，很难直接讲到那个核心的、令人兴奋的部分——为什么我们应该关注它，为什么我们应该投入资源，以及它的影响为什么真的很广泛。",
+      "original": "And it's sort of hard to get, especially in the world that we are in now, where attention is fairly limited, it's hard to get to the, like, punchline, exciting piece of why should we pay attention, why should we put resources in this, and why the impact of it is really wide."
+    },
+    {
+      "timestamp": 6556,
+      "text": "比如，你要么直接跳到结论，人们就会说：“我分不清——“你到底是有道理还是个彻头彻尾的骗子；要么你就不跳到结论，那样你就需要一个很长的时间窗口来说服别人。而我认为，很多注意力，无论是在药物开发领域，还是在AI被推崇和应用的更广泛领域，都流向了“跟进式模仿”——本质上就是我只是在遵循一个所有人都已经熟知的模板，即使是在AI与生物学结合的应用中也是如此。",
+      "original": "Like, either you skip to the end and people are like, \"I can't tell if-\" You are making any sense or you're a complete fraud, or you don't skip to the end where otherwise you need a long window to make that case to someone. And I think a lot of the attention, both in drug development but also in general, like where AI is being like heralded and applied, goes to me-tos, that basically I'm just also following some template that I-- everyone else already knows and that has worked even in applications of AI and biology."
+    },
+    {
+      "timestamp": 6586,
+      "text": "就像：“扩展定律在哪？扩展定律在哪？我只要把钱砸进去，就能解决问题了，不需要解释这跟实际结果有什么关联。”我觉得作为一个社会，尤其是在这个时期，我们的瓶颈在于没有足够关注那些能为全人类带来更长期回报的押注，而不只是推理模型会来解决所有问题。",
+      "original": "It's like, \"Where's the scaling law? Where's the scaling law? I'm just gonna like dump money there, and like that's gonna solve my problem in a way that I don't need to justify how it connects to the actual outcome.\" And I think as a society in this period particularly, we are bottlenecked on paying attention to bets that pay longer-- pay off longer term for a-all of the humanity, and it's not just the reasoning models are gonna come and solve every problem."
+    },
+    {
+      "timestamp": 6611,
+      "text": "我对推理模型有很多信心和期待，但物理层面是另一回事，它需要真正与世界互动才能产生重大影响。所以我认为核心就是向今天所有做生物学的人致敬，尤其是那些拥有大量专业知识、能对这些其他工作在短期内很有价值的人。",
+      "original": "I have a lot of faith and hope in reasoning models, but the physical layer is a different beast, and it requires actual interaction with the world to be able to make a big difference. So I think that's the core thing is like a shout-out to all the people who are doing biology today, especially the people who are like have a lot of expertise that would be short-term valuable to a lot of these other efforts."
+    },
+    {
+      "timestamp": 6633,
+      "text": "但我觉得作为社会，核心问题是我们只关注了非常非常小的一组想法和押注，这些虽然有价值，但被过度关注了。一个更广泛的、更多样化的押注组合，会对人类的未来好得多，特别是如果我们关心我们想要实现的生活质量的话。",
+      "original": "But I think the core thing as a society is that we are paying attention to a very s-small set of ideas and bets, and I think those are, while valuable, over-attended, and a broader set of sort of portfolio of bets is going to be much better for human future, um, in particular if we care about the quality of life that we want to bring about."
+    },
+    {
+      "timestamp": 6656,
+      "text": "那么——你能稍微描述一下那个图景是什么样的吗？显然，我在很大程度上是在讲我自己的理念。我基于这个理念创办了一家公司——是的。所以我对自己想法的投入非常深，比如说……但至少可以说，我是用实际行动证明了自己的信念，对吧？",
+      "original": "So just-- Can you just describe what that landscape looks like a little bit? Obviously, I'm very much speaking about my own philosophy. I've made a company with this philosophy- Yeah. -so it's like highly like bought into my own ideas, so like... But at least you can say that I've like put my money where my mouth is, right?"
+    },
+    {
+      "timestamp": 6674,
+      "text": "学习和人类健康的改善，不仅来自于构建一个大规模可扩展的模型并把所有资金投入算力，而是要把大量资金投入到与现实的互动中，然后这种互动会创造专业知识和自我增益的循环。",
+      "original": "Where the learning and the improvement of human health comes not just from building a massive scalable model and putting all the dollars in compute, it is to put a lot of dollars in interacting with reality, and then that interaction is gonna create expertise and loops that are gonna be self-benefiting."
+    },
+    {
+      "timestamp": 6694,
+      "text": "我们会与患者群体互动。我们与很多生物科技公司合作，也与患者群体合作。我们有一个会议——基因编辑技术大会即将举行。我们去年也举办过，把试图解决这一领域所有剩余问题的人们聚集在一起，构建一个生态系统。",
+      "original": "We're gonna interact with patient groups. We are partnering with a lot of biotechs. We're partnering with patient groups. We have a con-conference, genetic agency technologies conference coming up. We've done it last year as well, bringing an ecosystem of people together that are trying to solve all the remaining problems in this space to make an ecosystem sort of stand up."
+    },
+    {
+      "timestamp": 6712,
+      "text": "我认为这个模板不仅适用于基因医学。基因医学特别适合它，因为它的模块化特性。推理可以是模块化的，有效载荷可以是模块化的，胶囊也可以是模块化的。",
+      "original": "I think this template is applicable not just to genetic medicine. It's-- Genetic medicine is particularly suitable for it because of the modular nature. The reasoning can be sort of modular, the payloads can be modular, the capsules can be modular."
+    },
+    {
+      "timestamp": 6725,
+      "text": "但很多生物学就是需要与世界、与患者互动，才能理解为什么某种与世界的特定互动有价值，而另一种没有。这不仅仅是把钱投进算力。然后另一个问题，你其实已经回答了一部分，但给你一个机会做点宣传：你希望听众带走的一个要点是什么？我觉得我的是一种乐观……",
+      "original": "But a lot of biology just requires interacting with, with the world and the patient to understand why a specific interaction with the world is valuable versus another one that is not. It's just not just putting mon-money into compute. And then the other question, which is you've kind of answered, but, but, uh, give you an opportunity to maybe give a pitch for something is o-one takeaway that you'd like guests to have. I think mine is one of optimism"
+    },
+    {
+      "timestamp": 6754,
+      "text": "尽管如此，我们有很多新的方式可以让人类的生活变得更好，希望也能惠及人类以外的生命。我认为障碍其实不那么技术性，这对我来说并不意味着没有障碍，只是意味着世界上有更多的能动性可以在这里发挥，只要人们真的愿意投入精力和努力去做出改变。这就是核心。",
+      "original": "nonetheless, that there is a lot of new ways we can make life better for humans and for beyond humans, hopefully. Uh, and I think the barriers are actually less technological, which to me doesn't mean there are no barriers. It just means there's more agency in the world to be applied here and make a change if people actually wanna deploy their effort and energy to it. So that's the core thing."
+    },
+    {
+      "timestamp": 6789,
+      "text": "我认为有一个时期——我们称之为“基因能动性”。随着大语言模型、想法、智能变得充裕，以及不断产生的数据，世界整体上正在进入一个能动性的时代。对我来说，这种能动性带来了很多乐观。所以我不是那种说所有工作都会消失的人。",
+      "original": "I think there's a period, we call it genetic agency. There's a period of agency that's coming overall in the world with LLMs, with ideas, with intelligence being abundant, but also with data that's being generated. I think that's, to me, that, that agency brings a lot of optimism for me. So I am not one that says all jobs are gonna be lost."
+    },
+    {
+      "timestamp": 6812,
+      "text": "我确实认为会有一种转变、社会性的转变，这是我们应该关注的。但我的要点是，前方有很多有前景的努力和机会，我们不应该让人们气馁，让他们对未来感到悲观，因为那本身就是一个自我强化的循环——让人们与现有的机会脱节。",
+      "original": "I do think there's gonna be a sort of shift, societal shift, and that is important we should pay attention to. But for my takeaway is that a lot of promising eff-- like promising opportunity lays ahead of us, and we shouldn't discourage people and make them sort of pessimistic about what comes about because that itself is a self-reinforcing loop of people like disengaging with the opportunities that exist."
+    },
+    {
+      "timestamp": 6836,
+      "text": "我认为我们正处于技术上的三个拐点，我认为大量疗法治愈疾病的机会正在到来。我觉得在未来几年会非常有趣，我们会反复听到：某种疾病，大多数人都听说过，也许认识某个患病的名人，也许几年前听说过冰桶挑战，他们只知道它很可怕——下次他们再听说它时，下一个更新会是：“已经治愈了。",
+      "original": "I think we're sitting at these three inflection points technologically, and I think the odds of just having a lot of cures are coming. And I think it's gonna be really interesting in the ne- in the coming years, we are gonna hear repeatedly there's some disease you-- most people have heard the disease, maybe know one famous person who has it or maybe heard about the Ice Bucket Challenge a few years ago, and they just know it's bad, and they're gonna-- and the next time they hear about it, the next update will be like, \"That's cured."
+    },
+    {
+      "timestamp": 6869,
+      "text": "治愈即将到来。”这其实非常令人兴奋。另一件我们会听到的事，会感觉非常新奇，就是有很多非常罕见的疾病，只影响少数人。有趣的是，对于其中一些，我认为我们真的会将其根除。我们会治愈每一个患病的人。当只有十二个人患病时，这更容易。",
+      "original": "That's coming.\" It's actually really exciting. The other thing we're gonna hear about, which is gonna feel really new, is we-- is, um, there's many diseases that are very rare, like affect a few people. What's interesting there is actually for some of those, I think we're actually gonna like eradicate it. We're actually gonna cure it in everybody who has it. Easier when there's twelve people who have it."
+    },
+    {
+      "timestamp": 6889,
+      "text": "[笑] 但我认为这正在到来。技术已经就绪，意愿已经就绪，成本也在降得足够低，我觉得这会非常令人振奋，值得关注。这很酷。生物学真的太酷了。",
+      "original": "[laughs] But I think that that's coming. Like the technology is set up, the will is set up, the, the costs are coming down enough, and I think that's just gonna be super energizing and paying attention to it. It's just, it's cool. Biology is just so cool."
+    },
+    {
+      "timestamp": 6905,
+      "text": "也许我想强调这一点：我们在很大程度上可以搞定技术，但这不是全部。来自普通人的参与，而不仅仅是那些试图解决技术、建设生态系统的人的参与，会成为这里有效的变革推动者。",
+      "original": "Maybe I wanted to land this point, which is we can take care of the technology for the most part, but that's not the whole thing, and engagement from people beyond just the people who are trying to solve the technology and build the ecosystem is gonna be an effective change maker in here."
+    },
+    {
+      "timestamp": 6921,
+      "text": "所以，做出改变的机会并不要求你是基因疗法或疾病方面的专家，只需要参与。是的，我觉得这确实是一个很棒的愿景，我也有同感。我希望你的预测成真。Adrian、Sam，非常感谢你们今天参加节目。对我来说真的非常有趣。谢谢。谢谢。",
+      "original": "So the opportunity to make change doesn't, doesn't require you to be an expert in gene therapy or disease or anything. It just requires engagement. Yeah. I mean, that's really a, a great outlook I, I think I share. I hope that your, your prediction comes true. Adrian, Sam, thank you so much for joining us today. It's been really, really interesting for me. Thank you. Thank you."
+    }
+  ],
+  "cover": "/covers/pod-2026-12-17-latent-space-a-gpu-for-biology-adrian-veres-sam-sinai-dyno-th.jpg"
+}

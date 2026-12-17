@@ -1,0 +1,243 @@
+{
+  "displayTitle": "The GPU of Biology: Dyno Designs Viral Capsids with Multiplexed Experiments + Machine Learning for Precision Gene Drug Delivery",
+  "guest": "Adrian Veres (Chief Scientific Officer) and Sam Sinai (Head of Machine Learning), co-founders of Dyno Therapeutics",
+  "category": "Frontier AI",
+  "sections": [
+    {
+      "id": "summary",
+      "kind": "summary",
+      "paragraphs": [
+        "The two Dyno Therapeutics co-founders tackle the delivery problem for gene drugs: their central object is the AAV viral capsid—a protein shell made of 700 amino acids that determines which organ a gene payload reaches. The analogy: finding the right 700 letters is like making someone fall in love with you in seven words—and those 700 letters might cure every brain disease. Testing one by one is impossible, so they turned their discovery experiments into ultra-high-throughput parallel experiments.",
+        "Their signature experiment injects monkeys with a mixture containing hundreds of thousands of distinct capsids, each packaged with barcoded DNA. Afterwards they dissect every organ and sequence it, measuring exactly where each capsid landed. This makes a superb AI problem: sequence in, multi-dimensional atlas out. One such experiment used to take a year and roughly $1 million, but their LEAP system can now skip that step entirely, designing capsids with only ~20 validation experiments that outperform any human expert—about half beat the historical best.",
+        "The secret on the data-generation side is multiplexing: by exploiting the capsid's natural ability to package its own identity barcode, a single multiplexed experiment done by hand by one lab technician rivals the data bandwidth of a warehouse full of robots. The guests use a CPU-to-GPU analogy: robotic automation is parallel-executing CPUs, while multiplexing is the real GPU-style parallelism. They also deliberately keep large amounts of negative data so failures can be used for training too.",
+        "Methodologically the company evolved from black-box to gray-box: in 2017 they started with VAEs to design proteins in latent space, and early linear models already showed surprising power. Once structural models like AlphaFold appeared, they began building mechanistic hypotheses—e.g., which receptor a capsid binds—to combine black-box optimization with structural knowledge and control out-of-distribution hallucination, because one hallucination means wasting a million-dollar experiment. They have also partnered with Anthropic and OpenAI on safety evaluations, testing frontier models' reasoning with company interview questions and RNA design tasks.",
+        "Their vision is 'genetic agency': just as humans mastered surgery two hundred years ago, ordinary people should control their own genes. They argue pharma's problem is that every company builds the full stack, while the modular nature of gene drugs (capsid, payload, inference decoupled) will make it accelerate in layers like the semiconductor industry. Agentic AI amplifies this by lowering expertise barriers—Dyno's wet-lab biologists now run hundreds of machine learning experiments themselves on the Phi platform."
+      ],
+      "title": "Overview"
+    },
+    {
+      "id": "quotes",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "Seven hundred letters, to cure every brain disease. That's why we do this.",
+          "detail": "The capsid is a 700-amino-acid protein; finding the right 'letter combination' is the entire difficulty of gene delivery—and Dyno's mission.",
+          "timestamp": 10
+        },
+        {
+          "text": "We often hear that biology is bottlenecked by data. One way to solve this bottleneck is robotic automation—sort of like a CPU. Multiplexing is the GPU.",
+          "detail": "A single multiplexed experiment run by hand by one lab technician generates data at a bandwidth it would take a huge warehouse full of robots to match.",
+          "timestamp": 55
+        },
+        {
+          "text": "Imagine someone hands you a million tweets that got no more than ten likes and expects you to create a tweet with over ten thousand likes.",
+          "detail": "An analogy for the core challenge of black-box optimization: how to design molecules far beyond the training data's distribution starting from mediocre data. Sam says 'LEAP only ships bangers.'",
+          "timestamp": 322
+        },
+        {
+          "text": "The core curse of black-box optimization is that the model hallucinates outside the distribution, and you don't know when you're hallucinating.",
+          "detail": "In biology, one hallucination is a wasted million-dollar experiment; mechanistically independent signals provide a safety baseline for 'how deep can it possibly fall.'",
+          "timestamp": 2255
+        },
+        {
+          "text": "Two hundred years ago surgery was mastery over your anatomy; what we want is for you to have mastery over your own genes.",
+          "detail": "Dyno's north-star vision of 'genetic agency': giving people the tools for system-wide 'genetic surgery' via gene vectors and payloads.",
+          "timestamp": 1752
+        },
+        {
+          "text": "Every pharma company builds the full stack: designing their own chips, fabricating chips, writing code, and figuring out commercialization.",
+          "detail": "The systemic reason pharma is slow: returns depend on success across the entire chain. Gene drugs' modularity will bring semiconductor-style layered acceleration.",
+          "timestamp": 3633
+        },
+        {
+          "text": "Agents reduce the number of experts you need to consult to accomplish the same task. I want to hire more of them, not fewer.",
+          "detail": "The Jevons paradox in the AI era: agents don't replace experts—they multiply each expert's output, so hiring appetite actually rises.",
+          "timestamp": 3103
+        }
+      ]
+    },
+    {
+      "id": "contrarian",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "Primate experiments aren't the main cause of gene therapy translation failures—most can simply be skipped",
+          "detail": "Consensus: the monkey-to-human translational gap is insurmountable. In reality gene drugs are modular—once a capsid's behavior is established it can be trusted and reused, unlike antibodies where every molecular change requires revalidation—so most monkey experiments will be eliminated by models.",
+          "timestamp": 1410
+        },
+        {
+          "text": "Many so-called 'AI protein design' papers are just rewrites; linear models suffice",
+          "detail": "Consensus: new models bring new capabilities. Sam points out that rewriting (preserving function, changing surface properties) relies on properties of sequence space rather than algorithms, and linear models can do it—yet papers often deliberately omit linear baselines, a signal to watch for.",
+          "timestamp": 2729
+        },
+        {
+          "text": "Biology shouldn't blindly bet on scaling laws; lightweight, fine-tunable edge models are more practical",
+          "detail": "Consensus: throwing money and compute at the problem solves everything. The guests argue no convincing scaling-law demonstrations have emerged in biology, so they choose fast fine-tuning and 24-hour delivery of specialized models over building zero-shot generalists.",
+          "timestamp": 4244
+        },
+        {
+          "text": "Gene drugs should be regulated as 'surgery,' not 'drugs'",
+          "detail": "Consensus: drugs must be absolutely safe. Adrian argues gene 'surgery' is more like organ transplantation—patients and doctors understand the risk, and 'doing nothing' carries its own cost; current regulation is like halting all of surgery because one operation went wrong.",
+          "timestamp": 6382
+        },
+        {
+          "text": "Directed evolution is extremely powerful—if you can't prove you beat it, don't hype machine learning",
+          "detail": "Consensus: ML is inherently superior to evolutionary screening. Sam stresses that directed evolution is a cheap, effective, Nobel-winning technique, and any claim that can't demonstrate results beating it deserves skepticism; ML's real advantage is optimizing many dimensions simultaneously.",
+          "timestamp": 5220
+        }
+      ]
+    },
+    {
+      "id": "hotTakes",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "Within a few years we'll repeatedly hear 'this terrible disease has been cured'",
+          "detail": "The guests predict the next headline about well-known diseases like ALS will be 'a cure is coming,' while ultra-rare diseases affecting only a dozen or so people will be eradicated one by one—the fewer patients, the easier a total cure.",
+          "timestamp": 6812
+        },
+        {
+          "text": "Multiplexed volunteer experiments in humans will eventually happen, and volunteers should be celebrated like astronauts",
+          "detail": "Sam imagines volunteers receiving an injection of a capsid panel and undergoing biopsies to map delivery across the human body; society accepts astronauts taking scientific risks yet applies a completely different double standard to medical volunteers. Such voluntary acts deserve recognition as feats for humanity.",
+          "timestamp": 2955
+        },
+        {
+          "text": "Society's core bottleneck is attention over-concentrated on a few template bets",
+          "detail": "Sam argues the bottleneck most worth eliminating is everyone fixating on fad imitations like 'where do scaling laws apply,' while the physical world requires engaging with reality to produce major impact; a far more diverse portfolio of bets would be much better for humanity's future.",
+          "timestamp": 6556
+        }
+      ]
+    },
+    {
+      "id": "stories",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "Sam bets on skipping discovery experiments and going straight to monkey validation",
+          "detail": "The traditional pipeline: design 200,000 capsids → a one-year discovery experiment → select candidates for validation. Sam proposed having the model design directly, running only a few dozen small validations, then going straight to monkey experiments. They added scientists' hand-built hypotheses as controls; the model won decisively, with roughly half of its designs beating any historical best.\nLesson: when your model is strong enough, dare to compress the funnel—but you must set human-expert baselines to prove your superiority.",
+          "timestamp": 260
+        },
+        {
+          "text": "The Science editor forced out a linear-model paper",
+          "detail": "Dyno's predecessor paper originally had no plans to include any model. A Science editor, hearing they had an ML paper forthcoming, refused to publish without machine learning content—so they casually dropped in a linear model; the editor then scooped up the paper that actually did ML. Sam jokes this kind of thing is why he left academia.\nLesson: academic publishing pipelines can distort technical narratives; real-world industrial progress often leads what papers present.",
+          "timestamp": 2054
+        },
+        {
+          "text": "Eric's complete deep mutational scanning made a grad student exclaim 'my PhD is doomed'",
+          "detail": "CEO Eric Kelsic, in George Church's lab, produced the complete map of AAV single-point mutations—one experiment exhausting what others sampled for years through tiny windows. Surprise finding: a field that had studied this virus for fifty years never noticed MAPE, a helper gene aiding capsid assembly—it took scaled-up data to discover it.\nLesson: bitter-lesson-style exhaustive experiments often reveal overlooked basic facts in unexpected places.",
+          "timestamp": 5004
+        },
+        {
+          "text": "From MIT orientation-week roommates to co-founders a decade later",
+          "detail": "Sam met Adrian, then a Harvard student, the week before MIT orientation. Ten years later CEO Eric talked to each about founding a company, and Sam discovered Adrian was that old roommate. Adrian had given up medical school in Iran to emigrate—his grandfather studied medicine in France starting in 1920, then returned to work a lifetime in an Iranian town with no surgeon—which fueled his pursuit of broader impact.\nLesson: weak ties and long-term trust are major sources of founding teams; personal narratives shape choices at career forks.",
+          "timestamp": 4458
+        },
+        {
+          "text": "Parents treating 15 children worldwide use AI to power DIY gene drugs",
+          "detail": "Some genetic diseases have only about 15 patients worldwide; geneticists tell parents 'go home and love your child.' Some parents refuse, developing gene therapies themselves even before the AI era, spending around $30 million and years of effort. Dyno provides delivery technology for free, and the Phi agent platform lets parents with software engineering backgrounds hold effective conversations with molecular biologists and regulatory experts.\nLesson: agents' greatest social value may be lowering professional barriers to a level ordinary people can cross.",
+          "timestamp": 3438
+        }
+      ]
+    },
+    {
+      "id": "heuristics",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "Alignment decays with distance: test tubes are less aligned than mice, mice less than monkeys",
+          "detail": "What you're really optimizing is human outcomes, but every proxy is misaligned with that goal; the farther from the target, the likelier you optimize the wrong thing. That's why primates must be the gold standard—and an alignment intuition ML practitioners can borrow.",
+          "timestamp": 997
+        },
+        {
+          "text": "If something can be barcoded, it should be barcoded",
+          "detail": "Dyno treats this as an article of faith: every step in molecular biology introduces randomness, and per-barcode lineage tracking identifies and filters contaminated data—sometimes the 'extra diversity' from errors is even counterfactual data selected for by evolution.",
+          "timestamp": 5683
+        },
+        {
+          "text": "ML's payoff isn't replacing experiments—it's designing measurable combinatorial experiments",
+          "detail": "Rather than expecting models to hand you answers directly, structure experiments so they return positives and negatives simultaneously (multiplexing, barcodes), turning every measurement—including failures—into training data.",
+          "timestamp": 1035
+        },
+        {
+          "text": "Treat candidate allocation as portfolio optimization over hypothesis testing",
+          "detail": "Each round, only print the capsids the model thinks are worth testing; the key question is 'have we placed enough bets across mechanistic hypotheses,' not chasing a single-point optimum.",
+          "timestamp": 5521
+        },
+        {
+          "text": "When recruiting experts, pick problems where 'many people care about every step forward'",
+          "detail": "Eric's core stance: don't grind algorithms first on problems nobody cares about like GFP—choose proteins like AAV, where any progress gets pharma paying attention and which can be modularly engineered. The problem itself determines research's social compounding.",
+          "timestamp": 1954
+        },
+        {
+          "text": "Enter human trials at the moment of maximum confidence",
+          "detail": "The bar for gene drugs: near-perfect monkey data, rigorously tested mechanistic hypotheses, and expected translatability. Patients, doctors, pharma, and regulators all share an interest in this standard—expensive delays in monkey experiments hurt everyone.",
+          "timestamp": 2850
+        }
+      ]
+    },
+    {
+      "id": "chapters",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "Models replace million-dollar experiments",
+          "detail": "The LEAP system skips the year-long, million-dollar primate discovery experiment and designs candidate capsids directly; the '100,000 ten-like tweets' analogy captures the black-box optimization dilemma.",
+          "timestamp": 129
+        },
+        {
+          "text": "Gene drugs and the delivery problem",
+          "detail": "Recipes and mail explain gene therapy; the capsid is the 700-amino-acid protein shell packaging DNA; Dyno focuses on the delivery layer and partners with multiple payload companies.",
+          "timestamp": 487
+        },
+        {
+          "text": "Primate experiments and multiplexing",
+          "detail": "Injecting monkeys with a mixture of hundreds of thousands of capsids, then dissecting to map delivery; multiplexing is the GPU—one technician rivals a robot warehouse; every failed measurement is training data.",
+          "timestamp": 894
+        },
+        {
+          "text": "From black-box to gray-box",
+          "detail": "Started with VAEs in 2017; linear models surprisingly strong. After AlphaFold, they built mechanistic receptor-binding models to control out-of-distribution hallucination and enable cross-species translational reasoning.",
+          "timestamp": 1893
+        },
+        {
+          "text": "Immunity and re-dosing challenges",
+          "detail": "About half of people carry neutralizing antibodies against AAV from prior infection; the fix is rewriting the capsid surface to dodge the immune 'dictionary'; rewriting vs. de novo design, and academic criticism over missing linear baselines.",
+          "timestamp": 2536
+        },
+        {
+          "text": "The agentic tech stack",
+          "detail": "Psi (an open-source protein design model, with NVIDIA) and Phi (the agent layer) let wet-lab biologists run hundreds of ML experiments themselves; the data factory keeps data flowing back.",
+          "timestamp": 3103
+        },
+        {
+          "text": "Safety collaborations with Anthropic/OpenAI",
+          "detail": "Company interview transcripts and RNA design tasks as natural experiments: frontier models went from human bottom-of-the-barrel to beyond the 100th percentile; underestimating capability means underestimating risk, but benefits still outweigh risks.",
+          "timestamp": 5877
+        },
+        {
+          "text": "Origin story and the directed-evolution debate",
+          "detail": "From an emigre doctor who left Iran to MIT, to three companies out of Church's lab; Dyno is named after the climbing dynamic leap—jumping directly to a target in sequence space rather than step-by-step directed evolution.",
+          "timestamp": 4458
+        },
+        {
+          "text": "Barcodes and the data pipeline",
+          "detail": "Every molecular biology step gets a barcode: about a trillion particles injected, each with a unique identity; random mutations destroy ~80% of capsids, so smart sampling is needed to stack hundreds of function-preserving mutations.",
+          "timestamp": 5442
+        },
+        {
+          "text": "Vision: genetic agency",
+          "detail": "Regulate gene drugs with a surgery mindset; modular layering brings semiconductor-style acceleration; predictions of cures for common diseases and eradication of ultra-rare ones, plus a call to direct society's attention toward diverse bets.",
+          "timestamp": 6382
+        }
+      ]
+    }
+  ],
+  "summary": "The two Dyno Therapeutics co-founders tackle the delivery problem for gene drugs: their central object is the AAV viral capsid—a protein shell made of 700 amino acids that determines which organ a gene payload reaches. The analogy: finding the right 700 letters is like making someone fall in love with you in seven words—and those 700 letters might cure every brain disease. Testing one by one is impossible, so they turned their discovery experiments into ultra-high-throughput parallel experiments.\n\nTheir signature experiment injects monkeys with a mixture containing hundreds of thousands of distinct capsids, each packaged with barcoded DNA. Afterwards they dissect every organ and sequence it, measuring exactly where each capsid landed. This makes a superb AI problem: sequence in, multi-dimensional atlas out. One such experiment used to take a year and roughly $1 million, but their LEAP system can now skip that step entirely, designing capsids with only ~20 validation experiments that outperform any human expert—about half beat the historical best.\n\nThe secret on the data-generation side is multiplexing: by exploiting the capsid's natural ability to package its own identity barcode, a single multiplexed experiment done by hand by one lab technician rivals the data bandwidth of a warehouse full of robots. The guests use a CPU-to-GPU analogy: robotic automation is parallel-executing CPUs, while multiplexing is the real GPU-style parallelism. They also deliberately keep large amounts of negative data so failures can be used for training too.\n\nMethodologically the company evolved from black-box to gray-box: in 2017 they started with VAEs to design proteins in latent space, and early linear models already showed surprising power. Once structural models like AlphaFold appeared, they began building mechanistic hypotheses—e.g., which receptor a capsid binds—to combine black-box optimization with structural knowledge and control out-of-distribution hallucination, because one hallucination means wasting a million-dollar experiment. They have also partnered with Anthropic and OpenAI on safety evaluations, testing frontier models' reasoning with company interview questions and RNA design tasks.\n\nTheir vision is 'genetic agency': just as humans mastered surgery two hundred years ago, ordinary people should control their own genes. They argue pharma's problem is that every company builds the full stack, while the modular nature of gene drugs (capsid, payload, inference decoupled) will make it accelerate in layers like the semiconductor industry. Agentic AI amplifies this by lowering expertise barriers—Dyno's wet-lab biologists now run hundreds of machine learning experiments themselves on the Phi platform.",
+  "title": "🔬 A GPU for Biology — Adrian Veres & Sam Sinai, Dyno Therapeutics"
+}
