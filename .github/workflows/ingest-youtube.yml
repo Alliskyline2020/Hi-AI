@@ -1,0 +1,90 @@
+name: Ingest YouTube Episode
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "YouTube video URL"
+        required: true
+      show_id:
+        description: "Target showId in shows.json"
+        required: true
+      show_name:
+        description: "Display name if creating a new show"
+        required: false
+        default: ""
+      host:
+        description: "Host name if creating a new show"
+        required: false
+        default: ""
+      shelf:
+        description: "Shelf category if creating a new show"
+        required: false
+        default: "科技媒体与长访谈"
+      language:
+        description: "Optional Whisper language (zh or en)"
+        required: false
+        default: ""
+      model:
+        description: "faster-whisper model (tiny, base, small)"
+        required: false
+        default: "base"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: podcasts-sync
+  cancel-in-progress: false
+
+jobs:
+  ingest-youtube:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install --quiet Pillow json-repair yt-dlp faster-whisper "av<14"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Ingest YouTube episode
+        env:
+          GLM_API_KEY: ${{ secrets.GLM_API_KEY }}
+        run: |
+          python3 -u scripts/ingest-youtube.py \
+            --url "${{ github.event.inputs.url }}" \
+            --show-id "${{ github.event.inputs.show_id }}" \
+            --show-name "${{ github.event.inputs.show_name }}" \
+            --host "${{ github.event.inputs.host }}" \
+            --shelf "${{ github.event.inputs.shelf || '科技媒体与长访谈' }}" \
+            --language "${{ github.event.inputs.language }}" \
+            --model "${{ github.event.inputs.model || 'base' }}"
+
+      - name: Build site to verify
+        run: |
+          npm ci
+          npm run build
+
+      - name: Commit and push updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/podcasts/ public/covers/
+          if git diff --cached --quiet; then
+            echo "No updates to commit."
+            exit 0
+          fi
+          git commit -m "podcasts(${{ github.event.inputs.show_id }}): ingest YouTube episode"
+          git pull --rebase origin main
+          git push origin HEAD:main
