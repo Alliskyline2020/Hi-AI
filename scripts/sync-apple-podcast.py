@@ -164,16 +164,19 @@ def main():
             if len(raw_segs) < 5:
                 print(f"[{args.show_id}] Skipping {item['slug']}: too few segments.", flush=True)
                 continue
-            ibp.ingest_episode(
-                raw_segs=raw_segs,
-                slug=item["slug"],
-                title=item["title"],
-                show_id=args.show_id,
-                date=item["date"],
-                source_url=item["source_url"],
-                cover=item["cover"],
-                source_label="Apple Podcasts",
-            )
+            try:
+                ibp.ingest_episode(
+                    raw_segs=raw_segs,
+                    slug=item["slug"],
+                    title=item["title"],
+                    show_id=args.show_id,
+                    date=item["date"],
+                    source_url=item["source_url"],
+                    cover=item["cover"],
+                    source_label="Apple Podcasts",
+                )
+            except Exception as e:
+                print(f"[{args.show_id}] ERROR ingesting {item['slug']}: {e}", flush=True)
 
 
 if __name__ == "__main__":

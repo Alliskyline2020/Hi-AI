@@ -57,7 +57,7 @@ GLM_URL = os.environ.get("LLM_BASE_URL", "https://open.bigmodel.cn/api/paas/v4/c
 GLM_MODEL = os.environ.get("LLM_MODEL", "glm-5.3-flash")
 IS_GLM = "bigmodel.cn" in GLM_URL
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
-API_SEM = threading.Semaphore(int(os.environ.get("LLM_CONCURRENCY", "2")))
+API_SEM = threading.Semaphore(int(os.environ.get("LLM_CONCURRENCY", "1")))
 CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 
 CAT_EN = {
@@ -104,7 +104,7 @@ def call_glm(messages: list[dict], max_tokens: int, api_key: str, temperature: f
         payload["thinking"] = {"type": "disabled"}
     body = json.dumps(payload).encode("utf-8")
     last_err = None
-    for attempt in range(5):
+    for attempt in range(8):
         with API_SEM:
             req = urllib.request.Request(
                 GLM_URL,
@@ -138,12 +138,14 @@ def call_glm(messages: list[dict], max_tokens: int, api_key: str, temperature: f
                     raise ContentFilterError(err_body)
                 last_err = RuntimeError(f"HTTP {e.code}: {err_body}")
                 if e.code in (429, 500, 502, 503, 504):
-                    time.sleep(min(20, 2 ** attempt * 1.5))
+                    wait = min(60, 4 * (2 ** attempt))
+                    print(f"[glm-retry {attempt+1}/8] HTTP {e.code}, sleeping {wait}s...", flush=True)
+                    time.sleep(wait)
                     continue
                 raise last_err
             except Exception as e:
                 last_err = e
-                time.sleep(min(15, 2 ** attempt * 1.5))
+                time.sleep(min(30, 3 * (2 ** attempt)))
     raise RuntimeError(f"GLM failed: {last_err}")
 
 
