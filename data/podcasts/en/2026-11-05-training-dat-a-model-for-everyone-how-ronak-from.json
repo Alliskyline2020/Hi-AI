@@ -1,0 +1,201 @@
+{
+  "title": "A Model For Everyone: How Ronak From Trajectory Is Building Products For Continual Learning",
+  "guest": "Ronak (Founder of Trajectory, ex-Windsurf, with co-founders from DeepMind and Apple)",
+  "sections": [
+    {
+      "id": "summary",
+      "kind": "summary",
+      "paragraphs": [
+        "This episode's guest Ronak is the founder of Trajectory, a company dedicated to democratizing continual learning—an ability reserved for big labs—so every enterprise can fine-tune models on its own real production data. He uses a maps analogy to frame the industry's current state: today's agents are like offline AAA paper maps, where updating routes requires full batch retraining; ideal continual learning should be like Google Maps, where every route taken feeds back in real time and continuously improves the model.",
+        "Ronak believes true continual learning should take the human brain as its benchmark: online learning, constant iteration. The world is currently in a state of \"pseudo-continual learning\"—agents are smart but don't accumulate growth from experience. He points out that architectural change (fast/slow memory, skip connections, etc.) is already happening inside frontier models like DeepSeek; what's missing is the \"missing layer\" that connects architectural progress with real-world usage feedback.",
+        "Trajectory's product unifies training, evaluation, and deployment in one interface, with a product philosophy borrowing from Apple's 2000s playbook of integrating the internet into handheld devices. Customers only need to provide trajectory data, environment definitions, and a standard for \"what is good\"; the platform wraps the entire training stack. Harvey used it to train a legal model costing 1/6 of a frontier model while improving accuracy from 4% to 18%.",
+        "On research, they push in two directions: adapting the GRPO algorithm to \"group size of one\"—learning from a single rollout—thereby removing dependence on perfect simulated environments; and training \"meta-raters\" that generalize from 100 densely annotated trajectories to 10,000, dramatically cutting reward-labeling costs.",
+        "Ronak also draws a line between continual learning and RSI (recursive self-improvement): the latter locks the model in a black box to improve itself and carries alignment risks, whereas continual learning lets models grow from real interactions with humans, always keeping humans in the loop. His endgame vision is specialization and abundance: enterprise AI adoption rising from 1% to 99%, so all accumulated human experience can be learned by models."
+      ],
+      "title": "Overview"
+    },
+    {
+      "id": "quotes",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "The final stage of continual learning looks more like Google Maps: every route you take updates in real time, aggregating into learned knowledge of the fastest routes and where traffic jams are.",
+          "detail": "Uses the evolution from AAA paper maps to MapQuest to Google Maps as an analogy for the paradigm shift from offline batch training to online continual learning in agents.",
+          "timestamp": 147
+        },
+        {
+          "text": "The hardest part of the whole loop is translating a company's internal notion of \"good\" into real model improvement.",
+          "detail": "Identifies the core gap in productizing continual learning: the translation layer between evaluation and training—which is exactly where Trajectory positions itself.",
+          "timestamp": 270
+        },
+        {
+          "text": "At DeepMind, all the effort goes into training one massive model for the whole world; the infrastructure needed to customize a model for a single customer is something no big lab would ever build for one client.",
+          "detail": "Explains the fundamental reason he left the lab to start a company: the business model of custom training is inherently in conflict with the labs' centralized model.",
+          "timestamp": 426
+        },
+        {
+          "text": "If an agent can quantify \"this is everything about the world I don't currently understand,\" we begin to solve the curiosity problem and move toward an era of agents learning autonomously and continually from the world.",
+          "detail": "Defines the source of curiosity via the missing transition function in a Markov decision process—the model knowing what it doesn't know.",
+          "timestamp": 1365
+        },
+        {
+          "text": "Product builders will become like gardeners: you have a plant that grows itself, and your goal is to set up the trellis in the soil and mark how you want the product to be shaped.",
+          "detail": "Depicts the changing product role in the continual learning era: from builder to gardener who guides the direction of self-improvement.",
+          "timestamp": 1624
+        }
+      ]
+    },
+    {
+      "id": "contrarian",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "Continual learning doesn't need to wait for a major architectural leap—the architectural change is already happening",
+          "detail": "Consensus: Rich Sutton, David Silver, and others argue continual learning is impossible with today's Transformer architecture. Ronak instead points out that frontier models like DeepSeek have already quietly reworked the underlying architecture (fast/slow memory, cross-layer skip connections); the key to continual learning is connecting architectural progress with real-world usage, not waiting for a new paradigm.",
+          "timestamp": 190
+        },
+        {
+          "text": "The unit of work shouldn't be tokens—it should be trajectories",
+          "detail": "Consensus: The entire industry measures and thinks in tokens. Ronak argues the unit of work should be \"a single economically valuable task trajectory\"—in continual learning, the rollout engine is inference in the real world, and the trajectory is the object that carries economic value.",
+          "timestamp": 547
+        },
+        {
+          "text": "GRPO's group structure requiring 16 repeats of the same task is unnecessary in the real world",
+          "detail": "Consensus: Post-training must rely on repeatable simulated environments and grouped rollout comparisons. They implemented \"group size of one,\" learning from a single rollout each across 10,000 mutually distinct real trajectories, eliminating the dependence on perfect environments.",
+          "timestamp": 835
+        },
+        {
+          "text": "RSI is a scary future; continual learning is the safe path to agent learning",
+          "detail": "Consensus: Recursive self-improvement (having the strongest model improve itself) is seen as the main road to superintelligence. Ronak believes it inherently brings alignment risk; continual learning—which learns from real human interaction experience and always keeps humans in the loop—is the alignment path worth holding to.",
+          "timestamp": 1393
+        }
+      ]
+    },
+    {
+      "id": "hotTakes",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "Every AI agent today is in a state of \"pseudo-continual learning\"",
+          "detail": "Agents that look smart accumulate no experience after completing tasks and learn nothing from the real world—a full paradigm short of humans' ability to learn iteratively online.",
+          "timestamp": 106
+        },
+        {
+          "text": "Every company will soon adopt the \"train-evaluate-deploy\" closed-loop paradigm",
+          "detail": "Integrating all three into one interface will become the new paradigm, the way Apple put the internet into phones—not an ability reserved for labs.",
+          "timestamp": 1044
+        },
+        {
+          "text": "In the future, companies will use frontier models for only 10% of tasks and route 90% to their own fine-tuned small models",
+          "detail": "Smart routing to custom models delivers higher efficiency, lower cost, and better margins at once; the monopolistic use of frontier models will be dismantled.",
+          "timestamp": 1118
+        },
+        {
+          "text": "The AI industry today is a \"hunter-gatherer society,\" with everyone consulting the same technological oracle",
+          "detail": "Everyone is doing the same end-to-end work with the same frontier models, like the pre-industrial craftsman mode in Adam Smith; true abundance requires specialized, custom-built harnesses and models.",
+          "timestamp": 1821
+        }
+      ]
+    },
+    {
+      "id": "stories",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "Harvey: a legal model at 1/6 the cost and accuracy from 4% to 18%",
+          "detail": "Harvey was originally built on frontier closed models, sitting on vast law-firm data and 30 years of domain experience it couldn't exploit. Through Trajectory, they trained their own model using expert data and a self-built legal agent benchmark, raising accuracy from roughly 4% on open models to about 18% at just 1/6 the cost of a frontier model—letting them run tasks with far more tokens and take control of their own destiny.\nLesson: In vertical industries, a company's biggest moat is domain knowledge of \"what is good\"; securing the right to train is securing ownership of your destiny.",
+          "timestamp": 478
+        },
+        {
+          "text": "RoGO: finance agents pursuing \"intelligence density\"",
+          "detail": "RoGO rejected verbose models, wanting concise finance agents that work autonomously in the background and report back efficiently. Trajectory trained them a model several times more token-efficient—cheaper, faster, and continuously improving on the metrics they cared about.\nLesson: The essence of continual learning is compiling a company's definition of \"doing well\" directly into the model, rather than constraining it with prompts.",
+          "timestamp": 1140
+        },
+        {
+          "text": "Lessons from Windsurf taking six to nine months to reach frontier-model capability",
+          "detail": "Ronak previously worked at Windsurf, learning by observing every edit and retry action in the product; it took six to nine months, hundreds of millions of dollars in compute, and a large research team to reach frontier-model training capability. Co-founder Michael saw at DeepMind, while working on Gemini Robotics, that robots could update from reality daily; Arjun faced the same problem on Apple Vision Pro—three labs all solving \"using real-world feedback to improve models.\"\nLesson: Great products emerge when every company in the world is repeating the same work—which is exactly the rationale for productizing the hand-holding consulting process.",
+          "timestamp": 360
+        }
+      ]
+    },
+    {
+      "id": "heuristics",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "Three-step framework for putting continual learning into production: track trajectories, make them replayable, then training algorithms",
+          "detail": "Step one: log all calls by primary and sub-agents in production plus user feedback (with tools like LangChain, Braintrust, Raindrop); step two: make trajectories replayable against any model (Dockerfile-level environment definitions); step three is the training stack—loss functions, reward functions—which is the hardest to build yourself and the part most worth abstracting away.",
+          "timestamp": 645
+        },
+        {
+          "text": "Use 100 intelligently selected dense annotations, generalized to 10,000 via a meta-rater",
+          "detail": "Don't annotate rewards one by one across all trajectories. Cleverly select a representative hundred, have the customer densely annotate the rating criteria, train a meta-rater to learn and generalize across all trajectories, and get a clean, scalable reward interface.",
+          "timestamp": 908
+        },
+        {
+          "text": "What continual learning needs isn't more compute but \"curiosity\"—quantifying what you don't know",
+          "detail": "LLMs excel at jumping straight from state zero to state one (next-token prediction); what's missing is encoding the transition function itself. Letting agents identify and actively explore the transitions they don't understand is a key mechanism borrowed from human learning efficiency.",
+          "timestamp": 1313
+        },
+        {
+          "text": "Build the training codebase like a product: microservices, K8s autoscaling, design engineers involved in training",
+          "detail": "Traditional companies treat the research stack as spaghetti code in a corner; Trajectory productizes the trainers and rollout engines entirely, with design engineers constantly kicking off training runs to understand the researcher's experience. Much of the implementation goes to coding-agent \"soft factory\" pipelines, leaving human time for whiteboard arguments about system design.",
+          "timestamp": 1510
+        }
+      ]
+    },
+    {
+      "id": "chapters",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "Defining true vs. pseudo continual learning",
+          "detail": "Taking the human brain as the benchmark and using the AAA maps-to-Google-Maps analogy to distinguish offline batch training from true online continual learning, arguing we're currently in the pseudo-continual-learning stage.",
+          "timestamp": 60
+        },
+        {
+          "text": "The architectural feasibility debate",
+          "detail": "Responding to the Sutton/Silver claim that continual learning is impossible with current architectures: models like DeepSeek have already reworked the underlying architecture internally; what's missing is the \"missing layer\" connecting to the real world.",
+          "timestamp": 190
+        },
+        {
+          "text": "The founding spark and the Harvey case",
+          "detail": "A shared observation from stints at Windsurf, DeepMind, and Apple, plus the story of Harvey using Trajectory to train a model at 1/6 the cost and 18% accuracy—and taking control of its own destiny.",
+          "timestamp": 360
+        },
+        {
+          "text": "The name Trajectory and the debate over the unit of work",
+          "detail": "Arguing that the economically valuable unit of work should be the \"trajectory\" rather than the token, tying together the rollout engine and the continual learning training pipeline.",
+          "timestamp": 547
+        },
+        {
+          "text": "The three elements of continual learning and the product launch",
+          "detail": "The three-step framework of tracking trajectories, replayable environments, and training algorithms; introducing the one-click training platform, with a product philosophy benchmarked to Apple's integrative innovation.",
+          "timestamp": 645
+        },
+        {
+          "text": "Research frontier: group size of one and the meta-rater",
+          "detail": "Adapting GRPO to learn from single rollouts to eliminate environmental dependence; using 100 dense annotations to train a meta-rater that generalizes to 10,000 trajectories, cutting reward-labeling costs.",
+          "timestamp": 835
+        },
+        {
+          "text": "Curiosity and alignment: continual learning vs. RSI",
+          "detail": "Defining the source of curiosity via the missing MDP transition function; contrasting the black-box risks of recursive self-improvement, and arguing continual learning is the alignment path that keeps humans in the loop.",
+          "timestamp": 1238
+        },
+        {
+          "text": "The endgame vision: specialization and abundance",
+          "detail": "Starting from Adam Smith's division of labor, painting a world where enterprise AI adoption rises from 1% to 99%, every company custom-builds its own harness and models, and product builders become gardeners.",
+          "timestamp": 1795
+        }
+      ]
+    }
+  ],
+  "summary": "This episode's guest Ronak is the founder of Trajectory, a company dedicated to democratizing continual learning—an ability reserved for big labs—so every enterprise can fine-tune models on its own real production data. He uses a maps analogy to frame the industry's current state: today's agents are like offline AAA paper maps, where updating routes requires full batch retraining; ideal continual learning should be like Google Maps, where every route taken feeds back in real time and continuously improves the model.\n\nRonak believes true continual learning should take the human brain as its benchmark: online learning, constant iteration. The world is currently in a state of \"pseudo-continual learning\"—agents are smart but don't accumulate growth from experience. He points out that architectural change (fast/slow memory, skip connections, etc.) is already happening inside frontier models like DeepSeek; what's missing is the \"missing layer\" that connects architectural progress with real-world usage feedback.\n\nTrajectory's product unifies training, evaluation, and deployment in one interface, with a product philosophy borrowing from Apple's 2000s playbook of integrating the internet into handheld devices. Customers only need to provide trajectory data, environment definitions, and a standard for \"what is good\"; the platform wraps the entire training stack. Harvey used it to train a legal model costing 1/6 of a frontier model while improving accuracy from 4% to 18%.\n\nOn research, they push in two directions: adapting the GRPO algorithm to \"group size of one\"—learning from a single rollout—thereby removing dependence on perfect simulated environments; and training \"meta-raters\" that generalize from 100 densely annotated trajectories to 10,000, dramatically cutting reward-labeling costs.\n\nRonak also draws a line between continual learning and RSI (recursive self-improvement): the latter locks the model in a black box to improve itself and carries alignment risks, whereas continual learning lets models grow from real interactions with humans, always keeping humans in the loop. His endgame vision is specialization and abundance: enterprise AI adoption rising from 1% to 99%, so all accumulated human experience can be learned by models."
+}

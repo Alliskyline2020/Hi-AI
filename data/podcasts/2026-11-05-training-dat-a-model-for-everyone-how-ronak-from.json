@@ -1,0 +1,615 @@
+{
+  "slug": "2026-11-05-training-dat-a-model-for-everyone-how-ronak-from",
+  "title": "持续学习：Trajectory 如何让每家企业都能定制训练自己的模型",
+  "displayTitle": "持续学习：Trajectory 如何让每家企业都能定制训练自己的模型",
+  "englishTitle": "A Model For Everyone: How Ronak From Trajectory Is Building Products For Continual Learning",
+  "show": "Training Data",
+  "showId": "training-data",
+  "showName": "Training Data",
+  "showRaw": "Training Data",
+  "host": "Sonya Huang & Pat Grady",
+  "publisher": "Sequoia Capital",
+  "shelf": "其他播客",
+  "guest": "Ronak（Trajectory 创始人，前 Windsurf，联合创始人来自 DeepMind 与 Apple）",
+  "date": "2026-11-05",
+  "category": "AI 前沿",
+  "sourceLang": "en",
+  "summary": "本期嘉宾 Ronak 是 Trajectory 的创始人，公司致力于把「持续学习」（continual learning）从大型实验室的专属能力民主化，让每家企业都能用自己的真实生产数据定制训练模型。他用地图类比定义了行业现状：当下的智能体像 AAA 时代的离线纸质地图，更新路线需要完整批量重训；而理想的持续学习应像谷歌地图，每一条轨迹都实时反馈、持续改进模型。\n\nRonak 认为真正的持续学习以人脑为标杆：在线学习、不断迭代。当前世界处于「伪持续学习」状态——智能体很聪明但不会从经验中积累成长。他指出架构层面（快慢记忆、跳跃连接等）的变革已经在 DeepSeek 等前沿模型内部发生，缺的是把架构进步与现实世界的使用反馈连接起来的「缺失一层」。\n\nTrajectory 的产品把训练、评估、部署集中到一个界面，其产品哲学借鉴 2000 年代苹果把互联网装进手持设备的整合思路。客户只需提供轨迹数据、环境定义和「什么是好」的标准，平台封装了整个训练栈。Harvey 用它训练出成本只有前沿模型 1/6、准确率从 4% 提到 18% 的法律模型。\n\n在研究上，他们推进两大方向：把 GRPO 算法改造为「组大小为一」——从单次 rollout 学习，从而消除对完美模拟环境的依赖；以及训练「元评分器」，用 100 条密集标注推广到一万条轨迹，大幅降低奖励标注成本。\n\nRonak 还阐述了持续学习与 RSI（递归自我改进）的分野：后者把模型关进黑盒自我改进、存在对齐风险，而持续学习让模型从与人类的真实交互中成长，始终把人类留在回路中。他的终局愿景是专业化与丰裕：企业采用 AI 的比例从 1% 提升到 99%，让所有积累的人类经验都能被模型学习。",
+  "sourceUrl": "https://podcasts.apple.com/us/podcast/a-model-for-everyone-how-ronak-from-trajectory-is/id1750736528?i=1000800025483&uo=4",
+  "sourceLabel": "Apple Podcasts",
+  "youtubeUrl": "",
+  "sections": [
+    {
+      "id": "summary",
+      "kind": "summary",
+      "paragraphs": [
+        "本期嘉宾 Ronak 是 Trajectory 的创始人，公司致力于把「持续学习」（continual learning）从大型实验室的专属能力民主化，让每家企业都能用自己的真实生产数据定制训练模型。他用地图类比定义了行业现状：当下的智能体像 AAA 时代的离线纸质地图，更新路线需要完整批量重训；而理想的持续学习应像谷歌地图，每一条轨迹都实时反馈、持续改进模型。",
+        "Ronak 认为真正的持续学习以人脑为标杆：在线学习、不断迭代。当前世界处于「伪持续学习」状态——智能体很聪明但不会从经验中积累成长。他指出架构层面（快慢记忆、跳跃连接等）的变革已经在 DeepSeek 等前沿模型内部发生，缺的是把架构进步与现实世界的使用反馈连接起来的「缺失一层」。",
+        "Trajectory 的产品把训练、评估、部署集中到一个界面，其产品哲学借鉴 2000 年代苹果把互联网装进手持设备的整合思路。客户只需提供轨迹数据、环境定义和「什么是好」的标准，平台封装了整个训练栈。Harvey 用它训练出成本只有前沿模型 1/6、准确率从 4% 提到 18% 的法律模型。",
+        "在研究上，他们推进两大方向：把 GRPO 算法改造为「组大小为一」——从单次 rollout 学习，从而消除对完美模拟环境的依赖；以及训练「元评分器」，用 100 条密集标注推广到一万条轨迹，大幅降低奖励标注成本。",
+        "Ronak 还阐述了持续学习与 RSI（递归自我改进）的分野：后者把模型关进黑盒自我改进、存在对齐风险，而持续学习让模型从与人类的真实交互中成长，始终把人类留在回路中。他的终局愿景是专业化与丰裕：企业采用 AI 的比例从 1% 提升到 99%，让所有积累的人类经验都能被模型学习。"
+      ],
+      "title": "核心摘要"
+    },
+    {
+      "id": "quotes",
+      "kind": "quotes",
+      "title": "金句",
+      "items": [
+        {
+          "text": "持续学习的最终阶段更像是谷歌地图：你走的每一条路线都在实时更新，汇总学习出最快路线和拥堵在哪里。",
+          "detail": "用 AAA 纸质地图→MapQuest→谷歌地图的演进类比智能体从离线批量训练到在线持续学习的范式迁移。",
+          "timestamp": 147
+        },
+        {
+          "text": "整个闭环里最难的部分，是把企业心中「好」的概念转化为模型的真实改进。",
+          "detail": "指出持续学习产品化的核心缺口：评估与训练之间的翻译层，这正是 Trajectory 定位的地方。",
+          "timestamp": 270
+        },
+        {
+          "text": "在 DeepMind，全部精力是训练一个庞大模型分发给全世界；而为单个客户定制模型所需的基础设施，大实验室不可能为一家客户搭建。",
+          "detail": "解释了他离开实验室创业的根本原因：定制化训练的商业模式与实验室集中式模式天然冲突。",
+          "timestamp": 426
+        },
+        {
+          "text": "如果智能体能量化「这是我现在所有不了解的世界」，我们就开始解决好奇心问题，迈向智能体自主学习、持续从世界中学习的时代。",
+          "detail": "用马尔可夫决策过程的转移函数缺失来定义好奇心的来源——模型知道自己不懂什么。",
+          "timestamp": 1365
+        },
+        {
+          "text": "产品构建者会变得像园丁：你有一株会自己生长的植物，你的目标是在地里搭好支架，标明希望产品被塑造成什么样子。",
+          "detail": "描绘持续学习时代的产品角色转变：从建造者变为引导自我改进方向的园丁。",
+          "timestamp": 1624
+        }
+      ]
+    },
+    {
+      "id": "contrarian",
+      "kind": "contrarian",
+      "title": "非共识",
+      "items": [
+        {
+          "text": "持续学习不需要等待重大架构飞跃，架构变革已经在发生",
+          "detail": "常见看法：Rich Sutton、David Silver 等认为以今天的 Transformer 架构持续学习不可能实现。Ronak 则指出 DeepSeek 等前沿模型已悄悄改造了基础架构（快慢记忆、跨层跳跃连接），持续学习的关键是把架构进步与真实世界使用连接起来，而非等待全新范式。",
+          "timestamp": 190
+        },
+        {
+          "text": "工作单位不应该是 token，而应该是轨迹（trajectory）",
+          "detail": "常见看法：整个行业以 token 为计量和思考单位。Ronak 主张以「一条有经济价值的任务轨迹」为工作单位——持续学习中 rollout 引擎就是现实中的推理，轨迹才是承载经济价值的对象。",
+          "timestamp": 547
+        },
+        {
+          "text": "GRPO 需要同一任务重复 16 次的组结构，这在真实世界中不必要",
+          "detail": "常见看法：后训练必须依赖可重复的模拟环境和成组的 rollout 对比。他们实现了「组大小为一」，从一万条互不相同的真实轨迹中各自单次学习，消除了对完美环境的依赖。",
+          "timestamp": 835
+        },
+        {
+          "text": "RSI 是可怕的未来，持续学习才是安全的智能体学习路径",
+          "detail": "常见看法：递归自我改进（让最强模型改进自身）被视为通往超级智能的主路线。Ronak 认为它天然带来对齐风险，持续学习从人类真实交互经验中学习、始终把人留在回路，才是应坚持的对齐之路。",
+          "timestamp": 1393
+        }
+      ]
+    },
+    {
+      "id": "hotTakes",
+      "kind": "hotTakes",
+      "title": "暴论",
+      "items": [
+        {
+          "text": "当前所有 AI 智能体都处于「伪持续学习」状态",
+          "detail": "看起来很聪明的智能体执行完任务后不积累任何经验、不从真实世界学到任何东西，与人类在线迭代学习的能力相差一个范式。",
+          "timestamp": 106
+        },
+        {
+          "text": "每家公司很快都会采用「训练-评估-部署」闭环范式",
+          "detail": "把三者整合进一个界面的做法会像苹果把互联网装进手机一样成为新范式，而非实验室专属能力。",
+          "timestamp": 1044
+        },
+        {
+          "text": "未来企业只用前沿模型处理 10% 任务，90% 路由到自训练的小模型",
+          "detail": "智能路由到定制模型能同时获得更高效率、更低成本和更好利润率，前沿模型的垄断性使用将被瓦解。",
+          "timestamp": 1118
+        },
+        {
+          "text": "当下 AI 行业处于「狩猎采集社会」，所有人向同一个技术神谕求问",
+          "detail": "人人做着同样的端到端工作、用同样的前沿模型，正如亚当·斯密笔下前工业时代的工匠模式；真正的丰裕需要专业化定制 harness 和模型。",
+          "timestamp": 1821
+        }
+      ]
+    },
+    {
+      "id": "stories",
+      "kind": "stories",
+      "title": "实战故事",
+      "items": [
+        {
+          "text": "Harvey：成本 1/6、准确率 4%→18% 的法律模型",
+          "detail": "Harvey 原本构建在前沿闭源模型之上，坐拥海量律所数据与 30 年领域经验却无法利用。通过 Trajectory，他们用专家数据和自建法律智能体基准训练自有模型，准确率从开源模型的约 4% 提升到约 18%，成本仅为前沿模型的 1/6，从而可以用多得多的 token 执行任务并掌控自身命运。\n启示：垂直领域公司最大的护城河是「什么是好」的领域知识，拿到训练权等于拿到命运主导权。",
+          "timestamp": 478
+        },
+        {
+          "text": "RoGO：追求「智能密度」的金融智能体",
+          "detail": "RoGO 拒绝啰嗦输出的模型，想要能在后台自主工作、回来时高效汇报的简洁金融智能体。Trajectory 为其训练出 token 效率高数倍的模型，更便宜更快，且在他们关心的指标上持续提升。\n启示：持续学习的本质是把企业的「什么叫做得好」标准直接编译进模型，而非靠 prompt 约束。",
+          "timestamp": 1140
+        },
+        {
+          "text": "Windsurf 六到九个月炼成前沿模型的启示",
+          "detail": "Ronak 此前在 Windsurf，通过观察产品中所有编辑与重试操作来学习，花了六到九个月、数亿美元算力和庞大研究团队才达到训练前沿模型的水平。联合创始人 Michael 在 DeepMind 做 Gemini Robotics 时也看到机器人可每天从现实更新；Arjun 在苹果 Vision Pro 上面对同样问题——三家实验室都在解决「把现实反馈用于改进模型」。\n启示：当世界上每家公司都在重复做同样的事时，好产品才会诞生——这正是把咨询式手把手流程产品化的依据。",
+          "timestamp": 360
+        }
+      ]
+    },
+    {
+      "id": "heuristics",
+      "kind": "heuristics",
+      "title": "经验法则",
+      "items": [
+        {
+          "text": "持续学习落地三步框架：追踪轨迹 → 可重放 → 训练算法",
+          "detail": "第一步记录生产环境中主智能体、子智能体的所有调用与用户反馈（可用 LangChain、Braintrust、Raindrop 等工具）；第二步让轨迹可对任意模型重放（提供 Dockerfile 级环境定义）；第三步是损失函数、奖励函数等训练栈——这正是最难自建、最该被抽象的部分。",
+          "timestamp": 645
+        },
+        {
+          "text": "用 100 条智能选出的密集标注，通过元评分器推广到 1 万条",
+          "detail": "不要对全部轨迹逐条标注奖励。聪明地选出代表性的一百条，让客户密集标注评分准则，训练一个元评分器学习并泛化到全部轨迹，得到干净可扩展的奖励接口。",
+          "timestamp": 908
+        },
+        {
+          "text": "持续学习要补的不是算力，而是「好奇心」——量化自己不知道什么",
+          "detail": "LLM 擅长从状态零直接跳到状态一（下一个词预测），缺失的是对转移函数本身的编码。让智能体识别并主动探索自己不了解的转移过程，是从人类学习效率中借鉴的关键机制。",
+          "timestamp": 1313
+        },
+        {
+          "text": "把训练代码库当产品来建：微服务、K8s 自动扩缩容、设计工程师参与训练",
+          "detail": "传统公司把研究栈当角落里的意大利面代码库；Trajectory 把训练器、rollout 引擎全部产品化，设计工程师不断启动训练任务以理解研究员的体验。大量实现交给编码智能体「软工厂」流水线，人的时间留给白板上的系统设计争论。",
+          "timestamp": 1510
+        }
+      ]
+    },
+    {
+      "id": "chapters",
+      "kind": "chapters",
+      "title": "章节脉络",
+      "items": [
+        {
+          "text": "定义真伪持续学习",
+          "detail": "以人脑为标杆，用 AAA 地图→谷歌地图的类比区分离线批量训练与真正的在线持续学习，指出当前是伪持续学习阶段。",
+          "timestamp": 60
+        },
+        {
+          "text": "架构可行性之辩",
+          "detail": "回应 Sutton/Silver「现架构不可能持续学习」的论断：DeepSeek 等模型已在内部改造基础架构，缺的是连接现实世界的「缺失一层」。",
+          "timestamp": 190
+        },
+        {
+          "text": "创业契机与 Harvey 案例",
+          "detail": "Windsurf、DeepMind、Apple 三段经历的共同观察，以及 Harvey 用 Trajectory 训练出成本 1/6、准确率 18% 模型、掌控自身命运的故事。",
+          "timestamp": 360
+        },
+        {
+          "text": "Trajectory 之名与工作单位之争",
+          "detail": "主张以「轨迹」而非 token 为经济上有价值的工作单位，串联 rollout 引擎与持续学习训练流程。",
+          "timestamp": 547
+        },
+        {
+          "text": "持续学习三要素与产品发布",
+          "detail": "追踪轨迹、可重放环境、训练算法三步框架；介绍一键训练平台，产品哲学对标苹果的整合式创新。",
+          "timestamp": 645
+        },
+        {
+          "text": "研究前沿：组大小为一与元评分器",
+          "detail": "改造 GRPO 从单次 rollout 学习以消除环境依赖；用 100 条密集标注训练元评分器泛化到一万条轨迹，降低奖励标注成本。",
+          "timestamp": 835
+        },
+        {
+          "text": "好奇心与对齐：持续学习 vs RSI",
+          "detail": "用 MDP 转移函数的缺失定义好奇心来源；对比递归自我改进的黑盒风险，主张持续学习是把人类留在回路中的对齐之路。",
+          "timestamp": 1238
+        },
+        {
+          "text": "终局愿景：专业化与丰裕",
+          "detail": "从亚当·斯密的分工理论出发，描绘企业 AI 采用率从 1% 到 99%、每家公司定制自己的 harness 与模型、产品构建者成为园丁的世界。",
+          "timestamp": 1795
+        }
+      ]
+    }
+  ],
+  "transcript": [
+    {
+      "timestamp": 0,
+      "text": "我们在产品方面的很多理念实际上源自2000年代初的苹果。当时你有一台能上网的电脑，还有一部可以打电话的手机。我认为当时没有人真正想到把这两者结合起来，直到苹果说：好，如果把互联网装进一个手持设备里，把两者合二为一会怎么样？我认为正是通过这种做法——把训练、评估和部署集中到一个地方——",
+      "original": "A lot of our philosophy in product actually comes from Apple in like the early 2000s, you had a computer that had access to the internet and you had a phone that you could make phone calls. And I think no one really thought to put the two together until Apple said, okay, what if you actually put the internet on a handheld device and combine the two. And I think by doing this of basically putting training, e-vall and deployment in one place,"
+    },
+    {
+      "timestamp": 24,
+      "text": "让每个人都能极其简单地完成这些操作。然后你就可以闭环，把训练好的模型上传回生产环境，收集新的轨迹。这突然就变成了一种神奇的新范式，我认为每家公司很快都会采用它。Brunac，感谢你参加我们的节目，很高兴能请到你。我们很想深入聊聊你们正在构建的东西，你如何看待研究领域，",
+      "original": "making that just dead simple for every single person to do. And then you can close the loop and basically now upload that model back to production, gather new traces. It suddenly is this magical paradigm that I think every single company is going to adopt very soon. Brunac, thank you for joining us. It's a pleasure to have you. We would love to dig into a bunch of what you're building, how you see the world of research"
+    },
+    {
+      "timestamp": 60,
+      "text": "以及你认为未来会走向何方。也许作为开场，你们花了很多时间思考持续学习。你能为我们定义一下它吗？你还说过这个领域目前处于“伪持续学习”的状态。什么才是真正的持续学习？我们又如何知道自己何时达到了真正的持续学习？这是个很好的问题。当我思考持续学习时，我觉得人脑是一个非常好的",
+      "original": "and where you think the future is going. Maybe to start, you guys spent a lot of time thinking about continuing learning. Can you define it for us? And you've also said this field is in a state of pseudo-continual learning. What is real and how will we know when we get to the real thing? That's a great question. So when I think about continual learning, I actually think the human brain is a really"
+    },
+    {
+      "timestamp": 80,
+      "text": "标杆，是我们应该努力达到的目标。从某种意义上说，我们是真正的持续学习者。我们在线学习，不断更新、迭代。而我认为我们现在所处的这个充满智能体和AI的世界，就像你说的，是一种伪持续学习。我小时候，我们家经常自驾旅行。我不知道你们当时是怎么做的，但我们那时会去AAA（美国汽车协会），",
+      "original": "good model for where we should aspire to get to. Like in some sense, we are true continual learners. We learn online. We are constantly updating iterating. And I think the world we're in right now with agents and AI is kind of like you said, pseudo continual learning. When I was growing up, my family used to do a bunch of road trips. And I don't know how you guys did things. But we would go to AAA back in the day."
+    },
+    {
+      "timestamp": 106,
+      "text": "他们会给我们一堆地图，把路线都标好，然后我们就出发。如果途中我们想改变路线，就得打电话给AAA，或者亲自跑一趟他们的办事处。我觉得我们现在所处的世界就是这样：我们拥有令人惊叹的智能体，它们非常聪明，有这些“地图算法”，",
+      "original": "And they would give us a bunch of these maps. They would highlight everything. And then we'd go on our road trip. And if there's any point where we wanted to change our route, we'd have to either call AAA or go to a physical location. And I feel like that's the world we're in right now where we have these amazing agents. They're very intelligent. They have these mapping algorithms."
+    },
+    {
+      "timestamp": 125,
+      "text": "但你只能在离线状态下咨询少数几个地方。而且任何时候你想更新路线，都得进行一次完整的批量更新。我们的首要目标，也就是我们在Trajectory正在构建的，首先是让这种能力民主化，对吧？让所有人都能够训练这些模型，并按照自己的需求进行定制。我觉得这有点像MapQuest（地图运营商），",
+      "original": "But you can only consult offline a couple of places. And anytime you want to update your course, you have to just do it an entire batch update. What the first goal and what we're building at trajectory is first the ability to just democratize that access, right? To even just training these models and customizing them for what people want. I think of that as kind of like map quest."
+    },
+    {
+      "timestamp": 147,
+      "text": "突然间——虽然还是离线的——但至少大家不再需要去AAA，而是自己就能使用这些地图算法。而持续学习的最终阶段则更像是谷歌地图：你每次开车走的每一条路线都在实时更新，它会汇总学习出最快的路线以及哪里有拥堵。",
+      "original": "We're suddenly, it's still offline, but we at least got the ability for everyone to not need to go to AAA, but get the ability to map these algorithms. But the final stage of continual learning is something more like Google Maps where every single time you're driving every route that you make, it is updating. It's learning aggregate what the fastest route is and where the traffic is."
+    },
+    {
+      "timestamp": 166,
+      "text": "那才是我想到达的世界。这个类比非常贴切。我们最近请到了Rich Sutton和David Silver做客节目，他们两位都评论说，以今天的架构，持续学习其实是不可能实现的。我很好奇，在你看来，什么是可行的？什么是不可行的？目前的现状如何？我们需要重大的架构飞跃才能实现这一目标吗？",
+      "original": "That's the world I want to get to. That's a really good analogy. So we had recently a Rich Sutton and David Silver on the show. And both of them kind of made the comment that continual learning isn't really possible with today's architectures. I'm curious in your point of view, what's doable? What's not doable? What's the state of play? Do we need major architectural leaps to kind of bring this to fruition?"
+    },
+    {
+      "timestamp": 190,
+      "text": "我们现在处于什么阶段？是的，说来有趣，当你想到Transformer和大语言模型时，我觉得很多人可能都看过Karpathy的Tiny GPT视频之类的内容，你基本上会看到一堆注意力模块和层层堆叠的Transformer。很多大模型的扩展就是在不断地堆叠这些Transformer。但如果你看任何一篇论文，比如最近刚发布的DeepSeek V4.1 Flash，它们的",
+      "original": "Where are we today? Yeah, so it's funny because when you think about a transformer than LLM's, I feel like a lot of people have seen maybe Carpathi's tiny GPT video or something where you basically have the stack of attention blocks and transformers that are built on top of each other. And a lot of LLM scaling has just been stacking these transformers on top of each other. But when you look at any paper, deep seek V 4.1 flash that just came out recently, their"
+    },
+    {
+      "timestamp": 220,
+      "text": "架构实际上对这种基础架构做了很大改造，或者说“切除”了其中很多部分。比如权重内部有快慢记忆之分，还有从第2层直接跳到第50层的跳跃连接。所以我认为这些架构变革其实已经在基础模型内部发生了，而且将成为持续学习的关键组成部分。我确实认为，持续学习基本上就是要充分利用",
+      "original": "architecture is actually kind of lobotomized or changed a lot of that base architecture where you have things like fast and slow memory within the weights. You have skip connections that are going between layer two and layer 50. And so I think these architectural changes are actually already happening within the base models. And it will be a key component. I do agree for a continual learning where I want to say it is basically leverage all"
+    },
+    {
+      "timestamp": 245,
+      "text": "架构层面正在发生的所有这些技术和研究，然后真正地把这些点连接到现实世界。因为归根结底，任何AI进步——尤其是持续学习——的真正价值，在于人们究竟是如何在现实世界中实际使用这些模型的。我认为每家公司心中都有一个关于“好”是什么样子的概念，而整个闭环中最难的部分，就是把这种“好”的概念转化为",
+      "original": "of that technology and research that's happening at the architectural level, but then actually connect the dots to the real world. Because at the end of the day, the real value of any AI progress, but certainly continual learning is how are people actually using models in the real world? And I think companies have this idea of basically what good looks like in their mind. And the hardest part of this entire loop is then translating that to actual improvements"
+    },
+    {
+      "timestamp": 270,
+      "text": "模型的真实改进。我认为这就是那缺失的一层。是的。那你们是如何把这些点连接到现实世界的？这其中有多少是产品或可产品化的？又有多少只是手把手地帮助人们完成这个过程？是的。到目前为止，从数据到智能这一步一直非常困难。直到现在，这只存在于实验室里。",
+      "original": "for the model. I think that's where that missing layer is. Yeah. So how do you connect the dots to the real world? And how much of that is product or productizable? And how much of that is just handholding and helping people through the process? Yeah. So up until now, it's been really hard to just go from this fact of like data to intelligence. Up until now, that's only been in the labs."
+    },
+    {
+      "timestamp": 295,
+      "text": "你需要一个庞大的研究团队。过去几年里，我们开始看到一些垂直领域的公司也进入这个领域，组建了庞大的研究团队。我之前在Windsor工作，我们在那里踏上了这段旅程，训练了一个模型。Cursor也是如此，训练了Cursor Composer。但问题在于，你需要数亿美元的R&D算力投入，",
+      "original": "And you need a massive research team. When so in the last couple of years, we started to have vertical companies going into this space as well and building a massive research team. So I was previously at Windsor, where we embarked on this journey and trained a model, a sweet one. So did cursor as well with cursor composer. But the problem was you needed hundreds of millions of dollars of R&D in compute."
+    },
+    {
+      "timestamp": 318,
+      "text": "你需要投入组建一个非常庞大的研究团队，还需要大量时间。我们花了六到九个月才真正达到能够训练前沿模型的那个阶段。而且那还是在一种手把手式的咨询模式下实现的，这基本上仍是我们现在所处的世界。我认为，只有当世界上每家公司都在一遍又一遍地重复",
+      "original": "You needed a really massive research team to invest in. And then you also needed a lot of time. So it took us six to nine months to actually get to that point, where we could train a frontier model. And that is with a kind of handholding sort of consulting model that's still sort of the world that we live in. I think any good product exists when you have every single company in the world trying"
+    },
+    {
+      "timestamp": 340,
+      "text": "做同样的事情时，好的产品才会诞生。如果你能把这一切打包成一个非常漂亮的界面，直接告诉你：这些就是你在意的旋钮和拉杆，用来表达你心目中的“好”标准，其余的一切都被封装起来，我认为这就是实现这一目标的漂亮界面。那你在Windsor时，以及你的联合创始人在做",
+      "original": "to do the same thing over and over and over again. And if you can package that into a really beautiful interface that just says here are the knobs and lovers that you care about to translate that what good looks like. And then everything else is packaged away. I think that's a beautiful interface to do that. What did you and your co-founder see when you were at Windsor and when they were working"
+    },
+    {
+      "timestamp": 360,
+      "text": "模型的时候，看到了什么让你意识到这是可以复制的？这里面有一个可以打造的项目。你们是在什么时候有了那个“恍然大悟”的时刻？是的。其中一部分原因是，我们在生产环境中训练这些模型，基本上就是在Windsor观察产品中发生的所有编辑和重试操作，并从中学习。再加上我的联合创始人Michael也曾在DeepMind工作过。",
+      "original": "on models as well? So that'll be realized, hey, this is repeatable. There is a project build. When did you have that a hall moment in that realization? Yeah. So part of it was, you know, we were training these models on production, like basically it's saying, what are all these edits, the retries that are happening in the product and learning from that at Windsor? And then combined with that, so my co-founders Michael was at DeepBine as well."
+    },
+    {
+      "timestamp": 384,
+      "text": "他当时在从事Gemini Robotics的研发。而且他们也开始看到同样的现象：你真的可以把这些机器人部署到现实世界中，搭建持续学习的基础设施，基本上让这些机器人每天都能更新。Arjun当时在苹果负责Vision Pro的项目，他说的情况也很类似：我们怎么把艺术家的反馈利用起来，",
+      "original": "He was working on Gemini Robotics. And they're starting to see the same thing where you could actually deploy these robots in the real world, build continual learning infrastructure to basically allow these robots to update every single day. And then Arjun was at Apple working on Division Pro. And the same thing was he was basically saying, how can we take artist feedback and use that"
+    },
+    {
+      "timestamp": 404,
+      "text": "应用到多模态基础模型上？所以从某种意义上说，我们所有人其实都在解决这个宏大的对齐问题：如何真正把现实世界的反馈用来改进模型？问题是，我们当时都在大型研究实验室里。于是我开始意识到，好吧，持续学习将会是下一个学习范式。有没有办法让我在实验室体系内实现这个目标？",
+      "original": "for multimodal foundation models? So in one way or another, all of us were basically figuring out this grand alignment problem of how do you actually take this feedback from the real world and improve the models? The problem is we were all at these big research labs, right? And so I started to realize, okay, continual learning is going to be the next learning paradigm. Is there a way that I can actually do this within the labs?"
+    },
+    {
+      "timestamp": 426,
+      "text": "而我很快发现的是，在DeepMind，我们的全部精力都集中在训练一个庞大的模型，然后把这个模型分发给全世界所有人。这显然一直是各行各业的成功商业模式。但如果你想拿一个模型，为单个人进行定制，然后只把这一个模型分发给那一个客户——比如我们的平台为Harvey所做的那样——那需要极其庞大的基础设施，",
+      "original": "And the thing I very quickly realized is at DeepBine, our entire focus was training one massive model and then distributing that one model to everyone in the world. And that's been a winning business model obviously across the board. But if you want to basically take one model, customize that for a single person, and then distribute that one model just for that customer. Like for example, what our platform does with Harvey, that is an immense amount of infrastructure"
+    },
+    {
+      "timestamp": 454,
+      "text": "一个大实验室不可能只为一个客户去搭建这些。好，那就以Harvey为例，谈谈你们为他们做了什么。Harvey在此之前一直是在前沿闭源模型之上构建的，对吧？他们在此基础上打造了令人惊叹的界面和产品，帮助了全球大量的律师事务所。但他们意识到，自己积累了海量的知识、数据和各种",
+      "original": "for a massive lab to build just for one customer. Yeah, talk about what you guys have done with Harvey. Maybe as an example. So Harvey basically they were up until now writing on top of the frontier close source models, right? And they've been able to build incredible interfaces and products on top of that that help tons of law firms in the world. But what they realized is they have an immense amount of knowledge of data of all of this"
+    },
+    {
+      "timestamp": 478,
+      "text": "细微经验，能够真正看清律师事务所到底在乎什么。还有在这个领域深耕30年所积累的经验。而使用前沿模型时，他们却无法把这些数据拿来为自己所用。于是他们意识到，嘿，好吧，他们可以利用手中所有的专家信息，构建出——比如他们发布的一个法律智能体基准测试。",
+      "original": "nuance built up that they are actually able to see what the law firms actually care about. And the built up experience of just 30 years of working in this domain. And with using frontier models, they're unable to actually take that data and use that to their advantage. And so what they realized is, hey, okay, they're able to construct, for example, a legal agent benchmark and what they released and using all of the expert information that they have."
+    },
+    {
+      "timestamp": 504,
+      "text": "而如果他们能够获得用这些数据训练模型的权力，那他们就能掌控自己的命运。通过Trajectory，他们成功训练出了一个成本低6倍的模型。准确率从开源模型的约4%提升到了约18%。显然，他们能做的还有很多，提升空间仍然巨大。但这样一来，他们突然拥有了研究实验室般的能力。",
+      "original": "And then if they get the power to basically use that data to train a model, then they get to shape their own destiny. So with trajectory, what they were able to do is train a model that is six times cheaper. And it goes from around 4% accuracy for an open source model to around 18%. And this is, there's still so much room to grow, obviously, what they're able to do. But now suddenly get the power of a research lab."
+    },
+    {
+      "timestamp": 528,
+      "text": "更重要的是，这些模型的成本只有前沿模型的六分之一。因此你能够消耗多得多的token来完成这些任务。那么，你们为什么选了Trajectory这个名字？它和这个持续学习的概念有关吗？你们是怎么选定这个名字的，它如何契合你们正在做的事情？是的，说起来很有意思，因为现在整个世界都非常关注token。",
+      "original": "And on top of that, the nice part is these models end up being six times cheaper than the frontier. And so you're able to expend so many more tokens to achieve these tasks. So you pick the name trajectory. It's related to this continuum concept. How did you pick the name and tell us how it fits into what you guys are doing? Yeah, so it's funny because the world right now is very focused on tokens."
+    },
+    {
+      "timestamp": 547,
+      "text": "我认为很多人把token当作工作的单位。但如果你想想我们与他人的交流方式，我并不会去数你实际说了多少个词，对吧？和同事共事时，我们更多是在思考一项任务或一条轨迹。而这才是我真正想要达到的工作单位。在强化学习中，它基本上就是rollout的同义词，也就是你在训练",
+      "original": "And I think a lot of people view tokens as a unit of work. But if you think about the way that we interact with other humans, I'm not counting the amount of words that you're actually talking about, right? And with co-workers, we a lot of the time are thinking about a task or a trajectory. And that's the unit of work that I really want to get to it. In RL, it basically is synonymous with a rollout or what you would actually do in a training"
+    },
+    {
+      "timestamp": 572,
+      "text": "流程中实际执行的东西。而在持续学习中，你有一个包含rollout引擎和训练器的强化学习训练流程。rollout引擎基本上就像在模拟环境中执行大量rollout；而在现实世界的持续学习中，你的rollout引擎就变成了现实中的推理和token。于是突然之间，你的轨迹就成了那些具有经济价值的任务。",
+      "original": "stack. And with continual learning, you have an RL training stack that's like a rollout engine and a trainer. A rollout engine is just like in a simulation basically like doing a bunch of rollouts and doing these trajectories in the real world for continual learning. Your rollout engine becomes just the inference and the tokens in the real world. And now suddenly your trajectories are the tasks of economic value that are happening."
+    },
+    {
+      "timestamp": 596,
+      "text": "所以我希望这种范式能够传播开来，让我们所思考的工作单位变成一条轨迹。除此之外，我认为对于不太理解强化学习的人来说，这个名字也很妙，因为我们实际上是在让企业拥有自己的发展路径，真正自主成长。所以我觉得它有很好的双关意味。我能不能说，我很喜欢把轨迹当作经济上",
+      "original": "And so I want this basically paradigm to propagate where the unit of work that we think about is a trajectory. Beyond that, I think for also people that don't understand RL, it is also super nice that we are basically letting companies just own that path and really grow on their own. So I think it has this nice double entendre. And can I say, I like the, I like this idea of a trajectory is like a unit of economically"
+    },
+    {
+      "timestamp": 617,
+      "text": "有价值的工作单位这个理念。你还有几次提到过“什么是好的表现”，这听起来有点像评估或基准测试。持续学习的核心要素是什么？或者说，构成它的关键成分有哪些？好。我们在Trajectory的目标就是尽量精简这些要素，让它真正做到——你只要知道什么是好的表现就行了。不过眼下，企业还需要很多组件，而我们作为产品方",
+      "original": "valuable work. You've also a couple of times talked about what does good look like, which kind of sounds like an eval or a benchmark. What are the core primitives for continual learning or what are the key ingredients that kind of go into this? Yeah. So our goal at trajectory is to actually limit these ingredients so that it is literally adjust, you know what good looks like. However, right now, there are a lot of components that companies need and then we as our product"
+    },
+    {
+      "timestamp": 645,
+      "text": "也努力弥合这一差距，让这一切尽可能简单。作为一家企业，你现在需要具备几样东西。首先，你需要能够追踪生产环境中发生的所有轨迹。已经有很多AI原生公司完成了这种转型：它们记录的不仅仅是主智能体的调用，还包括所有子智能体、产品中正在发生的事情，",
+      "original": "as well try to bridge that gap and make that as easy as possible. So right now as a company, you need a couple of things. Then you need to be able to trace all of your trajectories that are happening in production. And there's lots of AI native companies that have gone through this transformation where they're logging not just the main agent call, but also all the sub agents, what's happening"
+    },
+    {
+      "timestamp": 665,
+      "text": "以及用户给出的任何反馈。理想状态下，你会得到一个关于这一切的完美时间线，方便你进行追踪。这是第一步。就这一点而言，现在大家具体是怎么做的？这些追踪数据存在哪里？是这样，我认为整个持续学习的生态系统需要很多参与者来共同搭建这些基础设施。",
+      "original": "in the product as well. Any feedback that the user is giving the ideal world as you get this kind of perfect timeline of all of those things so that you can track them. So that's the first step. And just on that, what are people doing that in today? Like where do those traces live? Yeah. So I think the entire ecosystem of continual learning needs to be a lot of players that basically build up all this infrastructure."
+    },
+    {
+      "timestamp": 689,
+      "text": "有些公司是在内部自建的，但市面上也有很多优秀的产品，比如LangChain、Braintrust、Raindrop，你可以把它们接入你的基础设施或生产环境的智能体，然后追踪所有这些数据。所以我们发现，很多AI原生公司会使用这些产品来完成第一步。",
+      "original": "So some companies are doing this in house, but there's also a lot of great products out there like chain, like brain trust, raindrop where you can basically plug into your infrastructure or your production agents and then basically trace all of these things. So what we're finding is a lot of AI native companies will use a lot of these products in order to get that first step out of the way."
+    },
+    {
+      "timestamp": 709,
+      "text": "好，所以我们有了追踪数据。这是第一步。第二部分是让这些数据可以重放。你需要某种基础设施，能够说：嘿，好吧，对于我在生产环境中看到的一条轨迹，我如何将它重放给任何大语言模型，看看什么是好的表现，或者目前也用于训练。这也是企业需要投入一定精力的地方。而我们的产品让这一步变得非常容易，",
+      "original": "Okay. So we got traces. That's traces. The second part is then making these replayable. You need some sort of infrastructure to say, Hey, okay, given a trace that I've seen in production, how can I actually then replay that for any of L to see what good looks like or right now for training as well. And so that's where companies also need to invest some sort of time. What we make really easy in our product as well is to bridge that gap."
+    },
+    {
+      "timestamp": 735,
+      "text": "帮你弥合这个差距。只要你带来你的追踪数据，然后说：好的，这是我可能想要的环境概念——用更技术性的术语来说，就是一个Dockerfile或某种系统需求——那么你基本上就能重放整条轨迹。这就是第二部分。然后第三部分是实际的修改和算法。我认为这正是企业很难在内部自行实现的部分，基本上就是",
+      "original": "And so if you bring your traces and you say, Okay, here's just the concept of an environment that I might want in more technical terms that's a Docker file or some sort of system requirements, then you can basically replay that entire trace. So that's the that's the second part. And then the third part is then the actual modification and the algorithm. And I think that's where it's really difficult to do this in-house as a company is basically"
+    },
+    {
+      "timestamp": 762,
+      "text": "整个训练栈、整个损失函数、奖励函数，所有这些需要搭建起来的组件，才能把这些任务转化为模型真正的改进。所以这就是我们一开始想要抽象掉的主要部分。再补充两点关于抽象的内容：到目前为止已经抽象了什么？接下来是什么？更远的未来又是什么样的？",
+      "original": "the entire training stack, the entire loss function, the reward function, all of these sort of components that need to be built up to translate these tasks into actual improvements for the model. And so that's the main part that we want to abstract away off the bat. Two point on abstracting away some of that. What has been abstracted thus far? What's next? What's kind of further out?"
+    },
+    {
+      "timestamp": 784,
+      "text": "也就是说，这个产品是如何随时间逐步成型的？现在主要的方式是：你提供轨迹（traces）、奖励，以及某种意义上的环境。这里有两个需要大量人工工作的部分，一是环境——也就是真正构建出一个匹配真实生产环境的东西。而且很多时候，创建一个完美的环境实际上是不可能的。对。第二个部分就是奖励。",
+      "original": "Like how does this product come together over time? Right now it's mainly you bring traces and reward and some notion of an environment. The two parts here that require a bunch of manual work is the environment actually constructing this thing that matches the real production. And a lot of the time it's actually impossible to create a perfect environment. Right. And then the second part is reward."
+    },
+    {
+      "timestamp": 811,
+      "text": "很多时候，法律工作流或投行工作流并没有某种完美的、可验证的奖励可以用来训练。所以这两个领域是我们在研究方向上真正重点推进的。先说环境。现在有一个叫 GRPO 的算法，它是目前主流的后训练（post-training）算法。你基本上需要做的是——想象一下一个玩家在电子",
+      "original": "A lot of the times a legal workflow or investment banking workflow doesn't have some perfect verifiable reward that you can train off of. And so these are the two areas that we're really pushing on the research side. So for the environment there's an algorithm called GRPO. That's the main kind of post-training algorithm that exists right now. What you need to do there is you basically like imagine you have a player that's in a video"
+    },
+    {
+      "timestamp": 835,
+      "text": "游戏里，在许多平台之间跳来跳去，最后会得到某个奖励。在 GRPO 中，你需要做的是对比同一个任务、同一个游戏关卡，而这个任务需要执行八次或十六次，我们把这称为一个\"组\"（group）。问题在于，人类很多时候并不需要把完全相同的",
+      "original": "game. And it's basically going around and hopping around a bunch of platforms. And then at the end of the day you get some reward. What's needed here in GRPO is basically comparing like the same task, the same level of the video game. And you need to play that out eight times or 16 times. And we call that a group. Now the thing is with humans a lot of the time we don't need to replay the exact same"
+    },
+    {
+      "timestamp": 856,
+      "text": "环境反复重演一遍又一遍——我们只是身处这个世界中体验、进行一次 rollout。所以我们的目标是：能否修改 GRPO 这个算法，让它达到我们所谓的\"组大小为一\"（group size one）的状态，而不是需要一个十六次组成的组。我们在这方面已经取得了很大进展——现在如果你有一万条轨迹，而它们全部来自不同的任务，我们实际上可以仅从那",
+      "original": "environment over and over again. We're just in the world experiencing and doing one roll out. And so the goal is could we modify a GRPO as an algorithm to get to a world where it is what we call group size one instead of needing a group of 16. And so we've made a lot of strides here where now if you can take 10,000 trajectories and basically they're all from different tasks we can actually learn from just that"
+    },
+    {
+      "timestamp": 880,
+      "text": "一次行为、那一次 rollout 中学习。所以我们发布了一篇关于进入这种\"组大小为一\"范式的博客文章。这实际上就消除了对环境以及所有相关基础设施的需求。第二个部分是奖励。这也是另一个问题所在——假设我又有一万条轨迹，默认的做法是我需要对每一条轨迹都进行标注，说明这是",
+      "original": "one behavior or that one roll out. And so that's one algorithm that we actually released a blog post about is going into this group size one paradigm. And so that actually eliminates the need for an environment and all of this infrastructure that needs to be built out. The second part is for reward. And so this is another factor where let's say I have again 10,000 traces. The default is that I need to go and label every single one of those traces to say here's"
+    },
+    {
+      "timestamp": 908,
+      "text": "一个可验证的奖励，或者说这就是\"好的样子\"。这是可行的，只是工作量很大。所以现在我们的目标是：如何真正减少所需的时间，用少得多的工作量来实现这个\"什么是好\"的概念。我们发现的是：假设我有一万条轨迹，如果我能聪明地选出其中一百条，它们基本上能代表这全部",
+      "original": "a verifiable reward or here's what good looks like. And this is tractable. It's just a lot of work. And so now our goal is how can we actually reduce that amount of time needed to take this notion of what good looks like and do that in much less amount of work. So what we've realized is let's say I have 10,000 traces. If I can smartly select a hundred of them that are basically representative of all of"
+    },
+    {
+      "timestamp": 932,
+      "text": "一万条，然后让客户或用户进行密集标注——也就是说，只为这一百条轨迹提供\"什么是好\"的标准、评分准则（rubric）或可验证的条件。然后我们要做的，就是训练一个\"元评分器\"（meta-grader），从这一百条的行为中学习，并推广到那一万条。这样你就能得到一个非常干净的接口，让你可以把这个奖励",
+      "original": "these broader 10,000 and then have the customer or the user basically dense. And so we say, okay, here's what good looks like. Here's a rubric or verifiable criteria for just those 100 traces. And then what we can do is basically train a meta-grader that learns from those behaviors of the 100 to the broader 10,000. And with that, you get a really clean interface that allows you to just propagate this reward"
+    },
+    {
+      "timestamp": 956,
+      "text": "全面地传播开去。当然，这个方向上它并不是完美的解决方案。真正理想的目标，其实是有一个可观测性（observability）界面，让你能说：这是我的智能体擅长的五件事，这是它不擅长的五件事，我只要把这五件事圈出来，然后点\"训练\"。这就是我想要达到的世界，也是我们正在推进的研究方向。",
+      "original": "across the board. So I think obviously it's not the perfect solution in that direction. The ideal goal actually is that you have some sort of observability interface where you're like, here is the five things my agent's good at. Here is the five things that's bad at. And I just circle those five things and hit train. That's the world I want to get to. And that's where we're pushing that research direction and."
+    },
+    {
+      "timestamp": 975,
+      "text": "非常棒。所以你们刚刚发布了一个产品来做其中一些事情。给我们介绍一下这个产品吧。你们在产品中真正看到了什么？它是面向谁的？是的。到目前为止，训练这些模型需要一个庞大的研究团队、大量的时间和大量的算力。我们想做的是打造一个最简单、最直观的界面，来训练模型，并针对你关心的内容进行定制。",
+      "original": "Very cool. So you have a product that you just released to do some of this. Tell us about it. What are you really seeing in the product and who is it for? Yeah. Up until now it's taken a massive research team, a ton of time in a ton of compute in order to train these models. What we wanted to do is just make the easiest and most intuitive interface to train models and customize them for what you care about."
+    },
+    {
+      "timestamp": 996,
+      "text": "所以我们发布的 Trajectory 平台基本上是一个非常简单的系统：你可以导入你的智能体轨迹和\"什么是好\"的标准。它是一个一键训练界面，只需输入几个智能体提示词（prompt），然后你就可以对模型进行评估（eval），并在同一个地方完成部署。我认为这个产品最神奇的地方在于——我们很多产品哲学其实来自苹果。",
+      "original": "And so trajectory, the platform that we released is basically a very simple system where you can take your agent traces and what good looks like. It's a one click train interface that just takes a couple of agent prompts and then you can evil the model and then deploy it all in one place. And I think the really magical part about this. A lot of our philosophy in product actually comes from Apple."
+    },
+    {
+      "timestamp": 1021,
+      "text": "在 2000 年代早期，你有能上网的电脑，也有能打电话的手机。我觉得没有人真正想到把这两者结合起来，直到苹果说：如果把互联网放进一个手持设备，把两者结合起来会怎样？我认为我们做的正是同样的事情——把训练、评估和部署放在同一个地方，",
+      "original": "And when in like the early 2000s, you had a computer that had access to the internet and you had a phone that you can make phone calls. And I think no one really thought to put the two together until Apple said, okay, what if you actually put the internet on a handheld device and combine the two? And I think by doing this of basically putting training, evil and deployment in one place,"
+    },
+    {
+      "timestamp": 1044,
+      "text": "让每个人都能极其简单地完成这些操作。然后你就可以形成闭环：把训练好的模型上传回生产环境，收集新的轨迹。这突然就变成了一种神奇的范式，我认为每家公司很快都会采用它。非常棒。这个产品面向的是谁？你们今天理想的客户是什么样的？是的。我们想做的是，为那些已经把智能体",
+      "original": "making that just dead simple for every single person to do. And then you can close the loop and basically now upload that model back to production. Gather new traces. It suddenly is this magical paradigm that I think every single company is going to adopt very soon. Very cool. Who is the product targeted at? Like who is the ideal customer for you guys today? Yeah. So what we want to do is make this very simple for companies that have already their agent"
+    },
+    {
+      "timestamp": 1068,
+      "text": "框架（harness）搭好的公司简化这一步。他们已经在这一步花了很多时间。而接下来的那一步——修改其中最有价值的部分，也就是模型——我们让它变得超级超级简单。所以现在这个产品主要面向的是 AI 原生公司，比如 Harvey 和 RoGO，还有一些更大的公司，比如 Nvidia，都已经在使用这个平台。但接下来的目标，是我想超越模型本身。",
+      "original": "harness in order. They've spent a lot of time there. But that next step of basically modifying the most valuable part, which is the model, making that super, super easy. So right now what the product is meant for is mainly AI native companies like Harvey and RoGO and some larger companies as well like Nvidia are already using the platform. But the next step after this is I want to also move beyond just the model."
+    },
+    {
+      "timestamp": 1092,
+      "text": "另一个重要的部分是框架（harness）。因为我认为模型带来的是效率——它给你一个已经把某个任务看过一百次或一千次的模型，让它更快、更便宜、更可靠。但框架带来的是新的能力：有没有什么是以前不可能做到的？我认为很多正在采用 AI 的大公司，他们也还没有做",
+      "original": "So another important piece is the harness as well. Because I think the model gets you efficiency. It gets you a model that has seen a task a hundred times or a thousand times over and making that faster, cheaper and more reliable. But a harness gets you also is new capabilities. Is there something that was not possible before? And I think a lot of larger companies that are adopting AI, they also haven't done their"
+    },
+    {
+      "timestamp": 1118,
+      "text": "优化框架的工作——比如针对子智能体（sub-agents）的优化，或者从最前沿模型的 token 中榨取最后一公里的价值。所以最终的图景可能是：你只用像 Fable 这样的前沿模型处理 10% 的任务，而在剩下 90% 的时间里，你可以智能地路由到你训练过的模型，它效率高得多，还能带来更好的利润率。给我们讲讲到目前为止你与客户合作的一些故事吧。",
+      "original": "work to optimize the harness for sub agents or for basically squeezing out that last mile even out of the frontier tokens. And so the eventual world is maybe you use a frontier model like Fable for 10% of tasks. And then for 90% of the time, you can smartly route to a model that you've trained that is far more efficient and also gets you better margins. Tell us some stories about some of the customers you work with so far."
+    },
+    {
+      "timestamp": 1140,
+      "text": "你在Harvey这个问题上给了我们一点提示，能不能再多举几个例子？好的，这里有一个很有意思的案例是RoGO。我认为RoGO在智能体上采用了一种非常有趣、而且我认为会成为未来主流的范式。现在人们使用智能体的方式基本上是同步的，对吧？你给智能体一个提示，它去执行任务，然后回来汇报结果。而RoGO真正关心的，是不再要这种啰啰嗦嗦、",
+      "original": "You give us a little hint at Harvey, but maybe a couple more examples. Yeah, so one really interesting one here is RoGO. And I think RoGO is taking a very interesting paradigm to agents that I think will become the future. So right now the way people use agents are very much like synchronous, right? You prompt the agent. It goes and does its thing. And then it comes back. And RoGO is very interested in is not just like this kind of verbose model that will go"
+    },
+    {
+      "timestamp": 1170,
+      "text": "动不动就输出一大堆废话的模型，对吧？他们想要的是一个非常简洁清晰的金融智能体，能够真正完成你在意的工作。它可以自主地在后台处理一些事情，然后回来时非常高效。所以说，Trajectory的目标，本质上就是定义好“什么叫做得好”。对RoGO来说，他们还追求一种“智能密度”的理念。",
+      "original": "and basically like spit out a bunch of garbage, right? What they want is just like a very concise and clear finance agent that basically like does the work that you care about. It can autonomously do things on the side, but then it comes back and is very efficient. And so what the goal of trajectory is is to basically say, okay, RoGO, what good looks like for them is they also want the idea of intelligence density."
+    },
+    {
+      "timestamp": 1193,
+      "text": "他们希望一个模型能完成同样的任务，但比前沿模型的效率高得多。他们拥有实现这一目标的数据。因此，Trajectory能为他们做的，就是训练出一个在token使用上效率高出数倍的模型，这个模型同时也更便宜、更快，而且在他们关心的指标上还能持续提升。",
+      "original": "They want the idea that a model can do the same task, but do that far more efficiently than the frontier models. They have the data to do that. And so what trajectory what they're able to do is train a model that is several times more efficient in terms of its tokens and also happens to be cheaper and faster, but then is also able to gain and climb on the things that they care about."
+    },
+    {
+      "timestamp": 1214,
+      "text": "非常棒。好，我们聊了一点关于GRPO中组大小为一的内容。接下来呢？持续学习会走向何方？嗯。我们目前谈的大部分内容，主要是帮助这些公司把“什么叫做得好”转化为模型的改进。我认为，要真正达到那种理想状态——人类从真实世界中学习",
+      "original": "Very cool. Okay. So we talked a little bit about like group size one with GRPO. What's next? Like where is continual learning headed? Yeah. A lot of what we've been talking about right now is mainly just helping these companies like translate over what good looks like for them into improvements for the model. I think to get to this true world where humans, we are extremely efficient about learning"
+    },
+    {
+      "timestamp": 1238,
+      "text": "的效率极高，而且我们天生就对世界抱有内在的好奇心——我认为这是让智能体真正通过持续学习实现自主学习所缺失的一环。现在的模型是这样的：它们执行任务，但实际上不会积累任何经验，也不会从真实世界中学到什么。而想想人类，比如说我在扔橄榄球，对吧？",
+      "original": "from the real world. And we're able to have, I think, inbuilt curiosity as well about the world. And I would say that's kind of one of the missing pieces to get us to agents actually learning autonomously on their own via continual learning. The model is right now. They do a task, but they don't actually accumulate any experience or learn anything about the real world. Whereas if you think about, like, let's say I'm throwing a football, right?"
+    },
+    {
+      "timestamp": 1266,
+      "text": "作为人类，如果我从来没见过橄榄球，我其实完全不知道会发生什么。但扔了一百次之后，我突然就建立起了这种直觉，对吧？重要的是，我觉得人类在小时候总是在不断地探索世界。我们看到足球、看到橄榄球，就会去尝试各种玩法，来建立这种",
+      "original": "I feel like as a human, maybe if I've never seen a football before, I actually have no idea what's going to happen. But I do that a hundred times over and now I suddenly build this heuristic, right? And the important part is, I think with humans, like as kids, we are constantly exploring the world. We see a soccer ball, we see a football, and we kind of just try out things to build this"
+    },
+    {
+      "timestamp": 1288,
+      "text": "心智模型。这让我们变得非常聪明。而现在的智能体完全不具备这一点。所以我们花了很多心思去思考，到底该如何量化好奇心？我觉得有一个很有意思的思考角度，就是强化学习中有个概念叫马尔可夫决策过程。它基本上是说，你可以把世界刻画为一堆“状态-动作”对。",
+      "original": "mental model. And that makes us incredibly intelligent. Whereas with agents that doesn't exist right now. And so we've done a lot of thinking in how do you actually quantify curiosity? And I think one interesting way to think about this is, so there's this idea in RL called a Markov decision process. And it's basically you can, you can characterize the world as a bunch of state action pairs."
+    },
+    {
+      "timestamp": 1313,
+      "text": "比如一个状态是：我手里拿着球。然后一个动作是：我把它扔出去。接下来的状态就是：球最终落在哪里？现在的大语言模型真正擅长的，基本上就是直接从状态零跳到状态一。它们本质上是下一个词预测器，对吧？但缺失的恰恰是中间那部分——当你从状态零转移到状态一时，那个转移函数到底是什么。",
+      "original": "So a state is like, I'm holding the ball in my hand. And then an action is, I throw it. And then the following state is where does the ball end up? What LLMs right now are really good at is basically going straight from state zero to state one. They're next token predictors, right? But what's missing is that intermediate part of what is that transition function when you actually like go from S one or S zero to S one."
+    },
+    {
+      "timestamp": 1339,
+      "text": "那个转移过程究竟是怎样的？而目前的大语言模型并没有办法对它进行编码。所以我认为这里有意思的地方在于，人类非常清楚自己什么时候不了解世界的某个转移函数。我们会说，我要想办法搞清楚这个转移函数到底是什么。我觉得这正是好奇心的来源所在。所以，如果有一种方法能够量化——“这是我现在所有不了解的",
+      "original": "What is that transition function that happens? And LLMs don't really have a way of encoding that right now. So I think the interesting thing here is with humans, we are very aware of when we don't know what a transition function is the world. And we say, I'm basically going to try to figure out what this transition function is. And I think this is where curiosity comes in. And so if there's a way to basically quantify, here's all of the world that I don't know"
+    },
+    {
+      "timestamp": 1365,
+      "text": "世界”，而作为智能体，我的目标是搞清楚：如果我执行这个任务，会发生什么？并由此建立这种心智直觉——那么我认为我们就在开始解决这个好奇心问题，迈向一个智能体能够自主学习、持续从世界中学习的时代。那你怎么确保智能体的好奇心与用户的目标保持一致？其实这正是我非常热衷于",
+      "original": "about right now. And my goal as an agent is to figure out if I do this task, what happens? And build this mental heuristic. Then I think we are starting to solve this curiosity problem and get to a world where you can autonomously kind of learn and continually learn from the world. How do you make sure that an agent's curiosity is aligned with the users objectives? So I think that's actually one of the reasons why I am very passionate about working on"
+    },
+    {
+      "timestamp": 1393,
+      "text": "持续学习研究的原因之一。目前的研究似乎在朝着两个方向发展：一个是RSI（递归自我改进），另一个是持续学习。这两者紧密相连，对吧？是非常相似的概念。它们本质上都是在回答：智能体到底如何从经验中学习？但RSI的思路是把一个模型放进黑盒里，基本上",
+      "original": "continual learning. So there's two kind of directions that it seems like research is going right now. There's RSI recursive self improvement and there's continual learning. And both of these are very tightly tied together, right? Are very similar concepts. They're essentially just how does an agent actually learn from experience? The thing is RSI is all about taking a model, putting it in a black box and basically"
+    },
+    {
+      "timestamp": 1417,
+      "text": "把它打造成最优秀的AI研究员，让它能够改进自身，对吧？但这其实是一个挺可怕的未来，因为它恰恰引出了一个问题：这些模型和智能体真的会保持对齐、真正把人类的最佳利益放在心上吗？而我认为持续学习采取的是一种截然不同的思路：我要从经验中学习，但从的是与人类真实交互的经验，然后",
+      "original": "making it the best AI researcher itself so that it can improve itself, right? But this is kind of a scary world, right? Because it exactly begs a question of are these models and agents actually going to be aligned and have the best interests of humans in mind? Where I think continual learning takes a very different approach is it says, I want to learn from experience, but learn from the experience of actually interacting with humans and then"
+    },
+    {
+      "timestamp": 1441,
+      "text": "在他们设定的、他们想要完成的任务上不断变强。我认为关键区别就在这里：你需要设计算法，让这些模型始终把人类留在回路中。我不希望最终出现智能体失控的局面，而实现这一点的方法就是坚持走这条对齐之路。你们在产品、研究和方向规划上做了很多独特的尝试，",
+      "original": "getting better at the tasks that they set out and that they want to do. And I think that's where the key differences is you need to allow these models and build the algorithm so that it keeps humans in the loop. I don't want to end up in a world where these agents are going rogue and I think the way to do that is to keep on this alignment path. You guys have done a bunch of unique things across product and research and directory"
+    },
+    {
+      "timestamp": 1463,
+      "text": "把这两半整合成了一个整体。多讲讲在Trajectory做构建有什么独特之处，以及你们汇聚了哪些人才来实现这一切。好的，我们最酷的地方在于身处前沿研究与产品的交汇点：我们既需要修改核心算法，才能真正实现从世界中学习，",
+      "original": "to bring these two halves of the whole together. Tell us more about what makes building at trajectory unique and who are some of the people you bring together to make it happen. Yeah, so the cool part that we are sitting in is the intersection of frontier research and product where we have to modify the core oral algorithms in order to get to a place where you can actually learn from the world, but also package that into a really beautiful"
+    },
+    {
+      "timestamp": 1487,
+      "text": "同时又要把它打包成一个非常漂亮、简洁的界面，供人们训练这些模型。我们组建的研究团队中，有人曾参与过Gemini 3和Gemini Robotics（比如联合创始人），也有人在OpenAI参与过GPT-4o的开发，还有人在MSL构建过使用基础设施。而在产品这边，我们也有曾在Stripe构建支付SDK这类可扩展基础设施的人。",
+      "original": "and clean interface for people to train these models. And so some of the research team that we've built had contributed to like, for example, the co-founders to Gemini 3 and Gemini Robotics, other folks to GPT-4O at OpenAI and building use infrastructure at MSL. But then on the product side as well, having people that have built scalable infrastructure at Stripe for payment SDKs."
+    },
+    {
+      "timestamp": 1510,
+      "text": "另外还有Netflix最年轻的设计工程师这类人才。我认为正是在这些人的交汇之处，魔法才开始发生。至于团队的组织方式：通常情况下，研究栈是公司某个角落里的一坨“意大利面条式”的代码库，而产品则是构建得比较完善的。而我们所做的，是把训练代码库也进行了产品化。",
+      "original": "Also we have the youngest design engineer at Netflix. These sort of people and I think the intersection between them is where the magic starts to happen. So the way we've actually structured the team, normally you have like a research stack that's this spaghetti code base in one corner of the company. And then you have the product that's kind of well built out. So what we've done is actually productionize the code base for training as well."
+    },
+    {
+      "timestamp": 1533,
+      "text": "这意味着微服务、Kubernetes 扩展、训练器每一个部分的自动扩缩容，还有 rollout 引擎。在设计方面也是如此，我们的设计工程师不断地启动训练任务，并深入理解研究人员所经历的一切。我觉得这是一个非常有趣、很酷的领域。而很多这些工作之所以成为可能，正是因为前沿编码智能体的出现。",
+      "original": "So this means microservices, Kubernetes scaling, auto scaling of every single part of the trainer, the rollout engine. And then on the design side as well, our design engineers are kicking off training runs all of the time and understanding deeply what the research experiences. I think this is a really interesting and cool place to be in. A lot of this is also only possible because of frontier coding agents."
+    },
+    {
+      "timestamp": 1556,
+      "text": "实际上，现在我们大部分时间都花在白板讨论上，会花很多时间去争论系统设计。而具体的实现就只是一条由智能体组成的“软工厂”流水线，它们会进去把东西真正实现出来。所以在这里构建产品并不容易。在持续学习的世界里，产品构建者的角色是什么？我认为作为产品构建者，你应该思考的是如何真正把这些",
+      "original": "Actually most of the time now we are spending our time whiteboarding and we'll spend a lot of time just arguing about system design. And then the actual implementation is just a softer factory of agents that will go in and actually implement it. So building a product here is not easy. What is the role of a product builder in a world of continual learning? I think as a product builder, you should be thinking about how you actually take these"
+    },
+    {
+      "timestamp": 1579,
+      "text": "轨迹和真实世界的经验利用起来，让产品开始自主地塑造和改进自己。所以我们是从模型的轨迹入手的，我认为在这方面还有很多有趣的工作可以做。最终这将是模型和 harness（执行框架）本身都在自我改进。而且我认为一旦有了 harness，产品就会变得越来越 AI 原生化。",
+      "original": "traces and experience in the real world and start to shape and improve the product autonomously. So we're starting with the model right for trajectory. And I think there's some interesting work to do there. Eventually that will be the model and the harness and basically self-improving both of those. And I think once you have the harness and products are becoming more AI native."
+    },
+    {
+      "timestamp": 1599,
+      "text": "对于很多这样的公司来说，harness 正在成为产品的大部分。如果你拥有改进 harness 进而改进产品的权利，那么你就拥有了改进整个公司、让整个公司自我提升的权利。我认为到那时，产品和产品构建者就会变得几乎像园丁一样。你有一株植物，它会自己自主地生长。",
+      "original": "And so the harness is becoming most of the product for a lot of these companies. Well, and if you have the right to self-improve the harness and then the product, then you have the right to improve and self-improve the entire company. And I think there are then products and product builders start to become almost like a gardener. You have your plant and it's going to grow autonomously on its own."
+    },
+    {
+      "timestamp": 1624,
+      "text": "而作为产品构建者，你的目标基本上就是在地里搭好这些支架，标明“我希望把我的产品塑造成这个样子”。我认为这将是一个非常令人兴奋的世界：你只需把产品推给几百个用户，它就会自己成长。到那时，基本上你只需把自己的品味注入到公司成长的方向中。我觉得那将是一个非常激动人心的世界，各家公司都应该开始朝这个方向",
+      "original": "And your goal as a product builder is to basically just set these trellises in the ground of here is where I want to shape my product. And I think this is going to be a very exciting world where you can just put a product out to a couple hundred users. It's going to grow on its own. And now we're going to have basically you just imbue your taste into where the company grows. I think that's going to be a very exciting world and companies should kind of start building"
+    },
+    {
+      "timestamp": 1645,
+      "text": "努力。对于正在收听、心想“哇，trajectory 听起来是个很棒的工作地方”的人来说，你的卖点是什么？为什么有人会想在 trajectory 工作？我觉得有几点。首先，持续学习作为范式，是下一个学习范式。你所能想到的上一时代的任何巨头公司，比如谷歌、亚马逊或 Facebook。",
+      "original": "towards that. For somebody who's listening who's thinking boy, trajectory sounds like a cool place to work. What's the pitch? Like why? Why might somebody want to work in trajectory? So I think there's a couple of things. The first thing is continual learning as a paradigm is the next learning paradigm. Any massive company that you can think of of the previous age. So let's take Google or Amazon or Facebook."
+    },
+    {
+      "timestamp": 1670,
+      "text": "它们基本上都在做持续学习。想想推荐系统或广告系统，其理念就是从真实世界获取所有这些偏好，然后构建出用得越多就变得越聪明的在线系统。而我认为对于智能体来说，这种东西还不存在，而这正是 trajectory 想要立足的地方。我们目前是从产品的 V1 版本起步，它是一种非常简单的模型训练方式。",
+      "original": "They were all doing continual learning basically. If you think about like recommender systems or ads, the idea is taking all of these preferences from the real world and then creating online systems that can learn and get smarter the more they're used. And I think for agents that hasn't existed yet and that's exactly the place that trajectory I want to be in. We're starting with just V1 of the product, which is a very easy way to train models."
+    },
+    {
+      "timestamp": 1696,
+      "text": "但从整体上看，我希望它成为一个庞大的推荐系统，让每一个智能体都能契合企业的需求，并最终契合每一个用户的需求。我认为那将是一个从根本上令人兴奋的世界。还有很多工作需要做，而且我也认为要实现这一切，trajectory 并不是生态系统中唯一需要出色运作的公司。",
+      "original": "But in aggregate, I want it to be a massive recommender system of every single agent should be attuned to what companies want and what every single user eventually wants. And I think that's going to be a fundamentally exciting world to get to. There's a lot of work that needs to happen. And I also think trajectory is not the only company in the ecosystem that needs to work really well to make this happen as well."
+    },
+    {
+      "timestamp": 1719,
+      "text": "比如离我们两个街区远有 Modal，就在我们办公室旁边，专门做沙箱，为我们的很多基础设施提供支持。再往那边两个街区是 Thinking Machines，也在旧金山。我认为需要建立许多这样的公司，来为持续学习的运作提供全部基础设施。但我认为产品接口才是大量激动人心的工作可以发生的地方。",
+      "original": "You need like two blocks down from us as modal at our office that works on sandboxes. And that power is a lot of the infrastructure that we have. And two blocks down from that is thinking machines also in SF. And I think there's like all these sort of companies that need to be built to basically power all the infrastructure to make continual learning work. But I think the product interface is where a lot of the exciting work can happen."
+    },
+    {
+      "timestamp": 1742,
+      "text": "是的。几个月前我们初次认识你的时候，你提到过一个观点：当今世界，多亏了基础模型实验室，智能已经非常充裕；同时多亏了每天在众多不同领域辛勤工作的人们，经验也非常充裕。但这两者之间存在着巨大的鸿沟。而在某种程度上，持续学习正是弥合这道鸿沟的东西。",
+      "original": "Yeah. One of the things you said when we were first getting to know you many, many months ago was this idea that the world right now has plentiful intelligence thanks to the foundation model labs. And plentiful experience thanks to all the people who do hard work and lots of different domains every day. But there's this big gap between the two. And in some ways continual learning is kind of the thing that bridges that gap."
+    },
+    {
+      "timestamp": 1770,
+      "text": "它也是那种能够尊重人们积累的所有宝贵经验、并使其能够被基础模型产出的智能所理解的东西。我觉得这是你们所做之事的一种非常优雅而美好的诠释。由此引出的问题是：关于持续学习能把我们带向何方，你最乐观的愿景是什么？",
+      "original": "And it's kind of the thing that honors all of this earned experience that people have. And like makes it legible to the intelligence coming out of the foundation models. And I thought that was like a very kind of elegant and beautiful way to think about what it is you guys are doing. And then the question that that leads to is what is your most optimistic view of the future in terms of where continual learning can take us?"
+    },
+    {
+      "timestamp": 1795,
+      "text": "我很喜欢这个问题。一个很好的例子是亚当·斯密的《国富论》。在 18 世纪，我们身处一个人人都在做同样事情的世界，对吧？你会完成一个端到端的工作流程，可以称之为工匠模式。而他所阐述的理论基本上是：一个丰裕的世界需要专业化，你希望某个人不必总是在不同任务间切换，而是专注于他",
+      "original": "I love that question. A good example of this is Adam Smith's wealth of nations where we started out in the 1700s in this world where everyone was kind of doing the same thing, right? You would do this end-to-end workflow. You could call it an artisan. And what he theorized basically is a world of abundance needs specialization where you want someone to basically not be context switching all of the time and work on the thing that"
+    },
+    {
+      "timestamp": 1821,
+      "text": "已经积累了经验的那件事。而现在的 AI，似乎正处于这种前工业革命时代的社会，甚至可以说是一个狩猎采集式的社会，每个人都在一遍又一遍地做着同样的工作，我们都在向同一个技术神谕求问。我认为需要发生的是：进入一个不再只有一家汽车制造商、每一样东西只有一家厂商的世界，而是走向一个",
+      "original": "they've built up experience about. And it seems like in AI right now, we're in this pre-industrial revolution society. Or even a hunter gatherer is sort of society where everyone is just doing the same work over and over again. We're consulting one oracle of technology. I think what needs to happen is basically get to a world where it's no longer just one one manufacturer of a car, one manufacturer of like every single unit, but we get to a"
+    },
+    {
+      "timestamp": 1850,
+      "text": "专业化的世界，在那里每个人基本上都能定制 harness 和模型的每一个部分，这才是我们迈向丰裕世界的途径。而企业中真正采用 AI 的只有百分之一，这是有原因的。目前还有太多高度依赖人工的工作流程，本可以被自动化，并借助这些可以投入生产环境的智能体真正提升智能水平。",
+      "original": "world of specialization where everyone can basically customize every single part of the harness, the model, and that's where we get to a world of abundance. And there's a reason why only one percent of enterprises actually been adopted by AI. And there's so many workflows out there that are super manual and could be automated and actually increase intelligence based on all of these agents that could be in production."
+    },
+    {
+      "timestamp": 1875,
+      "text": "所以我的目标就是把这百分之一变成百分之九十九，让我们真正从当今世界上存在的这些积累起来的经验中学习。太棒了。Ronak，感谢你的到来。是的，非常感谢你们的邀请。",
+      "original": "And so my goal is to basically take that one percent and turn that into 99 percent so that we are actually learning from all of this built-up experience that lives in the world right now. Love it. Ronak, thanks for being here. Yeah, thanks so much for having me."
+    }
+  ],
+  "cover": "/covers/pod-2026-11-05-training-dat-a-model-for-everyone-how-ronak-from.jpg"
+}
