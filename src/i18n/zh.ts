@@ -37,6 +37,7 @@ export const ZH: Copy = {
   trial: "试刊",
   trialNote: "试刊，条数不完整",
   countItems: (n) => `${n} 条`,
+  moreInVertical: (n) => `另有 ${n} 条 →`,
   countEpisodes: (n) => `${n} 期`,
   newsTitle: "每日资讯",
   newsDeck: "按期归档。每天是同一份早报，四个板块的顺序不变。",

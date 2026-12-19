@@ -40,11 +40,13 @@ export function HomePage() {
   );
 }
 
+const HOME_VERT_LIMIT = 3;
+
 function LatestIssue({ issue, news }: { issue: IssueRecord; news: NewsItem[] }) {
   const { copy, lang } = useI18n();
   const items = issueItems(issue, news);
   return (
-    <section>
+    <section className="latest-issue">
       <div className="rule-head">
         <h2>{copy.latestIssue}</h2>
         <Link to={withLang(`/news/${issue.date}`, lang)}>{copy.readIssue}</Link>
@@ -53,17 +55,31 @@ function LatestIssue({ issue, news }: { issue: IssueRecord; news: NewsItem[] }) 
       <div className="vert-grid">
         {copy.verticals.map((vertical) => {
           const rows = items.filter((item) => item.category === vertical.id);
+          const visible = rows.slice(0, HOME_VERT_LIMIT);
+          const overflow = rows.length - visible.length;
           return (
             <div key={vertical.id} className="home-vert">
               <h3>
-                {vertical.label}
-                <span>{rows.length}</span>
+                <span className="home-vert-name">{vertical.label}</span>
+                <span className="home-vert-count">{copy.countItems(rows.length)}</span>
               </h3>
-              {rows.slice(0, 2).map((item) => (
-                <p key={item.id} className={hasCjk(item.title) ? "home-line" : "home-line latin"}>
-                  {item.url ? <a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a> : item.title}
+              <ol className="home-list">
+                {visible.map((item, idx) => (
+                  <li key={item.id} className="home-item">
+                    <span className="home-idx" aria-hidden="true">{String(idx + 1).padStart(2, "0")}</span>
+                    <p className={lang === "zh" && !hasCjk(item.title) ? "home-line latin" : "home-line"}>
+                      {item.url ? <a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a> : item.title}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+              {overflow > 0 ? (
+                <p className="home-vert-more">
+                  <Link to={`${withLang(`/news/${issue.date}`, lang)}#v-${vertical.id}`}>
+                    {copy.moreInVertical(overflow)}
+                  </Link>
                 </p>
-              ))}
+              ) : null}
             </div>
           );
         })}

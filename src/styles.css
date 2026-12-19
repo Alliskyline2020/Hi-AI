@@ -780,21 +780,112 @@ p { text-wrap: pretty; }
 }
 .back-row { margin: 0; }
 .back-row a { color: var(--green2); text-decoration: none; }
-.home-vert { margin-top: 14px; }
+.board summary span { color: var(--mute); font-family: var(--sans); font-weight: 500; }
+
+.latest-issue .byline { margin: 12px 0 0; }
+.vert-grid {
+  margin-top: 16px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.home-vert { padding: 18px 0; }
+.home-vert + .home-vert {
+  border-top: 1px solid var(--rule);
+  border-top-color: color-mix(in srgb, var(--ink) 16%, var(--rule));
+}
 .home-vert h3 {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
-  margin: 0 0 4px;
+  gap: 10px;
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
   font-family: var(--serif);
   font-size: var(--fs-base);
   font-weight: 650;
+  line-height: 1.35;
+  color: var(--green);
 }
-.home-vert h3 span, .board summary span { color: var(--mute); font-family: var(--sans); font-weight: 500; }
-.home-line { margin: 0; line-height: 1.55; }
-.home-line a { color: var(--ink); text-decoration: none; }
-.home-line a:hover { color: var(--green2); }
-.more-links { margin: 16px 0 0; }
-.more-links a { text-decoration: none; }
+.home-vert-name { min-width: 0; }
+.home-vert-count {
+  flex: none;
+  color: var(--mute);
+  font-family: var(--sans);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.home-list { list-style: none; margin: 0; padding: 0; }
+.home-item {
+  display: grid;
+  grid-template-columns: 1.45rem minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: baseline;
+  padding: 9px 0;
+}
+.home-item:first-child { padding-top: 2px; }
+.home-item:last-child { padding-bottom: 2px; }
+.home-item + .home-item { border-top: 1px dashed var(--rule); }
+.home-idx {
+  color: var(--gold);
+  font-family: var(--sans);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.62;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+.home-line {
+  margin: 0;
+  font-size: var(--fs-m);
+  line-height: 1.62;
+  color: var(--ink);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+.home-line a {
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.home-line a:hover,
+.home-line a:focus-visible {
+  color: var(--green2);
+  text-decoration: underline;
+  text-decoration-color: var(--gold-line);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.home-vert-more {
+  margin: 10px 0 0;
+  padding-left: calc(1.45rem + 8px);
+  font-size: var(--fs-s);
+  line-height: 1.4;
+}
+.home-vert-more a { color: var(--green2); text-decoration: none; }
+.home-vert-more a:hover,
+.home-vert-more a:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: var(--gold-line);
+  text-underline-offset: 3px;
+}
+.more-links { margin: 12px 0 0; font-size: var(--fs-s); }
+.more-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--green2);
+  text-decoration: none;
+}
+.more-links a:hover,
+.more-links a:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: var(--gold-line);
+  text-underline-offset: 3px;
+}
 .show-rail {
   display: flex;
   gap: 16px;
@@ -1005,8 +1096,24 @@ p { text-wrap: pretty; }
   .side .issue-chips { gap: 10px 18px; }
   .layout > .main { grid-column: 1; grid-row: 1; }
   .layout > .side { grid-column: 2; grid-row: 1; }
-  /* home: the four verticals as a 2x2 grid */
-  .vert-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+  /* home: the four verticals as a 2x2 editorial grid */
+  .vert-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 0;
+  }
+  .home-vert { padding: 20px 0; }
+  .home-vert + .home-vert { border-top: 0; }
+  .home-vert:nth-child(odd) {
+    padding-right: 26px;
+    border-right: 1px solid var(--rule);
+    border-right-color: color-mix(in srgb, var(--ink) 16%, var(--rule));
+  }
+  .home-vert:nth-child(even) { padding-left: 26px; }
+  .home-vert:nth-child(n + 3) {
+    border-top: 1px solid var(--rule);
+    border-top-color: color-mix(in srgb, var(--ink) 16%, var(--rule));
+  }
   /* issue page: clean single-column list */
   .journal section[id^="v-"] { display: block; }
   /* show page episode list */
