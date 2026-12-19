@@ -64,12 +64,13 @@ def fetch_apple_episodes(apple_id: str) -> list[dict]:
 def transcribe_audio(audio_path: Path, language: str, model_name: str = "base") -> list[dict]:
     from faster_whisper import WhisperModel
 
-    model = WhisperModel(model_name, device="cpu", compute_type="int8")
+    model = WhisperModel(model_name, device="cpu", compute_type="int8", cpu_threads=4)
     segments_iter, _ = model.transcribe(
         str(audio_path),
         language=language,
         vad_filter=True,
         beam_size=1,
+        condition_on_previous_text=False,
     )
     raw_segs: list[dict] = []
     sep = "，" if language == "zh" else " "

@@ -102,8 +102,8 @@ def parse_vtt(vtt_text: str) -> list[dict]:
 def transcribe_audio(audio_path: Path, language: str, model_name: str = "base") -> list[dict]:
     from faster_whisper import WhisperModel
 
-    model = WhisperModel(model_name, device="cpu", compute_type="int8")
-    kw = {"vad_filter": True, "beam_size": 1}
+    model = WhisperModel(model_name, device="cpu", compute_type="int8", cpu_threads=4)
+    kw = {"vad_filter": True, "beam_size": 1, "condition_on_previous_text": False}
     if language:
         kw["language"] = language
     segments_iter, info = model.transcribe(str(audio_path), **kw)
@@ -126,6 +126,26 @@ def transcribe_audio(audio_path: Path, language: str, model_name: str = "base") 
     return raw_segs
 
 
+def run_ytdlp(args_list: list[str], cookies_file: str) -> subprocess.CompletedProcess:
+    base = ["yt-dlp", "--js-runtimes", "deno,node", "--remote-components", "ejs:github"]
+    attempts: list[list[str]] = []
+    if cookies_file:
+        attempts.append([*base, "--cookies", cookies_file, *args_list])
+    # Public non-web clients often succeed on public videos when cookies are absent or rotated
+    attempts.append([*base, "--extractor-args", "youtube:player_client=android_vr,ios,tv", *args_list])
+    attempts.append([*base, *args_list])
+
+    last_res = None
+    for idx, cmd in enumerate(attempts):
+        res = subprocess.run(cmd, text=True, capture_output=True)
+        if res.returncode == 0:
+            return res
+        last_res = res
+        err = (res.stderr or "")[-400:]
+        print(f"[yt-dlp attempt {idx+1}/{len(attempts)} failed]: {err}", flush=True)
+    raise subprocess.CalledProcessError(last_res.returncode, last_res.args, output=last_res.stdout, stderr=last_res.stderr)
+
+
 def main():
     ap = argparse.ArgumentParser(description="Ingest a YouTube episode into Hi-AI")
     ap.add_argument("--url", required=True, help="YouTube video URL")
@@ -142,20 +162,14 @@ def main():
     import os
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp = Path(tmpdir)
-        cookie_args: list[str] = ["--js-runtimes", "node", "--remote-components", "ejs:github"]
         cookies_file = args.cookies
         if not cookies_file and os.environ.get("YOUTUBE_COOKIES", "").strip():
             cp = tmp / "cookies.txt"
             cp.write_text(os.environ["YOUTUBE_COOKIES"], encoding="utf-8")
             cookies_file = str(cp)
-        if cookies_file:
-            cookie_args.extend(["--cookies", cookies_file])
 
-        meta_raw = subprocess.check_output(
-            ["yt-dlp", *cookie_args, "--dump-single-json", "--no-playlist", args.url],
-            text=True,
-        )
-        meta = json.loads(meta_raw)
+        meta_res = run_ytdlp(["--dump-single-json", "--no-playlist", args.url], cookies_file)
+        meta = json.loads(meta_res.stdout)
         title = (meta.get("title") or "").strip()
         channel = (meta.get("channel") or meta.get("uploader") or "").strip()
         raw_date = meta.get("upload_date") or ""
@@ -177,22 +191,23 @@ def main():
         raw_segs: list[dict] = []
         manual_subs = meta.get("subtitles") or {}
         if manual_subs:
-            subprocess.run(
-                [
-                    "yt-dlp",
-                    *cookie_args,
-                    "--write-subs",
-                    "--sub-langs",
-                    "zh.*,en.*",
-                    "--convert-subs",
-                    "vtt",
-                    "--skip-download",
-                    "-o",
-                    str(tmp / "sub.%(ext)s"),
-                    args.url,
-                ],
-                check=False,
-            )
+            try:
+                run_ytdlp(
+                    [
+                        "--write-subs",
+                        "--sub-langs",
+                        "zh.*,en.*",
+                        "--convert-subs",
+                        "vtt",
+                        "--skip-download",
+                        "-o",
+                        str(tmp / "sub.%(ext)s"),
+                        args.url,
+                    ],
+                    cookies_file,
+                )
+            except Exception:
+                pass
             vtts = sorted(tmp.glob("*.vtt"))
             if vtts:
                 raw_segs = parse_vtt(vtts[0].read_text(encoding="utf-8", errors="ignore"))
@@ -200,10 +215,8 @@ def main():
 
         if len(raw_segs) < 5:
             print(f"[yt] Downloading audio for faster-whisper ({args.model})...", flush=True)
-            subprocess.run(
+            run_ytdlp(
                 [
-                    "yt-dlp",
-                    *cookie_args,
                     "-f",
                     "bestaudio/best",
                     "-x",
@@ -213,7 +226,7 @@ def main():
                     str(tmp / "audio.%(ext)s"),
                     args.url,
                 ],
-                check=True,
+                cookies_file,
             )
             audio_file = next(tmp.glob("audio.*"))
             raw_segs = transcribe_audio(audio_file, language=args.language, model_name=args.model)
