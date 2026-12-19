@@ -127,7 +127,7 @@ def transcribe_audio(audio_path: Path, language: str, model_name: str = "base") 
 
 
 def run_ytdlp(args_list: list[str], cookies_file: str) -> subprocess.CompletedProcess:
-    base = ["yt-dlp", "--js-runtimes", "deno,node", "--remote-components", "ejs:github"]
+    base = ["yt-dlp", "--js-runtimes", "deno", "--js-runtimes", "node", "--remote-components", "ejs:github"]
     attempts: list[list[str]] = []
     if cookies_file:
         attempts.append([*base, "--cookies", cookies_file, *args_list])
