@@ -142,7 +142,7 @@ def main():
     import os
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp = Path(tmpdir)
-        cookie_args: list[str] = ["--js-runtimes", "node"]
+        cookie_args: list[str] = ["--js-runtimes", "node", "--remote-components", "ejs:github"]
         cookies_file = args.cookies
         if not cookies_file and os.environ.get("YOUTUBE_COOKIES", "").strip():
             cp = tmp / "cookies.txt"
