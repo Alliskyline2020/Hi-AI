@@ -215,12 +215,11 @@
   color: var(--green);
 }
 
-/* quotes: editorial pull-quotes separated by hairlines */
-.lecture .quotes { display: grid; grid-template-columns: minmax(0, 1fr); }
+/* quotes: open editorial pull-quotes separated by whitespace */
+.lecture .quotes { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 28px; padding-top: 4px; }
 .lecture .quote {
   margin: 0;
-  padding: 16px 0 18px;
-  border-top: 1px solid var(--rule);
+  padding: 0;
 }
 .lecture .quote::before {
   content: "“";
@@ -493,7 +492,7 @@
 
 /* ---------- tablet+: two-up grids for short items ---------- */
 @media (min-width: 720px) {
-  .lecture .quotes,
+  .lecture .quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 44px; row-gap: 34px; }
   .lecture .sharps,
   .lecture .pbs { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
   .lecture .stories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
