@@ -136,12 +136,23 @@ def main():
     ap.add_argument("--blurb", default="", help="Blurb if creating new show")
     ap.add_argument("--language", default="", help="Optional Whisper language (zh/en)")
     ap.add_argument("--model", default="base", help="faster-whisper model (tiny/base/small)")
+    ap.add_argument("--cookies", default="", help="Optional path to Netscape cookies.txt")
     args = ap.parse_args()
 
+    import os
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp = Path(tmpdir)
+        cookie_args: list[str] = ["--js-runtimes", "node"]
+        cookies_file = args.cookies
+        if not cookies_file and os.environ.get("YOUTUBE_COOKIES", "").strip():
+            cp = tmp / "cookies.txt"
+            cp.write_text(os.environ["YOUTUBE_COOKIES"], encoding="utf-8")
+            cookies_file = str(cp)
+        if cookies_file:
+            cookie_args.extend(["--cookies", cookies_file])
+
         meta_raw = subprocess.check_output(
-            ["yt-dlp", "--dump-single-json", "--no-playlist", args.url],
+            ["yt-dlp", *cookie_args, "--dump-single-json", "--no-playlist", args.url],
             text=True,
         )
         meta = json.loads(meta_raw)
@@ -169,6 +180,7 @@ def main():
             subprocess.run(
                 [
                     "yt-dlp",
+                    *cookie_args,
                     "--write-subs",
                     "--sub-langs",
                     "zh.*,en.*",
@@ -191,6 +203,7 @@ def main():
             subprocess.run(
                 [
                     "yt-dlp",
+                    *cookie_args,
                     "-f",
                     "bestaudio/best",
                     "-x",
