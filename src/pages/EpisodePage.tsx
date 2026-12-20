@@ -278,7 +278,7 @@ function SectionBlock({ section, episode, index }: { section: InsightSection; ep
     body = (
       <>
         <p className="lead">{copy.contrarianLead}</p>
-        <div className="contras">{shown.map((item, i) => <Contra key={i} item={item} episode={episode} index={i} />)}</div>
+        <div className="contras">{shown.map((item, i) => <Contra key={i} item={item} episode={episode} />)}</div>
       </>
     );
   } else if (section.kind === "hotTakes") {
@@ -341,20 +341,30 @@ function Quote({ item, episode }: { item: InsightItem; episode: Episode }) {
   );
 }
 
-function Contra({ item, episode, index }: { item: InsightItem; episode: Episode; index: number }) {
+function Contra({ item, episode }: { item: InsightItem; episode: Episode }) {
   const { copy, lang } = useI18n();
   const common = (item.detail || "").replace(lang === "en" ? /^Consensus:\s*/ : /^常见看法：/, "");
+  if (!common) {
+    return (
+      <article className="contra contra-solo">
+        <div className="c-side c-his">
+          <span className="lbl">{copy.contrarianTake}</span>
+          <p>{item.text}</p>
+          <Stamp item={item} episode={episode} />
+        </div>
+      </article>
+    );
+  }
   return (
     <article className="contra">
-      <span className="c-n">{String(index + 1).padStart(2, "0")}</span>
-      <div className="c-body">
-        {common ? (
-          <p className="c-common">
-            <span className="lbl">{copy.consensus}</span>
-            {common}
-          </p>
-        ) : null}
-        <p className="c-his">{item.text}</p>
+      <div className="c-side c-common">
+        <span className="lbl">{copy.consensus}</span>
+        <p>{common}</p>
+      </div>
+      <div className="c-arrow" aria-hidden="true">→</div>
+      <div className="c-side c-his">
+        <span className="lbl">{copy.contrarianTake}</span>
+        <p>{item.text}</p>
         <Stamp item={item} episode={episode} />
       </div>
     </article>

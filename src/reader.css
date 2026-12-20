@@ -215,102 +215,83 @@
   color: var(--green);
 }
 
-/* quotes: restrained gold-tinted print-editorial cards */
-.lecture .quotes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 4px; }
+/* quotes: warm gold gradient masonry cards (ported from Manus lecture reference) */
+.lecture .quotes { columns: 2 340px; column-gap: 18px; }
 .lecture .quote {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: 22px 24px 20px;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--gold) 8%, var(--paper));
-}
-[data-theme="dark"] .lecture .quote {
-  background: color-mix(in srgb, var(--gold) 11%, var(--paper));
+  break-inside: avoid;
+  position: relative;
+  margin: 0 0 18px;
+  padding: 26px 24px 18px;
+  border: 1px solid var(--quote-border);
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--goldbg), var(--card) 70%);
 }
 .lecture .quote::before {
   content: "“";
-  display: block;
-  height: 24px;
-  margin-bottom: 2px;
+  position: absolute;
+  top: -8px;
+  left: -4px;
   font-family: var(--serif);
-  font-size: 44px;
+  font-size: 84px;
   line-height: 1;
   color: var(--gold);
+  opacity: 0.35;
+  pointer-events: none;
+  user-select: none;
 }
 .lecture .quote blockquote {
+  position: relative;
   margin: 0;
   font-family: var(--serif);
-  font-size: var(--fs-l);
-  line-height: 1.7;
+  font-size: 1.1875rem;
+  line-height: 1.75;
   font-weight: 600;
   color: var(--ink);
   text-wrap: pretty;
 }
 .lecture .quote figcaption {
   display: flex;
-  flex-direction: column;
+  gap: 10px;
   align-items: flex-start;
-  flex: 1;
-  gap: 12px;
-  margin-top: 10px;
-  font-size: var(--fs-s);
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--quote-dash);
+  font-size: 0.8125rem;
   color: var(--ink2);
-  line-height: 1.65;
+  line-height: 1.6;
 }
-.lecture .quote figcaption .ts { margin-top: auto; }
+.lecture .quote figcaption .ts { flex: none; margin-left: auto; }
 
-/* contrarian: restrained forest-teal cards pairing consensus with the contrarian take */
-.lecture .contras { display: flex; flex-direction: column; gap: 16px; }
+/* contrarian: split consensus -> take pair cards (ported from Manus lecture reference) */
+.lecture .contras { display: flex; flex-direction: column; gap: 14px; }
 .lecture .contra {
   display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr);
-  column-gap: 4px;
-  align-items: start;
-  padding: 20px 24px 20px 22px;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--teal) 7%, var(--paper));
+  grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1.25fr);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  overflow: hidden;
 }
-[data-theme="dark"] .lecture .contra {
-  background: color-mix(in srgb, var(--teal) 10%, var(--paper));
-}
-.lecture .c-n {
-  font-family: var(--serif);
-  font-size: var(--fs-l);
+.lecture .contra.contra-solo { grid-template-columns: minmax(0, 1fr); }
+.lecture .c-side { padding: 16px 18px; min-width: 0; }
+.lecture .c-side p { margin: 4px 0 8px; line-height: 1.72; text-wrap: pretty; }
+.lecture .c-side p:last-child { margin-bottom: 0; }
+.lecture .c-common { background: var(--common-bg); color: var(--ink2); }
+.lecture .c-common p { color: var(--mute); font-size: var(--fs-m); }
+.lecture .c-his { background: var(--tealbg); }
+.lecture .c-his p { font-weight: 500; font-size: var(--fs-base); color: var(--ink); }
+.lecture .c-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(90deg, var(--common-bg) 50%, var(--tealbg) 50%);
   color: var(--teal);
+  font-size: 22px;
   font-weight: 700;
-  line-height: 1.5;
-  font-variant-numeric: tabular-nums;
+  user-select: none;
 }
-.lecture .c-body { min-width: 0; }
-.lecture .c-common {
-  margin: 0 0 10px;
-  color: var(--mute);
-  font-size: var(--fs-m);
-  line-height: 1.68;
-}
-.lecture .c-common .lbl {
-  margin-right: 8px;
-  padding: 2px 8px;
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--ink) 7%, transparent);
-  color: var(--ink2);
-}
-[data-theme="dark"] .lecture .c-common .lbl {
-  background: color-mix(in srgb, var(--ink) 10%, transparent);
-}
-.lecture .c-his {
-  margin: 0 0 12px;
-  font-family: var(--serif);
-  font-size: 1.09375rem;
-  font-weight: 600;
-  line-height: 1.72;
-  color: var(--ink);
-  text-wrap: pretty;
-}
-.lecture .c-his:last-child { margin-bottom: 0; }
-
-.lecture .lbl { display: inline-block; font-size: var(--fs-xs); letter-spacing: 0.08em; color: var(--mute); font-weight: 600; }
+.lecture .lbl { display: inline-block; font-size: 0.71875rem; letter-spacing: 0.12em; color: var(--mute); font-weight: 600; }
+.lecture .c-his .lbl { color: var(--teal); }
 
 /* sharp takes */
 .lecture .sharps { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 40px; }
@@ -541,8 +522,6 @@
 
 /* ---------- tablet+: two-up grids for short items ---------- */
 @media (min-width: 720px) {
-  .lecture .quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-  .lecture .quote:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .lecture .sharps,
   .lecture .pbs { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
   .lecture .stories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -598,12 +577,19 @@
   .lecture .ov .sum p { font-size: var(--fs-base); line-height: 1.82; letter-spacing: 0.005em; }
   .lecture .ov .sum p:first-child::first-letter { float: none; font-size: inherit; margin: 0; color: inherit; }
   .lecture .turn-body p { font-size: 0.96875rem; line-height: 1.78; letter-spacing: 0; }
-  .lecture .quote { padding: 18px 18px 16px; }
-  .lecture .contra { padding: 16px 18px; }
+  .lecture .quote { padding: 22px 18px 16px; }
+  .lecture .quote blockquote { font-size: 1.09375rem; }
+  .lecture .contra { grid-template-columns: minmax(0, 1fr); }
+  .lecture .c-arrow {
+    height: 26px;
+    background: linear-gradient(180deg, var(--common-bg) 50%, var(--tealbg) 50%);
+    font-size: 0;
+  }
+  .lecture .c-arrow::after { content: "↓"; font-size: 20px; }
   .lecture .story { padding: 16px; }
   .lecture header.hero { padding: 8px 0 20px; }
   .lecture section { padding-top: 34px; }
   .lecture .cast button { min-height: 44px; }
   .lecture .stats { display: none; }
-  .lecture .contra, .lecture .sharp, .lecture .pb { grid-template-columns: 2rem minmax(0, 1fr); }
+  .lecture .sharp, .lecture .pb { grid-template-columns: 2rem minmax(0, 1fr); }
 }
