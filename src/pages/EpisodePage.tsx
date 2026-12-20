@@ -375,11 +375,9 @@ function Sharp({ item, episode, index }: { item: InsightItem; episode: Episode; 
   return (
     <article className="sharp">
       <span className="no">{String(index + 1).padStart(2, "0")}</span>
-      <div>
-        <h3>{item.text}</h3>
-        {item.detail ? <p>{item.detail}</p> : null}
-        <Stamp item={item} episode={episode} />
-      </div>
+      <h3>{item.text}</h3>
+      {item.detail ? <p>{item.detail}</p> : null}
+      <div className="meta"><Stamp item={item} episode={episode} /></div>
     </article>
   );
 }
@@ -393,7 +391,12 @@ function Story({ item, episode }: { item: InsightItem; episode: Episode }) {
         <h3>{item.text}</h3>
         <Stamp item={item} episode={episode} />
       </header>
-      {body ? <p className="s-body">{body}</p> : null}
+      {body ? (
+        <div className="s-body">
+          <span className="lbl">{copy.storyBody}</span>
+          <p>{body}</p>
+        </div>
+      ) : null}
       {lesson ? <div className="s-lesson"><span className="lbl">{copy.storyLesson}</span><p>{lesson}</p></div> : null}
     </article>
   );
@@ -403,11 +406,9 @@ function Play({ item, episode, index }: { item: InsightItem; episode: Episode; i
   return (
     <article className="pb">
       <span className="pb-n">{String(index + 1).padStart(2, "0")}</span>
-      <div>
-        <h3>{item.text}</h3>
-        {item.detail ? <p>{item.detail}</p> : null}
-        <Stamp item={item} episode={episode} />
-      </div>
+      <h3>{item.text}</h3>
+      {item.detail ? <p>{item.detail}</p> : null}
+      <Stamp item={item} episode={episode} />
     </article>
   );
 }
