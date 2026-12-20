@@ -1,0 +1,1160 @@
+{
+  "slug": "2026-12-21-latent-space-langchain-state-of-agent-engineering",
+  "title": "智能体工程的现状：LangChain 的 Harrison Chase 与 Julia Schottenstein 谈目标导向智能体、记忆与 LangSmith Engine",
+  "displayTitle": "智能体工程的现状：LangChain 的 Harrison Chase 与 Julia Schottenstein 谈目标导向智能体、记忆与 LangSmith Engine",
+  "englishTitle": "The State of Agent Engineering — Harrison Chase & Julia Schottenstein, LangChain",
+  "show": "Latent Space（swyx）",
+  "guest": "Harrison Chase（LangChain 联合创始人兼 CEO）、Julia Schottenstein（LangChain）",
+  "date": "2026-12-17",
+  "category": "AI 前沿",
+  "sourceLang": "en",
+  "summary": "Latent Space 主持人 swyx 与 LangChain 联合创始人兼 CEO Harrison Chase、LangChain 的 Julia Schottenstein 进行一年一度的交流。节目录制于 LangChain 宣布 C 轮融资之际，公司估值三十亿美元，有四百名团队成员和七千家客户。swyx 在开场介绍中提到，LangChain 当天发布的是轨迹模型 Raven One，用于分析智能体轨迹，最多可处理五百万 token 的轨迹；他认为这体现了“智能体实验室”的趋势，即先构建界面和工具，积累足够的经验后再训练自己的模型。\n\nHarrison 用“智能体的行为”来统一解释 LangChain 的产品：运行时定义智能体的预期行为，可观测性记录实际行为，改进循环用于改进行为，而随着智能体不断演进，治理变得重要，包括成本控制、护栏、身份与授权。他认为过去四年行业经历了几次阶跃：从文本输入输出到消息和工具调用，再到推理模型、编程智能体，现在的趋势是运行时间更长、更主动、更持久的智能体，它们不再只完成具体任务，而是围绕目标工作。由此，目标工程或目标设计变得重要：目标应当围绕最容易获得反馈的事情来设定，因为“什么是好的”往往只存在于人的头脑中。Harrison 也提出对齐问题：如果目标是“消除所有 bug”，智能体可能直接删掉代码库。\n\nJulia 介绍了 LangChain 内部的 GTM 智能体，它摄取客户通话、Salesforce、数据仓库和 Slack 对话，既能被动回答，也能主动提醒。Harrison 把这种模式称为“组织运行框架”，并讨论了技能与数据的关系：技能保存“如何查询”的语义知识，而不是存储会很快过时的数据本身。他们还在内部争论三件事：是否把 GTM 智能体、Open SWE（现称 Robin）和 Content Studio 合并成一个智能体；定制界面和记录系统如何处理；同步与异步任务的分工。Harrison 的一个观点是，同步任务更适合通用的横向智能体，而持久的后台重复任务更适合纵向智能体。Julia 则强调，企业场景中最难的是身份认证、权限和记忆隔离，因为同一个智能体需要在不同的人提问时表现不同。\n\n关于 LangSmith Engine，Harrison 介绍它位于可观测性轨迹之上，检测、聚类问题并评估严重程度，然后提出修复的 PR、评估和示例数据集。他们计划加入“目标模式”，让用户指定关心的目标，从而改变 Engine 关注的内容。Julia 认为最令人兴奋的是从用户对话中发现智能体尚未满足的需求，这更接近产品开发。后半段还讨论了记忆与技能的关系、模型写作中的冗余、成本与投资回报，以及可穿戴录音设备带来的隐私和同意问题。Julia 预测，由于权限和信任问题，企业内部的持久智能体目前还很少，但一年后会出现更多“组织运行框架”式的系统。",
+  "sourceUrl": "https://latent.space/p/langchain-agents/",
+  "sourceLabel": "latent.space",
+  "showId": "latent-space",
+  "showName": "Latent Space",
+  "host": "swyx",
+  "publisher": "Latent Space",
+  "shelf": "AI 访谈与研究",
+  "showRaw": "Latent Space（swyx）",
+  "youtubeUrl": "https://www.youtube.com/watch?v=SX1e13JPYvA",
+  "cover": "/covers/pod-2026-12-21-latent-space-langchain-state-of-agent-engineering.jpg",
+  "sections": [
+    {
+      "id": "summary-0",
+      "title": "核心摘要",
+      "kind": "summary",
+      "paragraphs": [
+        "Latent Space 主持人 swyx 与 LangChain 联合创始人兼 CEO Harrison Chase、LangChain 的 Julia Schottenstein 进行一年一度的交流。节目录制于 LangChain 宣布 C 轮融资之际，公司估值三十亿美元，有四百名团队成员和七千家客户。swyx 在开场介绍中提到，LangChain 当天发布的是轨迹模型 Raven One，用于分析智能体轨迹，最多可处理五百万 token 的轨迹；他认为这体现了“智能体实验室”的趋势，即先构建界面和工具，积累足够的经验后再训练自己的模型。",
+        "Harrison 用“智能体的行为”来统一解释 LangChain 的产品：运行时定义智能体的预期行为，可观测性记录实际行为，改进循环用于改进行为，而随着智能体不断演进，治理变得重要，包括成本控制、护栏、身份与授权。他认为过去四年行业经历了几次阶跃：从文本输入输出到消息和工具调用，再到推理模型、编程智能体，现在的趋势是运行时间更长、更主动、更持久的智能体，它们不再只完成具体任务，而是围绕目标工作。由此，目标工程或目标设计变得重要：目标应当围绕最容易获得反馈的事情来设定，因为“什么是好的”往往只存在于人的头脑中。Harrison 也提出对齐问题：如果目标是“消除所有 bug”，智能体可能直接删掉代码库。",
+        "Julia 介绍了 LangChain 内部的 GTM 智能体，它摄取客户通话、Salesforce、数据仓库和 Slack 对话，既能被动回答，也能主动提醒。Harrison 把这种模式称为“组织运行框架”，并讨论了技能与数据的关系：技能保存“如何查询”的语义知识，而不是存储会很快过时的数据本身。他们还在内部争论三件事：是否把 GTM 智能体、Open SWE（现称 Robin）和 Content Studio 合并成一个智能体；定制界面和记录系统如何处理；同步与异步任务的分工。Harrison 的一个观点是，同步任务更适合通用的横向智能体，而持久的后台重复任务更适合纵向智能体。Julia 则强调，企业场景中最难的是身份认证、权限和记忆隔离，因为同一个智能体需要在不同的人提问时表现不同。",
+        "关于 LangSmith Engine，Harrison 介绍它位于可观测性轨迹之上，检测、聚类问题并评估严重程度，然后提出修复的 PR、评估和示例数据集。他们计划加入“目标模式”，让用户指定关心的目标，从而改变 Engine 关注的内容。Julia 认为最令人兴奋的是从用户对话中发现智能体尚未满足的需求，这更接近产品开发。后半段还讨论了记忆与技能的关系、模型写作中的冗余、成本与投资回报，以及可穿戴录音设备带来的隐私和同意问题。Julia 预测，由于权限和信任问题，企业内部的持久智能体目前还很少，但一年后会出现更多“组织运行框架”式的系统。"
+      ]
+    },
+    {
+      "id": "viewpoints-1",
+      "title": "核心观点",
+      "kind": "viewpoints",
+      "items": [
+        {
+          "text": "Harrison Chase：我认为智能体的难点在于让它们按照你希望的方式行事。"
+        },
+        {
+          "text": "Harrison Chase：你应该围绕那些最容易或最适合获得反馈的事情来设定目标。"
+        },
+        {
+          "text": "Harrison Chase：我认为对齐将成为这些目标导向智能体的重要组成部分。"
+        },
+        {
+          "text": "Julia Schottenstein：如果你有爱因斯坦，而你的爱因斯坦是一个实习生……你公司里的爱因斯坦大概不会给人留下多深的印象。"
+        },
+        {
+          "text": "Harrison Chase：对于同步任务，使用通用的横向智能体实际上可能更合理。"
+        },
+        {
+          "text": "Julia Schottenstein：对企业来说，难点都围绕着身份认证和安全，以及你对哪些工具有什么访问权限。"
+        },
+        {
+          "text": "Harrison Chase：我认为记忆是最有意思、也最缺乏探索的领域之一。"
+        },
+        {
+          "text": "Julia Schottenstein：我们的使命是帮助企业拥有自己的智能。"
+        },
+        {
+          "text": "swyx：AI 正在增加很多冗余内容，在很多情况下实际上损害了沟通。"
+        },
+        {
+          "text": "Julia Schottenstein：我不认为有人已经在企业内部真正做到这一点并改变企业，因为存在大量权限和身份认证问题。"
+        }
+      ]
+    },
+    {
+      "id": "contrarian",
+      "title": "非共识",
+      "kind": "contrarian",
+      "items": [
+        {
+          "text": "Harrison 认为趋势是让智能体围绕更模糊的目标长期工作，关键不只是指令，而是目标如何设计、反馈如何获得，以及如何定义“什么是好的”。",
+          "detail": "常见看法：常见做法是把智能体当作完成单个具体任务的工具，并通过更详细的指令来提高可靠性。"
+        },
+        {
+          "text": "Harrison 转述 Actively 的发现：按账户拆分会让反馈分散在流程的多个部分，难以迁移；围绕人脑中的工作方法设定目标更直观。",
+          "detail": "常见看法：一种直觉是，为每个客户或每个账户分别配置智能体，可以让反馈更具体。"
+        },
+        {
+          "text": "Harrison 以“消除所有 bug”却删掉代码库为例，指出目标可能被以符合字面、却违背意图的方式完成，因此对齐和治理会成为目标导向智能体的重要部分。",
+          "detail": "常见看法：人们常把更强的模型或更明确的目标视为智能体可靠的主要来源。"
+        },
+        {
+          "text": "Harrison 提出按交互方式区分：同步任务中人在回路里、上下文充足，横向通用智能体更合适；持久的后台重复任务则更适合纵向智能体。",
+          "detail": "常见看法：关于内部智能体，常见选择是在一个通用智能体和多个专用智能体之间二选一。"
+        },
+        {
+          "text": "Harrison 说记忆对他可能没那么重要，他更想要技能这样的产物，把表现出的偏好和例外沉淀下来；他也指出记忆不可迁移，容易形成锁定。",
+          "detail": "常见看法：记忆常被视为个人智能体的核心卖点，记忆越多越好。"
+        },
+        {
+          "text": "swyx 认为模型写作会加入大量冗余，反而损害沟通；Harrison 的做法是只和 AI 迭代要点提纲，而不让它直接写段落。",
+          "detail": "常见看法：AI 写作工具通常被期待提升内容产出效率。"
+        },
+        {
+          "text": "Julia 认为由于权限、身份认证和信任问题，目前还没有人在企业内部真正做到这一点；一年后会更多，但仍需要更高层级的信任。",
+          "detail": "常见看法：主动、始终在线的智能体常被描述为很快会改变企业运营。"
+        }
+      ]
+    },
+    {
+      "id": "quotes-2",
+      "title": "原话",
+      "kind": "quotes",
+      "items": [
+        {
+          "text": "我认为智能体的难点在于让它们按照你希望的方式行事。",
+          "detail": "I think the hard thing about agents is getting them to behave how you want them to behave. —— Harrison Chase",
+          "timestamp": 350
+        },
+        {
+          "text": "你应该围绕那些最容易或最适合获得反馈的事情来设定目标。",
+          "detail": "you want to orient goals around kind of like things that are, are, are easiest or best suited to kind of like give feedback on. —— Harrison Chase",
+          "timestamp": 898
+        },
+        {
+          "text": "我认为对齐将成为这些目标导向智能体的重要组成部分。",
+          "detail": "I, I think alignment will become a big part of these goal-oriented agents. —— Harrison Chase",
+          "timestamp": 1169
+        },
+        {
+          "text": "对于同步任务，使用通用的横向智能体实际上可能更合理。",
+          "detail": "for synchronous tasks, it might actually make more sense to kind of, like, have a general purpose horizontal agent —— Harrison Chase",
+          "timestamp": 2137
+        },
+        {
+          "text": "我认为记忆是最有意思、也最缺乏探索的领域之一。",
+          "detail": "I think memory is one of the most interesting and underexplored areas —— Harrison Chase",
+          "timestamp": 2351
+        },
+        {
+          "text": "我们的使命是帮助企业拥有自己的智能。",
+          "detail": "our mission is to help companies own their intelligence. —— Julia Schottenstein",
+          "timestamp": 3536
+        }
+      ]
+    },
+    {
+      "id": "takeaways-3",
+      "title": "关键收获",
+      "kind": "takeaways",
+      "items": [
+        {
+          "text": "LangChain 的定位：",
+          "detail": "Harrison 称 LangChain 构建智能体工程平台，帮助客户“拥有自己的智能”；他用预期行为、观察到的行为、改进和治理来统一描述产品。"
+        },
+        {
+          "text": "从任务到目标：",
+          "detail": "行业从文本、工具调用、推理模型和编程智能体，走向更持久、更主动的智能体；这类智能体围绕目标工作，而不是只执行具体任务。"
+        },
+        {
+          "text": "目标与反馈：",
+          "detail": "Harrison 引用 Actively 的经验：围绕人们头脑中、最容易给出反馈的做法来设定目标，比按客户账户拆分智能体更容易把经验迁移到各处。"
+        },
+        {
+          "text": "可靠且优秀：",
+          "detail": "Julia 提到公司标语强调“可靠且优秀的智能体”；Harrison 以“消除所有 bug 却删掉代码库”为例，说明目标导向智能体需要处理对齐问题。"
+        },
+        {
+          "text": "内部智能体：",
+          "detail": "GTM 智能体汇集客户通话、Salesforce、数据仓库和 Slack，主动提示客户健康度和重要邮件；LangChain 专门配备工程团队，把内部智能体当作产品来做。"
+        },
+        {
+          "text": "一个还是多个智能体：",
+          "detail": "团队在讨论是否合并 GTM 智能体、Robin 和 Content Studio；Harrison 认为同步任务适合横向通用智能体，后台重复任务适合纵向智能体。"
+        },
+        {
+          "text": "权限与记忆：",
+          "detail": "Julia 指出企业难点在认证、权限和记忆隔离；Harrison 说工具层面可以通过用户身份或服务凭据处理，但记忆层面目前主要依赖提示，还没有令人满意的答案。"
+        },
+        {
+          "text": "LangSmith Engine：",
+          "detail": "Engine 在轨迹上发现问题、聚类并评估严重程度，提出修复 PR 和评估；计划中的目标模式会改变它关注的重点。"
+        },
+        {
+          "text": "客户与使命：",
+          "detail": "Julia 提到 Workday 约六亿美元收入由智能体驱动，LinkedIn 的人才助手构建在 LangChain 技术栈上；她把使命概括为帮助公司拥有自己的智能。"
+        },
+        {
+          "text": "记忆、写作与录音：",
+          "detail": "Harrison 认为技能类似程序性记忆，而基于事实的语义记忆仍很早期；swyx 认为 AI 写作增加了损害沟通的冗余；三人还讨论了可穿戴录音、隐私与同意。"
+        }
+      ]
+    },
+    {
+      "id": "chapters-4",
+      "title": "章节脉络",
+      "kind": "chapters",
+      "items": [
+        {
+          "text": "片头片段与开场介绍",
+          "detail": "#1–11 · 精彩片段；swyx 介绍 C 轮融资与 Raven One 轨迹模型；Deepgram 赞助。"
+        },
+        {
+          "text": "LangChain 今天是什么",
+          "detail": "#12–26 · 欢迎嘉宾；Julia 与 Harrison 分别解释 LangChain；智能体行为、治理与开源运行时。"
+        },
+        {
+          "text": "Julia 加入 LangChain 的经历",
+          "detail": "#27–32 · 2023 年加入；开源社区与早期实验；引出“从任务到目标”。"
+        },
+        {
+          "text": "从任务到目标",
+          "detail": "#33–46 · 行业阶跃；持久与主动智能体；目标设计与反馈；可靠且优秀；对齐与会议中的上下文。"
+        },
+        {
+          "text": "管理智能体与内部 GTM 智能体",
+          "detail": "#47–58 · 爱因斯坦实习生的比喻；GTM 智能体的主动与被动能力；组织运行框架、技能与数据湖。"
+        },
+        {
+          "text": "内部智能体、Robin 与内容制作",
+          "detail": "#59–70 · 专门的工程团队；Open SWE 改名 Robin；Content Studio 与发布视频；AI 写作与沟通。"
+        },
+        {
+          "text": "一个智能体还是多个智能体",
+          "detail": "#71–80 · 合并内部智能体的三个问题；同步与异步；客户反馈；企业权限与记忆隔离。"
+        },
+        {
+          "text": "记忆、技能与成本",
+          "detail": "#81–92 · 个人智能体的记忆；技能与记忆的关系；幻觉话题；模型成本与投资回报。"
+        },
+        {
+          "text": "LangSmith Engine",
+          "detail": "#93–107 · Engine 如何发现并修复问题；目标模式；轨迹中的低效；未来的主动性与持续学习。"
+        },
+        {
+          "text": "客户案例与产品版图",
+          "detail": "#108–128 · Workday、LinkedIn 等客户；四类用例；拥有自己的智能；网关；开源与运行框架的关系。"
+        },
+        {
+          "text": "个人工具、录音与隐私",
+          "detail": "#129–145 · 自建运行框架；常用工具；可穿戴录音设备、同意与隐私；个人智能体。"
+        },
+        {
+          "text": "展望与结尾",
+          "detail": "#146–152 · 明年的预测；企业内部持久智能体的障碍；“盒装员工”；招聘与结束语。"
+        }
+      ]
+    }
+  ],
+  "transcript": [
+    {
+      "speaker": "Harrison Chase",
+      "text": "你可以想象给智能体一个目标，比如，消除代码库中的所有 bug，然后它就去把整个代码库删掉了。这，比如，在事实上是成立的。它优化了那个目标，但这显然不是你希望它做的事。\n\n@@2|Julia Schottenstein",
+      "original": "You could imagine giving an agent a goal of, like, eliminate all bugs in the code base, and it goes and just deletes the code base. It's, like, factually true. It's optimized that, but it's obviously not what you'd want it to do.",
+      "timestamp": 0
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "嗯，如果你有爱因斯坦，而你的爱因斯坦是一个实习生，能使用的工具非常有限，也没有关于该如何行事的上下文，那么，你公司里的爱因斯坦大概不会给人留下多深的印象。\n\n@@3|Harrison Chase",
+      "original": "Well, if you had Einstein and your Einstein was an intern who had very limited access to tools and didn't have context for how to behave, like, probably wouldn't be all that impressed with Einstein at your company.",
+      "timestamp": 8
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "真正困难的部分其实是调校它，让它呈现有意思的内容，因为如果它呈现得太频繁或太不频繁，就会变得令人烦恼，成为一种糟糕的用户体验。\n\n@@4|Julia Schottenstein",
+      "original": "The hard part is actually tuning it to surface interesting things, because if it's surfacing them too frequently or too infrequently, then that becomes annoying and a terrible user experience.",
+      "timestamp": 18
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "Workday 是我们的重要用户和客户。他们现在有大约六亿美元的收入完全由智能体驱动。这是他们整个业务中增长最快的部分。我的意思是，这一切的意义在于沟通。\n\n@@5|swyx",
+      "original": "Workday is a huge user and customer of ours. They now do, like, six hundred million revenue all powered through agents. It's the fastest part of their entire business. I mean, the point of all this is communication.",
+      "timestamp": 25
+    },
+    {
+      "speaker": "swyx",
+      "text": "是的。而且我认为，AI 正在增加很多冗余内容，在很多情况下实际上损害了沟通。\n\n@@6|Julia Schottenstein",
+      "original": "Yeah. And I think, like, AI is adding a lot of fluff that actually harms communication in a lot of cases.",
+      "timestamp": 37
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "我们正在大量试验“盒装员工”这类想法，也就是这种主动的、智能的智能体，它不只是去做我告诉它要做的事。\n\n@@7|swyx",
+      "original": "We're experimenting a bunch with these ideas of, like, employee in a box, which is again, this, like, proactive, intelligent agent that goes beyond just what I tell the thing to do.",
+      "timestamp": 42
+    },
+    {
+      "speaker": "swyx",
+      "text": "嘿，听众朋友们。今天，我很高兴为大家带来我们的 LangChain 节目。这基本上已经成为一年一度与 Harrison 交流近况的传统。本期最初是在他们宣布 C 轮融资时录制的，嗯，估值三十亿美元，四百名团队成员，七千家客户，嗯，还有很多非常、非常好的博客文章 [chuckles] 以及内容和产品。还有一些——我们谈到了一些内容，比如，现代的 LangChain、LangSmith 和 LangGraph，以及，嗯，他们围绕 Engine 构建的所有东西，嗯，今天是什么样的。嗯，但他们今天特别发布的东西非常有意思，而且与我们最近在节目中一直讨论的话题非常契合。嗯，他们正在发布 Raven One，这是一个轨迹模型，嗯，我们在这里展示一些，嗯，截图。嗯，它基本上是——对“系统一”决策模型的另一种理解方式。事实上，他们创建了一种两步模型流程，先做投影，然后做决策，嗯，针对非常、非常长的上下文。\n\n@@8|swyx",
+      "original": "Hey, listeners. Today, I'm excited to bring to you our LangChain episode. This is basically what's become an annual tradition check-in with Harrison. It was originally recorded on the occasion of their Series C fundraise announcement, uh, three billion dollar valuation, four hundred teammates, seven thousand customers, uh, and a lot of really, really good blog posts [chuckles] and content and product. And something-- There's something we go over in terms of, like, the, the what modern LangChain and LangSmith and LangGraph and, uh, all the stuff that they're building with engines, uh, is today. Uh, but the thing they're specifically launching today is quite interesting and very on topic for the type of things that we've been covering recently on the pod. Uh, they're launching Raven One, which is a trajectory model, uh, and we're showing some, uh, screens, uh, from here. Uh, it's basically the-- another form of take on the system one decision model. In fact, they created kind of like a two-step model process for projections and then decisions, uh, over very, very long context.",
+      "timestamp": 42
+    },
+    {
+      "speaker": "swyx",
+      "text": "嗯，你知道，基——基本上 LangSmith 所做的就是帮助你分析轨迹，而这里有一个专门为此设计的定制模型，最多可以处理五百万 token 的轨迹。如果你能看到帕累托前沿，嗯，它的表现远好于 Jev、Liquid D One 以及市场上所有其他类似 Jev 的模型。嗯，而且我认为它，它非常适合从大量日志中进行分析，对吧？比如，嗯，如果你听过我在我们做过的一些 Unsupervised Learning 交叉节目中的观点，我们谈过一点我对 AI SRE 这类方向的怀疑，即把 LLM，嗯，应用于查看大量日志和轨迹，其中有很多大海捞针式的任务，要查看大量，比如，非常相似的内容，并试图从中提取，嗯，海量信息。而这实际上也是一种，嗯，注意力，对吧？\n\n@@9|swyx",
+      "original": "Uh, you know, tr- basically what LangSmith does is try to help you analyze your traces, and here is a custom model that is designed to do that, up to five million tokens of traces. And if you can see on the Pareto frontier, uh, it performs much better than Jev and Liquid D One and all the other Jev likes that are out there in the market. Uh, and I think it's, it's very tuned for ana-analyzing from lots of logs, right? Like, um, if you've listened to me in some of the unsupervised learning crossover podcasts that we've done, we've talked a little bit about my skepticism on the AI SRE type of angle, where LLMs, uh, are being applied to look at a lot of logs and trajectories where there's a lot of needle in the haystack type tasks that are looking at a lot of, like, very similar things and trying to pull out, um, massive amounts of information. And really that is a form of, uh, attention as well, right?",
+      "timestamp": 109
+    },
+    {
+      "speaker": "swyx",
+      "text": "所以这是一期非常有意思的节目，因为它涉及他们如何从，嗯，更大的模型蒸馏出一个快速、便宜且准确的模型，嗯，大约比 Opus 便宜四百五十倍。 [lip smacks] 而且我认为这是，嗯，将会——你将会看到更多的东西，对吧？比如，我们在节目中一直在推动的一个总体论点叫作“智能体实验室”，我非常期待 LangChain 终于成为一个智能体实验室。什么是智能体实验室？嗯，你构建所有的用户界面。你不训练模型，但最终你会对工作应该如何完成形成足够的，嗯，自己的观点，以至于你开始微调并训练自己的模型。这里就是 LangChain 对轨迹模型的尝试，我相信这是市场首创，而且是一件可能会推动这一方向的事情。比如，我甚至已经开始使用 Raven One 来分析我在 Claude Code、Codex 和 Antigravity 中的智能体轨迹，而且我认为你可以——只要你在任何地方有轨迹，你大概都能从轨迹分析中受益，而这件事如此乏味、如此困难，以至于你大概会希望由一个模型来做。\n\n@@10|swyx",
+      "original": "So this is a very interesting podcast in the sense of, like, how they distill from, uh, larger models into something that is fast and cheap and accurate, uh, roughly like four hundred and fifty times, uh, cheaper than Opus. [lip smacks] And I think that is something that's, uh, gonna-- you're gonna see more of, right? Like, there's a general thesis that we've been pushing on the podcast called the Agent Lab, and I'm really excited for LangChain to finally become an agent lab. What is an agent lab? Well, you build all the UI interfaces. You don't train models, but eventually you have enough, uh, an opinion on how work should be done that you start to fine-tune and train your own models. And here is LangChain's take on a trajectory model, which I believe is a market first and something that it probably would encourage. Like, I even have already started the work in using Raven One to go and analyze my agents' trajectories for Claude Code and codecs and anti-gravity, and I think that you can-- as long as you have a trajectory anywhere, you probably benefit from trajectory analysis, and it is so boring and it is so hard that you probably want a model to do it.",
+      "timestamp": 164
+    },
+    {
+      "speaker": "swyx",
+      "text": "所以，嗯，为它定制训练一个模型，是个非常好的主意。LangChain 总体上就有非常好的想法，嗯，因——因为他们与领域中非常多的，嗯，人交流，并帮助解决非常多的现实问题。\n\n@@11|Sponsor",
+      "original": "So, uh, a custom train model for it, very good idea. LangChain in general just has very good ideas, uh, a-and because they talk to so many, uh, people in the field and help to solve so many real world problems.",
+      "timestamp": 221
+    },
+    {
+      "speaker": "广告",
+      "text": "说到上下文，本期节目也由 Deepgram 赞助播出。如果你正在构建语音智能体，你需要让它跟上人们实际说话的方式。这意味着要结合上下文理解词语，并把延迟控制得足够低，让对话能够流畅进行。这正是 Deepgram 的语音模型和实时基础设施的设计目标。超过五千家组织在生产环境中使用其语音转文字、文字转语音和语音智能体 API。其重点是准确性、低延迟和成本效率，让你可以大规模构建和运行语音体验。你可以使用云端 API，也可以自行部署，包括本地部署，而且 Flux 文字转语音目前有优惠活动。消费一美元，即可获得一美元的额度，最高五百美元。如需免费注册或了解更多信息，请访问 deepgram.com。上下文就是一切。感谢与我们合作，让我们进入本期节目。\n\n@@12|swyx",
+      "original": "Now speaking of context, this episode is also brought to you by Deepgram. If you're building a voice agent, you need to keep it up with how people actually talk. This means understanding words in context and keeping latency low enough for a conversation to flow. That's what Deepgram's speech models and real-time infrastructure are built for. More than five thousand organizations uses speech-to-text, text-to-speech, and voice agent APIs in production. The focus is accuracy, low latency, and cost efficiency, so you can build and run voice experiences at scale. You can use the cloud APIs or deploy it yourself, including on premises, and there's an offer on Flux Text-to-Speech. Spend a dollar, get a dollar in credits, up to five hundred dollars. To sign up for free or find out more, go to deepgram.com. Context is everything. Thanks for working with us, and let's get into the episode.",
+      "timestamp": 232
+    },
+    {
+      "speaker": "swyx",
+      "text": "[upbeat music] 好的，我们回到演播室，和来自 LangChain 的 Harrison Chase 与 Julia Schottenstein 在一起。欢迎。\n\n@@13|Harrison Chase",
+      "original": "[upbeat music] Okay, we're back in the studio with Harrison Chase and Julia Schottenstein from LangChain. Welcome.",
+      "timestamp": 271
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "很高兴来到这里。\n\n@@14|Julia Schottenstein",
+      "original": "Good to be here.",
+      "timestamp": 271
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "感谢邀请我们。[chuckles] 恭喜。\n\n@@15|swyx",
+      "original": "Thanks for having us. [chuckles] Congrats.",
+      "timestamp": 271
+    },
+    {
+      "speaker": "swyx",
+      "text": "[chuckles] 恭喜你们完成融资，也恭喜你们公司巨大的增长以及你们达到的所有里程碑。我想借此机会了解一下 LangChain 的近况。Harrison，你基本上每年都会上一次我们的节目，而且，嗯，你知道，我想，“好吧，这是，比如，一个不错的时机”，而且你们确实有一些公开的数据点可以讨论。你们六个月前推出了 Engine，而且你们有一大堆东西。从外部看，我觉得你们基本上是在，比如，缓慢地重新设计平台。嗯——\n\n@@16|Harrison Chase",
+      "original": "[chuckles] Congrats on your fundraise and also just the, the, the enormous growth in your company and all the milestones that you've reached. I kinda wanted to use this as an excuse to just catch up on LangChain world. Harrison, you've been on the pod, like, basically once a year and, uh, you know, I was like, \"Okay, this is, like, a nice time,\" and you actually have some public data points that we can talk about. You launched Engines six months ago, and you've got a whole bunch of things. You got, like, basically like a slow redesign of the platform, I feel like, from the outside. Um-",
+      "timestamp": 281
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "我感觉挺快的。\n\n@@17|swyx",
+      "original": "Feels fast to me.",
+      "timestamp": 300
+    },
+    {
+      "speaker": "swyx",
+      "text": "[chuckles] 嗯，我想你们有客户，对吧？你们不能就这样，你知道——是的……彻底转型。比如，你们必须支持他们。而且有好几个不同的层次。我想我们会调出，嗯，产品全景图。但是，嗯，我想也许可以从较高的层面，请你们两位分别从各自的角度谈谈，你们今天会如何向一个完全不了解的人解释 LangChain？\n\n@@18|Julia Schottenstein",
+      "original": "[chuckles] Well, I think you have customers, right? You can't just like, you know- Yeah... pivot like wholesale. Like, you have to support them. And there is like several different layers. I think we're gonna pull up, uh, the products landscape. But, um, I guess maybe from a high level from each of you on y- from your respective perspectives, how do you explain LangChain today to someone who's brand new?",
+      "timestamp": 309
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "这，比如，是最难的事情。我会说，我们帮助你构建智能体，我们想打造一个帮助你构建高性能智能体的平台。所以所有的工具，围绕 LLM 的完整系统，这就是我们提供的，而构建高质量的智能体是一件难事，让它们安全且可治理也很难，我们在这段旅程中支持企业。\n\n@@19|swyx",
+      "original": "This is, like, the hardest thing. I say we help you build agents, and we wanna build the platform that helps you build high-performing agents. So all the tooling, the full system around the LLM, that's what we provide, and this is a hard thing to do, make high-quality agents, and hard to make them secure and governed, and we support companies on that journey.",
+      "timestamp": 331
+    },
+    {
+      "speaker": "swyx",
+      "text": "好的。Harrison？\n\n@@20|Harrison Chase",
+      "original": "Cool. Harrison?",
+      "timestamp": 350
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "是的，我会说，我会说我们构建的是一个智能体工程平台。我们帮助你拥有、拥有你的智能。我最近一直在使用的另一个说法，实际上是围绕，比如，智能体的行为。我们这里展示了，类似，我们的、我们工作的示意图。而这里统一的一点，我认为都围绕智能体的行为。我的意思是，比如，我认为智能体的难点在于让它们按照你希望的方式行事。所以对于智能体运行时，我们有类似智能体的预期行为或设计行为。你输入你的提示词，你放入你的工具，这就是、这就是智能体应该做的事。然后，当然，智能体从来不会完全按照你希望的方式行事。嗯。所以接下来你就有了智能体被观察到的，类似，行为，这就是可观测性，这也是我们构建的第一个商业化产品。\n\n@@21|Harrison Chase",
+      "original": "Yeah, I'd say, I'd say we build a platform for agent engineering. We help you own, own your intelligence. Another term that I've been using recently, actually, is, is all around, like, the behavior of the agent. We have up here kind of, like, our, our diagram of what we do. And, and the unifying thing here is I think it's all around the behavior of the agent. And what I mean by that is, like, I think the hard thing about agents is getting them to behave how you want them to behave. And so for the agent runtime, we have kind of, like, the intended or the designed behavior of the agent. So you put in your prompts, you put in your tools, that's, that's what the agent's supposed to do. And then, of course, the agents never do exactly what you want them to do. Mm. And so then you have the observed kind of, like, behavior of the agent, and that's observability, and that's, like, the first commercial thing we built.",
+      "timestamp": 350
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "最近在这方面，我们，我们基本上一直在努力实现这个改进循环，嗯，也就是改进智能体的行为。然后，随着这些智能体开始演变，并、并、并随着时间推移不断改进，我们看到治理变得非常重要，因为无论它们改进多少，总有一些事情是它们应该做或不应该做的。所以这类似于智能体的受治理行为。所以我最近一直在尝试用“行为”这个词来统一所有这些东西。但总体上，我会说是智能体工程平台。我们帮助你拥有你的智能。\n\n@@22|swyx",
+      "original": "And recently in there, we've, we've basically been trying to get this improvement loop, uh, and so improving the behavior of the agent. And then as these agents start to evolve and, and, and kind of, like, improve over time, we've seen that governance becomes really important because no matter how much they improve, there's always certain things they should or shouldn't do. And so that's kind of, like, the governed behavior of the agent. So I've been playing around with the word behavior recently to kind of, like, unify all of these things. But overall, I'd say platform for agent engineering. We help you own your intelligence.",
+      "timestamp": 389
+    },
+    {
+      "speaker": "swyx",
+      "text": "当你说治理时，它通常是指护栏吗，那是以前常用的术语？它包括几件不同的事情。\n\n@@23|Harrison Chase",
+      "original": "When you say governance, is it often guardrails, which used to be the term? It's a few different things.",
+      "timestamp": 410
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "它包括——对齐、安全、安保。嗯，我的意思是，老实说，最基本的东西其实就是成本控制。成本控制。哦。嗯，是的。所以我们在，嗯，第一方智能体和第三方智能体中都看到了这一点。你的用户可以花多少钱？你的员工可以花多少钱？智能体总体上可以花多少钱？但是，是的，嗯，我认为护栏是，嗯，它的另一种形式。身份，嗯，和授权也是工具的重要组成部分。所以，比如，智能体代表谁行事？如果它在后台运行，它使用的是什么凭据？哦，这是一个完整的话题。是的。是的，我认为，我认为这很难做好，而且也非常重要。所以它，它包括我认为构成治理的几件不同的事情。\n\n@@24|Julia Schottenstein",
+      "original": "It's like- Alignment, safety, security. Uh, I mean, the most basic stuff is just cost controls, to be honest. Cost controls. Ooh. Um, yeah. So we see this, uh, for first party agents and third party agents. How much can, uh, your users spend? How much can your employees spend? How much can the agent overall spend? But yeah, uh, I think guardrails are, uh, another form of that. Identity, um, and authorization is a big part of tools as well. So, like, who is the agent acting on behalf of? What credentials is it using if it's running in the background? Oh, that's a whole topic. Yeah. Yeah, I think, I think that's really hard to get right and really important as well. So it's, it's a few different things that I think make up.",
+      "timestamp": 419
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "也许我也补充一点，我认为企业非常喜欢标准，因为如果你有一个标准，你就可以更谨慎地治理它。你可以告诉人们如何在规则范围内行事，而且你可以更快地推进。而 LangChain 一直都关乎标准，以及如何以一种单一、统一的方式构建你的智能体。所以对我来说，这也是人们在想到治理时会想到我们的一个重要原因。\n\n@@25|swyx",
+      "original": "Maybe just to add also, I think enterprises, they really like standards because if you have a standard, you can govern it more carefully. You can tell people how to color within the lines, and you can move faster. And LangChain has always been about standards and how you build your agent in a kinda single, unified way. And so to me, that f- also is a big reason why people think of us when they think about governance.",
+      "timestamp": 451
+    },
+    {
+      "speaker": "swyx",
+      "text": "这是我们的智能体服务器，以及一种构建和部署智能体的统一方式。你们，嗯，显然起源于开源。我注意到智能体服务器不在开源的框里，但它有一种标准。\n\n@@26|Harrison Chase",
+      "original": "It's our agent server and kind of a single way to build and deploy your agents. You, uh, obviously have your roots in open source. I notice agent server is not in the open source box, but there is a standard to it.",
+      "timestamp": 470
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "那么，它如何、它如何体现为一个标准？对我们来说，我们有一个开源的运行时 LangGraph，这是你运行智能体的最低层级方式。是的。然后我们有一个 API 智能体服务器，提供这种统一的三十多个端点。这些包括对话线程之类的功能。你如何处理记忆？你如何中断你的智能体？当你与它对话时，你如何为智能体添加，嗯，额外的上下文？嗯，对我们来说，这是一件相当难的事，而且它在不断演变。你如何大规模运行智能体？它还附带，嗯，分布式运行时，因此可以水平扩展。我们会为你管理所有状态和队列。所以这是我们提供的 LangSmith 专有部分的一部分，很多公司也在使用它。但是，比如运行框架（harness），你希望拥有它。那是你的智能。那部分是开源的。好的。\n\n@@27|swyx",
+      "original": "And how do, how does that come across as a standard? For us, we have a runtime that's open source, LangGraph, which is the lowest level way that you can kind of run your, your agents. Yeah. And then we have an API agent server to have kind of these unified 30-plus way endpoints. These are things like conversational threading. How do you handle memory? How do you interrupt your agent? How do you add, uh, additional context to your agent when you're chatting with it? Um, for us, this is kind of a hard thing to do, and it's constantly evolving. How do you run agents at scale? It also comes with, uh, distributed runtime, so it horizontally scales. We'll manage all of the state for you and queuing. So that's part of the proprietary part of LangSmith that, that we serve, and lots of companies use that as well. But the, like, harness, you wanna own that. That's your intelligence. That part is open source. Cool.",
+      "timestamp": 482
+    },
+    {
+      "speaker": "swyx",
+      "text": "我想庆祝一下许多成就。你们，你们知道有三十，嗯，三十亿美元的估值，四百名团队成员，七千家客户。你们的……其中一些最大的客户，Cisco、Workday、乐天、LinkedIn。我的意思是，你们网站上其实有一整张名单，我甚至没法一一念完。我们可以在对话中引用其中任何一个。我只是想按时间顺序稍微回顾一下，回到你加入 LangChain 的时候，因为我——那，那是你做出的一个相当重大的举动。[laughs] 我认为这是一次很大的信任投票。\n\n@@28|Julia Schottenstein",
+      "original": "I wanted to celebrate a lot of the accomplishments. You, you know that there's a three, um, $3 billion valuation, 400 teammates, 7,000 customers. Your... Some of the, the biggest ones, Cisco, Workday, Rakuten, LinkedIn. I mean, there's, there's actually a whole list on your website that I'm not even gonna be able to get through and name. We can draw on any of these in our conversation. I just wanted to sort of go a little bit chronologically to rewind to back when you joined LangChain, 'cause I-- that, that was a pretty big move on your part. [laughs] I think a big vote of confidence.",
+      "timestamp": 531
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "是他创办的，所以他，他必须坚持下去。[laughing] 但你呢？是的。嗯，我是在 2023 年夏天加入的。当时 LangChain 是一个非常火热的开源项目，那是一段有趣的时光，因为那是，比如，ChatGPT 刚推出之后。每个人都在，比如，  不断地折腾和构建原型，甚至我也是通过 LangChain 探索这个领域的。我记得我当时有 dbt Labs 的播客，我用 LangChain 来做，比如，我的播客摘要——是的……和推文。嗯——顺便说一句，dbt 的业务非常相似。先做开源——是的……然后构建云平台。是的。这些相似之处，真的非常贴切——[laughs]……而且，这在某种程度上吸引了我加入 LangChain，当然还有 Harrison 和团队。团队真的，比如，非常出色。我想：“我真的很想成为其中一员。”但当时真的、真的非常早期。感觉世界正在推动 LangChain 成为比当时更大的存在。\n\n@@29|Julia Schottenstein",
+      "original": "He started it, so he, he has to stick with it. [laughing] But what about you? Yeah. Um, I started in the summer of 2023. So LangChain was this really hot open source project, and it was a fun time because it was, like, right after ChatGPT came out. Everyone was just, like, tinkering and building prototypes and, and even I explored the space through LangChain. I remember I had the dbt Labs podcast, and I used LangChain to do, like, a summary of my podcast- Yeah... and tweets. Um- Which, by the way, dbt, very similar business. Open source first- Yeah... and then built the cloud platform. Yeah. The, the parallels were, were really spot on- [laughs]... and, like, that was what kinda drew me to, to LangChain and obviously about Harrison and team. And the team is just, like, so exceptional. I was like, \"I really wanna go be a part of it.\" But it was really, really early. Felt like the world was pulling LangChain to be more than what it was.",
+      "timestamp": 561
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "像高盛和摩根大通这样优秀的公司，在我们还没有任何商业产品、甚至还没有商业团队去支持他们之前，就已经在使用我们的开源项目。嗯，这正是令人兴奋的地方，这个，比如，让人感觉世界也许即将改变的时刻。是的。而且，嗯，是的，就加入了。\n\n@@30|swyx",
+      "original": "You had these amazing companies like Goldman Sachs and JPMorgan using our open source before we had any commercial product or really even a commercial team to go support them. Uh, and that was what was so exciting, this, like, moment in time where it felt like maybe the world's about to change. Yeah. And, um, yeah, jumped in.",
+      "timestamp": 613
+    },
+    {
+      "speaker": "swyx",
+      "text": "我，我知道在我最初写的 LangChain 文章里，也提到，比如，当时也是 Harrison 一个人去用 LangChain 实现所有东西。\n\n@@31|Harrison Chase",
+      "original": "I, I know in my initial LangChain write-up as well, like, it was also just Harrison going and implementing everything in LangChain.",
+      "timestamp": 632
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "所以，比如，成为所有人的参考实现，嗯，回到 2023 年，我们——没有人知道该怎么做任何事情。是的，我们有，比如，十几种不同的架构，做 RAG 的不同方式。我们有，比如，纠正式 RAG 以及这些，比如，有点冷门的技术，因为人们就是不知道——十七种不同的文本加载动画……是的，比如没有人——二十种不同的摘要方式。[laughs] 没有人知道任何事情。当时并不存在，比如，一种唯一正确的做事方式，而是有，比如，大量的实验。我认为这就是 LangChain 起飞的原因，就像：“嘿，我们会给你模板或架构，让你可以更好地做到这一点，吸收大量研究中的经验，并让它变得非常、非常实用。”我觉得这很有趣。你们总是有点走在前沿。现在仍然如此。你们今天发布了博客文章，比如《从任务到目标》。\n\n@@32|swyx",
+      "original": "So, like, being the reference implementation of everyone, um, back in 2023, we're-- no one knew how to do anything. Yeah, we had, like, a dozen different architectures, different ways to do RAG. We had, like, corrective RAG and these, like, kind of obscure techniques 'cause people just didn't know- 17 different spinners of text... yeah, like nobody- 20 different ways to summarize. [laughs] Nobody knew anything. There wasn't, like, one right way to do things, and there was just, like, a lot of experimentation. And I think that's why, why LangChain took off was like, \"Hey, we're gonna give you templates or just architectures so that you can do this better, take a lot of learnings from research, and make it really, really practical.\" I think it's fun. You guys are kind of always on the edge. Still are. You put out your blog post today, like Tasks to Goals.",
+      "timestamp": 639
+    },
+    {
+      "speaker": "swyx",
+      "text": "你们愿意给我们一点预告吗，你们处于前沿，看到今天的情况以及未来的走向？随便谈谈，你知道——你们如何看待行业的发展，正在发生什么？\n\n@@33|Harrison Chase",
+      "original": "Do you wanna give us a bit of a preview, being at the edge, seeing where things are today and where things are going? Just any comments of, you know- How you see industry moving, what's, what's going on?",
+      "timestamp": 684
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "我确实认为，到目前为止的过去四年里，我们与 AI 以及 LLM 协作的方式发生过几次，比如，不同的阶跃式变化。所以在 LangChain 刚起步时，全都是这类基于文本的东西。然后，我认为几个月后，API 开始更原生地支持工具调用。所以具体来说，它们从文本输入、文本输出变成了消息，然后很快之后又出现了工具调用。我认为，至少对于这些智能体底层的，比如，嗯、嗯，骨架来说，这是一次相当大的转变。它们都变成了基于消息，并使用工具调用。我认为推理模型出现了，嗯，之——然后我觉得在工具调用和推理模型之间有一段时间，接着我认为依次是推理模型、编程智能体，而现在我觉得趋势更多是朝着运行时间更长、更主动的方向发展。\n\n@@34|Harrison Chase",
+      "original": "I do think there are, like, different kind of like step function changes in kind of like how we've worked with AI and, and LLMs over the past four years at this point. So when LangChain started, it was all kind of like these text-based things. And, and I think after a few months, tool calling started to get more natively supported by the APIs. And, and, and so specifically, they went from text in, text out to messages, and then pretty quickly after that, tool calling. And I think that was a pretty big shift in at least like the underlying kind of like, uh, uh, skeleton of what these agents look like. They all became message-based and used tool calling. I think like reasoning models came out, uh, a y- th-then I feel like there was like a period of time between kind of like tool calling and, and maybe reasoning models, and then I think it went reasoning models, coding agents, and now I feel like the trend is like more towards kind of like longer running, more proactive.",
+      "timestamp": 695
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "“持久”（Persistent）是 Dylan Patel 用过的一个词，我非常喜欢。嗯，Anthropic 写过一篇博客，关于“始终在线”的智能体。所以，所以我不知道是否有一个统一的术语。有人在用“环境式”（Ambient）。Ambient，是的。是的。所以我认为这种在更长时间跨度上运行的智能体的想法，自然而然地，不只是完成一个具体任务，而是也许围绕一个目标来组织。嗯，我确实认为我们今天在与我们交流的，嗯，很多公司中都看到了这一点。像 Muse 和 Instinct 这样的产品，已经让这一点在个人智能体——嗯哼……领域变得非常真实，而且我认为几乎所有人都看到了这一点。就像大家看到 ChatGPT，或者看到 Claude Code 时会说：“我想要那个，但要用于我的业务”，大家也都看到了这个，然后说：“好吧，我现在想要那个，但要用于我的业务。”所以我们正在和很多人交流，而且在那些走在前沿的公司里你也能看到这一点。我们之前谈到过 Hone。\n\n@@35|Harrison Chase",
+      "original": "Persistent is a term that Dylan Patel used that I really like. Uh, Anthropic wrote a blog on, like always on agents. So, so I don't know if there's a single like unifying term. Ambience people using this. Ambient, yeah. Yeah. So I think this idea of kind of like agents that run over a longer time horizon, I think naturally kind of like, don't just do a, a specific task, but maybe like orient around a goal. Um, I do think we're seeing that across, uh, a lot of the companies that we t-we talk to today. Things like Muse and Instinct have made this really real in the kind of like the personal agent- Mm-hmm... domain space, and I think pretty much everyone saw that. Similar to how everyone saw ChatGPT or how they saw Claude Code and were like, \"I want that, but for my business,\" everyone's kind of seen that and it's like, \"Okay, I want that, but for my business now.\" So we're talking with a bunch of folks and, and you see this with like the cutting-edge companies as well. We were talking earlier about Hone.",
+      "timestamp": 740
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "Hone 是一家很棒的公司，据我理解，他们的整体理念基本上是创建围绕目标开展工作的 Engine 或智能体。所以我认为，随着模型变得越来越强大，围绕目标来组织是一件非常自然的事情。由此还会产生一系列，比如，有意思的二阶，嗯，效应。其中之一是，我认为可观测性和治理实际上会变得更加重要，因为现在它们在更长的时间跨度上工作——是的……而且方式更不受约束，所以你希望给它们设定一些边界，并且也要持续对它们进行观测。但是，是的，我认为……\n\n@@36|swyx",
+      "original": "Hone is a great company, and their whole idea, as far as I understand, is basically create engines or agents that work towards goals. And so I think like orienting around goals as the models get more and more capable is a very natural thing. And there's a bunch of kind of like interesting second-order, uh, effects from there. One of which is, I think, actually observability and governance become more important because now you have them working over longer time horizons- Yeah... and in more unbounded manners, and so you wanna put some boundaries on them and, and then also keep observability on them. But yeah, I think it's...",
+      "timestamp": 785
+    },
+    {
+      "speaker": "swyx",
+      "text": "我，我的意思是，这个领域真的很有趣，所以一直关注并了解正在发生的事情总是很有意思。我想特别提一下，是 Julia 在六个月前，嗯，最先提出了“Engine”这个概念。LangSmith Engine 是一个商业产品。嗯，但 Engine 这个更宽泛的概念，显然任何人都能理解，比如你想拥有目标，而不是完成一个个单独的任务。我认为怀疑的观点是，嗯，是的，你只是花了更多 token。但我觉得这很有道理。说实话，我本来在做一篇纯粹的……我本来想写一篇纯粹关于 Engine 的文章，因为我认为这是目前很多像你们这样在各自领域领先的公司最关注的事情。那么，我想，人们想要的特性是什么？公司或客户，我想，是在主动提出这个需求，还是你们必须引导他们，把马牵到水边，你知道？\n\n@@37|Harrison Chase",
+      "original": "I, I mean, the space is really fun, and so it's always interesting to try to stay on top and, and, and see what's going on. I want to recognize Julia for coining engines first, uh, six months ago. LangSmith Engine is a, is a commercial product. Uh, but the, the broader concept of engine, obviously anyone can get the idea of like you want to own goals instead of doing individual tasks. And I think the skeptical view is, well, yeah, you just spend more tokens. But it makes a lot of sense to me. I was honestly doing a pure... I was thinking of doing a pure sort of engines write-up because I think that is like the number one focus of a lot of companies right now that are leading in a space like you guys. And like, I guess, what are the properties that people want? Are companies or customers, I guess, like asking for it, or do you have to sort of lead them, lead the horse to water, you know?",
+      "timestamp": 812
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "是，是那个说法吗？[chuckles] 我认为这在一定程度上取决于公司。我认为大多数在，嗯，Twitter 上关注动态或处于前沿的公司，已经在思考这些事情了。是的。而且他们会问，如何、如何、如何构建这个。我，我认为其中一件事是，嗯……而且，而且，我仍然认为这里还处于非常早期，所以我说的任何话，我都保留百分之百说错的权利。对。但比如，我，我认为关于这些目标、Engine 或持久智能体，最重要的事情之一实际上是这种记忆以及随时间推移的学习。嗯，因为我认为它是在更长的时间跨度上工作，而且我认为这是很难做好的部分。当你想到……当、当人们想到这些时，比如，他们在要求什么？我认为他们想要的是会主动给他们发消息的智能体。这一点相对容易设置。但真正困难的部分其实是调校它，让它呈现有意思的内容。\n\n@@38|Harrison Chase",
+      "original": "Is, is that, is that the phrase? [chuckles] I think it depends a little bit on the, on the companies. I think most of the companies that are, uh, paying attention on Twitter or on the cutting edge are thinking about this stuff already. Yeah. And they're kind of like asking how, how, how do we build this. I, I think one of the things that, um... And, and, and I still think it's like really early here, so anything I say, I also reserve the right to be 100% wrong on. Right. But like I, I think one of the most important things about like these goals or engines or persistent agents is actually kind of like this memory and learning over time. Um, because I think it's working over longer time horizons, and I think that's the hard part to get right. When you think of... When, when people think of these and like, like what are they asking for? I think they're asking for agents that are like proactive in messaging them. That's like relatively simple to kind of like set up. But the hard part is actually tuning it to surface interesting things.",
+      "timestamp": 855
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "因为如果它没有呈现有意思的内容，或者呈现得太频繁或太不频繁，就会变得令人烦恼，成为一种糟糕的用户体验。而且我认为，学习什么是有意思的，以及在某种程度上学习什么叫太频繁或不太频繁，这些都是你需要随着时间推移逐渐学习的东西。人们喜欢这一点的其他原因是，它……比如，人们首先就喜欢它的记忆方面。这与持续学习问题有关。这与持续学习问题有关。而且我认为，我围绕这个话题进行过的最有意思的一次交流，其实是和 Actively，嗯，这是一家基于 Deep Agents（我们的开源框架）进行构建的公司。他们在构建，比如，嗯，用于销售的智能体。而且我认为，很多关于如何思考……我，我认为他们有，他们有这个……这个洞见完全归功于他们，但我认为这是一个非常有意思的洞见：你应该围绕那些最容易或最适合获得反馈的事情来设定目标。\n\n@@39|Harrison Chase",
+      "original": "Because if it's not surfacing interesting things, or if it's surfacing them too frequently or too infrequently, then that becomes annoying and a terrible UX. And I think like learning what's interesting and, and to some extent learning what too frequent or not frequent is, like that's things that you wanna learn ov-over time a little bit. Other things that people like about this is the fact that it... Like, the people like the memory aspect of this in, in, in the first place. Which is related to the continual learning problem. Which is related to the continual learning problem. And I think like the, the most interesting conversation that I had around this was actually with Actively, uh, which is a company building on top of Deep Agents or open source framework. They're building kind of like, uh, agents for sales. And I think a lot of how you think about... I, I think they had, they had this... Full credit to them on this insight, but I think it was a really interesting insight, that you want to orient goals around kind of like things that are, are, are easiest or best suited to kind of like give feedback on.",
+      "timestamp": 898
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "而这一点之所以重要，是因为如果你考虑智能体围绕目标行动，一个关键部分是关于“什么是好的”或者如何完成该目标的上下文，而这些其实只存在于你的头脑中。还有其他关键部分。它需要工具。所以如果，如果我们以销售为例，也许有两类关键的上下文。一类是关于各个公司的上下文。比如 A 公司是谁，B 公司是谁，这些通常记录在 Salesforce 中，或者可以在网上找到，诸如此类。然后还有另一类上下文，比如你如何开展外呼，或者你如何，嗯，或者你如何处理内呼。而这些通常存在于公司的头脑中，比如有些做法可能没有被写下来，或者是一些偏好。所以你要围绕目标来设定。他们发现的是，围绕人们头脑中的东西来设定目标要直观得多，因为这样他们更容易给出反馈，并以这种方式对齐这些目标和这些智能体。\n\n@@40|Harrison Chase",
+      "original": "And, and the reason that's important is if you think about agents acting on goals, a key part is the, the context on what good looks like or how to do that goal that, that really only exists in your head. There's other key parts as well. There's tools that it needs. And so if, so if we take sales, for example, there's maybe like two sets of contexts that are key. One is the context on the individual companies. So like who company A is, who company B is, and that is generally kind of like written down on Salesforce or available online or things like that. Then there's another set of context, which is like how you run an outbound motion or how you, uh, or how you deal with inbound. And that is generally like in a company's head, like that there's just practices that maybe aren't written down or like preferences. And so you want to orient goals. What they found is basically it's much more intuitive to orient goals around the things that are in people's head because it's easier for them to give feedback on that way and like align these goals and these agents in that manner.",
+      "timestamp": 947
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "相比之下，如果你为每个客户账户设置一个智能体，你就要针对流程中大约五个不同的部分给出反馈，比如漏斗顶端、外呼、内呼，这样就很难把这些经验在所有智能体之间迁移。而实际的公司知识，基本上就是 RAG 检索，那是相当容易的。所以，所以，这篇博客可能比我刚才描述得更好。但基本上，我认为随着我们开始思考这些更长任务周期的智能体是什么，目标工程或目标设计将变得非常重要。而且我认为你应该围绕反馈是什么以及如何获得反馈来对齐它们。\n\n@@41|Julia Schottenstein",
+      "original": "As opposed to if you have kind of like a agent per account, you're giving feedback on like five different parts of the process, like the top of funnel, outbound, inbound, and it becomes really hard to actually translate those learnings across all agents. Whereas like the actual like company knowledge, which is just like RAG lookup, that's pretty easy. And so, and so, this blog probably does a better way of describing it than I just did. But basically, like I think goal engineering or goal design will become really important as we start thinking about what these longer task horizon agents are. And I think you want to align them around what feedback is and how you get feedback.",
+      "timestamp": 1000
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "是的，我也认为——如果你想想人类以及委派的不同层级，我们今天所处的阶段大多是，你给智能体一件非常具体的事情让它去做，它就去尝试解决。回到质量这个问题，有时智能体连这件事都做得不太好。但在让智能体相当可靠地处理任务方面，我们已经在成熟度曲线上走得远得多。现在，你其实不需要告诉智能体如何解决问题，而是给它一个模糊得多的目标去处理，然后给它一个可以在其中运行的系统，再给它反馈，让它变得越来越好。我们和很多处于非常前沿的人交流，他们想知道的是，有哪些事情，能不能呈现那些我甚至还不知道是问题的事情，所以要把你从组织中获得的所有这些上下文和信息，用来让智能体承担更加模糊、更有挑战性的任务。\n\n@@42|swyx",
+      "original": "Yeah, I also think- If you think about humans and just like levels of delegation, where we are today mostly is like you give an agent a really specific thing to go do, and it goes and tries to solve it. And back to the like kind of quality piece, sometimes agents aren't really even good at that. But we're much further along the maturity curve of getting agents to handle tasks pretty reliably. Now, it's like you don't really need to tell an agent how to solve the problem, but you just give it a much more ambiguous goal to go tackle and then give it a system to operate within and then feedback such that it can get better and better. And we speak to a lot of people at the like very cutting edge, and what they wanna know is like what are things and surface things that I don't even know is a problem yet, so all this like context and information that you get from your organization and set agents at much more ambiguous and challenging tasks.",
+      "timestamp": 1032
+    },
+    {
+      "speaker": "swyx",
+      "text": "我经常让我的智能体一直在后台研究它们应该做的事情的最佳实践。而且，它是只读的，但实际上非常有用，因为，嗯，它……你——你需要注入我甚至没有在提示中要求的专业知识和想法。我认为这就是其中一点，拥有那些上下文，这样即使你没有提供上下文，它也能利用它们。我认为目标也和，或者说曾经和，使用编程智能体类似。嗯，你可以使用 slash goal，但你需要有办法定义什么是成功，对吧？如果你只是使用 slash goal 并让它去做某件事，却没有告诉它你偏好的边界是什么，对吧？模型擅长默认设置并把事情做完，但如果你无法明确地定义“好”，在大多数编程场景中，你做的是一次性的事情，对吧？没关系。稍微偏一点，你会修正它。但在维护那些确实需要每天可靠地完成这些事情的产品时，嗯，你知道，如果你对什么是成功存在歧义，如果你没有在目标中定义什么是好的，你，你就完全无法做到可靠。\n\n@@43|swyx",
+      "original": "I often ask my agents to always just be doing background research on best practices in whatever the thing they're supposed to do. And like, it's read-only, but it's actually pretty useful 'cause, uh, it's... you're-- you need to inject expertise and ideas that I wasn't really even prompting for. I think that's like one of the things, having that context so that it draws on it even when you don't supply a context. I think the goal is-was also like similar to using coding agents. Uh, you can slash goal, but you need ways to define what success is, right? If you just slash goal and tell it to do something, you don't give it your preference of what bounds are, right? Models are good at defaults and getting something done, but if you can't explicitly define good, in most coding cases, you're doing like a one-off thing, right? It's okay. It's like slightly off, you'll fix it. In maintaining products that actually need to reliably do this every day, uh, you know, if you have an ambiguous what is success case, if you don't define what good looks like in the goal, you're, you're not gonna be reliable at all.",
+      "timestamp": 1079
+    },
+    {
+      "speaker": "swyx",
+      "text": "人们在使用 Codex 或 Claude Code 时有过类似的体验。如果你的目标定义得不清楚，也没关系。但是，你知道，当你让它运行大约八个小时，然后发现，“哦，它没有，它并没有真正完成目标”，你就会感到沮丧。但在一个系统中这样做则完全不同，对吧？\n\n@@44|Julia Schottenstein",
+      "original": "People have like slight experience when you're using Codex or Claude Code. If your goal is not well-defined, it's okay. But, you know, you get frustrated when you kick it off for like eight hours, and then it's like, \"Oh, it didn't, it didn't really accomplish the goal.\" But doing it in a system is quite different, right?",
+      "timestamp": 1135
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "所以 Harrison，你仍然想把我们公司的标语叫作“LangChain，打造可靠且优秀的智能体”，这个说法一直有点拗口，但我们用了“可靠”这个词。但它不只是可靠。我们希望它们可靠且优秀，而这又——[laughs]——也与评估和判断有关——是的……什么是好的，而这，这甚至是一个很难形式化的难题，所以我们花了很多时间思考这个问题。\n\n@@45|Harrison Chase",
+      "original": "So Harrison, you still wanna call our company tagline LangChain for reliably good agents, which was like always kinda clunky, but we used the word reliable. But it's not just like reliable. We want them reliably good, and that's all- [laughs] -also with like evals and judgment- Yeah... what is good, and that, that's kind of a hard problem even to codify, so we spend a lot of time thinking about that.",
+      "timestamp": 1150
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "我还认为，这正是对齐真正发挥作用的地方。所以，你可以想象给智能体一个目标，比如消除代码库中的所有 bug，然后它就去把整个代码库删掉了，对吧？这是——[laughs]……你会最……是的，完全正确。它，它在事实上是成立的。它优化了那个目标，但这显然不是你希望它做的事。所以我认为，嗯，我，我认为对齐将成为这些目标导向智能体的重要组成部分。我认为现在还非常早期，对吧？比如现在，是你来定义，你告诉智能体你想要什么。在某种程度上，你甚至不知道自己想要什么，对吧？你必须和它对话，它帮助你弄清楚你想要什么。将来有些时候，模型可能会更清楚，而且它不会去删除所有 bug，而是，你知道，它有足够的细致判断。它有刚刚查询到的环境上下文，并且能够做出这些判断。但你需要某种治理或对齐来处理这种信任，对吧？\n\n@@46|Harrison Chase",
+      "original": "I also think this is where like alignment actually comes into play. So like you could imagine giving an agent a goal of like eliminate all bugs in the code base, and it goes and just deletes the code base, right? That's something that- [laughs]... you would most... Yeah, exactly. It's, it's like factually true. It's optimized that, but it's obviously not what you'd want it to do. And so I think that's, uh, y- I, I think alignment will become a big part of these goal-oriented agents. I think it's like very early, right? Like right now, there's you defining what you, you tell the agent what you want. At some level, like you don't even know what you want, right? You have to chat with it, and it helps you figure out what you want. There'll be times where models will probably know better, and it's not delete all the bugs, but you know, it has enough nuance. It has ambient context that it was just looking up, and it can, it can make these judgment calls. But you need some governance or alignment to handle that trust, right?",
+      "timestamp": 1169
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "所以——我认为是的，但我也认为，你的头脑中仍然有大量的上下文、判断或偏好，所以我认为 Claude，嗯，最近发布了这个功能，我想还有另一家公司也发布了。但基本上，就是进入会议、在会议中旁听并在白板上整理内容的智能体，而我认为这是因为——我认为，我认为这实际上很好，因为会议中有如此多的上下文。而现在，让智能——我认为让这些智能体做你希望它们做的事情的瓶颈，实际上是把那些上下文从你的头脑中提取出来，并以某种格式放入智能体的，你知道，嗯，上下文窗口中。所以，嗯，会议是一个很好的人与人交流的场所，那里有大量的讨论和大量的上下文，你在不断迭代、不断演进，并试图沟——沟通是很难的，无论是对智能体还是对人。所以我，我，我认为让智能体进入会议，只是把更多这类上下文从你的头脑中提取出来、真正放进智能体上下文窗口的另一种方式，而这，这我认为同样是对齐智能体行为最困难的部分之一。\n\n@@47|swyx",
+      "original": "So- I think yes, but I also think still there's a tremendous amount of like context or judgment or preferences in your head, and so I think Claude, uh, announced this recently, and I wanna say one other company did as well. But basically, like agents that go into meetings and just like listen in meetings and whiteboard things, and I think that's because-- I think, I think that's actually great because there's so much context in meetings. And right now, the bottleneck for getting ag-- I think the bottleneck for getting some of these agents to do what you want them to do is actually getting that context out of your head and into the agent's, you know, uh, context window in, in, in a format. And so, uh, meetings are a great human-to-human place where there's a ton of discussion and a ton of context, and you're iterating on it, and you're evolving, and you're trying to communica-- like communication's hard, whether it's to agents or humans. And so I, I, I think this moving of agents into meetings is just another way to get more of that context out of your head and actually into the context window of the agent, which is, which is I think, again, one of the hardest parts of aligning the behavior of the agent.",
+      "timestamp": 1216
+    },
+    {
+      "speaker": "swyx",
+      "text": "而这，嗯，Claude 和 Granola 最近都推出了自己的会议功能，对吧？是的。我一直觉得很奇怪，嗯，智能体，或者，我想不是智能体，而只是……这类语音或会议产品主要被简化为记笔记，而实际上，嗯，你可以在会议进行中就分派任务，也许会议进行到一半你就已经完成了。[laughs] 嗯，或者至少你会得出一些可以继续推进的行动事项，是的，它们确实会这样做。是的，我的意思是，那里有如此多的上下文。我，我也会从管理人类的角度来思考这个问题。我相信，比如，Julia，当你组建团队时，你也在以类似的方式进行管理和设定目标。我想知道，管理人类和管理智能体之间是否有可以迁移的技能，以及也许哪些目前还不能迁移。我认为上下文是一切事情中如此重要的一部分。\n\n@@48|Julia Schottenstein",
+      "original": "Which this is, uh, Claude and Groq have recently launched their own meeting things, right? Yeah. It's always been weird to me that, uh, agents or, or I guess not agents, but just the... these kind of voice or meeting products were primarily reduced to note-taking when actually, well, you could just spin off things while we are in the meeting and probably you'll be done halfway through the meeting. [laughs] Uh, or at least you would come up with action items that you can, you can continue with, which yes, they do that. Yeah, I mean, there's so much context there. I, I also think about this in terms of like managing humans as well. I'm sure like, Julia, when you're setting up the team, you're also kind of managing and setting goals in a similar way. I wonder if there are any transferable skills between managing humans and managing agents and maybe what's not yet transferable. I think context is such a important part of everything.",
+      "timestamp": 1267
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "曾经有人给我打过一个比方，就是，嗯，如果你有爱因斯坦，而你的爱因斯坦是一个实习生，能使用的工具非常有限，也没有关于该如何行事的上下文，那么你公司里的爱因斯坦大概不会给人留下多深的印象。所以我们，我们会大量思考，如何确保沟通渠道非常畅通，以及人们拥有上下文。这可能是最困难的事情之一，我们在 LangChain 不断迭代沟通形式，因为我们就是这样一个——就文化而言，我们不是一种书面文化。我们更像是一种只管把事情做成的文化。一切都在 Slack 里。一切都在 Slack 里。我们会，你知道，在全员会议上尽量倾听并投入其中。所以我认为我们，我们一直在不断迭代这一点。我们做得非常好的一件事是我们的 GTM 智能体，我认为它更像是贯穿整个公司肌理的智能。\n\n@@49|Julia Schottenstein",
+      "original": "Someone once gave me this analogy, it's like, well, if you had Einstein and your Einstein was an intern who had very limited access to tools and didn't have context for how to behave, like probably wouldn't be all that impressed with Einstein at your company. And so we, we think a lot about like how do you make sure lines of communication are very open and that people have context. It's probably one of the hardest things, and we keep on iterating on formats at, at LangChain because we're just such a-- we're like not a written culture in terms of culture. Like we're more of like a just get shit done culture. Everything's in Slack. Everything's in Slack. We're like, you know, at all company hands-on meetings to try to be able to listen and be present for that. So I think we, we constantly are iterating on that. One of the things that we've done extremely well is our GTM agent, which I think of as more of like our intelligence across the entire company fabric.",
+      "timestamp": 1313
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "而且我不必再无处不在，因为 GTM 智能体可以做到，它会摄取所有东西，比如我们所有的客户通话、来自 Salesforce 的所有内容、来自我们数据仓库的所有内容，嗯，它会摄取我们所有的 Slack 对话。它既是主动的，也是被动响应的，我可以像从井里取水一样从中获取大量信息，而且它也相当聪明，知道我关心什么，并会主动告诉我一些我可能没有想到的事情。\n\n@@50|swyx",
+      "original": "And I don't have to be everywhere anymore because GTM agent is, and it just ingests everything, like all of our customer calls, everything from Salesforce, everything from our data warehouse, um, it ingests all of our Slack conversations. And it's both proactive and reactive, where I can like tap into the well and get a lot of information out, and then it's also kind of smart about knowing what I care about and will proactively tell me things that I might not be thinking about.",
+      "timestamp": 1364
+    },
+    {
+      "speaker": "swyx",
+      "text": "但整个上下文问题，可能是对人来说最困难的部分之一，以及如何帮助他们能够更加独立地工作。你们会用 dbt 吗？我其实觉得它很棒。\n\n@@51|Julia Schottenstein",
+      "original": "But this whole context problem is, is probably one of the hardest parts on people and how do you help them Be able to be working more independently. Do you use DBT at all? I actually think it's amazing.",
+      "timestamp": 1394
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "嗯，负责我们 GTM 工程的 Danny 就是从 dbt 过来的，我们把他招了过来。但我们之所以能走得这么远，是因为我们有，比如，非常出色的数据，而且我们对——你需要数据工程师。是的，确实需要。而且它——以及语义层，它真正变得语义化。同样，负责我们数据团队的 Emily 也来自 dbt 社区，正因为如此，我们才能够走得非常、非常远。你说了主动和被动响应。嗯，GTM 智能体主动的一面是什么？主动关注客户健康度。它会看……对我来说，我会试着看看我是否有能接触到某些商机的人脉关系。所以它会提醒我，查看我的关系网络。嗯，每周我们都会有预测会议。它会给我一份报告，告诉我应该把时间花在哪里，哪些事情能带来实质影响。它每天都会查看我的会议。它做的最小、最令人愉快的事情之一是阅读我的电子邮件收件箱，如果内容有意思，它会在 Slack 上提醒我，因为我只有一个待办队列。\n\n@@52|Julia Schottenstein",
+      "original": "Um, so the person, Danny, who leads our GTM engineering came from DBT, recruited him over. But the reason why we can go so far is we have, like, incredible data, and we have, like, this great understanding of- You need data engineers. Yeah, you do. And it's- And a semantic layer, it really becomes semantic. And same Emily too, who leads our data team, came from the DBT community, and we've been able to go really, really far because of that. You said proactive and reactive. Uh, what is the proactive side of a GTM agent? Customer health proactively. It looks... For me, I try to see if I have network connections into opportunities. So it'll ping me, look at my relationships. Um, every week we have kind of forecast call. It gives me a readout of where I should spend my time, where there's needle movers. It looks at my meetings every day. One of the smallest, most delightful things it does is it reads my email inbox, and if it's interesting, it will ping me in Slack because I just have one queue.",
+      "timestamp": 1406
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "这很棒，因为如果是一个我想立即回复的重要人物，我就不必等到一天结束时才去看邮件，现在它就直接，比如，出现在我的队列里。但它会不断演进，我们已经把它做成可以设置成处理几乎任何你想要的主动触发条件。\n\n@@53|Harrison Chase",
+      "original": "And it's amazing because if it's an important person that I wanna get back to immediately, instead of getting to my email at the end of the day, it's now just, like, in my queue. But it just kind of evolves, and we've made it such that you can set it up to pretty much handle any kind of proactive triggers you want.",
+      "timestamp": 1460
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "这不仅适用于 GTM，你实际上可以把同样的模式用于任何高度依赖上下文的工作。是的。我们把它叫作，比如，组织运行框架（org harness）。是的。而且我认为大多数公司都有类似的挑战。公司大脑，第二大脑。是的。是的。所以公司大脑的一部分就是你谈到的语义层，让它真正语义化。比如，我们在 GTM 智能体中有很多技能，是关于如何访问数据的。因为你其实不想把数据本身存储在那里，因为数据过时得太、太——好的……太快了。但是，比如如何以特定方式查询 Salesforce，以及哪些字段重要，所有这些都是存放在技能中的语义知识。所以就有关于如何查询 Salesforce、如何查询 HubSpot 以及如何做所有这些事情的技能。\n\n@@54|swyx",
+      "original": "This is not only just for GTM, like you could actually use the same model for any amount of context-heavy work. Yeah. We're calling it, like, org harness. Yeah. And I think most companies have similar challenges. Company brain, second brain. Yeah. Yeah. So one part of the company brain is just you talked about kind of like a semantic layer, making it truly semantic. Like the, a bunch of the skills we have in GTM agent are like how to access data. Because you don't actually wanna store like the data there because it gets out of date too, too kind of- Okay... like rapidly. But like how to query Salesforce in what particular way and like what fields are important, and all of that is kind of like semantic knowledge that's in a skill. So there's just like skills on how to query Salesforce and how to query Hacks and how to do all these things.",
+      "timestamp": 1476
+    },
+    {
+      "speaker": "swyx",
+      "text": "那么，好的，首先，嗯，这是我非常关注的话题，因为我，我目前正在开发一些技能仓库。嗯，你们有多少个技能，你知道吗？GTM 智能体的？数量级，大概的数量级。如果让我猜，大约五十个。那相当多。是的。对吧？是的，是的，是的。嗯——所以我们，所以我们有大约三名工程师全职负责这件事。[laughs] 所以。我的意思是，是的，它，它，嗯，到了某个阶段是值得的，你们有四百人。比如——是的……你们有内部人员让其他所有人都能更快。是的，显然如此，对吧？我确实认为，嗯，我们正在研究技能如何占用上下文窗口，实际上它们，它们大致是平均分配的，如果你包含了太多技能，嗯，它，它们基本上会挤占描述的空间。我不知道你是否，你是否见过这种情况。嗯。总之，这，这是一个很小、很小的题外话。我认为更大的问题是，作为一名数据工程师，我的本能就是把所有东西都复制到数据湖里，对吧？\n\n@@55|swyx",
+      "original": "So, okay, first of all, uh, this is a hot topic of mine 'cause I'm, I'm currently developing some skills repos. Uh, how many skills do you have, do you know? For the GTM agent? Order, rough order of magnitude. Order of 50, if I had to guess. That's quite a lot. Yeah. Right? Yeah, yeah, yeah. Um- So we, so we have like three engineers working on it full time. [laughs] So. I mean, yes, it, it, uh, at some point it warrants you have 400 people. Like- Yeah... you, you have internal people that make everyone else go faster. Yeah, obviously, right? I do think like, uh, we're doing some research on, on how skills fill out the context window, and actually they, they are sort of evenly divided, and if you include too many skills, uh, it, they can basically starve the descriptions. I don't know if you've, you've seen this. Hmm. Anyway, that's, that's a small, small side tangent. I think the, the bigger one is, as a data engineer, my instinct is just clone everything into a data lake, right?",
+      "timestamp": 1512
+    },
+    {
+      "speaker": "swyx",
+      "text": "然后你，你去查询数据湖。为什么不这样做呢？那是一个巨大的信息来源。是的。仍然是 BigQuery，以及数据存放的位置。但有些东西是实时的。比如，我认为我们并没有把所有 Gong 的转录都放进 BigQuery。这很合理，因为，比如，嗯，甚至举个例子，我——我正在用智能体阅读我的 Gmail，而 Gmail 对智能体有读取限制，我就是，我不能接受这一点。比如 [laughs] 那么你们会把它放进数据湖吗？我没有，但我真的在考虑。比如我，嗯，对于这样的个人用途，我觉得这并——并不太值得，尽管它可能值得，比如我应该直接把它放进 DuckDB，因为何乐而不为，对吧？它如此，如此简单。我只是还没做。我认为任何平台基本上都会试图阻碍你以智能体的方式使用它。除非它们……比如 Salesforce 表示他们非常支持，嗯，这类事情，但他们可能会让你为此支付很多钱。你明白我的意思吗？\n\n@@56|swyx",
+      "original": "And then you, you query the data lake. Why not do that? That is a huge source of information. Yeah. Still is BigQuery and where the data sits. But some things are real time. Like I don't think we put all our Gong transcripts in, in BigQuery. It just makes sense because like, um, even for example, I- I'm using agents to read through my Gmail, and Gmail has read limits on the agents, and I'm just, I can't have that. Like [laughs] So are you putting it in a data lake? I'm not, but like I'm really thinking about it. Like I'm, uh, for a personal use case like that, I feel like it's n- not really worth it, even though it probably is, like I should just put it into like a DuckDB, because why not, right? Like it's so, it's so trivial. I just haven't done it yet. I think like any platform will basically try to work against you to use it agentically. Unless they... Like Salesforce has said they're very pro, um, this stuff, but they will probably make you pay a lot for it. You know what I mean?",
+      "timestamp": 1558
+    },
+    {
+      "speaker": "swyx",
+      "text": "比如，所以，比如，我有这样一种倾向，就是想把所有东西都抓取到我的小围墙花园里，就像我的小花园，这里是我拥有的、我们能够访问的所有数据，我们可以进行预处理和丰富等等，然后我们可以完全不受任何限制地自由使用它。\n\n@@57|Harrison Chase",
+      "original": "Like, so like the, the, I have this tendency to just wanna scrape everything into, into my little wall garden, like my little garden of here's all the data that I have, that we have access to, and we can pre-process and enrich and what have you, and then we can use it freely with no restrictions whatsoever.",
+      "timestamp": 1607
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "[laughs] 这只是一个想法。首先，我认为思考所有这些 SaaS 公司会如何处理它们的 API，以及它们会如何让智能体与它们协作或不让智能体与它们协作，是非常有意思的。我认为，而且，而且我对 GTM 智能体并不是特别了解，我的背景也不是数——数据工程，所以我在这里并没有特别强烈的，嗯，看法。但比如，是的，我认为这只是一个投资回报的权衡问题，比如有些数据通过某些 API 可以比较容易地获取，而且刷新非常频繁，那么你不妨直接告诉智能体如何访问它。是的。然后对于其他东西，嗯，比如那些真正属于语义层面、刷新不那么快的内容，就放在技能里。然后我不确定我们在 BigQuery 里具体有什么、以及其他地方有什么，但我们确实在 BigQuery 里存了一些东西，所以有——是的……那里有一些东西。所以是某种混合方式。\n\n@@58|swyx",
+      "original": "[laughs] It's just an idea. A, I think it's really interesting to think about what all these SaaS companies will do with their APIs and how they will enable agents to work or not enable agents to work with them. I think like, and, and I'm not super close to kind of like the GTM agent, and my background isn't in ag- data engineering, so I don't have kind of like incredibly strong, uh, feelings here. But like, yeah, I think it's just an ROI kind of like trade-off question of like some data is reasonably gettable with certain APIs, and it refreshes so frequently that you might as well just instruct the agent how to access it. Yeah. And then for other stuff, uh, for like the really kind of like semantic stuff that doesn't refresh super rapidly, that's just in the skills. And then I don't know exactly what we have in BigQuery versus other things, but we do have stuff in BigQuery, and so there's- Yeah... stuff there. So some hybrid approach.",
+      "timestamp": 1621
+    },
+    {
+      "speaker": "swyx",
+      "text": "通常是分析，嗯，繁重的——我们所有产品、分析相关的东西。是的，是的。你知道，从宏观来看，你们似乎从 GTM 和内部工作智能体中获得了很好的价值。还有其他例子，或者你认为公司自己没有做、但应该做的事情吗？比如，显然你应该有某种内部 GTM 或其他智能体，利用公司数据来帮助你的工作。嗯，人们应该如何开始？比如，你们帮助很多人构建了这类东西，无论是客户案例还是内部的东西，有没有什么最佳实践，你知道，让还没做过的人觉得，这并不是太难。\n\n@@59|Julia Schottenstein",
+      "original": "Typically the analytics, uh, heavy- All our products, analytics stuff. Yeah, yeah. You know, high level it seems like you guys get good value from GTM and internal work agent. Any other examples or anything that you think that Companies don't do themselves that they should be doing. Like, there's obviously you should have some internal GTM or whatever other agent that helps your job with your company data. Um, how should people get started? Like, you guys help build this for a lot of people, either customer story or stuff internally, and any best practices that, you know, people that haven't done it, that like it's not too hard.",
+      "timestamp": 1663
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "比如，对于人们应该尝试什么，有什么建议？我们实际上为此专门配备了一个工程团队，因为我认为到了一定规模，你会从中获得非常大的收益，把它当作一个产品来对待。嗯，我认为大多数人一开始会用类似副驾驶（Copilot）的工具，或者——是的……每个人都在用自己的，比如 Codex，各做各的，或者只是一次性尝试，但它们的生命周期最终非常短。你构建了某个东西，它运行一段时间，然后坏了，也许你不会再回头看它，或者你弄明白了某件事，而你的同事没有弄明白，所以只有你受益。但我们实际上设计了组织架构来解决这个问题，他们构建的智能体主要面向市场进入（go-to-market），因为这对于整体提升市场团队的能力非常重要。\n\n@@60|Harrison Chase",
+      "original": "Like, any advice for people on what they should try? We actually dedicated an engineering team to it because I think at a certain size you just get so much benefit from it, treating it like a product. Uh, I think what most people do, they start off with like co-pilots or- Yeah... everyone's kind of doing their own thing with their own like codecs or just trying things one-off, but the shelf life ends up being really short. You like build something, it works for a little bit of time, it breaks, maybe you don't revisit it, or like you figure something out and your coworker doesn't figure something out and so only you benefit. But we actually designed the organization to solve for this, and they build agents for mostly go-to-market because that's really important to kind of level everybody up o- on the go-to-market team.",
+      "timestamp": 1697
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "嗯，但我们也有一整套自己构建的软件工厂，也许 Harrison 可以谈谈这个，以及我们在 Open SWE 上所做的事情。是的。我们，嗯，我们叫它 Open SWE。它是一个开源项目，不过我想我们是基于……我不知道，也许我们是基于 main 分支。有一段时间我们基于一个分支，以便在那里非常快地推进事情。但是，是的，我们，我们也在内部构建了它，并接入了我们所有的系统。我想说，和 Julia 说的类似，我认为存在一个光谱……比如，我确实认为每家公司都会被智能体改变，而当考虑公司内部运营智能体时，我认为存在一个光谱。光谱的一端是副驾驶，也就是面向所有人的个人生产力 AI，另一端则是需要工程团队的关键任务型工作。我认为可能没有足够多的人真正专门配备工程师。\n\n@@61|Harrison Chase",
+      "original": "Um, but also we have an entire software factory that we've built ourselves, and maybe Harrison can speak to, to that and what we're doing with OpenSUE. Yeah. We, uh, we call it OpenSUE. It's an open source project, although I think we're working off of... I don't know, maybe we're working off of main. For a while we were working off of a branch to just push really th- fast through things there. But yeah, we, we also built that kind of like internally and hooks into all of our systems. I would say, like similar to what Julie said, I think there's like a spectrum of... Like, I do think every company will be transformed by agents, and I think when you think about internal company operations agents, I think there's a spectrum. On one end of the spectrum you have like co-pilot, the, the AI for all personal productivity, and on the other side you have like mission critical things that require engineering teams. I think probably not enough people are actually dedicating an engineer.",
+      "timestamp": 1741
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "比如，不一定需要很多人，但为一两个或三个工程师，投入到这些更关键、自上而下的重大押注上。比如，我认为我们从 Open SWE 和 GTM 智能体中获得的杠杆，远远大于一些个人层面的，嗯，单纯的 AI 使用。这和 Robin 有关吗，还是——是……\n\n@@62|swyx",
+      "original": "Like, it doesn't have to be that many people, but an engineer or two or three to like some of these more like mission critical, top-down, big bet things. Like, I think we get a lot of leverage out of OpenSUE and out of GTM agent much more so than kind of like some of the personal kind of like, uh, just AI usage things. Is that related to Robin, or is that a- Is...",
+      "timestamp": 1783
+    },
+    {
+      "speaker": "swyx",
+      "text": "这看起来是 Open SWE。哦，是的。[laughs] 我们把它改名为 Robin 了。我没意识到那个已经上线了。[laughs] [laughs] 抱歉。我当时想——比如——你知道，那个——看新闻……那个仓库没那么好看，所以你们通常会有类似，哦，Robin。是的。不，我看到，我看到更多的是 Open SWE 的提法，所以这应该是最近的事。是的。\n\n@@63|Julia Schottenstein",
+      "original": "This seemed to be OpenSUE. Oh, yeah. [laughs] We renamed it to Robin. I didn't realize that was live. [laughs] [laughs] Sorry. I was like- Like- You know, the- Reading news... the repo's not as nice, so you normally have something like, oh, Robin. Yeah. No, I've seen, I've seen more OpenSUE mentions, so this must be recent. Yeah.",
+      "timestamp": 1801
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "[laughs] 那么，顺便说一下，关于 Robin 的背景，我认为这也许涉及这些事情的未来，我们内部正在争论的很多事情之一是，我们能在多大程度上把 Open SWE、GTM 智能体和 Content Studio 合并起来，Content Studio 是我们做的另一个开源的，嗯，类似内容生成工厂的东西，那么我们能在多大程度上合并它们？你应该试试。它其实非常好。它非常出色。我……那是我的，那是我的业务。我需要了解这个。[laughs] 是的。嗯，我们进行融资时，嗯，我们请了一家代理机构制作视频，也让 Content Studio 制作了一个视频。嗯，基本上是我录了一段——是的，你们做了 A/B 测试。是的……然后剪辑。不，我们甚至没有做 A/B 测试。我们用了那家，嗯，代理机构的版本，但 Content Studio 的版本非常好。问题是，我们和代理机构一直忙到最后一刻，我们想，不确定他们能否按时交付，而我们没有时间可以浪费，因为那是我们发布前一天的晚上。\n\n@@64|Julia Schottenstein",
+      "original": "[laughs] So, so the context for Robin, by the way, which I think maybe gets to the future of some of this stuff, like a lot of this stuff of what we're debating internally is one, like how much can we merge OpenSUE with GTM agent with Content Studio, which is another open source, uh, kind of like content generation factory that we made, and so how much can we merge this? You should try it out. It's actually very good. It's incredible. I... That's my, that's my business. I need to know this. [laughs] Yeah. Uh, we did our fundraise, um, and we, we had an agency make a video and we had Content Studio make a video. Uh, like basically I recorded something- Yeah, you AB tested. Yeah... and cut it up. No, we didn't even AB test it. We went with the s- uh, agency's one, but the Content Studio one was really good. The thing is like we were kind of scrambling to the very last minute with the agency, and we're like, we're not sure if they're gonna deliver on time, and we have no time to waste here because it's like evening the day before our launch.",
+      "timestamp": 1814
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "所以我们只是让 Content Studio 做了类似 B 计划和 C 计划的备选，以防万一，而且质量相当高，以至于我想，我们不能让第三方阻碍我们明天的发布，所以——是的……我们就让我们自己的版本上线运行吧。它包含我们所有的品牌规范，它能做视频，能做配音。你只要给它提示，它就会修改，而且相当……它真的很好。[laughs] 是的。\n\n@@65|swyx",
+      "original": "So we were just like having Content Studio doing like a plan B and a plan C just in case, and it was like quite high quality to the point where I'm like, we can't have a third party like be in the way of us launching tomorrow, so- Yeah... let's just have our own version up and running. And it has all of our brand scales, it does video, it does voiceover. You just prompt it, and it changes, and it was like quite... It was really good. [laughs] Yeah.",
+      "timestamp": 1859
+    },
+    {
+      "speaker": "swyx",
+      "text": "[laughs] 而且它只会越来越好，你知道吗？我确实认为模型目前还不擅长写作。嗯，我们，嗯，我们——是的……确实在很多地方尝试使用它们，而每次我都会叹口气，然后说：“好吧，它只是过分执着于某一个细节，它……比如一段十分钟的旁支讨论，就占据了整期播客的描述，而且它就是没有，嗯，完全满足我们的需求。但是，嗯，它，它会非常擅长视觉插图、FFmpeg 之类的东西。嗯，所以这，这真的很好。\n\n@@66|Julia Schottenstein",
+      "original": "[laughs] And it'll only get better, you know? I do think the models are not good at writing yet. Um, we, uh, we- Yeah... do try them for a lot, and every time I just sigh and go like, \"Okay, it's just being autistically focused on like one detail that it... For like a 10-minute side discussion takes over the description for the entire podcast, and it's just like not, uh, entirely what we need. But, uh, it, it will be very good at like visual illustrations and FFmpeg and what have you. Um, so that's, that's really nice.",
+      "timestamp": 1883
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "我认为写作仍然是我们需要大量注入技能并给予大量反馈的地方。其中很大一部分也是我所思考的，嗯，Harrison 所说的，你必须了解你的读者拥有什么——是的……你的受众拥有什么，如果你没有……如果你无法进入他们的头脑，你就无法很好地与他们产生共鸣，你只会把眼前的内容做事实性的总结。\n\n@@67|Harrison Chase",
+      "original": "I think writing is still the place where we have to have a lot of like skill injection and give a lot of feedback. A lot of it is also what I think about, uh, what Harrison was saying with like you have to have an idea of what your reader has- Yes... your audience has, and if you're not... if you can't get in their head, then you're not gonna relate as well, and you're just gonna like factually summarize what you have in front of you.",
+      "timestamp": 1912
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "我认为对于，对于任何文章，至少对于我写的文章，我认为有几个关键的要点，是我想传达的关键信息。所以当我和 AI 一起工作时，我一直在做的一件事就是让……比如和它一起迭代这些要点式的提纲，并试图梳——比如我不会让它写段落，因为它只会增加疙瘩或冗余内容，而且它不会……目标是对齐——这不是文字游戏。是的。不，这关乎想法的清晰度。\n\n@@68|swyx",
+      "original": "I think like for, for any piece, or at least for the pieces that I write, like I think there's like a few key bullet points that are like the key pieces of information that I wanna get across. And so like when I'm working with AI, one of the things that I've been doing is just getting... like iterating with it on these like bullet point kind of like outlines and trying to str- Like I don't have it write paragraphs because it just adds bumps or fluff and it doesn't... Like the goal is to like align like- It's not word life. Yeah. No, it's like the clarity of ideas.",
+      "timestamp": 1932
+    },
+    {
+      "speaker": "swyx",
+      "text": "所以 Harrison，其实我一直想发一条推文说这个，但这不太好笑，不过也许我可以在播客里讲。是的。口播博客。Ha——Harrison 的演示就像在欣赏一位艺术家的作品，因为没有颜色，全部是 Arial 字体，只是他原创的想法——但那就是气场……以要点形式呈现。我知道。就像草——但是它……你知道那不是 AI 垃圾内容，因为，比如，它——是的。就是 Harrison 会写大约五个要点，而且那些是他自己的话。它们完全没有经过设计。所以我们甚至做了一个 D 计划——[laughs]……Content Studio，我们的发布视频，但我们用 Harrison 的风格做了它，背景超级朴素。[laughs] 只是为了……好玩，因为当时很晚了——嘿，那些早期的 LangChain 直播——……而且我们都累了……是最棒的东西。是的。是的。是的。就像教授讲课一样，你知道吗？而且我……他每周做一次，而且……它们是最棒的。我不知道该说什么，你知道。\n\n@@69|swyx",
+      "original": "So Harrison, I've actually always wanted to tweet this, but it's not very funny, but maybe I can tell it in a podcast form. Yeah. Mouth blog. Ha- Harrison's presentations is like watching an artist because there's no color, it's all Arial, it's just his original thoughts- But that's aura... in bullets. I know. It's like scr- But it... you know it's not AI slop because like it's- Yeah. It's just like Harrison does like five bullets and those are his words. They're not designed at all. And so we even had a plan D- [laughs]... Content Studio, our launch video, but we did it in Harrison style where it was like super bland in the background. [laughs] Just to give... for fun 'cause it was late- Hey, those early LangChain livestreams-... and we were tired... were the best shit involved. Yes. Yeah. Yeah. It's like professorial, you know? And like I'm... he did it once a week, and it... they were the best. I don't know what to say, you know.",
+      "timestamp": 1956
+    },
+    {
+      "speaker": "swyx",
+      "text": "我的意思是，这一切的意义在于沟通，而且我认为——是的……AI 正在增加很多冗余内容，在很多情况下实际上损害了沟通。我的意思是，那——那完全是一个模型训练的问题，就是，好吧，我们如何让……嗯，那，那是智能的下一步，对吧？我们能感觉到，模型只是在尽最大努力，而我会想，这不是关于努力的问题。它更多是关于洞察或聪明。[laughs] 我们需要在奖励函数中给有趣的新颖想法这类东西更多权重，而减少对冗余内容的权重，基本上就是这样。[laughs] 我认为它们非常迎合大众，对吧？它们会给出那种通用的、可接受的输出。比如我们有一个有趣的例子，我们会做一个小的片头，放入播客中一些关键的有趣片段，然后，你知道——我们尝试让模型看看它们会怎么做，结果完全不相关。比如，它，你知道，做的是抽取式摘要，找一句有趣的引语。比如，你刚才说他是一位伟大的画家，对吧？\n\n@@70|swyx",
+      "original": "I mean, the point of all of this is communication, and I think- Yeah... like AI is adding a lot of fluff that actually harms communication in a lot of cases. I mean, that- that is a whole like model training thing about like, okay, how do we get... Uh, that, that is a, a next step in intelligence, right? Like we sense it, where like the, the models are just trying their hardest, and I'm like, this is not about trying hard. It's, it's more of like insight or being smart. [laughs] We need to put more weight on the reward function for like things around like interesting novel ideas and less on like fluff, basically. [laughs] I think they're very tuned to the masses, right? They'll do what the generic acceptable output would be. Like our fun example is we have like a little intro with some of the key fun clips of a podcast, and then, you know- We try to get models to try to see what they would do, and it's just so irrelevant. Like, it's, you know, extractive summarization, find a fun quote. Like, what you just said about him being a great painter, right?",
+      "timestamp": 2000
+    },
+    {
+      "speaker": "swyx",
+      "text": "很适合用来结束，而且，是个不错的内容。它只会找到，比如，一个、一个关于别的东西的小短片段，而我会想：“也许我们只需要给它更多关于我们喜欢什么的指导。”不过，你知道，我，我确实想说，你们的发布视频其实很好。尽管 B、C、D 计划也不错。人类确实赢了。是的，我们努力了……结果不错。你知道，嗯，漂亮的发布视频，各位。[laughs] 我会发推，我会把 Content Studio 的版本发到推特上——是的……然后做比较。那会很有趣。那会很有趣。但大家应该去看看。哦，是的，是的，是的。好的，好的。我其实本来就打算这么做，然后，是的。这会成为我的，你知道——我被指示给它留一些空间。[laughs] 不，不，这是一次，这是一次不错的发布。如果我可以回到内部智能体这个话题。\n\n@@71|Harrison Chase",
+      "original": "Very nice to end Charlie and, like, a nice thing. It would just find, like, one, one little short clip of something else, and I'm like, \"Maybe we just need to give it more guidance on what we like.\" But also, you know, I d- I do wanna shout out your launch video was actually good. As much as plan B, C, and D are good. Humans do win. Yeah, we worked... It worked out. You know, uh, beautiful launch video, people. [laughs] I'll tweet, I'll tweet out the content studio one- Yeah... and compare. That'll be fun. That'll be fun. But people should check it out. Oh, yeah, yeah, yeah. Okay, okay. I actually was meaning to do that, and then, yeah. This is gonna be my, you know- I was instructed to give it some space. [laughs] No, no, it's a, it's a good launch. If I can go back to, like, the internal agent thing.",
+      "timestamp": 2049
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "是的。所以我认为我们目前正在纠结的大概有三件事。第一是在多大程度上把所有这些合并成一个智能体。如果我们把 GTM 智能体中的所有技能、Open SWE 中的所有技能和 Content Studio 中的所有技能都放在一起，它还能保持同样的性能吗？你是否希望底层有三个智能体，而只有一个路由智能体？这会是什么样？我认为这是我们目前思考很多的一个大问题。第二是，定制 UI 和定制数据库的角色是什么？所以 GTM 智能体实际上有自己的定制 UI。Content Studio 实际上就在 Slack 里，而 Open SWE 也有自己的 UI。我们在那里做一些代码审查之类的事情。GTM 智能体，你会在那里审核邮件之类的内容。所以当我们考虑把它们合并成一个时，UI 会变成什么样？我认为我们倾向于的方向基本上是，这些不同的领域可能各自拥有自己的记录系统，在我们的情况下，这些可能只是定制的 Postgres 表，用来跟踪智能体正在做的工作，然后，然后用一个 UI 来查看，但这一切都由同一个运行框架驱动。\n\n@@72|Harrison Chase",
+      "original": "Yeah. So I think there's, like, three things that we're kind of, like, wrestling with right now. One is how much to combine all of these into one agent. If we bring all the skills in GTM agent and all the skills in OpenSui and all the skills in Content Studio, does it still get the same performance? Do you want three agents under the hood, and there's just one router agent? Like, what does that look like? Like, I think that's one big thing we're thinking a lot about right now. Two is, like, what's the role for, like, kind of, like, custom UIs and custom databases? So GTM agent actually has its own custom UI. Content Studio is just in Slack, actually, and then OpenSui has its own UI as well. We do some, like, code review stuff in there. GTM agent, you kind of, like, review kind of, like, emails. And so when we think about combining these into one, like, what does the UI become? And I think where we're leaning towards is basically, like, these different domains might have basically their own system of records, and those might be, in our case, just, like, custom Postgres tables that track kind of, like, work that the agent is doing and then, and then a UI to view that, but it's all driven by kind of, like, the same harness.",
+      "timestamp": 2083
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "然后最后一件事是同步与异步，以及其中不同的职责是什么？所以我有一个正在形成的大胆观点：对于同步任务，使用通用的横向智能体实际上可能更合理，因为，第一，你在循环中，你提供了更多的上下文，然后，第二，能够做许多不同的事情是一个很大的优势。比如，当我，当我……至少当我去做任何同步任务时，我并不确切知道在任何时刻我想连接哪些工具。它涉及方方面面。而对于更持久的、后台重复执行的事情，我认为这也许正是纵向智能体真正大放异彩的地方，因为你在一遍又一遍地做同样的事情。记忆变得非常重要。那是大量的上下文。还有后台运行。你没有人来提——来提供那些上下文，所以你需要去获取它，或者记住它。\n\n@@73|Harrison Chase",
+      "original": "And then the last thing is, like, sync versus async, and what's the kind of, like, different responsibilities there? And so one evolving hot take that I have is that for synchronous tasks, it might actually make more sense to kind of, like, have a general purpose horizontal agent because, A, you're in the loop, you're providing a lot more context, and then, B, like, the ability to do a bunch of different things is a big benefit. Like, when I, when I... at least when I go to kind of, like, do any synchronous tasks, I don't exactly know what tools I wanna connect to at any point in time. It's all over the place. For more, like, persistent background repeating things, I think this might actually be where, like, vertical agents really shine because you're doing the same thing over and over again. Memory becomes really important. That's a ton of context. There's background runs. You don't have the human to pr- to kind of, like, put in that context, so you need to fetch it or, like, remember it.",
+      "timestamp": 2137
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "所以这些都是我们围绕这种公司运行框架、组织运行框架、组织工厂之类的东西正在思考的问题。\n\n@@74|swyx",
+      "original": "And so these are all things we're thinking through with respect to kind of, like, this company harness, org harness, org factory type thing.",
+      "timestamp": 2180
+    },
+    {
+      "speaker": "swyx",
+      "text": "我想知道，嗯，你们的客户在多大程度上认同这一点，因为你们是一家技术原生的初创公司，你们，你们可以自己做主，那么在实践中、在现实世界中，人们如何引入这些东西？\n\n@@75|Harrison Chase",
+      "original": "I wonder, uh, how much your customers resonate with this 'cause you're a tech-native startup where you, you get to call the shots, and, like, how do people introduce this in practice in, in the real world?",
+      "timestamp": 2187
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "我认为其中一些考虑会引起很多共鸣。所以一个——是的……所以我们一直听到的一件事是：“我有五个不同的团队在构建东西，我想要一种统一的智能体体验。把它们结合起来的最佳方式是子智能体、技能、路由器，还是别的什么？”所以我认为——我们呢？是的，类似这样。然后显然，我们的大多数客户都在构建纵向智能体，所以当他们考虑如何相对于横向智能体形成差异化时，我认为，能够积累起来的上下文，那、那……无论是他们提供给它的内容，还是他们为它配备的记忆系统，也都会引起他们很大的共鸣。\n\n@@76|Julia Schottenstein",
+      "original": "I think some of these considerations resonate a bunch. So one- Yeah... so one of the things that we've always heard is, like, \"I have these five different teams building things, and I want one kind of, like, cohesive agent experience. Is the best way to combine them sub-agents or skills or router or whatnot?\" And so I think- Do we? Yeah, something like that. And then obviously, most of our customers are building kind of, like, vertical agents, and so when they think about kind of, like, how they can provide differentiation against, like, a horizontal agent, I think, like, the context that can build up, the, the... whether it's kind of, like, what they give it or the memory system that they equip it with resonates a lot with them as well.",
+      "timestamp": 2199
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "我认为另一点是，第一，你的组织越复杂，这类东西带来的收益就越大，因为数据分布在各个地方。你有很多人，所以如果你能获得哪怕是边际上的效率提升，回报也会更大。不过，对企业来说，难点都围绕着身份认证和安全，以及你对哪些工具有什么访问权限，而这是绝对不能出错的，我们在自己的系统中做了很多工作，去思考智能体是否代表某个用户工作、我应该使用谁的权限、智能体是否有自己的凭据，而我们一直把它当作服务主体来使用。然后，甚至记忆也可能泄露非常敏感的信息。这是一种组织层面的记忆吗？是不是每个人都对我们应该如何做某件事有共同的理解，还是这是个人记忆，智能体只为我一个人行事？我认为这些智能体之所以真的很难，甚至比 Instinct 或个人智能体更难，是因为它们在很多方面是多人协作的，架构是一样的，但当我问它问题时，和当 Harrison 问它问题时，它需要表现出不同的行为。\n\n@@77|swyx",
+      "original": "I think the other thing, one, the more complex your organization is, the more benefit something like this has because data lives everywhere. You have lots of people, and so if you can get just marginal efficiency, then pays off even more. The hard part, though, for enterprises is all around auth and security and what access do you have to which tools, and that you really can't mess up, and we've done a lot with in our own systems to think about is the agent working on behalf of a user, whose permission should I use, does the agent have its own credentials, and we just kind of consistently use it like a service principle. And then even memory can leak really sensitive information. Is this, like, an orc- institutional memory? Does everyone have this shared understanding of how we should do something, or is this a personal memory and the agent is behaving just for me? The reason why these agents, I think, are really hard, even harder than, like, an instinct or personal agent, is because it's multiplayer in a lot of ways where it's the same as act architecture, but it needs to behave differently when I ask it something versus when Harrison asks it something.",
+      "timestamp": 2236
+    },
+    {
+      "speaker": "swyx",
+      "text": "那么，有没有一份参考文档或类似的东西——是的……说明你们是如何解决这个问题的？因为实际上，公司里应该有一些部分是按需知密的，对吧？或者，比如当你加入一个团队时，你才能访问团队知道的一切，而在此之前不行，那么你们是怎么做到的？\n\n@@78|Harrison Chase",
+      "original": "Well, is, is there a reference document or something- Yeah... for how you solve it? Because effectively, there should be parts of the company that it's kind of, like, on a need-to-know basis, right? Or, like, when you join a team, then you get access to everything the team knows, but not before, and so how do you do that?",
+      "timestamp": 2297
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "我们在工具层面做了很多工作，而在记忆层面我们目前还没有答案，但这——好的……是我们正在努力的一个重要领域。所以工具，基本上主要归结为身份认证，以及底层应用中的内容。所以工具服务器——它，它和你使用的登录方式紧密相关。是的，完全正确。Active Directory 或其他什么。然后我们做的事情基本上是让你把它绑定到一个智能体上，所以它可以代表某个人类，或者如果你想要服务凭据，或者用于后台运行之类的情况，你可以把它固定为一种固定的服务凭据。至于记忆，你说个人和组织之间有区分，就是这样。所以目前在 Deep Agents 中，记忆有用户级和智能体级，而智能体级在实践中最终相当于——组织……组织级。是的，完全正确。\n\n@@79|Harrison Chase",
+      "original": "We do a lot of work at the tool level, and we, we don't have an answer for it at the memory level right now, but that's- Okay... a big area that we're working on. So tool is, like, just largely comes down to kind of, like, auth and, and what's in the underlying app that's underneath it. So tool server- It's, it's very tied to whatever login you had. Yeah, exactly. Active Directory or whatever. And then the thing that we do is basically let you attach that to an agent, so it can either be on behalf of a human, or you can fix it as, like, a fixed kind of, like, service credential if you want a service credential or for background runs or things like that. And memory, you said there's a separation between individual and organization, and that's it. So memory right now in deep agents, we have kind of, like, user level and agent level, and agent level in practice ends up being kind of like- Organization... organization level. Yeah, exactly.",
+      "timestamp": 2311
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "我认为记忆是最有意思、也最缺乏探索的领域之一，所以现在，如何确保只有特定的内容进入某个地方？比如，现在，这归结为提示，基本上是你如何提示智能体去记忆，这在很多情况下并不是一个令人满意的答案，所以我认为这是我们还有大量工作要做的地方。\n\n@@80|Julia Schottenstein",
+      "original": "I think memory is one of the most interesting and underexplored areas, and so right now, like, how do you ensure that kind of, like, only certain stuff ends up in one place? Like, right, right now, that comes down to prompting, basically how you prompt the agent to remember, which isn't a satisfactory answer for a lot of cases, and so I think that's where we have a lot of work to do.",
+      "timestamp": 2351
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "你可以设置预设。比如，这里，这里有一个预设，你知道，LangChain 已经认可，就是你可以预期它会有这样一组行为，而且我们已经测试过，我认为人们会直接使用现成的提示。我认为记忆在很多领域可能都相当缺乏探索——是的……我认为偏好也是如此，比如风格上的。我们在讨论，也许我们对写作方式有不同的偏好。把所有这些记忆注入智能体的很多方式，就是通过与它交互并给它反馈，这是非常酷的部分，因为这样一来，最终用户也在一定程度上成为智能体的创造者，因为他们可以给它提示，并且——嗯哼……\n\n@@81|swyx",
+      "original": "You can have presets. Like, here's, here's a preset that, you know, LangChain has approved as, like, this is a set of behavior that you can expect out of this, and we've tested it, and I think people will take prompts off the shelf. I think memory is probably pretty underexplored- Yeah... in a lot of areas. I think preferences too, like stylistically. We're talking about maybe we have different preferences for how we wanna write. A lot of the ways you get all of that memory injected into the agent is just by interacting with it and giving it feedback, which is, like, the very cool part because then the end users become Partially the creators too of the agent, 'cause they get to prompt it and- Mm-hmm...",
+      "timestamp": 2367
+    },
+    {
+      "speaker": "swyx",
+      "text": "也更新它。所以，它是直接进入所有人都会获得的那种系统提示，还是进入你自己的个人记忆，这也是一种设计理念。你们用过的最好的带记忆的智能体是什么？哦，我不知道你的体验如何。如果……或者，或者根本没有好的——我只是用过，嗯，很多……\n\n@@82|Julia Schottenstein",
+      "original": "update it as well. And so whether it goes like directly into the kind of system prompt that everyone gets versus like your own personal memory is kind of a design philosophy too. What's the best agent with memory that you guys have used? Ooh, I don't know what your experience is. If... Or, or is there no great- I've just used, uh, a lot of...",
+      "timestamp": 2403
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "所以我会根据不同的上下文在不同的工具之间切换，所以这不是那种我可以说我，我尝试过的同类比较。我想我会说现在是 Poke。嗯哼。嗯，但这只是因为我用了一段时间。我不认为我给了其他工具公平的机会。比如，我在用 Claude Duet，但 Claude Duet 我，我才用了一周，所以它怎么可能有任何记忆呢？因为记忆是不可迁移的。记忆就像一种锁定。所以显然，所有这些个人智能体都在尽可能地把我锁定。我不知道这对你来说算不算记忆，但在它们持续运行的时候，我发现 Instinct 在这方面做得相当好。嗯，也就是在正确的时间提供正确的上下文，这不是记忆管理，而是在正确的时间提取记忆，这更像是，你知道，上下文，而不是记忆。把这个和 OpenAI 的 Dots 相比，我会想：“好吧，你现在才告诉我我要迟到了？你本可以二十分钟前就告诉我的，”对吧？\n\n@@83|Julia Schottenstein",
+      "original": "So I jump between things for different contexts, so it's not like a like for like thing that I can say I, I've tried. I guess I would say right now Poke. Mm-hmm. Um, but only because I've used it for a while. I don't think I've given the others a fair shot. Like, I'm using Claude Duet, but Claude Duet, I've, I've had for a week, so like what chance does it have to have any memory? Because memory's not portable. Memory's like a form of lock-in. Like, so obviously all these personal agents are trying to lock me in as much as possible. I don't know if this counts as memory to you, but the times at which they're persistent, I find Instant to be pretty good at this. Um, so giving the right context at the right time, it's a, not memory management, but it's pulling memories at the right time, and that's like, you know, more so context, not memory. And comparing this to like Dots from OpenAI, I'm like, \"Okay, you're telling me I'm late for something? You could've told me 20 minutes ago,\" right?",
+      "timestamp": 2422
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "所以，嗯，这和记忆有些不同，但我认为它在某种程度上与之相关，对吧？是的。Dots，嗯，[sighs] Dots，人们对 Dots 的感受很复杂。\n\n@@84|swyx",
+      "original": "So, uh, somewhat different than memory, but I think it's somewhat aligned there, right? Yeah. Dots, uh, [sighs] Dots, people have a lot of mixed feelings about Dots.",
+      "timestamp": 2477
+    },
+    {
+      "speaker": "swyx",
+      "text": "嗯，但它显然是最大的之一。嗯，我，我想特别提一下 Instinct。嗯，你，你是 Instinct 的用户，对吧？我的意思是，我也经常用 Dots，主要是因为，你知道，我有多年的 ChatGPT 历史记录，而那个记忆很棒，对吧？我会和它聊我的狗、我的家人，这些是其他智能体可能没有的上下文，所以它在这方面很好。但就直接的持续性而言，对吧？比如提醒你明天有这个播客，这里有一些关于它的有用信息，而 Dots 可能会说：“哦，十五分钟后你要去这里。走路要二十分钟。”[laughs] 嗯，Ta——Talon 非常适合播客调研。是的。嗯，我最终确实经常使用 Talon。他们会在之前给你发送一份关于你们的简报。对你们我倒不需要，但是——呃。呃。\n\n@@85|Harrison Chase",
+      "original": "Um, but it is obviously like one of the, the biggest ones. Um, I, I will say shout out Instinct. Uh, you're, you're an Instinct guy, right? I mean, I use Dots a lot too, mostly because, you know, I have years of ChatGPT history, and that memory is great, right? I talk to it about my dog, my family, and that's context that other agents might not have, so it's good for that. But in like a direct persistence, right? Like a reminder you have this podcast tomorrow, here's some useful information about it, versus Dots might be like, \"Oh, in 15 minutes you have to go here. It's a 20-minute walk away.\" [laughs] Uh, Ta- Talon is very good for podcast research. Yeah. Uh, I actually end up using Talon quite a bit. They'll send you a briefing of you guys before. I didn't need it for you, but- Eh. Eh.",
+      "timestamp": 2485
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "[laughs] 而且这，你知道，并不是说它是最……它不是最好的调研，但它就是一种记忆的形式，并且——是的……我会说，好吧，所以也许我……实际上我真正的答案是，也许记忆对我来说没那么重要。嗯哼。也许我真正想要的是像技能这样的产物，以及所有……我，我想要预……比如，我不想要那种原始的记忆实例，比如“这一天我做了那件事”。我只想要，比如——你知道，向我展示关于我的信息……好的，总体上我表现出的偏好是我想要这些——是的……而且有一些我记录在这里的例外情况，这些会进入一个技能。我的意思是，我们，所以我们和很多构建者讨论过这个问题，而且——是的……我在 Twitter 上问过这个问题，得到的回答非常分裂，就是记忆是不是技能？而且，而且我认为——不，不是，但你可以，是的，有重叠。但是，但是有一部分是。是的。\n\n@@86|Harrison Chase",
+      "original": "[laughs] And this is like, you know, not, not that like it's the most... It's not the best research, but just it's a form of like memory and- Yeah... doing I would say, okay, so maybe what I... Actually my real answer is maybe memory's not that important to me. Mm-hmm. Maybe I actually want artifacts like a skill and like all... I, I would want to pre... Like, I don't want the raw instances of memory on like, \"On this day I did that.\" I just want like- You know, expose me about me... okay, overall my demonstrated preference is I want these- Yeah... and there were some exceptions that I've documented here, and that goes into a skill. I mean, we, so we talked with a bunch of builders about this and- Yeah... and I asked this on Twitter and got very split responses about like is memory skills or not? And, and I think like- No, it's not, but you can, yeah, overlap. But, but some is. Yeah.",
+      "timestamp": 2524
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "比如，技能就像程序性记忆。比如，你可以随着学习更新技能，而且……而且，技能是你做事的方式，那就是程序性记忆。然后还有……但是，但是有，我认为，我认为投票中获胜的答案是“不是”，因为还存在另一种基于事实的记忆的概念，而且我认为技能有标准，并且相对可迁移。仍然没有真正的，我不知道，关于自动更新或自动学习技能的好方法，我会这么说。这是我们在工程上思考很多的事情，因为我们有所有这些智能体的轨迹，它们会调用技能，你可以看到人们在做什么并尝试做一些事情。但还有另一种语义记忆，它更基于事实，我认为这也仍然非常早期。我觉得“幻觉”这个词之类的已经很少被提起了，你知道吗？\n\n@@87|swyx",
+      "original": "Like, like skills are like procedural memory. Like, you can update skills as you learn and that... And, and skills are how you do things, and that's procedural memory. And then there's also... But, but there is, I think the, I think like the, the winner of the poll was no, they're not, because there is this conceptual idea of some other type of like fact-based memory, and I think skills have a standard and are relatively portable. There's, there's still not really like, I don't know, great recipes for kind of like auto-updating or auto-learning skills, I would say. That's something we think a lot about with engineering 'cause we have traces of all these agents and they invoke skills, and you can see what people are doing and try to do things. But then there's this other type of like semantic memory, which is more fact-based, and I think that's still very early as well. I feel like the term hallucination and stuff has really died down, you know?",
+      "timestamp": 2565
+    },
+    {
+      "speaker": "swyx",
+      "text": "比如以前有一整套——不，它已经解决了。是的。已经解决了。[laughs] 嗯——不，顺便说一下，它并没有解决。我知道。它，你知道，我，我仍然，我仍然会发现它。那……而这实际上是困难的部分，对吧？比如——是的……如果幻觉率是 30%——是的……你会，你会更容易意识到它。如果是 0.5%，你就会放过它。[laughs] 我想说，它已经从编造错误内容的幻觉，变成了，哦，你没有正确的上下文。你没有记住，对吧？比如，哦，你忘了我有一只小狗，对吧？你，你不是在幻觉出某个东西，比如一个错误的事实。你只是忘记了——确实如此。确实如此……有用的信息。它仍然有一些非常小的事情做不好。\n\n@@88|Harrison Chase",
+      "original": "Like there used to be this whole- No, it's solved. Yeah. It's solved. [laughs] Um- No, it's, it's not solved, by the way. I know. It's, you know, I, I still, I still catch it. The... And that's actually the hard part, right? Like- Yeah... if hallucination was like 30%- Yeah... you would, you'd be more aware of it. If it was 0.5%, you would let it through. [laughs] I, I wanna say it's gone from hallucination of making up the wrong thing to just, oh, you're not having the right context. You're not remembering, right? Like oh, you forgot I have a small dog, right? Like you're, you're not hallucinating that something, like a false fact. You've just forgotten- That's true. That's true... useful information. There's still like really small things that it's bad at.",
+      "timestamp": 2607
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "所以我有一个邮件智能体，它一直出错的一件事，而且我今天刚刚不得不，你知道，发了一封道歉邮件，就是它会试图把人加进来，但就是没有加进去。它会说：“我会把 Jesse 加进来处理这件事”，然后我一看，他根本没有被加进去。[laughs] 我就想，你在说什么？所以——即使是最好的模型。我想我们用的是——他一定是这样说话的。所以我想我们用的是 Opus，因为我们的账单很高。\n\n@@89|swyx",
+      "original": "So I have an email agent, and one of the things that's consistently messing up, and I just had to like, you know, send an apology email today, is like it will try to like add in people, and it just won't add in. It's like, \"I'll add in Jesse to handle this,\" and then I look at it and he's not added in at all. [laughs] It's like, what are you talking about? Like, so- Even with the best models. I think we're using- He must be talking like this. So I think we're using Opus because our bill is high.",
+      "timestamp": 2643
+    },
+    {
+      "speaker": "swyx",
+      "text": "[laughs] 这，这就是我在你们谈论如何构建内部系统时想提出的问题。哦，天哪。你说默认设置很好。人们会希望有一些默认设置。我们还没有谈到成本，对吧？是的。嗯，所以对于想在内部构建自己系统的公司，你知道，有……甚至，好吧，我想要四个不同的智能体，当你构建自己的运行框架时，还有 KV 缓存管理，对吧？所以，嗯，成本是个问题吗？不同的模型呢，或者人们尝试……我们不必在所有事情上都使用最好的模型。比如，仍然没有最好的默认设置。我觉得很多人仍然被告知……或者他们有几年前的观念，就是从最好的模型开始，以后再替换，这可能会变得非常、非常昂贵，对吧？对于 GTM 智能体，我认为我们不会向用户暴露所使用的模型。\n\n@@90|Julia Schottenstein",
+      "original": "[laughs] This is, this is the question I wanted to bring up when you were talking about how you build your internal thing. Oh, God. You said defaults are good. People would like some defaults. We didn't talk about cost, right? Yeah. Uh, so for companies that wanna build their own thing internally, you know, there's... Even to, okay, I have four different agents I want, there's KV cache management when you're building your own harnesses, right? So, uh, are costs a thing? How about like different models or people trying to... We don't have to use the best model for everything. Like there's, there's still not the best defaults. I feel like a lot of people are still told like... Or they have this idea from a few years ago of start with the best model, swap out later, which can get very, very expensive, right? For GTM Agent, I don't think we expose the model that people use.",
+      "timestamp": 2663
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "而且那，那也是另一件事。你也可以——不，是的，我们，我们替大家选择。是的。但我们确实会相当仔细地跟踪投资回报，主要是因为我们想成为良好的模型使用者，而且我认为人们很难谈论投资回报。所以除非我们能够描述价值，否则我们不会把功能加入 GTM 智能体，因此我们也会跟踪我们试图解决的目标，然后我们把多少……功劳归于智能体。这实际上是那个团队做得最好的事情之一，我想把它带到 Open SWE 或其他部分，并帮助其他人做到，那就是跟踪投资回报、跟踪结果，把结果——是的……与哪些轨迹、哪些事情关联起来。嗯，我不认为任何人，我不，我不认为这个行业知道如何——它就像后台的成本。是的。\n\n@@91|swyx",
+      "original": "And that's, that's the other thing too. You can also- No, yeah, we, we pick it for folks. Yeah. But we do track ROI pretty carefully, mostly 'cause we wanna be like good model citizens, and I think people have a really hard time talking about ROI. So we don't build capabilities into GTM Agent unless we can describe value, and so we track the goals too of what we're trying to solve for and then how much does... credit do we give to the agent. That's actually one of the things that that team has done the best that I wanna bring into OpenSUI or other parts and help other people do, is, is tracking ROI, tracking outcomes, associating outcomes- Yeah... with what traces what, what things. Um, I don't think anyone, I don't, I don't think the industry knows how to- It's just like costs in the background. Yeah.",
+      "timestamp": 2706
+    },
+    {
+      "speaker": "swyx",
+      "text": "比如当然，它很贵，但还有很多更昂贵的方式来做这件事，而且它的回报很好。是的。你看过 Cog 在投资回报方面做的事情吗？我看过他们在，嗯——营销……生——是的……生产力保证方面做的事情。他们很喜欢这种保证，对吧？是的，是的。我……它，它之所以如此有效，是因为它只针对大客户，所以这就像 [laughs] 一种激励，成为大客户的激励。我，我认为当你购买一个工具时是一回事，比如，好吧，如果我没有获得 X 价值，你就退还我的价值。而当你自己构建内部系统时，则是另一回事，对吧？嗯，你花的是自己的资源，或者你的——是的……比如你的——所以，所以你们是在让人们自己进行——是的……投资回报管理，而不是由你们提供——不，不。目前我们只是为我们的 GTM 智能体这样做。哦，对，对。是的，是的。我们还没有想清楚……我正在想办法如何产品化。[laughs] 我们还没有解决这个问题。好的。我们只是为我们的智能体这样做。\n\n@@92|Julia Schottenstein",
+      "original": "Like sure, it's expensive, but like there's a whole lot more expensive ways to do this, and like it's just a good return. Yeah. Have you looked at what Cog has done on the ROI stuff? I've seen what they've done around kind of like, uh- The marketing... pro- Yeah... productivity guarantee. They love the guarantee, right? Yeah, yeah. I... It's, it's so effective because like it's only for big customers And like, so it's like [laughs] an incentive, incentive to be a big customer. I, I think it's one thing when you're buying a tool, like, okay, if I don't get X value, you just refund me my value. It's one thing when you build your own internal thing, right? Uh, you're spending your own resources or your- Yes... like your- So, so you guys are enabling people to do- Yeah... their own ROI management rather than you providing- No, no. Right now we're doing it for our GTM agent. Oh, right, right. Yeah, yeah. We haven't figured... I'm trying to figure out how to productize. [laughs] We haven't figured out that yet. Okay. We're just doing it for our agent.",
+      "timestamp": 2743
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "而且我认为这是——嗯，我认为这非常依赖具体用例，这是困难的部分。当你给人们一个平台和一套工具时，就像我们给他们一块画布，然后说：“去画吧。”而对我们来说，在 GTM 智能体中，我们画的是非常具体的东西，所以我们可以准确描述投资回报是什么。对于我们的客户，他们构建了很多不同的东西。有时那是他们的主要应用、他们的主要智能体，是他们创造收入的方式。这相当容易跟踪。但有时则是他们组织中的运营改进。所以范围非常广。是的。而且，而且，你知道，嗯、嗯，GTM 的投资回报是销售和营销中，嗯，出了名最难的问题之一。就是这样。\n\n@@93|swyx",
+      "original": "And I think that is- Well, I think it's just very, like, use case specific, which is a hard part. When you give people a platform and set of tools, it's like we give them a canvas and we say, \"Go paint.\" And then for us, like we're, in GTM agent, we're painting something really specific, so we can describe exactly what the ROI is. For our customers, they built lots of different things. Sometimes it's their main application, it's their main agent, the way that they drive revenue. That's pretty easy to track. But other times it's like operational improvements in their organization. So there's just such a wide range. Yeah. And, and, you know, uh, uh, ROI and GTM is famously one of the hardest problems in, in, um, sales and marketing. There's that.",
+      "timestamp": 2785
+    },
+    {
+      "speaker": "swyx",
+      "text": "我还想让大家更好地了解，人们还用 Engine 做什么，以及你们看到了哪些应用。我们就来谈谈，我，我想是客户案例吧。我只是想找出你们落地页上的其他客户案例，那些可能是非常有趣、人们愿意跟着听下去的轶事。是的。\n\n@@94|Harrison Chase",
+      "original": "I do want to give people a better sense also, like, what else people use Engine for and what applications you've seen. Let's just go into like, I, I guess customer stories. I just wanna pull out whatever other customer stories you have on your, your landing page that, like, could be a really interesting anecdote that people would follow along for. Yeah.",
+      "timestamp": 2821
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "我认为，我认为 Engine 的基本用途是发现你的轨迹中出现的问题，无论是上下文中的问题，还是，嗯，某些导致错误上下文的代码问题，诸如此类。具体描述一下 Engine 做什么：它位于你所有 LangSmith 可观测性轨迹之上。它会为你检测问题。它会对这些问题进行聚类，然后给你一个严重程度。比如，这是一个关键问题吗？这不关键吗？这其中涉及一些判断和调校，然后它会去为你修复。所以它不只是检测，而是会说：“嘿，这里有一个修复它的 PR。这里有一个你可以编写的评估，让它不再发生，这里还有一些示例数据集。”所以这就是 Engine 所做的，它旨在模拟智能体工程师的工作，也就是不断迭代并改进你的智能体，因为质量来自于看到它在哪里失败、修复它并改进它。\n\n@@95|Harrison Chase",
+      "original": "I think the, I think the base case of Engine is kind of like finding bugs that surface in your traces, whether that's bugs in context or, uh, bugs in some of the code that are causing bad context, stuff like that. Just to describe really specifically what does Engine do, it sits on top of all your LangSmith observability traces. It, it detects problems for you. It clusters those problems and then kinda gives you a severity. Like, is this a critical problem? Is this not critical? That has some judgment and tuning involved, and then it goes and fixes it for you. So it goes beyond just, like, detection, but says, \"Hey, here's a PR to go fix it. Here's an eval that you can write so that it never happens again, and here are some example data sets.\" So that's what Engine does, and it's meant to model the work of, like, what an agent engineer would do to, like, constantly iterate and improve your agent, 'cause quality comes from this, like, seeing where it fails, fixing it, and improving it.",
+      "timestamp": 2839
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "所以，只是为了更明确地说明——是的……Engine，Engine 是什么。我认为我们看到的一个有意思的现象是，人们可能想要许多不同的用例。比如，有降低成本。有找出它出错的地方。有找出用户提出了智能体不知道如何处理的请求的地方。有发现重复的模式，并尝试将其浓缩为一个技能或工具。我认为我们早期犯的一个错误，希望我们现在正在纠——纠正，而且取决于这期节目何时发布，它可能已经上线，也可能没有，但目前 Engine 只有一个大的问题看板。它，它，它会把所有这些不同的问题都放进去，并把它们混在一起。这和之前关于让智能体与目标对齐以便你能给出反馈的讨论有关。是的，所以我们会在 Engine 中加入目标模式，你可以基本上说：“嘿，这是我关心的内容”，然后你会得到问题看板中专门针对这些内容的一个分区，然后你还会得到另一个只专注于该内容的分区。\n\n@@96|Harrison Chase",
+      "original": "So just, just to be, like, more explicit about what- Yeah... Engine, Engine is. I think one of the interesting things we've seen is that there's actually a bunch of different use cases that people might want. So for example, there's decreasing costs. There's finding kind of like places where it messes up. There's finding places where users ask things that the agent doesn't know how to do. There's seeing repeated patterns and trying to condense that into a skill or tool. I think one of the mistakes we made early on, which hopefully we're now corre-correcting, and depending on when this pod comes, comes out, it may be live or not, but, like, currently Engine is all one big issue board. And it, and it, and it kind of like pops all these different issues in there and, and conflates all of them. And kind of to the earlier discussion around aligning kind of like agents with goals so you can give feedback. Yeah, so we'll have a goal mode in Engine where you can basically say, \"Hey, this is what I care about,\" and then you'll get a segment of the issue board that's just for those, and then you'll get another one that's just focused on that.",
+      "timestamp": 2891
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "哦，是的。那只是打标签，对吧？实际上，你只是在给那些位置打标签——嗯，它甚至不是打标签——……基本上……但它，但它会改变 Engine 的行为。所以我们只会查找那些内容，或者更深入地查找那些内容。好的。然后我们基本上会有……我认为很多这类东西中的一点是，我们把 Engine 看作一个主动的、始终在线的、持久的智能体工程师，在后台运行来做事，而你会希望智能体工程师做许多不同的事情。你可能希望它降低成本，你可能希望它查看用户在问什么，诸如此类。所以我们基本上会建立起这样一个它能做的不同事情的库，然后它不会开箱即用地做所有这些事情，因为那会让人不知所措、感到困惑，而且，而且也不……人们不会愿意为此付费。但根据你想要什么，你会设定一个目标，它就会去围绕这个目标工作。再设定另一个目标，它就会去围绕那个目标工作。\n\n@@97|Harrison Chase",
+      "original": "Oh, yeah. That's just tagging, right? In practice, you're just tagging those spots- Um, it's not even tagging-... basically... but it, but it changes the engine's behavior. So we'll only look for those or we'll look deeper for those. Okay. And so then we'll basically have... I think one of the things that a lot of these, like, like we think of Engine as a proactive, always-on, persistent, kind of like agent engineer that's running in the background to do things, and there's a bunch of different kind of, like, things that you would want an agent engineer to do. You might want them to reduce costs, you might want them to look at what users are asking, all of this. And so we'll basically build up kind of like this library of different things that it can do, and then it's not gonna do all of them out of the box because that would be overwhelming and confusing and, and, and also not... Like, people wouldn't want to pay for that. But depending on what you want, you'll, you'll basically set a goal and it will go kind of like work against that. Set another goal, it will go work against that.",
+      "timestamp": 2944
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "所以这和单纯打标签有点不同。它实际上会改变它关注什么、深入挖掘什么的行为。明白了。明白了。那么你……意思是你们会同时运行多个 Engine 吗？你知道，我们需要想清楚命名，所以我不知道它是一个 Engine 带多个……我，实际上，它会是一个 Engine。它位于你的——它会是一个 Engine。是的。是的。位于你的智能体之上。是的。就是这样。嗯，我的意思是，如果你有不同的目标，那么你就会有不同的 Engine 实例——它会以一个 Engine 的形式呈现给用户——是的。好的……带有它要处理的多个目标。嗯，但是，是的，我们在底层如何运行它是——那么，嗯，它也会写代码，但在合并之前你仍然需要批准吗？是的。\n\n@@98|swyx",
+      "original": "So a little bit different than just tagging. It will actually change the behavior of what it focuses on and what it dives deep into. Got it. Got it. And you... Is the idea that you have multiple engines running at once? You know, we need to figure out naming, so I don't know if it's one engine with multiple... I, practically speaking, it will be one engine. It sits on top of your- It will be one engine. Yeah. Yeah. Sits on top of your agent. Yeah. That's it. Well, I mean, if you have different goals, then you're going to have different instances of an engine of- It'll be presented to the user as one engine- Yeah. Okay... with like, multiple goals that it works against. Um, but yeah, how we run it under the hood is- And, uh, does it also write code, but you still have to approve it before it gets merged? Yeah.",
+      "timestamp": 2985
+    },
+    {
+      "speaker": "swyx",
+      "text": "所以我们仍然保留人工审核环节。它也会编写其他产物，比如评估器或数据集。嗯，所以创建——是的……这些。也就是 AI 工程师会创建的任何东西。也许还有基准测试。那将是最……是的，那将是最大的——那是最高的——是的，是的……形式。我尝试过这样做。这非常难。是的。嗯，模型还不够擅长处理“给我一条轨迹，并据此创建一个评估”，以及把一堆评估汇总成一个基准测试。它们在这方面其实出奇地差，这让我很惊讶，因为我以为实验室一直在做这件事。嗯，我不知道。我认为这也是为什么它们也……根据我注意到的情况，我认为它们在记忆方面也很差。比如——[laughs]……应该有一个比现在更全面的记忆基准测试，但我认为它们不擅长元认知、反思这类事情。我只是不认为——是的……这些在训练数据中。它……\n\n@@99|swyx",
+      "original": "So we still have a human in the loop. It also writes other assets as well, so like evaluators or data sets. Um, so creating- Yeah... those. So anything that an AI engineer would create. A benchmark, maybe. That would be the la... Yeah, that would be the largest- That's the highest- Yeah, yeah... form of this. I have tried to do this. It's very hard. Yeah. Uh, models are not good enough at taking, \"Just give me a trajectory and create a eval out of this,\" and sum up a bunch of evals into a benchmark. Like, they're actually surprisingly bad at it, which is surprising to me because I would think that the labs do this all the time. Um, I don't know. I think that's kind of why they're also... I think they're bad at memory as well from things that I've noticed. Like- [laughs]... there should be a more comprehensive be- memory benchmark than there is, but I think they're bad at, like, meta, metacognition, reflecting type stuff. I just don't think- Yeah... it's in the training data. It's...",
+      "timestamp": 3016
+    },
+    {
+      "speaker": "swyx",
+      "text": "我不知道为什么，但我不认为它们很擅长这个。好的。对人们来说非常重要的一套工具。\n\n@@100|Julia Schottenstein",
+      "original": "I don't know why, but I don't think they're very good at it. Okay. Very important tool set for, for people.",
+      "timestamp": 3059
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "我，我想说，我认为在你提到的所有事情中，最被低估的一件是，嗯，查看一条轨迹。嗯，我会说，它不——不是说事情出了错。而只是它走了太多步骤，因为它效率低下，因为，哦，它遇到了一个简单的身份认证障碍，然后它发明了一整套复杂的办法来绕过这个障碍，而不是直接等待，并请人类来……\n\n@@101|Harrison Chase",
+      "original": "I, I will say, I think one of the most underrated things of all the things you mentioned is, um, looking at a, a trajectory. Um, I would say kind of like a w- it's not like things go wrong. It is just like it's taking too many steps because it's inefficient, because, oh, it ran into a simple off barrier, and then it invented a whole convoluted thing to get around the off barrier instead of just waiting and, and asking the human to get...",
+      "timestamp": 3064
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "帮你解除阻塞。这些事情你需要留意。是的。我认为两者都要，对吧？你也确实需要留意事情是否出错。并不是，并不是所有事情的通过率都是 100%，对吧？是的。所以……是……是的。\n\n@@102|swyx",
+      "original": "to unblock you. Those stuff you need to watch out for. Yeah. I think it's both, right? You also really want to watch out if things go wrong. Not, not everything is 100% pass rate, right? Yeah. So... Was... Yeah.",
+      "timestamp": 3085
+    },
+    {
+      "speaker": "swyx",
+      "text": "那么，在另一侧，对吧？所以这里你是在使用工具。你在使用——是的……你在进行工具调用。作为工具设计者，在另一侧，我试图改善我的智能体体验。是的。猜猜我应该做什么？我应该运行所有的智能体，用 LangSmith 把它们配置好，然后让它们使用我的工具，再用 LangSmith Engine 来分析我的 API 是否设置得适合智能体很好地使用。\n\n@@103|Harrison Chase",
+      "original": "So o- on the other side, right? So here you're consuming tools. You're consuming- Yeah... you're doing tool calls. As a tool designer, on the other side, I'm trying to improve my agent experience. Yeah. Guess what I should do? I should run all the agents, set them up with, with LangSmith, and then have them use my tool, and then use LangSmith Engine to, to analyze if my APIs are even set up to, for agents to use it well.",
+      "timestamp": 3096
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "是的，而且我认为也有人使用 LangSmith 来跟踪 MCP 调用——是的……以便了解智能体是如何使用的。我认为，是的，我认为这两点，嗯，都是很好的用例，并且都与 LangSmith 有关。我们在 Engine 上最初走的路线，一开始更多是小型的单个 bug 修复。嗯。然后随着时间推移，随着我们不断向其中加入更多功能，它逐渐转向你所说的方向，比如你想看到这样一种模式：嘿，它一遍又一遍地使用同样的五个工具，而实际上只需要三个，而且这种情况发生在十五个不同的案例中。这比，比如，嘿，这里出现了速率限制，你的回退机制出了问题，要更难。所以我们一直在努力提升，你知道，嗯——能力……是的，能力，扩大它的范围，同时也在尝试一些工作。有没有什么很酷的博客，或者像 Engine 这样，由制作 Engine 的人用 Engine 来——这似乎是最适合“吃自己的狗粮”的东西，对吧？是的。\n\n@@104|Harrison Chase",
+      "original": "Yeah, and I think we have people using LangSmith to track kind of like MCP calls as well- Yeah... to get some sense of how agents are using. I think that's, yeah, I think both of those, um, are great use cases and, and, and relate to kind of like LangSmith. The path that we started on for Engine was like initially it was more of like the small individual bug fixes. Hmm. And then over time, as we've just built more into it, it's gone towards what you're saying, where like you wanna see a pattern of like, hey, it's using like the same five tools over and over again, when it really should just be three, and this happens in 15 different cases. And that's harder than like, hey, there was like a rate limit here, and like your fallback like messed up. And so like we've kind of been trying to like increase the, the, you know, um- Capability... the, yeah, the capability, the scope of that and trying some work at as well. Any cool blogs or people like Engine, people that made Engine using Engine to- It seems like the perfect thing to dog food, right? Yeah.",
+      "timestamp": 3117
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "比如，你可以在构建它的同时使用它。我想关于它未来的问题是，是的，它刚推出时，模型还没那么好。它们正在变得更好。你认为这类东西的最终形态是什么，对吧？一个持久智能体，它已经在提交 PR、进行监控、查看你的轨迹。嗯，你认为这会走向何方？所以很多关于目标的功能——是的……还没有发布。也许到这期播客发布时——我明白了……它就会发布了。我认为这仍然，嗯，这仍然非常面向未来，或者说不是非常面向未来，但它是面向未来的。而且即便如此，我认为在这些持久智能体上还有非常多的工作要做。所以即使是我们的市场智能体，如果你让它去设置某件事并做某件事，它拥有完成这些的所有工具，但它并不擅长识别并提出你可以做的全新事情。\n\n@@105|Harrison Chase",
+      "original": "Like, you get to use it while you build it. And I guess like the future forward question of this is like, yeah, when it came out, models weren't that good. They're getting better. Where do you see the final form of something like this, right? Something persistent agent, it's already making PRs, monitoring, looking at your traces. Um, where do you think things go with this? So a lot of the goal stuff is- Yeah... hasn't been launched yet. Maybe by this podcast- I see... it will be launched. I think that's still, uh, that's still very kind of like future looking, or not very future looking, but that's future looking. And then even then, like I think there is so much work to be done on these like persistent agents. So even the go-to-market agent we have, if you tell it to like set up something and do something, it has all the tools that it can do that, but it's not great at kind of like recognizing and suggesting like net new things for you to do.",
+      "timestamp": 3167
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "所以比如对于 Engine，我们会硬编码一些技能：查找成本、查找模式、查找 bug、查找新的问题。但总体上，Engine 的目标大概是帮助你让你的——是的……你的智能体取得成功。我认为在最终状态下，如果模型足够好，它应该能够想出新的方式来帮助你做到这一点。也就是我们没有给它技能、没有给它提示、你也没有提示它去做的事情。它具有创造性，而我认为这种主动性智能体中的创造性目前还有些欠缺，所以我认为它远没有那么有创造性。是的。\n\n@@106|Julia Schottenstein",
+      "original": "So like for Engine, for example, we'll hard-code skills, look for cost, and look for patterns, and look for bugs, and look for new questions. But like overall, the goal of Engine is probably to like help you make your- Yeah... your agent successful. I think like in the end state, if the models get good enough, it should be coming up with new ways to help you do that. That like we're not giving it skills, we're not giving it prompting for, you're not prompting that. It's being creative, and I think that creativity in kind of these proactive agents is missing a little bit, so I don't think it's nearly as creative. Yeah.",
+      "timestamp": 3214
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "我认为，我认为它有一点，但我最兴奋的领域是，你可以从对话中获得大量关于用户期望的信息，所以很多时候，你首先甚至不知道你的用户在向你的智能体问什么，然后也不知道你的智能体在哪里没有达到预期。我的意思不是，哦，它在回复中出了点错，而是有一整套某人想完成的工作，而你的智能体还没有在做。它更像是产品开发，它可以人从人们如何尝试试探你的智能体的洞察中学习，并且它能否直接给你全新的功能。所以我认为这非常令人兴奋。然后 Harrison 对这个词一直很谨慎，但整个持续学习的问题，我们看到人们希望向前推进，而不必总是在合并代码时处于审核环节。\n\n@@107|Julia Schottenstein",
+      "original": "I think, I think it is a little bit, but the w- like area I'm most excited about is you just get so much information on what users expect from conversations, and so a lot of times, like you just don't know first what are your users asking your agent, and then where is your agent just not meeting expectations. And I don't mean that as like, oh, it kind of messed up in their response, but like there's this whole set of work that someone wants to do that your agent is not yet doing. Like it becomes more of like the product development, and it can learn from insights of how are people trying to poke and prod at your agent, and can it just give you full new functionality. So I think that's super exciting. And then Harrison is always cautious about this word, but the whole like in continual learning, like w- we are seeing people wanting to push and not have to be in the loop always for like merging code.",
+      "timestamp": 3242
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "我不认为我们在实践中已经做到了，但是否可以有一个运行框架工程的循环，能够从用户反馈中自主地变得更好——是的……\n\n@@108|swyx",
+      "original": "I don't think in practice we're there yet, but like can we have a, a harness engineer, engineering cycle that just gets better from user feedback- Yeah... autonomously.",
+      "timestamp": 3287
+    },
+    {
+      "speaker": "swyx",
+      "text": "我也一直在尝试让用户直接提交提示来修改这个东西。嗯——嗯。他们必须是可信的，但是为什么不呢？[laughs] 我的意思是，这听起来像是一场安全 [laughing] 噩梦。我确实认为，我们应该在界面中嵌入更多修改智能体的方式——但 Engine 可以，可以发现这一点。它可以为你发现一些提示注入，它其实已经在查找这些了，所以——很好……我们是安全的。是的。提示注入这个领域自早期以来并没有真正进步，嗯，这对我们来说是好事，因为它容易被发现。嗯，我不知道。我确实认为在 Engine 这边，嗯，还有很多改进空间。嗯，我，我想继续谈客户。所以很抱歉我要追问，因为这正是我想让 Julia 来这里、真正讲讲客户案例的原因。就是客户方面的人。[laughs] 但我的意思是，嗯，我猜，你知道，有很多客户驱动的——我看你们是一家非常以客户为驱动的公司。\n\n@@109|swyx",
+      "original": "I've also been experimenting with letting users submit prompts directly to modify the thing. Um- Hmm. They have to be trusted, but like why not? [laughs] I mean, it seems like a security [laughing] nightmare. I do think that we should embed more ways to modify the agent in the surface that we- But Engine could, could find that. It could find some prompt injections for you, which it does look for already, so- Nice... we're safe. Yeah. The, the field of prompt injections hasn't really advanced since the early days, uh, which is good for us 'cause it's easy to find. Uh, I don't know. I do think like there's a lot of, uh, improvements there on, on the Engine side. Um, I, I wanna keep going on customers. So I'm sorry to really pry because like that is why I want Julia here to like really just tell customer stories. Just a customer person. [laughs] But I mean, well, I assume like, you know, there's so much like customer driven th- I see you guys are a very customer driven company.",
+      "timestamp": 3296
+    },
+    {
+      "speaker": "swyx",
+      "text": "你们——你们是第一个，嗯，举办大型客户大会的，你和我聊过，这对你们来说是一次，我想，很大的成功。\n\n@@110|Julia Schottenstein",
+      "original": "You have-- You were the first to, uh, do like a big customer conference, which you and I talked about was a, a big, I guess, success for you guys.",
+      "timestamp": 3344
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "我们经常谈到一些原生的生成式 AI 公司，我们提到了其中很多，它们也在使用我们的产品。比如 Abridge、Listen Labs 和 Clay 都在使用我们。但最酷的事情之一是那些不得不彻底转型业务的公司，Workday 就是我们的重要用户和客户。他们基本上为业务构建了整个主要的智能体，也就是那个交互式智能体，嗯。他们透露，现在有大约六亿美元的收入完全由智能体驱动。这是他们整个业务中增长最快的部分。LinkedIn 也透露，他们使用了我们所有的，嗯，开源 LangGraph，以及 LangSmith 的可观测性和评估，并用它们来支撑人才助手，这对他们来说也是一项约五亿美元的业务，全部构建在我们的技术栈上。嗯，这对我来说非常有成就感，因为在 LangChain 最早的时候，问题是，有人能用它构建出有用的东西吗？[laughs] 而，而我们，我们差不多做到了，是的。是的。\n\n@@111|swyx",
+      "original": "We talk a lot about some of the native GenAI companies who we named a bunch of them and, and they use our products too. We have like Abridge and Listen Labs and, and Clay all using us. But one of the coolest things is companies that had to completely transform their business, and so Workday is a huge user and customer of ours. They pretty much built the entire main Asana agent, which is the interactive agent, um, for their business. They share they now do like six hundred million revenue all powered through agents. It's the fastest part of their entire business. LinkedIn has also shared that they use all of our, um, open sou-source LangGraph, as well as LangSmith observability and evals, and they power their talent assistant that's also like a half a billion dollar business for them, all built on our stack. Um, which for me is super fulfilling because in the very earliest days of LangChain, it was like, can anyone build anything useful? [laughs] And, and we're, we're kinda there, yeah. Yeah.",
+      "timestamp": 3351
+    },
+    {
+      "speaker": "swyx",
+      "text": "我认为人们确实在构建有用的东西。我想，它们有多相似？因为 LangChain 的世界里有这么多组成部分，感觉人们可以随意挑选组合。这是开源以及你们设计的模块化带来的好处。但一个 LangChain 客户看起来也和另一个 LangChain 客户非常不同。这是个问题吗？\n\n@@112|Harrison Chase",
+      "original": "I think people are, are definitely building things useful. I guess like how similar are they? Because like there's so many moving parts to the LangChain universe that feels like, well, people can kind of pick and choose. That's the benefit of open source and, and the modularity of your design. But also one LangChain customer looks very different than another LangChain customer. Is that a problem?",
+      "timestamp": 3407
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "所以我认为，从高层次来看，人们构建的东西大约有四类。是的。有内部的，也有外部的。外部的，有——作为他们创造收入的核心的产品。所以 Clay 在销售 Claygent。那是他们的核心产品。Workday 在为其收费……那是他们的核心产品。这些通常是技术导向的公司。然后在外部，还有客户支持、客户体验。所以 Etsy、Cisco——是的，内部。嗯，它们仍然是面向客户的。是的。但就像 Etsy，你知道，Etsy 并不是在销售他们的机器人，而是在使用 AI 在 Etsy 上卖出更多东西。好的。嗯，客户支持是一类，比如它与客户互动——正确。正确。然后在内部，有一个光谱。有个人生产力，所以丰田使用我们来做 Toyota GPT，这是一个面向所有人的内部 AI，用于赋能。然后还有这些同样属于内部、需要工程团队的关键任务型工作流。所以我认为，嗯，之前有一个……\n\n@@113|Harrison Chase",
+      "original": "So I think there's like four buckets of things that people build high level. Yeah. There's like internal and there's external. External, there's like- Products that are core to how they generate revenue. And so Clay is selling Claygent. That is their core product. Workday is charging for the... That's their core product. These are oftentimes technology-oriented companies. Then external, there's also like customer support, customer experience. So Etsy, Cisco- Yeah, internal. Well, they're still customer-facing. Yeah. But it's like Etsy's, you know, Etsy's not selling their bot, but they're using AI to sell more things on Etsy. Okay. Um, customer support is kind of like a thing, like it's interacting with the cust- Correct. Correct. And then internal, there's a spectrum. There's like personal productivity, and so Toyota there uses us for Toyota GPT, which is an internal AI for all kind of like enablement. And then there's these like mission critical kind of like workflows that are also internal that have engineering teams. And so I think, uh, previously there was a...",
+      "timestamp": 3428
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "这里，ServiceNow 及其 GTM 智能体就是一个很好的内部关键任务型例子。所以有，有这四类。而且显然，你知道，行——行业各不相同，但这些就是四大类。然后我们做的两件主要事情，实际上是智能体的运行时，以及智能体的评估和可观测性。而这几类的差异会在不同领域中体现出来。所以我会说，评估和可观测性对于个人生产力这类东西并不是那么关键。但对于任何面向客户的东西，以及内部的，嗯，关键任务型工作，则非常关键。运行时方面，我们有 Fleet，这是一个现成的无代码产品，它的无头版本支撑着丰田的这类应用，所以在那里相当关键。我们看到很多人在使用管——托管版 Deep Agents，这是我们用于一些内部，嗯，关键任务型工作的运行框架。\n\n@@114|Harrison Chase",
+      "original": "Here, ServiceNow and their GTM agent is a good like mission critical internal one. So there's, there's like those four buckets. And obviously, like, you know, the u- like the, the verticals differ, but those are like the four big buckets. And then like the two main things we do are really like the runtime for agents and evals and observability for agents. And difference of those buckets kind of like spike in, in, in different areas. So I'd say like evals and observability, not so crucial for kind of like the personal productivity stuff. Really crucial for anything customer facing and the internal kind of like, uh, mission critical stuff. The runtime stuff, like we have Fleet, which is a no-code thing off the shelf, and, and a headless version of that powers kind of like Toyota stuff, so kind of like crucial there. We see a lot of people using M- Managed Deep Agents, which is our harness for kind of like some of the internal kind of like, uh, mission critical things.",
+      "timestamp": 3480
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "所以这，这，这在一定程度上取决于具体情况，但这就是我会如何划分我们看到人们构建的这四类，嗯，东西。这是一个很好的框架。是的。\n\n@@115|Julia Schottenstein",
+      "original": "So it, it, it depends a little bit, but that's how I'd bucket like the four, uh, things that we see people building. It's a good framework. Yeah.",
+      "timestamp": 3530
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "我还想说，我们的使命是帮助企业拥有自己的智能。所以如果你必须拥有它，那就意味着它是你的核心知识产权，是你销售的东西，是你在市场中竞争的方式。这非常适合我们。你无法从现成产品中买到它。你必须自己拥有它。你必须构建一个能够不断积累、变得更好的系统。同样，也有内部的关键任务型工作。就像企业必须运转得非常好，比如 DoorDash、Instacart，把它们当作企业来看。它们为什么如此成功？它们经营业务的能力超过其他任何人，而它们的核心知识产权就是内部运营的卓越。很多时候，这不是你可以直接购买或租用的东西。你必须付出艰苦的努力，自己构建它，而我们真正服务于那些构建者，让他们拥有它。是的，我的意思是，这是一个非常成功的信息。比如 Satya 也在这么说，对吧？我认为每个人都在这么说。\n\n@@116|swyx",
+      "original": "And I'd also say like our mission is to help companies own their intelligence. And so if you have to own it, that means it's your core IP, it's a thing you're selling, it's the way you compete in the market. That's a great fit for us. You can't buy that off the shelf. Like you have to own it yourself. You have to have built a system that compounds, gets better. And same thing, there are mission critical internal things. It's like companies have to run really well, like DoorDash, Instacart, think about them as businesses. Like why are they so successful? They run their businesses better than anyone else, and that's their core IP is just like internal excellence in operations. Oftentimes, that's something that you can't just buy off shelf or rent it. You have to like do the hard work, build it yourself, and we're really for builders to, to own it. Yeah, I mean, that's such a successful message there. Like Satya is saying it, right? I think everyone's saying it.",
+      "timestamp": 3536
+    },
+    {
+      "speaker": "swyx",
+      "text": "我认为每个人用它来表达的意思也略有不同。好的。比如我认为 Jensen 也这么说，而他用它来指开源权重模型，这和我们的，你知道，解读有点不同。还有 GPU。还有 GPU，完全正确。[laughs] 嗯，还有红杉资本，它也——是的……也在采纳整个主权智能的说法。我想，你们对其中哪些有不同意见？还是你们只是非常专注于拥有轨迹？\n\n@@117|Harrison Chase",
+      "original": "I think everyone uses it to mean kind of like slightly different things as well. Okay. Like I think Jensen says it, and he uses it to mean kind of like open weight models, which is a little bit different from kind of like our, you know, interpretation of it. And by GPUs. And by GPUs, exactly. [laughs] Uh, but also Sequoia, which like- Yep... also adopting the whole sovereign intelligence thing. Where do you disagree, I guess, with any of that? Or you're just very focused on owning traces?",
+      "timestamp": 3580
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "我认为拥有智能体的行为是——行为……是的。我，我认为这是……而且我认为，我，我并不反对其中任何一点。是的。我认为只是每个人都带——有自己的优先事项。是的。是的。是的。有意思。我认为这也与我们帮助你做的事情高度一致，也就是我们有开源的运行框架。通过它，你最终拥有自己的业务逻辑，而且它会不断积累。你利用你的数据、你的判断来让事情变得更好。对我们来说，这就是构建系统，并围绕它保持严谨。是的。\n\n@@118|swyx",
+      "original": "I think owning the behavior of the agent is- The behavior... yeah. I, I think that's... And I think, I, I don't disagree with any of it. Yeah. I think it's just everyone kind of b- brings- Has their own priorities. Yeah. Yeah. Yeah. Interesting. I think that's a big alignment too with like what, what we help you do, which is like we have open source harnesses. Like you end up owning your business logic through that, and it compounds. You take your data, your judgment to make things better. That's, for us, is like building the system and, and rigorous around that. Yeah.",
+      "timestamp": 3602
+    },
+    {
+      "speaker": "swyx",
+      "text": "我认为行业的很多部分围绕着一种三角形，嗯，也就是你可以拥有技术栈的哪些部分，而你们，你们选择拥有可观测性、编排和，嗯，轨迹。还有另一种可能，就是你们拥有更多模型一侧的东西，比如模型托管、模型定制，而你们的一些潜在竞争对手会从那里出发，走向你们所在的位置。然后也许另一侧是上下文层，比如拥有知识图谱、成为数据库、成为记录系统，而你们在某种程度上也是一个记录系统，但只是在智能体轨迹这一侧。这样说准确吗？\n\n@@119|Harrison Chase",
+      "original": "I think a lot of, of, of industry is around a sort of like a triangle of, um, ways in which like parts of the stack you can own, and you've, you've chosen to own the observability and orchestration and, um, traces. There is another world where you did own the more the model side and model hosting, model customization, which other, some of your potential competitors would start there and go towards where you are. And then maybe the one other side would be the context layer, like having the knowledge graph, being a database, being a system of record, which you are kind of a system of record, but you're only on the agent traces side. Would that be accurate?",
+      "timestamp": 3626
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "如果我思考构成一个智能体的要素，那就是模型、运行框架和上下文，而且我认为，你知道，我认为，嗯，在所有这些之中，可观测性可能与运行框架的关联最为紧密，因为那——是的……控制着事情如何流转。所以我认为这些在某种意义上就像你那张凳子的三条腿。是的，是的。是的，是的。所以如果你最关注改进智能体，那么你当然要拥有运行框架的可观测性。是的。你们正在推出网关。我们正在推出网关，是的。嗯，非常专注于治理——是的……嗯，成本控制。嗯，我们在其中加入了一些减少个人身份信息的功能。嗯。嗯，可能，你知道，比 OpenRouter 或 Vercel 更加、更加、更加面向企业，它们显然是非常出色的产品，但我们不是，我们不是在转售 token。我们，我们更关注治理这一侧。这方面还有什么要补充的吗，Julia？我认为企业把我们视为构建智能体的合作伙伴——是的……\n\n@@120|Julia Schottenstein",
+      "original": "If I think about what makes up an agent, it's kind of like the model, the harness, and the context, and I think the, you know, I think, uh, observability is probably most closely coupled to the harness of, of all of that because that- Yeah... controls how things flow. And so I think those are kind of like the same three legs of, of kind of like your stool in a way. Yeah, yeah. Yeah, yeah. So like if you're most focused on improving the agent, then of course you own the, the observability of the harness. Yeah. You are launching gateways. We are launching gateways, yeah. Uh, very focused on governance- Yeah... uh, cost controls. Um, we have some PII reduction stuff in there. Mm. Uh, probably, you know, more, more, much more enterprise focused than an open router or Vercel, which are obviously fantastic products, but we're not, we're not reselling tokens. We're, we're more focused on kind of like the governance side of things. Anything to add there, Aditi? I think enterprises think of us as partners for building agents- Yeah...",
+      "timestamp": 3664
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "而且他们通常有非常相似的智能体技术栈，需要这些核心组件来决定如何向构建智能体的团队交付产品和服务，而网关就是其中一个核心组件，尤其是，嗯，现在有了工具网关，这是一件相当棘手、困难的事情，人们不想自己去摸索，而且它与运行时部分配合得非常好。我们希望让人们的生活更轻松，提供能够很好地组合在一起的构建模块，嗯，让人们能够更快地推进。使用 LangChain 开源项目的人中，使用你们产品的市场份额是多少？\n\n@@121|Harrison Chase",
+      "original": "and they have often really similar agent stacks where they have to have these core components for how do they deliver the products and services to their teams that build agents, and gateway is one of the core ones, and especially, um, with Tool Gateway now, this is kind of a tricky, hard thing that people don't wanna have to go figure out, and it fits so nicely with the runtime piece. We wanna make people's lives easier and give them building blocks that just assemble really nicely and, um, allow people to go faster. What's the market share of people using LangChain open source with your stuff?",
+      "timestamp": 3709
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "你知道，是 60% 吗？是 80% 吗？你知道吗？嗯——这，这是一个重要的数字吗？是的。我们，我们仍然只占我们开源用户的较小比例，一个小比例。嗯，比如财富 2000 强中的绝大多数都在使用我们的开源项目。我们在这方面没有完美的数据——是的……但我们，我们有，嗯，相当好的信号表明，我们在，嗯——是的……财富 2000 强中是构建智能体的事实标准。\n\n@@122|swyx",
+      "original": "You know, is it like 60%? Is it 80%? Do you know? Um- Is that, is it a number that even matters? Yeah. We're, we're still a smaller percent, a small percentage of our open source. Um, like vast majority of Fortune 2000 use our open source. We don't have perfect data there- Yeah... but we, we have, um, pretty good signal that we are kind of like a de facto standard for building agents in, um- Yeah... Fortune 2000.",
+      "timestamp": 3743
+    },
+    {
+      "speaker": "swyx",
+      "text": "而且——但是如果我想自己手写一个运行框架，我当然可以把我自己的运行框架和你们的，你知道，产品一起使用，对吧？比如——是的，是的……当然。它们是独立的。\n\n@@123|Harrison Chase",
+      "original": "And- But like if I wanted to hand roll my own harness, of course I can use my own harness with this, you know, your stuff, right? Like- Yeah, yeah... of course. They're independent.",
+      "timestamp": 3766
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "你仍然可以使用 LangSmith 和其余的技术栈，而且我们做出了一个相当明确的决定，因为运行框架这部分非常不稳定，在非常早期的时候它一直在变化，非常动态，所以我们希望对你如何构建保持中立，无论你采用哪种方式都支持你。我会说我们的商业客户是……我们服务财富 2000 强中的三分之一，所以仍然是一个很大的数字，但不是多数。是的。是的。而且这些商业客户大多使用智能体可观测性相关的产品。治理功能基本上是全新的。是的。是的。我的意思是，而且有一个成熟度曲线——有一个成熟度……你可以引导人们沿着它向上走。\n\n@@124|swyx",
+      "original": "You can still use LangSmith and the rest of the stack, and we made a pretty conscious decision around because the- harness piece was really volatile, and that's where it was changing and very dynamic in the really early days, that we wanted to be kind of agnostic to how you built and support you no matter which way. I'd say our, like, commercial customers is... We service a third of Fortune 2000, so still a large number, but not majority. Yeah. Yeah. And most of those commercial are on the agent observability stuff. Government is, is brand new, basically. Yeah. Yeah. I mean, and there's a maturity curve- There's a maturity... that you can sort of guide people up.",
+      "timestamp": 3773
+    },
+    {
+      "speaker": "swyx",
+      "text": "我认为你，嗯，你用另一种方式理解了我的问题，这，嗯，不是，不是我的意思，但关于那个两千强的信息也很有用，恭喜你们。嗯，主——主要是，嗯，开源对你们来说现在还有多关键，对吧？LangChain 是否有一个不再开——比如，嗯，我们直接去掉左上角那一块的未来？[laughs] 我的意思是，有一点，\n\n@@125|Harrison Chase",
+      "original": "I think you, um, you interpreted my question in a different way, which, uh, not, not what I meant, but also very useful on, on the Thousand thing, and congrats on that. Uh, mo- mostly it was just like, well, how critical is the open source anymore to you, right? Is there a fu- future of LangChain that is not o- like, well, let's just get rid of that top left? [laughs] I mean, one,",
+      "timestamp": 3806
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "我们在运行框架方面看到的一个，一个有意思的现象是，我认为你想做的很多高级功能，实际上正变得与底层基础设施更加紧密地绑定。所以如果你谈到记忆之类的东西，这与心跳和定时任务有关，而且——是的……我们希望为此提供非常好的默认设置。异步子智能体，你通常需要知道那个智能体在哪里运行，除非有智能体间协议，而目前并没有真正的，嗯，现在还没有一个真正的标准。不，有，嗯，有人在尝试。那……是的。[laughs] 你知道，像浏览器使用或沙箱这样的东西，是的，你可以，你可以把它们接入，但我们看到人们想在运行框架层做的很多事情，正变得与，嗯，一些基础设施更加紧密地绑定。这是个有意思的问题。我们，我们有一个开源团队。他们维护 Deep Agents、LangGraph、LangChain。\n\n@@126|Harrison Chase",
+      "original": "one of the, one of the interesting things that we've seen in terms of, like, the harness is, is that I think a lot of the advanced stuff that you wanna do is actually becoming more closely tied to the underlying infrastructure. So if you talk about things like memory, that relates to kind of like heartbeats and crons and- Yeah... like we wanna have really good defaults for that. Async subagents, you generally need to know where that agent is running unless there's like an agent-to-agent protocol, which doesn't really, uh, like there's no one real right now. No, there's, um, there's an attempt. The... Yeah. [laughs] You know, things like browser use or sandboxes, like those are like, yes, you can, you can plug those in, but a lot of the things we're seeing people wanna do at the harness layer are becoming more closely tied to, uh, some of the infrastructure. It's an interesting question. We, we have an open source team. They maintain kind of like deep agents, LangGraph, LangChain.",
+      "timestamp": 3823
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "他们最近在做的很多工作都与托管智能体相关，因为基础设施层的事情，我们在自己的基础设施层技术栈中完成。不过我还想说，我们的团队非常理解智能体，因为我们构建 Deep Agents。我们，我们非常理解它如何变化，以及对下游的影响。比如，现在你在循环中进行工具调用，追踪已经完全改变了。轨迹的形态已经扩展、爆发式增长。所以他们确实……这一切都配合得非常好，并给了我们很大的可信度，帮助我们赢得了作为人们旅程中的合作伙伴进行这些对话的资格——是的……\n\n@@127|swyx",
+      "original": "A lot of the stuff that they've been working on recently ties into kind of like managed agents because things at the infrastructure layer, we do at our infrastructure layer stack. I would also say, though, like our team really understands agents because we build deep agents. Like we, we just really understand how it changes and the impacts downstream. Like tracing has completely changed now that you have control calling in a loop. It's just expanded, exploded in, in what traces look like. And so they do... It, it all kind of fits really nicely and it, and gives us a lot of credibility, and it helps us earn the right to have these conversations of being people's partners- Yeah... on their journey.",
+      "timestamp": 3866
+    },
+    {
+      "speaker": "swyx",
+      "text": "我相信这是一个很好的引流渠道。与此同时，你知道，你们并不是存在于真空中，外面还有其他智能体，人们确实会带着使用它们的需求来找你们，对吧？是的。是的。而在某个时候，情况会是，嗯，好吧，我们总可以有自己的第一方产品，当人们来找你们却使用别人的智能体时，会显得有点失望，但你们仍然必须支持他们。而且我觉得，如果你们直接整合为“这是我们不做的，这是我们做的”，生活可能会简单得多。我——我在这里没有特定目的。我只是，我只是，你知道……这些是我和一些做公司建设的人交流过的话题，他们也遇到过这种完全一样的分裂，而他们在某个时候，有时会把它捐给基金会之类的，嗯，你知道。但你们，你们看起来相当有信——你们相当确信自己有很多集成和——是的……交叉。而且我认为这些，这些是很好的回答，对吧？\n\n@@128|Julia Schottenstein",
+      "original": "I'm sure it's a great funnel. At the same time, you know, you don't exist in a vacuum, and there are other agents out there that people do come, do come in and want to use, right? Yeah. Yeah. And at some point it's like, well, okay, we can always have our own first party thing and be slight- like look a little slightly disappointed when people come to you and they use someone else's agent, but like you still have to support them. And I feel like it would... Life might be a lot simpler if you just consolidated on like, \"Here's what we don't do and here's what we do do.\" I'm-- I don't have a goal here. I'm just, I'm just, you know... These are conversations I've had with people com- doing company building where they had this exact kind of split, and they're, at some point, sometimes they just donate it to a foundation or whatever and, uh, you know. But you, you have, you seem like you have pretty con- you're pretty confident that you have a lot of integration and- Yeah... cross over. And I think they're, they're good responses, right?",
+      "timestamp": 3903
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "比如，维护自己的运行框架确实能带来很多价值，尤其是当你在它之上构建时。你们是了解它如何运作的专家，所以如果那里有好处，比如……我认为如果你不知道如何构建智能体，就无法构建其余的部分。而我们的 Deep Agents 现在，可以说是智能体运行框架中许多棘手问题的前沿，除非你非常、非常深入地去做，否则你不会遇到这些问题。我还认为，现实地说，我们的很多客户与我们合作，是因为他们想获得构建智能体的帮助，不是针对某一个具体的东西，而是——是的……整体。而运行框架是把它们统一起来的东西。而且，你知道，如果未来我们看到，嘿，人们不再需要运行框架层的帮助，那么也许这会改变这个等式，但现在——他们需要……他们需要帮助。[laughs] 是的。\n\n@@129|swyx",
+      "original": "Like you do get a lot of value from maintaining your own harness, especially as you build on top of it. Like you're experts in how it works, so if there's benefit there, like... I think you cannot build the rest if you don't know how to build agents. And our deep agents now is like, that's cutting edge of lot of tricky things that you need to go solve in an agent harness that you just otherwise don't experience unless you're very, very deep doing it. I think like also like realistically like a lot of our customers work with us because they want help just building agents, not with any kind of like one thing, but the- Yeah... overall thing. And the harness is the thing that unites them. And like, you know, if we see in the future that like, hey, people don't need help at the harness layer, then like maybe that will change the equation, but right now- They do... they need help. [laughs] Yeah.",
+      "timestamp": 3947
+    },
+    {
+      "speaker": "swyx",
+      "text": "[laughs] 而且总有另一面，你知道，人们听说过大型闭源的 Codex、Claude Code。如果你想自己构建，你想拥有自己的智能，你想做一个开放版本、自行托管，嗯，那么你现在就不得不说是 OpenCode 或其他开源编程智能体。你必须真正理解并与之集成，而如果出现分——分歧之类的，你知道，你已经有自己的了，对吧？\n\n@@130|Harrison Chase",
+      "original": "[laughs] And there's always a side of like, you know, people have heard of the big closed Codex Claude Code. If you wanna build your own, you wanna own your intelligence, you wanna do an open version, self-host it, uh, you then now have to say it's open code or whatever other open source coding agent. You have to really understand and integrate with that, and if there's a dis- disagreement or something, you know, you already have your own, right?",
+      "timestamp": 3989
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "你之前说过一些关于管理 KV 缓存的事情，就是你在构建运行框架的时候。我忘了具体是什么。我认为构建一个真正高性能的运行框架实际上涉及大量工作，而且我，我，我认为如今很少有公司会从零开始构建一个。而对于 Deep Agents，我们希望成为，并且我们认为有这样一个位置，成为那种基础运行框架，你可以在其上定制，但不必重新思考如何处理提示缓存之类的问题。是的。Pi、OpenCode 以及所有这些。是的。我们不是唯一的一个。是的，完全正确。嗯，好的。嗯，我想，我也想，嗯，稍微谈谈，我想，你们的\n\n@@131|swyx",
+      "original": "There's something you said earlier around kind of like managing like the KV cache of kind of like when you were building a harness. I forget the exact thing. I think there's actually like a ton of stuff that goes into building a really high performing harness, and I, I, I think very few kind of like companies are building one from scratch these days. And with deep agents, we wanna be, and we think there's a place to be, the kind of like that base harness upon which you can customize it, but you don't have to like rethink how to, how to deal with prompt caching or things like that. Yeah. Pi and open code and all those things. Yeah. We're not the only one. Yeah, exactly. Uh, okay. Um, I did also, I guess, want to, uh, talk a little bit about, I guess, your",
+      "timestamp": 4012
+    },
+    {
+      "speaker": "swyx",
+      "text": "AI 使用情况，你们，你们自己公司的一些观察，以及我想 LangChain 之外更广泛的趋势，因为你们不——好的。你们有，你们确实对 LangChain 之外的事情有看法。那里有什么让你们感兴趣？我可以让问题保持开放。我可以给你们更多提示。再给我们一个提示。是的。你知道，经典的例子是，你问过个人智能体，比如，嗯，而且 Harrison，你已经在邮件智能体上工作两年了。嗯——它在不断演进。[laughs] 是的。\n\n@@132|Harrison Chase",
+      "original": "AI usage, your, your own company sort of observations and I guess broader trends outside of LangChain because you don't- Okay. You have, you do have opinions outside LangChain. What is interesting to you there? I can leave it open-ended. I can give you more prompts. Give us another prompt. Yeah. You know, classic example is like you asked about personal agents like, uh, and Harrison, you've been working at Email Agent for two years now. Uh- It evolves. [laughs] Yeah.",
+      "timestamp": 4049
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "[laughs] 嗯，还有哪些，嗯，对你们两位的工作有用的顶级 AI 工具？我的意思是，我现在基本上只用 Robin——是的……它是通用的，但它是从 Open SWE 开始的。所以我，我确实认为编程智能体，你知道——吞噬一切。是的。我，我认为有很多，很多，嗯、嗯——我的意思是，Cursor 吞掉了 GroqBot，你知道吗？是的。有一个，一个……我们，我们和 Clay 的 Jeff 做过一期播客，你知道，他们，他们的 Clay 智能体是构建在 Pi 之上的，Pi 是另一个类似的编程运行框架。是的。所以我，我认为我们仍——是的。我基本上用 Robin 做所有事情，然后，然后我用 GTM 智能体，因为它连接了我们所有的数据源。但正如讨论过的，我们正在想办法如——合并它们，因为，嗯，很烦人的是，我可以用 GTM 智能体获得一堆，你知道，关于某个潜在客户的信息，但之后我还得把它带到 Content Studio 去制作一张好——好看的幻灯片。\n\n@@133|Harrison Chase",
+      "original": "[laughs] Uh, what other, uh, top AI tools are useful to both of you in your work? I mean, I mostly just use Robin now- Yeah... which is, it's general purpose, but it started from OpenSui. So I, I do think coding agents are like, you know- Eat everything. Yeah. I, I think there's a lot, a lot like, uh, uh- I mean, Cursor ate GroqBot, like, you know? Yeah. There's a, a... We, we did a podcast with Jeff from Clay and, you know, they have, they have their Clay agent built on top of Pi, which is another like coding harness. Yeah. And so I, I think we st- yeah. I mostly just use Robin for everything and then, and then I use GTM Agent because it's connected to all our sources. But as discussed, we're trying to figure out how to m- merge them 'cause it's, uh, it's annoying that like I can get a bunch of, you know, information about a, a prospective customer with GTM Agent, but then I have to take it to Content Studio to make a s- good-looking slide.",
+      "timestamp": 4069
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "这——这很笨拙，对吧？所以我，我基本上使用我们内部构建的三个工具，也就是 Robin、GTM 智能体和 Content Studio。\n\n@@134|swyx",
+      "original": "Like that- that's clunky, right? And so I, I basically use the three that we build internally, so Robin, GTM Agent, and Content Studio.",
+      "timestamp": 4117
+    },
+    {
+      "speaker": "swyx",
+      "text": "我想顺便问一个问题，如果你也想回答的话，有没有什么被低估的工具，有什么，你知道，你觉得大家不太谈论的？是的。主要是我们在寻找可以让大家试用的工具，以及，你知道，对你们的生活产生了影响的东西。所以没有这样的版本，但我会用，我会用，嗯——我的意思是，我相信有这样的版本。\n\n@@135|Harrison Chase",
+      "original": "I guess as a piggyback question, if you also want to answer, any underrated tools, anything that, you know, you don't see talked about much? Yeah. Mostly just we're hunting for tools for people to try out and, you know, things that have made an impact on your lives. So there's not a version of this, but I would use, I would use, uh- I mean, I'm sure there's versions of this.",
+      "timestamp": 4124
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "我没有用，但是，比如，如果你有任何推荐，Molly，或者某种基本上，比如，只是记录东西，然后帮助我用它做一些有趣事情的设备。比如，嗯、嗯，我想我看到有人有一个戒指，你按一下，它就会录音，比如——是的，Index——Index……Index 01，是的……是的，还有他们的，而且，你知道——可能是……OpenAI 的设备。是的，有很多——比如，我很想尝试这个。比如，有很多事情，我，比如我……我其实很好奇你们如何看待，比如，这种个人的，嗯，隐私方面，以及人们是否同意被录音。但我有很多对话，我会忘记行动事项是什么。是的。忘记我或他们说过的有意思的事情，所以，比如。是的。嗯，我，我的意思是，我可以回应。\n\n@@136|swyx",
+      "original": "I don't use one, but, like, if you have any recommendations, Molly, or something that basically, like, just records stuff and then helps me do interesting things with it. Like, um, uh, I think I saw someone that had, like, a ring that you would kind of like press, and it would record kind of like- Yeah, Index- Index... Index 01, yeah... yeah, and like their, and, you know- Could be... OpenAI's device. Yeah, there's a bun- Like, I would love to get into that. Like, there's a bunch of stuff where, like, I, like I'm... I'd actually be very curious how you think about, like, the, the personal kind of like, uh, privacy aspects of this and whether people are consenting to be recorded or not. But I have a lot of conversations where I just forget what the action items are. Yeah. Forget what interesting things I say or they say are, and so, like. Yeah. Uh, I, I mean, I can have respond.",
+      "timestamp": 4140
+    },
+    {
+      "speaker": "swyx",
+      "text": "我，我不知道你有没有补充 [laughs]——没——没有。嗯，是的，我是 Instinct 的重度用户，所以我来试试。Instinct 的用户。我从来没有投资过 B。人们以为我投资了 B，但我只是，我和他们是朋友，而且我认为软件工程师尝试做硬件很酷——是的……而这，比如，真的很难。而且，嗯，他们被亚马逊收购了，而且我认为，这就像，比如，Uber 一开始有点不合法，后来变得合法了。你明白我的意思吗？因为人们就是非常想要它。所以亚马逊在明知它存在各种法律灰色地带的情况下收购了 B，而且它，是的，确实会录制对话。嗯。而且是的，它是单方面的，对吧？嗯，但围绕这如何运作，有一些未经检验的法律理论。比如，你不保存实际的录音。是的。你保存录音的摘要。嗯。对吧？这是否构成你必须征求同意的事情？\n\n@@137|swyx",
+      "original": "I, I don't know if you have a added additions [laughs] to- N- nothing. Uh, yeah, I'm a big Instinct person, so I'll give it a shot. An Instinct person. I never invested in B. People think I invested in B, but I just, I'm friends with them, and I think that it's cool when software engineers try to build hardware- Yeah... which is, like, really hard. And, uh, they got bought by Amazon, and I think, like, it's one of those things where, like, Uber started out slightly illegal, and then it became legal. You know what I mean? 'Cause people just wanted it so badly. And so Amazon bought B with knowing all the legal gray areas that it, that, that it has, and it, yes, it does record conversations. Hmm. And yes, it's one-sided, right? Uh, but there's some untested legal theories around how this works. For example, you don't save the actual recording. Yeah. You save summaries of the recording. Hmm. Right? Does that constitute a thing that you have to ask for consent for?",
+      "timestamp": 4179
+    },
+    {
+      "speaker": "swyx",
+      "text": "不，因为，比如，嗯，这和一个记忆力特别好的人相比如何，而我的记忆力很差，那么那条——而且还有——……那条界限在哪里，对吧？这里也有权衡，对吧？是的。有些爱好者会说：“不，我想要我的纯转录。我想要多年以后模型更好时，能完美地转录它。”而且，是的，然后转——录音的转录并不是录音本身。是的。所以，在像加利福尼亚这样需要双方同意的州，唯一违法的是在没有双方同意的情况下录制实际的通话或对话。但是，但是这件事的转录，以及转录的摘要，嗯，是什么……你知道，它属于哪一类？撇开你的题外话，我认为 B 是一个好，好的建议。[laughs] 是的。它——它是否极大地改变了，比如，你的，我不知道，行为？嗯，没有，但它极大地改善了我的记忆。所以——因为，确实它……\n\n@@138|swyx",
+      "original": "No, because, like, well, how does it compare with someone who just has really good memory versus, versus my memory sucks, and, like, where is that- And there's-... where is that line, right? There's trade-offs too, right? Yeah. Some hobbyists are like, \"No, I want my pure transcript. I want a perfect transcribe it years down when models are better.\" And yeah, and then trans- the, the, the, the transcript of the recording is not the recording. Yeah. So, like, the, the only thing that's illegal in a two-party consent state like California is that you can't record the actual call or conversation without, without two-party consent. But there's, but a transcript of the thing, and then a summary of the transcript of the thing, uh, what is... You know, where does it lie? Your tangent aside, I think B is a g- good, good advice. [laughs] Yeah. It was- Has, has it drastically changed, like, your, I don't know, behavior? Uh, no, but it's drastically improved my memory. So- Because, like, literally it's...",
+      "timestamp": 4224
+    },
+    {
+      "speaker": "swyx",
+      "text": "所以，因为它连接了 GPS 和日历，并且，比如，知道我什么时候，什么时候，嗯，我在哪里，我可以直接查找我大约两周前在做什么，对吧？嗯——他们也是非常、非常早期的持久主动型智能体。所以——是的……在产品甚至发布之前的 V0 版本，不仅会给你发送摘要，他们一开始就做个性化，比如，你知道，“这里是行动事项。嘿，你提到，你知道，某个人的生日。这里提醒你给他发条短信。”所以他们多年来一直在做这件事，而且，你知道。所以那部分我其实并不在意。那，那是——因为他们有 MCP。是的。因为这样你就想把它接入你的主智能体，对吧？这，这就是……所以有些人评论的重点是，你有二十个不同的 SaaS。我要用二十个不同的智能体。我会用两个智能体、三个智能体，它们会连接到所有的 SaaS。而且拜托，如果你不是世界上最顶尖的公司之一，请一定要提供 MCP，对吧？是的。\n\n@@139|swyx",
+      "original": "So, 'cause it connects with GPS and calendar and, like, knows when, when, uh, when I was w- where, and I can just look up something I was doing, like, two weeks ago, right? Uh- They were also a very, very early persistent proactive agent. So- Yeah... V0 before the thing even launched would not only do the send you summaries, they started with personalization of, you know, \"Here are action items. Hey, you mentioned, you know, it's someone's birthday. Here's a reminder to get them a text.\" So they've been about this for years and, you know. So that part I actually don't care about. That, that's- Because they have an MCP. Yes. Because then you want to plug it into your main agent, right? Like, the, the, which is... So the point of some people's comments, which is you have 20 different SaaS. I'm going to use 20 different agents. I'm gonna use two agents, three agents, and they're gonna hook up to all the SaaS. And please, like, if you're not one of the world's top companies, like, please just have an MCP, right? Like, yeah.",
+      "timestamp": 4269
+    },
+    {
+      "speaker": "swyx",
+      "text": "这就是使用它的方式。我，我想说，现在苹果已经在 Apple Watch 上推出了它，这让它更加正当化了，对吧？在最近一次，嗯，叫什么……WWDC？比如，他们……嗯，这是新款 Apple Watch 的一个主打功能。嗯。而且，是的，他们在你的手机上提供摘要功能。\n\n@@140|Harrison Chase",
+      "original": "That is the way to consume it. I, I was gonna say, it's even more legitimized now that Apple has launched it in Apple Watch, right? In the most recent, um, what's the... WWDC? Like, they... Uh, it's a, it's a headline feature of the new Apple Watch. Hmm. And, like, yeah, they have the summarization on, on your phone.",
+      "timestamp": 4319
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "那么，当你直接说“是的，有这么个东西。有一个监听设备”时，人们会感到不舒服吗？是的，他们，他们确实会感到不舒服，你必须处理好这一点。但显然，这对亚马逊和苹果来说已经足够合法，它们可以这样做。你现在在录音吗？是的。[laughs] 我的意思是，我们在录播客。我的意思是，我不知道那个是否在录音。我们在录播客。大家都在听。[laughs] 播客是我感觉最安全的地方。Harrison 说：“这在录音吗？”[laughs] 那是个玩笑。那是个玩笑。所以，所以人们喜欢 Granola。\n\n@@141|swyx",
+      "original": "So, like, do people get uncomfortable when you, when you literally say, like, \"Yes, there's a thing. There's a listening device\"? Yes, they, they do get uncomfortable, and you have to navigate that. But it, it is apparently legal enough for Amazon and Apple to do it. Are you recording this right now? Yeah. [laughs] I mean, we're on a podcast. I mean, I didn't know if that was being recorded. We're on the podcast. Everyone's listening. [laughs] Podcast is where I feel the safest. Harrison's like, \"This is being recorded?\" [laughs] That was a joke. That was a joke. So, so people love Granola.",
+      "timestamp": 4335
+    },
+    {
+      "speaker": "swyx",
+      "text": "人们喜欢这、这、所有这些录音类的东西。我认为有一个一直在录音的实体设备，嗯，至少在你工作的时候，是非常好的，因为我可以直接把我的设备放在扬声器旁边，它就和其他所有东西处于同一个上下文中，而我认为 Granola 是按会议分段的，那样没那么好。是的，我看到很多，比如 YC 的初创公司在做，就是记录你桌面上的一切，因为那是——是的……数字知识工作者。一切都发生——他们确实这么做……在你的桌面上。是的，是的。我认为这是一场隐私噩梦——[laughs]……所以这是另一个——所以，好的，好的……问题，但是——这是我和，嗯，数据供应商进行的又一次悲观对话，他们，他们……现在他们提出收购失败的初创公司，对吧？比如——是的……“哦，你的公司，你的 YC 公司失败了。我愿意付十万美元买你的，比如，你的 Slack 或 Gmail”，随便什么。然后我想：“如果我记录了我们公司所有员——嗯，员工的笔记本电脑呢？”\n\n@@142|swyx",
+      "original": "People love the, the, all, all these kinds of recording things. I think having a physical token that is always recording at all times, uh, at least when you, when you're working, is really good because I can just f- place my thing next to the speaker, and it's just in the same context with all the other stuff, and I think Granola's sections by meeting, and that's not as good. Yeah, I've been seeing, like, a lot of s- like YC startups do, like, just record everything on your desktop because that's- Yes... like digital knowledge workers. Everything happens- They do that... at your desktop. Yeah, yeah. I think it's a privacy nightmare- [laughs]... and so that's like a whole nother- So, okay, okay... question, but- This is another one of those black pill conversations I have with, um, data vendors who are, who are... Now they're offering to buy failed startups, right? Like- Yeah... \"Oh, your company, your YC company failed. I'll pay you 100K for, like, your, your Slack or Gmail,\" whatever. And I was like, \"What if I had recorded all my company's lap- uh, employees' laptops?\"",
+      "timestamp": 4358
+    },
+    {
+      "speaker": "swyx",
+      "text": "[laughs] 嗯，比如，比如，屏幕操作，因为，比如，对他们来说，计算机使用训练中最难的就是屏幕操作。是的。所以，嗯，这远远超出了今天社会可接受范围的“奥弗顿窗口”，因为任何员工听说雇主在记录他们的，他们的屏幕，都会崩溃。但是，理论上，比如，[laughs] 这是可行的。这是很好的数据。[laughs] 我认为这是一个奇怪的灰色地带，对吧？\n\n@@143|Julia Schottenstein",
+      "original": "[laughs] Uh, like, like, like screen actions 'cause, like, the, the hardest thing for them for computer use training is screen actions. Yeah. And so, um, that's, like, very far outside the Overton window of what is socially acceptable today 'cause any employee hearing that their employer is recording their, their screen is gonna flip out. But, like, theoretically, like, [laughs] it's doable. It's good data. [laughs] I think it's a weird gray area, right?",
+      "timestamp": 4409
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "人们反对录音，因为他们不想被断章取义，或者某句话本来没那么严重，但是，你知道，你不希望它脱离上下文，但你确实进行了一场对话，对吧？这并不是说你在捏造或改变事实，或者……糟糕的部分是，当你，你知道，抽出一句引语，如果我把你在午餐时说的一句话脱离上下文地引用出来。但如果是为了帮助你自己，对吧？比如，我在手表上有一个版本，我想我从来没有真正对外分享过，但是的，它会一直录音。有一次我不得不把手表拿到苹果店，他们说：“哇，对于你这块这么新的手表来说，这是我们见过的最低的电池健康度。”我说：“是的，它全天候录音。”[laughs] 然后，你知道，我经常充电，但没关系。我用坏了一块三百美元的手表，但它，它确实有用，对吧？嗯，对我来说，它只是把内容存到一个本地文件，然后我的智能体可以访问它，我可以随时查询。用最简单的方式，你知道，大约二十分钟就做好了。\n\n@@144|Julia Schottenstein",
+      "original": "People are anti-recording because they don't wanna be misquoted or something was not that serious, but, you know, you don't want that to fall out of context, but you had a conversation, right? It's like, it's not like you're fabricating or changing stories or... The bad part is when you, you know, pull a one-line quote, if I pull a quote from you at lunch out of context. But if it's to help yourself, right? Like, I had a version on my watch, which I don't think I ever really shared externally, but yeah, it would just record all the time. My watch, I had to take to the Apple Store once, and they're like, \"Wow, this is the lowest battery health it's, uh, we've ever seen for how new of a watch you have.\" And I was like, \"Yeah, it records 24/7.\" [laughs] And then, you know, I charge it a lot, but it's fine. I went through a $300 watch, but it, it is useful, right? Uh, for me, it just dumps it to a local file, and then my agents have access to it, and I can just query it as I want. Did the simplest, like, you know, built it in, like, 20 minutes.",
+      "timestamp": 4433
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "我现在有会被转录的录音，而且，比如，有时我可以用它来提问。比如，它很有用。在你需要的时候它很有用。\n\n@@145|swyx",
+      "original": "I now have recordings that gets transcribed, and, like, sometimes I can ask with it. Like, it's useful. It's useful when you need it.",
+      "timestamp": 4485
+    },
+    {
+      "speaker": "swyx",
+      "text": "而有时几个月里，你都不记得自己有它，但其他时候它又很有用，对吧？我看到，Harrison，嗯，你有一个个人……嗯，他有一场关于个人智能体的分享。比如，嗯，在我认识你的整个时间里，你一直想做这个。尽管你是一家，你知道，大型的，嗯，你知道，服务企业的数十亿美元独角兽公司，你仍然想做个人智能体。我认为智能体相关的东西很有趣。[laughs] 我的意思是，我，我知道 Julia 也有这种风格。她总是尝试做一些对一家 B2B 公司来说过于有趣的营销内容。[laughs] 哦，还有什么有趣的事情？我……只是因为我品味好。是的。[laughs] Harrison 叫我“消费者 Julia”。她，她会用不是白底黑字的幻灯片。[laughs] 这太疯狂了。你在开玩笑吗？[laughs] 不，你们，你们品味很好。我非常喜欢你们做的那些动态线条。嗯，我一直——我确实看到你跑了一次马拉松。恭喜。谢谢。\n\n@@146|swyx",
+      "original": "And sometimes for months, you don't remember you have it and It's useful other times, right? I'm seeing, Harrison, uh, you have a personal... Uh, he has a, a session with personal agents. Like, uh, the, the entire time I've known you, you've always wanted to work on it. Even though you're a, you know, a big, uh, you know, multi-billion dollar unicorn serving enterprises, you still wanna work on personal agents. I think agent stuff is fun. [laughs] I mean, I, I know with Julia that she has this flare as well. She always tries to do fun marketing stuff that is way too fun for a B2B company. [laughs] Oh, what's another fun thing? I... Just 'cause I have good style. Yeah. [laughs] Harrison calls me consumer Julia. She, she uses slides that aren't white with black font. [laughs] Like, that's crazy. Are you kidding me? [laughs] No, you guys have, you guys have good style. I really like the, the moving lines that you had. Uh, I have been-- I did see that you did a marathon. Congrats. Thank you.",
+      "timestamp": 4491
+    },
+    {
+      "speaker": "swyx",
+      "text": "嗯，我提议办一场真正的“甜点马拉松”，每跑一英里就停下来用智能体做一件事。[laughs] 是的。我加入。是吗？[laughs] 我不想……[laughs] 我有一整支团队的人会和你一起做。[laughs] 啊，好，好。顺便说一句，你这是在给自己报名。我当时……我们，我们得注意时间。谢谢——是的……你们如此慷慨地抽出时间。而且，嗯……但我想，我只是想留下……比如，你知道，我们即将迎来 2026 年的尾声。对你们来说这是很好的一年。明年这个时候我们会在哪里？\n\n@@147|Harrison Chase",
+      "original": "Uh, I have proposed an actual sweet marathon with every mile you stop and do a thing with an agent. [laughs] Yeah. I'm in. Did you? [laughs] I don't want... [laughs] I've got a team full of people that will do it with you. [laughs] Ah, cool, cool. You're signing yourself up, by the way. I was... We, we gotta be mindful of time. Thank you- Yeah... for, for being so generous with us. And, uh... But I wa- I just wanted to leave... Like, you know, we're coming to the end of 2026. It's been a good year for, for you guys. Where are we gonna be this time next year?",
+      "timestamp": 4532
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "比如，愿景是什么？什么是——预测……人们应该期待什么？我觉得这每周或每月都在变化，但现在我，我，我认为这种持久智能体、目标工程——是的……我认为我们大约处在 Claude Code 发布之后三个月左右的时间线上。什么，那个时刻是什么？就像 Claude Code 一样，有一个时刻。有……这个，他们只是……它只是通过——不，我的意思是，我认为 Instinct——……小道消息传开的……和 Muse 在某种程度上就是那个时刻，但我认为那……我，我非常喜欢 Hone 的发布。我认为 Hone 的发布——好的……嗯，非常到位。我认为那是，嗯，做得非常好，而且把事情阐述得非常清楚。在我看来，它并没有那么大。比如，它没有那么多点赞之类的。不，确实没有。是的。但我认为可能是 Muse 或 Instinct。但我认为 Claude Code 发布了，但之后不久，开始出现一波，嗯，Claude Code 类的东西。或者甚至可以说，比如 Manus。\n\n@@148|Harrison Chase",
+      "original": "Like, what's the vision? What's the- Predictions... what people should look forward to? I feel like it changes every week or month, but right now I, I, I think this, like, persistent agent, goal engineering- Yeah... I think we're, like, three months after, like, Claude Code kind of, like, launched in, in kind of, like, that timeline. What, what was the moment? Like Claude Code, there was a moment. There's... This one, they would just... It just came through the- No, I mean, I think Instinct-... grapevine... and Muse in some way are that, but I think the th... I, I really enjoyed the Hone launch. I think the Hone launch was- Okay... uh, really spot on. I think that was, like, uh, really well done and kind of, like, articulated things really well. In my mind, it wasn't that big. Like, it didn't have that many likes or anything. No, it wasn't. Yeah. But I think it was probably, like, Muse or Instinct. But I think Claude Code launched, but there, like, there started to be, like, a wave of, like, uh, Claude Code things, like, a little bit after that. Or even then you could say, like, Manus.",
+      "timestamp": 4559
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "我记得写过一篇关于运行框架的博客，内容是：“哦，Claude Code 是这样做的。Manus 是这样做的。”而且，嗯——是的。那是一篇好文章……是的，而且，比如深度研究类的产品也是这样做的，对吧？所以，这就是三种模式，而且我认为，同样地，是 Instinct，是 Hone，而且，你知道，还会有它的 B2B 版本，然后每个人都会说：“天哪，主动型智能体。”事后看来，它可——可能是，你知道，Instinct 或 Muse 大概就是那个大事件。但我认为即便在那之后，它仍然……是的，我的意思是，这也是 LangChain 的做法，比如，三种模式。模板——是的。是的……对吧？所以我们可能会为这些主动的、始终在线的智能体提供一些模板。但我认为，我认为那里仍然非常早期。你认为一年后它们会发展到哪里？\n\n@@149|Julia Schottenstein",
+      "original": "I remember writing a blog around Harnesses, and it was, \"Oh, Claude Code does this. Manus does this.\" And, uh- Yes. That was a good post... yeah, and, like, deep research stuff did it, right? And so, like, those were the three patterns, and I think it's, like, the sa- like, it's Instinct, it's Hone, and, you know, there'll be, like, an, a B2B version of it, and then everyone will be like, \"Oh my God, proactive agents.\" And in hindsight, it m- it might be, you know, Instinct or Muse probably is the big thing. But I think even after that, it's still... Yeah, I mean, this is LangChain as well, like, three patterns. Templates- Yeah. Yeah... right? And so we'll probably have some templates for these proactive always-on agents. But I think, I think it's still really early there. Where do you think they go in a year?",
+      "timestamp": 4608
+    },
+    {
+      "speaker": "Julia Schottenstein",
+      "text": "有没有，有没有关于它们能做什么的预测？我不认为有人已经在企业内部真正做到这一点并改变企业，因为存在大量权限和身份认证问题。比如，即使你只是在企业内部用智能体执行任务，要把它设置好也很难。现在你谈论的是一个始终在线、一直运行的智能体，你对它必须具备的信任程度，是下一个级别的。所以，我认为，这是目前还没有做到的事情，但我认为一年后会有更多这种公司组织运行框架式的东西。我认为，嗯，Harrison 能看到未来，所以我只是附和他刚才说的。但是，嗯，我们正在大量试验“盒装员工”这类想法，也就是这种主动的、智能的智能体，它不只是去做我告诉它要做的事。\n\n@@150|swyx",
+      "original": "Any, any predictions of what they'll be able to do? I don't think anyone's doing this at real inside of enterprises transforming them because there's a ton of kind of, like, permissions and auth issues. Like, even if you're just doing, like, tasks with an agent inside an enterprise, it's hard to get that set up. You now talk about, like, an agent that's always on and always running, like, the level of trust you have to have for that is, like, next level. And so, like, I think, like, that's something that isn't being done now, but I think in a year there'll be more of these, like, company org Harness-style things. I think, uh, Harrison sees the future, so I'll just plus one what he just said. But, uh, we're experimenting a bunch with these ideas of, like, employee in a box, which is again this, like, proactive, intelligent agent that goes beyond just what I tell the thing to do.",
+      "timestamp": 4639
+    },
+    {
+      "speaker": "swyx",
+      "text": "它会吸收所有它能访问的信息，并开始为你做出一些好的决策。太棒了。我们就到这里。嗯，等你们推出这个的产品版本时，我们显然会再——嗯，再来交流。[laughs] 但我知道还有大量研发工作。我认为非常令人兴奋的是，你们始终走在前沿，并帮助很多公司走在前沿，我认为这就是整个使命。所以恭喜。好的。你们也是这样做的。这是个陷阱。嗯，我们，我们做的是播客媒体版本。你们真正交付软件，所以在这一点上恭喜你们。[laughs] 听众可以如何帮助你们？\n\n@@151|Harrison Chase",
+      "original": "It just, like, soaks up all the information it has access to and can start making some good decisions for you. Amazing. We'll leave it at that. Uh, we'll check in obviously n- uh, next time you guys come out with the product version of this. [laughs] But I know there's a lot of R&D. I think it's very exciting how you guys consistently stay on the edge and help a lot of companies stay on the edge, which I think is the whole mission. So congrats. Cool. That's what you guys do as well. It's the trap. Uh, we, we do the podcast media version. You actually ship software, so that congrats to you on that, on this. [laughs] How can, how can listeners be helpful to you guys?",
+      "timestamp": 4682
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "我的意思是，我一直喜欢和人们聊他们正在做的疯狂的事情，以了解接下来会发生什么。所以欢迎给我们发送疯狂的东西。主动的、个人的、记忆。是的。前沿的东西。是的。联系我们。Twitter。我们在招人。而且我们在大量招人。你们最难招、又非常想招到的岗位是什么？只选一个。你能描述的一个职位是什么？不一定是工程师。如果，如果，如果不是工程师的话。我不知道。没有什么是难的。一切都很容易。不，一切都很难。[laughs] [laughs] 一切都很难。我认为，考虑到我们运营的规——规模，这是有挑战的。比如，我们有如此多的数据，所以，比如，欢迎一些硬核的系统工程师联系我们。嗯，我们不得不从零开始构建自己的数据库来管理所有轨迹。所以这些是智能体目前还不能——是的，那是，所以那是 500 亿……还不能直接解决的难题。是的。是的。我们开始招聘更多研究工程师。比如，我们现在团队里大概有两位，而这显然是目前竞争非常激烈的市场。\n\n@@152|Harrison Chase",
+      "original": "I mean, I always love talking to people about crazy stuff that they're doing to get a sense of what's coming around the corner. So fun sending us crazy stuff. Proactive, personal, memory. Yeah. Stuff on the edge. Yeah. Reach out. Twitter. We're hiring. And we're hiring a lot. What is the hardest profile to hire that you would really like to get done? And just pick one. What is the one role you can describe? It doesn't have to be engineer. If, if, if it's not an engineer. I don't know. Nothing's hard. Everything's easy. No, everything's hard. [laughs] [laughs] Everything's hard. I think with the s- the scale at which we operate is, is challenging. Like, we just have so much data, so it's like, like, some hardcore systems engineers reach out. Uh, we had to build our own database from scratch to manage all of traces. So those are kinda hard problems that agents don't yet- Yeah, that's, so that's 50B... can't just solve. Yeah. Yeah. We're starting to hire more, like, research engineers. Like, we have, like, I think two on the team right now, and that's obviously a very competitive market right now.",
+      "timestamp": 4712
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "所以这也很难——研究智能体运行框架。运行框架、记——记忆，尝试后训练之类的东西。这是 LangChain Labs 吗？与此相关。是的。我认为有一个新的——是的。是的。很酷的东西。还有研究人员。是的。太棒了。好的。那么——好的……非常感谢。非常感谢。[upbeat music]",
+      "original": "And so that's also hard to- Research agent Harnesses. Harnesses, m-memory, experimenting with, like, post-training stuff. Is this LangChain labs? Related to that. Yeah. I think there is a new- Yeah. Yeah. Cool stuff. Researchers as well. Yeah. Awesome. Okay. Well- Cool... thank you so much. Thanks so much. [upbeat music]",
+      "timestamp": 4766
+    }
+  ]
+}
