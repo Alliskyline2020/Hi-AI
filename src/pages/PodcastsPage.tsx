@@ -1,5 +1,6 @@
 import { Link, useSearchParams } from "react-router-dom";
 import { episodeTitle, showOf, verticalOf } from "../catalog";
+import { type EngageSummaryMap, useEngageSummary } from "../engage";
 import { useI18n, verticalLabel } from "../i18n/context";
 import { useCatalog } from "../i18n/useCatalog";
 import { SearchResults } from "../SearchResults";
@@ -11,6 +12,7 @@ import type { EpisodeIndex, ShowRecord } from "../types";
 export function PodcastsPage() {
   const { copy, lang } = useI18n();
   const catalog = useCatalog();
+  const engageSummary = useEngageSummary();
   const [params, setParams] = useSearchParams();
   const query = params.get("q") ?? "";
   const topic = params.get("k") ?? "";
@@ -59,13 +61,13 @@ export function PodcastsPage() {
         </div>
       </div>
       {catalog.status !== "ready" ? <p className="notice">{copy.openingShows}</p> : null}
-      {catalog.status === "ready" && view === "board" ? <ShowBoard rows={visibleShows} topic={topic} /> : null}
-      {catalog.status === "ready" && view === "list" ? <Timeline episodes={episodes} /> : null}
+      {catalog.status === "ready" && view === "board" ? <ShowBoard rows={visibleShows} topic={topic} engageSummary={engageSummary} /> : null}
+      {catalog.status === "ready" && view === "list" ? <Timeline episodes={episodes} engageSummary={engageSummary} /> : null}
     </div>
   );
 }
 
-function ShowBoard({ rows, topic }: { rows: Array<{ show: ShowRecord; episodes: EpisodeIndex[] }>; topic: string }) {
+function ShowBoard({ rows, topic, engageSummary }: { rows: Array<{ show: ShowRecord; episodes: EpisodeIndex[] }>; topic: string; engageSummary: EngageSummaryMap }) {
   const { copy, lang } = useI18n();
   return (
     <>
@@ -92,12 +94,22 @@ function ShowBoard({ rows, topic }: { rows: Array<{ show: ShowRecord; episodes: 
                         {show.series?.length ? <i> · {show.series.join(" · ")}</i> : null}
                       </p>
                       <ul className="sr-eps">
-                        {recent.slice(0, 3).map((item) => (
-                          <li key={item.slug}>
-                            <time>{formatDay(item.date, lang)}</time>
-                            <Link className={hasCjk(episodeTitle(item)) ? undefined : "latin"} to={`/podcasts/${item.slug}?lang=${lang}`}>{episodeTitle(item)}</Link>
-                          </li>
-                        ))}
+                        {recent.slice(0, 3).map((item) => {
+                          const counts = engageSummary[item.slug];
+                          const sub = counts?.subscribers ?? 0;
+                          const cmt = counts?.comments ?? 0;
+                          return (
+                            <li key={item.slug}>
+                              <time>{formatDay(item.date, lang)}</time>
+                              <Link className={hasCjk(episodeTitle(item)) ? undefined : "latin"} to={`/podcasts/${item.slug}?lang=${lang}`}>{episodeTitle(item)}</Link>
+                              {sub > 0 || cmt > 0 ? (
+                                <span className="ep-engage-inline">
+                                  {[sub > 0 ? `${sub} ${copy.subscribeShort}` : "", cmt > 0 ? `${cmt} ${copy.discussionShort}` : ""].filter(Boolean).join(" · ")}
+                                </span>
+                              ) : null}
+                            </li>
+                          );
+                        })}
                       </ul>
                     </div>
                   </article>
@@ -111,7 +123,7 @@ function ShowBoard({ rows, topic }: { rows: Array<{ show: ShowRecord; episodes: 
   );
 }
 
-function Timeline({ episodes }: { episodes: EpisodeIndex[] }) {
+function Timeline({ episodes, engageSummary }: { episodes: EpisodeIndex[]; engageSummary: EngageSummaryMap }) {
   const { copy, lang } = useI18n();
   const rows = [...episodes].sort((a, b) => b.date.localeCompare(a.date) || a.displayTitle.localeCompare(b.displayTitle, lang === "en" ? "en" : "zh"));
   return (
@@ -128,18 +140,28 @@ function Timeline({ episodes }: { episodes: EpisodeIndex[] }) {
           </tr>
         </thead>
         <tbody>
-          {rows.map((item) => (
-            <tr key={item.slug}>
-              <td>{item.date.slice(5)}</td>
-              <td>{item.showId ? <Link to={`/podcasts/shows/${item.showId}?lang=${lang}`}>{showOf(item)}</Link> : showOf(item)}</td>
-              <td className={hasCjk(episodeTitle(item)) ? undefined : "latin"}>
-                <Link to={`/podcasts/${item.slug}?lang=${lang}`}>{episodeTitle(item)}</Link>
-                {item.series ? <i className="series-tag">{item.series}</i> : null}
-              </td>
-              <td>{item.guest}</td>
-              <td>{verticalLabel(copy, item.category)}</td>
-            </tr>
-          ))}
+          {rows.map((item) => {
+            const counts = engageSummary[item.slug];
+            const sub = counts?.subscribers ?? 0;
+            const cmt = counts?.comments ?? 0;
+            return (
+              <tr key={item.slug}>
+                <td>{item.date.slice(5)}</td>
+                <td>{item.showId ? <Link to={`/podcasts/shows/${item.showId}?lang=${lang}`}>{showOf(item)}</Link> : showOf(item)}</td>
+                <td className={hasCjk(episodeTitle(item)) ? undefined : "latin"}>
+                  <Link to={`/podcasts/${item.slug}?lang=${lang}`}>{episodeTitle(item)}</Link>
+                  {item.series ? <i className="series-tag">{item.series}</i> : null}
+                  {sub > 0 || cmt > 0 ? (
+                    <span className="ep-engage-inline">
+                      {[sub > 0 ? `${sub} ${copy.subscribeShort}` : "", cmt > 0 ? `${cmt} ${copy.discussionShort}` : ""].filter(Boolean).join(" · ")}
+                    </span>
+                  ) : null}
+                </td>
+                <td>{item.guest}</td>
+                <td>{verticalLabel(copy, item.category)}</td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>

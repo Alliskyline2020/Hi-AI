@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { issueItems, pickFeatured, topShows } from "../catalog";
+import { useEngageSummary } from "../engage";
 import { useI18n } from "../i18n/context";
 import { useCatalog } from "../i18n/useCatalog";
 import { SearchResults } from "../SearchResults";
@@ -91,6 +92,7 @@ function LatestIssue({ issue, news }: { issue: IssueRecord; news: NewsItem[] }) 
 
 function Featured({ episodes }: { episodes: EpisodeIndex[] }) {
   const { copy, lang } = useI18n();
+  const summary = useEngageSummary();
   return (
     <section>
       <div className="rule-head">
@@ -99,7 +101,7 @@ function Featured({ episodes }: { episodes: EpisodeIndex[] }) {
       </div>
       {episodes.length === 0 ? <p className="notice">{copy.noRecentEpisodes}</p> : null}
       <div className="ep-list">
-        {episodes.map((item) => <EpisodeRow key={item.slug} item={item} />)}
+        {episodes.map((item) => <EpisodeRow key={item.slug} item={item} engage={summary[item.slug]} />)}
       </div>
     </section>
   );

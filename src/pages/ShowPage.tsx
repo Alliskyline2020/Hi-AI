@@ -1,5 +1,6 @@
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { verticalOf } from "../catalog";
+import { useEngageSummary } from "../engage";
 import { EpisodeRow } from "../EpisodeRow";
 import { useI18n, verticalLabel } from "../i18n/context";
 import { useCatalog } from "../i18n/useCatalog";
@@ -11,6 +12,7 @@ export function ShowPage() {
   const { showId = "" } = useParams();
   const { copy, lang } = useI18n();
   const catalog = useCatalog();
+  const engageSummary = useEngageSummary();
   const [params] = useSearchParams();
   const query = params.get("q") ?? "";
   const topic = params.get("k") ?? "";
@@ -51,7 +53,7 @@ export function ShowPage() {
         <span>{topic ? copy.topicCount(verticalLabel(copy, topic), episodes.length) : copy.allOfShow(episodes.length)}</span>
       </div>
       <div className="ep-list">
-        {episodes.map((item) => <EpisodeRow key={item.slug} item={item} showShow={false} />)}
+        {episodes.map((item) => <EpisodeRow key={item.slug} item={item} showShow={false} engage={engageSummary[item.slug]} />)}
       </div>
     </div>
   );

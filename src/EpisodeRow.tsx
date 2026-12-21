@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { episodeTitle, showOf } from "./catalog";
+import type { EngageCounts } from "./engage";
 import { useI18n, verticalLabel } from "./i18n/context";
 import { formatDay, hasCjk, visibleText } from "./text";
 import type { EpisodeIndex } from "./types";
@@ -37,11 +38,17 @@ export function Thumb({ src, label, title = "", to }: { src?: string; label: str
 }
 
 /** One episode as a single-column list row: cover · meta · title · guest · summary. */
-export function EpisodeRow({ item, showShow = true }: { item: EpisodeIndex; showShow?: boolean }) {
+export function EpisodeRow({ item, showShow = true, engage }: { item: EpisodeIndex; showShow?: boolean; engage?: EngageCounts }) {
   const { copy, lang } = useI18n();
   const title = episodeTitle(item);
   const href = `/podcasts/${item.slug}?lang=${lang}`;
   const summary = visibleText(item.summary || "");
+  const subs = engage?.subscribers ?? 0;
+  const cmts = engage?.comments ?? 0;
+  const engageBits = [
+    subs > 0 ? `${subs} ${copy.subscribeShort}` : "",
+    cmts > 0 ? `${cmts} ${copy.discussionShort}` : "",
+  ].filter(Boolean);
   return (
     <article className="ep-row">
       <Thumb src={item.cover} label={showOf(item) || title} title={title} to={href} />
@@ -51,6 +58,7 @@ export function EpisodeRow({ item, showShow = true }: { item: EpisodeIndex; show
           {item.date ? <span>{formatDay(item.date, lang)}</span> : null}
           {item.category ? <span>{verticalLabel(copy, item.category)}</span> : null}
           {item.series ? <span className="ep-series">{item.series}</span> : null}
+          {engageBits.length > 0 ? <span className="ep-engage">{engageBits.join(" · ")}</span> : null}
         </p>
         <h3 className={hasCjk(title) ? undefined : "latin"}>
           <Link to={href}>{title}</Link>
@@ -62,6 +70,7 @@ export function EpisodeRow({ item, showShow = true }: { item: EpisodeIndex; show
         {item.date ? <time>{formatDay(item.date, lang)}</time> : null}
         {item.category ? <span>{verticalLabel(copy, item.category)}</span> : null}
         {showShow && item.showId ? <Link to={`/podcasts/shows/${item.showId}?lang=${lang}`}>{showOf(item)}</Link> : null}
+        {engageBits.length > 0 ? <span className="ep-engage">{engageBits.join(" · ")}</span> : null}
         <Link className="ep-go" to={href}>{copy.readEpisode} →</Link>
       </aside>
     </article>

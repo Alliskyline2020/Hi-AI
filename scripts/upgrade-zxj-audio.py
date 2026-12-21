@@ -34,7 +34,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 POD_DIR = ROOT / "data" / "podcasts"
 WORK = Path(os.environ.get("ZXJ_WORK", ROOT / ".sync" / "zxj-audio"))
-BRIDGE = Path(os.environ.get("ZXJ_BRIDGE", "/Users/alli/Desktop/agent/podcast-digester/backend/app/speech_analyzer_bridge"))
+BRIDGE = Path(os.environ.get("ZXJ_BRIDGE", Path.home() / "Desktop" / "agent" / "podcast-digester" / "backend" / "app" / "speech_analyzer_bridge"))
 ITUNES_URL = "https://itunes.apple.com/lookup?id=1634356920&entity=podcastEpisode&limit=200"
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 NUM_RE = re.compile(r"^(\d{1,3})\s*[.、．]\s*")

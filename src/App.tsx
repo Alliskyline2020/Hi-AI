@@ -15,6 +15,7 @@ import { EpisodePage } from "./pages/EpisodePage";
 import { PodcastsPage } from "./pages/PodcastsPage";
 import { ShowPage } from "./pages/ShowPage";
 import { AdminPage } from "./pages/AdminPage";
+import { GITHUB_REPO_URL } from "./engage";
 import { hasCjk, matchesQuery, tone } from "./text";
 import type { EpisodeIndex, NewsItem, ShowRecord } from "./types";
 
@@ -84,7 +85,14 @@ function SearchIcon() {
 
 function Footer() {
   const { copy } = useI18n();
-  return <>{copy.footer}</>;
+  return (
+    <div className="foot-inner">
+      <span>{copy.footer}</span>
+      <a className="foot-link" href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer">
+        {copy.footerGithub}
+      </a>
+    </div>
+  );
 }
 
 function Shell() {

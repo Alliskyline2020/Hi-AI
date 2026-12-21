@@ -2,6 +2,18 @@ import { type ReactNode, useEffect, useMemo, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { episodeTitle } from "../catalog";
 import { loadEpisode, loadEpisodeEn } from "../data";
+import {
+  EngageApiError,
+  type EngageComment,
+  GITHUB_REPO_URL,
+  deleteEpisodeComment,
+  fetchEpisodeEngage,
+  loadSavedGuestName,
+  postEpisodeComment,
+  readSessionAdminPassword,
+  saveGuestName,
+  toggleEpisodeSubscribe,
+} from "../engage";
 import { useI18n, verticalLabel } from "../i18n/context";
 import { localizeEpisode } from "../i18n/overlays";
 import { useCatalog } from "../i18n/useCatalog";
@@ -61,9 +73,55 @@ function Reader({ episode, backQuery }: { episode: Episode; backQuery: string })
   const [transcriptQuery, setTranscriptQuery] = useState("");
   const [showOriginal, setShowOriginal] = useState(false);
   const [speakerFilter, setSpeakerFilter] = useState("");
+  const [engageStatus, setEngageStatus] = useState<"loading" | "ready" | "unavailable">("loading");
+  const [subscriberCount, setSubscriberCount] = useState(0);
+  const [subscribed, setSubscribed] = useState(false);
+  const [subBusy, setSubBusy] = useState(false);
+  const [comments, setComments] = useState<EngageComment[]>([]);
   const { copy, lang } = useI18n();
   const back = backQuery ? `/podcasts?lang=${lang}&q=${encodeURIComponent(backQuery)}` : `/podcasts?lang=${lang}`;
   useTitle(`${title} · ${copy.brand}`);
+
+  useEffect(() => {
+    let live = true;
+    setEngageStatus("loading");
+    setSubscribed(false);
+    setSubscriberCount(0);
+    setComments([]);
+    fetchEpisodeEngage(episode.slug).then(
+      (data) => {
+        if (!live) return;
+        setSubscriberCount(data.subscriberCount);
+        setSubscribed(data.subscribed);
+        setComments(data.comments);
+        setEngageStatus("ready");
+      },
+      () => {
+        if (!live) return;
+        setEngageStatus("unavailable");
+      },
+    );
+    return () => {
+      live = false;
+    };
+  }, [episode.slug]);
+
+  async function handleToggleSubscribe() {
+    if (subBusy || engageStatus === "unavailable") return;
+    setSubBusy(true);
+    try {
+      const res = await toggleEpisodeSubscribe(episode.slug);
+      setSubscribed(res.subscribed);
+      setSubscriberCount(res.subscriberCount);
+      setEngageStatus("ready");
+    } catch (err) {
+      if (err instanceof EngageApiError && err.code === "unavailable") {
+        setEngageStatus("unavailable");
+      }
+    } finally {
+      setSubBusy(false);
+    }
+  }
   const hasOriginal = episode.transcript.some((segment) => segment.original);
   const speakers = useMemo(() => speakerChips(episode.transcript.map((segment) => segment.speaker)), [episode.transcript]);
   const visibleTranscript = useMemo(() => {
@@ -84,6 +142,7 @@ function Reader({ episode, backQuery }: { episode: Episode; backQuery: string })
       .filter((section) => (section.paragraphs ?? []).some(Boolean) || (section.items ?? []).some((item) => item.text))
       .map((section) => ({ id: section.kind, title: section.title, count: section.kind === "summary" ? 0 : (section.items ?? []).filter((item) => item.text).length })),
     ...(episode.transcript.length > 0 ? [{ id: "transcript", title: copy.transcript, count: 0 }] : []),
+    { id: "discussion", title: copy.discussionTitle, count: comments.length },
   ];
   const active = useScrollSpy(tocEntries.map((entry) => entry.id));
 
@@ -125,6 +184,21 @@ function Reader({ episode, backQuery }: { episode: Episode; backQuery: string })
               ) : null}
             </p>
             <div className="hero-actions">
+              <button
+                type="button"
+                className={subscribed ? "eng-pill eng-sub active" : "eng-pill eng-sub"}
+                aria-pressed={subscribed}
+                disabled={subBusy || engageStatus === "unavailable"}
+                onClick={handleToggleSubscribe}
+              >
+                <span className="eng-dot" aria-hidden="true" />
+                <span>{subscribed ? copy.subscribed : copy.subscribe}</span>
+                <b className="eng-num">{subscriberCount}</b>
+              </button>
+              <a className="eng-pill eng-talk" href="#discussion">
+                <span>{copy.discussionShort}</span>
+                <b className="eng-num">{comments.length}</b>
+              </a>
               <ExportImage
                 filename={shareFilename(episode.slug)}
                 url={shareUrl(`/podcasts/${episode.slug}?lang=${lang}`)}
@@ -216,6 +290,16 @@ function Reader({ episode, backQuery }: { episode: Episode; backQuery: string })
             </div>
           </section>
         ) : null}
+
+        <DiscussionSection
+          slug={episode.slug}
+          index={sectionIndex + (episode.transcript.length > 0 ? 2 : 1)}
+          status={engageStatus}
+          comments={comments}
+          onCommentsChange={setComments}
+          onSubscriberCount={setSubscriberCount}
+          onUnavailable={() => setEngageStatus("unavailable")}
+        />
           </div>
         </div>
       </div>
@@ -562,4 +646,336 @@ function cleanEpisode(episode: Episode): Episode {
       }))
       .filter((segment) => segment.text),
   };
+}
+
+
+function formatCommentTime(iso: string, lang: "zh" | "en"): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  try {
+    return new Intl.DateTimeFormat(lang === "en" ? "en-US" : "zh-CN", {
+      month: lang === "en" ? "short" : "numeric",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    }).format(date);
+  } catch {
+    return iso.slice(0, 16).replace("T", " ");
+  }
+}
+
+function DiscussionSection({
+  slug,
+  index,
+  status,
+  comments,
+  onCommentsChange,
+  onSubscriberCount,
+  onUnavailable,
+}: {
+  slug: string;
+  index: number;
+  status: "loading" | "ready" | "unavailable";
+  comments: EngageComment[];
+  onCommentsChange: (next: EngageComment[] | ((prev: EngageComment[]) => EngageComment[])) => void;
+  onSubscriberCount: (n: number) => void;
+  onUnavailable: () => void;
+}) {
+  const { copy, lang } = useI18n();
+  const [author, setAuthor] = useState(() => loadSavedGuestName());
+  const [body, setBody] = useState("");
+  const [website, setWebsite] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [replyTo, setReplyTo] = useState<string | null>(null);
+  const [replyBody, setReplyBody] = useState("");
+  const [replyBusy, setReplyBusy] = useState(false);
+  const [replyError, setReplyError] = useState("");
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const adminPassword = readSessionAdminPassword();
+  const [asOwner, setAsOwner] = useState(Boolean(adminPassword));
+
+  useEffect(() => {
+    setBody("");
+    setError("");
+    setReplyTo(null);
+    setReplyBody("");
+    setReplyError("");
+  }, [slug]);
+
+  function errorText(err: unknown): string {
+    if (err instanceof EngageApiError) {
+      if (err.code === "unavailable") return copy.discussionUnavailable;
+      if (err.code === "rate_limited") return copy.commentRateLimited;
+      if (err.code === "body_too_long") return copy.commentTooLong;
+      if (err.code === "too_many_links") return copy.commentTooManyLinks;
+    }
+    return copy.commentFailed;
+  }
+
+  async function submitTopLevel(event: React.FormEvent) {
+    event.preventDefault();
+    const trimmed = body.trim();
+    if (!trimmed || busy) return;
+    setBusy(true);
+    setError("");
+    if (!asOwner) saveGuestName(author);
+    try {
+      const res = await postEpisodeComment({
+        slug,
+        author: asOwner && adminPassword ? "" : author,
+        body: trimmed,
+        parentId: null,
+        website,
+        lang,
+        adminPassword: asOwner && adminPassword ? adminPassword : undefined,
+      });
+      setBody("");
+      if (res.comment) {
+        onCommentsChange((prev) => [...prev, res.comment!]);
+        onSubscriberCount(res.subscriberCount);
+      }
+    } catch (err) {
+      if (err instanceof EngageApiError && err.code === "unavailable") onUnavailable();
+      setError(errorText(err));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function submitReply(event: React.FormEvent, parentId: string) {
+    event.preventDefault();
+    const trimmed = replyBody.trim();
+    if (!trimmed || replyBusy) return;
+    setReplyBusy(true);
+    setReplyError("");
+    if (!asOwner) saveGuestName(author);
+    try {
+      const res = await postEpisodeComment({
+        slug,
+        author: asOwner && adminPassword ? "" : author,
+        body: trimmed,
+        parentId,
+        website,
+        lang,
+        adminPassword: asOwner && adminPassword ? adminPassword : undefined,
+      });
+      setReplyBody("");
+      setReplyTo(null);
+      if (res.comment) {
+        onCommentsChange((prev) => [...prev, res.comment!]);
+        onSubscriberCount(res.subscriberCount);
+      }
+    } catch (err) {
+      if (err instanceof EngageApiError && err.code === "unavailable") onUnavailable();
+      setReplyError(errorText(err));
+    } finally {
+      setReplyBusy(false);
+    }
+  }
+
+  async function handleDelete(id: string) {
+    if (!adminPassword || deletingId) return;
+    setDeletingId(id);
+    try {
+      const res = await deleteEpisodeComment(slug, id, adminPassword);
+      onCommentsChange((prev) => prev.filter((item) => item.id !== id && item.parentId !== id));
+      onSubscriberCount(res.subscriberCount);
+    } catch (err) {
+      setError(errorText(err));
+    } finally {
+      setDeletingId(null);
+    }
+  }
+
+  const topLevel = useMemo(
+    () =>
+      comments
+        .filter((item) => !item.parentId)
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
+    [comments],
+  );
+  const repliesByParent = useMemo(() => {
+    const map = new Map<string, EngageComment[]>();
+    for (const item of comments) {
+      if (!item.parentId) continue;
+      const list = map.get(item.parentId) ?? [];
+      list.push(item);
+      map.set(item.parentId, list);
+    }
+    for (const list of map.values()) {
+      list.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+    }
+    return map;
+  }, [comments]);
+
+  return (
+    <section id="discussion" className="discussion">
+      <div className="sec-h">
+        <span className="num">{String(index).padStart(2, "0")}</span>
+        <h2>{copy.discussionTitle}</h2>
+        {comments.length > 0 ? <span className="cnt">{comments.length}</span> : null}
+        {lang === "zh" ? <span className="en">{copy.discussionEn}</span> : null}
+      </div>
+      <p className="lead eng-lead">
+        {copy.discussionLeadPrefix}{" "}
+        <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer">{copy.discussionGithubLink}</a>
+      </p>
+
+      {status === "unavailable" ? (
+        <p className="eng-notice">{copy.discussionUnavailable}</p>
+      ) : (
+        <>
+          <form className="eng-form" onSubmit={submitTopLevel}>
+            <div className="eng-form-row">
+              {!(asOwner && adminPassword) ? (
+                <input
+                  type="text"
+                  className="eng-name"
+                  value={author}
+                  maxLength={24}
+                  placeholder={copy.nicknamePlaceholder}
+                  aria-label={copy.nicknameLabel}
+                  onChange={(event) => setAuthor(event.target.value)}
+                />
+              ) : null}
+              {adminPassword ? (
+                <label className="eng-owner-toggle">
+                  <input type="checkbox" checked={asOwner} onChange={(event) => setAsOwner(event.target.checked)} />
+                  <span>{copy.replyAsOwner}</span>
+                </label>
+              ) : null}
+              <input
+                type="text"
+                name="website"
+                value={website}
+                onChange={(event) => setWebsite(event.target.value)}
+                className="eng-hp"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+              />
+            </div>
+            <textarea
+              className="eng-textarea"
+              rows={3}
+              maxLength={1000}
+              value={body}
+              placeholder={copy.commentPlaceholder}
+              onChange={(event) => setBody(event.target.value)}
+            />
+            <div className="eng-form-foot">
+              <span className="eng-char">{body.length} / 1000</span>
+              {error ? <span className="eng-err" role="alert">{error}</span> : null}
+              <button className="eng-submit" type="submit" disabled={busy || !body.trim()}>
+                {busy ? copy.submitting : copy.submitComment}
+              </button>
+            </div>
+          </form>
+
+          {topLevel.length === 0 ? (
+            <p className="eng-empty">{copy.discussionEmpty}</p>
+          ) : (
+            <ol className="cmt-list">
+              {topLevel.map((comment) => {
+                const replies = repliesByParent.get(comment.id) ?? [];
+                const replying = replyTo === comment.id;
+                return (
+                  <li key={comment.id} className="cmt-thread">
+                    <article className="cmt">
+                      <header className="cmt-head">
+                        <span className="cmt-author">{comment.author}</span>
+                        {comment.isOwner ? <span className="cmt-badge">{copy.ownerBadge}</span> : null}
+                        <time className="cmt-time" dateTime={comment.createdAt}>{formatCommentTime(comment.createdAt, lang)}</time>
+                      </header>
+                      <p className="cmt-body">{comment.body}</p>
+                      <div className="cmt-actions">
+                        <button
+                          type="button"
+                          className="cmt-act"
+                          onClick={() => {
+                            setReplyTo(replying ? null : comment.id);
+                            setReplyBody("");
+                            setReplyError("");
+                          }}
+                        >
+                          {replying ? copy.cancelReply : copy.reply}
+                        </button>
+                        {adminPassword ? (
+                          <button
+                            type="button"
+                            className="cmt-act danger"
+                            disabled={deletingId === comment.id}
+                            onClick={() => handleDelete(comment.id)}
+                          >
+                            {deletingId === comment.id ? copy.deleting : copy.deleteComment}
+                          </button>
+                        ) : null}
+                      </div>
+                    </article>
+
+                    {replying ? (
+                      <form className="eng-reply-form" onSubmit={(event) => submitReply(event, comment.id)}>
+                        {!(asOwner && adminPassword) ? (
+                          <input
+                            type="text"
+                            className="eng-name"
+                            value={author}
+                            maxLength={24}
+                            placeholder={copy.nicknamePlaceholder}
+                            aria-label={copy.nicknameLabel}
+                            onChange={(event) => setAuthor(event.target.value)}
+                          />
+                        ) : null}
+                        <textarea
+                          className="eng-textarea"
+                          rows={2}
+                          maxLength={1000}
+                          value={replyBody}
+                          placeholder={copy.replyPlaceholder}
+                          onChange={(event) => setReplyBody(event.target.value)}
+                        />
+                        <div className="eng-form-foot">
+                          <span className="eng-char">{replyBody.length} / 1000</span>
+                          {replyError ? <span className="eng-err" role="alert">{replyError}</span> : null}
+                          <button className="eng-submit" type="submit" disabled={replyBusy || !replyBody.trim()}>
+                            {replyBusy ? copy.submitting : copy.reply}
+                          </button>
+                        </div>
+                      </form>
+                    ) : null}
+
+                    {replies.length > 0 ? (
+                      <ol className="cmt-replies">
+                        {replies.map((reply) => (
+                          <li key={reply.id} className="cmt cmt-reply">
+                            <header className="cmt-head">
+                              <span className="cmt-author">{reply.author}</span>
+                              {reply.isOwner ? <span className="cmt-badge">{copy.ownerBadge}</span> : null}
+                              <time className="cmt-time" dateTime={reply.createdAt}>{formatCommentTime(reply.createdAt, lang)}</time>
+                              {adminPassword ? (
+                                <button
+                                  type="button"
+                                  className="cmt-act danger cmt-del-inline"
+                                  disabled={deletingId === reply.id}
+                                  onClick={() => handleDelete(reply.id)}
+                                >
+                                  {deletingId === reply.id ? copy.deleting : copy.deleteComment}
+                                </button>
+                              ) : null}
+                            </header>
+                            <p className="cmt-body">{reply.body}</p>
+                          </li>
+                        ))}
+                      </ol>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ol>
+          )}
+        </>
+      )}
+    </section>
+  );
 }

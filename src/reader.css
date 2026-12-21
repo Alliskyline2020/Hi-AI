@@ -118,8 +118,93 @@
 .lecture .hero-meta a { color: var(--green2); text-decoration: none; }
 .lecture .hero-meta a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-.lecture .hero-actions { display: flex; align-items: center; gap: 16px; margin-top: 6px; }
+.lecture .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 12px;
+}
 .lecture .hero-actions .export-btn { margin: 0; font-size: var(--fs-s); font-family: var(--sans); }
+
+/* hero subscribe & discussion pills (Manus warm-paper pill grammar) */
+.lecture .eng-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 13px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--fs-s);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.lecture .eng-pill:hover:not(:disabled) {
+  border-color: var(--green);
+  color: var(--green);
+  transform: translateY(-1px);
+}
+.lecture .eng-pill:disabled { opacity: 0.55; cursor: default; }
+.lecture .eng-pill .eng-num {
+  font-family: var(--serif);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--green);
+}
+.lecture .eng-pill .eng-num::before {
+  content: "·";
+  margin-right: 6px;
+  color: var(--mute);
+  font-weight: 500;
+}
+.lecture .eng-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  background: transparent;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.lecture .eng-sub.active {
+  border-color: var(--green);
+  background: var(--green);
+  color: #faf8f4;
+}
+[data-theme="dark"] .lecture .eng-sub.active {
+  color: var(--paper);
+}
+.lecture .eng-sub.active:hover:not(:disabled) {
+  border-color: var(--green2);
+  background: var(--green2);
+  color: #faf8f4;
+}
+[data-theme="dark"] .lecture .eng-sub.active:hover:not(:disabled) {
+  color: var(--paper);
+}
+.lecture .eng-sub.active .eng-dot {
+  border-color: #f3dfb6;
+  background: #f3dfb6;
+}
+.lecture .eng-sub.active .eng-num {
+  color: #f3dfb6;
+}
+[data-theme="dark"] .lecture .eng-sub.active .eng-num {
+  color: var(--paper);
+}
+.lecture .eng-sub.active .eng-num::before {
+  color: currentColor;
+  opacity: 0.65;
+}
+.lecture .eng-talk .eng-num { color: var(--gold); }
 
 /* at-a-glance counters: one quiet row, numbers carry the colour */
 .lecture .stats {
@@ -702,6 +787,225 @@
 
 .lecture mark { background: var(--goldbg); color: inherit; border-radius: 2px; padding: 0 1px; }
 
+/* ---------- discussion / guest Q&A ---------- */
+.lecture .discussion .eng-lead a {
+  color: var(--green2);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.lecture .discussion .eng-lead a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lecture .eng-notice,
+.lecture .eng-empty {
+  margin: 18px 0 0;
+  padding: 16px 18px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink2);
+  font-family: var(--serif);
+  font-size: var(--fs-m);
+  line-height: 1.7;
+}
+.lecture .eng-form,
+.lecture .eng-reply-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--card);
+}
+.lecture .eng-reply-form {
+  margin: 12px 0 4px 20px;
+  padding: 14px 16px;
+}
+.lecture .eng-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.lecture .eng-name {
+  flex: 0 1 280px;
+  width: min(100%, 280px);
+  height: 38px;
+  padding: 7px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.90625rem;
+  outline: none;
+}
+.lecture .eng-reply-form .eng-name {
+  flex: none;
+  width: min(100%, 240px);
+}
+.lecture .eng-textarea {
+  width: 100%;
+  min-height: 82px;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  resize: vertical;
+  outline: none;
+}
+.lecture .eng-reply-form .eng-textarea { min-height: 64px; }
+.lecture .eng-name:focus,
+.lecture .eng-textarea:focus {
+  border-color: var(--green2);
+  box-shadow: 0 0 0 3px var(--focus);
+}
+.lecture .eng-owner-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--green);
+  font-size: var(--fs-s);
+  font-weight: 600;
+  cursor: pointer;
+}
+.lecture .eng-hp {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  left: -9999px;
+}
+.lecture .eng-form-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+.lecture .eng-char {
+  color: var(--mute);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+  margin-right: auto;
+}
+.lecture .eng-err {
+  color: var(--red);
+  font-size: var(--fs-s);
+}
+.lecture .eng-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 18px;
+  border: 1px solid var(--green);
+  border-radius: 10px;
+  background: var(--green);
+  color: #faf8f4;
+  font-family: var(--sans);
+  font-size: var(--fs-s);
+  font-weight: 550;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+[data-theme="dark"] .lecture .eng-submit { color: var(--paper); }
+.lecture .eng-submit:hover:not(:disabled) { background: var(--green2); border-color: var(--green2); }
+.lecture .eng-submit:disabled { opacity: 0.45; cursor: default; }
+
+.lecture .cmt-list {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.lecture .cmt-thread {
+  padding: 18px 20px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--card);
+}
+.lecture .cmt-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-bottom: 8px;
+}
+.lecture .cmt-author {
+  font-family: var(--serif);
+  font-size: 0.96875rem;
+  font-weight: 650;
+  color: var(--ink);
+}
+.lecture .cmt-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--gold) 42%, transparent);
+  background: var(--goldbg);
+  color: var(--gold);
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+.lecture .cmt-time {
+  color: var(--mute);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+.lecture .cmt-body {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.96875rem;
+  line-height: 1.76;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.lecture .cmt-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+}
+.lecture .cmt-act {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--green2);
+  font-family: var(--sans);
+  font-size: var(--fs-xs);
+  font-weight: 550;
+  cursor: pointer;
+}
+.lecture .cmt-act:hover { text-decoration: underline; text-underline-offset: 3px; }
+.lecture .cmt-act.danger { color: var(--red); }
+.lecture .cmt-del-inline { margin-left: auto; }
+.lecture .cmt-replies {
+  list-style: none;
+  margin: 14px 0 0 8px;
+  padding: 2px 0 2px 18px;
+  border-left: 2px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.lecture .cmt-reply .cmt-body {
+  font-size: 0.9375rem;
+  color: var(--ink2);
+}
+
 /* ---------- tablet+: two-up grids for short items ---------- */
 @media (min-width: 720px) {
   .lecture .sharps,
@@ -780,6 +1084,12 @@
   .lecture .vp { padding: 16px 18px 16px 21px; }
   .lecture .story { padding: 16px; }
   .lecture .pb { padding: 16px; }
+  .lecture .eng-form,
+  .lecture .cmt-thread { padding: 15px 16px; }
+  .lecture .eng-reply-form { margin-left: 10px; padding: 12px 14px; }
+  .lecture .eng-name { max-width: none; font-size: 16px; }
+  .lecture .eng-textarea { font-size: 16px; }
+  .lecture .cmt-replies { margin-left: 4px; padding-left: 14px; }
   .lecture header.hero { padding: 8px 0 20px; }
   .lecture section { padding-top: 34px; }
   .lecture .cast button { min-height: 44px; }

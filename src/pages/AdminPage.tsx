@@ -1,5 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { loadNews, loadPodcasts } from "../data";
+import {
+  type EngageComment,
+  type EngageSummaryMap,
+  deleteEpisodeComment,
+  fetchEngageSummary,
+  fetchEpisodeEngage,
+  postEpisodeComment,
+} from "../engage";
 import { useI18n, verticalLabel } from "../i18n/context";
 import type { Copy } from "../i18n/copy";
 import { useTitle } from "../useLibrary";
@@ -209,6 +218,9 @@ function Dashboard({
       <h2>{copy.countries}</h2>
       <Bars rows={stats?.countries ?? []} />
 
+      <h2>{copy.engageOverview}</h2>
+      <EngageOverview password={password} titles={titles} tick={tick} />
+
       <h2>{copy.library}</h2>
       <Inventory news={news} podcasts={podcasts} />
     </div>
@@ -335,4 +347,203 @@ function lastDays(end: string, count: number) {
     days.push(date.toISOString().slice(0, 10));
   }
   return days;
+}
+
+
+function EngageOverview({
+  password,
+  titles,
+  tick,
+}: {
+  password: string;
+  titles: Map<string, string>;
+  tick: number;
+}) {
+  const { copy, lang } = useI18n();
+  const [summary, setSummary] = useState<EngageSummaryMap>({});
+  const [expandedSlug, setExpandedSlug] = useState<string | null>(null);
+  const [comments, setComments] = useState<EngageComment[]>([]);
+  const [loadingSlug, setLoadingSlug] = useState(false);
+  const [replyText, setReplyText] = useState("");
+  const [replyParent, setReplyParent] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    let live = true;
+    fetchEngageSummary(true).then((data) => {
+      if (live) setSummary(data);
+    });
+    return () => {
+      live = false;
+    };
+  }, [tick]);
+
+  const rows = useMemo(
+    () =>
+      Object.entries(summary)
+        .map(([slug, counts]) => ({ slug, ...counts }))
+        .filter((row) => row.subscribers > 0 || row.comments > 0)
+        .sort((a, b) => b.comments - a.comments || b.subscribers - a.subscribers || a.slug.localeCompare(b.slug)),
+    [summary],
+  );
+  const totalSubs = rows.reduce((sum, row) => sum + row.subscribers, 0);
+  const totalComments = rows.reduce((sum, row) => sum + row.comments, 0);
+
+  async function toggleManage(slug: string) {
+    if (expandedSlug === slug) {
+      setExpandedSlug(null);
+      setComments([]);
+      setReplyParent(null);
+      setReplyText("");
+      return;
+    }
+    setExpandedSlug(slug);
+    setLoadingSlug(true);
+    setReplyParent(null);
+    setReplyText("");
+    try {
+      const detail = await fetchEpisodeEngage(slug);
+      setComments(detail.comments);
+    } catch {
+      setComments([]);
+    } finally {
+      setLoadingSlug(false);
+    }
+  }
+
+  async function handleAdminDelete(slug: string, id: string) {
+    if (busy) return;
+    setBusy(true);
+    try {
+      const res = await deleteEpisodeComment(slug, id, password);
+      setComments((prev) => prev.filter((item) => item.id !== id && item.parentId !== id));
+      setSummary((prev) => {
+        const next = { ...prev };
+        if (res.subscriberCount > 0 || res.commentCount > 0) {
+          next[slug] = { subscribers: res.subscriberCount, comments: res.commentCount };
+        } else {
+          delete next[slug];
+        }
+        return next;
+      });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleAdminReply(event: React.FormEvent, slug: string) {
+    event.preventDefault();
+    const trimmed = replyText.trim();
+    if (!trimmed || busy) return;
+    setBusy(true);
+    try {
+      const res = await postEpisodeComment({
+        slug,
+        body: trimmed,
+        parentId: replyParent,
+        lang,
+        adminPassword: password,
+      });
+      setReplyText("");
+      setReplyParent(null);
+      if (res.comment) {
+        setComments((prev) => [...prev, res.comment!]);
+        setSummary((prev) => ({
+          ...prev,
+          [slug]: { subscribers: res.subscriberCount, comments: res.commentCount },
+        }));
+      }
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="admin-engage">
+      <div className="admin-kpis">
+        <Kpi label={copy.totalSubscribers} value={totalSubs} />
+        <Kpi label={copy.totalComments} value={totalComments} />
+        <Kpi label={copy.activeEpisodes} value={rows.length} />
+      </div>
+      {rows.length === 0 ? (
+        <p className="notice">{copy.noEngageYet}</p>
+      ) : (
+        <ul className="admin-engage-list">
+          {rows.map((row) => {
+            const open = expandedSlug === row.slug;
+            return (
+              <li key={row.slug} className="admin-engage-row">
+                <div className="admin-engage-head">
+                  <div className="admin-engage-title">
+                    <Link to={`/podcasts/${row.slug}?lang=${lang}`}>{titles.get(row.slug) || row.slug}</Link>
+                    <span className="admin-engage-counts">
+                      {row.subscribers} {copy.subscribeShort} · {row.comments} {copy.discussionShort}
+                    </span>
+                  </div>
+                  <div className="admin-engage-btns">
+                    <button type="button" className="admin-text" onClick={() => toggleManage(row.slug)}>
+                      {open ? copy.hideComments : copy.manageComments}
+                    </button>
+                  </div>
+                </div>
+                {open ? (
+                  <div className="admin-engage-drawer">
+                    {loadingSlug ? (
+                      <p className="notice">{copy.refreshing}</p>
+                    ) : (
+                      <>
+                        {comments.length === 0 ? (
+                          <p className="notice">{copy.discussionEmpty}</p>
+                        ) : (
+                          <ul className="admin-cmt-list">
+                            {comments.map((cmt) => (
+                              <li key={cmt.id} className={cmt.parentId ? "admin-cmt is-reply" : "admin-cmt"}>
+                                <div className="admin-cmt-meta">
+                                  <b>{cmt.author}</b>
+                                  {cmt.isOwner ? <span className="admin-owner-tag">{copy.ownerBadge}</span> : null}
+                                  <span>{cmt.createdAt.slice(0, 16).replace("T", " ")}</span>
+                                  {!cmt.parentId ? (
+                                    <button type="button" className="admin-cmt-btn" onClick={() => setReplyParent(replyParent === cmt.id ? null : cmt.id)}>
+                                      {replyParent === cmt.id ? copy.cancelReply : copy.reply}
+                                    </button>
+                                  ) : null}
+                                  <button type="button" className="admin-cmt-btn danger" disabled={busy} onClick={() => handleAdminDelete(row.slug, cmt.id)}>
+                                    {copy.deleteComment}
+                                  </button>
+                                </div>
+                                <p className="admin-cmt-body">{cmt.body}</p>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        <form className="admin-reply-form" onSubmit={(event) => handleAdminReply(event, row.slug)}>
+                          <textarea
+                            rows={2}
+                            maxLength={1000}
+                            value={replyText}
+                            placeholder={replyParent ? copy.replyPlaceholder : copy.commentPlaceholder}
+                            onChange={(event) => setReplyText(event.target.value)}
+                          />
+                          <div className="admin-reply-foot">
+                            {replyParent ? (
+                              <button type="button" className="admin-cmt-btn" onClick={() => setReplyParent(null)}>
+                                {copy.cancelReply}
+                              </button>
+                            ) : <span />}
+                            <button type="submit" className="admin-text" disabled={busy || !replyText.trim()}>
+                              {busy ? copy.submitting : `${copy.ownerBadge} · ${copy.reply}`}
+                            </button>
+                          </div>
+                        </form>
+                      </>
+                    )}
+                  </div>
+                ) : null}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
+  );
 }
