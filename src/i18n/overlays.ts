@@ -20,6 +20,13 @@ const SHELF_EN: Record<string, string> = {
   "单场演讲与公开课": "Professional Courses",
 };
 
+const SECTION_TITLE_ZH: Record<string, string> = {
+  hotTakes: "暴论 · 犀利判断",
+  stories: "故事与案例",
+  heuristics: "实战经验与方法论",
+  chapters: "核心脉络",
+};
+
 const SECTION_TITLE_EN: Record<string, string> = {
   summary: "Overview",
   quotes: "Pull Quotes",
@@ -72,7 +79,15 @@ export function localizeEpisodeIndex(item: EpisodeIndex, en: IndexEn | undefined
 }
 
 export function localizeEpisode(episode: Episode, en: EpisodeEn | null | undefined, lang: Lang): Episode {
-  if (lang !== "en") return episode;
+  if (lang !== "en") {
+    return {
+      ...episode,
+      sections: episode.sections.map((section) => ({
+        ...section,
+        title: SECTION_TITLE_ZH[section.kind] ?? section.title,
+      })),
+    };
+  }
   const fallbackTitle = text(episode.englishTitle, episode.displayTitle);
   const baseSections = episode.sections.map((section) => ({
     ...section,
