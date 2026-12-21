@@ -39,6 +39,7 @@ export type Copy = {
   trial: string;
   trialNote: string;
   countItems: (n: number) => string;
+  moreInVertical: (n: number) => string;
   countEpisodes: (n: number) => string;
   newsTitle: string;
   newsDeck: string;

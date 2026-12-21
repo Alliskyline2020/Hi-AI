@@ -91,7 +91,7 @@
   gap: 6px;
   padding: 7px 14px;
   border: 1px solid var(--rule);
-  border-radius: 999px;
+  border-radius: 10px;
   background: var(--card);
   color: var(--ink2);
   font-size: var(--fs-s);
@@ -155,7 +155,7 @@
   gap: 12px;
   margin-bottom: 20px;
   padding-bottom: 10px;
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
 }
 .lecture .sec-h .num { font-family: var(--serif); font-size: var(--fs-s); color: var(--mute); font-variant-numeric: tabular-nums; }
 .lecture .sec-h h2 { font-family: var(--serif); font-size: var(--fs-2xl); margin: 0; line-height: var(--lh-tight); font-weight: 650; letter-spacing: 0.02em; }
@@ -168,18 +168,19 @@
   align-items: center;
   gap: 4px;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   text-decoration: none;
   color: var(--green2);
   background: var(--chip);
-  border-radius: 999px;
-  padding: 2px 9px;
+  border-radius: 6px;
+  padding: 2px 8px;
   min-height: 24px;
   white-space: nowrap;
   vertical-align: middle;
   transition: background 0.15s ease, color 0.15s ease;
 }
-.lecture .ts:hover { background: var(--green); color: var(--paper); }
+.lecture .ts:hover { background: var(--green); color: #fff; }
+[data-theme="dark"] .lecture .ts:hover { color: var(--paper); }
 
 .lecture .more-items {
   display: flex;
@@ -199,107 +200,212 @@
 .lecture .more-items:hover { background: var(--card); border-color: var(--ink2); }
 
 /* summary */
-.lecture .ov .sum p { margin: 0 0 1.1em; font-size: var(--fs-l); line-height: 1.85; color: var(--ink); }
+.lecture .ov .sum p {
+  margin: 0 0 1.25em;
+  font-size: 1.1875rem;
+  line-height: 1.88;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
 .lecture .ov .sum p:first-child::first-letter {
   font-family: var(--serif);
   font-size: 3.1em;
   float: left;
-  line-height: 1;
-  margin: 0.06em 0.1em 0 0;
+  line-height: 0.96;
+  margin: 0.08em 0.14em 0 0;
   color: var(--green);
 }
 
-/* quotes: editorial pull-quotes separated by hairlines */
-.lecture .quotes { display: grid; grid-template-columns: minmax(0, 1fr); }
+/* quotes: warm gold gradient masonry cards (ported from Manus lecture reference) */
+.lecture .quotes { columns: 2 340px; column-gap: 18px; }
 .lecture .quote {
-  margin: 0;
-  padding: 16px 0 18px;
-  border-top: 1px solid var(--rule);
+  break-inside: avoid;
+  position: relative;
+  margin: 0 0 18px;
+  padding: 26px 24px 18px;
+  border: 1px solid var(--quote-border);
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--goldbg), var(--card) 70%);
 }
 .lecture .quote::before {
   content: "“";
-  display: block;
-  height: 22px;
+  position: absolute;
+  top: 0;
+  left: -2px;
   font-family: var(--serif);
-  font-size: 42px;
+  font-size: 84px;
   line-height: 1;
   color: var(--gold);
+  opacity: 0.35;
+  pointer-events: none;
+  user-select: none;
 }
 .lecture .quote blockquote {
+  position: relative;
   margin: 0;
   font-family: var(--serif);
-  font-size: var(--fs-l);
+  font-size: 1.1875rem;
   line-height: 1.75;
   font-weight: 600;
   color: var(--ink);
+  text-wrap: pretty;
 }
 .lecture .quote figcaption {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px 10px;
-  align-items: center;
-  margin-top: 8px;
-  font-size: var(--fs-s);
-  color: var(--mute);
+  gap: 10px;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--quote-dash);
+  font-size: 0.8125rem;
+  color: var(--ink2);
   line-height: 1.6;
 }
+.lecture .quote figcaption .ts { flex: none; margin-left: auto; }
 
-/* contrarian: consensus (muted) above the take (strong), numbered */
+/* contrarian: split consensus -> take pair cards (ported from Manus lecture reference) */
+.lecture .contras { display: flex; flex-direction: column; gap: 14px; }
 .lecture .contra {
   display: grid;
-  grid-template-columns: 2.4rem minmax(0, 1fr);
-  padding: 18px 0;
-  border-top: 1px solid var(--rule);
+  grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1.25fr);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  overflow: hidden;
 }
-.lecture .c-n { font-family: var(--serif); font-size: var(--fs-l); color: var(--teal); font-weight: 700; line-height: 1.5; }
-.lecture .c-common { margin: 0 0 8px; color: var(--mute); font-size: var(--fs-m); line-height: 1.7; }
-.lecture .c-common .lbl { margin-right: 8px; padding: 1px 7px; border-radius: 4px; background: var(--common-bg); }
-.lecture .c-his { margin: 0 0 8px; font-size: var(--fs-base); font-weight: 550; line-height: 1.75; color: var(--ink); }
+.lecture .contra.contra-solo { grid-template-columns: minmax(0, 1fr); }
+.lecture .c-side { padding: 16px 18px; min-width: 0; }
+.lecture .c-side p { margin: 4px 0 8px; line-height: 1.72; text-wrap: pretty; }
+.lecture .c-side p:last-child { margin-bottom: 0; }
+.lecture .c-common { background: var(--common-bg); color: var(--ink2); }
+.lecture .c-common p { color: var(--mute); font-size: var(--fs-m); }
+.lecture .c-his { background: var(--tealbg); }
+.lecture .c-his p { font-weight: 500; font-size: var(--fs-base); color: var(--ink); }
+.lecture .c-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(90deg, var(--common-bg) 50%, var(--tealbg) 50%);
+  color: var(--teal);
+  font-size: 22px;
+  font-weight: 700;
+  user-select: none;
+}
+.lecture .lbl { display: inline-block; font-size: 0.71875rem; letter-spacing: 0.12em; color: var(--mute); font-weight: 600; }
+.lecture .c-his .lbl { color: var(--teal); }
 
-.lecture .lbl { display: inline-block; font-size: var(--fs-xs); letter-spacing: 0.08em; color: var(--mute); font-weight: 600; }
-
-/* sharp takes */
-.lecture .sharps { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 40px; }
+/* sharp takes: dark espresso cards with crimson left stripe (ported from Manus reference) */
+.lecture .sharps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .lecture .sharp {
-  display: grid;
-  grid-template-columns: 2.4rem minmax(0, 1fr);
-  padding: 18px 0;
-  border-top: 1px solid var(--rule);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 22px 16px 26px;
+  border: 1px solid var(--sharp-border);
+  border-radius: 14px;
+  background: var(--sharp-bg);
+  color: var(--sharp-ink);
+  overflow: hidden;
 }
-.lecture .sharp .no { font-family: var(--serif); font-size: var(--fs-l); color: var(--red); font-weight: 700; line-height: 1.5; }
-.lecture .sharp h3 { font-family: var(--serif); font-size: var(--fs-l); line-height: 1.55; margin: 0 0 6px; font-weight: 650; }
-.lecture .sharp p { margin: 0 0 8px; color: var(--ink2); font-size: var(--fs-m); line-height: 1.7; }
+.lecture .sharp::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: var(--red);
+}
+.lecture .sharp .no {
+  font-family: var(--serif);
+  font-size: 0.8125rem;
+  color: var(--sharp-no);
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.lecture .sharp h3 {
+  font-family: var(--serif);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  margin: 4px 0 8px;
+  font-weight: 650;
+  color: #fff;
+  text-wrap: pretty;
+}
+[data-theme="dark"] .lecture .sharp h3 { color: var(--sharp-ink); }
+.lecture .sharp p {
+  margin: 0 0 12px;
+  color: var(--sharp-muted);
+  font-size: 0.90625rem;
+  line-height: 1.72;
+  flex: 1;
+}
+.lecture .sharp .meta {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: auto;
+}
+.lecture .sharp .ts { background: rgba(255, 255, 255, 0.08); color: #f3c9a0; }
+.lecture .sharp .ts:hover { background: var(--red); color: #fff; }
 
-/* stories: the only card surface on the page */
+/* stories: indigo top-stripe cards with tinted lesson box (ported from Manus reference) */
 .lecture .stories { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .lecture .story {
   display: flex;
   flex-direction: column;
-  padding: 20px 22px;
+  padding: 18px 20px;
   border: 1px solid var(--rule);
+  border-top: 4px solid var(--indigo);
   border-radius: 14px;
   background: var(--card);
-  box-shadow: 0 1px 0 rgba(30, 25, 15, 0.03), 0 12px 28px -24px rgba(30, 25, 15, 0.35);
 }
-.lecture .story header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-.lecture .story h3 { font-family: var(--serif); font-size: var(--fs-l); margin: 0 0 8px; line-height: 1.5; font-weight: 650; }
-.lecture .story .ts { margin-top: 3px; }
-.lecture .s-body { margin: 0 0 12px; font-size: var(--fs-m); color: var(--ink2); line-height: 1.75; flex: 1; }
-.lecture .s-lesson { background: var(--indigobg); border-radius: 10px; padding: 10px 14px; }
-.lecture .s-lesson p { margin: 2px 0 0; font-weight: 550; font-size: var(--fs-m); line-height: 1.65; }
+.lecture .story header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+.lecture .story h3 { font-family: var(--serif); font-size: 1.125rem; margin: 0; line-height: 1.48; font-weight: 650; color: var(--ink); text-wrap: pretty; }
+.lecture .story .ts { flex: none; margin-top: 2px; }
+.lecture .s-body { margin: 0 0 14px; flex: 1; }
+.lecture .s-body p { margin: 4px 0 0; font-size: 0.90625rem; color: var(--ink2); line-height: 1.75; }
+.lecture .s-lesson { background: var(--indigobg); border-radius: 10px; padding: 10px 14px; margin-top: auto; }
+.lecture .s-lesson p { margin: 3px 0 0; font-weight: 550; font-size: 0.90625rem; line-height: 1.68; color: var(--ink); }
 .lecture .s-lesson .lbl { color: var(--indigo); }
 
-/* playbook */
-.lecture .pbs { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 40px; }
+/* playbook: olive gradient cards with numbered serif header (ported from Manus reference) */
+.lecture .pbs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .lecture .pb {
-  display: grid;
-  grid-template-columns: 2.4rem minmax(0, 1fr);
-  padding: 16px 0;
-  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+  border: 1px solid var(--pb-border);
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--olivebg), var(--card) 55%);
 }
-.lecture .pb-n { font-family: var(--serif); font-size: var(--fs-l); color: var(--olive); font-weight: 700; line-height: 1.5; }
-.lecture .pb h3 { font-family: var(--serif); font-size: var(--fs-base); margin: 0 0 4px; line-height: 1.6; font-weight: 650; }
-.lecture .pb p { margin: 0 0 8px; font-size: var(--fs-m); color: var(--ink2); line-height: 1.7; }
+.lecture .pb-n {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  color: var(--olive);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.lecture .pb h3 {
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  margin: 10px 0 6px;
+  line-height: 1.48;
+  font-weight: 650;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.lecture .pb p {
+  margin: 0 0 14px;
+  font-size: 0.90625rem;
+  color: var(--ink2);
+  line-height: 1.72;
+  flex: 1;
+}
+.lecture .pb .ts { align-self: flex-start; margin-top: auto; }
 
 /* chapters */
 .lecture .chapters { list-style: none; margin: 0; padding: 6px 0 0; position: relative; }
@@ -426,8 +532,8 @@
 }
 
 .lecture .turn {
-  margin: 0 0 12px;
-  padding: 1px 0 2px 14px;
+  margin: 0 0 16px;
+  padding: 2px 0 3px 16px;
   border-left: 2px solid var(--rule);
 }
 .lecture .turn-head {
@@ -453,13 +559,18 @@
   background: var(--speaker, var(--ink));
 }
 .lecture .turn-body { max-width: none; }
-.lecture .turn-body p { margin: 0 0 0.45em; font-size: var(--fs-base); line-height: var(--lh-body); }
+.lecture .turn-body p {
+  margin: 0 0 0.55em;
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+}
 .lecture .turn .orig {
-  margin-top: 2px;
-  padding-top: 6px;
+  margin-top: 4px;
+  padding-top: 8px;
   border-top: 1px solid var(--rule);
 }
-.lecture .turn .orig p { color: var(--ink2); font-size: var(--fs-m); line-height: var(--lh-body); margin-bottom: 0.35em; }
+.lecture .turn .orig p { color: var(--ink2); font-size: 0.96875rem; line-height: 1.76; margin-bottom: 0.4em; }
 .lecture .ts.plain,
 .lecture .ts.plain:hover {
   background: none;
@@ -482,10 +593,12 @@
 
 /* ---------- tablet+: two-up grids for short items ---------- */
 @media (min-width: 720px) {
-  .lecture .quotes,
   .lecture .sharps,
-  .lecture .pbs { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
-  .lecture .stories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lecture .stories,
+  .lecture .pbs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .lecture .sharp:last-child:nth-child(odd),
+  .lecture .story:last-child:nth-child(odd),
+  .lecture .pb:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .lecture header.hero.has-cover { grid-template-columns: 10rem minmax(0, 1fr); align-items: start; }
   .lecture header.hero.has-cover .cover { width: 100%; margin: 6px 0 0; grid-row: 1 / 2; }
   .lecture header.hero.has-cover .stats { grid-column: 1 / -1; }
@@ -525,24 +638,33 @@
   .lecture-toc .t { flex: 1; }
   .lecture-toc a[aria-current] { box-shadow: none; }
   .lecture-toc a[aria-current] .n { color: var(--gold); }
-  /* running prose keeps the reading measure; grids use the whole column */
-  .lecture-main .ov,
-  .lecture-main .contras,
-  .lecture-main .chapters,
-  .lecture-main #transcript .cast,
-  .lecture-main #transcript .tx { max-width: var(--measure); }
   .lecture header.hero { padding-bottom: 30px; }
+}
+
+@media (min-width: 1200px) {
+  .lecture-cols { grid-template-columns: 14rem minmax(0, 1fr); column-gap: 80px; }
 }
 
 @media (max-width: 719px) {
   .lecture { --toc-h: 45px; }
   .lecture .sec-h .en { display: none; }
-  .lecture .ov .sum p { font-size: var(--fs-base); }
+  .lecture .ov .sum p { font-size: var(--fs-base); line-height: 1.82; letter-spacing: 0.005em; }
   .lecture .ov .sum p:first-child::first-letter { float: none; font-size: inherit; margin: 0; color: inherit; }
+  .lecture .turn-body p { font-size: 0.96875rem; line-height: 1.78; letter-spacing: 0; }
+  .lecture .quote { padding: 22px 18px 16px; }
+  .lecture .quote blockquote { font-size: 1.09375rem; }
+  .lecture .contra { grid-template-columns: minmax(0, 1fr); }
+  .lecture .c-arrow {
+    height: 26px;
+    background: linear-gradient(180deg, var(--common-bg) 50%, var(--tealbg) 50%);
+    font-size: 0;
+  }
+  .lecture .c-arrow::after { content: "↓"; font-size: 20px; }
+  .lecture .sharp { padding: 18px 18px 14px 22px; }
   .lecture .story { padding: 16px; }
+  .lecture .pb { padding: 16px; }
   .lecture header.hero { padding: 8px 0 20px; }
   .lecture section { padding-top: 34px; }
   .lecture .cast button { min-height: 44px; }
   .lecture .stats { display: none; }
-  .lecture .contra, .lecture .sharp, .lecture .pb { grid-template-columns: 2rem minmax(0, 1fr); }
 }
