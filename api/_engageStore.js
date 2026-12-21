@@ -9,7 +9,6 @@ import {
 export const INDEX_PATH = "engage/index.json";
 export const SLUG_RE = /^[a-zA-Z0-9._-]+$/;
 export const MAX_SLUG_LEN = 140;
-export const MAX_AUTHOR_LEN = 24;
 export const MAX_BODY_LEN = 1000;
 export const MAX_URLS = 3;
 export const COMMENT_COOLDOWN_MS = 10_000;
@@ -101,14 +100,19 @@ export function countUrls(text) {
   return matches ? matches.length : 0;
 }
 
-export function sanitizeAuthor(raw, { isOwner = false, lang = "zh" } = {}) {
-  const clean = typeof raw === "string" ? raw.replace(/[\r\n\t]+/g, " ").trim() : "";
-  if (clean) return [...clean].slice(0, MAX_AUTHOR_LEN).join("");
-  if (isOwner) return lang === "en" ? "Al" : "站长";
-  return lang === "en" ? "Guest" : "游客";
+export function guestDisplayName(guestHash) {
+  const hex = typeof guestHash === "string" ? guestHash.replace(/[^0-9a-f]/gi, "").slice(0, 8) : "";
+  const num = hex ? Number.parseInt(hex, 16) : 0;
+  const tag = 1000 + ((Number.isFinite(num) ? num : 0) % 9000);
+  return `游客 #${tag}`;
 }
 
-export function validateCommentInput({ author, body, parentId, website, isOwner = false, lang = "zh" }) {
+export function resolveCommentAuthor({ isOwner = false, guestHash = "" } = {}) {
+  if (isOwner) return "站长";
+  return guestDisplayName(guestHash);
+}
+
+export function validateCommentInput({ body, parentId, website }) {
   if (typeof website === "string" && website.trim().length > 0) {
     return { ok: true, honeypot: true };
   }
@@ -133,7 +137,6 @@ export function validateCommentInput({ author, body, parentId, website, isOwner 
   return {
     ok: true,
     honeypot: false,
-    author: sanitizeAuthor(author, { isOwner, lang }),
     body: cleanBody,
     parentId: cleanParentId,
   };
@@ -218,7 +221,7 @@ export function applySubscribeToggle(doc, guestHash) {
   };
 }
 
-export function applyCommentCreate(doc, { author, body, parentId, isOwner, guestHash, now = Date.now(), id = crypto.randomUUID() }) {
+export function applyCommentCreate(doc, { body, parentId, isOwner, guestHash, now = Date.now(), id = crypto.randomUUID() }) {
   const next = normalizeEpisodeDoc(doc);
   if (parentId) {
     const parent = next.comments.find((item) => item.id === parentId);
@@ -249,7 +252,7 @@ export function applyCommentCreate(doc, { author, body, parentId, isOwner, guest
   const comment = {
     id,
     parentId: parentId || null,
-    author,
+    author: resolveCommentAuthor({ isOwner, guestHash }),
     isOwner: Boolean(isOwner),
     body,
     createdAt: new Date(now).toISOString(),

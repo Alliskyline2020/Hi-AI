@@ -173,8 +173,6 @@ export const ZH: Copy = {
   discussionEn: "Discussion",
   discussionLeadPrefix: "欢迎留下读后思考、补充观点或向站长提问。",
   discussionGithubLink: "也欢迎到 GitHub 提 Issue 或交流 ↗",
-  nicknamePlaceholder: "昵称（可选，默认“游客”）",
-  nicknameLabel: "昵称",
   commentPlaceholder: "写下你的想法、补充信息，或直接向站长提问…",
   replyPlaceholder: "写下回复…",
   submitComment: "发布评论",

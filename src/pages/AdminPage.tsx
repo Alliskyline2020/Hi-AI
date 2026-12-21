@@ -7,6 +7,7 @@ import {
   deleteEpisodeComment,
   fetchEngageSummary,
   fetchEpisodeEngage,
+  formatCommentAuthor,
   postEpisodeComment,
 } from "../engage";
 import { useI18n, verticalLabel } from "../i18n/context";
@@ -441,7 +442,6 @@ function EngageOverview({
         slug,
         body: trimmed,
         parentId: replyParent,
-        lang,
         adminPassword: password,
       });
       setReplyText("");
@@ -499,7 +499,7 @@ function EngageOverview({
                             {comments.map((cmt) => (
                               <li key={cmt.id} className={cmt.parentId ? "admin-cmt is-reply" : "admin-cmt"}>
                                 <div className="admin-cmt-meta">
-                                  <b>{cmt.author}</b>
+                                  <b>{formatCommentAuthor(cmt, lang)}</b>
                                   {cmt.isOwner ? <span className="admin-owner-tag">{copy.ownerBadge}</span> : null}
                                   <span>{cmt.createdAt.slice(0, 16).replace("T", " ")}</span>
                                   {!cmt.parentId ? (

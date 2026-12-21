@@ -194,14 +194,10 @@ export default async function handler(req, res) {
 
       if (action === "comment") {
         const isOwner = isAdminRequest(req);
-        const lang = body?.lang === "en" ? "en" : "zh";
         const checked = validateCommentInput({
-          author: body?.author,
           body: body?.body,
           parentId: body?.parentId,
           website: body?.website,
-          isOwner,
-          lang,
         });
         if (!checked.ok) {
           send(res, 400, { ok: false, error: checked.error });
@@ -222,7 +218,6 @@ export default async function handler(req, res) {
           emptyEpisodeDoc,
           (doc) => {
             const resObj = applyCommentCreate(doc, {
-              author: checked.author,
               body: checked.body,
               parentId: checked.parentId,
               isOwner,

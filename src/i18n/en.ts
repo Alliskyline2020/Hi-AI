@@ -173,8 +173,6 @@ export const EN: Copy = {
   discussionEn: "Discussion",
   discussionLeadPrefix: "Share notes, follow-up questions, or feedback without signing up.",
   discussionGithubLink: "Or open an issue / discussion on GitHub ↗",
-  nicknamePlaceholder: "Name (optional, defaults to Guest)",
-  nicknameLabel: "Name",
   commentPlaceholder: "Leave a thought, follow-up question, or note for the editor…",
   replyPlaceholder: "Write a reply…",
   submitComment: "Post comment",

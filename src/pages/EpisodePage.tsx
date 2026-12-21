@@ -8,10 +8,9 @@ import {
   GITHUB_REPO_URL,
   deleteEpisodeComment,
   fetchEpisodeEngage,
-  loadSavedGuestName,
+  formatCommentAuthor,
   postEpisodeComment,
   readSessionAdminPassword,
-  saveGuestName,
   toggleEpisodeSubscribe,
 } from "../engage";
 import { useI18n, verticalLabel } from "../i18n/context";
@@ -682,7 +681,6 @@ function DiscussionSection({
   onUnavailable: () => void;
 }) {
   const { copy, lang } = useI18n();
-  const [author, setAuthor] = useState(() => loadSavedGuestName());
   const [body, setBody] = useState("");
   const [website, setWebsite] = useState("");
   const [busy, setBusy] = useState(false);
@@ -719,15 +717,12 @@ function DiscussionSection({
     if (!trimmed || busy) return;
     setBusy(true);
     setError("");
-    if (!asOwner) saveGuestName(author);
     try {
       const res = await postEpisodeComment({
         slug,
-        author: asOwner && adminPassword ? "" : author,
         body: trimmed,
         parentId: null,
         website,
-        lang,
         adminPassword: asOwner && adminPassword ? adminPassword : undefined,
       });
       setBody("");
@@ -749,15 +744,12 @@ function DiscussionSection({
     if (!trimmed || replyBusy) return;
     setReplyBusy(true);
     setReplyError("");
-    if (!asOwner) saveGuestName(author);
     try {
       const res = await postEpisodeComment({
         slug,
-        author: asOwner && adminPassword ? "" : author,
         body: trimmed,
         parentId,
         website,
-        lang,
         adminPassword: asOwner && adminPassword ? adminPassword : undefined,
       });
       setReplyBody("");
@@ -827,35 +819,16 @@ function DiscussionSection({
       ) : (
         <>
           <form className="eng-form" onSubmit={submitTopLevel}>
-            <div className="eng-form-row">
-              {!(asOwner && adminPassword) ? (
-                <input
-                  type="text"
-                  className="eng-name"
-                  value={author}
-                  maxLength={24}
-                  placeholder={copy.nicknamePlaceholder}
-                  aria-label={copy.nicknameLabel}
-                  onChange={(event) => setAuthor(event.target.value)}
-                />
-              ) : null}
-              {adminPassword ? (
-                <label className="eng-owner-toggle">
-                  <input type="checkbox" checked={asOwner} onChange={(event) => setAsOwner(event.target.checked)} />
-                  <span>{copy.replyAsOwner}</span>
-                </label>
-              ) : null}
-              <input
-                type="text"
-                name="website"
-                value={website}
-                onChange={(event) => setWebsite(event.target.value)}
-                className="eng-hp"
-                tabIndex={-1}
-                autoComplete="off"
-                aria-hidden="true"
-              />
-            </div>
+            <input
+              type="text"
+              name="website"
+              value={website}
+              onChange={(event) => setWebsite(event.target.value)}
+              className="eng-hp"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+            />
             <textarea
               className="eng-textarea"
               rows={3}
@@ -866,6 +839,12 @@ function DiscussionSection({
             />
             <div className="eng-form-foot">
               <span className="eng-char">{body.length} / 1000</span>
+              {adminPassword ? (
+                <label className="eng-owner-toggle">
+                  <input type="checkbox" checked={asOwner} onChange={(event) => setAsOwner(event.target.checked)} />
+                  <span>{copy.replyAsOwner}</span>
+                </label>
+              ) : null}
               {error ? <span className="eng-err" role="alert">{error}</span> : null}
               <button className="eng-submit" type="submit" disabled={busy || !body.trim()}>
                 {busy ? copy.submitting : copy.submitComment}
@@ -884,7 +863,7 @@ function DiscussionSection({
                   <li key={comment.id} className="cmt-thread">
                     <article className="cmt">
                       <header className="cmt-head">
-                        <span className="cmt-author">{comment.author}</span>
+                        <span className="cmt-author">{formatCommentAuthor(comment, lang)}</span>
                         {comment.isOwner ? <span className="cmt-badge">{copy.ownerBadge}</span> : null}
                         <time className="cmt-time" dateTime={comment.createdAt}>{formatCommentTime(comment.createdAt, lang)}</time>
                       </header>
@@ -916,17 +895,6 @@ function DiscussionSection({
 
                     {replying ? (
                       <form className="eng-reply-form" onSubmit={(event) => submitReply(event, comment.id)}>
-                        {!(asOwner && adminPassword) ? (
-                          <input
-                            type="text"
-                            className="eng-name"
-                            value={author}
-                            maxLength={24}
-                            placeholder={copy.nicknamePlaceholder}
-                            aria-label={copy.nicknameLabel}
-                            onChange={(event) => setAuthor(event.target.value)}
-                          />
-                        ) : null}
                         <textarea
                           className="eng-textarea"
                           rows={2}
@@ -950,7 +918,7 @@ function DiscussionSection({
                         {replies.map((reply) => (
                           <li key={reply.id} className="cmt cmt-reply">
                             <header className="cmt-head">
-                              <span className="cmt-author">{reply.author}</span>
+                              <span className="cmt-author">{formatCommentAuthor(reply, lang)}</span>
                               {reply.isOwner ? <span className="cmt-badge">{copy.ownerBadge}</span> : null}
                               <time className="cmt-time" dateTime={reply.createdAt}>{formatCommentTime(reply.createdAt, lang)}</time>
                               {adminPassword ? (

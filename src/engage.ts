@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 
 export const GITHUB_REPO_URL = "https://github.com/Alliskyline2020/Hi-AI";
-export const GUEST_NAME_KEY = "hi-ai-guest-name";
 export const ADMIN_SESSION_KEY = "hi-ai-admin-password";
 
 export type EngageCounts = {
@@ -178,11 +177,9 @@ export async function toggleEpisodeSubscribe(slug: string): Promise<{ subscribed
 
 export async function postEpisodeComment(input: {
   slug: string;
-  author?: string;
   body: string;
   parentId?: string | null;
   website?: string;
-  lang: "zh" | "en";
   adminPassword?: string;
 }): Promise<{ comment?: EngageComment; ignored?: boolean; commentCount: number; subscriberCount: number }> {
   const headers: Record<string, string> = { "Content-Type": "application/json" };
@@ -196,11 +193,9 @@ export async function postEpisodeComment(input: {
       body: JSON.stringify({
         action: "comment",
         slug: input.slug,
-        author: input.author ?? "",
         body: input.body,
         parentId: input.parentId ?? null,
         website: input.website ?? "",
-        lang: input.lang,
       }),
     });
   } catch {
@@ -250,22 +245,10 @@ export async function deleteEpisodeComment(
   return out;
 }
 
-export function loadSavedGuestName(): string {
-  try {
-    return localStorage.getItem(GUEST_NAME_KEY) ?? "";
-  } catch {
-    return "";
-  }
-}
-
-export function saveGuestName(name: string): void {
-  try {
-    const clean = name.trim();
-    if (clean) localStorage.setItem(GUEST_NAME_KEY, clean);
-    else localStorage.removeItem(GUEST_NAME_KEY);
-  } catch {
-    // ignore storage quota/privacy errors
-  }
+export function formatCommentAuthor(comment: Pick<EngageComment, "author" | "isOwner">, lang: "zh" | "en"): string {
+  if (comment.isOwner) return lang === "en" ? "Al" : "站长";
+  if (lang === "en") return comment.author.replace(/^游客(?=\s|$)/, "Guest");
+  return comment.author;
 }
 
 export function readSessionAdminPassword(): string {

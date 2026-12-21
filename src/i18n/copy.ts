@@ -170,8 +170,6 @@ export type Copy = {
   discussionEn: string;
   discussionLeadPrefix: string;
   discussionGithubLink: string;
-  nicknamePlaceholder: string;
-  nicknameLabel: string;
   commentPlaceholder: string;
   replyPlaceholder: string;
   submitComment: string;
