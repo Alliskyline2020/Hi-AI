@@ -20,10 +20,30 @@ const SHELF_EN: Record<string, string> = {
   "单场演讲与公开课": "Professional Courses",
 };
 
+const SECTION_ORDER: Record<string, number> = {
+  summary: 0,
+  quotes: 1,
+  contrarian: 2,
+  hotTakes: 3,
+  viewpoints: 4,
+  stories: 5,
+  heuristics: 6,
+  takeaways: 7,
+  chapters: 8,
+  notes: 9,
+};
+
+const KNOWN_KINDS = new Set(Object.keys(SECTION_ORDER));
+
 const SECTION_TITLE_ZH: Record<string, string> = {
+  summary: "核心摘要",
+  quotes: "金句",
+  contrarian: "非共识",
   hotTakes: "暴论 · 犀利判断",
+  viewpoints: "核心观点",
   stories: "故事与案例",
   heuristics: "实战经验与方法论",
+  takeaways: "关键收获",
   chapters: "核心脉络",
 };
 
@@ -78,18 +98,78 @@ export function localizeEpisodeIndex(item: EpisodeIndex, en: IndexEn | undefined
   };
 }
 
+function canonicalKind(kind: unknown): InsightSection["kind"] | null {
+  if (typeof kind !== "string") return null;
+  const trimmed = kind.trim();
+  if (!trimmed) return null;
+  if (/^summary\d*$/i.test(trimmed)) return "summary";
+  return KNOWN_KINDS.has(trimmed) ? (trimmed as InsightSection["kind"]) : null;
+}
+
+function hasSectionContent(section: InsightSection): boolean {
+  return (section.paragraphs ?? []).some((p) => p.trim().length > 0) || (section.items ?? []).some((item) => item.text.trim().length > 0);
+}
+
+/** Merge duplicate summary/summaryN blocks, drop empty/unknown shells, and sort into canonical Manus order. */
+export function normalizeSections(sections: InsightSection[]): InsightSection[] {
+  const byKind = new Map<string, InsightSection>();
+  const extras: InsightSection[] = [];
+
+  for (const raw of sections) {
+    if (!raw || !hasSectionContent(raw)) continue;
+    const kind = canonicalKind(raw.kind);
+    const paras = (raw.paragraphs ?? []).map((p) => p.trim()).filter(Boolean);
+    const items = (raw.items ?? []).filter((item) => item && item.text.trim().length > 0);
+    if (!kind) {
+      if (raw.title?.trim() && items.length > 0) extras.push({ ...raw, paragraphs: paras, items });
+      continue;
+    }
+    const existing = byKind.get(kind);
+    if (existing) {
+      if (kind === "summary") {
+        const extraParas = paras.length ? paras : items.map((item) => item.text.trim()).filter(Boolean);
+        existing.paragraphs = [...(existing.paragraphs ?? []), ...extraParas];
+      } else {
+        existing.paragraphs = [...(existing.paragraphs ?? []), ...paras];
+        existing.items = [...(existing.items ?? []), ...items];
+      }
+    } else if (kind === "summary") {
+      const mergedParas = paras.length ? paras : items.map((item) => item.text.trim()).filter(Boolean);
+      byKind.set(kind, {
+        id: "summary",
+        kind: "summary",
+        title: raw.title?.trim() || "核心摘要",
+        paragraphs: mergedParas,
+      });
+    } else {
+      byKind.set(kind, {
+        ...raw,
+        id: kind,
+        kind,
+        paragraphs: paras.length ? paras : undefined,
+        items: items.length ? items : undefined,
+      });
+    }
+  }
+
+  return [...byKind.values(), ...extras].sort(
+    (a, b) => (SECTION_ORDER[a.kind] ?? 99) - (SECTION_ORDER[b.kind] ?? 99),
+  );
+}
+
 export function localizeEpisode(episode: Episode, en: EpisodeEn | null | undefined, lang: Lang): Episode {
+  const normalized = normalizeSections(episode.sections);
   if (lang !== "en") {
     return {
       ...episode,
-      sections: episode.sections.map((section) => ({
+      sections: normalized.map((section) => ({
         ...section,
         title: SECTION_TITLE_ZH[section.kind] ?? section.title,
       })),
     };
   }
   const fallbackTitle = text(episode.englishTitle, episode.displayTitle);
-  const baseSections = episode.sections.map((section) => ({
+  const baseSections = normalized.map((section) => ({
     ...section,
     title: SECTION_TITLE_EN[section.kind] ?? section.title,
   }));
@@ -101,13 +181,14 @@ export function localizeEpisode(episode: Episode, en: EpisodeEn | null | undefin
       sections: baseSections,
     };
   }
+  const cleanOverlay = en.sections ? normalizeSections(en.sections) : undefined;
   return {
     ...episode,
     displayTitle: text(en.title, fallbackTitle),
     title: text(en.title, text(episode.englishTitle, episode.title)),
     summary: text(en.summary, episode.summary),
     guest: text(en.guest, episode.guest),
-    sections: mergeSections(baseSections, en.sections),
+    sections: mergeSections(baseSections, cleanOverlay),
   };
 }
 

@@ -110,7 +110,7 @@ export const EN: Copy = {
   contrarianTake: "Contrarian take",
   storyBody: "What happened",
   storyLesson: "Lesson",
-  stats: { quotes: "Quotes", contrarian: "Contrarian", hotTakes: "Sharp", stories: "Stories", heuristics: "Rules" },
+  stats: { quotes: "Quotes", contrarian: "Contrarian", hotTakes: "Sharp", viewpoints: "Points", stories: "Stories", heuristics: "Rules", takeaways: "Takeaways" },
   moreItems: (n) => `Show ${n} more`,
   fewerItems: "Show less",
   latestLabel: "Latest",

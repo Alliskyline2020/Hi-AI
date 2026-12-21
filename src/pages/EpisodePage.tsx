@@ -29,8 +29,10 @@ const STATS: Array<[InsightSection["kind"], string]> = [
   ["quotes", "k-q"],
   ["contrarian", "k-c"],
   ["hotTakes", "k-s"],
+  ["viewpoints", "k-v"],
   ["stories", "k-st"],
   ["heuristics", "k-pb"],
+  ["takeaways", "k-pb"],
 ];
 
 export function EpisodePage() {
@@ -99,12 +101,8 @@ function Reader({ episode, backQuery }: { episode: Episode; backQuery: string })
             </>
           ) : null}
         </p>
-        <header className={episode.cover ? "hero has-cover" : "hero"}>
-          {episode.cover ? (
-            <a className="cover" href={episode.sourceUrl || episode.cover} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
-              <img src={episode.cover} alt="" width={1200} height={1200} loading="eager" decoding="async" />
-            </a>
-          ) : null}
+        <header className="hero has-cover">
+          <HeroCover key={episode.slug} cover={episode.cover} showName={showName || title} title={title} href={episode.sourceUrl} />
           <div className="hero-text">
             <p className="kicker">{verticalLabel(copy, episode.category) || showName}</p>
             <h1>{title}</h1>
@@ -139,7 +137,7 @@ function Reader({ episode, backQuery }: { episode: Episode; backQuery: string })
               </ExportImage>
             </div>
           </div>
-          {stats.length >= 3 ? (
+          {stats.length >= 2 ? (
             <div className="stats">
               {stats.map((stat) => (
                 <a key={stat.kind} className={stat.className} href={`#${stat.kind}`}>
@@ -229,8 +227,10 @@ const LIMITS: Partial<Record<InsightSection["kind"], number>> = {
   quotes: 6,
   contrarian: 6,
   hotTakes: 6,
+  viewpoints: 6,
   stories: 4,
   heuristics: 8,
+  takeaways: 8,
   chapters: 14,
 };
 
@@ -283,9 +283,11 @@ function SectionBlock({ section, episode, index }: { section: InsightSection; ep
     );
   } else if (section.kind === "hotTakes") {
     body = <div className="sharps">{shown.map((item, i) => <Sharp key={i} item={item} episode={episode} index={i} />)}</div>;
+  } else if (section.kind === "viewpoints") {
+    body = <div className="vps">{shown.map((item, i) => <Viewpoint key={i} item={item} episode={episode} index={i} />)}</div>;
   } else if (section.kind === "stories") {
     body = <div className="stories">{shown.map((item, i) => <Story key={i} item={item} episode={episode} />)}</div>;
-  } else if (section.kind === "heuristics") {
+  } else if (section.kind === "heuristics" || section.kind === "takeaways") {
     body = <div className="pbs">{shown.map((item, i) => <Play key={i} item={item} episode={episode} index={i} />)}</div>;
   } else {
     body = (
@@ -402,12 +404,60 @@ function Story({ item, episode }: { item: InsightItem; episode: Episode }) {
   );
 }
 
+function HeroCover({ cover, showName, title, href }: { cover?: string; showName: string; title: string; href?: string }) {
+  const [failed, setFailed] = useState(false);
+  const showImage = Boolean(cover) && !failed;
+  const number = title.match(/^(\d{1,4})[.、．\s]/)?.[1] ?? title.match(/#(\d{1,4})/)?.[1];
+  const cleaned = showName.replace(/^(The|A)\s+/i, "").trim();
+  const initial = /^(\d{2,3})/.exec(cleaned)?.[1] ?? [...cleaned][0] ?? "·";
+  const tile = (
+    <span className="hero-tile">
+      <b className={number ? "num" : undefined}>{number ?? initial}</b>
+      <small>{showName}</small>
+    </span>
+  );
+  if (showImage && cover) {
+    const img = <img src={cover} alt="" width={1200} height={1200} loading="eager" decoding="async" onError={() => setFailed(true)} />;
+    return href ? (
+      <a className="cover" href={href} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">{img}</a>
+    ) : (
+      <span className="cover" aria-hidden="true">{img}</span>
+    );
+  }
+  return href ? (
+    <a className="cover cover-tile" href={href} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">{tile}</a>
+  ) : (
+    <span className="cover cover-tile" aria-hidden="true">{tile}</span>
+  );
+}
+
+function Viewpoint({ item, episode, index }: { item: InsightItem; episode: Episode; index: number }) {
+  const raw = item.text.trim();
+  const detail = item.detail?.trim();
+  const speakerMatch = !detail ? /^([^：:]{2,26})[：:]\s*(.+)$/.exec(raw) : null;
+  const lead = speakerMatch ? speakerMatch[1].trim() : "";
+  const heading = detail ? raw.replace(/[：:]\s*$/, "") : (speakerMatch ? speakerMatch[2].trim() : raw.replace(/[：:]\s*$/, ""));
+  return (
+    <article className="vp">
+      <div className="vp-head">
+        <span className="vp-n">{String(index + 1).padStart(2, "0")}</span>
+        {lead ? <span className="vp-who">{lead}</span> : null}
+      </div>
+      <h3>{heading}</h3>
+      {detail ? <p>{detail}</p> : null}
+      <Stamp item={item} episode={episode} />
+    </article>
+  );
+}
+
 function Play({ item, episode, index }: { item: InsightItem; episode: Episode; index: number }) {
+  const detail = item.detail?.trim();
+  const heading = detail ? item.text.trim().replace(/[：:]\s*$/, "") : item.text.trim();
   return (
     <article className="pb">
       <span className="pb-n">{String(index + 1).padStart(2, "0")}</span>
-      <h3>{item.text}</h3>
-      {item.detail ? <p>{item.detail}</p> : null}
+      <h3>{heading}</h3>
+      {detail ? <p>{detail}</p> : null}
       <Stamp item={item} episode={episode} />
     </article>
   );

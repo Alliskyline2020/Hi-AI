@@ -110,7 +110,7 @@ export const ZH: Copy = {
   contrarianTake: "判断",
   storyBody: "背景 / 经过",
   storyLesson: "核心启示",
-  stats: { quotes: "金句", contrarian: "非共识", hotTakes: "暴论", stories: "故事", heuristics: "经验" },
+  stats: { quotes: "金句", contrarian: "非共识", hotTakes: "暴论", viewpoints: "观点", stories: "故事", heuristics: "经验", takeaways: "收获" },
   moreItems: (n) => `展开其余 ${n} 条`,
   fewerItems: "收起",
   latestLabel: "最新",
