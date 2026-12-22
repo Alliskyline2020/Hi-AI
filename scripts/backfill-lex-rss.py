@@ -249,12 +249,8 @@ def diarize_raw_segments(
         return [None] * len(raw_segs)
 
     t0 = time.time()
-    proc = subprocess.run(
-        ["ffmpeg", "-v", "error", "-i", str(audio_path), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
-        capture_output=True,
-        check=True,
-    )
-    samples = np.frombuffer(proc.stdout, dtype=np.float32)
+    from faster_whisper.audio import decode_audio
+    samples = decode_audio(str(audio_path), sampling_rate=16000).astype(np.float32, copy=False)
     threads = max(1, min(4, os.cpu_count() or 4))
     cfg = sherpa_onnx.SpeakerEmbeddingExtractorConfig(model=speaker_model_path, num_threads=threads)
     ext = sherpa_onnx.SpeakerEmbeddingExtractor(cfg)
