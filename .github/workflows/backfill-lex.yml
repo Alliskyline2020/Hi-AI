@@ -1,0 +1,62 @@
+name: Backfill Lex Fridman Episodes (Artifact Only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      targets:
+        description: "JSON array of episode target strings, e.g. ["386","384","383","382","380"]"
+        required: true
+        default: '["386"]'
+      model:
+        description: "faster-whisper model (base.en, small.en)"
+        required: false
+        default: "base.en"
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set-matrix.outputs.matrix }}
+    steps:
+      - id: set-matrix
+        run: echo "matrix=${{ github.event.inputs.targets }}" >> "$GITHUB_OUTPUT"
+
+  backfill:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        target: ${{ fromJson(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: pip install --quiet Pillow json-repair faster-whisper "av<14"
+
+      - name: Transcribe and ingest episode ${{ matrix.target }}
+        env:
+          GLM_API_KEY: ${{ secrets.GLM_API_KEY }}
+          LLM_CONCURRENCY: "2"
+        run: |
+          mkdir -p /tmp/lex-artifact
+          python3 -u scripts/backfill-lex-rss.py \
+            --targets "${{ matrix.target }}" \
+            --model "${{ github.event.inputs.model || 'base.en' }}" \
+            --out-dir /tmp/lex-artifact
+
+      - name: Upload episode artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lex-ep-${{ matrix.target }}
+          path: /tmp/lex-artifact/
+          retention-days: 7
