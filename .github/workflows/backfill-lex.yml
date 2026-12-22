@@ -4,13 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       targets:
-        description: 'JSON array of episode target strings, e.g. ["386","384","383","382","380"]'
+        description: 'JSON array of episode target strings, e.g. ["374","373","371","368","366"]'
         required: true
-        default: '["386"]'
+        default: '["374"]'
       model:
-        description: "faster-whisper model (base.en, small.en)"
+        description: "faster-whisper model (small.en, medium.en, base.en)"
         required: false
-        default: "base.en"
+        default: "small.en"
 
 permissions:
   contents: read
@@ -30,7 +30,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      max-parallel: 5
+      max-parallel: 4
       matrix:
         target: ${{ fromJson(needs.prepare.outputs.matrix) }}
     steps:
@@ -41,17 +41,23 @@ jobs:
           python-version: "3.12"
 
       - name: Install Python dependencies
-        run: pip install --quiet Pillow json-repair faster-whisper "av<14"
+        run: pip install --quiet Pillow json-repair faster-whisper "av<14" sherpa-onnx numpy
 
-      - name: Transcribe and ingest episode ${{ matrix.target }}
+      - name: Download speaker embedding model
+        run: |
+          curl -sL -o /tmp/wespeaker.onnx             https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/wespeaker_en_voxceleb_resnet34_LM.onnx
+          ls -lh /tmp/wespeaker.onnx
+
+      - name: Transcribe, diarize, and ingest episode ${{ matrix.target }}
         env:
           GLM_API_KEY: ${{ secrets.GLM_API_KEY }}
-          LLM_CONCURRENCY: "2"
+          LLM_CONCURRENCY: "1"
         run: |
           mkdir -p /tmp/lex-artifact
           python3 -u scripts/backfill-lex-rss.py \
             --targets "${{ matrix.target }}" \
-            --model "${{ github.event.inputs.model || 'base.en' }}" \
+            --model "${{ github.event.inputs.model || 'small.en' }}" \
+            --speaker-model /tmp/wespeaker.onnx \
             --out-dir /tmp/lex-artifact
 
       - name: Upload episode artifact

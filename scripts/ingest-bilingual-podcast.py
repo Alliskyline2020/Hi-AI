@@ -31,6 +31,7 @@ import concurrent.futures
 import io
 import json
 import os
+import random
 import re
 import shutil
 import sys
@@ -104,7 +105,8 @@ def call_glm(messages: list[dict], max_tokens: int, api_key: str, temperature: f
         payload["thinking"] = {"type": "disabled"}
     body = json.dumps(payload).encode("utf-8")
     last_err = None
-    for attempt in range(8):
+    for attempt in range(10):
+        sleep_s = 0.0
         with API_SEM:
             req = urllib.request.Request(
                 GLM_URL,
@@ -132,20 +134,22 @@ def call_glm(messages: list[dict], max_tokens: int, api_key: str, temperature: f
                     if out:
                         return out
                     last_err = RuntimeError("Empty stream")
+                    sleep_s = min(30.0, 3.0 * (2 ** attempt)) + random.uniform(0.5, 2.5)
             except urllib.error.HTTPError as e:
                 err_body = e.read().decode("utf-8", errors="ignore")[:400]
                 if e.code == 400 and '"1301"' in err_body:
                     raise ContentFilterError(err_body)
                 last_err = RuntimeError(f"HTTP {e.code}: {err_body}")
                 if e.code in (429, 500, 502, 503, 504):
-                    wait = min(60, 4 * (2 ** attempt))
-                    print(f"[glm-retry {attempt+1}/8] HTTP {e.code}, sleeping {wait}s...", flush=True)
-                    time.sleep(wait)
-                    continue
-                raise last_err
+                    sleep_s = min(90.0, 6.0 * (2 ** attempt)) + random.uniform(1.0, 5.0)
+                    print(f"[glm-retry {attempt+1}/10] HTTP {e.code}, sleeping {sleep_s:.1f}s...", flush=True)
+                else:
+                    raise last_err
             except Exception as e:
                 last_err = e
-                time.sleep(min(30, 3 * (2 ** attempt)))
+                sleep_s = min(30.0, 3.0 * (2 ** attempt)) + random.uniform(0.5, 2.5)
+        if sleep_s > 0:
+            time.sleep(sleep_s)
     raise RuntimeError(f"GLM failed: {last_err}")
 
 
