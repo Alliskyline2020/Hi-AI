@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       targets:
-        description: "JSON array of episode target strings, e.g. ["386","384","383","382","380"]"
+        description: 'JSON array of episode target strings, e.g. ["386","384","383","382","380"]'
         required: true
         default: '["386"]'
       model:
@@ -22,7 +22,7 @@ jobs:
       matrix: ${{ steps.set-matrix.outputs.matrix }}
     steps:
       - id: set-matrix
-        run: echo "matrix=${{ github.event.inputs.targets }}" >> "$GITHUB_OUTPUT"
+        run: echo 'matrix=${{ github.event.inputs.targets }}' >> "$GITHUB_OUTPUT"
 
   backfill:
     needs: prepare
