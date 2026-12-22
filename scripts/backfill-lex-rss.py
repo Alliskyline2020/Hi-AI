@@ -313,21 +313,49 @@ def diarize_raw_segments(
     chunk_labels: list[str | None] = [None] * len(chunks)
 
     if single_guest:
-        lex_ref = intro_anchor.copy()
-        sims_lex = [float(np.dot(v, lex_ref)) for v in valid]
-        guest_ref = valid[int(np.argmin(sims_lex))].copy()
-        for _ in range(12):
-            c0 = [v for v in valid if np.dot(v, lex_ref) >= np.dot(v, guest_ref)]
-            c1 = [v for v in valid if np.dot(v, lex_ref) < np.dot(v, guest_ref)]
-            if c0:
-                lex_ref = np.mean(c0, axis=0)
-                lex_ref /= np.linalg.norm(lex_ref)
-            if c1:
-                guest_ref = np.mean(c1, axis=0)
-                guest_ref /= np.linalg.norm(guest_ref)
-        if float(np.dot(intro_anchor, guest_ref)) > float(np.dot(intro_anchor, lex_ref)):
-            lex_ref, guest_ref = guest_ref, lex_ref
+        def kmeans2(seed_guest):
+            lex_ref = intro_anchor.copy()
+            guest_ref = seed_guest.copy()
+            for _ in range(25):
+                c0 = [v for v in valid if np.dot(v, lex_ref) >= np.dot(v, guest_ref)]
+                c1 = [v for v in valid if np.dot(v, lex_ref) < np.dot(v, guest_ref)]
+                if c0:
+                    lex_ref = np.mean(c0, axis=0)
+                    lex_ref /= np.linalg.norm(lex_ref)
+                if c1:
+                    guest_ref = np.mean(c1, axis=0)
+                    guest_ref /= np.linalg.norm(guest_ref)
+            if float(np.dot(intro_anchor, guest_ref)) > float(np.dot(intro_anchor, lex_ref)):
+                lex_ref, guest_ref = guest_ref, lex_ref
+            share1 = sum(1 for v in valid if np.dot(v, lex_ref) < np.dot(v, guest_ref)) / len(valid)
+            return lex_ref, guest_ref, min(share1, 1.0 - share1)
+
+        # Robust guest seed: a single outlier chunk (music, ad sting, intro effect) used to
+        # hijack the guest centroid and collapse both speakers into the Lex cluster
+        # (seen on #357 and #360). Seed from the mean of the 5th-25th percentile band of
+        # similarity to the Lex intro anchor, which skips extreme outliers, and fall back
+        # to a spherical k-means++ style seed if the minority share is still < 5%.
+        sims_lex = np.array([float(np.dot(v, intro_anchor)) for v in valid])
+        order = np.argsort(sims_lex)
+        lo, hi = int(0.05 * len(order)), max(int(0.25 * len(order)), int(0.05 * len(order)) + 1)
+        band = [valid[i] for i in order[lo:hi]]
+        seed = np.mean(band, axis=0)
+        seed /= np.linalg.norm(seed)
+        lex_ref, guest_ref, minority = kmeans2(seed)
+        if minority < 0.05:
+            print(f"[diar] minority share {minority:.3f} < 0.05 after robust seed; retrying with alternate seeds", flush=True)
+            for q in (0.35, 0.45, 0.15):
+                alt = valid[int(order[min(len(order) - 1, int(q * len(order)))])]
+                l2, g2, m2 = kmeans2(alt)
+                if m2 > minority:
+                    lex_ref, guest_ref, minority = l2, g2, m2
+                if minority >= 0.05:
+                    break
         sep = float(np.dot(lex_ref, guest_ref))
+        print(f"[diar] minority speaker share={minority:.3f}", flush=True)
+        if minority < 0.05:
+            print("[diar] Warning: speaker clustering collapsed (minority < 5%); leaving unlabeled", flush=True)
+            return [None] * len(raw_segs)
         print(f"[diar] 2-speaker clustering done in {time.time()-t0:.1f}s ({len(chunks)} chunks, cos={sep:.3f})", flush=True)
         if sep >= 0.78:
             print(f"[diar] Warning: speaker separation weak (cos={sep:.3f}); leaving unlabeled", flush=True)
