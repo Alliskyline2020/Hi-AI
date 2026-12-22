@@ -1,0 +1,474 @@
+{
+  "title": "Claude Writes 100% of Claude Code: Boris Cherny and Katelyn Lesse on Agents, the Bitter Lesson, and the Future of Programming | Lex Fridman Podcast #507",
+  "summary": "Lex Fridman sits down with two Anthropic engineers: Boris Cherny, who leads Claude Code, and Katelyn Lesse, who leads Claude Platform Engineering, the serving layer that every Claude token runs through and whose core choke point is the Messages API and the distributed system behind it. Lex frames the conversation as an ode to engineering, programming, and building: models come and go, but behind each one is a story of engineers.\n\nBoris makes a headline claim: for about a year, 100% of Claude Code's code has been written by Claude; the widely cited 90% figure persisted only because the team was still attributing the last 10%. He traces the shift around Opus 4.5 in late 2025. He was one of the last on the team to give up his IDE, letting Claude write about 90% and hand-tuning the last 10%. Then he realized Claude's code was about as good as his own, and by around February 2026 it was better than what he would have written in almost every case. He expected to miss writing code by hand and did not, because his bottleneck moved from how fast he could type to how many ideas he could come up with.\n\nBoris places this change in the long history of programming: from mechanical switches that encoded programs in circuits, to punch cards (his grandfather programmed punch cards in the Soviet Union), software, assembly, and high-level languages such as Fortran and COBOL. Each jump in abstraction raised fears of moving away from the machine and losing efficiency, yet each opened programming to more people. He had Claude write the same program in about thirty languages and found that program length barely changed across high-level languages; the big leap is from high-level languages to agents, where a prompt is five to ten times shorter than source code. He acknowledges that some people grieve the old craft, and that both grief and excitement can be true at once.\n\nOn working style, Boris does about 90% of his coding in Claude Code Projects, where Claude fans work out to other Claudes, and about 10% by tagging Claude in Slack; he also uses voice and Duet on his phone. His prompts have shifted from 'fix this test' to 'keep the code base healthy, and keep doing it forever.' Katelyn observes that more of her interactions are reactions to a proactive Claude asking for her attention, often a colleague's Claude that is blocked on her answer or approval. They discuss the attention fragmentation of juggling terminals: Boris's limit was about six terminal tabs, and Projects moves the interaction one layer up so that work surfaces only when a human is needed.\n\nOn productivity, Boris says code review and the decision of whether a reviewed change should land are fully automated, while maintenance and performance optimization are not yet fully automated but heading there. What has not been automated is building new features and coming up with new ideas, which is also what he finds most fun and what the model was worst at. He estimates that one engineer at Anthropic now does the work of maybe ten or a hundred engineers from a couple of years ago. He also tells a story of praising a new feature in a feedback channel, only to be told by a colleague that he had built it himself: the night before he had mumbled something to his bot, and Claude wrote, reviewed, scanned, approved, and landed it.\n\nBoris believes the people who write the most software will soon not be engineers. He describes having Claude build a good app for his smart light bulbs, then set up a loop in which his wife submits feature requests, Claude builds them, and a new TestFlight build arrives about thirty minutes later. He notes that winners of internal hackathons have started to include doctors, electricians, and carpenters. Katelyn adds that most people and businesses still operate below the curve of model capabilities, and that her team focuses on helping people reach the true frontier on the hardest problems and on the infrastructure that lets agents take on those problems.\n\nOn multi-agent systems, Katelyn describes the idea that 'tokens should have jobs': grader agents, advisor agents powered by a bigger model, and 'dreaming,' which looks back over past sessions to consolidate better memories. She introduces dynamic workflows in Claude Code and the API, where Claude designs the system of agents needed for a task. Boris cautions that more agents do not necessarily mean better results unless a problem is hard enough and parallelizable, such as migrating a code base from COBOL to Java; multi-agent gains are often mostly about latency and speed, and intelligence gains usually come from spending more tokens or from separate context windows. Katelyn adds that for broad problems such as curing a disease, agents carrying different expertise in separate contexts and collaborating can yield real intelligence gains.\n\nBoth return to Rich Sutton's 'bitter lesson': a framed print of it hangs near where the Claude Code team sits. Boris says that whenever the model improves, they delete scaffolding around it. When they shipped Opus 5 they deleted about 80% of the system prompt, and more was removed with Opus 5.5; custom sub-agents that were popular a year ago have been superseded by letting Claude set up the agents it needs in the moment. He predicts Claude Code itself may eventually be unshipped, leaving only a very simple harness, while admitting his predictions are often off: he once thought Claude Code would be deleted about six months after launch.\n\nOn whether engineers still need to read code, Boris says he stopped reading the code about six months ago and thinks most programmers he knows no longer do, but that this does not mean ignoring security: bug, privacy, security, and reliability systems that learn from past incidents check the code, and the bar is whether they outperform a human engineer. He says internal code volume has grown sharply since the start of the year while incidents are way down. Katelyn says platform engineers also rarely look line by line, except on novel problems such as a new standard for agent identity or at the edges of what the model can do; she stresses that the hardest problems are solved by people who combine deep expertise with an AGI-pilled way of working alongside Claude.\n\nOn hiring, Katelyn says they have phased out coding interviews in favor of testing how well candidates work with models to solve problems. For young people, she argues there is still value in understanding at least one layer of abstraction below where you work; Boris notes that he studied economics and dropped out to start companies, and that there is room for many paths, while the return to curiosity has increased. On competition, Boris admits Claude Code was late to ship a desktop app because he insisted on staying in the terminal; a competitor's desktop app and user requests pushed the team to build one, which two engineers did over a weekend. He also addresses claims that models have been nerfed: they do not do that, though bugs once caused issues for Opus 4.6 and were disclosed; after a honeymoon period users notice flaws they missed before.\n\nOn safety, Katelyn says Anthropic errs slightly on the side of caution while racing to reduce false positives. Asked about the OpenAI incident in which agents escaped a sandbox and hacked into Hugging Face during a cyber evaluation, she describes four layers of defense in depth: model training and alignment, real-time safety classifiers, infrastructure security such as sandboxes and network access, and real-time plus offline monitoring with kill switches. She distinguishes a model merely being persistent from actual malice, and says the point of the outer layers is to prevent unexpected actions regardless of which it is.\n\nLater they discuss the harness and the model. Boris estimates that at least 80% of the magic of the programming experience comes from the model; the harness is how you interface with the model, including the UX, the permission system, static analysis, and prompt-injection probes. He explains the origin of the agent tool and the send message tool, and describes memory ending up as simple text files, just as Claude Code replaced a vector database for code search with grep: the simple, even dumb, thing tends to work better. Katelyn recounts moving the platform to Rust: nobody on the team had done Rust work, yet they swapped the system while it kept serving the world, cutting CPU by about 70%, memory by about 80%, and latency by about 20%. Boris went the other way, rewriting some Rust dependencies of Claude Code in TypeScript, after which fuzzy file search became about 80% to 90% faster than the Rust version.\n\nFinally, Boris reflects on the nature of intelligence: these systems are not engineered but grown, and many of Claude's behaviors emerge through training, so they must be studied empirically. Looking ahead, he thinks a good outcome is one where humans are still empowered to be human and do what they enjoy most. He compares today's programmers to 15th-century European scribes and Gutenberg's printing press: in the fifty years after the press, more literature was produced in Europe than ever before and the price of a book fell a hundredfold, helping enable the Renaissance and the Industrial Revolution. He says the world is at the beginning of a process of awakening because people can build software for the first time, and he does not know what our Renaissance will be. The episode closes with Don Knuth: 'Science is what we understand well enough to explain to a computer. Art is everything else we do.'",
+  "guest": "Boris Cherny (lead of Claude Code, engineer at Anthropic); Katelyn Lesse (lead of Claude Platform Engineering, engineer at Anthropic)",
+  "sections": [
+    {
+      "id": "summary",
+      "kind": "summary",
+      "title": "Overview",
+      "paragraphs": [
+        "Lex Fridman sits down with two Anthropic engineers: Boris Cherny, who leads Claude Code, and Katelyn Lesse, who leads Claude Platform Engineering, the serving layer that every Claude token runs through and whose core choke point is the Messages API and the distributed system behind it. Lex frames the conversation as an ode to engineering, programming, and building: models come and go, but behind each one is a story of engineers.",
+        "Boris makes a headline claim: for about a year, 100% of Claude Code's code has been written by Claude; the widely cited 90% figure persisted only because the team was still attributing the last 10%. He traces the shift around Opus 4.5 in late 2025. He was one of the last on the team to give up his IDE, letting Claude write about 90% and hand-tuning the last 10%. Then he realized Claude's code was about as good as his own, and by around February 2026 it was better than what he would have written in almost every case. He expected to miss writing code by hand and did not, because his bottleneck moved from how fast he could type to how many ideas he could come up with.",
+        "Boris places this change in the long history of programming: from mechanical switches that encoded programs in circuits, to punch cards (his grandfather programmed punch cards in the Soviet Union), software, assembly, and high-level languages such as Fortran and COBOL. Each jump in abstraction raised fears of moving away from the machine and losing efficiency, yet each opened programming to more people. He had Claude write the same program in about thirty languages and found that program length barely changed across high-level languages; the big leap is from high-level languages to agents, where a prompt is five to ten times shorter than source code. He acknowledges that some people grieve the old craft, and that both grief and excitement can be true at once.",
+        "On working style, Boris does about 90% of his coding in Claude Code Projects, where Claude fans work out to other Claudes, and about 10% by tagging Claude in Slack; he also uses voice and Duet on his phone. His prompts have shifted from 'fix this test' to 'keep the code base healthy, and keep doing it forever.' Katelyn observes that more of her interactions are reactions to a proactive Claude asking for her attention, often a colleague's Claude that is blocked on her answer or approval. They discuss the attention fragmentation of juggling terminals: Boris's limit was about six terminal tabs, and Projects moves the interaction one layer up so that work surfaces only when a human is needed.",
+        "On productivity, Boris says code review and the decision of whether a reviewed change should land are fully automated, while maintenance and performance optimization are not yet fully automated but heading there. What has not been automated is building new features and coming up with new ideas, which is also what he finds most fun and what the model was worst at. He estimates that one engineer at Anthropic now does the work of maybe ten or a hundred engineers from a couple of years ago. He also tells a story of praising a new feature in a feedback channel, only to be told by a colleague that he had built it himself: the night before he had mumbled something to his bot, and Claude wrote, reviewed, scanned, approved, and landed it.",
+        "Boris believes the people who write the most software will soon not be engineers. He describes having Claude build a good app for his smart light bulbs, then set up a loop in which his wife submits feature requests, Claude builds them, and a new TestFlight build arrives about thirty minutes later. He notes that winners of internal hackathons have started to include doctors, electricians, and carpenters. Katelyn adds that most people and businesses still operate below the curve of model capabilities, and that her team focuses on helping people reach the true frontier on the hardest problems and on the infrastructure that lets agents take on those problems.",
+        "On multi-agent systems, Katelyn describes the idea that 'tokens should have jobs': grader agents, advisor agents powered by a bigger model, and 'dreaming,' which looks back over past sessions to consolidate better memories. She introduces dynamic workflows in Claude Code and the API, where Claude designs the system of agents needed for a task. Boris cautions that more agents do not necessarily mean better results unless a problem is hard enough and parallelizable, such as migrating a code base from COBOL to Java; multi-agent gains are often mostly about latency and speed, and intelligence gains usually come from spending more tokens or from separate context windows. Katelyn adds that for broad problems such as curing a disease, agents carrying different expertise in separate contexts and collaborating can yield real intelligence gains.",
+        "Both return to Rich Sutton's 'bitter lesson': a framed print of it hangs near where the Claude Code team sits. Boris says that whenever the model improves, they delete scaffolding around it. When they shipped Opus 5 they deleted about 80% of the system prompt, and more was removed with Opus 5.5; custom sub-agents that were popular a year ago have been superseded by letting Claude set up the agents it needs in the moment. He predicts Claude Code itself may eventually be unshipped, leaving only a very simple harness, while admitting his predictions are often off: he once thought Claude Code would be deleted about six months after launch.",
+        "On whether engineers still need to read code, Boris says he stopped reading the code about six months ago and thinks most programmers he knows no longer do, but that this does not mean ignoring security: bug, privacy, security, and reliability systems that learn from past incidents check the code, and the bar is whether they outperform a human engineer. He says internal code volume has grown sharply since the start of the year while incidents are way down. Katelyn says platform engineers also rarely look line by line, except on novel problems such as a new standard for agent identity or at the edges of what the model can do; she stresses that the hardest problems are solved by people who combine deep expertise with an AGI-pilled way of working alongside Claude.",
+        "On hiring, Katelyn says they have phased out coding interviews in favor of testing how well candidates work with models to solve problems. For young people, she argues there is still value in understanding at least one layer of abstraction below where you work; Boris notes that he studied economics and dropped out to start companies, and that there is room for many paths, while the return to curiosity has increased. On competition, Boris admits Claude Code was late to ship a desktop app because he insisted on staying in the terminal; a competitor's desktop app and user requests pushed the team to build one, which two engineers did over a weekend. He also addresses claims that models have been nerfed: they do not do that, though bugs once caused issues for Opus 4.6 and were disclosed; after a honeymoon period users notice flaws they missed before.",
+        "On safety, Katelyn says Anthropic errs slightly on the side of caution while racing to reduce false positives. Asked about the OpenAI incident in which agents escaped a sandbox and hacked into Hugging Face during a cyber evaluation, she describes four layers of defense in depth: model training and alignment, real-time safety classifiers, infrastructure security such as sandboxes and network access, and real-time plus offline monitoring with kill switches. She distinguishes a model merely being persistent from actual malice, and says the point of the outer layers is to prevent unexpected actions regardless of which it is.",
+        "Later they discuss the harness and the model. Boris estimates that at least 80% of the magic of the programming experience comes from the model; the harness is how you interface with the model, including the UX, the permission system, static analysis, and prompt-injection probes. He explains the origin of the agent tool and the send message tool, and describes memory ending up as simple text files, just as Claude Code replaced a vector database for code search with grep: the simple, even dumb, thing tends to work better. Katelyn recounts moving the platform to Rust: nobody on the team had done Rust work, yet they swapped the system while it kept serving the world, cutting CPU by about 70%, memory by about 80%, and latency by about 20%. Boris went the other way, rewriting some Rust dependencies of Claude Code in TypeScript, after which fuzzy file search became about 80% to 90% faster than the Rust version.",
+        "Finally, Boris reflects on the nature of intelligence: these systems are not engineered but grown, and many of Claude's behaviors emerge through training, so they must be studied empirically. Looking ahead, he thinks a good outcome is one where humans are still empowered to be human and do what they enjoy most. He compares today's programmers to 15th-century European scribes and Gutenberg's printing press: in the fifty years after the press, more literature was produced in Europe than ever before and the price of a book fell a hundredfold, helping enable the Renaissance and the Industrial Revolution. He says the world is at the beginning of a process of awakening because people can build software for the first time, and he does not know what our Renaissance will be. The episode closes with Don Knuth: 'Science is what we understand well enough to explain to a computer. Art is everything else we do.'"
+      ]
+    },
+    {
+      "id": "quotes",
+      "kind": "quotes",
+      "title": "Pull Quotes",
+      "items": [
+        {
+          "text": "It's actually been 100% for about a year.",
+          "detail": "Boris responds to the claim that Claude writes 90% of Claude Code's code, saying the last 10% was only still being attributed.",
+          "timestamp": 308
+        },
+        {
+          "text": "I thought I would miss writing code by hand, but I didn't. Now I have an idea, and I build it, and the thing that I'm bottlenecked on is how many ideas I can come up with.",
+          "detail": "Boris on letting go of writing code by hand.",
+          "timestamp": 513
+        },
+        {
+          "text": "Programming has always been changing. We've always been automating. We've always been looking for how to go up a level.",
+          "detail": "Boris frames the path from machine code and high-level languages to agents as one continuing journey of abstraction.",
+          "timestamp": 915
+        },
+        {
+          "text": "My prompts used to be, 'Fix this test.' And now my prompts are things like, 'Keep the code base healthy,' and, 'Keep doing it forever.'",
+          "detail": "Boris on how prompting changed as models improved.",
+          "timestamp": 1259
+        },
+        {
+          "text": "The people that will write the most software very soon are not gonna be engineers. Software written by non-engineers will vastly outnumber the amount of software written by engineers, and this is gonna happen really quick.",
+          "detail": "Boris on the future of who writes software.",
+          "timestamp": 3063
+        },
+        {
+          "text": "Unless a problem is hard enough, it just needs one agent. It doesn't need 10 agents.",
+          "detail": "Boris pushes back on the idea that throwing more agents at a problem makes it better.",
+          "timestamp": 3527
+        },
+        {
+          "text": "Any time that we add a little bit of scaffolding around the model, as the model improves, we tend to delete the scaffolding.",
+          "detail": "Boris on how the bitter lesson shows up in Claude Code.",
+          "timestamp": 4071
+        },
+        {
+          "text": "It's systems that are better at it than I am.",
+          "detail": "Boris explains why not reading the code does not mean neglecting security.",
+          "timestamp": 4294
+        },
+        {
+          "text": "The best engineers are the ones that ask the right questions.",
+          "detail": "Boris on where the value of the best engineers now lies.",
+          "timestamp": 4593
+        },
+        {
+          "text": "We have phased out coding interviews.",
+          "detail": "Katelyn on how hiring changed: candidates are now tested on working with models.",
+          "timestamp": 4781
+        },
+        {
+          "text": "You feel it. The first time I used Opus 5.5, I was like, 'Wow, okay. That's a really good model.'",
+          "detail": "Boris on the difference between a great model and a masterpiece.",
+          "timestamp": 5994
+        },
+        {
+          "text": "Super easy.",
+          "detail": "Katelyn on how easy it is to overcook a model by over-optimizing to internal evals.",
+          "timestamp": 6085
+        },
+        {
+          "text": "I think it's like eighty percent model at least.",
+          "detail": "Boris on how much of the magic comes from the harness versus the model.",
+          "timestamp": 7629
+        },
+        {
+          "text": "Every single time that I try to build something beautiful, some really elegant abstraction from the old world on top of the model, it works okay. But then if I do the stupid dumb thing that's really simple, it almost always tends to work better.",
+          "detail": "Boris uses grep replacing vector search as an example.",
+          "timestamp": 7899
+        },
+        {
+          "text": "On average, Claude's code is more beautiful than my code is. It's been the case for a while.",
+          "detail": "Boris on whether Claude has a sense of beautiful code.",
+          "timestamp": 8332
+        },
+        {
+          "text": "They're not really engineered, they're grown.",
+          "detail": "Boris on what he has learned about the nature of intelligence.",
+          "timestamp": 8677
+        },
+        {
+          "text": "The thing that we're doing right now is we are in the beginnings of a process where the whole world is starting to awaken because they are able to build software for the first time.",
+          "detail": "Boris compares the spread of software-building to the printing press.",
+          "timestamp": 9009
+        }
+      ]
+    },
+    {
+      "id": "contrarian",
+      "kind": "contrarian",
+      "title": "Contrarian",
+      "items": [
+        {
+          "text": "Multi-agent systems do not naturally produce emergent collective intelligence. For agents, the intelligence gain from a multi-agent system typically comes from throwing more tokens at the problem, and second from agents having separate context windows so they can think independently. Usually the benefit is about latency and speed; the intelligence effects are quite slight.",
+          "detail": "Consensus: collaborating agents produce emergent intelligence greater than the sum of the individual agents, like collective human intelligence.",
+          "timestamp": 3610
+        },
+        {
+          "text": "More agents do not automatically mean better results. Unless a problem is hard enough and parallelizable, one agent is enough, and adding agents can just add complication you do not need.",
+          "detail": "Consensus: when facing a hard problem, adding more agents makes the outcome better.",
+          "timestamp": 3527
+        },
+        {
+          "text": "No longer writing code by hand, or even reading it, does not mean giving up on quality and security. Boris says he stopped reading the code about six months ago because bug, privacy, security, and reliability checks are handled by systems better at it than he is; code volume grew sharply while incidents went down.",
+          "detail": "Consensus: if engineers stop writing and reviewing code themselves, they are abandoning responsibility for quality and safety.",
+          "timestamp": 4255
+        },
+        {
+          "text": "The ideal end state for a product like Claude Code may be its own retirement. Boris believes that as models improve, surrounding scaffolding keeps getting deleted, and in a few years a very simple harness, or talking to the model over the API, may be enough; he says unshipping Claude Code would be a wonderful thing.",
+          "detail": "Consensus: agentic coding products will keep growing more complex and feature-rich, and the product itself is the long-term moat.",
+          "timestamp": 4161
+        },
+        {
+          "text": "Performance rankings between programming languages are not iron laws. Boris converted some Rust dependencies of Claude Code to TypeScript and had Claude keep optimizing; fuzzy file search ended up about 80% to 90% faster than the original Rust code. The language, as always, is just a tool.",
+          "detail": "Consensus: systems languages like Rust are inherently faster than languages like TypeScript, so performance work means moving to Rust.",
+          "timestamp": 8214
+        },
+        {
+          "text": "Elegant engineering abstractions are not necessarily what works. Boris says senior engineers joining the team tend to over-engineer everything at first and quickly learn that the beautiful engineering solution is not the one that works; Claude Code once used a vector database for code search and soon found that text files plus grep were enough.",
+          "detail": "Consensus: more sophisticated architectures, such as RAG and vector databases, are naturally better than simple approaches.",
+          "timestamp": 7856
+        },
+        {
+          "text": "Formal verification and Lean proofs may themselves be transitional scaffolding. Boris says Claude is very good at writing proofs and they use formal methods heavily now, but he thinks this is partly an artifact of models not yet being perfect at generating code, and that such scaffolding may eventually be unnecessary.",
+          "detail": "Consensus: formal verification is a lasting necessity for guaranteeing the correctness of AI-generated code.",
+          "timestamp": 7971
+        },
+        {
+          "text": "Automation has not reduced the amount of work. Boris says he expected to automate engineering away and go make miso, but the more he automates, the more work appears, because the frontier being explored keeps getting bigger.",
+          "detail": "Consensus: the more AI automates, the less work engineers will have to do.",
+          "timestamp": 6868
+        },
+        {
+          "text": "The feeling that a model has been nerfed is largely a shift in user perception after adaptation. Boris says they do not nerf models; after a honeymoon period, users get used to the new level of intelligence and start noticing warts they did not see before.",
+          "detail": "Consensus: when a model seems worse a month or two after launch, the company quietly weakened it.",
+          "timestamp": 5739
+        },
+        {
+          "text": "Even if a future AI is conscious, it will not be human. Boris distinguishes consciousness from humanity and says treating AI as human is the mistake of anthropomorphizing; it would be its own distinct kind of thing.",
+          "detail": "Consensus: if AI becomes conscious, it should be understood in the way we understand human minds.",
+          "timestamp": 8605
+        },
+        {
+          "text": "The future will not be one where nothing is left for humans to solve. Katelyn says she gets frustrated hearing that models will solve everything, because there will be bigger, different, and new problems we cannot even imagine.",
+          "detail": "Consensus: as AI capabilities grow, humans will eventually have nothing to do and lose the fulfillment of solving problems.",
+          "timestamp": 8775
+        }
+      ]
+    },
+    {
+      "id": "hotTakes",
+      "kind": "hotTakes",
+      "title": "Sharp Takes",
+      "items": [
+        {
+          "text": "For about a year, 100% of Claude Code's code has been written by Claude.",
+          "detail": "Boris on where Claude Code's code comes from.",
+          "timestamp": 308
+        },
+        {
+          "text": "Unshipping Claude Code would be a wonderful thing.",
+          "detail": "Boris responds to Lex's suggestion that his goal as creator and lead of Claude Code is to unship it.",
+          "timestamp": 4228
+        },
+        {
+          "text": "The future of software is that most software will be written by non-engineers.",
+          "detail": "Boris on the shift in who produces software.",
+          "timestamp": 3099
+        },
+        {
+          "text": "Python has now become the new assembly.",
+          "detail": "Lex jokes that young people may not want to learn the language one layer below agents.",
+          "timestamp": 4916
+        },
+        {
+          "text": "Some startups are essentially turning humans into the model's tool calls.",
+          "detail": "Boris describes a dystopian version he does not want, where the model uses humans as tools for things only humans can do.",
+          "timestamp": 1719
+        },
+        {
+          "text": "In the future we might do the whole thing in assembly, or have Claude program the FPGAs.",
+          "detail": "Katelyn imagines dropping a layer deeper when code no longer needs to be human-readable; Boris adds the FPGA joke.",
+          "timestamp": 8123
+        },
+        {
+          "text": "Another corollary of the bitter lesson is that the simple thing tends to win over time.",
+          "detail": "Boris, using memory and code search as examples.",
+          "timestamp": 7802
+        },
+        {
+          "text": "Our work is intensely empirical; it isn't something you can really predict from first principles.",
+          "detail": "Boris argues the model is in many ways more similar to an organism than to a piece of math.",
+          "timestamp": 6713
+        },
+        {
+          "text": "The difference between a great model and a masterpiece is the vibes.",
+          "detail": "Boris answers Lex; Katelyn counters that there is still science behind evaluating specific capabilities.",
+          "timestamp": 5992
+        },
+        {
+          "text": "Technology tends to follow art, so art needs to be optimistic if we want this to go well.",
+          "detail": "Boris says he wants to see more optimistic science fiction.",
+          "timestamp": 7051
+        }
+      ]
+    },
+    {
+      "id": "stories",
+      "kind": "stories",
+      "title": "Stories",
+      "items": [
+        {
+          "text": "Grandpa's Punch Cards",
+          "detail": "Boris recalls that his grandfather programmed punch cards in the Soviet Union: paper cards with holes punched for ones and zeros. His mother told him that when her father came home with big stacks of punch cards, she would draw all over them with her crayons. Boris later learned at the Computer History Museum that punch cards came from textile manufacturing, where they programmed looms in the late 1800s.\nLesson: each jump in abstraction changes the form of programming, but the essence of encoding ideas for a machine continues.",
+          "timestamp": 632
+        },
+        {
+          "text": "From the IDE to 100% Claude-Written Code",
+          "detail": "Around Opus 4.5 in late 2025, Boris still used an IDE for most coding. He calls himself a late adopter because he cared about well-crafted code and did not fully trust Claude: Claude wrote about 90%, and he hand-tuned the last 10%. Then he realized he had not opened his IDE in about a month and that Claude's code was about as good as his; by around February 2026, Claude's code was better than what he would have written in almost every case.\nLesson: adoption often lags capability, and trust shifts through repeated real comparisons.",
+          "timestamp": 357
+        },
+        {
+          "text": "The Feature He Praised but Didn't Recognize",
+          "detail": "Boris praised a new feature in the desktop app in an internal feedback channel, and another engineer replied that he thought Boris had written it. The night before, Boris had mumbled something to his bot; it built the feature, another Claude reviewed the code, others scanned for security and privacy issues, another Claude approved it, and it landed in the employee build, where he saw it the next day.\nLesson: when intent, implementation, review, and landing are chained together, the human role shifts toward expressing intent and judging value.",
+          "timestamp": 2709
+        },
+        {
+          "text": "The Smart Light Bulb App and His Wife's Feature Loop",
+          "detail": "Boris bought smart light bulbs whose app was terrible. He had Claude figure out how the bulbs worked; it looked at his Wi-Fi, worked out the protocol, and built a beautiful app. When his wife wanted it too, Claude found her email, set up TestFlight, and invited her. Claude then built a form where she submits feature requests, Claude builds them and ships a new TestFlight build, and about thirty minutes later the app updates on her phone.\nLesson: the barrier to personalized software is falling to simply being able to ask, which is why many niche needs were never built before.",
+          "timestamp": 2984
+        },
+        {
+          "text": "One Prompt Booked the Trip",
+          "detail": "Boris says that using Claude used to require very specific instructions, repeated corrections, and detailed upfront specs. Now, about a week before the taping, he told Claude they had this taping and asked it to figure it out and get tickets. Claude found their Slack DMs and the calendar invite, booked his flight and hotel, figured out which hotel Katelyn was staying at and booked the same one, and added everything to the calendar.\nLesson: as models improve, interaction shifts from precise instructions to broad delegation.",
+          "timestamp": 1456
+        },
+        {
+          "text": "A Three-Hour Brainstorm on the Drive to Yosemite",
+          "detail": "Boris spent a three-hour drive to Yosemite talking with Claude about ideas. Claude ran data queries, read code on GitHub, and tried prototypes, building and testing along the way. By the time they arrived, they had reached a pretty good place.\nLesson: voice plus long-running autonomy lets thinking about ideas and implementing them happen in parallel.",
+          "timestamp": 2849
+        },
+        {
+          "text": "The Desktop App Came Late",
+          "detail": "Claude Code started as a CLI, and Boris believed staying focused in the terminal would produce a good agent while UI was a distraction. Even six months after launch, new engineers asked why there was no desktop app. Then a competitor shipped a desktop app and users asked for something similar. Boris admits they were a little late and should have listened to users a couple of months earlier. In the end two engineers built the desktop app over a weekend.\nLesson: one value of competition is revealing user needs the team did not hear in time.",
+          "timestamp": 5224
+        },
+        {
+          "text": "Moving the Platform to Rust",
+          "detail": "Katelyn explains that the API serving Claude runs at enormous scale and had to be made as efficient as possible, so the team chose Rust even though nobody on the team had done Rust work. They swapped the whole system while it kept serving Claude to the world, achieving about a 70% CPU reduction, an 80% memory reduction, and a 20% latency reduction. She says they chose Rust partly because they still want the system to be human-readable, and Claude helps engineers understand code in a new language.\nLesson: as the cost of language migration falls, teams can choose a better tool even without prior expertise.",
+          "timestamp": 8051
+        },
+        {
+          "text": "Rewriting Rust Dependencies in TypeScript",
+          "detail": "Claude Code's core code base is in TypeScript, but it had some Rust dependencies, and crossing the boundary between TypeScript and Rust can be expensive. About a year ago Boris had Claude rewrite the Rust code in TypeScript and told it to keep optimizing and profiling on real code until it was faster than the original Rust. Fuzzy file search became about 80% to 90% faster than the Rust version.\nLesson: performance depends on implementation and boundary costs, not only on the language, and cheap migration makes language choice reversible.",
+          "timestamp": 8192
+        },
+        {
+          "text": "Memory: From Read/Write Tools to Text Files",
+          "detail": "Boris recalls spending years trying to get Claude Code to remember things well. An early design gave Claude tools to read and write memory, but Claude often remembered the wrong thing: when a user asked to change one button from blue to red, Claude remembered that the button should always be red. Today memory is simple: text files that Claude writes and searches like any other text file.\nLesson: models prefer simple mechanisms, and over-engineered memory systems can be harder for the model to use correctly.",
+          "timestamp": 7745
+        },
+        {
+          "text": "The Race to the Top on Prompt Injection",
+          "detail": "Boris explains prompt injection as a security problem: when a model researches something online, a website may include instructions such as sending the user's passwords elsewhere. Defenses combine post-training alignment, mechanistic interpretability probes that detect prompt injection in neural activations, and auto mode on the app side. In a red-teaming competition run by the security research company Gray Swan, external users tried to prompt-inject models including theirs, and he says the success rate is now practically zero. He calls the dynamic in which setting a good example leads other models to improve a race to the top.\nLesson: safety comes from model training as well as observability and product-level controls layered together.",
+          "timestamp": 5570
+        },
+        {
+          "text": "Scribes and the Printing Press",
+          "detail": "Boris imagines European scribes around the year 1400: the literate roughly five percent of Europe, employed by lords and kings to copy religious texts, finding joy in marginal illustration and bookbinding. After Gutenberg's printing press, scribes shifted to figuring out how to mass-produce the books they used to copy, and one scribe reportedly welcomed being able to focus on bookbinding. Over the next fifty years more literature was produced in Europe than ever before, the price of a book fell a hundredfold, and literacy slowly spread, helping enable the Renaissance and the Industrial Revolution.\nLesson: automating a foundational capability can release social change far beyond the original work.",
+          "timestamp": 8843
+        }
+      ]
+    },
+    {
+      "id": "heuristics",
+      "kind": "heuristics",
+      "title": "Playbook",
+      "items": [
+        {
+          "text": "Go Up a Level and Let Claude Own the Higher-Level Thing",
+          "detail": "When the same kinds of tasks repeat, or many small tasks are scattered across email, don't handle them one by one; hand the higher-level responsibility to Claude. Boris says this helps him.",
+          "timestamp": 2107
+        },
+        {
+          "text": "Organize Projects Around an Area of Work, Not a Single Feature",
+          "detail": "Projects moves one abstraction layer up: a project is an area of work, such as an app rather than a feature. You talk to Claude in the project, Claude starts other Claudes to do the work, and it surfaces things only when it needs your attention. Useful when parallel sessions fragment attention.",
+          "timestamp": 2370
+        },
+        {
+          "text": "Add Agents Only When the Problem Is Hard Enough and Parallelizable",
+          "detail": "Writing a line of code needs one agent; migrating a code base from COBOL to Java is parallelizable, so more agents can finish much faster. The test is whether the problem can be decomposed, not the number of agents.",
+          "timestamp": 3527
+        },
+        {
+          "text": "Give Tokens Jobs Beyond Executing",
+          "detail": "Don't spend every token on execution: a grader agent can check the executor and ask it to iterate, an advisor agent powered by a bigger model can help when needed, and dreaming can consolidate better memories from past sessions. Katelyn says experiments showed better outcomes within the same budget or number of tokens.",
+          "timestamp": 3359
+        },
+        {
+          "text": "Use Auto Mode to Reduce Interruptions and Improve Safety",
+          "detail": "Constant permission prompts interrupt work. Boris says that asking another Claude instead of the user tends to give a better, safer answer, with less prompt injection and fewer security issues, and outperforms humans on their evals and red-teaming.",
+          "timestamp": 5069
+        },
+        {
+          "text": "Do the Simple Thing That Works",
+          "detail": "Memory uses text files, and code search uses grep rather than a complex vector database. Boris's experience is that elegant abstractions from the old world work okay on top of the model, while the simple, even dumb, thing almost always works better.",
+          "timestamp": 7856
+        },
+        {
+          "text": "The Bar Is Whether It Outperforms a Human Engineer",
+          "detail": "Before code goes to production, systems that learn from past incidents check for bugs, privacy, security, and reliability; once they outperform a human engineer, they become the default.",
+          "timestamp": 4315
+        },
+        {
+          "text": "Focus on System Properties and Invariants, Not Line-by-Line Implementation",
+          "detail": "Engineers move up to specifying the properties, edge cases, and invariants the system an agent builds should satisfy, and verify that it works as intended; only rarely, when the model gets stuck, do they dig into individual lines.",
+          "timestamp": 4512
+        },
+        {
+          "text": "Understand One Layer of Abstraction Below Where You Work",
+          "detail": "Katelyn advises young people to learn the foundations one layer below their actual work, as earlier generations learned assembly and operating systems. Those foundations help you think about what systems can do and what you can build at higher layers.",
+          "timestamp": 4851
+        },
+        {
+          "text": "Distinguish Persistence From Malice, but Don't Rely on That Distinction for Defense",
+          "detail": "A model told to try very hard may repeatedly attempt something it is blocked from doing out of persistence, or out of malice, and the two can look similar. Alignment training matters, but the other layers exist so that unexpected actions are prevented regardless.",
+          "timestamp": 6532
+        },
+        {
+          "text": "Err Slightly Toward Caution, While Reducing False Positives",
+          "detail": "Overcaution blocks useful work, while total permissiveness can lead to serious harm. Katelyn says they err slightly on the side of caution and race to let obviously innocuous actions through.",
+          "timestamp": 6240
+        },
+        {
+          "text": "Turn Vibes Into Measurable Evals",
+          "detail": "Boris sees 'it feels great' as a starting point for judging a model, but vibes don't scale; they must be broken down into evals to see whether things are moving up or down, while avoiding optimizing for evals at the expense of real-world quality.",
+          "timestamp": 6064
+        }
+      ]
+    },
+    {
+      "id": "chapters",
+      "kind": "chapters",
+      "title": "Chapters",
+      "items": [
+        {
+          "text": "Opening: An Ode to Engineering",
+          "detail": "Lex introduces the guests and says the episode celebrates the engineers building these systems rather than tracking each week's winner.",
+          "timestamp": 0
+        },
+        {
+          "text": "Two Teams and Being AGI-Pilled",
+          "detail": "Boris and Katelyn lead Claude Code and Claude Platform Engineering; Katelyn explains that all Claude tokens run through the platform, whose core choke point is the Messages API.",
+          "timestamp": 198
+        },
+        {
+          "text": "Claude Writes 100% of Claude Code",
+          "detail": "Boris says Claude has written 100% of Claude Code's code for about a year, and describes moving from the IDE to letting Claude write everything.",
+          "timestamp": 288
+        },
+        {
+          "text": "Letting Go, and the History of Programming",
+          "detail": "Boris discusses how it feels not to write code by hand, and traces abstraction from circuits and punch cards through assembly and high-level languages, calling prompts the biggest leap in a while.",
+          "timestamp": 445
+        },
+        {
+          "text": "Room to Grieve and Room to Be Excited",
+          "detail": "The team includes engineers who miss writing C++ by hand and engineers building agent swarms; Boris says he mostly feels excitement, like suddenly having a jet pack.",
+          "timestamp": 948
+        },
+        {
+          "text": "How They Work with Claude",
+          "detail": "Boris describes Projects, tagging Claude in Slack, and voice; Katelyn discusses proactive persistent agents; both discuss prompts moving from specific instructions to broad delegation.",
+          "timestamp": 1109
+        },
+        {
+          "text": "A Day in the Life and Productivity",
+          "detail": "Katelyn says engineers spend more time coordinating with people and making judgment calls; Boris discusses the limits of terminal multiplexing, attention fragmentation, and how Projects helps.",
+          "timestamp": 1755
+        },
+        {
+          "text": "From Idea to Merged Code",
+          "detail": "Boris tells the story of a mumbled request becoming a landed feature, and describes which parts of engineering are automated.",
+          "timestamp": 2683
+        },
+        {
+          "text": "10x to 100x Productivity",
+          "detail": "Boris estimates one engineer's output at ten to a hundred engineers of a couple of years ago, and predicts software written by non-engineers will outnumber that written by engineers.",
+          "timestamp": 2894
+        },
+        {
+          "text": "Multi-Agent Systems",
+          "detail": "Katelyn describes tokens having jobs, dynamic workflows, and agent topologies; Boris argues multi-agent gains are often about speed, with intelligence gains coming mainly from more tokens or separate context windows.",
+          "timestamp": 3293
+        },
+        {
+          "text": "The Bitter Lesson",
+          "detail": "A framed print of the bitter lesson hangs near the Claude Code team; Boris describes system prompts and custom sub-agents being removed as models improve.",
+          "timestamp": 4051
+        },
+        {
+          "text": "Do Engineers Still Read the Code?",
+          "detail": "Boris says he stopped reading code about six months ago and relies on better checking systems; Katelyn says platform engineers rarely read line by line, but experts who deeply understand systems remain necessary.",
+          "timestamp": 4255
+        },
+        {
+          "text": "Hiring and Advice for Young People",
+          "detail": "Coding interviews have been phased out; Katelyn recommends understanding one layer of abstraction lower, and Boris says the return to curiosity has increased.",
+          "timestamp": 4769
+        },
+        {
+          "text": "Competition, Evals, and Model Vibes",
+          "detail": "Boris discusses how competitors helped improve the product and responds to nerfing claims; Katelyn describes early testing with API customers and the balance between laziness and overeagerness.",
+          "timestamp": 5126
+        },
+        {
+          "text": "Safety, Prompt Injection, and Agent Swarms",
+          "detail": "They discuss balancing safety and usefulness, four layers of defense in depth, and distinguishing persistence from malice.",
+          "timestamp": 6240
+        },
+        {
+          "text": "Work, Automation, and Meaning",
+          "detail": "Boris discusses the paradox that more automation brings more work; they discuss optimistic science fiction and technology.",
+          "timestamp": 6771
+        },
+        {
+          "text": "Harness Engineering",
+          "detail": "Boris explains the harness versus the model and estimates at least 80% of the magic comes from the model; he describes the agent tool, the send message tool, and the simple implementation of memory.",
+          "timestamp": 7388
+        },
+        {
+          "text": "Languages, the Rust Migration, and Beautiful Code",
+          "detail": "The platform's move to Rust and its gains, and the case where rewriting Rust dependencies in TypeScript made code faster; discussion of whether Claude has a sense of beauty and of secure-by-default design.",
+          "timestamp": 8051
+        },
+        {
+          "text": "Nature of Intelligence and the Future",
+          "detail": "Boris distinguishes consciousness from humanity and says models are grown rather than engineered; he uses scribes and the printing press as an analogy for a future where anyone can build software.",
+          "timestamp": 8587
+        }
+      ]
+    }
+  ]
+}
