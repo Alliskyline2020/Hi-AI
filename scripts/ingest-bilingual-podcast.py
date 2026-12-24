@@ -41,6 +41,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from dedup_sections import deduplicate_sections
 
 from json_repair import repair_json
 
@@ -351,7 +352,7 @@ def generate_bilingual_digests(slug: str, meta: dict, bilingual_segs: list[dict]
             '{"id":"stories","kind":"stories","title":"实战故事","items":[{"text":"...","detail":"...\\n启示：...","timestamp":0}]},'
             '{"id":"heuristics","kind":"heuristics","title":"经验法则","items":[{"text":"...","detail":"...","timestamp":0}]},'
             '{"id":"chapters","kind":"chapters","title":"章节脉络","items":[{"text":"...","detail":"...","timestamp":0}]}'
-            "]}\n\n逐字稿：\n" + tx_body
+            "]}\n要求：金句、非共识、暴论、经验法则各板块内部及跨板块之间严禁重复或改写同一原话/观点，每条必须独立且有增量信息。\n\n逐字稿：\n" + tx_body
         )
         zh_dig = extract_json(_digest_call(zh_prompt, 32768, api_key, tx_body))
         # long transcripts can still truncate the JSON; retry once, then again with a shorter body
@@ -363,6 +364,8 @@ def generate_bilingual_digests(slug: str, meta: dict, bilingual_segs: list[dict]
             print(f"    digest incomplete ({sorted(_need - _kinds)}), retry {_attempt + 1}", flush=True)
             _retry_prompt = zh_prompt.replace(tx_body, tx_body[: max(20000, len(tx_body) // 2)])
             zh_dig = extract_json(_digest_call(_retry_prompt, 32768, api_key))
+        if zh_dig.get("sections"):
+            zh_dig["sections"], _ = deduplicate_sections(zh_dig["sections"], is_en=False)
         zh_cache.write_text(json.dumps(zh_dig, ensure_ascii=False, indent=2))
 
     if en_cache.exists():
@@ -371,7 +374,7 @@ def generate_bilingual_digests(slug: str, meta: dict, bilingual_segs: list[dict]
         en_prompt = (
             "Translate this Chinese podcast digest JSON into crisp, publication-grade English.\n"
             "Return ONLY valid JSON with keys: title, guest, sections (exact same ids, kinds, item counts, timestamps; "
-            "contrarian `detail` MUST start with `Consensus: `; stories `detail` MUST use `\\nLesson: `). Zero Chinese characters.\n\n"
+            "contrarian `detail` MUST start with `Consensus: `; stories `detail` MUST use `\\nLesson: `; keep quotes, contrarian, hotTakes, and heuristics completely distinct with zero duplicate or near-duplicate items within or across sections). Zero Chinese characters.\n\n"
             + json.dumps(zh_dig, ensure_ascii=False)
         )
         en_dig = extract_json(_digest_call(en_prompt, 16384, api_key))
@@ -382,7 +385,7 @@ def generate_bilingual_digests(slug: str, meta: dict, bilingual_segs: list[dict]
                 clean.append(sec)
             elif isinstance(sec, str) and sec.strip():
                 clean.append({"kind": "", "title": sec.strip(), "paragraphs": [sec.strip()]})
-        en_dig["sections"] = clean
+        en_dig["sections"], _ = deduplicate_sections(clean, is_en=True)
         for sec in clean:
             sec["title"] = SEC_TITLE_EN.get(sec.get("kind", ""), sec.get("title", ""))
         summ = next((s for s in (en_dig.get("sections") or []) if s.get("kind") == "summary"), None)

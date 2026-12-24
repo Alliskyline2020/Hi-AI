@@ -12,6 +12,7 @@ import re
 import sys
 import urllib.request
 from pathlib import Path
+from dedup_sections import deduplicate_sections
 
 ROOT = Path(__file__).resolve().parent.parent
 POD = ROOT / "data" / "podcasts"
@@ -111,8 +112,10 @@ def main() -> None:
                     secs["summary"] = {"id": "summary-0", "title": "核心摘要", "kind": "summary", "paragraphs": paras}
                     ep["summary"] = "\n\n".join(paras)
                 continue
+            existing_texts = [it.get("text", "") for s in secs.values() for it in (s.get("items") or []) if isinstance(it, dict) and it.get("text")]
+            avoid_block = ("\n请严格避免与以下已有板块条目重复或同义改写：\n- " + "\n- ".join(existing_texts[:40])) if existing_texts else ""
             prompt = (f"下面是播客《{ep.get('title')}》的逐字稿节选。请只输出 {SPEC[kind]}。"
-                      f"timestamp 用逐字稿里方括号标注的秒数，只能引用真实出现的内容。\n\n{body}")
+                      f"timestamp 用逐字稿里方括号标注的秒数，只能引用真实出现的内容；各条目之间及与其他板块严禁重复。{avoid_block}\n\n{body}")
             items = parse_array(call(prompt))
             if not items:
                 print(f"  {kind}: empty, skipped"); continue
@@ -123,7 +126,7 @@ def main() -> None:
                               "timestamp": int(it["timestamp"]) if str(it.get("timestamp", "")).isdigit() else 0})
             secs[kind] = {"id": f"{kind}-{len(secs)}", "title": TITLE[kind], "kind": kind, "items": clean}
             print(f"  {kind}: +{len(clean)} items", flush=True)
-        ep["sections"] = [secs[k] for k in ORDER if k in secs]
+        ep["sections"], _ = deduplicate_sections([secs[k] for k in ORDER if k in secs], is_en=False)
         f.write_text(json.dumps(ep, ensure_ascii=False, indent=2) + "\n")
         print(f"{slug}: saved ({len(ep['sections'])} sections)")
 

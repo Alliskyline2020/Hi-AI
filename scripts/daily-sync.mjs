@@ -39,6 +39,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFile
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { deduplicateSections } from "./dedup-sections.mjs";
 import { applyGlossary, compileGlossary, isDisclaimer, parseDate, scrub } from "./ingest.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -520,6 +521,9 @@ function buildEpisode(pod, day, glossary, shows, report) {
   if (points.length) sections.push({ id: "takeaways-3", title: "关键收获", kind: "takeaways", items: points });
   const outline = (pod.outline || []).map(([a, b, c]) => ({ text: clean(a), detail: [clean(b), clean(c)].filter(Boolean).join(" · ") || undefined })).filter((it) => it.text);
   if (outline.length) sections.push({ id: "chapters-4", title: "章节脉络", kind: "chapters", items: outline });
+  const { sections: dedupedZhSections } = deduplicateSections(sections, { isEn: false });
+  sections.length = 0;
+  sections.push(...dedupedZhSections);
 
   const transcript = [];
   const speakers = new Set();
@@ -594,7 +598,7 @@ function buildEpisode(pod, day, glossary, shows, report) {
     const enCategory = POD_CATEGORY_EN[category] || "AI Frontier";
     const enTitle = scrub(e.title) || englishTitle;
     en = {
-      file: { displayTitle: enTitle, guest: scrub(e.guest || ""), category: enCategory, sections: enSections, summary: sum.join("\n\n"), title: enTitle },
+      file: { displayTitle: enTitle, guest: scrub(e.guest || ""), category: enCategory, sections: deduplicateSections(enSections, { isEn: true }).sections, summary: sum.join("\n\n"), title: enTitle },
       index: { englishTitle: enTitle, summary: sum.join("\n\n"), category: enCategory, guest: scrub(e.guest || ""), show: scrub(pod.show) },
     };
   }

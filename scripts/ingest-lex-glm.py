@@ -25,6 +25,7 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+from dedup_sections import deduplicate_sections, find_section_duplicates
 
 ROOT = Path(__file__).resolve().parent.parent
 POD_DIR = ROOT / "data" / "podcasts"
@@ -530,6 +531,7 @@ def generate_digest(raw_ep: dict, api_key: str) -> dict:
 2. 金句 12–18 条，暴论 8–14 条，实战故事 8–14 个（每条 detail 必须包含 `\\n启示：`），经验法则 10–16 条，章节脉络 10–18 章（按时间递增）。
 3. 每条 item 的 timestamp 必须是整数秒数，取自逐字稿中 `[MM:SS|秒数]` 的真实秒数。
 4. 每条 detail 精炼凝练（故事 80–120 字，其余 30–60 字），务必完整输出全部 7 个板块（不要中途截断）。
+5. 严格去重：金句（quotes）、非共识（contrarian）、暴论（hotTakes）、经验法则（heuristics）各板块内部以及跨板块之间严禁重复或同义改写同一观点/原话，每条必须对应逐字稿中不同的切入点或语句。
 
 完整逐字稿：
 {tx_text}
@@ -647,7 +649,14 @@ def generate_digest(raw_ep: dict, api_key: str) -> dict:
                             d["sections"].append(ts)
                 except Exception as te:
                     log(f"  Tail-section fill error: {te}")
+            if d.get("sections"):
+                d["sections"], _dedup_rm = deduplicate_sections(d["sections"], is_en=False)
+                if _dedup_rm:
+                    log(f"  Deduplicated {len(_dedup_rm)} overlapping items across ZH sections")
             errs = validate_digest(d)
+            _core_dups = find_section_duplicates(d.get("sections") or [], is_en=False)
+            if _core_dups:
+                errs.append(f"core section duplicates remain ({len(_core_dups)})")
             if not errs:
                 dig_path.write_text(json.dumps(d, ensure_ascii=False, indent=2))
                 return d

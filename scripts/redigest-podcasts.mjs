@@ -25,6 +25,7 @@ import { execSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { deduplicateSections } from "./dedup-sections.mjs";
 import { formatClock, isDisclaimer, scrub } from "./ingest.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -438,7 +439,7 @@ function buildStyleInstructions(style) {
 2. kind="contrarian", title="非共识"：items 数组，4–6 条真正反常识的判断。
    - detail 必须以「常见看法：」开头，具体、忠实地概括行业真实主流共识（严禁套用“主流做法是…的自然延续”等空洞废话！）；
    - text 是嘉宾针锋相对的判断与核心依据；
-   - 必须附带准确 timestamp（整数秒，来自原文对应片段）；严禁与核心观点逐字重复。
+   - 必须附带准确 timestamp（整数秒，来自原文对应片段）；严禁与核心观点、原话、关键收获在板块内或跨板块重复或同义改写。
 3. kind="viewpoints", title="核心观点"：items 数组，6–10 条，格式为「真实发言人：凝练的核心论断」，每条附准确 timestamp。
 4. kind="quotes", title="原话"：items 数组，5–8 条最值得反复品味的精选原话。
    - text 为洗去口语碎词但忠实原意的有力金句；
@@ -463,7 +464,7 @@ function buildStyleInstructions(style) {
    - timestamp：整数秒（必须真实对应逐字稿时间戳）。
 3. kind="contrarian", title="非共识"：items 数组，6–10 条全集最核心的反共识洞察。
    - detail：必须以「常见看法：」开头，精准、有说服力地写出行业/大众的真实共识（严禁出现“主流做法是…的自然延续”“常规叙事的延续”等偷懒模板！）；
-   - text：嘉宾针锋相对的反常识判断与核心论证；
+   - text：嘉宾针锋相对的反常识判断与核心论证（严禁与金句、暴论、经验法则重复或同义改写）；
    - timestamp：整数秒。
 4. kind="hotTakes", title="暴论"：items 数组，5–8 条直击要害、立场鲜明、让人拍案或引发争议的锐评。
    - text：10–35 字的一针见血断语；
@@ -640,6 +641,9 @@ function validateAndNormalizeSections(rawSections, style, maxTs) {
     }
   }
 
+  const { sections: dedupedSections } = deduplicateSections(sections, { isEn: false });
+  sections.length = 0;
+  sections.push(...dedupedSections);
   const kinds = new Set(sections.map((s) => s.kind));
   if (!kinds.has("summary")) throw new Error("Missing summary section");
   if (!kinds.has("contrarian")) throw new Error("Missing contrarian section");

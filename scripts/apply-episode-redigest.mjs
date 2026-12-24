@@ -11,6 +11,7 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { deduplicateSections } from "./dedup-sections.mjs";
 import { formatClock, isDisclaimer, scrub } from "./ingest.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -136,6 +137,9 @@ function validateAndNormalizeSections(rawSections, maxTs) {
     }
   }
 
+  const { sections: deduped } = deduplicateSections(sections, { isEn: false });
+  sections.length = 0;
+  sections.push(...deduped);
   const kinds = new Set(sections.map((s) => s.kind));
   for (const req of ["summary", "quotes", "contrarian", "hotTakes", "stories", "heuristics", "chapters"]) {
     if (!kinds.has(req)) throw new Error(`Missing required PKU gold-template section: ${req}`);

@@ -1,7 +1,7 @@
 {
   "title": "How to (Correctly) Automate AI Evaluation",
   "summary": "In this hands-on lesson, introduced by Hamel Husain and taught by computer science professor and AI Evals co-creator Shreya Shankar, the core topic tackles one of AI engineering's biggest pitfalls: how to correctly use AI to automate AI evaluation (evals). According to LangChain's annual report, output quality is the biggest blocker to putting agents into production. While vendors like LangChain, Braintrust, and Arize all pitch an end-to-end vision of 'dump your traces into an LLM and it will automatically find and fix errors,' Shreya cuts straight to the epistemology: evals can never be fully automated—'what counts as good for your product' lives only in the developer's taste and judgment, not in the log data. And if an external tool could truly fix your product end-to-end, it could fix every competitor just as well, erasing your moat entirely.\n\nAround the three-step eval lifecycle of Error Analysis → Measure → Improve, Shreya draws a clear division of labor between humans and AI: the further along the pipeline (quantitative measurement and prompt optimization), the more AI can shine—but the early error-analysis stage, which demands tacit taste, must never be outsourced to AI. She dissects the three most common mistakes engineering teams make: first, dumping S3 logs into Claude Code and asking vaguely for an evaluation (losing core taste signals, fabricating priorities, producing throwaway intermediate artifacts); second, reading the data only once instead of looping back repeatedly; third, applying a one-size-fits-all accuracy standard to every AI application. Using her own AI writing assistant—a case study in fighting 'AI slop'—she demos her open-source Error Analysis Skill live: the agent completes data exploration, feature-cluster sampling, visual coding, and a three-view review app in 4 minutes 42 seconds, while the human annotates selections in place and the AI monitors in real time, automatically synthesizes a taxonomy, and back-scans historical samples—covering both breadth and depth.\n\nIn the closing retrospective, Shreya and Hamel share striking field findings: teams are systematically benchmarking commercial automated eval platforms on real data, only to discover that general-purpose coding agents like Claude Code and Codex often surface failure modes more comprehensively and deeply than dedicated discovery platforms—because commercial tools are ultimately just someone else's prompts and lightweight scaffolding, while engineers using general agents with their own domain knowledge and custom data can close that gap entirely. The episode lands on a golden rule: let the data trigger the tacit taste in your head, articulate your judgment criteria by hand, then use AI as a high-speed lever that amplifies that judgment.",
-  "guest": "Shreya Shankar（计算机科学教授、AI Evals 课程联合主理人）",
+  "guest": "Shreya Shankar (CS Professor & Co-Instructor of AI Evals)",
   "sections": [
     {
       "id": "summary-0",
@@ -20,7 +20,7 @@
       "items": [
         {
           "text": "AI evaluation is epistemically impossible to fully automate — \"what counts as good\" lives in the developer's head, not in the trace logs.",
-          "detail": "Consensus: You can hook massive volumes of production agent logs into an LLM-powered auto-eval platform, and the model will figure out what's broken and fix it end-to-end. Shreya points out that key quality criteria — like \"AI slop\" — are隐性... replaced: are a matter of tacit taste you only recognize when you see it; logs contain none of your value judgments, so AI can never achieve fully autonomous discovery without humans.",
+          "detail": "Consensus: You can hook massive volumes of production agent logs into an LLM-powered auto-eval platform, and the model will figure out what's broken and fix it end-to-end. Shreya points out that key quality criteria — like \"AI slop\" — areimplicitly matter of tacit taste you only recognize when you see it; logs contain none of your value judgments, so AI can never achieve fully autonomous discovery without humans.",
           "timestamp": 105,
           "timestampLabel": "1:45"
         },
@@ -85,12 +85,6 @@
       "kind": "quotes",
       "title": "Pull Quotes",
       "items": [
-        {
-          "text": "The reason you can't fully automate AI evaluation is epistemological: what counts as 'good' for your product lives in your head, not in your traces.",
-          "detail": "Tearing down the myth of end-to-end automated eval tools at an epistemological level, showing that tacit human taste is irreplaceable. — Shreya Shankar",
-          "timestamp": 105,
-          "timestampLabel": "1:45"
-        },
         {
           "text": "If a tool could truly fully automate and fix your product for you, it could do the same for every competitor—your judgment is the only differentiation moat your product has.",
           "detail": "Exposing the commercial paradox of fully automated evals and pinpointing the core business value of developer taste. — Shreya Shankar",
