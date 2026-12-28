@@ -418,13 +418,21 @@ function readZh(file) {
   const re = /^@@(\d+)\|([^\n]*)\n/gm;
   const marks = [];
   let m;
-  while ((m = re.exec(text))) marks.push({ n: Number(m[1]), who: m[2].trim(), start: m.index + m[0].length });
+  while ((m = re.exec(text))) marks.push({ n: Number(m[1]), who: m[2].trim(), headerAt: m.index, start: m.index + m[0].length });
   const out = new Map();
   for (let i = 0; i < marks.length; i++) {
-    const end = i + 1 < marks.length ? marks[i + 1].start : text.length;
-    out.set(marks[i].n, { who: marks[i].who, zh: text.slice(marks[i].start, end).trim() });
+    // End the block where the NEXT header line begins (not after it), otherwise the
+    // next "@@N|Speaker" line leaks into this paragraph and shows up in the reader.
+    const end = i + 1 < marks.length ? marks[i + 1].headerAt : text.length;
+    out.set(marks[i].n, { who: marks[i].who, zh: stripZhMarkers(text.slice(marks[i].start, end)).trim() });
   }
   return out;
+}
+
+// Defensive: drop any stray "@@N|Speaker" header lines left inside a translated block.
+const ZH_MARKER_LINE = /^[ \t]*@@\s*\d+\s*[|｜][^\n]*$/gm;
+function stripZhMarkers(s) {
+  return String(s ?? "").replace(ZH_MARKER_LINE, "").replace(/\n{3,}/g, "\n\n");
 }
 
 function categoryOf(domain) {
