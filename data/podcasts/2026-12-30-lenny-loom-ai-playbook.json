@@ -1,0 +1,569 @@
+{
+  "slug": "2026-12-30-lenny-loom-ai-playbook",
+  "title": "Loom 的 AI 实战手册：Codex、Cursor 与小团队如何六周重建 Mac 应用",
+  "displayTitle": "Loom 的 AI 实战手册：Codex、Cursor 与小团队如何六周重建 Mac 应用",
+  "englishTitle": "Inside Loom’s AI playbook: Codex, Cursor, and tiny teams",
+  "show": "Lenny's Podcast（How I AI）",
+  "guest": "Zach Waugh（Loom 工程师）、Rick Messer（Loom 设计师）",
+  "date": "2026-12-28",
+  "category": "科技与产品",
+  "sourceLang": "en",
+  "summary": "本期《How I AI》于 2026 年 12 月 28 日发布，主持人 Claire Vo 专访 Atlassian 旗下 Loom 的工程师 Zach Waugh 和设计师 Rick Messer。两人原本只有六周时间证明开发原生 Mac 应用的价值，后来产品经理 Abhinav Singh 加入。他们没有等待完整设计，第一周就做出了可以录制视频的版本，并在六周内交付原型，最终推动产品取代已有约八年历史的 Electron 应用。\n\n访谈重点讨论了 AI 如何改变团队分工：Zach 用 Claude 快速搭建实时调试工具，让设计师自行调整摄像头遮罩；Rick 则直接提交代码修改，并把 Figma 更多地用于记录已实现的产品、引用苹果设计系统以及表达视觉想法。与此同时，团队需要在自由探索与生产质量之间取得平衡，避免无法审查的五万行代码提交，并通过 Datadog、Sentry 相关的自定义技能来排查录制故障和崩溃。\n\n面对内部和客户的反馈，Loom 选择重新审视每一个功能，删去不再需要的旧功能，并新增为智能体录制上下文的能力。在快问快答中，Zach 表示目前仍需人工审查代码、维护清晰架构；Rick 则强调，AI 让开发变得更快之后，设计师对低价值需求说“不”反而更加重要。",
+  "sourceUrl": "https://www.lennysnewsletter.com/p/inside-looms-ai-playbook-codex-cursor",
+  "sourceLabel": "lennysnewsletter.com",
+  "showId": "lennys-podcast",
+  "showName": "Lenny's Podcast",
+  "host": "Claire Vo（How I AI / Lenny's Podcast）",
+  "publisher": "Lenny's Newsletter",
+  "shelf": "其他播客",
+  "showRaw": "Lenny's Podcast（How I AI）",
+  "cover": "/covers/pod-2026-12-30-lenny-loom-ai-playbook.jpg",
+  "sections": [
+    {
+      "id": "summary-0",
+      "title": "核心摘要",
+      "kind": "summary",
+      "paragraphs": [
+        "本期《How I AI》于 2026 年 12 月 28 日发布，主持人 Claire Vo 专访 Atlassian 旗下 Loom 的工程师 Zach Waugh 和设计师 Rick Messer。两人原本只有六周时间证明开发原生 Mac 应用的价值，后来产品经理 Abhinav Singh 加入。他们没有等待完整设计，第一周就做出了可以录制视频的版本，并在六周内交付原型，最终推动产品取代已有约八年历史的 Electron 应用。",
+        "访谈重点讨论了 AI 如何改变团队分工：Zach 用 Claude 快速搭建实时调试工具，让设计师自行调整摄像头遮罩；Rick 则直接提交代码修改，并把 Figma 更多地用于记录已实现的产品、引用苹果设计系统以及表达视觉想法。与此同时，团队需要在自由探索与生产质量之间取得平衡，避免无法审查的五万行代码提交，并通过 Datadog、Sentry 相关的自定义技能来排查录制故障和崩溃。",
+        "面对内部和客户的反馈，Loom 选择重新审视每一个功能，删去不再需要的旧功能，并新增为智能体录制上下文的能力。在快问快答中，Zach 表示目前仍需人工审查代码、维护清晰架构；Rick 则强调，AI 让开发变得更快之后，设计师对低价值需求说“不”反而更加重要。"
+      ]
+    },
+    {
+      "id": "viewpoints-1",
+      "title": "核心观点",
+      "kind": "viewpoints",
+      "items": [
+        {
+          "text": "Claire Vo：借助 AI 工具重构分工后，工程与设计之间的交接摩擦大幅减少，小团队也能承担原本需要大团队推进的重构项目。"
+        },
+        {
+          "text": "Zach Waugh：让设计师直接进入代码调整细节，比在设计稿中逐项沟通圆角、字号和颜色节省大量时间。"
+        },
+        {
+          "text": "Rick Messer：改动越大，越容易因无法审查而被搁置，最终与主分支脱节。"
+        },
+        {
+          "text": "Zach Waugh：智能体会重复生成略有差异的功能代码，因此工程师仍需与智能体一起重构，保持架构整洁。"
+        },
+        {
+          "text": "Rick Messer：一个功能可以很快做出来，并不意味着它总体上能增加产品价值。"
+        }
+      ]
+    },
+    {
+      "id": "contrarian",
+      "title": "非共识",
+      "kind": "contrarian",
+      "items": [
+        {
+          "text": "Loom 团队先用 AI 直接构建可运行的应用，每天测试迭代；设计师甚至在第一个可录制版本出现时还没开始做设计。",
+          "detail": "常见看法：传统产品开发流程通常要求设计师先完成 Figma 设计稿，再由工程师按照设计实现。"
+        },
+        {
+          "text": "Rick 现在更多用 Figma 记录已经开发出来的产品，或快速表达难以用语言描述的交互，代码本身成为设计和探索的主要场所。",
+          "detail": "常见看法：Figma 被视为决定产品最终形态的唯一依据，代码只是设计的执行结果。"
+        },
+        {
+          "text": "团队发现，巨型代码提交会长期积压并逐渐过时，因此原型可以放手尝试，但生产代码必须拆小，确保能够审查和合并。",
+          "detail": "常见看法：AI 大幅降低编码门槛后，应欢迎设计师和非工程人员提交尽可能完整的大型功能改动。"
+        },
+        {
+          "text": "两位嘉宾认为，重建的价值恰恰在于重新质疑每个功能是否还有必要，舍弃长期闲置的功能，并创造面向智能体的新体验。",
+          "detail": "常见看法：借助 AI 重写旧产品，最稳妥的方式是把现有功能完整迁移到新的技术平台。"
+        },
+        {
+          "text": "Rick 认为，越是能够快速实现，就越需要对需求说“不”；快速不等于有价值，团队仍需判断哪些工作真正值得做。",
+          "detail": "常见看法：开发成本下降意味着团队应该接受更多功能创意，尽可能提高交付数量。"
+        }
+      ]
+    },
+    {
+      "id": "quotes-2",
+      "title": "原话",
+      "kind": "quotes",
+      "items": [
+        {
+          "text": "当下这个 AI 时刻最吸引我的地方之一，并不是我们写代码快了这么多，而是我们可以用截然不同的方式开展团队协作。",
+          "detail": "One of my favorite things about this moment in AI is not that we can write all this code so much faster, but that we can team a lot differently. —— Claire Vo",
+          "timestamp": 96
+        },
+        {
+          "text": "而 AI 确实是让我们能以足够快的速度完成这件事的唯一因素。",
+          "detail": "And AI was really the only thing that would let us do it fast enough. —— Zach Waugh",
+          "timestamp": 233
+        },
+        {
+          "text": "让他能够直接进入代码，节省了非常多的时间。",
+          "detail": "And it just saves so much time having him be able to get in the code. —— Zach Waugh",
+          "timestamp": 513
+        },
+        {
+          "text": "我们不想只是把之前的应用原封不动地复制一遍，再变成原生应用。",
+          "detail": "we didn't want to just make a carbon copy of the previous app, but have it be native. —— Zach Waugh",
+          "timestamp": 1264
+        }
+      ]
+    },
+    {
+      "id": "takeaways-3",
+      "title": "关键收获",
+      "kind": "takeaways",
+      "items": [
+        {
+          "text": "AI 让原生重写成为可行决策。",
+          "detail": "旧应用已有约八年，若新项目需要十八个月才能展示成果，管理层不会批准；几天到几周内做出可用版本，改变了投入产出的判断。"
+        },
+        {
+          "text": "为设计师定制实时调试工具。",
+          "detail": "针对摄像头前景与背景分离效果，团队借助 AI 创建可实时调参的工具，把原本需要反复编译的技术调整交给设计师直接判断。"
+        },
+        {
+          "text": "区分自由原型与可合并的生产代码。",
+          "detail": "原生项目下载 Xcode 工程即可运行，降低了设计师和产品经理贡献代码的门槛；但进入生产环境的提交必须足够小，便于人工审查。"
+        },
+        {
+          "text": "Figma 从设计前置环节转为交流媒介。",
+          "detail": "团队用 Figma 记录现有界面、保存营销所需素材，并引用苹果官方组件，把截图和链接作为提示词交给编程工具。"
+        },
+        {
+          "text": "用自定义技能扩大故障排查范围。",
+          "detail": "智能体可根据录制链接读取 Datadog 日志、生成 Sentry 每日崩溃报告，并分析特定版本的录制失败，团队还考虑让客服使用这些技能。"
+        },
+        {
+          "text": "重写产品时主动做减法。",
+          "detail": "Loom 没有逐项复制旧应用，而是结合使用数据决定保留哪些功能，并增加了录制屏幕、将上下文直接发送给智能体的新功能。"
+        }
+      ]
+    },
+    {
+      "id": "chapters-4",
+      "title": "章节脉络",
+      "kind": "chapters",
+      "items": [
+        {
+          "text": "开场与项目缘起",
+          "detail": "#1–11 · 介绍两人团队获得的六周重建任务，以及从 Electron 转向原生 Mac 应用的原因。"
+        },
+        {
+          "text": "调试工具与跨职能协作",
+          "detail": "#12–24 · 展示实时调试面板，讨论设计师提交代码、巨型代码提交和团队沟通方式。"
+        },
+        {
+          "text": "Figma 角色的转变",
+          "detail": "#25–36 · 介绍 Figma 如何用于记录产品、引用设计组件和演示摄像头浮窗吸附效果。"
+        },
+        {
+          "text": "从大型代码提交到生产可靠性",
+          "detail": "#37–46 · 反思巨型代码提交，介绍用 AI 技能排查录制失败和崩溃。"
+        },
+        {
+          "text": "用户反馈与产品取舍",
+          "detail": "#47–48 · 回顾产品反响、删减旧功能以及为智能体录制内容的新功能。"
+        },
+        {
+          "text": "快问快答与结束",
+          "detail": "#49–66 · 讨论人工代码审查、对需求说不，以及 AI 工具失效时的应对方式。"
+        }
+      ]
+    }
+  ],
+  "transcript": [
+    {
+      "speaker": "Claire Vo",
+      "text": "现在，似乎每个人和他们的老板都认为，有了 AI，你可以把整个应用彻底重写，而且既不花时间，也不需要多少人手。唉，很遗憾地告诉大家，这居然是真的。今天我们邀请了 Loom 的 Zach 和 Rick。他们接到的任务是，由两人组成的小团队彻底重建原生 Mac 应用。他们做到了，还打破了各种常规：Figma 该用在哪个阶段、如何获取反馈，以及谁有权提交 PR。我迫不及待想和大家分享这一期。内容很有启发性，也很有趣，节奏超级快。我们开始吧。",
+      "original": "Everybody and their boss seems to think that with AI, you can completely recode your full app and it'll take no time and no people. Well, I regret to inform you, it's true. Today, we have Zach and Rick from Loom who were charged with taking their little two-person team and completely rebuilding their native Mac app. They did it and they broke all the rules around where to use Figma, how to get feedback and who was able to open PRs. I can't wait to share this episode with you. It's inspiring, fun and super fast. Let's get to it.",
+      "timestamp": 0
+    },
+    {
+      "speaker": "Claire Vo",
+      "text": "本期节目由 Exa 赞助播出，",
+      "original": "This episode is brought to you by Exa,",
+      "timestamp": 32
+    },
+    {
+      "speaker": "Claire Vo",
+      "text": "Exa 是专为 AI 智能体打造的网络搜索引擎。现在，智能体搜索网络的次数已经超过人类，但它们进行搜索的方式，依赖的仍是为人类设计的过时搜索方法。Exa 从头构建了一个搜索引擎，让智能体能够高效得多地搜索全球数据。Cursor、Cognition、HubSpot 和 Revolut 等公司的智能体都信赖 Exa，用它来支持智能体的网络搜索；把搜索任务交给 Exa 后，最多可节省 95% 的 token 成本。你也可以把 Exa 的 MCP 直接接入 Claude 或 ChatGPT，获得更精准、更节省 token 的结果。访问 exa.ai/howiai 注册，即可获得 50 美元的免费 API 额度。再说一遍，网址是 exa.ai",
+      "original": "the web search engine built for AI agents. Agents now search the web more than humans do, but the way they search across the web relies on antiquated search methods designed for humans. Exa is building a search engine from the ground up that enables agents to search across the world's data much more efficiently. Agents at companies like Cursor, Cognition, HubSpot, and Revolut trust Exa to power their agents' web search, saving up to 95% in token costs when offloading their search tasks to Exa. You can also plug Exa's MCP directly into Claude or ChatGPT for sharper and more token-efficient results. Get $50 in free API credits when you sign up at exa.ai slash How I AI. That's exa.ai",
+      "timestamp": 34
+    },
+    {
+      "speaker": "Claire Vo",
+      "text": "斜杠 howiai。",
+      "original": "slash How I AI.",
+      "timestamp": 87
+    },
+    {
+      "speaker": "Claire Vo",
+      "text": "Rick、Zach，非常高兴你们能来到《How I AI》。欢迎二位。谢谢。",
+      "original": "Rick, Zach, I am so excited to have you join How I AI. Welcome. Thanks.",
+      "timestamp": 89
+    },
+    {
+      "speaker": "Zach Waugh",
+      "text": "谢谢邀请我们。",
+      "original": "Thanks for having us.",
+      "timestamp": 95
+    },
+    {
+      "speaker": "Claire Vo",
+      "text": "我觉得当下这个 AI 时刻最吸引我的地方之一，并不是我们写代码的速度快了这么多，而是我们能以截然不同的方式组建团队、开展协作。跟我们讲讲，你们是怎么开始这次小小的冒险，又是怎么在这方面做实验的？",
+      "original": "One of my favorite things about this moment in AI is not that we can write all this code so much faster, but that we can team a lot differently. Tell us how you all got to your little adventure and your experiments in this space.",
+      "timestamp": 96
+    },
+    {
+      "speaker": "Rick Messer",
+      "text": "今年四月，我加入了 Loom 团队。我之前在 Confluence，也就是 Atlassian 的另一款产品团队工作，所以对 Loom 来说还算新人。我以前做的是原生移动产品。Zach 则是因为一次收购加入 Loom 的，他之前做过一个原生 Mac 录制工作室项目。我们俩差不多同时进来，我记得 Zach 当时在问，我们什么时候做原生应用？因为那时我们只有一个 Electron 应用，同时供 Windows 和 Mac 使用。管理层觉得这是个机会，就像是：不如把 Rick 和 Zach 关进一个房间，看看他们能捣鼓出什么。后来产品经理 Abhinav Singh 也加入了，成为我们三人小组的一员。总的来说，这很有意思，因为他们给了我们六周时间，让我们拿出一个有说服力的东西，证明值得投资开发 Mac 应用。",
+      "original": "Back in April, I had joined the Loom team. I was coming over from Confluence, which is another Atlassian product. And so I was sort of fresh there and I had a background in native mobile products. Zach had joined the Loom team from an acquisition where he had previously worked on a native Mac recording studio. Project. So when we kind of both were in at the same time, I think, Zach, you were asking about when are we going to do a native app? Because we had just had an Electron app that was sort of serving between Windows and Mac. And leadership sort of saw that as an opportunity. Why don't we just put Rick and Zach in a room, lock them in a room, see what they come up with kind of deal? We did get a PM join us, Abhinav Singh, who has been part of our little trio as well. But in general, it was really interesting because they gave us six weeks to come up with something compelling. What convinced us to, to invest right in a Mac app.",
+      "timestamp": 115
+    },
+    {
+      "speaker": "Rick Messer",
+      "text": "我记得大概只过了第一周，或者说六天左右吧，Zach 就已经做出了第一个 DMG 安装包，真的可以用来录制 Loom 视频了。而我当时在设计上还完全没动笔。我就想，哇，这趟火车已经开出站了，我得赶紧追上。我甚至把他做的东西截了图，放进 Figma，再在 Figma 里重新画一遍。然后我想，我都不知道这么做有没有意义，我到底还需不需要这么做？不过，我们一开始基本上就是这样，来了一场速成课。Zach，你有什么要补充的吗？或者你能不能讲讲，我们为什么考虑放弃 Electron，给听众介绍一下背景？",
+      "original": "And I think it was only, it was like a first week or maybe six days, right. That, that Zach had gotten us back our first, you know, DMG file where you could actually record a loom. And I hadn't even put pen to paper on anything design wise. So I was like, Whoa, like this, this train is leaving the station. I need to catch up. And I even was like taking screenshots of what he had and dropping them in Figma. And then I would like be recreating them in Figma. And I'm like, I don't even know if this makes any sense to like, do I even need to do this or not? But yeah, that was kind of like the crash course of like how we kind of got started on this. Zach, anything to add or maybe anything you could say about why we were considering moving off of Electron to serve that up?",
+      "timestamp": 182
+    },
+    {
+      "speaker": "Zach Waugh",
+      "text": "好啊。我想每个人对 Electron 都有自己的看法，它对很多应用都有用，也确实很好地支撑了我们的产品。但我们的应用差不多已经有八年了。中间做过一些重新设计，可还是感觉是时候换一换了。我用 Mac 大概有二十年了，每天都在用，所以对 Mac 应用应该怎么运作有非常明确的看法。我一直想推动原生开发，但也觉得这事永远不可能获批。毕竟，已经有一个能用的应用了，还要为两个平台分别重写一遍，这可不容易说服别人。幸运的是，我们分享了一些想法后，管理层看到了其中的前景，也给了我们足够的时间。而 AI 是让我们能以足够快的速度完成这件事的唯一因素。如果我们说要十八个月后才能拿出东西，这事根本就不可能启动。",
+      "original": "Yeah, sure. I mean, I think, you know, everyone's got their opinion on Electron and it serves a purpose for a lot of apps and it's served us well. But, you know, our app was basically like eight years old. We've had some redesigns, but it was just kind of feeling like it was time. I am like, I've been using Mac for like I don't know, 20 years. So I was like, I have very strong opinions and I'm using it all day about how a Mac app should work. So I was always like, I wanted to push it for native, but I also didn't think that would ever get greenlit. You know, that's like, let's rewrite this app separately twice for two different platforms when we have a working app is like not easy to sell. But luckily, our leadership team could see the vision once we shared some ideas and gave us enough time. And AI was really the only thing that would let us do it fast enough. If we were like, we'll have something to show in 18 months, it would have been a non-starter.",
+      "timestamp": 233
+    },
+    {
+      "speaker": "Zach Waugh",
+      "text": "我们能够直接动手构建，而我一直算是产品型工程师，所以可以直接上手。我们不必先做设计，直接开始构建，做出我们认为它应该有的样子，然后每天快速来回迭代、测试和试用。",
+      "original": "The fact that we could build, and I've always kind of been a product engineer, so I could just jump right in. Like, we don't have to design it first. Let's just start building what we think it should work like. And then we'll go back and forth quickly, you know, every day testing it and trying it out.",
+      "timestamp": 286
+    },
+    {
+      "speaker": "Claire Vo",
+      "text": "你们从软件工程的角度是怎么做的？有没有发现一些技巧或窍门，能让这种开发方式变得更轻松一些，尤其是在有一定规模的公司和团队里？",
+      "original": "How did you approach things from a software engineering perspective? What were there any tips or tricks that you found have made this sort of development, you know, a little bit easier, especially in, you know, companies and teams of real scale?",
+      "timestamp": 300
+    },
+    {
+      "speaker": "Zach Waugh",
+      "text": "我现在会做很多调试工具，在 AI 出现之前，我是不会做这些的。比如现在，我们正在调整摄像头设置，我对遮罩的效果不太满意，也就是把前景和背景分离开来的效果。Claude 做了一整套调试工具，让我们可以实时调整所有这些数值。然后我可以直接发给 Rick，说：嘿，你来调调这些参数，直到摄像头效果让你满意为止。这样一来，迭代非常细小的地方就变得超级简单，否则我们很可能根本不会花时间去做这些。",
+      "original": "You know, something I do... is build a lot of debug tools now that I would not have done prior to AI. So we're tweaking our camera settings now and I didn't really like how the masking looked. That's like how you separate the foreground from the background. Claude built a whole debugging tool so we could tweak all these values live and then I could just send it to Rick and say, hey, just twist these knobs until the camera looks good to you. So these kinds of things that made it super easy to iterate on really small details that we otherwise probably would just not take the time to do",
+      "timestamp": 311
+    },
+    {
+      "speaker": "Claire Vo",
+      "text": "我很喜欢你展示的这一点。要调整这个功能，如果是软件工程师，首先得弄清楚，要做出一个好的遮罩，我需要了解哪些视频图像遮罩设置？这是第一个难题，我根本不知道有哪些设置。第二个难题是，你得坐在那里不断尝试：试试这个，再试试那个，一遍又一遍地编译，然后再调整。而且归根结底，这本来就不太属于你的专业领域，这个决定也不该由你来做。你希望 Rick 从设计的角度来决定，怎样才是对的。",
+      "original": "what I love about what you're showing is like one to tweak that thing as a software engineer you would have to be like what are all the like video image masking settings I need to understand in order to make a great mask challenge number one like I don't even know what those things are challenge number two you'd be sitting there being like try this thing try this thing like compiling it over and over and over and then tweaking it and then ultimately like it's not really your area like your decision right you want rick to make the decision of like this feels like the right thing from a design perspective",
+      "timestamp": 348
+    },
+    {
+      "speaker": "Rick Messer",
+      "text": "我记得 Zach 把这个发给我之后，我就开始调那些参数，终于调到了满意的程度。于是我截了个图，通过 Slack 发给他，说：看，这样效果就对了。他说，我可不想把这些数值一个个敲进去……我就说，那你为什么不直接把截图交给 AI，让它来做？结果他说：那你为什么不直接把截图交给 AI？我想，说得有道理。我当时已经……",
+      "original": "I like tell how zach sent this to me and then I was like changing the dials and then I got them just right and so I just took a screenshot of it and I slacked it over to him I was like hey this looks right and he's like I don't really want to punch all those in uh why don't you why don't I was like well why don't you just have why don't you just feed this screenshot to ai and tell it to do it and then he said why don't you just feed this screenshot to ai I was like that's a good point I'm already I'm already on",
+      "timestamp": 385
+    },
+    {
+      "speaker": "Claire Vo",
+      "text": "好吧，让我来当回架构师，往后退一步看。你们为什么不在这里加一个按钮，直接启动一个 Grok Build 会话？这样就既不用截图，也不用再去问 AI，点一下“写入代码”就行了。",
+      "original": "I mean okay but I'll be I'll be the architect I'll take a step back why don't you add a button in here that kicks off a grok build session so you neither have to screenshot nor ask ai you just click code this",
+      "timestamp": 415
+    },
+    {
+      "speaker": "Rick Messer",
+      "text": "“写入代码”，对，我就是这么想的。Zach，我们真需要 Claire 来出这个主意。",
+      "original": "code this I did we needed claire for this zach",
+      "timestamp": 433
+    },
+    {
+      "speaker": "Zach Waugh",
+      "text": "我最后没加那个按钮，不过我加了一个复制功能，可以直接复制这些数值，用新数值替换旧的，再看看差异。所以，至少我们已经过了那个阶段，但还有很长的路要走。",
+      "original": "I didn't end up adding since I did end up adding a copy so you can just copy and then replace these values um with the new ones and see what the diff is so uh yeah we've gone past that stage at least but um still have a way to go",
+      "timestamp": 436
+    },
+    {
+      "speaker": "Claire Vo",
+      "text": "这样一个高度迭代、高度探索性的设计过程，你们要怎样落到日常协作中？又如何与那些已经被授权、可以通过代码进行设计的工程和产品伙伴合作？",
+      "original": "how do you operationalize this like highly iterative highly exploratory design process with engineering and product partners that are empowered to design through code",
+      "timestamp": 450
+    },
+    {
+      "speaker": "Zach Waugh",
+      "text": "是的，这确实有难度，我们现在还在摸索，因为已经有很多人给这个应用贡献了代码。我的目标之一就是让大家能轻松地为应用做贡献。如果你下载我们的 Electron 应用，试着走一遍环境搭建流程，到第七步左右你大概就会说，嗯……算了，不弄了。而这个项目就是下载 Xcode 项目，打开，点运行，就能跑起来。所以我们要让贡献变得简单。之后，产品经理和设计师都参与了贡献。不过，也有很多人提交了五万行的 PR，我们一看就说，这肯定不能合并。早期我们收到了好几个这样的 PR。所以我们一直在找平衡：如果这只是个原型，那就随便折腾，怎么都行，把功能展示出来就好；还是说，这个东西是要进入生产环境的？",
+      "original": "yeah I mean it's been a challenge and we're figuring it out now because we we've had so many people contribute to the app you know it's kind of like one of my goals is to make it easy to contribute to the app because so many like you know You download, if you download our Electron app and you try to go through the setup process, you're going to, after like step seven, you're going to be like, um, um, forget it. So this is like download the Xcode project, open it, hit run. It works. So like making it easy to contribute. Then we've had PMs, we've had designers contribute, um, We've also, a lot of people dropped like 50,000 line PRs. And we're like, that's, we're not going to merge that, you know? So we're trying to find that. We've got a few of those in the early days. So we're like trying to find that balance of like, is this a prototype? Go nuts, who cares? Like do whatever, just show how it works. And then, or is this going to production?",
+      "timestamp": 464
+    },
+    {
+      "speaker": "Zach Waugh",
+      "text": "如果要上生产，我们就得精简内容，集中在能够合并、也能够审查的范围内。我们一直在努力寻找这种平衡。很多时候是我先开个头，然后 Rick 提交 PR，他自己调整各种细节。这样他就不用把设计定死在 Figma 里，再来说改改这个圆角、那个字号、这个颜色，或者动画的时间参数。他可以直接进代码里改。让他能直接修改代码，节省了非常多的时间。",
+      "original": "We need to slim it down. You know, we need to focus on like something that we can merge and actually review. So we've been trying to find that balance. A lot of times I'll start it off and then, you know, I'll just, Rick will open the PR and then he can tweak things, you know, so he doesn't have to lock up a Figma and then say, change this corner radius or this font size or this color or like timing values for an animation. You know, he can just go in there and do it. And it just saves so much time having him be able to get in the code.",
+      "timestamp": 513
+    },
+    {
+      "speaker": "Claire Vo",
+      "text": "Rick，也许你可以解释一下，你、Abhinav 和 Zach 具体是怎么保持步调一致的？",
+      "original": "Rick, maybe you can kind of like help clarify, how are you and Abhinav and Zach like, like tactically getting aligned?",
+      "timestamp": 541
+    },
+    {
+      "speaker": "Rick Messer",
+      "text": "我们确实有一个固定的周二例会，就是做个检查、开个站会。不过那时候项目已经获批了，另外还有两位工程师在支持我们。所以说实话，那个会更多是让大家围坐在一起，说说各自在做什么。当时事情已经变得太多，单靠来回沟通已经掌握不过来了。但在头两个月里，我可以说，我们根本没有这类会议。我们只有一个私密的 Slack 频道，只有实际参与开发的人在里面，我们就在那里非常紧密地迭代。另外还有一个公开的 Slack 频道，Atlassian 内部任何试用这个应用的人都可以进来给我们反馈。我们也在那里发消息，比如：今天周四，我们又发版了，这是本次更新的内容，大家觉得怎么样？",
+      "original": "Yeah, we did have one ritual meeting on Tuesdays just to kind of check and stand up. I think at that point, though, we were already greenlit on the project and we had two other engineers that were supporting. So to be honest, it was more about kind of getting a roundtable of what everyone was working on. This started becoming more than we could grok just back and forth. But in the first two months, I would say... we didn't have any anything of the sorts uh and we were just in we have just one slack channel that was like a private one for just the builders um and we we just iterated super tight there but then we had um an open slack channel that was for anyone that was trying the app um at atlassian and they could come in and give us feedback that's also where we would drop like hey it's thursday we're releasing again here's what's included what do you think and",
+      "timestamp": 550
+    },
+    {
+      "speaker": "Claire Vo",
+      "text": "Rick，在确定或探索这个应用实际是什么样、将来会变成什么样的时候，你们是如何使用 Figma 或代码作为唯一可信依据的？你和这些设计素材之间的关系发生了什么变化？",
+      "original": "And Rick, how did you use Figma or code as a source of truth or exploration for what the app actually is, was going to become? How did your relationship to your assets change?",
+      "timestamp": 607
+    },
+    {
+      "speaker": "Rick Messer",
+      "text": "这个问题很好。对我来说，感觉非常奇怪，就像整个世界颠倒过来了一样。不过我更倾向于在 Figma 里记录我们已经做出来的东西，因为并不是每个人都采用了这套工作流，尤其是营销之类的团队。他们会说：嘿，我们需要那个素材，你们的 Figma 文件在哪儿？所以，我这里有一个主要的文件，基本上就是按现在这样组织的。每开始梳理一个流程，比如选择录制区域，我都会先把截图放进来。如果我不确定该怎么称呼某个东西，比如这是一个提示框，我就直接附上苹果官方的设计系统。然后我会在里面搜索，比如输入“按钮”，看看这类组件是怎么构成的。也许再筛选一下，只看 macOS 26 的版本。对，然后我就把它放进来。我还会时不时参考类似这样的东西，复制链接，再进到我们现在都该称之为 Grok Build 的那个工具里。",
+      "original": "Yeah, great question. It was really weird, like upside down world for me. Um, but like one that I like is more preferential to like, kind of be documenting what we've done in Figma, because the thing is not everyone was in this workflow and especially like, uh, groups like marketing and stuff like, Hey, we need like that thing. Where can we find your Figma? I'm like, so I have my main kind of file right here, just kind of organized like this. And I would start each flow, like the selection area just by dropping like screenshots in here. When I wasn't sure about the nomenclature of like, you know, this is an alert. Okay. So I just basically attached, had to attach like the official Apple design system for it. And then I would go in and just type something like a button here to find out like how that is kind of put together. Maybe filter down to the macOS 26 one. Yeah. So then I would just kind of drop it in here and then I would occasionally reference like, I don't know, something like this and just kind of copy the link and then go into what we shall all now be calling Grok Build.",
+      "timestamp": 625
+    },
+    {
+      "speaker": "Rick Messer",
+      "text": "我还在努力习惯这个名字。哦，他们改名了。",
+      "original": "I'm trying to get used to that. Oh, they changed the name.",
+      "timestamp": 703
+    },
+    {
+      "speaker": "Claire Vo",
+      "text": "抱歉，给还不了解情况的人解释一下……说起来，时髦也得合群嘛。很遗憾，Cursor 现在叫 Grok Build 了。",
+      "original": "Sorry for those that are not. Hipped, you know, hip to be square. Cursor is now regretfully known as Grok Build.",
+      "timestamp": 707
+    },
+    {
+      "speaker": "Rick Messer",
+      "text": "对，对，我刚才莫名其妙停顿了一下。这是我现在正在迭代的一个循环，不过我可能会进来这里说：能不能参考这个来做窗口……",
+      "original": "Yeah, yeah. I have just a weird pause. So this is just a cycle that I'm iterating on right now, but I might come in here and say, can you reference this for the window",
+      "timestamp": 715
+    },
+    {
+      "speaker": "Zach Waugh",
+      "text": "侧面的窗口吗？随便吧。",
+      "original": "on the side? Whatever.",
+      "timestamp": 728
+    },
+    {
+      "speaker": "Rick Messer",
+      "text": "抱歉，我现在其实是在随口编一个示例提示词，但很多时候就是这样。我会大量地截图，然后把截图直接拖进提示词里。",
+      "original": "I'm sorry. I'm kind of making a fake prompt right now, but it was just like a lot of that. And I would just be doing tons of stuff where I'm just like screenshotting and dragging those into my prompts.",
+      "timestamp": 730
+    },
+    {
+      "speaker": "Claire Vo",
+      "text": "我喜欢这种做法，因为那套设计系统背后其实有大量的结构，而这些结构很难直接传达给大语言模型。你得写一大堆东西，比如我需要一个提示框，标题要这样，副标题要那样，我要带图标的版本，但不要带操作按钮的版本。而现在，你只需要说：应用的这个部分，用这个组件。这样一来，机器和机器之间可以进行高保真的沟通，而你作为人，就相当于在中间充当传递信息的桥梁。我觉得这非常强大。本期节目由 GiveDirectly 赞助播出。GiveDirectly 是一家非营利组织，直接把钱交到世界上最贫困的人手中，不附加任何条件。GiveDirectly 的模式意味着，你不必担心捐款去了哪里，也不必怀疑它是否发挥了作用。他们使用移动支付，这项技术让非洲各地的人们用普通手机就能收到现金。",
+      "original": "What I like about that is there's a lot of... actual structure behind that design system that would be hard for you to communicate directly into an LLM. Right. You have to like write out a bunch of stuff like I need an alert. The headline needs to be this. The sub headline needs to be that. I want the version with the icon, but I don't want the version with the action. And instead you can say like this component. For, you know, this part of the app. And then it gets that sort of like machine to machine communication can be very high fidelity, but you as a human can sort of like proxy it across. I think that's very powerful. This episode is brought to you by GiveDirectly, a nonprofit that puts money directly in the hands of the world's poorest people. No strings attached. GiveDirectly's model means you don't have to wonder where your donation goes and if it does any good. They use mobile money, a technology across Africa that lets people receive cash on a basic phone.",
+      "timestamp": 739
+    },
+    {
+      "speaker": "Claire Vo",
+      "text": "GiveDirectly 通过短信为人们注册并发放款项，而且 GiveDirectly 在运用 AI 方面也颇有创新。发生危机时，他们利用卫星图像和手机元数据找出受影响最严重的人，把紧急援助资金直接发到他们的手机上。AI 让他们能在几分钟内筛选海量数据，在数小时内而不是数周内送出援助。这就是我喜欢 GiveDirectly 这种模式的原因。它不仅简单、高效、有尊严，还借助移动电话技术，迅速把现金送到有需要的人手中。如果你是第一次听说 GiveDirectly，先别急着捐款，去 givedirectly.org/howiai 了解一下它是如何运作的。我看过之后，觉得非常受启发。网址是 givedirectly.org/howiai。我想知道，在开发过程的其他阶段，无论是 Zach 开始写代码之前，还是之后，你们有没有用 Figma 做过其他让你们感到意外的事情？",
+      "original": "GiveDirectly signs people up and pays them through a text message. And GiveDirectly is innovating with their use of AI. During a crisis, they use satellite imagery and cell phone metadata to find the people most impacted and send emergency cash straight to their phones. AI lets them sift through tons of data in a matter of minutes, getting aid out in hours, not weeks. That's what I love about GiveDirectly's model. It's not only simple, efficient, and dignified, it's building on mobile phone technology to get cash to people in need quickly. If you're just hearing about GiveDirectly, don't donate yet. Just go read up on how it works at givedirectly.org slash howiai. I did, and I found it really eye-opening. That's givedirectly.org slash howiai. I'm curious, were you using Figma for anything else that you found surprising on either end of the development process, like either before, you know, Zach was coding stuff or even after?",
+      "timestamp": 796
+    },
+    {
+      "speaker": "Rick Messer",
+      "text": "嗯，对，我想我最后用这些东西做了很多营销素材，也用来解释各项功能。比如这个，其实是我们最早做的东西之一。Zach 当时发布了最初的 DMG 安装包，是我的经理 Stu Smith 提出了建议。他说，我挺喜欢的，但我想让自己的小摄像头浮窗能够吸附到特定的象限里。Zach 先做了一个初始版本，然后我大致做了这个示意图，展示这些效果应该是什么样。所以我把 Figma 看作一个映照想法的界面，有时候我能在那里捕捉到一个用其他方式很难解释的想法。具体来说，当你拖动到某个区域时，会出现一些东西，我一直叫它们“幽灵洞”，这说法听起来挺怪的。我到现在也不知道该怎么称呼它们，但它们会出现……不，",
+      "original": "Uh, yeah, I guess I ended up using a lot of this for like marketing assets and like explaining what the features were. Like we have this, this was one of the first things we did actually, uh, Zach had kind of put out the, the initial DMG and it was actually my manager, Stu, uh, Smith who suggested, I just, I like it, but I want to be able to have my little camera bubble, like kind of like sit into like a specific quadrants. Um, and so, uh, Zach had an initial thing and then I kind of mocked this up to show like what they should be. So I kind of see Figma as like a, a reflecting surface, you know, sometimes like I can capture an idea there that's, difficult to to to explain um otherwise so uh just to illustrate what this is actually doing like as you drag to a certain area it kind of gives this I kept calling them ghost holes which felt like a weird thing to say I still don't know what we call these but like they like appear no",
+      "timestamp": 859
+    },
+    {
+      "speaker": "Claire Vo",
+      "text": "就叫这个吧，我们需要……",
+      "original": "call them that we need",
+      "timestamp": 927
+    },
+    {
+      "speaker": "Zach Waugh",
+      "text": "把这段剪掉吗？",
+      "original": "to edit that out?",
+      "timestamp": 928
+    },
+    {
+      "speaker": "Rick Messer",
+      "text": "当你把它们拖进一个小区域时，它们会咔哒一下吸附进去，让你可以完美地居中，或者正好放在角落之类的位置。这个小示意图只是我想向 Zach 展示，我觉得颜色、形状和位置应该采用什么样的参数。这东西我能不能只用 AI 来做？嗯，也许可以，但我也不确定。自己很快做出这个，并且能掌控所有细节，感觉很好。总之，就是这样。",
+      "original": "When you like drag them into a little area, then they kind of like click in so you can be like perfectly like centered or like perfectly in the corner or whatever. But this little thing was just me kind of like showing Zach what I thought the values should be. For the colors and the shapes and the positioning. So that was kind of something that like, could I have done that? Like just with AI? Yeah, maybe, but I don't know. I felt good to whip this up with like the amount of control over the nitty gritties. So anyway, yeah.",
+      "timestamp": 932
+    },
+    {
+      "speaker": "Claire Vo",
+      "text": "现在我有个重要的问题。如果你提交的 PR 里有太多粗制滥造的 AI 内容，会不会被罚进你的“幽灵洞”里反思一下自己做了什么？",
+      "original": "Now I have an important question. If you shipped a PR with too much slop in it, were you sent to your ghost hole to think about what you did?",
+      "timestamp": 965
+    },
+    {
+      "speaker": "Rick Messer",
+      "text": "对，绝对会。这个玩笑很好笑，但其实，我在这里学到的最……我觉得最棒的一课，也跟这有关。另一位设计师 Mark Jenkinson 在实际的网页分享页面等方面做了一些很出色的工作。他想给产品体验加一个演讲者备注功能。我看到后就说，我的天，老兄，这也太酷了。里面有各种各样的东西，但也引入了一些我们应用里原本没有使用的东西。我想我们当时没有用 Metal 之类的……Zach，你知道我指的是什么，总之应用里没用 Metal。而他引入了这些外部库之类的东西。从他请求合并到那时已经过了三十天，主要就是因为代码量实在太大了。",
+      "original": "Yeah, I was, uh, absolutely. Uh, that does a very funny joke, but actually like, that's probably like one of the most, I don't know, like the coolest thing that I've learned here is like, um, what we had, uh, another designer doing, doing some awesome stuff on like the actual like web, like share page and stuff, Mark, uh, Jenkinson. And he had a feature of a speaker notes that he wanted to add to um, the experience. And, uh, I saw it and I was like, Oh my gosh, dude, like this is so cool. And it had all sorts of things, but it had pulled in things that we weren't using in the app. Uh, I think we didn't have any like metal, whatever that means, Zach, we didn't have any metal in the app or whatever. Um, and it was like pulling in these like external libraries and stuff like that. And, um, it had been like 30 days since he had, had, um, asked for this to be merged in and it was just so much code.",
+      "timestamp": 975
+    },
+    {
+      "speaker": "Rick Messer",
+      "text": "我们得想办法把它拆开。我从中得到的教训是……最后我们还是把它合并进去了，效果也很棒。但我学到的是，改动越大，就越有可能被搁置而变得过时。大家会说，哇，五万行代码，我们现在没法审查，之后再看吧。然后它就变得和主分支脱节了，失去了相关性。还有一个技巧，Zach 可能都不知道自己教过我，就是：哦，你得做变基（rebase）。于是我说，好吧，就在 Cursor 里输入：你能帮这个分支做一下变基吗？它就做了。我说，好了，变基完成。所以，这对我也是一次不错的学习。",
+      "original": "We had to kind of like figure out how to break it up. And that's the learning lesson for me was just, we did get it in it and it's awesome. But the learning lesson for me was just like, okay, we've, the bigger it is, the bigger chance it's going to, it's going to end up, um, having to be stale and like, wow, we can't, there's 50,000 lines of code. We can't review that just yet. We're going to have to get to that later. And like, then it becomes like irrelevant to, um, to the, the, the main, um, branch and, uh, some, some trick that, um, Zach may not know that he taught me was, oh, you got a rebase. So I'm like, okay. So I'm like typing in, cursor I'm like can you rebase this branch and then they did it and I'm like okay we're rebased uh so yeah that was like a nice learning for me",
+      "timestamp": 1030
+    },
+    {
+      "speaker": "Claire Vo",
+      "text": "大家当心了，设计师们开始做变基了。",
+      "original": "watch out everybody the designers are rebasing I",
+      "timestamp": 1083
+    },
+    {
+      "speaker": "Zach Waugh",
+      "text": "我已经一年没处理过合并冲突了，感觉棒极了。我直接交给 Codex 就行。",
+      "original": "haven't had to resolve a merge conflict in a year now so it's been great I just have Codex to do it",
+      "timestamp": 1086
+    },
+    {
+      "speaker": "Claire Vo",
+      "text": "太棒了。Zach，你的 AI 工程技术栈里还有哪些东西？",
+      "original": "I love it zach what else is in your is your ai engineering stack",
+      "timestamp": 1092
+    },
+    {
+      "speaker": "Zach Waugh",
+      "text": "我们做了整个原型，效果很好。六周就交付了，当时我们还不知道接下来会怎样发展，原本以为只是为了探索而做点东西。等那段时间结束后，我们收到反馈，大家说：很好，什么时候发布给客户？于是我们意识到，现在进入另一种模式了。我们会继续沿用之前的工作方式，只是现在内部用户更多了。同时，我们也得弥补一些差距。Atlassian 有一万两千人，他们可能会使用这个应用，他们要完成自己的工作，而我们在努力开发这个新应用。所以我们又做了一些其他东西。比如，我在 Datadog 里查了几次日志之后，就开始编写技能（skills），专门用来排查这些问题。其中一个用途是调试录制问题。我这里就有一段故意录制失败的内容。",
+      "original": "We did this whole prototype and that was great. And we, you know, we shipped it in six weeks and we're like, we don't know whether, where this is going to go. We thought we were just building something to explore. And once we got the feedback after that period, people said, okay, great. When do we ship it to customers? So then we're like, oh, now we're in a different mode. You know, we're going to keep working like we have been doing what now we have more internal users and stuff. And then we have to like, kind of close the gap for like, you know, we have, you know, 12,000 people at Atlassian and they may be using it and they're trying to do their work and we're trying to build this new app. So we built some other stuff like, you know, if you're searching through Datadog logs a few times, I started building skills just to figure all this stuff out. So something I did like debug a recording. So I have like a purposely failed recording here.",
+      "timestamp": 1096
+    },
+    {
+      "speaker": "Zach Waugh",
+      "text": "如果有人说，嘿，我的录制失败了，这是我们绝对不能容忍的。我们必须把可靠性保持在尽可能高的水平。所以，一旦录制出了问题……因为运行环境、机器、操作系统版本和应用版本实在太多了，我就做了一些简单的技能，让智能体去把这些都弄清楚。有人录制失败时，可以把他的 Loom 链接发给我，智能体就能深入排查。趁它运行的时候，我可以展示一下这个技能。其实很简单，就是让它知道怎样查阅 Datadog，告诉它使用 CLI 或 MCP，看大家接的是哪一个，再告诉它要提取哪些字段，以及该怎么分析这个问题。现在它正在使用 Datadog CLI，会找到那段录制，加载所有相关日志，弄清楚这次录制出了什么问题。我们非常频繁地使用这个功能。还有一些其他东西，比如我每天都会运行一份 Sentry 报告，检查前一天有没有崩溃，看有没有需要我关注的问题。",
+      "original": "And, you know, somebody says, Hey, I, my recording failed. And that's something we just can't have. We have to keep our reliability as high as possible. So once something happens to recording, because there's so many varieties of environments and machines and OS versions and app versions, made just some simple skills to let the agents figure all this out. So somebody has a failure, they can give me the link to their loom. It can dig in and I can show this skill while that's working. But, you know, it's pretty simple. Just have something that knows how to go through Datadog and just, you know, give it a few of the tell it to use the CLI or the MCP, whatever people have hooked up and just tell it what fields to extract and how to think about this. You know, so now it's using the Datadog. CLI and it will go through and find that recording and then it will load all the relevant logs and figure out what went wrong in this recording. So we've used this to use this a ton, you know, some other things we have, like I have a daily Sentry report running to go through Sentry and find out any crashes from the previous day to see if there's anything I need to be concerned about.",
+      "timestamp": 1143
+    },
+    {
+      "speaker": "Zach Waugh",
+      "text": "我还有另一个技能，用来排查特定版本的录制失败问题。比如，我们准备在内部发布一个新版本时，可能想问：嘿，录制失败是不是变多了？在推向生产环境的过程中，我们密切监控的就是这类问题：录制可靠性如何？用户有没有遇到失败？情况怎么样？所以这两个技能都非常有帮助，能让任何人参与排查。我们还在考虑让客服支持团队也能运行这两个技能，他们不需要自己研究怎么看每一条日志，也不用判断这行日志是什么意思、是否相关，还是只是一个误导性的线索。所以，在进入生产阶段后，这类技能一直非常有价值。",
+      "original": "I have, you know, another skill to triage recording failures for a particular version. So if, you know, we want to ship a new version internally, we might want to say like, Hey, you know, are we increasing in recording failures? Like that's the kind of thing we, are monitoring closely as we ship to production is you know what's the recording reliability are people hitting failures you know what's going on there so both of these skills are just tremendously helpful to let anyone you know we're talking about having support be able to run these two and they don't need to figure out how to look at every log and figure out what's the meaning of this line is it relevant or is it like a red herring so yeah these kinds of skills have been um super valuable as we've gone into production",
+      "timestamp": 1212
+    },
+    {
+      "speaker": "Claire Vo",
+      "text": "再来看看另一面，产品的反响如何？目前进展怎么样？",
+      "original": "on the other side of the rainbow how was the how was the response how's how's the product going",
+      "timestamp": 1258
+    },
+    {
+      "speaker": "Zach Waugh",
+      "text": "进展非常好，我们收到了很多很好的反馈。当然，相比旧版本，我们做了巨大的改动，所以总会有一些人不太适应。但我们也做出了一些全新的功能。我们不想只是把之前的应用原封不动地复制一遍，再变成原生应用。所以，每一个功能我们基本上都会审视一下：我们为什么要有这个功能？将来还需要它吗？也许它已经不再适用了。此外，我们也开发了全新的功能，比如为智能体录制视频。你可以通过 Loom 录制屏幕、捕捉上下文，然后直接发送给你的智能体。这个功能很受欢迎。",
+      "original": "no it's been going great yeah we've got a lot of great feedback you know obviously there's we made massive changes from the um from the old version so there's always some people that are you know struggle with that and stuff but we've been able to build some brand new features you know like we didn't want to just make a carbon copy of the previous app, but have it be native. So really every feature we kind of looked at and says, why do we have this feature? Do we want this in the future? Maybe this is something that's no longer relevant. And then we also built, you know, like brand new features, like being able to record for agents. So you can record your screen and capture context and send that directly, you know, to your agent from a loom so yeah it's been um and that's been really well received",
+      "timestamp": 1264
+    },
+    {
+      "speaker": "Rick Messer",
+      "text": "就像 Zach 说的，做原生应用，我们本来完全可以简单复制粘贴一下，说：这是 Electron 应用，把它改成 Mac 原生的样子。但我们没有这么做。而且重新来过是可行的，因为我们只用了几天，而不是几周，就做出了第一个版本。最棒的地方在于，我也觉得大家可以考虑这样做：从头重建你的应用。你会放进哪些功能，又会舍弃哪些？我们逐一筛查了以前做的、但已经闲置了一段时间的功能，很多时候就直接说，这个我们不需要。所以，思考现阶段的最小可行产品应该是什么样，再去核对相关数据，这个过程非常酷。然后就能决定：对，这个不需要。我们就继续推进这个或那个功能。",
+      "original": "to build a native app like zach said like we could have just kind of done a little copy pasta hey here's the electron app make it mackey Um, but we didn't do that and it was practical because we were able to build like the first version in like a number of days and not weeks. Uh, but what the, the awesome thing with that is, and I think maybe a good like thing to consider doing is just rebuild your app from scratch. And what would you put in there? What would you not put in there waiting through previously built features that have just been kind of dormant for a while? We were just like, we don't need that. So it was really cool to think about what an MVP might look at at this point and then check the data on it. And then, yeah, we don't need that. Let's go forward with this or that.",
+      "timestamp": 1307
+    },
+    {
+      "speaker": "Claire Vo",
+      "text": "好了，Rick、Zach，今天聊得真的非常愉快。我想进入快问快答环节，然后就让你们两位结束。非常感谢你们抽出这么多时间。第一个问题是：在 AI 出现之前你就在做、现在仍然在做，并且你认为对自己这份工作很重要的事情是什么？先请 Zach。在工程方面，现在还有什么事情你仍然会做，而且做法和以前一样？",
+      "original": "Well, Rick, Zach, this was really, really fun. I want to get to lightning round questions and then get you two out of here. You've been so generous with your time. My first question is, what is something you're still doing now that you did pre-AI that you think is important in your function? So, Zach. In engineering like what are you still doing now that you're like it's the same",
+      "timestamp": 1354
+    },
+    {
+      "speaker": "Zach Waugh",
+      "text": "目前我们仍然在审查代码，PR 还是由人来审查。我们也有自动审查代码的工具，希望它们能把问题找出来，但我们仍然会尽量自己看，仍然努力维护代码质量。我还是会看大家提交的各种 PR，思考我们能构建哪些更好的抽象，让智能体更容易工作，免得它们重复造轮子。智能体很喜欢在代码里为同一个功能生成十份略有不同的副本，它们不太擅长识别这类问题。所以我现在会花一些时间，和智能体一起重构那些在多人贡献之后变得有点混乱的代码。就是这类事情：继续努力保持架构整洁，继续审查代码。不过，我希望用不了多久，智能体审查代码就能比我们做得更好，发现更多问题，也希望到时候我们能停止审查代码。",
+      "original": "for now we're still reviewing code um you know like prs are getting reviewed by humans um you know like we have code reviewers too that automatically do that you know and hopefully surface those things um but we're still trying to look at it still trying to maintain code quality I'm still looking at like you know people putting on various prs and seeing you know what better abstractions can we build for to make it easier for the agents? So they're not reproducing, you know, agents would love to just take, you know, 10 copies of the feature that are slightly different in the code, you know, so they'll, you know, not great at identifying that type of thing. So I do spend some time now just like going with agents through like, let's refactor some of this stuff that's getting a little bit, you know, messy after a bunch of people are contributing to it. So yeah, that kind of thing is still trying to keep the architecture clean and still reviewing code, but you know, hopefully not before long that the agents will review code better than we can and catch more things. And hopefully we can stop reviewing the code as well.",
+      "timestamp": 1377
+    },
+    {
+      "speaker": "Claire Vo",
+      "text": "Rick，你呢？",
+      "original": "So Rick, what about you?",
+      "timestamp": 1436
+    },
+    {
+      "speaker": "Rick Messer",
+      "text": "嗯，Zach 刚才说的时候我也在想。我们仍然会做设计评审之类的事情，这非常重要。不过我的答案会是一件我一直很喜欢做的事，而现在我有了更多条件去做，那就是说“不”，",
+      "original": "Yeah. I was thinking while Zach was talking about that and yeah, we still do crit design crit and things like that, which is super important. But I think the thing that I would, my answer would be something that I've always loved doing. And now I'm enabled to do it even more is say no",
+      "timestamp": 1440
+    },
+    {
+      "speaker": "Zach Waugh",
+      "text": "比如对一些事情……",
+      "original": "to things like",
+      "timestamp": 1455
+    },
+    {
+      "speaker": "Rick Messer",
+      "text": "就是说，这个我们不做。一件事能很快做出来，并不意味着它总体上真的会增加价值。这是一项很重要的技能，因为一般来说，拒绝事情比答应事情要难。所以我期待自己能说出：这个不重要，我们没必要做，还是算了吧，来看看还能做些什么别的。我喜欢说不。",
+      "original": "we're not doing that, you know, like just because it can be quick. Doesn't mean it's actually going to be an overall value add. And it's like an important skill to, it's harder to say no to things than it is to say yes to things in, in general. So that's something I look forward to being like, it's not, it's not important. We don't have to have to do that. Let's say no. And look at what we could do instead. I like saying no.",
+      "timestamp": 1456
+    },
+    {
+      "speaker": "Claire Vo",
+      "text": "太喜欢了。好，最后一个问题，我们问过每一位嘉宾：当 AI 不听你的话，没有按你想要的方式做变基时，你会怎么给它下提示词？你会大喊大叫吗？Rick，你给我的感觉不像是会大喊大叫的人，但我很好奇。",
+      "original": "I love it. Okay. Very last question. We ask everybody when AI is not listening, when it's not rebasing the way you want it to be rebased, how do you prompt? Are you a yeller? Rick, you don't strike me as a yeller, but I'm curious.",
+      "timestamp": 1479
+    },
+    {
+      "speaker": "Rick Messer",
+      "text": "谢谢。哦，天哪，我就是会大喊大叫的人，而且喊得特别多。我不知道在这张桌子上捶过多少次拳头了。不过我得说，现在这种情况少多了，因为这些工具已经好太多了。我确实会喊，而且可能以后还会继续喊。等我老了，我说不定会变成一个爱喊叫的老头，就像英文里说的 Old Yeller 那样。抱歉，忍不住开了个玩笑。但说真的，当我完全不知道该怎么办的时候，我就会去找 Zach：老兄，这个没成功，我该怎么办？",
+      "original": "Thank you. Oh my goodness. I am a yeller. I yell so much. I have banged my fist on this desk more times than I care, but I will say I do it so much less now. Like, um, Just because stuff has gotten so much better. And I do yell. I will probably continue to be a yeller. But as I get old, I may be an old yeller. Sorry, couldn't resist the joke. But truly, my thing is when I really don't know what to do, that's when I go to Zach. This didn't work, man. What do I do?",
+      "timestamp": 1496
+    },
+    {
+      "speaker": "Claire Vo",
+      "text": "你会上报找人。好，那 Zach，你又会怎么做？",
+      "original": "You escalate. Okay, well, then, Zach, what do you do?",
+      "timestamp": 1536
+    },
+    {
+      "speaker": "Zach Waugh",
+      "text": "我会让这些工具互相较劲。如果 Codex 说了些什么，我就会想，Claude 绝对不会这样对我。于是我回到 Claude 那里，Claude 会把它修好，反过来也一样。我会告诉它们：Claude 把这个弄砸了，你能修吗？通常，看到问题之后，我会另开一个新对话，用全新的上下文，稍微换一种说法，或者避开原来的问题。不过看起来，光是换个工具就能解决问题。",
+      "original": "You know, I just put the tools against each other. I'm like, you know, if Codex said something, I'm like, Claude would never do this to me. I'll go back to Claude and Claude will fix it or vice versa. And I'll tell them, you know, Claude messed this up. Can you fix it? You know, usually I think just starting a new thread with new context, I'll reword it slightly different after I've seen their problems or avoid it. But it seems like it fixes it just by switching tools.",
+      "timestamp": 1539
+    },
+    {
+      "speaker": "Claire Vo",
+      "text": "太有意思了。Rick、Zach，今天聊得超级开心。谢谢你们带我们了解你们所做的一切，以及你们俩是如何合作的。你们真是一对很棒的搭档。大家可以在哪里找到你们？我们可以怎样帮助你们？",
+      "original": "I love it. Well, Rick, Zach, this has been super fun. Thanks for walking us through all the stuff you've done and how you two work together. You make a great pair. Where can we find you guys and how can we be helpful?",
+      "timestamp": 1562
+    },
+    {
+      "speaker": "Rick Messer",
+      "text": "我就叫 Rick Messer，Instagram 和网上其他地方用的都是我的姓名。大家可以在那里找到我。Zach 呢？",
+      "original": "I am just Rick Messer, just my first last name on all the things like the Instagram and the internets. So you can find me there about Mr. Zach.",
+      "timestamp": 1573
+    },
+    {
+      "speaker": "Zach Waugh",
+      "text": "嗯，我在 Twitter 这些平台上叫 Zach Waugh。对我来说它仍然是 Twitter，不是 X。那个工具也应该还是 Cursor，而不是 Grok Build。他们一直想推行这些改名，但我就是不接受。对，Twitter 基本上是最好的地方，我平时最常待在那里。",
+      "original": "Yeah, I'm Zach Waugh on Twitter and those things. It's still Twitter to me, not X. It's going to be Cursor and not Grok Build. They keep trying to push these name changes, but I'm not going to take. But yeah, Twitter, that's pretty much the best place. That's where I hang out the most.",
+      "timestamp": 1586
+    },
+    {
+      "speaker": "Claire Vo",
+      "text": "也请大家试试 Loom 的原生应用。伙计们，这作品做得相当出色。",
+      "original": "And try out this Loom native app. It's pretty classy work, you guys.",
+      "timestamp": 1601
+    },
+    {
+      "speaker": "Rick Messer",
+      "text": "谢谢，非常感谢你，Claire。很感激，今天太棒了。",
+      "original": "Thanks. Thanks so much, Claire. Appreciate it. Awesome.",
+      "timestamp": 1608
+    },
+    {
+      "speaker": "Claire Vo",
+      "text": "好的，谢谢你们来到《How I AI》。",
+      "original": "Well, thanks for joining How I AI.",
+      "timestamp": 1610
+    },
+    {
+      "speaker": "Zach Waugh",
+      "text": "谢谢。再见。谢谢邀请我们。",
+      "original": "Thanks. Bye. Thanks for having us.",
+      "timestamp": 1613
+    },
+    {
+      "speaker": "Claire Vo",
+      "text": "非常感谢大家收看。如果你喜欢这期节目，请在 YouTube 上点赞并订阅，或者更好的是，留下评论分享你的想法。你也可以在 Apple Podcasts、Spotify 或你喜欢的播客应用上收听本播客。请考虑给我们评分和写评论，这能帮助其他人发现这个节目。你可以访问 howiaipod.com 查看所有节目，进一步了解本播客。我们下次再见。",
+      "original": "Thanks so much for watching. If you enjoyed the show, please like, and subscribe here on YouTube, or even better, leave us a comment with your thoughts. You can also find this podcast on Apple podcasts, Spotify, or your favorite podcast app. Please consider leaving us a rating and review, which will help others find the show. You can see all our episodes and learn more about the show at howiaipod.com. See you next time.",
+      "timestamp": 1615
+    }
+  ]
+}
