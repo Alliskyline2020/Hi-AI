@@ -1,0 +1,538 @@
+{
+  "slug": "2027-01-01-sequoia-harrison-chase-context-engineering",
+  "title": "上下文工程与运行底座：LangChain 创始人谈长程智能体如何跨越临界点",
+  "displayTitle": "上下文工程与运行底座：LangChain 创始人谈长程智能体如何跨越临界点",
+  "englishTitle": "Context Engineering Our Way to Long-Horizon Agents: LangChain's Harrison Chase",
+  "show": "Sequoia Capital — Training Data",
+  "guest": "Harrison Chase（LangChain 联合创始人兼 CEO）",
+  "date": "2026-12-28",
+  "category": "AI 前沿",
+  "sourceLang": "en",
+  "summary": "本期红杉资本《Training Data》于 2026 年 12 月 28 日发布，合伙人 Sonya Huang 与 Pat Grady 再次专访 LangChain 联合创始人兼 CEO Harrison Chase。距离双方首次访谈已过去 18 个月，Harrison 系统复盘了智能体从早期提示链、定制化认知架构，最终在 2025—2026 年跨越拐点、迈向“长程智能体（long-horizon agents）”与“运行底座（agent harnesses）”的演进路径。\n\nHarrison 指出，Claude Code、Deep Research、Manus 等产品的爆发本质上都采用同一个简洁算法——让大语言模型在循环中自主运行——但决定成败的关键是“上下文工程（context engineering）”，包括文件系统访问、上下文压缩（compaction）、子智能体协作与工具提示词设计。现阶段长程智能体的杀手级场景集中在编程、AI SRE、深度研究与升级客服等能够交付“高质量初稿（first draft）”的领域。\n\n在工程方法论上，他剖析了构建智能体与开发传统软件的根本分野：传统软件的事实来源在代码中，而智能体的逻辑很大一部分藏在非确定性的模型参数里，因此追踪记录（traces）成为新的事实来源、测试基础与团队协作中心。展望未来，他高度看好基于追踪记录自我迭代的“记忆（memory）”、睡眠时间算力（sleep-time compute）、同步与异步切换的工作区交互，以及以文件系统和代码沙箱为核心的通用智能体基础设施。",
+  "sourceUrl": "https://sequoiacap.com/podcast/context-engineering-our-way-to-long-horizon-agents-langchains-harrison-chase",
+  "sourceLabel": "sequoiacap.com",
+  "showId": "training-data",
+  "showName": "Training Data",
+  "host": "Sonya Huang、Pat Grady（红杉资本合伙人）",
+  "publisher": "Sequoia Capital",
+  "shelf": "其他播客",
+  "showRaw": "Sequoia Capital — Training Data",
+  "cover": "/covers/pod-2027-01-01-sequoia-harrison-chase-context-engineering.jpg",
+  "sections": [
+    {
+      "id": "summary-0",
+      "title": "核心摘要",
+      "kind": "summary",
+      "paragraphs": [
+        "本期红杉资本《Training Data》于 2026 年 12 月 28 日发布，合伙人 Sonya Huang 与 Pat Grady 再次专访 LangChain 联合创始人兼 CEO Harrison Chase。距离双方首次访谈已过去 18 个月，Harrison 系统复盘了智能体从早期提示链、定制化认知架构，最终在 2025—2026 年跨越拐点、迈向“长程智能体（long-horizon agents）”与“运行底座（agent harnesses）”的演进路径。",
+        "Harrison 指出，Claude Code、Deep Research、Manus 等产品的爆发本质上都采用同一个简洁算法——让大语言模型在循环中自主运行——但决定成败的关键是“上下文工程（context engineering）”，包括文件系统访问、上下文压缩（compaction）、子智能体协作与工具提示词设计。现阶段长程智能体的杀手级场景集中在编程、AI SRE、深度研究与升级客服等能够交付“高质量初稿（first draft）”的领域。",
+        "在工程方法论上，他剖析了构建智能体与开发传统软件的根本分野：传统软件的事实来源在代码中，而智能体的逻辑很大一部分藏在非确定性的模型参数里，因此追踪记录（traces）成为新的事实来源、测试基础与团队协作中心。展望未来，他高度看好基于追踪记录自我迭代的“记忆（memory）”、睡眠时间算力（sleep-time compute）、同步与异步切换的工作区交互，以及以文件系统和代码沙箱为核心的通用智能体基础设施。"
+      ]
+    },
+    {
+      "id": "viewpoints-1",
+      "title": "核心观点",
+      "kind": "viewpoints",
+      "items": [
+        {
+          "text": "Harrison Chase：上下文工程几乎概括了 LangChain 迄今所做的一切——从上下文压缩、子智能体通信到记忆管理，本质都是在长周期循环中把最恰当的上下文送入模型。"
+        },
+        {
+          "text": "Harrison Chase：大多数应用团队长远看不会自己从头打造运行底座，因为造底座比造框架难得多；真正决定差异的是高质量自有数据、API 以及将人类隐性业务模式沉淀下来的指令。"
+        },
+        {
+          "text": "Harrison Chase：纯异步智能体在现阶段行不通，用户需要在“异步并行派发多个长程智能体”与“进入共享工作区同步对话、实时检视文件状态”之间自由切换。"
+        }
+      ]
+    },
+    {
+      "id": "contrarian",
+      "title": "非共识",
+      "kind": "contrarian",
+      "items": [
+        {
+          "text": "嘉宾反共识：在 Terminal-Bench 2.0 等榜单上，模型厂商自研底座（如 Claude Code）并不总是第一；只要深刻理解模型训练时偏好的工具习惯并做好上下文工程，第三方团队同样能做出领先底座。",
+          "detail": "常见看法：主流共识：基础模型实验室掌握底层权重，因此最优秀的智能体运行底座必然由模型厂商垄断。"
+        },
+        {
+          "text": "嘉宾反共识：传统软件上线前开发者清楚代码会做什么，而智能体上线前行为不可完全预知；核心事实来源已从代码转向 traces，且需要把人类隐性工作流写成自然语言指令，因此没有旧思维定式的年轻开发者往往上手更快。",
+          "detail": "常见看法：主流共识：构建智能体与开发传统软件一样都是敏捷迭代，资深传统软件工程师可以无缝平滑迁移。"
+        },
+        {
+          "text": "嘉宾反共识：对当下的智能体应用公司而言，让编程智能体通过 CLI/MCP 拉取追踪记录并直接修改底座代码和提示词（配合人类审核），比押注强化学习更务实、见效更快。",
+          "detail": "常见看法：主流共识：让智能体持续变强的终极路线，是每一家应用公司都把评测结果当作奖励信号去做强化学习（RL）。"
+        },
+        {
+          "text": "嘉宾反共识：一次性、主题分散的泛聊天场景里记忆黏性很弱；记忆只有在高度重复的垂直工作流（如邮件代理）中不断改写工作指令，才会形成真正难以迁移的护城河。",
+          "detail": "常见看法：主流共识：通用聊天产品（如 ChatGPT）的记忆功能是核心护城河，能显著提升所有用户的留存黏性。"
+        },
+        {
+          "text": "嘉宾反共识：现阶段模型在代码沙箱与文件系统上的成熟度远超浏览器操控；且交互上不能只做纯异步，必须结合可检视共享状态的同步对话工作区。",
+          "detail": "常见看法：主流共识：未来通用智能体的核心交互界面是模拟人类点击网页的浏览器操控（browser use）和纯异步后台托管。"
+        }
+      ]
+    },
+    {
+      "id": "quotes-2",
+      "title": "原话",
+      "kind": "quotes",
+      "items": [
+        {
+          "text": "“上下文工程”这个词太贴切了，我真希望是我发明的。它实际上精准地概括了我们在 LangChain 做过的所有事情，尽管我们当时还不知道有这个词。",
+          "detail": "Context engineering is such a good term. I wish I came up with that term. Like, it actually really describes everything we’ve done at LangChain without knowing that that term existed. —— Harrison Chase"
+        },
+        {
+          "text": "只要你能找到这样一种产品形态：让智能体长时间自主运行，最终交付一份高质量的初稿，在我看来这就是当下长程智能体的杀手级应用。",
+          "detail": "So if you can find these framings where they run for a long period of time but produce, like, a first draft of something, those to me are the killer applications of long-horizon agents right now. —— Harrison Chase"
+        },
+        {
+          "text": "传统软件的唯一事实来源在代码里；而对于智能体，事实来源变成了代码与追踪记录的结合，追踪记录正是你观察事实来源的窗口。",
+          "detail": "That means that the source of truth for software is in code, and for agents it’s a combination now of code, and traces are where you can see the source of truth. —— Harrison Chase"
+        },
+        {
+          "text": "至于文件系统，我已经是彻头彻尾的“文件系统信徒”了——我认为无论以何种形式，智能体都应该拥有某种文件系统访问权。对于代码执行，我大概也有 90% 的确信度。",
+          "detail": "File systems, I’m completely file system pilled. I think in some form agents should have access to some file system. Coding, I may be not as pilled, but I’m probably maybe 90 percent there. —— Harrison Chase"
+        }
+      ]
+    },
+    {
+      "id": "takeaways-3",
+      "title": "关键收获",
+      "kind": "takeaways",
+      "items": [
+        {
+          "text": "“生成初稿”是当下长程智能体的杀手级产品形态。",
+          "detail": "由于智能体尚未达到“九个九”的可靠性，但已能在长周期内完成海量工作，最容易跑通的是先产出高质量初稿、再由人类复核的场景，如提交代码 PR、AI SRE 排查故障、金融深度研究与复杂客服工单交接。"
+        },
+        {
+          "text": "从“框架（framework）”迈向“运行底座（harness）”。",
+          "detail": "框架提供无预设倾向的抽象层，而运行底座“内置电池”，自带任务规划、上下文压缩、文件系统读写与数百行精细提示词。任务特异性正从写死的代码流程转移到自然语言指令与工具组合中。"
+        },
+        {
+          "text": "追踪记录（traces）取代代码成为智能体时代的事实来源。",
+          "detail": "智能体在多轮循环后，第 14 步的上下文完全取决于前 13 步动态拉入的内容，无法单靠读代码预判行为。因此 traces 不仅是调试工具，更成为在线测试、评测校准（align evals）和开源协作的核心介质。"
+        },
+        {
+          "text": "用编程智能体拉取 traces 自动修复底座，比强化学习更快落地。",
+          "detail": "通过 LangSmith MCP 或 CLI，编程智能体可以直接拉取失败追踪记录、诊断问题并修改代码或提示词，形成人在回路中的准递归式自我改进，短期内对应用层公司比自建 RL 管线更具性价比。"
+        },
+        {
+          "text": "记忆在高频垂直工作流中构成真正的护城河。",
+          "detail": "一次性泛问场景（如普通聊天）对记忆黏性有限，但在邮件处理等高频重复工作流中，智能体通过交互反馈甚至“睡眠时间算力”持续更新自身指令文件，能显著降低开发者手动迭代成本并形成强迁移壁垒。"
+        },
+        {
+          "text": "文件系统是必选项，代码沙箱短期内远胜浏览器操控。",
+          "detail": "文件系统天然适合承接大体积工具输出与上下文压缩回查；面对海量长尾任务，让智能体在代码沙箱中编写并执行脚本，目前比直接操控浏览器（browser use）稳定且通用得多。"
+        }
+      ]
+    },
+    {
+      "id": "chapters-4",
+      "title": "章节脉络",
+      "kind": "chapters",
+      "items": [
+        {
+          "text": "开场与长程智能体拐点",
+          "detail": "#1–12 · 为什么长程智能体终于跑通，以及编程、AI SRE、金融研究与升级客服等“初稿型”杀手级场景。"
+        },
+        {
+          "text": "模型、框架与运行底座",
+          "detail": "#13–22 · 拆解模型、框架与“内置电池”的运行底座之别，探讨上下文压缩、文件系统与子智能体协作。"
+        },
+        {
+          "text": "智能体三代演进与代码通用性",
+          "detail": "#23–32 · 回顾从纯文本链、认知架构到循环底座的三大时代，探讨“所有智能体是否本质上都是编程智能体”。"
+        },
+        {
+          "text": "智能体开发 vs 传统软件开发",
+          "detail": "#33–40 · 非确定性黑盒带来的范式转移：traces 成为事实来源、在线测试、数据优势与年轻团队现象。"
+        },
+        {
+          "text": "评测、LLM 裁判与准递归自改进",
+          "detail": "#41–64 · 标注队列、对齐评测（align evals）、用编程智能体拉取 traces 自动改代码，以及睡眠时间算力。"
+        },
+        {
+          "text": "记忆护城河、同步/异步与代码沙箱",
+          "detail": "#65–75 · 邮件代理的记忆迁移痛点、共享工作区的同步/异步切换，以及代码沙箱为何领先于浏览器操控。"
+        }
+      ]
+    }
+  ],
+  "transcript": [
+    {
+      "speaker": "Harrison Chase",
+      "text": "大家从一开始就会用追踪记录（traces）来搞清楚底层到底发生了什么。而且这在智能体（agents）中的作用比在单次大语言模型（LLM）应用中大得多。因为在单次 LLM 应用里，如果模型给出了一个糟糕的回答，你非常清楚自己的提示词是什么，也清楚输入进去的上下文是什么，因为那是代码决定好的，然后得到一个输出。但在智能体里，它们是在不断循环运行的。你根本不知道第 14 步时的上下文会是什么样，因为前面的 13 步可能会拉进来各种意想不到的东西。所以说，本质上一切都是上下文工程（context engineering）。“上下文工程”这个词太贴切了，我真希望是我发明的。它实际上精准地概括了我们在 LangChain 做过的所有事情，尽管我们当时还不知道有这个词。而追踪记录恰恰能告诉你上下文里到底有什么，这一点至关重要。",
+      "original": "People use traces from the start to just tell what’s going on under the hood. And it’s way more impactful in agents than in single LLM applications. Because in single LLM applications you get some bad response from the LLM, you know exactly what your prompt is, you know exactly what the context that goes in is because that’s determined by code, and then you get something out. In agents, they’re running and repeating. And so you don’t actually know what the context at step 14 will be, because there’s 13 steps before that that could pull arbitrary things in. So, like, what exactly is—everything’s context engineering. Context engineering is such a good term. I wish I came up with that term. Like, it actually really describes everything we’ve done at LangChain without knowing that that term existed. But, like, traces just like tell you what’s in your context. And that’s so important."
+    },
+    {
+      "speaker": "Sonya Huang",
+      "text": "欢迎来到《Training Data》。Harrison，你是我们《Training Data》的第一位嘉宾。自从我们最初采访你以来，过去大约 18 个月里 AI 领域的发展突飞猛进，今天能把你请回节目真是太高兴了。围绕当下最热门的几个话题，我觉得没有人比你更有发言权。我们首先会聊聊长程智能体（long-horizon agents）和智能体框架底座（agent harnesses）——Pat 和我昨天刚发了一篇关于这个主题的博客，我知道你在这方面非常精通。\n\n接着我们会探讨构建长程智能体与构建传统软件有什么区别，以及你认为 LangChain 在这个生态中扮演什么角色。最后，我想和你开放式地聊聊未来。我觉得你几乎是凭一己之力比所有人都更早看到了智能体的机会——早从 GPT-3 时代开始你就看到了智能体的未来走向。所以能和你一起畅想未来，我非常期待。",
+      "original": "Welcome to Training Data. Harrison, you were our very first guest on Training Data. And the AI space has moved so quickly in the 18 months or so since we originally interviewed you, and so I’m delighted to get you on the show today. Topics of the moment, I think there’s nobody better than you to talk about some of these topics. We’re going to talk first about long-horizon agents and agent harnesses. Pat and I had this blog post on this yesterday. I know this is something that you are deeply fluent in.\n\nAnd then we’re going to talk about what’s the difference between building long-horizon agents versus building software, and the role that you see LangChain playing in that ecosystem. And then finally, I just want to chat with you about the future. I think you singlehandedly kind of saw the agent opportunity, I think, before anybody—you know, we were back in the GPT-3 days, and I think you see the future for what’s happening with agents. And so I’m just excited to chat with you open-endedly about the future as well."
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "我也非常兴奋。谢谢你们再次邀请我回来，这真是莫大的荣幸。我又要告诉我妈我又上这个播客了。",
+      "original": "I am really excited as well. Thank you guys for having me back. It’s quite an honor. I’ll tell my mom again that I’m back on the podcast.\n\nI am really excited as well. Thank you guys for having me back. It’s quite an honor. I’ll tell my mom again that I’m back on the podcast."
+    },
+    {
+      "speaker": "Sonya Huang",
+      "text": "[笑]太棒了。好，那我们先从长程智能体聊起。",
+      "original": "[laughs] Wonderful. Okay, let’s start with long-horizon agents."
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "是的，那真是个很棒的提法，你们的文章写得非常好。",
+      "original": "Yes, that was a great term. You guys wrote a great article."
+    },
+    {
+      "speaker": "Pat Grady",
+      "text": "Sonya 很擅长起名字。",
+      "original": "Sonya’s good at naming things."
+    },
+    {
+      "speaker": "Sonya Huang",
+      "text": "这背后的故事我们就不展开了。你怎么看？你赞同哪些观点，又有哪些不同意见？",
+      "original": "We’re not going to get into the backstory there. What do you think? What do you agree with? What do you disagree with?"
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "我觉得我非常赞同它们终于开始真正跑通了。其实从一开始，智能体的核心理念就是让 LLM 在一个循环里持续运行、自主决定下一步做什么——AutoGPT 本质上就是这样。这也是为什么它当年能一炮而红、激发了那么多人的想象力，因为它就是一个在循环里自主决策的 LLM。问题在于，当时的模型能力还不够强，围绕它们搭建的脚手架和运行底座（scaffolding and harnesses）也还不够成熟。\n\n而过去几年里，模型变强了，我们也对什么才是好的运行底座有了更深的理解，现在它们真的开始非常有效地工作了。你会发现这首先在编程领域爆发出来，也是目前起势最猛的领域，并正在向其他领域扩散。你可以把一个任务交给智能体——当然你仍然需要向它清楚传达目标，它也需要配备合适的工具等等——但它已经能够在越来越长的时间跨度内自主运行了。所以我认为“长程（long horizons）”这个框架非常贴切、非常好。",
+      "original": "I mean, I agree that they’re starting to finally work. I think, like, the idea of running an LLM in a loop and just having it go was always the idea of agents from the start—AutoGPT was basically this. Then this is why it took off and captured so many people’s imagination, because it was just an LLM running in a loop, completely deciding what to do. The issue is the models weren’t really good enough, and the scaffolding and harnesses around them weren’t really good enough.\n\nAnd I think the models got better. We learned more about what makes a good harness over the past few years, and now they start to really, really work. And you see this in coding first. And I think that’s the domain where they’re taking off the most, and that’s spreading to other domains. But you can give a task to an agent, and you still need to communicate to it what you want it to do and it needs to have the right tools and all of that, but it can actually operate for longer and longer periods of time. And so the long horizons framing of it, I think, is really, really apt and really, really good."
+    },
+    {
+      "speaker": "Sonya Huang",
+      "text": "太棒了。你最喜欢的长程智能体案例有哪些？另外，你觉得它们正在呈现出哪些形态？",
+      "original": "Awesome. What are your favorite examples of long-horizon agents? And I guess what shapes do you see them taking?"
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "编程领域显然是最多的，这也是我个人用得最多的场景。与编程相邻的，我觉得非常出色的一类应用是 AI SRE（站点可靠性工程师）。比如红杉投资的 Traversal，他们的 AI SRE 就可以在更长的时间跨度上持续运行。\n\n广义上的研究类任务——我其实也把 AI SRE 归为一种研究任务，因为它们接到故障事件后，要去深入翻查海量日志——研究类任务总体上非常适合智能体，因为它最终产出的是某件事物的“初稿”。智能体目前的问题在于，它们的可靠性还达不到“九个九”（99.9999999%），但它们可以在越来越长的时间跨度内完成海量工作。所以，只要你能找到这样一种产品形态：让智能体长时间自主运行，最终交付一份高质量的初稿，在我看来这就是当下长程智能体的杀手级应用。\n\n编程就是典型例子。写代码通常都是先提一个 PR（拉取请求），不会直接推送到生产环境——除非你在做 vibe coding，当然 vibe coding 现在也越来越好了。AI SRE 通常是把排查结果呈现给人类工程师，由人类来复核。报告生成也是如此，你不会直接把它群发给所有关注者，而是先看一遍、修改润色，它帮你完成初稿。我们在金融领域看到大量这类需求，这是一个巨大的研究类应用场景。\n\n再看客服领域，我们看到很多形态正在发生转变：最早的 AI 客服是一线即时响应，用户发一条消息，AI 立刻回复。这类场景依然存在且表现很好。但现在出现了新案例——Klarna 就是一个绝佳例子——转向人机协同。当一线响应解决不了、升级到人工客服时，不是直接把问题扔给人工去从头处理，而是先让一个长程智能体在后台运行，把所有来龙去脉整理成一份完整报告，再移交给人工客服（human agent）。顺便说一句，“agent”这个词在客服领域开始变得容易混淆了。",
+      "original": "So coding is the place where there’s the most. I think that’s the one that I probably use—yeah, that’s the one that I use the most. Adjacent to that, I think, like, really good ones are AI SREs. So Traversal, I think, is a Sequoia company, and they have an AI SRE that operates over longer time horizons.\n\nResearch in general—and I’d call AI SREs kind of research. Like, they’re taking an incident and they’re going and digging through logs. Research in general is a really, really good task, because it ends up producing like a first draft of something. And the issue with agents is they aren’t reliable to nine nines of reliability, but they can do a ton of work, and more and more work over longer time horizons. So if you can find these framings where they run for a long period of time but produce, like, a first draft of something, those to me are the killer applications of long-horizon agents right now.\n\nSo coding is an example of that. Like, coding you usually put up a PR. You don’t directly push to prod unless you’re vibe coding, which is also starting to get better and better. AI SREs usually surface it to a human who comes in and then reviews it. Report generation, you don’t send it out to all of your followers right away. You look at it, you edit it, it creates a first draft of something. So we see this in finance a bunch. This is a huge research opportunity.\n\nCustomer support, we see a lot of things pivoting from kind of like—the initial customer support was first line response, like someone messages, you just respond really quickly. And there’s still that, and that’s going great. But now there’s examples—Klarna’s a great example of this—where it’s like humans and AI working together. When the first line fails, you escalate to a human. You don’t just have the human handle it, you have this long-horizon agent run in the background, produce a report of everything that happened, and then hand it off to the agent there—to the human agent there. “Agent” starts to get confusing in customer support."
+    },
+    {
+      "speaker": "Pat Grady",
+      "text": "没错。[笑]",
+      "original": "Yeah. [laughs]"
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "所以我认为，所有这些场景里的杀手级用例，都是具备“生成初稿”这一概念的地方。",
+      "original": "So I think the killer use case of all of these is places where you have this first draft type of concept."
+    },
+    {
+      "speaker": "Sonya Huang",
+      "text": "那你觉得“为什么是现在”这个拐点，在多大程度上是因为模型本身已经强到足够好，又在多大程度上是因为大家在运行底座（harness）层面做了非常聪明的设计？甚至在回答这个问题之前，你能不能先帮听众界定一下，在一个智能体的实际构成中，你是如何区分“运行底座”和“模型”的？",
+      "original": "And then how much of the why now? Do you think is the models themselves are just so good versus people are doing really smart things on the harness side? And maybe even before we get to that, can you say a word for our listeners on how you frame the harness versus the model in terms of the actual composition of an agent?"
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "好的，我顺便把“框架（framework）”也放进来一起讲，因为早期我们就是这样定义 LangChain 的——它是一个智能体框架。而现在我们推出了 Deep Agents，我会把它称为一个智能体运行底座（agent harness）。大家经常问这几者之间到底有什么区别。\n\n模型（model）显而易见就是大语言模型本身，输入 token 和消息，输出 token 和消息。框架（framework）则是围绕模型建立的抽象层，让你能轻松切换不同模型，并为工具、向量数据库、记忆（memory）等组件提供抽象，但框架本身对具体怎么组织流程并没有强烈的既定主张（unopinionated）。它的价值更多在于抽象，这既有好处也有弊端。\n\n而运行底座（harness）则更像是“开箱即用、内置电池（batteries included）”。比如我们讲 Deep Agents 时，默认就给它内置了一个规划工具（planning tool）。也就是说，这个工具直接固化在底座里，背后带有非常明确的设计主张：我们认为就应该用这种方式来做事。\n\n此外我们还做上下文压缩（compaction）。长程智能体一跑就是很长时间，上下文窗口虽然越做越大，但终究不是无限的，跑到一定阶段就必须压缩上下文。具体怎么压缩？目前这方面有大量研究在进行。\n\n我们和许多同行给这些智能体配备的另一组核心工具，是与文件系统交互的工具——无论是直接读写还是通过 Bash。这部分其实很难和模型本身完全剥离开，因为现在的模型也在大量这类数据上进行训练。这形成了一种共同演进：如果回到两年前，我觉得我们不可能预见到“基于文件系统的运行底座”会是最优解，因为那时的模型并没有像现在这样在文件系统操作上受过大量训练。所以两者是相辅相成、共同演进的。\n\n因此我认为这是多方面因素叠加的结果。模型本身无疑在变强，推理模型帮了大忙；但与此同时，我们在上下文压缩、任务规划以及文件系统工具上的这些摸索也非常关键。所以我确实认为两者缺一不可。",
+      "original": "Yeah. And I’ll maybe bring in, like, framework as well, because I think early on, I mean, that’s how we described LangChain. That’s what a LangChain is. It’s an agent framework. And now we have deep agents, which I’d call an agent harness. And we get asked about what’s the difference?\n\nSo a model is obviously the LLMs, tokens, messages in, messages out. The framework would be abstractions around that, so making it easy to switch between models, adding abstractions for other things like tools and vector stores, memory and things like that, but pretty unopinionated about what actually goes in there. The value is more in abstractions, which can be good, can be bad.\n\nHarnesses are more like batteries included. So when we talk about deep agents, we’re talking about we actually give it a planning tool by default. So it has a tool that comes built into the harness. That’s pretty opinionated that this is the right way to do things.\n\nWe do compaction. So you have these long-horizon agents, they’re running for long periods of time. Context windows are larger, but they’re still not infinite. And so at some point you need to compact that. How do you do that? There’s a lot of research going on there right now.\n\nOne of the other sets of tools that we and a lot of people are giving to these agents are tools for interacting with the file system, whether directly or via Bash. And it’s kind of tough to separate from the models, because the models are being trained on a lot of this data as well. And so there’s this kind of evolution between, like, I don’t know if we could have known that these file system-based harnesses are the best thing. If we go back two years ago, I don’t think we could have known that, because models weren’t really being trained on that as much as they are now. And so they’re kind of evolving together.\n\nSo I think it’s a combination of things. The models absolutely are getting better. Reasoning models are helping a lot. But it’s also the fact that we’re figuring out all these [inaudible] around compaction and planning and these file system tools being really useful. And so I do think it’s a combination of both."
+    },
+    {
+      "speaker": "Sonya Huang",
+      "text": "我记得我们第一次录节目时，你把 LangGraph 形容为几乎就是智能体的“认知框架（cognitive framework）”。用这个角度来理解现在的运行底座，准确吗？",
+      "original": "I remember in that very first episode we did together, you described laying graph, I think, as almost the cognitive framework of the agent. Is that the right way to think about what the harness is?"
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "是的，我觉得很准确。我们的 Deep Agents 就是构建在 LangGraph 之上的，它是 LangGraph 的一种特定形态，设计主张非常鲜明，同时也更偏通用型。早期我们经常讨论通用架构与专用架构的区别，而现在我们观察到的趋势是：以前为了约束模型，很多针对特定任务的逻辑不得不写死在 LangGraph 的流程结构里；但现在，这些任务特异性正在转移到工具和自然语言指令（instructions）中。系统的复杂度其实并没有消失，只是转移到了自然语言层面。因此，编写、修改乃至自动更新这些提示词正成为核心环节，而底层的运行底座本身反而变得相对固定了。",
+      "original": "Yeah, I think that’s right. Yeah. So we build deep agents on top of LangGraph. It’s one particular kind of, like, LangGraph instance. It’s very opinionated. It’s more general purpose. And so I think early on we talked about general purpose architectures and more specific architectures, and what we’ve seen is that a lot of the specificity for tasks previously that might have been in LangGraph because you need to put more structure on the models, now that specificity is moving into the tools and the instructions. So there’s still the same level of complexity. It’s just in natural language. And so prompting and editing those prompts and maybe automatically updating those is becoming a part, but the harness is remaining a little bit more fixed."
+    },
+    {
+      "speaker": "Sonya Huang",
+      "text": "在运行底座这一侧，最难做好的是什么？你觉得独立公司真的能在“底座工程（harness engineering）”上做到出类拔萃吗？你在这方面比较欣赏谁？",
+      "original": "What’s the hardest thing to get right on the harness side? And do you think individual companies can actually excel at the harness engineering side of things? Who do you admire there?"
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "老实说，我觉得目前在底座工程上做得最好的，大多是编程领域的公司，因为这个领域起势最猛。你看 Claude Code，我认为它之所以如此受欢迎，很大一部分原因就在于它的运行底座本身。",
+      "original": "I think a lot of the companies that are doing the best harness engineering are coding companies, honestly. I think that’s the place where it’s taken off a bunch. I mean, you look at Claude Code, I would argue a big reason for the popularity of Claude Code is the harness itself."
+    },
+    {
+      "speaker": "Pat Grady",
+      "text": "顺便问一句，这是否意味着，由基础模型公司来打造运行底座，会比第三方创业公司更有优势？",
+      "original": "Does that, by the way, imply that harnesses are better built by foundation model companies than by third-party startups?"
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "我还不确定。我接下来本来要提的另一家公司就是 Factory，也是一家做 AI 编程的创业公司，你可以看看他们做的底座。Amp 是另一家编程公司，底座也做得非常出色。\n\n我觉得两边各有利弊。运行底座确实在一定程度上与模型绑定——未必是某一个具体版本的模型，而是某一个模型家族。比如所有 Claude 模型，Anthropic 会针对特定工具做微调；OpenAI 则会针对另一些工具做微调。我记得上次录节目时，我们聊过不同模型需要不同的提示词；同样地，不同模型家族也需要略有不同的运行底座。但它们之间也有共性：某种程度上都在使用文件系统。\n\n所以我其实没有定论，这是一个非常有意思的问题。我们看到目前几乎每一家做 AI 编程的公司，都在自己搭建运行底座。\n\n现在有各种各样的评测榜单，挺有意思的。如果你去看 Terminal-Bench 2.0——这大概是目前最热门的编程基准测试之一——你会看到榜单上分别列出了智能体底座和底层模型，你能清楚看到不同组合的性能差异。而且 Claude Code 并没有排在榜首。这说明确实存在差异，但并不必然意味着模型实验室就一定更擅长做底座。真正的关键在于你必须深刻理解模型的工作机制，那些潜心钻研如何围绕模型把底座打磨到位的人，完全可以在这上面拿到显著的性能增益。",
+      "original": "I don’t know. So the next company I was going to mention is Factory, which is another coding company. And I think you look at the harness they’ve done there. Amp is another coding company that has a really good harness.\n\nI think there’s pros and cons. There definitely is some aspect of the harness being tied to a model, and maybe not a specific model, but a family of models. So all Claude models, like, Anthropic fine tunes on some specific tools. OpenAI fine tunes on different ones. So I think probably when we were doing this last time, we maybe talked about how prompts need to be different for one model versus another. Harnesses also need to be slightly different for one family of things versus the other. But there are similarities: all of them use the file system in some sense.\n\nSo I think this is—I actually don’t know the answer to that. It’s a really interesting thing. We see that a lot of the coding—everyone who’s building a coding company is basically building their own harness right now.\n\nAnd there’s all these leaderboards, and you can see—it’s actually kind of interesting. If you go to Terminal-Bench 2.0, which I think is probably one of the more popular coding benchmarks right now, you can actually see they have the agent harness and then the model. And so you can see the variation in performance. And Claude Code is not at the top of that. So there’s differences, but I think it doesn’t necessarily mean that the model labs are better at it. It just means that you have to understand how the models work, and people who look at what makes a harness tick around the model can get some performance gains there."
+    },
+    {
+      "speaker": "Sonya Huang",
+      "text": "你觉得让一个运行底座“真正运转出色”的关键是什么？排在榜单最前面的那些团队，究竟在哪些方面做得特别好？",
+      "original": "What do you think goes into making the harness tick? What do you think the guys at the top of the leaderboard are doing exceptionally well?"
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "首先，肯定要深刻理解模型在训练时接触过哪些工具。比如 OpenAI 在 Bash 上做了非常重度的训练，而 Anthropic 则有一些非常明确的文件编辑工具，顺应模型的训练习惯去设计是重要一环。\n\n其次，上下文压缩（compaction）变得越来越关键。特别是当你开始执行长程任务时，上下文窗口很快就会被填满，这时候该如何处理是一个非常大的课题，目前有各种不同的应对策略，我认为这本身就是运行底座的核心组成部分。\n\n另外，所有这些底座也正是技能（skills）、MCP 和子智能体（subagents）开始发挥作用的地方，而且用法五花八门。据我所知，目前模型在训练阶段还没有被大量灌输关于 skills 或 subagents 的数据，这些概念还非常新。\n\n我们在自己的底座中就观察到一个典型问题：当你启用子智能体时，主模型必须和子智能体做好沟通，要把所有必要信息交代清楚，还得明确告诉子智能体最后必须把完整结果返回出来。因为底层机制是主智能体启动子智能体，最后只有子智能体的最终回复会被传回主智能体。\n\n我们曾见过一种常见的失效模式：子智能体辛辛苦苦做了一大堆工作，最后只回复了一句“请看我上面的工作结果”。结果传回给主智能体时，主智能体根本看不到上面的过程，只能一脸懵：“你在说什么？”所以，如何通过精细的提示词让这些组件顺畅协作，是底座工程的很大一块内容。无论是 skills、subagents 还是 MCP，所有这些运行底座里都藏着决定成败的提示词——你去看市面上一些优秀底座的提示词，动辄就有好几百行长。",
+      "original": "I think part of it is definitely understanding what tools the models trained on. So I think OpenAI trains really heavily on Bash. I think Anthropic has some explicit kind of file editing tools. And so I think leaning into that is part of it.\n\nCompaction is becoming more and more of a thing. So especially as you start doing longer horizon tasks, like, you start to fill up the context window. And so what do you do there is a really big question, and there’s a bunch of strategies for kind of like approaching that. I’d argue that’s part of a harness.\n\nI mean, so all of these harnesses also, this is where, like, skills and MCPs and subagents start to come into play as well. And you can use those in different ways. And I don’t know how—I don’t think a ton of skills or subagents are trained into the models yet. Like, those are still pretty new.\n\nAnd so one of the things that we see in our harness is, like, when you have a subagent, the main model needs to communicate with it well. It needs to give it all the appropriate information. It needs to let the subagent know that it needs to give it its final response out. So we would see some failure modes where the subagent—because basically what happens is you kick off the subagent and then only the final response is passed back to the main agent.\n\nAnd so we’d see some failure modes where the subagent would do a bunch of work, and then it would be basically like, “Look at my work above.” And then, you know, pass that back to the main agent and it can’t see it and it’s like, what are you talking about? And so that type of prompting to get these pieces to work together is a big part of it. So, like, skills, subagents, MCP, there are prompts in all of these harnesses that make them work well or don’t make them work well. And they’re hundreds of lines long if you look at some of the ones that are out there."
+    },
+    {
+      "speaker": "Pat Grady",
+      "text": "我想问一个关于演进历程的问题。你一直站在最前沿，观察大家如何围绕模型做工程化，让它们在真实世界里真正派上用场。如果我们用比较简化的视角回顾过去五年的重大拐点：ChatGPT 发布时，围绕预训练出现了一个大拐点；o1 发布时，围绕推理能力出现了第二个大拐点；而就在最近，随着 Claude Code 和 Opus 4.5 的出现，围绕长程智能体似乎迎来了第三个大拐点。\n\n在你的世界里——也就是围绕模型搭建各种外围系统、让模型在真实世界落地的领域——你会划分出不同的拐点吗？主要经历了哪些跃迁？我记得几年前我们聊的是“认知架构（cognitive architectures）”，而现在我们聊的是框架和运行底座。围绕模型的设计范式究竟经历了哪些大跨越？",
+      "original": "Can I ask you a question on how this has evolved? Since you’ve always been really kind of on the bleeding edge of what are people doing around the models to make them work in the real world, right? If we think about in our simplistic view on, like, what the big inflection points over the last five years have been, it feels like there was a big inflection point around pre-training when ChatGPT came out. It feels like there was a big inflection point around reasoning when o1 came out. It feels like just recently there’s been a third big inflection point around these long-horizon agents with Claude Code and Opus 4.5.\n\nIn your world, the world of all the stuff around the models that makes them work in the real world, would you have a different set of inflection points? Like, what have the major changes been? I remember we talked about cognitive architectures a couple years ago, and now we’re talking about frameworks and agent harnesses. What are the major leaps in sort of the design around the model? What have they been?"
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "我觉得大致可以分为三个时代。最早的阶段——也就是 LangChain 刚刚起步的时候——那时候还是纯文本输入、纯文本输出，甚至连对话式（chat-based）模型都还没有。没有工具调用（tool calling），没有内容块，更谈不上任何推理能力，模型非常非常基础。所以大家能做的最多就是单次提示词或者简单的链式调用（chains），根本不可能实现太复杂的流程。\n\n接着，各大模型实验室开始在模型中大量训练工具调用能力，并努力提升它们的思考和规划能力。那时它们还不够强，远不如今天的模型，但已经足够在关键节点决定下一步做什么了。于是，定制化的“认知架构”开始派上用场：你会在流程的特定节点明确问模型“这里该怎么办？”，然后按分支走下去，到了下一个节点再问“这里该怎么办？”。中间开始出现一些循环，但外围依然需要大量人工搭建的脚手架。\n\n然后就迎来了真正的拐点——具体是哪一天我也说不准，但我们大概是在今年六七月份注意到的：Claude Code 开始爆发，Deep Research 开始爆发，Manus 开始爆发。它们底层用的其实是完全相同的架构——就是一个在循环里不断运行的 LLM。但巧妙之处在于，运行底座的很大一部分其实就是上下文工程（context engineering）：无论是上下文压缩、子智能体还是技能（skills），本质上都是上下文工程。我们看到它们沿用了同样的核心算法，却在上下文工程上做出了巨大突破，当时我们就觉得：“哇，这太有意思了，跟以前完全不一样。”也就是从那时起，我们开始着手打造 Deep Agents。\n\n对于编程社区的很多人来说，真正切身感受到这一拐点大概是在 Opus 4.5 发布的时候。这也恰好赶上寒假，大家放假回家开始试用 Claude Code，突然惊觉它竟然已经这么好用了。",
+      "original": "So I think there’s maybe like three eras I would say. I’d say early on—and this is when LangChain was just started—like, these were still the raw text in, text out, not even chat-based models. And so they didn’t have any of the tool calling, they didn’t have any content blocks, any reasoning at all. They were really just really, really basic. And so the things that people were doing were mostly like single prompts or chains, and it wasn’t even possible to do anything that complicated.\n\nThen a lot of the model labs started training in a lot of the tool calling into the models, and they got really good at—or they tried to make them good at thinking and planning. And they still weren’t good yet. They sort of weren’t good as they are today, but they were good enough to decide what to do. And this is where the custom cognitive architectures would come more into play, because you’d ask it explicitly, like, “What do I do here?” But it was a very point in time. And then you go down this branch, and then “What do I do here?” And maybe there’s a loop, and there started to be some loops, but it’s still a little bit more scaffolding around it.\n\nAnd then there was an inflection point, and I don’t know where exactly that was. I would say I think we noticed it probably in June, July of this year, where we saw Claude Code taking off, Deep Research taking off, Manus taking off. And these all use the same architecture under the hood of just the LLM running in the loop. But, like, cleverly—like, a lot of hardness is context engineering. Like, everything around [inaudible], context engineering, subagents, context, skills, context engineering. So we basically saw them using the same core algorithm, but making just, like, improvements on context engineering. And we’re like, “Oh, that’s interesting. That’s pretty different than before.” And so that’s when we started working on deep agents.\n\nI think for a lot of people in the coding community, I think probably Opus 4.5 was when they started to really feel this. It might have also just coincided with winter break when everyone went home and started using Claude Code and realized how good it was."
+    },
+    {
+      "speaker": "Pat Grady",
+      "text": "没错。[笑]",
+      "original": "Yeah. [laughs]"
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "不过我觉得大概在十一、十二月前后，至少我个人感受到了非常明显的氛围转变（vibe shift）。大家开始意识到：你可以直接把高难度问题丢给这些系统，从而真正用上长程智能体。我也说不准具体是 2025 年初还是 2025 年底，但在某个节点上，模型终于足够强了，而那正是我们从“脚手架（scaffolds）”迈向“运行底座（harnesses）”的转折点。",
+      "original": "But I think around November, December, like, I think there has been this, at least I sense a pretty big vibe shift. And people just like, yeah, you throw hard problems at these things and you get long-horizon agents. And so I don’t know whether it was early 2025 or late 2025, but at some point the models got good enough, and that’s when we moved from scaffolds to harnesses."
+    },
+    {
+      "speaker": "Pat Grady",
+      "text": "顺着这条演进曲线往下看，下一步会是什么？",
+      "original": "And what’s next on this arc?"
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "真希望我能准确告诉你。不过我确实认为，“让 LLM 在循环里持续运行、让它自主编排——真正由它自己决定把什么拉进上下文并在其中展开操作”这个核心算法，是如此简洁，又如此通用。这从始至终就是智能体的核心构想，而我们现在终于抵达了这一步。\n\n回头看目前的一些手工脚手架，也许其中一部分会逐渐消失。比如上下文压缩目前依然高度依赖人工设计，由底座作者来决定具体怎么压缩。Anthropic 做了一些很有意思的尝试，开始让模型自己决定什么时候进行压缩。目前还没看到太多人这么用，但也许这就是下一步的趋势之一。\n\n我们非常关注的另一个方向是记忆（memory）。如果放到这个语境下来看，记忆本质上也是上下文工程，对吧？它是在更长时间跨度上的上下文工程，只是涉及一组略有不同的上下文，但核心依然是把恰当的上下文提供给 LLM。我认为底层算法本身非常简单——就是让 LLM 在循环里跑起来，现在它终于能跑通了，接下来围绕它还会涌现出一大堆上下文工程的新技巧。\n\n其中一部分趋势可能是把上下文工程的决策权直接交给模型本身，就像 Anthropic 的做法；另一部分则是引入更多新类型的上下文。模型本身也大概率会在这类长程任务上变得越来越强，这同样令人振奋。\n\n我脑海里一直盘旋的一个大问题是：目前我们看到的很多运行底座都高度偏向编程场景，毕竟长程智能体最早就是在编程领域真正爆发的。但即使面对非编程任务，你也可以论证“写代码”本身极其有用，而且具备高度的通用性。",
+      "original": "I wish I could tell you. I mean, I do think that, like, this algorithm of just running the LLM in a loop and letting it orchestrate its own—letting it really choose what to pull into context and doing stuff there, that is so simple and so general purpose. Like, I mean, that was the core idea of agents all along. And we’re finally there.\n\nIf you look at some of the manual scaffolding, like, maybe some of that goes away. So, like, compaction is still very manual, like, the harness author decides what to do with it. Anthropic has some interesting things where they let the model decide, like, when to compact things. We don’t really see a ton of people using that. Maybe that’ll be a part that’s next.\n\nPart of what we’re really interested in is memory as well. If you think about memory in the context of this, that’s also context engineering, right? It’s context engineering over longer time horizons, and it’s a slightly different set of contexts, but it’s still giving that to the LLM. And I think the core algorithm is pretty simple. It’s run the LLM in a loop, and we’re finally there and it kind of works. And so I think there’ll be a bunch of context engineering tricks around it.\n\nAnd maybe some of that is giving the context engineering actually to the LLM, like the Anthropic thing. Maybe some of that is just pulling in new types of context. The models will probably get better—I mean, they’ll probably get better and better at these types of longer horizon tasks. That’ll be great as well.\n\nOne of the big questions on my mind is so a lot of these harnesses that we see are very coding specific. And that’s where we first started to really see these long horizon agents take off. And even for non-coding tasks, I think you can make an argument that writing code is really useful and can be general purpose."
+    },
+    {
+      "speaker": "Pat Grady",
+      "text": "我正想问你这个问题：编程智能体（coding agents）究竟只是一个细分品类，还是说“编程智能体就是智能体本身”？我的意思是，智能体的本质工作就是想办法让计算机去做有用的事，而写代码恰恰是让计算机做有用之事的一种绝佳方式。",
+      "original": "I was going to ask you, are coding agents—is that a subcategory, or are coding agents just agents? Meaning the job of an agent is to figure out how to get a computer to do useful stuff. And code is a pretty good way to get a computer to do useful stuff."
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "我也不确定，这正是当下最核心的问题之一。但我非常、非常坚定地认为，在现阶段如果你要构建一个长程智能体，就必须给它提供访问文件系统的能力。\n\n在上下文管理方面，文件系统能派上太多用场了。比如谈到上下文压缩时，一种策略就是对历史对话做摘要，同时把所有原始消息存进文件系统，这样模型一旦需要回查细节，随时可以去翻看。\n\n另一种策略是，当某个工具调用返回的结果非常庞大时，不要一股脑全塞给模型，而是存进文件系统，让模型按需去查。其实这些操作未必需要一个真实的文件系统，也不一定非要让它写代码——我们就有“虚拟文件系统（virtual file system）”的概念，底层由存储系统支撑，扩展性更强。但显然，写代码能做到的很多事情是虚拟文件系统做不到的，你没法在虚拟文件系统里直接运行代码，因此编写脚本在这方面非常有用。\n\n我认为编程智能体可以变得非常通用，但我不太确定这是否意味着“今天的编程智能体就已经是通用智能体了”——因为今天大多数编程智能体仍然针对软件开发任务做了高度特化。\n\n所以换句话说，未来的通用智能体很可能本质上就是一个编程智能体，但反过来未必成立。不知道这样表达是否清楚。",
+      "original": "I don’t know. This is one of the big things. So I very, very strongly believe that right now if you’re building a long-horizon agent, you need to give it access to a file system.\n\nThere’s so many things you can do with a file system in terms of context management. When we talk about compaction, one strategy is to summarize but put all the messages in the file system so that if it needs to look it up, it can.\n\nAnother strategy is when you have, like, big tool call results, don’t pass it all to the model. Put it in the file system and let it look it up. Now you can do all of that without a real file system, actually, without letting it write code. So we have a concept of, like, a virtual file system where it’s just backed by [inaudible] or something like that, and it’s more scalable. But there are obviously things you can do with code that you can’t do with a virtual file system. You can’t run code in a virtual file system. So, like, writing scripts is really useful for that.\n\nAnd I think a coding agent can be general purpose, but I don’t know if that means that today’s coding agents are, if that makes sense. Because I think a lot of the coding agents today are pretty optimized for coding tasks.\n\nAnd so I think it’s possible that a general purpose agent is a coding agent, but I don’t know if, like, the reverse is true, if that kind of like makes sense."
+    },
+    {
+      "speaker": "Sonya Huang",
+      "text": "我们也在反复思考这个问题：是不是所有智能体本质上都是编程智能体？",
+      "original": "We’re thinking about that a lot as well. Are all agents coding agents?"
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "是的，这是我们目前思考得最多的大问题之一。",
+      "original": "Yeah, that’s one of the biggest things that we’re thinking about right now."
+    },
+    {
+      "speaker": "Sonya Huang",
+      "text": "是的。也许我们可以过渡到下一个话题：构建长程智能体与构建传统软件究竟有什么不同？你能聊聊传统软件开发栈和现在有什么不一样吗？我觉得你在 X 上发的那篇文章写得特别好，能不能总结一下核心观点？",
+      "original": "Yeah. Maybe can we transition into talking about what goes into building a long-horizon agent versus building software? Can you maybe describe the software development stack for [inaudible] code development, and what’s different now? And I thought you had a really good X article on this. Maybe just summarize the punchline."
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "这件事我思考了很多，因为我们常说——很多人也认同——“构建智能体和构建传统软件不一样”。但到底哪里不一样？光说“不一样”太容易也太偷懒了，本质区别究竟在哪？接下来的话听起来可能显而易见，但正因如此也更具共识：当你开发传统软件时，所有的业务逻辑都写在代码里，白纸黑字一目了然。但当你开发智能体时，应用的运行逻辑并不全在代码里，很大一部分来自模型本身。这意味着你不可能只盯着代码，就能判断智能体在特定场景下会怎么表现，你必须真正把它跑起来看。\n\n顺便说一句，我认为这就是最大的区别：我们把一个非确定性的、位于外部的黑盒系统引入了进来，这一点千真万确，也是最根本的差异。\n\n那这具体意味着什么？第一，为了弄清应用到底在干什么，你看代码没用，必须看它在真实场景中的实际运行表现。所以我们最受欢迎的产品之一就是 LangSmith，而它的核心功能之一就是追踪（tracing）。为什么追踪记录（traces）如此受欢迎？因为它能精确告诉你智能体在每一步内部到底发生了什么。\n\n这和传统软件的追踪完全不同。在传统软件里，系统在那边跑着，吐出一堆日志，你可能只在报错时才去翻看，而且不需要看全部内容；通常也只在上线生产环境后才开启，因为在本地开发时直接打个断点就行。\n\n但在智能体开发中，大家从第一天起就会用追踪记录来搞清楚底层发生了什么。而且这在智能体中的作用比单次 LLM 应用大得多：在单次 LLM 应用里，如果模型输出很差，你完全知道提示词和输入上下文是什么（都是代码定死的）。而在智能体里，它在不断循环运行，你根本不知道第 14 步时的上下文是什么，因为前面 13 步可能拉进来各种不可预测的内容。所以说，一切本质上都是上下文工程。“上下文工程”真是个绝妙的词，我真希望是我发明的——它完美概括了我们在 LangChain 做过的所有事，而追踪记录恰恰能告诉你上下文里到底有什么，这至关重要。\n\n这意味着什么？传统软件的“唯一事实来源（source of truth）”在代码里；而对于智能体，事实来源变成了代码与追踪记录的结合——技术上讲逻辑藏在模型那数以亿计的参数里，但你根本无法直接阅读或修改那些参数，于是追踪记录就成了你观察事实来源的窗口。这也改变了测试方式：你依然可以对运行底座的部分逻辑做离线单元测试，但要构建真正的测试用例，你往往需要借助追踪记录，而且你更需要做在线测试（online testing）。在线测试对智能体比对传统软件重要得多，因为智能体的行为只有在面对真实世界输入时才会真正浮现出来。\n\n我们还看到追踪记录正在成为团队协作的核心节点：一旦出了问题，大家不再说“咱们去 GitHub 看看代码”，而是说“咱们去看看那条 trace”。在我们的开源社区里也是如此，有人来反馈“Deep Agents 在这里跑偏了，怎么回事？”，我们的回复就是“把 LangSmith 的 trace 发给我们，没有 trace 我们没法帮你排查”。以前大家会说“把代码发我看看”，这就是一个明显的范式转移。\n\n这是我随后写的一篇博客里探讨的核心内容，反响很好，我自己也还在不断打磨表达方式。\n\n我还在深入思考的另一点是：构建智能体的过程要更具迭代性。以前我们这么说时，我自己都会翻白眼，因为开发传统软件本来也是迭代的嘛——上线、收反馈、持续迭代。\n\n但两者的区别在于：开发传统软件时，你是围绕“你希望软件做什么”去迭代的——你有个想法，上线，收到反馈说“这个按钮让人困惑”或者“用户其实想要 X 而不是 Y”，但在上线前你很清楚软件实际会怎么运行。而开发智能体时，在上线运行前，你根本不知道它到底会干出什么。你只有一个大致设想，却无法完全预知它的行为。因此，仅仅为了让它变准确、做对事、通过概念层面的单元测试，就需要密集得多的迭代。\n\n在此基础上，这也是为什么我认为记忆（memory）极其重要——因为记忆本质上就是从这些交互中学习。既然开发过程变得高度迭代，开发者的负担就会重得多：为了把表现调对，我修改系统提示词的频率远远高于以前改代码。而如果系统能通过记忆实现一定程度的自主学习，就能大幅减少开发者手动迭代的成本，让构建这类智能体变得容易得多。所以从这两个维度看，我绝对认为构建智能体不同于构建传统软件。虽然这句话听起来有点老生常谈，但我一直在努力拆解到底不同在哪里，这就是我目前提炼出的两个核心差异。",
+      "original": "I think about this a bunch, because we like to say that build—and I think a lot of people would agree that, like, building agents is different than building software. But, like, what exactly is different? Because I think it’s easy and lazy to say that it’s different, but what actually is different? These might sound obvious, but hopefully that’s good and they’re not controversial but, like, when you’re building software, all of the logic is in the code, in the software, and you can see it there. When you’re building an agent, the logic for how your application works is not all in the code. A large part of it comes from the model. And so what this means is that you can’t just look at the code and tell exactly what the agent would do in a specific scenario. You actually have to run it.\n\nAnd so what does that mean? And I think that’s the biggest difference, by the way. We’re introducing these non-deterministic systems into it, and it’s a black box and it lives outside. And I think all that’s true. That’s the biggest difference.\n\nSo what exactly does that mean? I think one thing that that means is that in order to tell what the application is actually doing, you can’t look at the code, you have to look at actually what it does in real life. And so I think one of the things that we do that is most popular is LangSmith. One of the core parts of that is tracing. Why are traces so popular? Because they tell you exactly what goes on inside your agent at every step.\n\nAnd it’s different than software traces, where in software you kind of have your system over here, and it emits a bunch of stuff, and you look at it when maybe there’s some errors, but you don’t need everything. And you usually only turn that on when you put it in production, because if it’s local, you just put a breakpoint or something like that.\n\nIn agents, people use traces from the start to just tell what’s going on under the hood. And it’s way more impactful in agents than in single LLM applications, because in single LLM applications you get some bad response from the LLM, you know exactly what your prompt is, you know exactly what the context that goes in is, because that’s determined by code, and then you get something out.\n\nIn agents, they’re running and repeating, and so you don’t actually know what the context at step 14 will be, because there’s 13 steps before that that could pull arbitrary things in. So what exactly is—everything’s context engineering. Context engineering is such a good term. I wish I came up with that term. Like, it actually really describes everything we’ve done at LangChain without knowing that that term existed. But traces just tell you what’s in your context. And that’s so important.\n\nAnd so what does that mean? That means that the source of truth for software is in code, and for agents it’s a combination now of code, and traces are where you can see the source of truth. It’s technically in all those millions, billions of parameters, but you can’t really do anything with that, so now that means that traces become a place where you start to think about testing, because now you can test some parts still of the harness and you can do some unit testing offline, but in order to get what the test cases are, you probably want to use the traces to construct that. And you probably want to be testing online. That’s probably more important in agents than it is in software is online testing. Because behavior doesn’t emerge until it’s actually being used with real world inputs.\n\nWe see traces becoming a point of collaboration for teams, because if something goes wrong, it’s not, “Oh, let’s go look at the code in GitHub,” it’s, “Let’s go look at the trace.” We see this in our open source as well. When people are being like, “Hey, Deep Agents went off the rails here. What happened?” Our response is “Send us a LangSmith trace. We can’t really help you debug if it’s not that.” Previously it would be like, “Show me the code,” right? So there’s a transition there.\n\nAnd then I think the other thing that—and so that was the blog post that I wrote next, which got a lot of good feedback on it, and still kind of figuring out how to, like, phrase it. But I think that’s a big part of it.\n\nThe other thing which I’m still trying to think through as well, is I think building agents is more iterative. And we used to say that, and I would kind of roll my eyes because building software is iterative as well, right? You ship it, you get feedback, and it’s this constant iteration, that’s like what it is.\n\nI think the difference is that in software you’re kind of like iterating based on what you want the software to do. Like, you have some idea, you ship it, you get feedback. Oh, maybe this button is confusing. Maybe users actually want to do X instead of Y. But you know what the software does before you ship it. With agents, you don’t know what the agent does before you ship it. You have an idea, but you don’t really know what it does before you ship it. And so I think there’s way more iteration involved in order to get it, like, accurate, get it right and passing conceptual unit tests, basically.\n\nAnd building upon that, this is actually why I think memory is really important as well, because memory is learning from those interactions. And so now you have a process that’s way more iterative, and so now you have to—like, it’s way harder to build as a developer, because I have to change the system prompt way more than I would have to change code in order to get it to just perform correctly.\n\nSo that’s where memory comes in, because if there’s a way where the system can kind of learn by itself, that cuts down the iteration that you have to do as a developer and makes it easier to build these types of agents. So that’s another kind of angle that—I absolutely think agents are different than building software. I think it’s also a little cliché to say that, and so I’ve tried to think about what exactly is different. And those are the two things that I’ve kind of come up with."
+    },
+    {
+      "speaker": "Pat Grady",
+      "text": "我对此也很好奇。现在公开市场上有一个很大的争论：现有的传统软件公司还能活下来吗？如果类比当年本地部署（on-prem）软件向云端转型，其实很少有老牌公司成功转型，因为构建云软件和构建本地软件截然不同。\n\n你正好身处大家用 AI 构建应用的风暴眼，不谈二级市场股价，单从技术与人才角度看，这到底有多大不同？你有没有见过很多擅长用老办法写软件的人，如今也同样擅长用新办法构建智能体？还是说，这更像是“要么从小就按新范式成长起来，要么永远转不过弯来”？现在市面上涌现出大量年轻创始人，这让我觉得，那些没有太多传统软件思维定式的年轻人，反而因为像一张白纸，更容易吸收这套新东西。",
+      "original": "And I’m curious on that, too. One of the questions—this is a big public market debate right now is are the existing software companies going to make it? And if you analogize to when on-prem software went to cloud, very few actually did make it because it turned out that building cloud software was actually quite different than building on-prem software.\n\nAnd since you’re in the middle of kind of how people are building with AI, what’s your take on not necessarily the public market question, but how different is it? Have you seen a lot of people who kind of were good at building software the old way and now they’re good at building software the new way? Or is it more just you either grow up building it the new way or you never get it? Do you think people can make the leap? There’s a lot of young founders out there right now, which makes me think that certainly it seems like the younger people without a lot of preconceived notions on how to build software have the blank slate that has allowed them to pick up on a lot of this stuff."
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "我们确实经常听到，很多智能体工程团队的成员其实是偏年轻的开发者——甚至是很年轻的构建者——因为他们没有那些先入为主的思维定式。我们自己内部的应用 AI 团队也明显偏年轻化。不过我觉得这事要分“人”和“公司”两个层面看。在公司层面，我依然认为数据极其、极其有价值。\n\n顺便说一句，谈到运行底座，我认为从长远看，大多数人并不会自己从头打造底座，因为这其实比搭一个框架难得多，所以大家最终会用我们或者其他厂商提供的现成底座。\n\n那么在这个底座之上，真正决定差异的是什么？一是提示词和指令，二是它所连接的工具。从公司层面看，传统软件公司手握一大优势，就是海量的数据和现成的 API。只要你把这部分基础打好了，把它们接入智能体并释放出真正价值，其实会相当顺畅。我们最近跟一位金融圈人士聊过，他说数据的价值正在节节攀升。所以如果你是一家老牌软件厂商，手里握有高价值数据，把这些数据开放给智能体，就能创造巨大价值。\n\n但另一半关键要素，则是“如何运用这些数据”的业务指令——这部分对传统软件商来说往往是全新的增量。以前作为软件厂商，你对怎么用这些数据或许有些想法，但从来没有把它们系统性地沉淀下来，因为那部分工作过去是由人类完成的。智能体正在接管的，恰恰是过去人类在做的那些活。以前你只是给人类提供工具，既不会去尝试自动化那些判断流程，在智能体出现之前也根本自动化不了。\n\n所以这一块更新、也更稀缺，我们正看到大量需求涌现。很多垂直领域的创业公司——比如 Rogo 就是一个绝佳例子——他们拥有深厚的金融行业实战经验，并把这些专业知识注入智能体中。之所以奏效，是因为很多智能体本质上是由知识驱动的——不是泛泛的世界知识，而是关于如何执行特定专业流程的模式知识（pattern knowledge）。至于“写传统软件的人适不适合做智能体”，我们也看到不少非常资深的开发者积极拥抱了智能体编程。所以归根结底这是一个心态问题——团队可能确实偏年轻化，而在公司层面，成败很大程度上取决于数据资产。",
+      "original": "I do think we have consistently heard that a lot of the people who are on these agent engineering teams are more junior developers—more junior builders even—who don’t have those preconceived notions. Our applied AI team internally definitely skews on the younger side. I do think—I mean, I think there’s like a person aspect to this. There’s also a company aspect to this. I do think that data is still really, really valuable.\n\nI think when you think about this harness, basically there’s—like, if harnesses become—by the way, I don’t think that most people will build their own harness in the long run, because it’s actually way harder than building a framework. And so I think they’ll use a harness from us or from someone else.\n\nAnd so if you think about what goes into that, it’s like the prompt and the instructions, and then the tools that it’s connected to. And I think one thing that—this is more at the company level now but, like, one thing that existing companies have is all the data and all the APIs. If you’ve done a good job at that, then I think it will actually be pretty easy to plug those in and get real value out of things. We were talking to someone in the finance space and they are saying yeah, like, the value of data is just going up and up and up and up. So if you’re a previous software vendor and you have this data that is valuable, like, you should be able to expose it to agents and get a lot of value out of that.\n\nThe other part of it, though, is the instructions on what to do with that data. And that’s probably like more net new in terms of how to use that data. You probably had some ideas about that as a software vendor, but you didn’t kind of like consolidate it. You didn’t have it because that was something that humans would still do. Like, a lot of what agents are doing are what humans would still do. So you’d give them the tools to do it, but you wouldn’t have tried to automate that, or you wouldn’t have successfully automated it before kind of like agents.\n\nAnd so that part, I think, is newer. And we’re also seeing a lot of demand. Like, I think a lot of the vertical startups—Rogo is a great example of someone who has experience in finance and is bringing that knowledge to agents. And the reason that’s kind of like effective is because a lot of the agents are driven by knowledge. And not like world knowledge, but knowledge on how to do specific patterns. So kind of yeah, I think there’s like—are the people who are building software the right people to build agents? I think we saw a lot of really senior developers adopt agentic coding. And so I think it’s a mindset thing. But yeah, there is maybe a younger skew there, and then for companies it depends on the data."
+    },
+    {
+      "speaker": "Sonya Huang",
+      "text": "连 Pat 都在用 Claude Code 了。所以哪怕是他们那一代人也能学会。",
+      "original": "Even Pat’s on Claude Code. So yeah, even those guys can get it."
+    },
+    {
+      "speaker": "Pat Grady",
+      "text": "是 Sonya 拉我入坑的。",
+      "original": "Sonya got me on there."
+    },
+    {
+      "speaker": "Sonya Huang",
+      "text": "[笑]好，听起来你认为追踪记录（trace）是智能体开发新世界里的核心产物，而 LangSmith 在这方面帮了大忙。那你觉得还有哪些核心产物？特别是，我想听听你对评测（evals）的看法。",
+      "original": "[laughs] Okay, so it seems like the trace is a core artifact, you think, in kind of this new world of agent development. And it’s something that LangSmith helps a lot with. What other core artifacts do you think are there? And specifically, I’m wondering about evals."
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "嗯，我觉得……",
+      "original": "Yeah, I think …"
+    },
+    {
+      "speaker": "Sonya Huang",
+      "text": "也许用“产物（artifact）”这个词不太准确。",
+      "original": "Maybe “artifact” is the wrong word."
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "核心组件（component）？",
+      "original": "Component?"
+    },
+    {
+      "speaker": "Sonya Huang",
+      "text": "对，核心组件。",
+      "original": "Component."
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "是的。我觉得构建智能体与构建传统软件的另一个显著差异在于评测方式：评测传统软件时，你可以相当可靠地依赖程序化的测试和断言（assertions）。但智能体做的很多工作原本是人类在做，所以要评判它们做得好不好，就必须引入人类的判断力。这也是我们在 LangSmith 里努力解决的问题：手里有了这些追踪记录，怎样把人类判断引入进来？最显而易见的方式就是直接让人参与其中——所以我们看到数据标注类创业公司发展得非常好。我们在 LangSmith 中设计了“标注队列（annotation queues）”的概念来引入人工评审，真实的人类判断是极其关键的一环。",
+      "original": "Yeah. I mean, I think one other thing that is different between building software and building agents is that to evaluate software you could pretty reliably—you could rely on tests and assertions of things programmatically. With agents, a lot of what they’re doing is things that humans would do. So in order to judge them, you need to bring human judgment into that. And that’s another thing that we try to do in LangSmith is how can you bring—you’ve got these traces, how can you bring human judgment into them? And so, like, one obvious way to do that is to bring humans into the equation. And so we see data labeling startups doing really well. We have a concept of annotation cues in LangSmith to bring people in there. And so that, like, actual human judgment is a big part of it."
+    },
+    {
+      "speaker": "Sonya Huang",
+      "text": "这就是由人类来标注实际的追踪记录吗？比如看智能体依次做了这几步，然后判断这是好还是坏？",
+      "original": "And is this is humans annotating the actual trace? So like, oh, the agent did this and this and this, and that was good or bad?"
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "是的，没错。有时是给出自然语言反馈，比如“这里做得好，这里不好，应该那样做”；有时则是直接纠正，把正确的执行步骤写出来。具体怎么做取决于应用场景，而且做强化学习（RL）的模型公司和做智能体应用的公司在这方面的做法也不尽相同。",
+      "original": "Yeah. Yeah. And sometimes giving like natural language feedback on it, like, “This is good, this is bad. Should have done this.” Sometimes just correcting it, like actually laying out what the correct steps were. It kind of depends on the use case. And it’s probably different for model companies doing RL than it is for agent companies building agents."
+    },
+    {
+      "speaker": "Sonya Huang",
+      "text": "明白。",
+      "original": "Yeah."
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "核心就是把人类判断引入进来。除此之外，我们看到的另一大方向是构建人类判断的“代理（proxies）”，也就是“以 LLM 作为裁判（LLM-as-a-judge）”——让一个具备一定人类判断力的 LLM 或其他模型，去给那些需要人类判断的任务打分。\n\n我们花了很多心思思考如何让构建“LLM 裁判”变得更简单，因为其中最关键的一点，是要确保这个裁判与你自身的人类判断和偏好保持对齐（aligned）。如果没对齐，你的评分器就是失灵的。为此我们在 LangSmith 中推出了“对齐评测（align evals）”的概念：由人类先对一批追踪记录做标注，再据此校准生成一个与这些标注高度一致的 LLM 裁判。因为归根结底我们要引入的是人类判断，如果用的是代理模型，就必须确保它经过了良好校准。",
+      "original": "But it’s bringing that human judgment to it. But then another thing we see is trying to build proxies for this human judgment. And this is where LLM as a judge type things come in where you can run an LLM or something else that has some semblance of human judgment in it to grade the thing that requires human judgment.\n\nAnd so one of the things that we think a lot about is how to make building these LLM as judges easy, because a big part of them is making sure that they’re aligned with your human judgment and human preferences. And because if they’re not, you know, then your grader’s just bad. And so we have a concept in LangSmith called “align evals,” where a human goes in, labels some traces, and then that builds an LLM as a judge that kind of like is calibrated against those traces. Because a big part of it is bringing this human judgment, and you just want to make sure that if you’re bringing a proxy of it, it’s well calibrated."
+    },
+    {
+      "speaker": "Sonya Huang",
+      "text": "很有意思。我记得我们刚开始合作那会儿，还在邮件里讨论“LLM 作为裁判”到底可不可行。看来这条路已经走得很远了。",
+      "original": "Interesting. I remember when we first got into business with you, we were emailing about LLM as judge. Is it a viable idea or not? So it seems like it’s come a long way."
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "是的，其实“LLM 作为裁判”有好几个层面。在评测（evals）里最直接的用法，就是拿一条追踪记录让它打分，比如 0 到 1 或者 0 到 10。我认为这完全可行，大家也都在用——既离线跑，也在线跑，因为有些判断并不需要绝对的标准答案（ground truth）。\n\n但我认为它还延伸到了另一个领域——你其实在编程智能体自己身上就能看到。编程智能体一路往下写，碰到报错了，拿到错误信息后再自我修正，这本质上就是在评判自己之前的工作。在记忆（memory）机制里也能看到同样的逻辑：记忆的很大一部分工作，就是对历史追踪记录进行反思，然后更新某些信息。那么 LLM 能不能反思自己当前或上一轮会话的追踪记录？我绝对认为可以。所以无论是在评测、自动纠错还是记忆里，底层其实是同一件事。",
+      "original": "Okay, so there’s a few different aspects of LLM as a judge, right? There’s like the immediate—so what most people use them for in evals is, like, taking this trace and give it a score of, like, 1 to 0 or 0 to 10 or something like that. And yeah, I think that’s viable. And people are doing that. They’re doing it offline, they’re also doing it online, because some of these judgments you don’t need [inaudible] truth for.\n\nBut I think the other area where this comes into is—I mean, you kind of see this in the coding agents themselves. Like, the coding agents, they’ll work up until something, then they hit an error and they get an error, and then they have to correct there. And so they’re kind of judging their previous work. And we also see this in memory. Like, a big part of memory is, like, reflecting on traces and then updating something. And so can LLMs reflect on traces that are either, like, their own or their own from a previous session? Yeah, absolutely I think they can. We see this all across evals and just like error correcting and memory, it’s all kind of the same thing."
+    },
+    {
+      "speaker": "Sonya Huang",
+      "text": "我明白了。好，现在你已经有了全部追踪记录——",
+      "original": "I see. And then maybe—okay, so you have all this. You have all the traces."
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "没错。",
+      "original": "Yep."
+    },
+    {
+      "speaker": "Sonya Huang",
+      "text": "也有了评测体系。\n\n我脑海里自然冒出的下一个问题是：这些评测结果，究竟更像用来做强化学习的奖励信号（reward signal），还是更像提供给人类工程师去改进运行底座的反馈机制？",
+      "original": "You have the evals.\n\nI think the natural question that comes to mind for me is, is the eval like a reward signal for reinforcement learning, or is it a feedback mechanism for, you know, a human engineer to improve the harness?"
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "或者提供给“智能体工程师”去改进运行底座——因为现在已经没人纯手工写代码了，大家都在用编程智能体。我们看到一个非常显著的新趋势：我们推出了 LangSmith MCP 以及一个名为 LangSmith Fetch 的命令行工具（CLI），因为编程智能体极其擅长使用命令行工具。你把这个工具交给编程智能体，它就能直接拉取追踪记录、诊断哪里出了问题，然后把这些 trace 带进代码库里直接动手修复。这绝对是我们正在目睹的真实范式，也是我们非常、非常希望大力支持的模式。",
+      "original": "Or for agent engineers to improve the harness, because no one’s coding manual anymore. They’re all using these—so yeah, one big thing that we’ve seen is, like, we have a LangSmith MCP and we have Langsmith Fetch, which is a CLI, because coding agents are actually great at using CLIs. You give that to an agent, and it can pull down traces and diagnose what went wrong, and then it brings those traces into the code base where it can then fix it. That’s absolutely a pattern that we are seeing, and we really, really, really want to support that pattern."
+    },
+    {
+      "speaker": "Sonya Huang",
+      "text": "哇，这太疯狂了。\n\n而且效果真的好吗？",
+      "original": "Oh, that’s crazy.\n\nAnd it’s good?"
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "是的，效果非常好。至少对于现阶段的智能体应用公司而言，我可能比看好强化学习更看好这种模式。",
+      "original": "Yeah. Yeah, yeah, yeah, it’s good. Yeah. And so we see—I’m probably more bullish on that than on kind of like reinforcement learning, at least for, like, the agent app kind of like companies right now."
+    },
+    {
+      "speaker": "Sonya Huang",
+      "text": "不过这听起来已经很像真正的“递归式自我改进（recursive self-improvement）”了。",
+      "original": "That seems like real recursive self improvement, though."
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "是的，不过我觉得目前仍然有“人在回路（human in the loop）”。又回到前面那个观点：当系统产出的是“初稿”时，一切就运转得很好。它去修改提示词，再由人类来审核把关，确保它不跑偏。\n\n比如我们推出的 LangSmith Agent Builder，是一个无代码构建智能体的工具，里面有一个很酷的功能就是记忆。目前它的记忆机制是这样工作的——还没有放到后台自动拉取 trace——当你和智能体交互时，如果你告诉它“刚才你不该做 X，应该做 Y”，它会去打开自己的指令文件（本质上就是普通文件）并直接修改这些文件，以便未来按新规则行事。这也是这种模式的一种形态。接下来我们很想加上一个夜间自动运行的机制：每天晚上回顾当天的所有追踪记录，然后自主更新自己的指令。",
+      "original": "Yeah. I think again, there’s still human in the loop. So, like, back to the point around, like, things are good when you can do something as a first draft. Like, it changes the prompt, and then the human reviews it and it keeps it on the rails.\n\nSo one of the things we launched was LangSmith Agent Builder, which is a no code way to build agents. One of the cool things that we have in there is memory. And so right now, the way that memory works is when you interact with an agent—so it’s not in the background yet. It’s not, like, pulling down its traces, but when you interact with the agent, if you say, “Instead of X, you should have done Y,” it will go to its own instructions—which are just files—and it will edit those files so then in the future—and so that’s also kind of like a version of this. One thing we do want to add is like the thing that runs every night, looks at all the traces for the day, updates its own instructions."
+    },
+    {
+      "speaker": "Sonya Huang",
+      "text": "对，就像人类睡觉做梦整理记忆一样？",
+      "original": "Yeah. It’s the dreaming thing?"
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "没错，就是“睡眠时间算力（sleep-time compute）”。",
+      "original": "Yeah. Yeah, sleep time compute."
+    },
+    {
+      "speaker": "Sonya Huang",
+      "text": "叫“睡眠时间算力”吗？",
+      "original": "Sleep time compute, is that what it’s called?"
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "是有这个术语的，我记得是业内有人提出来的，真是个绝妙的词。",
+      "original": "That’s a term, yeah. I think [inaudible] came up with that. It’s a great term."
+    },
+    {
+      "speaker": "Pat Grady",
+      "text": "这个词起得真好。",
+      "original": "That is good."
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "太喜欢了。",
+      "original": "Love it."
+    },
+    {
+      "speaker": "Sonya Huang",
+      "text": "太棒了。好，那我们再多聊聊未来。你最感到兴奋的是什么？听起来你对“记忆（memory）”寄予厚望。",
+      "original": "Awesome. Okay, let’s talk more about the future. What are you most excited about? It sounds like you’re talking a lot about memory here."
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "我确实非常看好记忆。让智能体实现自我改进，我觉得这非常酷，而且在很多场景下都极其有用——顺便说一句，并非所有场景都有用。比如 ChatGPT 也加入了记忆功能，但我其实没怎么用，我觉得它并没有对我产生什么额外的产品黏性。部分原因在于，我去用 ChatGPT 时，几乎每次都是一次性需求，很少重复——一会儿问软件，一会儿问美食，一会儿问旅行，五花八门。但在 Agent Builder 里，你是为特定事务搭建特定工作流，比如我有一个邮件智能体。",
+      "original": "I like memory a bunch. Yeah. I mean, I think asking the agents to improve themselves is—I mean, I think very, very cool and can be useful in a lot of situations. Not useful in all situations, by the way. So ChatGPT added memory. I don’t actually really use that feature that much, and I don’t think it’s created any more stickiness for me to use the product or anything like that. And I think part of the reason is when I go to ChatGPT, I do—like, everything’s a one-off thing. I don’t really repeat myself that much. I’m asking about software, I’m asking about food, trips, everything. In Agent Builder, you build specific workflows for specific things. So I have an email agent."
+    },
+    {
+      "speaker": "Sonya Huang",
+      "text": "我知道，它已经给我发了两年邮件了。",
+      "original": "I know. It’s been emailing me for two years."
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "[笑]好吧。我之前在 Agent Builder 之外有一个邮件智能体，它自带记忆功能。后来我们做出了 Agent Builder，我想把那个邮件智能体迁进去。结果迁过去之后，它没有我之前积累的所有记忆——哪怕初始提示词和工具完全一模一样，它用起来还是差远了，以至于我到现在都还没完全切过去。当然只要我持续跟它交互，它就会越变越好、不再那么难用。\n\n但恰恰在这里，我认为记忆可以成为真正的护城河。我完全相信，我们现在已经走到了这样一个节点：LLM 可以查看自己的追踪记录并修改自己的代码或指令。接下来的问题是，如何以一种安全、让用户放心接受的方式来实现它？在特定高频重复场景下，这绝对会越来越普及——但不是所有场景，至少目前我仍不确定这种形态在 ChatGPT 里有没有用。\n\n此外，我认为交互形态上大概需要同时具备“同步模式（sync mode）”和“异步模式（async mode）”。长程智能体一跑就是很久，默认管理方式大概率是异步的。比如一个任务要跑一整天，你不可能干坐在屏幕前等它结束，而是会同时启动第二个、第三个，并行推进一堆工作。这就需要异步管理界面。\n\n我觉得像 Linear、Jira、看板（kanban），甚至电子邮件，都可以给我们提供很好的灵感，去思考如何同时管理一大批智能体。但在某个节点上，你终究还是会想切回与智能体的同步沟通——比如它交回来一份研究报告，你发现写错了某个地方，想立刻给它反馈。\n\n我觉得聊天（Chat）其实挺适合这种同步沟通的。唯一需要补充的是，现在很多智能体都会去修改外部状态——比如文件系统里的文件——因此拥有一个“查看当前状态”的界面极其重要。编程领域就是这样：当你想亲自介入改代码时，依然会用 IDE；哪怕我启动了 Claude Code，等它跑完后，我有时还是会打开文件看看它到底写了什么代码。\n\n所以，提供一种直观查看工作状态的视图非常有意思。Anthropic 推出 Claude Cowork 时有个很酷的设计：启动前让你选择一个工作目录，相当于告诉它“这就是你的工作环境”。这跟写代码时用 IDE 打开某个项目目录完全一样，但它构成了一个很好的心智模型——“工作区（workspace）”。这个工作区可以是 Google Drive，可以是 Notion 页面，可以是任何存储状态的地方，然后你和智能体围绕这个共享状态协同工作：你先异步派发并管理多个智能体，等有需要时切入同步模式，一边对话，一边实时查看状态。这就是我目前看到的演进方向。",
+      "original": "[laughs] Well, okay. So I had an email agent outside of Agent Builder, and it had this memory as part of it. We then built Agent Builder, and I wanted to move it into it. And it didn’t have all of my memories and that was a big—even though it had the same starter prompt and the same tools. And that was actually—I still haven’t fully switched over because it kind of sucks now compared to what it was before, like compared to the other one. And if I just interact with it then it will get better and it will stop sucking.\n\nBut, like, that’s where memory, I think, can be a real moat. And I absolutely think that we’re at a point right now where LLMs can look at traces and change things about their code. And I think the question then becomes how do you do that in a way that’s safe and acceptable to users? But I think that’s absolutely something that we’ll see more—for specific scenarios, not all of them. Like, I still don’t know if this would be useful in ChatGPT, in this form at least.\n\nI think there probably needs to be like a sync mode and an async mode. So long-horizon agents running for a long time, probably default would be some sort of like, async way to manage them. Like, if it runs for, like, a day, you’re not just going to sit there and wait for it to finish. You’re probably going to kick off another one and another one and do a bunch of work. And so I think this is where, like, async management of things comes into play.\n\nI think things like Linear and Jira and kanban boards and maybe even email are interesting to look at for inspiration about, like, what it looks to basically manage a lot of these agents. But I think for a lot of these, at some point you’re going to want to switch into synchronous communication with these agents, because they come back with a research report and you want to give it feedback that it wrote something wrong.\n\nAnd I actually think Chat’s, like, reasonably good at that. The only thing that I’ll maybe say there is that so many of these agents are now modifying other things, like files in a file system, that having some way to view that state is really important. And so you see this in coding, where IDEs are still used when you want to go in and manually kind of change code. And even when I kick off Claude Code, when it finishes, sometimes I pull it up and look at the code that it actually wrote.\n\nAnd so I think having a way to view that state is interesting. One of the really cool things that Anthropic did with their Claude co-work launch, when you set it up, you choose the directory that it’s working in, and you’re basically saying this is your environment. And obviously, that’s what you do in coding as well, you open your IDE to a particular directory. But I think that’s a nice mental kind of framing is like, this is your workspace. That workspace could be a Google Drive, it could be a Notion page, it could be anything that stores state. And then you and the agent are collaborating on that state. You kick it off, you manage maybe a bunch of these running asynchronously, then you go into sync mode where you chat with it, but you also view the state. And so that’s kind of what I see right now."
+    },
+    {
+      "speaker": "Sonya Huang",
+      "text": "这正好呼应了你提出的“智能体收件箱（agent inbox）”理念——要实现同步模式，智能体必须有办法主动触达你。",
+      "original": "And this is like your agent inbox idea then of, you know, to enable the sync mode, your agent’s going to have to need a way of reaching you."
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "没错，正是如此。大约一年前我们推出了 Agent Inbox，最初的构想是“环境智能体（ambient agents）”——在后台静默运行，需要你时发消息提醒你。但第一版没有同步模式，它提醒你，你回复一句，然后就只能干等它下一次再来找你。可很多时候，比如我要切进去给你回邮件时，我只想快速交代几句小改动，不想切出去再干等——毕竟你很重要嘛——所以我希望能立刻进入同步模式和智能体实时对话。\n\n因此我们后来加了一个改动：现在你点开收件箱，就会直接进入对话界面。对话是高度同步的，这带来了巨大的体验解锁。所以我认为在现阶段，纯异步模式其实行不通。也许未来等智能体强大到几乎不需要人类纠偏时，纯异步会变得可行；但至少在当下，大家是在异步和同步之间来回切换的。",
+      "original": "Yeah, exactly. And yeah, so the agent inbox, we launched that about a year ago, and had this idea of, like, ambient agents that ran in the background and pinged you. And the first version of that didn’t have a sync mode. And so it would ping you and then you’d give a response, but then you’d kind of just wait for it to ping you again. But oftentimes, like, when I was switching in to email you and respond to you, I would say very small things. And I didn’t want to switch out and wait. Like, you’re really important. So I wanted to, like, be in the sync mode in this conversation with the agent.\n\nAnd so one of the things we added was now when you open the inbox, you’re brought into chat. And chat is very synchronous, and that was actually a big unlock. So I actually think having just an async mode, I don’t think that really works right now. Maybe in the future if they get so good that you don’t really need to, like, correct them as much, it gets more viable. But at least right now I think we see people switching from async to sync and back and forth."
+    },
+    {
+      "speaker": "Sonya Huang",
+      "text": "你怎么看代码沙箱（code sandboxes）？未来是不是每个智能体都会接入一个沙箱、一台电脑，或者一个浏览器？",
+      "original": "What do you think of code sandboxes? Like, is every agent going to have access to a sandbox? Is every agent going to have access to—or a computer? Is every agent going to have access to a browser?"
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "这是个非常好的问题，我们也在深入思考。到目前为止，写代码（coding）显然比操作浏览器（browser use）跑得通得多。所以至少在短期内，如果这几样里有一项会成为核心标配，那一定是代码执行能力。至于文件系统，我已经是彻头彻尾的“文件系统信徒（file system pilled）”了——我认为无论以何种形式，智能体都应该拥有某种文件系统访问权。对于代码执行，我可能还没到百分之百，但也有 90% 的确信度。当然这可能更偏重于长尾场景：如果你做的是高度重复的固定任务，或许没那么需要写代码，但文件系统依然有用，因为重复任务同样会产生大量上下文，你依然需要做上下文工程。\n\n但对于海量的长尾需求，写代码极其强大，目前没有任何替代品。至于浏览器操作（browser use），从我们的观察来看，现阶段模型能力还不够好；不过你或许可以给编程智能体配一个命令行工具（CLI）来间接操控浏览器，起到近似效果，我也确实见过一些挺酷的探索。至于直接操控整台电脑（computer use），则像是两者的某种奇特混合体。所以总的来说，代码沙箱——我非常喜欢代码沙箱。",
+      "original": "Really good question. Something we’re thinking a bunch about. I think coding has clearly worked more than browser use so far. So at least in the short term it seems like if any of those are going to be a key part there, it’s going to be this code execution part. File systems, I’m completely file system pilled. I think in some form agents should have access to some file system. Coding, I may be not as pilled, but I’m probably maybe 90 percent there. Yeah, I think it is definitely possible there are—it’s maybe for, like, the longer tail of use cases. So maybe there’s something where if you’re doing something repeated, you need code less. But I think file systems are still useful because that repeated thing could be generating a lot of context, and you need to do context engineering.\n\nBut for the long tail of things, coding is great, and there’s really no replacement for that. Browser use, I think the models just aren’t good enough right now from what we’ve seen. You could probably give a coding agent a CLI to do browser use, and there’s probably some approximation there. There’s probably some people doing some—I think I have seen some cool stuff there. And then computer use is like a weird hybrid of the two. So yeah, code sandboxes. I really like code sandboxes."
+    },
+    {
+      "speaker": "Sonya Huang",
+      "text": "太棒了。Harrison，非常感谢你今天做客节目。你一直都能先人一步看清智能体的未来，今天能和你一起梳理上下文工程如何一路演进到如今的运行底座与长程智能体，真的非常过瘾。感谢你一直在推动这个未来的到来，也感谢你总是愿意和我们畅谈这些前沿思考。",
+      "original": "Yeah. Cool. Harrison, thank you so much for joining us today. You have consistently seen the future on agents, and it was really cool to have this conversation and talk about how context engineering has evolved to the current point in time with harnesses and long-horizon agents. And so thank you for driving that future, and thank you for always chatting with us about it."
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "谢谢你们邀请我。我期待未来某个时候再回到节目上，然后发现我今天说的一切全都被打脸了。",
+      "original": "Thank you for having me on. I look forward to being back on sometime in the future and being completely wrong about everything I said today."
+    },
+    {
+      "speaker": "Harrison Chase",
+      "text": "预测未来实在太难了。",
+      "original": "It’s very hard to predict the future."
+    }
+  ]
+}
