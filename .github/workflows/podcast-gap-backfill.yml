@@ -2,8 +2,8 @@ name: Podcast Gap Backfill
 
 on:
   schedule:
-    # Every 2 hours at :15 UTC so catalog gaps keep shrinking between daily jobs.
-    - cron: "15 */2 * * *"
+    # Hourly at :15 UTC. Concurrency keeps runs from overlapping writes.
+    - cron: "15 * * * *"
   workflow_dispatch:
     inputs:
       show_id:
@@ -11,9 +11,9 @@ on:
         required: false
         default: ""
       max_episodes:
-        description: "Max episodes to ingest this run"
+        description: "Max episodes to ingest per shard"
         required: false
-        default: "12"
+        default: "16"
       max_minutes:
         description: "Stop starting new episodes after N minutes"
         required: false
@@ -39,9 +39,51 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      shards: ${{ steps.plan.outputs.shards }}
+      pause: ${{ steps.quota.outputs.pause }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check GLM token quota
+        id: quota
+        env:
+          GLM_API_KEY: ${{ secrets.GLM_API_KEY }}
+        run: python3 -u scripts/check-glm-quota.py --github-output "$GITHUB_OUTPUT"
+
+      - name: Plan column shards
+        id: plan
+        run: |
+          if [ "${{ steps.quota.outputs.pause }}" = "true" ]; then
+            echo "Quota pause: not starting shards this run."
+            echo 'matrix={"include":[]}' >> "$GITHUB_OUTPUT"
+            echo "shards=0" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          SHOW="${{ github.event.inputs.show_id }}"
+          ARGS=(--shards 5 --github-output "$GITHUB_OUTPUT")
+          if [ -n "$SHOW" ]; then ARGS+=(--show-id "$SHOW"); fi
+          python3 -u scripts/plan-podcast-backfill.py "${ARGS[@]}"
+
   backfill:
+    needs: plan
+    if: needs.plan.outputs.pause != 'true' && needs.plan.outputs.shards != '0' && needs.plan.outputs.shards != ''
     runs-on: ubuntu-latest
     timeout-minutes: 115
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
 
@@ -54,48 +96,94 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install --quiet Pillow json-repair faster-whisper "av<14"
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - name: Audit gaps
-        run: |
-          SHOW="${{ github.event.inputs.show_id }}"
-          if [ -n "$SHOW" ]; then
-            python3 -u scripts/audit-podcast-gaps.py --show-id "$SHOW"
-          else
-            python3 -u scripts/audit-podcast-gaps.py
-          fi
-
-      - name: Backfill a bounded batch
-        id: backfill
+      - name: Backfill shard ${{ matrix.shard }}
         env:
           GLM_API_KEY: ${{ secrets.GLM_API_KEY }}
           LLM_BASE_URL: https://open.bigmodel.cn/api/coding/paas/v4
-          LLM_MODEL: glm-4.7
+          LLM_MODEL: glm-5.3-flash
           LLM_CONCURRENCY: "1"
         run: |
-          SHOW="${{ github.event.inputs.show_id }}"
           MAX_EP="${{ github.event.inputs.max_episodes }}"
           MAX_MIN="${{ github.event.inputs.max_minutes }}"
           MODE="${{ github.event.inputs.mode }}"
           MODEL="${{ github.event.inputs.model }}"
           DRY="${{ github.event.inputs.dry_run }}"
-          ARGS=(--max-episodes "${MAX_EP:-12}" --max-minutes "${MAX_MIN:-90}" --mode "${MODE:-all}" --model "${MODEL:-base}")
-          if [ -n "$SHOW" ]; then ARGS+=(--show-id "$SHOW"); fi
+          mkdir -p /tmp/shard-out
+          cp data/podcasts/backfill-state.json /tmp/shard-out/backfill-state.json
+          ARGS=(--max-episodes "${MAX_EP:-16}" --max-minutes "${MAX_MIN:-90}" --mode "${MODE:-all}" --model "${MODEL:-base}" --state-file /tmp/shard-out/backfill-state.json --summary-json /tmp/shard-out/summary.json --no-rebuild-index)
+          IFS=',' read -ra SHOWS <<< "${{ matrix.show_ids }}"
+          for SHOW in "${SHOWS[@]}"; do
+            if [ -n "$SHOW" ]; then ARGS+=(--show-id "$SHOW"); fi
+          done
           if [ "$DRY" = "true" ]; then ARGS+=(--dry-run); fi
           python3 -u scripts/backfill-podcast-gaps.py "${ARGS[@]}"
 
+      - name: Collect shard artifacts
+        if: github.event.inputs.dry_run != 'true'
+        run: |
+          mkdir -p /tmp/shard-out/data/podcasts/en /tmp/shard-out/public/covers
+          git add -N data/podcasts public/covers || true
+          git diff --name-only -- data/podcasts public/covers > /tmp/changed.txt
+          git ls-files --others --exclude-standard -- data/podcasts public/covers >> /tmp/changed.txt
+          while IFS= read -r path; do
+            [ -z "$path" ] && continue
+            case "$path" in
+              data/podcasts/index.json|data/podcasts/index.en.json|data/podcasts/shows.json|data/podcasts/shows.en.json|data/podcasts/backfill-state.json|data/podcasts/sources.json|data/podcasts/youtube.json) continue ;;
+            esac
+            mkdir -p "/tmp/shard-out/$(dirname "$path")"
+            cp "$path" "/tmp/shard-out/$path"
+          done < /tmp/changed.txt
+          find /tmp/shard-out -type f | sort
+
+      - name: Upload shard artifacts
+        if: github.event.inputs.dry_run != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: /tmp/shard-out/
+          if-no-files-found: warn
+          retention-days: 3
+
+  merge:
+    needs: [plan, backfill]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.pause != 'true' && github.event.inputs.dry_run != 'true' && needs.backfill.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Download shard artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: /tmp/shards
+          pattern: shard-*
+          merge-multiple: false
+
+      - name: Merge shard outputs
+        run: python3 -u scripts/merge-podcast-backfill-artifacts.py --artifacts /tmp/shards
+
+      - name: Recheck quota after the run
+        env:
+          GLM_API_KEY: ${{ secrets.GLM_API_KEY }}
+        run: python3 -u scripts/check-glm-quota.py
+
       - name: Build site to verify
         id: build
-        if: success() && github.event.inputs.dry_run != 'true'
         run: |
           npm ci
           npm run build
 
       - name: Commit and push updates
-        if: always() && github.event.inputs.dry_run != 'true' && steps.build.outcome != 'failure'
+        if: steps.build.outcome != 'failure'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -105,11 +193,10 @@ jobs:
             exit 0
           fi
           DATE_TAG=$(TZ=Asia/Shanghai date +%Y-%m-%d)
-          SHOW="${{ github.event.inputs.show_id }}"
-          if [ -n "$SHOW" ]; then
-            git commit -m "podcasts(${SHOW}): backfill missing episodes ${DATE_TAG}"
-          else
-            git commit -m "podcasts: backfill missing episodes ${DATE_TAG}"
-          fi
-          git pull --rebase origin main
-          git push origin HEAD:main
+          git commit -m "podcasts: backfill missing episodes ${DATE_TAG}"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            echo "push retry $attempt failed; sleeping"
+            sleep $((attempt * 4))
+          done
+          exit 1

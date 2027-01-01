@@ -571,15 +571,15 @@ def audit_all(show_ids: list[str] | None = None, library: dict | None = None) ->
     return reports
 
 
-def load_state() -> dict:
-    state = load_json(STATE_PATH, {"episodes": {}, "updatedAt": ""})
+def load_state(path: Path | None = None) -> dict:
+    state = load_json(path or STATE_PATH, {"episodes": {}, "updatedAt": ""})
     state.setdefault("episodes", {})
     return state
 
 
-def save_state(state: dict) -> None:
+def save_state(state: dict, path: Path | None = None) -> None:
     state["updatedAt"] = utc_now().strftime("%Y-%m-%dT%H:%M:%SZ")
-    write_json(STATE_PATH, state)
+    write_json(path or STATE_PATH, state)
 
 
 def episode_key(show_id: str, item: dict) -> str:
