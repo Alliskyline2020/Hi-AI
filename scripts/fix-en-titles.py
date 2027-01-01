@@ -13,11 +13,13 @@ import sys
 import urllib.request
 from pathlib import Path
 
+from glm_endpoint import resolve_glm_chat_url, resolve_glm_model
+
 ROOT = Path(__file__).resolve().parent.parent
 POD = ROOT / "data" / "podcasts"
 EN_DIR = POD / "en"
-URL = os.environ.get("LLM_BASE_URL", "https://open.bigmodel.cn/api/paas/v4/chat/completions")
-MODEL = os.environ.get("LLM_MODEL", "glm-5.3-flash")
+URL = resolve_glm_chat_url()
+MODEL = resolve_glm_model()
 KEY = os.environ.get("LLM_API_KEY", "")
 CJK = re.compile(r"[\u4e00-\u9fff]")
 

@@ -41,6 +41,9 @@ jobs:
       - name: Transcribe and ingest 苔藓之火 episodes
         env:
           GLM_API_KEY: ${{ secrets.GLM_API_KEY }}
+          LLM_BASE_URL: https://open.bigmodel.cn/api/coding/paas/v4
+          LLM_MODEL: glm-4.7
+          LLM_CONCURRENCY: "1"
         run: |
           MAX_EP="${{ github.event.inputs.max_episodes }}"
           MODEL="${{ github.event.inputs.model }}"

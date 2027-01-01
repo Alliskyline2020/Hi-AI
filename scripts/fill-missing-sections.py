@@ -13,11 +13,12 @@ import sys
 import urllib.request
 from pathlib import Path
 from dedup_sections import deduplicate_sections
+from glm_endpoint import resolve_glm_chat_url, resolve_glm_model
 
 ROOT = Path(__file__).resolve().parent.parent
 POD = ROOT / "data" / "podcasts"
-URL = os.environ.get("LLM_BASE_URL", "https://open.bigmodel.cn/api/paas/v4/chat/completions")
-MODEL = os.environ.get("LLM_MODEL", "glm-5.3-flash")
+URL = resolve_glm_chat_url()
+MODEL = resolve_glm_model()
 KEY = os.environ.get("LLM_API_KEY", "")
 ORDER = ["summary", "quotes", "contrarian", "hotTakes", "stories", "heuristics", "chapters"]
 TITLE = {"summary": "核心摘要", "quotes": "金句", "contrarian": "非共识", "hotTakes": "暴论",

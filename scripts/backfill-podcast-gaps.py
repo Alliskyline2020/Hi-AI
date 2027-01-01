@@ -222,8 +222,8 @@ def remote_match_for(episode: dict, report: dict, youtube_map: dict) -> dict | N
 def main() -> None:
     parser = argparse.ArgumentParser(description="Backfill missing/incomplete podcast episodes")
     parser.add_argument("--show-id", action="append", default=[], help="Target one or more showIds; default is every feed column")
-    parser.add_argument("--max-episodes", type=int, default=3, help="Max episodes to ingest this run")
-    parser.add_argument("--max-minutes", type=float, default=40.0, help="Stop starting new episodes after N minutes")
+    parser.add_argument("--max-episodes", type=int, default=12, help="Max episodes to ingest this run")
+    parser.add_argument("--max-minutes", type=float, default=90.0, help="Stop starting new episodes after N minutes")
     parser.add_argument("--model", default="base", help="faster-whisper model when audio transcription is required")
     parser.add_argument("--mode", choices=("missing", "repair", "all"), default="all")
     parser.add_argument("--dry-run", action="store_true", help="Discover and print the queue without writing")
@@ -303,11 +303,13 @@ def main() -> None:
                 try:
                     slug = ingest_missing(show_id, payload, source, language, args.model, fetch_mod, ingest_mod)
                     record_success(state, key)
+                    save_state(state)
                     print(f"    saved {slug}", flush=True)
                     processed += 1
                     library = load_library()
                 except Exception as exc:  # noqa: BLE001
                     record_failure(state, key, str(exc))
+                    save_state(state)
                     print(f"    ERROR {exc}", flush=True)
             else:
                 print(f"  -> repair {payload.get('slug')} ({', '.join((inspection or {}).get('reasons') or [])})", flush=True)
@@ -319,11 +321,13 @@ def main() -> None:
                     match = remote_match_for(payload, report, library.get("youtube") or {})
                     slug = repair_local(payload, inspection or {}, show_id, source, language, args.model, fetch_mod, ingest_mod, match)
                     record_success(state, key)
+                    save_state(state)
                     print(f"    repaired {slug}", flush=True)
                     processed += 1
                     library = load_library()
                 except Exception as exc:  # noqa: BLE001
                     record_failure(state, key, str(exc))
+                    save_state(state)
                     print(f"    ERROR {exc}", flush=True)
 
     if not args.dry_run:
