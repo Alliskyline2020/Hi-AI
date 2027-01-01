@@ -36,6 +36,19 @@ npm run preview
 - `data/`：每日新闻与播客结构化 JSON 数据（构建时随静态产物发布）。
 - `scripts/`：内容入库、去重与双语翻译脚本。
 
+## 播客缺集检测与持续补全
+
+站点按栏目保存已精读的单集。`scripts/audit-podcast-gaps.py` 会对照 `data/podcasts/sources.json` 里的 RSS / Apple 目录，列出每个栏目尚未入库的集数，以及本地缺摘要、逐字稿或英文 overlay 的单集。
+
+```bash
+npm run audit:podcasts                         # 对照上游目录做全库审计
+npm run audit:podcasts -- --show-id odd-lots   # 只看一个栏目
+npm run backfill:podcasts:dry                  # 只打印本轮将补的队列
+npm run backfill:podcasts -- --show-id odd-lots --max-episodes 2 --max-minutes 35
+```
+
+GitHub Actions 工作流 `Podcast Gap Backfill` 每天自动跑一轮：先补比本地最新日期更新的缺集，再补栏目时间窗内的空洞，最后按从新到旧回填历史目录。单轮受 `--max-episodes` 与 `--max-minutes` 限制；失败单集会写入 `data/podcasts/backfill-state.json` 并延后重试，不会卡住同一栏目的其余集数。真正入库需要仓库密钥 `GLM_API_KEY`；若走音频转写，运行环境还要安装 `faster-whisper` 与 `ffmpeg`。
+
 ## 联系与交流 / Contact
 
 欢迎在单集页下方的「讨论与交流」直接留言，或通过本仓库的 [GitHub Issues](https://github.com/Alliskyline2020/Hi-AI/issues) / Discussions 提出建议、反馈问题或交流播客话题。

@@ -1,0 +1,110 @@
+name: Podcast Gap Backfill
+
+on:
+  schedule:
+    # 02:15 UTC, after the daily news/podcast jobs.
+    - cron: "15 2 * * *"
+  workflow_dispatch:
+    inputs:
+      show_id:
+        description: "Optional showId (leave empty to scan every feed column)"
+        required: false
+        default: ""
+      max_episodes:
+        description: "Max episodes to ingest this run"
+        required: false
+        default: "3"
+      max_minutes:
+        description: "Stop starting new episodes after N minutes"
+        required: false
+        default: "40"
+      mode:
+        description: "missing, repair, or all"
+        required: false
+        default: "all"
+      dry_run:
+        description: "Discover gaps without writing episode files"
+        required: false
+        default: "false"
+      model:
+        description: "faster-whisper model (tiny, base, small)"
+        required: false
+        default: "base"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: podcasts-sync
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install --quiet Pillow json-repair faster-whisper "av<14"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Audit gaps
+        run: |
+          SHOW="${{ github.event.inputs.show_id }}"
+          if [ -n "$SHOW" ]; then
+            python3 -u scripts/audit-podcast-gaps.py --show-id "$SHOW"
+          else
+            python3 -u scripts/audit-podcast-gaps.py
+          fi
+
+      - name: Backfill a bounded batch
+        env:
+          GLM_API_KEY: ${{ secrets.GLM_API_KEY }}
+        run: |
+          SHOW="${{ github.event.inputs.show_id }}"
+          MAX_EP="${{ github.event.inputs.max_episodes }}"
+          MAX_MIN="${{ github.event.inputs.max_minutes }}"
+          MODE="${{ github.event.inputs.mode }}"
+          MODEL="${{ github.event.inputs.model }}"
+          DRY="${{ github.event.inputs.dry_run }}"
+          ARGS=(--max-episodes "${MAX_EP:-3}" --max-minutes "${MAX_MIN:-40}" --mode "${MODE:-all}" --model "${MODEL:-base}")
+          if [ -n "$SHOW" ]; then ARGS+=(--show-id "$SHOW"); fi
+          if [ "$DRY" = "true" ]; then ARGS+=(--dry-run); fi
+          python3 -u scripts/backfill-podcast-gaps.py "${ARGS[@]}"
+
+      - name: Build site to verify
+        if: github.event.inputs.dry_run != 'true'
+        run: |
+          npm ci
+          npm run build
+
+      - name: Commit and push updates
+        if: github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/podcasts/ public/covers/
+          if git diff --cached --quiet; then
+            echo "No podcast gap updates to commit."
+            exit 0
+          fi
+          DATE_TAG=$(TZ=Asia/Shanghai date +%Y-%m-%d)
+          SHOW="${{ github.event.inputs.show_id }}"
+          if [ -n "$SHOW" ]; then
+            git commit -m "podcasts(${SHOW}): backfill missing episodes ${DATE_TAG}"
+          else
+            git commit -m "podcasts: backfill missing episodes ${DATE_TAG}"
+          fi
+          git pull --rebase origin main
+          git push origin HEAD:main
