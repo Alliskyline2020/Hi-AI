@@ -23,5 +23,12 @@ jobs:
       - name: Deduplication self-test & content audit
         run: npm run dedup:test && npm run audit:dedup
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Podcast gap-detection unit tests
+        run: npm run test:podcasts && npm run audit:podcasts:offline
+
       - name: Typecheck and build
         run: npm run build
