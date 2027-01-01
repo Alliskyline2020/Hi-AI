@@ -24,6 +24,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from glm_endpoint import glm_stats, quota_snapshot  # noqa: E402
 from podcast_gaps import (  # noqa: E402
     POD_DIR,
     ROOT,
@@ -222,20 +223,69 @@ def remote_match_for(episode: dict, report: dict, youtube_map: dict) -> dict | N
 def main() -> None:
     parser = argparse.ArgumentParser(description="Backfill missing/incomplete podcast episodes")
     parser.add_argument("--show-id", action="append", default=[], help="Target one or more showIds; default is every feed column")
-    parser.add_argument("--max-episodes", type=int, default=12, help="Max episodes to ingest this run")
+    parser.add_argument("--max-episodes", type=int, default=16, help="Max episodes to ingest this run")
     parser.add_argument("--max-minutes", type=float, default=90.0, help="Stop starting new episodes after N minutes")
     parser.add_argument("--model", default="base", help="faster-whisper model when audio transcription is required")
     parser.add_argument("--mode", choices=("missing", "repair", "all"), default="all")
     parser.add_argument("--dry-run", action="store_true", help="Discover and print the queue without writing")
     parser.add_argument("--language", default="", help="Override Whisper language (zh/en)")
+    parser.add_argument("--state-file", default="", help="Optional backfill-state.json path for shard isolation")
+    parser.add_argument("--summary-json", default="", help="Write a machine-readable run summary")
+    parser.add_argument("--no-rebuild-index", action="store_true", help="Skip index rebuild; used by shard workers")
     args = parser.parse_args()
 
     library = load_library()
-    state = load_state()
+    state_path = Path(args.state_file) if args.state_file else None
+    state = load_state(state_path)
     fetch_mod = load_module(FETCH_PATH, "fetch_daily_podcasts")
     ingest_mod = None if args.dry_run else load_module(INGEST_PATH, "ingest_bilingual_podcast")
     deadline = time.time() + args.max_minutes * 60
     processed = 0
+    successes: list[str] = []
+    quota_paused = False
+    quota_reason = ""
+
+    def persist_state() -> None:
+        save_state(state, state_path)
+
+    def quota_should_pause() -> bool:
+        nonlocal quota_paused, quota_reason
+        snap = quota_snapshot()
+        if not snap.get("reachable"):
+            print("[quota] endpoint unreachable; continuing with 429 backoff", flush=True)
+            return False
+        if snap.get("pause"):
+            quota_paused = True
+            quota_reason = str(snap.get("reason") or "TOKENS_LIMIT threshold reached")
+            print(f"[quota] pause: {quota_reason}", flush=True)
+            return True
+        limits = snap.get("limits") or []
+        if limits:
+            shown = ", ".join(
+                f"{row.get('percentage')}% reset {row.get('nextResetTime')}" for row in limits
+            )
+            print(f"[quota] {shown}", flush=True)
+        return False
+
+    if not args.dry_run and quota_should_pause():
+        persist_state()
+        if args.summary_json:
+            Path(args.summary_json).write_text(
+                json.dumps(
+                    {
+                        "processed": 0,
+                        "successes": [],
+                        "quotaPaused": True,
+                        "quotaReason": quota_reason,
+                        "http429": glm_stats().get("http429", 0),
+                    },
+                    ensure_ascii=False,
+                    indent=2,
+                )
+                + "\n"
+            )
+        print("\n[backfill] processed=0 dry_run=False quota_paused=True", flush=True)
+        return
 
     shows = pick_shows(library, args.show_id)
     ranked = []
@@ -294,6 +344,8 @@ def main() -> None:
             if processed >= args.max_episodes or time.time() >= deadline:
                 print("[backfill] budget reached; stopping cleanly.", flush=True)
                 break
+            if not args.dry_run and quota_should_pause():
+                break
             if kind == "missing":
                 print(f"  -> missing {payload.get('date')} | {payload.get('title')}", flush=True)
                 if args.dry_run:
@@ -303,13 +355,14 @@ def main() -> None:
                 try:
                     slug = ingest_missing(show_id, payload, source, language, args.model, fetch_mod, ingest_mod)
                     record_success(state, key)
-                    save_state(state)
+                    persist_state()
+                    successes.append(key)
                     print(f"    saved {slug}", flush=True)
                     processed += 1
                     library = load_library()
                 except Exception as exc:  # noqa: BLE001
                     record_failure(state, key, str(exc))
-                    save_state(state)
+                    persist_state()
                     print(f"    ERROR {exc}", flush=True)
             else:
                 print(f"  -> repair {payload.get('slug')} ({', '.join((inspection or {}).get('reasons') or [])})", flush=True)
@@ -321,20 +374,43 @@ def main() -> None:
                     match = remote_match_for(payload, report, library.get("youtube") or {})
                     slug = repair_local(payload, inspection or {}, show_id, source, language, args.model, fetch_mod, ingest_mod, match)
                     record_success(state, key)
-                    save_state(state)
+                    persist_state()
+                    successes.append(key)
                     print(f"    repaired {slug}", flush=True)
                     processed += 1
                     library = load_library()
                 except Exception as exc:  # noqa: BLE001
                     record_failure(state, key, str(exc))
-                    save_state(state)
+                    persist_state()
                     print(f"    ERROR {exc}", flush=True)
+        if quota_paused:
+            break
 
     if not args.dry_run:
-        save_state(state)
-        if processed:
+        persist_state()
+        if processed and not args.no_rebuild_index:
             rebuild_index()
-    print(f"\n[backfill] {'planned' if args.dry_run else 'processed'}={processed} dry_run={args.dry_run}", flush=True)
+    if args.summary_json:
+        Path(args.summary_json).write_text(
+            json.dumps(
+                {
+                    "processed": processed,
+                    "successes": successes,
+                    "quotaPaused": quota_paused,
+                    "quotaReason": quota_reason,
+                    "http429": glm_stats().get("http429", 0),
+                    "showIds": args.show_id,
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+            + "\n"
+        )
+    print(
+        f"\n[backfill] {'planned' if args.dry_run else 'processed'}={processed} "
+        f"dry_run={args.dry_run} quota_paused={quota_paused} http429={glm_stats().get('http429', 0)}",
+        flush=True,
+    )
 
 
 if __name__ == "__main__":

@@ -40,8 +40,8 @@ class GlmEndpointTests(unittest.TestCase):
             self.assertEqual(resolve_glm_chat_url(), url)
 
     def test_model_override(self):
-        with patch.dict(os.environ, {"LLM_MODEL": "glm-4.6"}, clear=False):
-            self.assertEqual(resolve_glm_model(), "glm-4.6")
+        with patch.dict(os.environ, {"LLM_MODEL": "glm-5.3"}, clear=False):
+            self.assertEqual(resolve_glm_model(), "glm-5.3")
 
 
 if __name__ == "__main__":
