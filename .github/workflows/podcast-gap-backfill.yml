@@ -2,8 +2,8 @@ name: Podcast Gap Backfill
 
 on:
   schedule:
-    # 02:15 UTC, after the daily news/podcast jobs.
-    - cron: "15 2 * * *"
+    # Every 2 hours at :15 UTC so catalog gaps keep shrinking between daily jobs.
+    - cron: "15 */2 * * *"
   workflow_dispatch:
     inputs:
       show_id:
@@ -13,11 +13,11 @@ on:
       max_episodes:
         description: "Max episodes to ingest this run"
         required: false
-        default: "3"
+        default: "12"
       max_minutes:
         description: "Stop starting new episodes after N minutes"
         required: false
-        default: "40"
+        default: "90"
       mode:
         description: "missing, repair, or all"
         required: false
@@ -41,7 +41,7 @@ concurrency:
 jobs:
   backfill:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 115
     steps:
       - uses: actions/checkout@v4
 
@@ -69,8 +69,12 @@ jobs:
           fi
 
       - name: Backfill a bounded batch
+        id: backfill
         env:
           GLM_API_KEY: ${{ secrets.GLM_API_KEY }}
+          LLM_BASE_URL: https://open.bigmodel.cn/api/coding/paas/v4
+          LLM_MODEL: glm-4.7
+          LLM_CONCURRENCY: "1"
         run: |
           SHOW="${{ github.event.inputs.show_id }}"
           MAX_EP="${{ github.event.inputs.max_episodes }}"
@@ -78,19 +82,20 @@ jobs:
           MODE="${{ github.event.inputs.mode }}"
           MODEL="${{ github.event.inputs.model }}"
           DRY="${{ github.event.inputs.dry_run }}"
-          ARGS=(--max-episodes "${MAX_EP:-3}" --max-minutes "${MAX_MIN:-40}" --mode "${MODE:-all}" --model "${MODEL:-base}")
+          ARGS=(--max-episodes "${MAX_EP:-12}" --max-minutes "${MAX_MIN:-90}" --mode "${MODE:-all}" --model "${MODEL:-base}")
           if [ -n "$SHOW" ]; then ARGS+=(--show-id "$SHOW"); fi
           if [ "$DRY" = "true" ]; then ARGS+=(--dry-run); fi
           python3 -u scripts/backfill-podcast-gaps.py "${ARGS[@]}"
 
       - name: Build site to verify
-        if: github.event.inputs.dry_run != 'true'
+        id: build
+        if: success() && github.event.inputs.dry_run != 'true'
         run: |
           npm ci
           npm run build
 
       - name: Commit and push updates
-        if: github.event.inputs.dry_run != 'true'
+        if: always() && github.event.inputs.dry_run != 'true' && steps.build.outcome != 'failure'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

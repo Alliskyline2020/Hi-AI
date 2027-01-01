@@ -26,6 +26,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 from dedup_sections import deduplicate_sections, find_section_duplicates
+from glm_endpoint import resolve_glm_chat_url, resolve_glm_model
 
 ROOT = Path(__file__).resolve().parent.parent
 POD_DIR = ROOT / "data" / "podcasts"
@@ -35,8 +36,8 @@ CACHE_DIR = SYNC_DIR / "lex-cache"
 STATE_FILE = SYNC_DIR / "lex-state.json"
 KEY_FILE = SYNC_DIR / ".glm_key"
 
-GLM_URL = "https://open.bigmodel.cn/api/paas/v4/chat/completions"
-MODEL = "glm-5.3-flash"
+GLM_URL = resolve_glm_chat_url()
+MODEL = resolve_glm_model()
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 
 CATEGORIES = ["AI 前沿", "科技与产品", "金融与宏观", "军事与地缘"]
@@ -121,6 +122,7 @@ def call_glm(messages, *, max_tokens: int = 16384, temperature: float = 0.2, jso
                                 raise ContentFilterError(err_s)
                             raise RuntimeError(err_s)
                         delta = (ev.get("choices") or [{}])[0].get("delta", {})
+                        # Use only visible content; ignore reasoning_content.
                         if delta.get("content"):
                             chunks.append(delta["content"])
                 content = "".join(chunks).strip()

@@ -51,6 +51,8 @@ jobs:
       - name: Transcribe, diarize, and ingest episode ${{ matrix.target }}
         env:
           GLM_API_KEY: ${{ secrets.GLM_API_KEY }}
+          LLM_BASE_URL: https://open.bigmodel.cn/api/coding/paas/v4
+          LLM_MODEL: glm-4.7
           LLM_CONCURRENCY: "1"
         run: |
           mkdir -p /tmp/lex-artifact

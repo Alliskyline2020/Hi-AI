@@ -26,6 +26,8 @@ from pathlib import Path
 
 from json_repair import repair_json
 
+from glm_endpoint import resolve_glm_chat_url, resolve_glm_model
+
 ROOT = Path(__file__).resolve().parent.parent
 POD_DIR = ROOT / "data" / "podcasts"
 EN_DIR = POD_DIR / "en"
@@ -33,8 +35,8 @@ SYNC_DIR = ROOT / ".sync"
 KEY_FILE = SYNC_DIR / ".glm_key"
 FAIL_FILE = SYNC_DIR / "en-overlay-failed.json"
 
-GLM_URL = "https://open.bigmodel.cn/api/paas/v4/chat/completions"
-GLM_MODEL = "glm-5.3-flash"
+GLM_URL = resolve_glm_chat_url()
+GLM_MODEL = resolve_glm_model()
 
 API_SEM = threading.Semaphore(2)
 INDEX_LOCK = threading.Lock()

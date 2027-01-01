@@ -36,13 +36,15 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from glm_endpoint import resolve_glm_chat_url, resolve_glm_model
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 COVERS_DIR = ROOT / "public" / "covers"
 KEY_FILE = ROOT / ".sync" / ".glm_key"
 
-GLM_URL = "https://open.bigmodel.cn/api/paas/v4/chat/completions"
-GLM_MODEL = "glm-5.3-flash"
+GLM_URL = resolve_glm_chat_url()
+GLM_MODEL = resolve_glm_model()
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 
 FEEDS: list[tuple[str, str, str]] = [

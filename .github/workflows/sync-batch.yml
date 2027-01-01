@@ -49,6 +49,9 @@ jobs:
       - name: Run sequential multi-show backfill
         env:
           GLM_API_KEY: ${{ secrets.GLM_API_KEY }}
+          LLM_BASE_URL: https://open.bigmodel.cn/api/coding/paas/v4
+          LLM_MODEL: glm-4.7
+          LLM_CONCURRENCY: "1"
         run: |
           python3 -u scripts/sync-batch.py \
             --shows "${{ github.event.inputs.shows }}" \

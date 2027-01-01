@@ -47,7 +47,7 @@ npm run backfill:podcasts:dry                  # 只打印本轮将补的队列
 npm run backfill:podcasts -- --show-id odd-lots --max-episodes 2 --max-minutes 35
 ```
 
-GitHub Actions 工作流 `Podcast Gap Backfill` 每天自动跑一轮：先补比本地最新日期更新的缺集，再补栏目时间窗内的空洞，最后按从新到旧回填历史目录。单轮受 `--max-episodes` 与 `--max-minutes` 限制；失败单集会写入 `data/podcasts/backfill-state.json` 并延后重试，不会卡住同一栏目的其余集数。真正入库需要仓库密钥 `GLM_API_KEY`；若走音频转写，运行环境还要安装 `faster-whisper` 与 `ffmpeg`。
+GitHub Actions 工作流 `Podcast Gap Backfill` 每 2 小时自动跑一轮：先补比本地最新日期更新的缺集，再补栏目时间窗内的空洞，最后按从新到旧回填历史目录。单轮默认最多 12 集、约 90 分钟；失败单集会写入 `data/podcasts/backfill-state.json` 并延后重试，不会卡住同一栏目的其余集数。同一时间只跑一个播客同步任务，每轮结束会提交已入库数据和 `backfill-state.json`。真正入库需要仓库密钥 `GLM_API_KEY`。默认走智谱 GLM Coding Plan 端点 `https://open.bigmodel.cn/api/coding/paas/v4` 与模型 `glm-4.7`，可用 `LLM_BASE_URL` / `LLM_MODEL` 覆盖。若走音频转写，运行环境还要安装 `faster-whisper` 与 `ffmpeg`。
 
 ## 联系与交流 / Contact
 

@@ -45,6 +45,8 @@ from dedup_sections import deduplicate_sections
 
 from json_repair import repair_json
 
+from glm_endpoint import is_glm_endpoint, resolve_glm_chat_url, resolve_glm_model
+
 ROOT = Path(__file__).resolve().parent.parent
 POD_DIR = ROOT / "data" / "podcasts"
 EN_DIR = POD_DIR / "en"
@@ -53,11 +55,12 @@ SYNC_DIR = ROOT / ".sync"
 CACHE_DIR = SYNC_DIR / "bilingual-cache"
 KEY_FILE = SYNC_DIR / ".glm_key"
 
-# LLM endpoint: defaults to the GLM endpoint; any OpenAI-compatible endpoint works
-# via LLM_BASE_URL / LLM_MODEL / LLM_API_KEY (also read from .sync/.glm_key).
-GLM_URL = os.environ.get("LLM_BASE_URL", "https://open.bigmodel.cn/api/paas/v4/chat/completions")
-GLM_MODEL = os.environ.get("LLM_MODEL", "glm-5.3-flash")
-IS_GLM = "bigmodel.cn" in GLM_URL
+# LLM endpoint: defaults to the GLM Coding Plan URL; any OpenAI-compatible endpoint
+# works via LLM_BASE_URL / LLM_MODEL / LLM_API_KEY (also read from .sync/.glm_key).
+# LLM_BASE_URL may be the OpenAI-compatible base (.../v4) or the full chat URL.
+GLM_URL = resolve_glm_chat_url()
+GLM_MODEL = resolve_glm_model()
+IS_GLM = is_glm_endpoint(GLM_URL)
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
 API_SEM = threading.Semaphore(int(os.environ.get("LLM_CONCURRENCY", "1")))
 CJK_RE = re.compile(r"[\u4e00-\u9fff]")
@@ -116,7 +119,7 @@ def call_glm(messages: list[dict], max_tokens: int, api_key: str, temperature: f
                 method="POST",
             )
             try:
-                with urllib.request.urlopen(req, timeout=90) as resp:
+                with urllib.request.urlopen(req, timeout=180) as resp:
                     chunks = []
                     for raw_line in resp:
                         line = raw_line.decode("utf-8", errors="ignore").strip()
@@ -126,7 +129,10 @@ def call_glm(messages: list[dict], max_tokens: int, api_key: str, temperature: f
                         if ds == "[DONE]":
                             break
                         try:
-                            c = json.loads(ds)["choices"][0]["delta"].get("content")
+                            delta = json.loads(ds)["choices"][0].get("delta") or {}
+                            # Ignore reasoning_content; thinking is disabled, but some
+                            # GLM responses still emit chain-of-thought separately.
+                            c = delta.get("content")
                             if c:
                                 chunks.append(c)
                         except Exception:
