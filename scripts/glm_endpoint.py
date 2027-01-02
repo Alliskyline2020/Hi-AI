@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import random
 import threading
 import urllib.error
 import urllib.request
@@ -62,6 +63,13 @@ def note_glm_retry(status: int | None = None, body: str = "") -> None:
 def glm_stats() -> dict[str, int]:
     with _STATS_LOCK:
         return dict(_STATS)
+
+
+def retry_sleep_seconds(attempt: int, *, rate_limited: bool = False) -> float:
+    """Exponential backoff with jitter. Call only after a 429 or transient failure."""
+    if rate_limited:
+        return min(90.0, 6.0 * (2 ** attempt)) + random.uniform(1.0, 5.0)
+    return min(30.0, 3.0 * (2 ** attempt)) + random.uniform(0.5, 2.5)
 
 
 def resolve_glm_api_key() -> str:

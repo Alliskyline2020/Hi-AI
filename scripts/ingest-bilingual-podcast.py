@@ -31,7 +31,6 @@ import concurrent.futures
 import io
 import json
 import os
-import random
 import re
 import shutil
 import sys
@@ -45,7 +44,13 @@ from dedup_sections import deduplicate_sections
 
 from json_repair import repair_json
 
-from glm_endpoint import is_glm_endpoint, note_glm_retry, resolve_glm_chat_url, resolve_glm_model
+from glm_endpoint import (
+    is_glm_endpoint,
+    note_glm_retry,
+    resolve_glm_chat_url,
+    resolve_glm_model,
+    retry_sleep_seconds,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 POD_DIR = ROOT / "data" / "podcasts"
@@ -141,7 +146,8 @@ def call_glm(messages: list[dict], max_tokens: int, api_key: str, temperature: f
                     if out:
                         return out
                     last_err = RuntimeError("Empty stream")
-                    sleep_s = min(30.0, 3.0 * (2 ** attempt)) + random.uniform(0.5, 2.5)
+                    sleep_s = retry_sleep_seconds(attempt, rate_limited=False)
+                    print(f"[glm-retry {attempt+1}/10] empty stream, backing off {sleep_s:.1f}s...", flush=True)
             except urllib.error.HTTPError as e:
                 err_body = e.read().decode("utf-8", errors="ignore")[:400]
                 if e.code == 400 and '"1301"' in err_body:
@@ -150,13 +156,14 @@ def call_glm(messages: list[dict], max_tokens: int, api_key: str, temperature: f
                 rate_limited = e.code == 429 or '"1302"' in err_body or "速率限制" in err_body
                 if rate_limited or e.code in (500, 502, 503, 504):
                     note_glm_retry(429 if rate_limited else e.code, err_body)
-                    sleep_s = min(90.0, 6.0 * (2 ** attempt)) + random.uniform(1.0, 5.0)
-                    print(f"[glm-retry {attempt+1}/10] HTTP {e.code}, sleeping {sleep_s:.1f}s...", flush=True)
+                    sleep_s = retry_sleep_seconds(attempt, rate_limited=rate_limited)
+                    print(f"[glm-retry {attempt+1}/10] HTTP {e.code}, backing off {sleep_s:.1f}s...", flush=True)
                 else:
                     raise last_err
             except Exception as e:
                 last_err = e
-                sleep_s = min(30.0, 3.0 * (2 ** attempt)) + random.uniform(0.5, 2.5)
+                sleep_s = retry_sleep_seconds(attempt, rate_limited=False)
+                print(f"[glm-retry {attempt+1}/10] {e}, backing off {sleep_s:.1f}s...", flush=True)
         if sleep_s > 0:
             time.sleep(sleep_s)
     raise RuntimeError(f"GLM failed: {last_err}")

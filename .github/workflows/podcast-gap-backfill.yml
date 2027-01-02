@@ -2,7 +2,8 @@ name: Podcast Gap Backfill
 
 on:
   schedule:
-    # Hourly at :15 UTC. Concurrency keeps runs from overlapping writes.
+    # Hourly backup trigger. A successful productive run also chains the next
+    # run immediately so GitHub's delayed cron is not the throughput limit.
     - cron: "15 * * * *"
   workflow_dispatch:
     inputs:
@@ -11,13 +12,13 @@ on:
         required: false
         default: ""
       max_episodes:
-        description: "Max episodes to ingest per shard"
+        description: "Max episodes to ingest per shard (0 = unlimited within max_minutes)"
         required: false
-        default: "16"
+        default: "0"
       max_minutes:
         description: "Stop starting new episodes after N minutes"
         required: false
-        default: "90"
+        default: "310"
       mode:
         description: "missing, repair, or all"
         required: false
@@ -33,6 +34,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: podcasts-sync
@@ -77,7 +79,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.pause != 'true' && needs.plan.outputs.shards != '0' && needs.plan.outputs.shards != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 115
+    timeout-minutes: 345
     strategy:
       fail-fast: false
       max-parallel: 5
@@ -110,7 +112,7 @@ jobs:
           DRY="${{ github.event.inputs.dry_run }}"
           mkdir -p /tmp/shard-out
           cp data/podcasts/backfill-state.json /tmp/shard-out/backfill-state.json
-          ARGS=(--max-episodes "${MAX_EP:-16}" --max-minutes "${MAX_MIN:-90}" --mode "${MODE:-all}" --model "${MODEL:-base}" --state-file /tmp/shard-out/backfill-state.json --summary-json /tmp/shard-out/summary.json --no-rebuild-index)
+          ARGS=(--max-episodes "${MAX_EP:-0}" --max-minutes "${MAX_MIN:-310}" --mode "${MODE:-all}" --model "${MODEL:-base}" --state-file /tmp/shard-out/backfill-state.json --summary-json /tmp/shard-out/summary.json --artifact-dir /tmp/shard-out --no-rebuild-index)
           IFS=',' read -ra SHOWS <<< "${{ matrix.show_ids }}"
           for SHOW in "${SHOWS[@]}"; do
             if [ -n "$SHOW" ]; then ARGS+=(--show-id "$SHOW"); fi
@@ -119,7 +121,7 @@ jobs:
           python3 -u scripts/backfill-podcast-gaps.py "${ARGS[@]}"
 
       - name: Collect shard artifacts
-        if: github.event.inputs.dry_run != 'true'
+        if: always() && github.event.inputs.dry_run != 'true'
         run: |
           mkdir -p /tmp/shard-out/data/podcasts/en /tmp/shard-out/public/covers
           git add -N data/podcasts public/covers || true
@@ -136,7 +138,7 @@ jobs:
           find /tmp/shard-out -type f | sort
 
       - name: Upload shard artifacts
-        if: github.event.inputs.dry_run != 'true'
+        if: always() && github.event.inputs.dry_run != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: shard-${{ matrix.shard }}
@@ -148,7 +150,10 @@ jobs:
     needs: [plan, backfill]
     if: always() && needs.plan.result == 'success' && needs.plan.outputs.pause != 'true' && github.event.inputs.dry_run != 'true' && needs.backfill.result != 'skipped'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
+    outputs:
+      processed: ${{ steps.merge.outputs.processed }}
+      quota_paused: ${{ steps.merge.outputs.quota_paused }}
     steps:
       - uses: actions/checkout@v4
 
@@ -169,7 +174,8 @@ jobs:
           merge-multiple: false
 
       - name: Merge shard outputs
-        run: python3 -u scripts/merge-podcast-backfill-artifacts.py --artifacts /tmp/shards
+        id: merge
+        run: python3 -u scripts/merge-podcast-backfill-artifacts.py --artifacts /tmp/shards --github-output "$GITHUB_OUTPUT"
 
       - name: Recheck quota after the run
         env:
@@ -200,3 +206,50 @@ jobs:
             sleep $((attempt * 4))
           done
           exit 1
+
+  continue:
+    needs: [plan, merge]
+    if: >
+      always() &&
+      needs.merge.result == 'success' &&
+      needs.merge.outputs.processed != '' &&
+      needs.merge.outputs.processed != '0' &&
+      needs.merge.outputs.quota_paused != 'true' &&
+      github.event.inputs.dry_run != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Recheck quota before chaining
+        id: quota
+        env:
+          GLM_API_KEY: ${{ secrets.GLM_API_KEY }}
+        run: python3 -u scripts/check-glm-quota.py --github-output "$GITHUB_OUTPUT"
+
+      - name: Start the next backfill immediately
+        if: steps.quota.outputs.pause != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ARGS=(--ref "${GITHUB_REF_NAME}")
+          SHOW="${{ github.event.inputs.show_id }}"
+          MAX_EP="${{ github.event.inputs.max_episodes }}"
+          MAX_MIN="${{ github.event.inputs.max_minutes }}"
+          MODE="${{ github.event.inputs.mode }}"
+          MODEL="${{ github.event.inputs.model }}"
+          if [ -n "$SHOW" ]; then ARGS+=(-f "show_id=${SHOW}"); fi
+          ARGS+=(-f "max_episodes=${MAX_EP:-0}")
+          ARGS+=(-f "max_minutes=${MAX_MIN:-310}")
+          ARGS+=(-f "mode=${MODE:-all}")
+          ARGS+=(-f "dry_run=false")
+          ARGS+=(-f "model=${MODEL:-base}")
+          gh workflow run podcast-gap-backfill.yml "${ARGS[@]}"
+          echo "Queued the next Podcast Gap Backfill run."

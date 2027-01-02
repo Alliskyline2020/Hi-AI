@@ -18,6 +18,7 @@ import importlib.util
 import json
 import re
 import tempfile
+import threading
 import unicodedata
 import urllib.request
 from pathlib import Path
@@ -61,10 +62,24 @@ def fetch_apple_episodes(apple_id: str) -> list[dict]:
     return eps
 
 
-def transcribe_audio(audio_path: Path, language: str, model_name: str = "base") -> list[dict]:
-    from faster_whisper import WhisperModel
+_WHISPER_LOCK = threading.Lock()
+_WHISPER_MODELS: dict[str, object] = {}
 
-    model = WhisperModel(model_name, device="cpu", compute_type="int8", cpu_threads=4)
+
+def get_whisper_model(model_name: str):
+    """Reuse one faster-whisper model per process so backfill does not reload weights every episode."""
+    with _WHISPER_LOCK:
+        cached = _WHISPER_MODELS.get(model_name)
+        if cached is None:
+            from faster_whisper import WhisperModel
+
+            cached = WhisperModel(model_name, device="cpu", compute_type="int8", cpu_threads=4)
+            _WHISPER_MODELS[model_name] = cached
+        return cached
+
+
+def transcribe_audio(audio_path: Path, language: str, model_name: str = "base") -> list[dict]:
+    model = get_whisper_model(model_name)
     segments_iter, _ = model.transcribe(
         str(audio_path),
         language=language,

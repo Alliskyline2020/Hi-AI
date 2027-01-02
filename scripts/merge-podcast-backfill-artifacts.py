@@ -72,6 +72,7 @@ def copy_tree_files(src: Path, dest: Path, pattern: str) -> int:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Merge podcast backfill shard artifacts")
     parser.add_argument("--artifacts", required=True, help="Directory containing shard artifact folders")
+    parser.add_argument("--github-output", default="", help="Write processed/quotaPaused outputs for chaining")
     args = parser.parse_args()
     root = Path(args.artifacts)
     state = load_state()
@@ -106,6 +107,13 @@ def main() -> None:
         f"http429={retries} quotaPaused={paused}",
         flush=True,
     )
+    if args.github_output:
+        with open(args.github_output, "a", encoding="utf-8") as handle:
+            handle.write(f"processed={processed}\n")
+            handle.write(f"quota_paused={'true' if paused else 'false'}\n")
+            handle.write(f"http429={retries}\n")
+            handle.write(f"shards={len(summaries)}\n")
+
 
 
 if __name__ == "__main__":
