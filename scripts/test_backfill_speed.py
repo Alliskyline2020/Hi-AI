@@ -250,6 +250,12 @@ class ShardArtifactMainTests(unittest.TestCase):
                 str(summary_path),
                 "--artifact-dir",
                 str(artifacts),
+                "--progress-file",
+                str(artifacts / "progress.json"),
+                "--run-id",
+                "42",
+                "--shard",
+                "00",
             ]
             with patch.object(sys, "argv", argv), patch.object(backfill, "POD_DIR", pod), patch.object(
                 backfill, "EN_DIR", en
@@ -270,6 +276,10 @@ class ShardArtifactMainTests(unittest.TestCase):
             self.assertEqual(state.get("episodes") or {}, {})
             self.assertTrue((artifacts / "data" / "podcasts" / "demo-guid-one.json").exists())
             self.assertTrue((artifacts / "data" / "podcasts" / "demo-guid-two.json").exists())
+            progress = json.loads((artifacts / "progress.json").read_text())
+            self.assertEqual(progress["run_id"], "42")
+            self.assertEqual(progress["episodes_done"]["count"], 2)
+            self.assertEqual(progress["status"], "done")
 
     def test_checkpoint_error_after_ingest_does_not_mark_failure(self):
         with tempfile.TemporaryDirectory() as tmp:

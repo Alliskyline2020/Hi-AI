@@ -75,6 +75,10 @@ jobs:
           if [ -n "$SHOW" ]; then ARGS+=(--show-id "$SHOW"); fi
           python3 -u scripts/plan-podcast-backfill.py "${ARGS[@]}"
 
+      - name: Ensure live progress branch
+        if: steps.quota.outputs.pause != 'true' && steps.plan.outputs.shards != '0' && github.event.inputs.dry_run != 'true'
+        run: python3 -u scripts/backfill-progress.py --ensure-branch
+
   backfill:
     needs: plan
     if: needs.plan.outputs.pause != 'true' && needs.plan.outputs.shards != '0' && needs.plan.outputs.shards != ''
@@ -85,7 +89,7 @@ jobs:
       max-parallel: 5
       matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
     permissions:
-      contents: read
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -112,12 +116,16 @@ jobs:
           DRY="${{ github.event.inputs.dry_run }}"
           mkdir -p /tmp/shard-out
           cp data/podcasts/backfill-state.json /tmp/shard-out/backfill-state.json
-          ARGS=(--max-episodes "${MAX_EP:-0}" --max-minutes "${MAX_MIN:-310}" --mode "${MODE:-all}" --model "${MODEL:-base}" --state-file /tmp/shard-out/backfill-state.json --summary-json /tmp/shard-out/summary.json --artifact-dir /tmp/shard-out --no-rebuild-index)
+          ARGS=(--max-episodes "${MAX_EP:-0}" --max-minutes "${MAX_MIN:-310}" --mode "${MODE:-all}" --model "${MODEL:-base}" --state-file /tmp/shard-out/backfill-state.json --summary-json /tmp/shard-out/summary.json --artifact-dir /tmp/shard-out --no-rebuild-index --progress-file /tmp/shard-out/progress.json --run-id "${GITHUB_RUN_ID}" --shard "${{ matrix.shard }}")
           IFS=',' read -ra SHOWS <<< "${{ matrix.show_ids }}"
           for SHOW in "${SHOWS[@]}"; do
             if [ -n "$SHOW" ]; then ARGS+=(--show-id "$SHOW"); fi
           done
-          if [ "$DRY" = "true" ]; then ARGS+=(--dry-run); fi
+          if [ "$DRY" = "true" ]; then
+            ARGS+=(--dry-run)
+          else
+            ARGS+=(--progress-publish)
+          fi
           python3 -u scripts/backfill-podcast-gaps.py "${ARGS[@]}"
 
       - name: Collect shard artifacts

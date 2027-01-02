@@ -31,6 +31,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from backfill_progress import PROGRESS_BRANCH, ProgressTracker  # noqa: E402
 from glm_endpoint import glm_stats, quota_snapshot, retry_sleep_seconds  # noqa: E402
 from podcast_gaps import (  # noqa: E402
     POD_DIR,
@@ -381,6 +382,11 @@ def main() -> None:
     parser.add_argument("--artifact-dir", default="", help="Copy finished episode files here after each success")
     parser.add_argument("--no-rebuild-index", action="store_true", help="Skip index rebuild; used by shard workers")
     parser.add_argument("--no-pipeline", action="store_true", help="Disable lookahead transcription (debug)")
+    parser.add_argument("--progress-file", default="", help="Write a live shard progress JSON snapshot")
+    parser.add_argument("--progress-publish", action="store_true", help="Push progress JSON to the backfill-progress branch")
+    parser.add_argument("--run-id", default="", help="GitHub Actions run id for live progress")
+    parser.add_argument("--shard", default="", help="Shard id for live progress, e.g. 00")
+    parser.add_argument("--progress-branch", default=PROGRESS_BRANCH, help="Non-deploy branch for live progress")
     args = parser.parse_args()
 
     install_stop_handlers()
@@ -399,6 +405,19 @@ def main() -> None:
     quota_paused = False
     quota_reason = ""
     reserved_slugs: set[str] = set()
+    progress_path = Path(args.progress_file) if args.progress_file else None
+    tracker = None
+    if progress_path is not None or args.progress_publish:
+        tracker = ProgressTracker(
+            run_id=args.run_id or "local",
+            shard=args.shard or "00",
+            columns=list(args.show_id),
+            path=progress_path,
+            publish=bool(args.progress_publish) and not args.dry_run,
+            repo=ROOT,
+            branch=args.progress_branch,
+        )
+        tracker.flush()
 
     def persist_state() -> None:
         save_state(state, state_path)
@@ -426,6 +445,8 @@ def main() -> None:
         if not snap.get("reachable"):
             print("[quota] endpoint unreachable; continuing with 429 backoff", flush=True)
             return False
+        if tracker is not None:
+            tracker.set_quota(snap)
         if snap.get("pause"):
             quota_paused = True
             quota_reason = str(snap.get("reason") or "TOKENS_LIMIT threshold reached")
@@ -594,6 +615,8 @@ def main() -> None:
                         f"  -> repair {payload.get('slug')} ({', '.join((job.get('inspection') or {}).get('reasons') or [])})",
                         flush=True,
                     )
+                if tracker is not None:
+                    tracker.set_current(job["show_id"], payload, job["kind"])
                 ingested = False
                 try:
                     if args.no_pipeline:
@@ -618,6 +641,8 @@ def main() -> None:
                             persist_summary()
                         except Exception as persist_exc:  # noqa: BLE001
                             print(f"    persist warning: {persist_exc}", flush=True)
+                        if tracker is not None:
+                            tracker.add_failure(job["show_id"], payload, job["kind"], str(exc))
                         print(f"    ERROR {exc}", flush=True)
                         continue
                 try:
@@ -632,6 +657,8 @@ def main() -> None:
                         persist_summary()
                     except Exception as persist_exc:  # noqa: BLE001
                         print(f"    persist warning: {persist_exc}", flush=True)
+                if tracker is not None:
+                    tracker.add_success(job["show_id"], payload, job["kind"])
                 verb = "saved" if job["kind"] == "missing" else "repaired"
                 print(f"    {verb} {prepared['slug']}", flush=True)
         finally:
@@ -652,6 +679,8 @@ def main() -> None:
         persist_summary()
     except Exception as exc:  # noqa: BLE001
         print(f"[backfill] persist warning: {exc}", flush=True)
+    if tracker is not None:
+        tracker.finish("quota_paused" if quota_paused else "done")
     print(
         f"\n[backfill] {'planned' if args.dry_run else 'processed'}={processed} "
         f"dry_run={args.dry_run} quota_paused={quota_paused} http429={glm_stats().get('http429', 0)}",
