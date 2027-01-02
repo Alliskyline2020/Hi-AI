@@ -286,11 +286,28 @@ def episode_budget_reached(processed: int, max_episodes: int, deadline: float | 
     return bool(_STOP.is_set())
 
 
+def same_resolved_path(src: Path, dest: Path) -> bool:
+    """True when src and dest point at the same filesystem path.
+
+    Path.resolve() does not require the destination to exist, so a missing
+    dest still compares cleanly against an existing source.
+    """
+    try:
+        return src.resolve() == dest.resolve()
+    except OSError:
+        return False
+
+
 def copy_if_exists(src: Path, dest: Path) -> None:
     if not src.exists() or not src.is_file():
         return
+    if same_resolved_path(src, dest):
+        return
     dest.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(src, dest)
+    try:
+        shutil.copy2(src, dest)
+    except shutil.SameFileError:
+        return
 
 
 def checkpoint_episode(slug: str, artifact_dir: Path | None, state_path: Path | None, summary_path: Path | None) -> None:
@@ -577,6 +594,7 @@ def main() -> None:
                         f"  -> repair {payload.get('slug')} ({', '.join((job.get('inspection') or {}).get('reasons') or [])})",
                         flush=True,
                     )
+                ingested = False
                 try:
                     if args.no_pipeline:
                         prepared = prepare_item(job)
@@ -586,19 +604,36 @@ def main() -> None:
                     if not prepared:
                         raise RuntimeError("prepare returned no transcript")
                     ingest_mod.ingest_episode(**prepared["ingest"])
+                    ingested = True
                     record_success(state, key)
-                    persist_state()
                     successes.append(key)
                     processed += 1
-                    persist_summary()
-                    checkpoint_episode(prepared["slug"], artifact_dir, state_path, summary_path)
-                    verb = "saved" if job["kind"] == "missing" else "repaired"
-                    print(f"    {verb} {prepared['slug']}", flush=True)
                 except Exception as exc:  # noqa: BLE001
-                    record_failure(state, key, str(exc))
+                    if ingested:
+                        print(f"    checkpoint warning after save: {exc}", flush=True)
+                    else:
+                        record_failure(state, key, str(exc))
+                        try:
+                            persist_state()
+                            persist_summary()
+                        except Exception as persist_exc:  # noqa: BLE001
+                            print(f"    persist warning: {persist_exc}", flush=True)
+                        print(f"    ERROR {exc}", flush=True)
+                        continue
+                try:
                     persist_state()
                     persist_summary()
-                    print(f"    ERROR {exc}", flush=True)
+                    checkpoint_episode(prepared["slug"], artifact_dir, state_path, summary_path)
+                except Exception as exc:  # noqa: BLE001
+                    # The episode is already in the library. Keep success counts
+                    # and rewrite summary.json so merge can chain the next run.
+                    print(f"    checkpoint warning: {exc}", flush=True)
+                    try:
+                        persist_summary()
+                    except Exception as persist_exc:  # noqa: BLE001
+                        print(f"    persist warning: {persist_exc}", flush=True)
+                verb = "saved" if job["kind"] == "missing" else "repaired"
+                print(f"    {verb} {prepared['slug']}", flush=True)
         finally:
             close = getattr(prepared_iter, "close", None)
             if callable(close):
@@ -607,10 +642,16 @@ def main() -> None:
             print("[backfill] budget reached; stopping cleanly.", flush=True)
 
     if not args.dry_run:
-        persist_state()
+        try:
+            persist_state()
+        except Exception as exc:  # noqa: BLE001
+            print(f"[backfill] persist warning: {exc}", flush=True)
         if processed and not args.no_rebuild_index:
             rebuild_index()
-    persist_summary()
+    try:
+        persist_summary()
+    except Exception as exc:  # noqa: BLE001
+        print(f"[backfill] persist warning: {exc}", flush=True)
     print(
         f"\n[backfill] {'planned' if args.dry_run else 'processed'}={processed} "
         f"dry_run={args.dry_run} quota_paused={quota_paused} http429={glm_stats().get('http429', 0)}",

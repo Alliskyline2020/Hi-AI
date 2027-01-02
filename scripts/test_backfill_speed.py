@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import sys
 import tempfile
 import threading
@@ -124,6 +125,248 @@ class CheckpointTests(unittest.TestCase):
             self.assertTrue((artifacts / "public" / "covers" / f"pod-{slug}.jpg").exists())
             self.assertTrue((artifacts / "backfill-state.json").exists())
             self.assertTrue((artifacts / "summary.json").exists())
+
+    def test_copy_if_exists_same_resolved_path_is_noop(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "backfill-state.json"
+            path.write_text('{"episodes":{}}\n')
+            backfill.copy_if_exists(path, path)
+            self.assertEqual(path.read_text(), '{"episodes":{}}\n')
+            missing_dest = Path(tmp) / "missing" / "summary.json"
+            self.assertFalse(missing_dest.exists())
+            self.assertFalse(backfill.same_resolved_path(path, missing_dest))
+            backfill.copy_if_exists(path, missing_dest)
+            self.assertEqual(missing_dest.read_text(), '{"episodes":{}}\n')
+            backfill.copy_if_exists(Path(tmp) / "does-not-exist.json", missing_dest)
+            self.assertEqual(missing_dest.read_text(), '{"episodes":{}}\n')
+
+    def test_checkpoint_allows_state_and_summary_inside_artifact_dir(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            pod = root / "data" / "podcasts"
+            en = pod / "en"
+            covers = root / "public" / "covers"
+            artifacts = root / "shard-out"
+            pod.mkdir(parents=True)
+            en.mkdir(parents=True)
+            covers.mkdir(parents=True)
+            artifacts.mkdir(parents=True)
+            slug = "2027-01-02-demo"
+            (pod / f"{slug}.json").write_text("{}\n")
+            (en / f"{slug}.json").write_text("{}\n")
+            (covers / f"pod-{slug}.jpg").write_bytes(b"jpeg")
+            state = artifacts / "backfill-state.json"
+            summary = artifacts / "summary.json"
+            state.write_text("{}\n")
+            summary.write_text("{}\n")
+            with patch.object(backfill, "POD_DIR", pod), patch.object(backfill, "EN_DIR", en), patch.object(
+                backfill, "COVER_DIR", covers
+            ):
+                backfill.checkpoint_episode(slug, artifacts, state, summary)
+            self.assertTrue((artifacts / "data" / "podcasts" / f"{slug}.json").exists())
+            self.assertEqual(state.read_text(), "{}\n")
+            self.assertEqual(summary.read_text(), "{}\n")
+
+
+class ShardArtifactMainTests(unittest.TestCase):
+    def test_state_and_summary_inside_artifact_dir_count_processed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            pod = root / "data" / "podcasts"
+            en = pod / "en"
+            covers = root / "public" / "covers"
+            artifacts = root / "shard-out"
+            pod.mkdir(parents=True)
+            en.mkdir(parents=True)
+            covers.mkdir(parents=True)
+            artifacts.mkdir(parents=True)
+            state_path = artifacts / "backfill-state.json"
+            summary_path = artifacts / "summary.json"
+            state_path.write_text(json.dumps({"episodes": {}, "updatedAt": ""}) + "\n")
+
+            items = [
+                {"date": "2027-01-02", "title": "Episode One", "guid": "guid-one", "link": "https://example.com/1"},
+                {"date": "2027-01-01", "title": "Episode Two", "guid": "guid-two", "link": "https://example.com/2"},
+            ]
+
+            def fake_library():
+                return {
+                    "index": [],
+                    "shows": [{"showId": "demo"}],
+                    "sources": {"demo": {"kind": "rss", "language": "en"}},
+                    "youtube": {},
+                }
+
+            def fake_audit(show_id, library=None, remote=None, source_used=""):
+                return {
+                    "showId": show_id,
+                    "local": 0,
+                    "remote": 2,
+                    "missingCount": 2,
+                    "incompleteLocal": [],
+                    "sourceUsed": "rss",
+                    "newerMissing": items,
+                    "windowMissing": [],
+                    "historicalMissing": [],
+                    "remoteEpisodes": items,
+                }
+
+            def fake_prepare(show_id, item, source, language, model, fetch_mod, reserved):
+                slug = f"demo-{item['guid']}"
+                reserved.add(slug)
+                return {
+                    "slug": slug,
+                    "segs": [{"text": "hello"}] * 5,
+                    "ingest": {"slug": slug, "title": item["title"], "show_id": show_id, "date": item["date"]},
+                }
+
+            class FakeIngest:
+                def ingest_episode(self, **kwargs):
+                    slug = kwargs["slug"]
+                    (pod / f"{slug}.json").write_text("{}\n")
+                    (en / f"{slug}.json").write_text("{}\n")
+                    (covers / f"pod-{slug}.jpg").write_bytes(b"jpeg")
+
+            def fake_load_module(path, name):
+                if name == "ingest_bilingual_podcast":
+                    return FakeIngest()
+                return object()
+
+            argv = [
+                "backfill-podcast-gaps.py",
+                "--show-id",
+                "demo",
+                "--mode",
+                "missing",
+                "--max-episodes",
+                "2",
+                "--max-minutes",
+                "5",
+                "--no-pipeline",
+                "--no-rebuild-index",
+                "--state-file",
+                str(state_path),
+                "--summary-json",
+                str(summary_path),
+                "--artifact-dir",
+                str(artifacts),
+            ]
+            with patch.object(sys, "argv", argv), patch.object(backfill, "POD_DIR", pod), patch.object(
+                backfill, "EN_DIR", en
+            ), patch.object(backfill, "COVER_DIR", covers), patch.object(
+                backfill, "load_library", fake_library
+            ), patch.object(backfill, "audit_show", fake_audit), patch.object(
+                backfill, "prepare_missing", fake_prepare
+            ), patch.object(backfill, "load_module", fake_load_module), patch.object(
+                backfill, "quota_snapshot", return_value={"reachable": True, "pause": False, "reason": "", "limits": []}
+            ):
+                backfill.main()
+
+            self.assertTrue(summary_path.exists(), "summary.json must be present in the shard artifact dir")
+            summary = json.loads(summary_path.read_text())
+            self.assertEqual(summary["processed"], 2)
+            self.assertEqual(summary["successes"], ["demo|guid-one", "demo|guid-two"])
+            state = json.loads(state_path.read_text())
+            self.assertEqual(state.get("episodes") or {}, {})
+            self.assertTrue((artifacts / "data" / "podcasts" / "demo-guid-one.json").exists())
+            self.assertTrue((artifacts / "data" / "podcasts" / "demo-guid-two.json").exists())
+
+    def test_checkpoint_error_after_ingest_does_not_mark_failure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            pod = root / "data" / "podcasts"
+            en = pod / "en"
+            covers = root / "public" / "covers"
+            artifacts = root / "shard-out"
+            pod.mkdir(parents=True)
+            en.mkdir(parents=True)
+            covers.mkdir(parents=True)
+            artifacts.mkdir(parents=True)
+            state_path = artifacts / "backfill-state.json"
+            summary_path = artifacts / "summary.json"
+            state_path.write_text(json.dumps({"episodes": {}, "updatedAt": ""}) + "\n")
+            item = {"date": "2027-01-02", "title": "Episode One", "guid": "guid-one", "link": "https://example.com/1"}
+
+            def fake_library():
+                return {
+                    "index": [],
+                    "shows": [{"showId": "demo"}],
+                    "sources": {"demo": {"kind": "rss", "language": "en"}},
+                    "youtube": {},
+                }
+
+            def fake_audit(show_id, library=None, remote=None, source_used=""):
+                return {
+                    "showId": show_id,
+                    "local": 0,
+                    "remote": 1,
+                    "missingCount": 1,
+                    "incompleteLocal": [],
+                    "sourceUsed": "rss",
+                    "newerMissing": [item],
+                    "windowMissing": [],
+                    "historicalMissing": [],
+                    "remoteEpisodes": [item],
+                }
+
+            def fake_prepare(show_id, payload, source, language, model, fetch_mod, reserved):
+                slug = "demo-guid-one"
+                reserved.add(slug)
+                return {
+                    "slug": slug,
+                    "segs": [{"text": "hello"}] * 5,
+                    "ingest": {"slug": slug, "title": payload["title"], "show_id": show_id, "date": payload["date"]},
+                }
+
+            class FakeIngest:
+                def ingest_episode(self, **kwargs):
+                    slug = kwargs["slug"]
+                    (pod / f"{slug}.json").write_text("{}\n")
+                    (en / f"{slug}.json").write_text("{}\n")
+
+            def fake_load_module(path, name):
+                if name == "ingest_bilingual_podcast":
+                    return FakeIngest()
+                return object()
+
+            def boom(*_args, **_kwargs):
+                raise OSError("artifact copy failed")
+
+            argv = [
+                "backfill-podcast-gaps.py",
+                "--show-id",
+                "demo",
+                "--mode",
+                "missing",
+                "--max-episodes",
+                "1",
+                "--max-minutes",
+                "5",
+                "--no-pipeline",
+                "--no-rebuild-index",
+                "--state-file",
+                str(state_path),
+                "--summary-json",
+                str(summary_path),
+                "--artifact-dir",
+                str(artifacts),
+            ]
+            with patch.object(sys, "argv", argv), patch.object(backfill, "POD_DIR", pod), patch.object(
+                backfill, "EN_DIR", en
+            ), patch.object(backfill, "COVER_DIR", covers), patch.object(
+                backfill, "load_library", fake_library
+            ), patch.object(backfill, "audit_show", fake_audit), patch.object(
+                backfill, "prepare_missing", fake_prepare
+            ), patch.object(backfill, "load_module", fake_load_module), patch.object(
+                backfill, "quota_snapshot", return_value={"reachable": True, "pause": False, "reason": "", "limits": []}
+            ), patch.object(backfill, "checkpoint_episode", boom):
+                backfill.main()
+
+            summary = json.loads(summary_path.read_text())
+            self.assertEqual(summary["processed"], 1)
+            self.assertEqual(summary["successes"], ["demo|guid-one"])
+            state = json.loads(state_path.read_text())
+            self.assertNotIn("demo|guid-one", state.get("episodes") or {})
 
 
 class RetrySleepTests(unittest.TestCase):
