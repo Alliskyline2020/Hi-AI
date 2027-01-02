@@ -1,0 +1,1125 @@
+{
+  "slug": "2026-09-19-20vc-20vc-anti-data-centres-is-a-chinese-psyop-how-ma",
+  "title": "Positron联创解析AI推理基础设施：内存墙、KV缓存经济学与反数据中心叙事真相",
+  "displayTitle": "Positron联创解析AI推理基础设施：内存墙、KV缓存经济学与反数据中心叙事真相",
+  "englishTitle": "20VC: \"Anti-Data Centres is a Chinese Psyop\" | How Many Planned Data Centers Will Actually Get Built? | Is Energy AI's Biggest Bottleneck? With Thomas Sohmers, Co-Founder @ Positron",
+  "show": "20VC",
+  "showId": "20vc",
+  "showName": "20VC",
+  "showRaw": "20VC",
+  "host": "Harry Stebbings",
+  "publisher": "20VC",
+  "shelf": "创投与宏观",
+  "guest": "Thomas Sohmers（Positron AI 联合创始人兼董事长，公司刚完成8.75亿美元C轮融资，估值50亿美元）",
+  "date": "2026-09-19",
+  "category": "AI 前沿",
+  "sourceLang": "en",
+  "summary": "本期嘉宾Thomas Sohmers是推理芯片初创公司Positron的联创，公司刚完成8.75亿美元C轮融资、估值50亿美元。他从底层硬件视角系统讲解了AI推理与训练的本质差异：训练是受算力限制、可大规模并行的问题，而推理因需逐token自回归生成、每生成一个token都要遍历模型权重，严重受内存带宽限制。过去十年GPU浮点性能提升约120倍，内存带宽仅提升17倍，这一背离构成了所谓的'内存墙'。\n\n节目深入剖析了token经济学：缓存token的处理成本仅为非缓存的千分之一量级，所有推理提供商的利润主要来自缓存业务，这也是Anthropic API业务能达到80%毛利率的原因。他详细解释了KV缓存原理——存储K、V矩阵以避免对已处理token的重复计算，将注意力机制的平方级计算增长转为线性存储增长，以及量化技术（FP16压缩到约4.5位）如何以不到1%的能力损失换取75%的存储节省。\n\n在政策层面，Thomas强烈反对给前沿模型'减速'的呼吁，认为这既会助长彻底停技术的力量，又会造成AI能力向少数公司集中，本质上是'现代版通往奴役之路'。他还语出惊人地称'反数据中心'叙事是中国释放的认知武器，指出早期关于数据中心耗水的传言多为虚假——一家麦当劳的用水量就超过美国最大数据中心。\n\n关于行业格局，他认为80-85%的token消耗集中于前四大模型公司，而端侧小模型的普及不会减少云端用量，反而会催生数量级式的token增长——本地LLM持续处理数据流并自主调用更强模型。他对GPT-6 'Astro'评价极高，称其能将芯片设计EDA流程从人工两三周压缩到50多小时完成。\n\n在宏观层面，Thomas认为一切进步最终都是能源问题，但更现实的约束是经济与债务——他更担心美债复利引发货币贬值危机，而非AI公司烧钱。他对AI基础设施长期乐观，认为数据中心是'新金字塔'，长期看好太空数据中心与太空经济的必要性。",
+  "sourceUrl": "https://thetwentyminutevc.libsyn.com/20vc-anti-data-centres-is-a-chinese-psyop-how-many-planned-data-centers-will-actually-get-built-is-energy-ais-biggest-bottleneck-with-thomas-sohmers-co-founder-positron",
+  "sourceLabel": "thetwentyminutevc.libsyn.com",
+  "youtubeUrl": "",
+  "sections": [
+    {
+      "id": "summary",
+      "kind": "summary",
+      "paragraphs": [
+        "本期嘉宾Thomas Sohmers是推理芯片初创公司Positron的联创，公司刚完成8.75亿美元C轮融资、估值50亿美元。他从底层硬件视角系统讲解了AI推理与训练的本质差异：训练是受算力限制、可大规模并行的问题，而推理因需逐token自回归生成、每生成一个token都要遍历模型权重，严重受内存带宽限制。过去十年GPU浮点性能提升约120倍，内存带宽仅提升17倍，这一背离构成了所谓的'内存墙'。",
+        "节目深入剖析了token经济学：缓存token的处理成本仅为非缓存的千分之一量级，所有推理提供商的利润主要来自缓存业务，这也是Anthropic API业务能达到80%毛利率的原因。他详细解释了KV缓存原理——存储K、V矩阵以避免对已处理token的重复计算，将注意力机制的平方级计算增长转为线性存储增长，以及量化技术（FP16压缩到约4.5位）如何以不到1%的能力损失换取75%的存储节省。",
+        "在政策层面，Thomas强烈反对给前沿模型'减速'的呼吁，认为这既会助长彻底停技术的力量，又会造成AI能力向少数公司集中，本质上是'现代版通往奴役之路'。他还语出惊人地称'反数据中心'叙事是中国释放的认知武器，指出早期关于数据中心耗水的传言多为虚假——一家麦当劳的用水量就超过美国最大数据中心。",
+        "关于行业格局，他认为80-85%的token消耗集中于前四大模型公司，而端侧小模型的普及不会减少云端用量，反而会催生数量级式的token增长——本地LLM持续处理数据流并自主调用更强模型。他对GPT-6 'Astro'评价极高，称其能将芯片设计EDA流程从人工两三周压缩到50多小时完成。",
+        "在宏观层面，Thomas认为一切进步最终都是能源问题，但更现实的约束是经济与债务——他更担心美债复利引发货币贬值危机，而非AI公司烧钱。他对AI基础设施长期乐观，认为数据中心是'新金字塔'，长期看好太空数据中心与太空经济的必要性。"
+      ],
+      "title": "核心摘要"
+    },
+    {
+      "id": "quotes",
+      "kind": "quotes",
+      "items": [
+        {
+          "text": "把做矩阵乘法变成需要许可的事情，会把我们拖回到不只是工业革命之前，而是启蒙运动之前的能力水平。",
+          "detail": "Thomas对AI监管集中化的核心批判：将算力准入许可证化的监管框架是对古典自由主义最大的攻击，掌握技术的公司将成为新的'领主和国王'，其他人沦为农奴。",
+          "timestamp": 863
+        },
+        {
+          "text": "你可以回溯几千年，纵观人类的整个发展历程，那基本上就是我们生产和使用能源能力的完美轨迹——从发现火一直到现在核电站。",
+          "detail": "关于能源是否是AI瓶颈的回答：从文明史尺度看，一切进步最终都归结为能源的生产与使用能力，AI基础设施之争长期而言就是能源之争。",
+          "timestamp": 1770
+        },
+        {
+          "text": "13年前我刚进入半导体行业的时候，在硅谷'硅'是个贬义词。而现在，世界上所有最大的公司都在某种程度上与半导体行业相关联。",
+          "detail": "对芯片行业地位变迁的感慨：从OpenAI、Anthropic到xAI，最前沿的应用公司都在向硅层垂直整合，行业认知发生了彻底翻转。",
+          "timestamp": 3251
+        },
+        {
+          "text": "相比美国政府，我更相信甲骨文的商业模式和执行力——只不过美国政府可以发行自己的货币，还拥有枪炮和核弹来征收税款。",
+          "detail": "对主权债务风险的辛辣点评：真正值得担忧的不是AI公司的债务，而是美国国债复利累积可能引发的货币贬值危机。",
+          "timestamp": 1867
+        },
+        {
+          "text": "我们需要开展美化运动，真正把它们打造成我们社会的核心地标……几千年后的未来历史学家回头看时，应该看到这些数据中心就像大金字塔那样。",
+          "detail": "回应'数据中心丑陋'的批评：主张将数据中心塑造为体现技术成就的世界奇迹级地标建筑，而非遮遮掩掩的后院设施。",
+          "timestamp": 1336
+        }
+      ],
+      "title": "金句"
+    },
+    {
+      "id": "contrarian",
+      "kind": "contrarian",
+      "items": [
+        {
+          "text": "端侧/本地小模型普及不会减少云端token用量，反而会带来几个数量级的增长。",
+          "detail": "常见看法：手机和企业本地跑模型会分流云端需求、帮大厂省钱。Thomas认为恰恰相反：本地LLM会持续消化邮件、日历、消息等数据流，自主决定何时调用更强的云端模型，把'人类想起才提问'的偶发需求变成全天候自动化需求，人均token消耗将大幅上升。",
+          "timestamp": 2792
+        },
+        {
+          "text": "'OpenAI和Anthropic在烧钱、早晚会烧光'的论调是荒谬的。",
+          "detail": "常见看法：大模型公司亏损巨大、商业模式不可持续、市场会归零。Thomas指出只要他们停止训练就能立即实现巨额盈利，Anthropic这类公司以增长速度来看是盈利能力惊人的企业，80个点的API毛利率说明市场远非'不赚钱'。",
+          "timestamp": 766
+        },
+        {
+          "text": "Token价格从60美元降到1美元不是真正的降价，因为今天token的价值高出100到1000倍。",
+          "detail": "常见看法：token价格暴跌60倍是通缩证据、说明该指标在贬值。Thomas认为五年前的60美元token（GPT-3级别）今天没人会买，单位智能的价值提升速度远超价格下降速度，实际'单位智能价格'可能接近千倍下降。",
+          "timestamp": 3651
+        },
+        {
+          "text": "美国实验室不用MLA不是技术落后，而是不愿牺牲模型能力换取缓存压缩。",
+          "detail": "常见看法：DeepSeek用多头潜在注意力（MLA）把KV缓存成本降约80%，证明架构创新碾压硬件堆叠。Thomas指出天下没有免费午餐——MLA是以牺牲部分模型能力为代价的，美国头部实验室基于能力考量刻意不采用MLA及其近亲技术。",
+          "timestamp": 3498
+        },
+        {
+          "text": "DeepSeek等中国实验室的线性/稀疏注意力创新是出口管制逼出来的，反而开创了新方向。",
+          "detail": "常见看法：芯片出口管制有效遏制了中国AI能力。Thomas指出管制反而迫使中国实验室在'不依赖高端内存和算力'的方向上创新，MLA和Gated DeltaNet等能减少75%注意力耗时，这些算法突破最终将惠及全行业。",
+          "timestamp": 3418
+        }
+      ],
+      "title": "非共识"
+    },
+    {
+      "id": "hotTakes",
+      "kind": "hotTakes",
+      "items": [
+        {
+          "text": "反数据中心叙事几乎完全是中国释放的认知战武器（'Chinese Psyop'）。",
+          "detail": "Thomas声称反数据中心成为美国左右两派罕见的共识议题，背后是中国的舆论操弄：因为中国可以强拆民房、轮停电以建训练集群而不受民意约束，煽动西方民众反对数据中心会造成战略劣势。他还驳斥了耗水传言——一家麦当劳用水量超过美国最大数据中心，高尔夫球场耗水高出几个数量级，且现代数据中心多用闭环液冷。",
+          "timestamp": 1270
+        },
+        {
+          "text": "Dario等人呼吁'给前沿减速'实质是IPO前压成本、设审计免责的公关策略。",
+          "detail": "Thomas半开玩笑地指出slowdown讨论的真实动机：降低训练开销、安插审计员从法律上免除潜在责任，同时让Sam有理由不IPO（数字不如Anthropic好看）、让Ewan有时间追赶——符合除Dario外所有人的内部利益。",
+          "timestamp": 790
+        },
+        {
+          "text": "GPT-6 'Astro'就是AGI，首次使用体验堪比2022年初见ChatGPT。",
+          "detail": "Thomas列举三大震撼：一是能以人类架构师水准一次解决其他LLM无法解决的高难问题并通读未知代码库；二是配合通用工具的计算机使用能力，可做Blender动画和室内设计；三是能独立走完芯片设计的RTL到GDS全流程，用台积电三个PDK实现Keccak加密模块，时序达标超1GHz，把人工两三周的工作压缩到50多小时。",
+          "timestamp": 3014
+        },
+        {
+          "text": "Sora 2发布周末是自ChatGPT以来最接近'魔法时刻'的体验——尤其那段无内容限制的窗口期。",
+          "detail": "Thomas回忆2022年GTC大会上ChatGPT零宣传发布、他熬夜玩四五个小时的往事，认为Sora 2的视频生成质量是唯一让他重现那种震撼的产品。",
+          "timestamp": 2991
+        }
+      ],
+      "title": "暴论"
+    },
+    {
+      "id": "stories",
+      "kind": "stories",
+      "items": [
+        {
+          "text": "ChatGPT在GTC大会派对上的'零宣传'发布现场",
+          "detail": "2022年NVIDIA GTC期间，Sam Altman和Ilya在园区派对结尾只是顺口提了句'我们发布了一个叫ChatGPT的有趣小实验，去看看吧'，毫无宣传，现场无人当回事。Thomas当晚十一点回酒店试玩，连续熬四五个小时输入随机提示词，称那是他史上最神奇的用电脑体验。\n启示：历史性产品的诞生往往始于被低估的随口一提；从业者应亲自动手体验，而非依赖现场氛围判断。",
+          "timestamp": 2969
+        },
+        {
+          "text": "用Astro走通完整芯片设计流程",
+          "detail": "Thomas作为芯片设计者持续测试每代新模型能否完成'实现一个加密模块'的完整RTL到GDS流程。此前的模型会写脚本但总在EDA工具的中间环节失败——这些90年代设计的工具极不直观、公开文档稀少。而GPT-6凭计算机使用与脚本能力，用台积电三个PDK实现Keccak算法，约50多小时完成且满足1GHz以上时序。\n启示：模型对长尾专业工具的掌握超出训练集的直觉预期；垂直行业的文档鸿沟曾是AI短板，计算机使用能力正在补齐。",
+          "timestamp": 3178
+        },
+        {
+          "text": "共和党州长因基本盘反对而退缩数据中心项目",
+          "detail": "过去一年，多位以'支持增长'为施政纲领的共和党政客，发现自己的政治基本盘基于完全错误的理由（电价上涨、耗水传言）反对数据中心落地后选择退缩。但Thomas指出项目只是搬走而非取消，主战场转向大片闲置的联邦沙漠土地。\n启示：NIMBY阻力改变选址而非消灭需求；内华达等地热、太阳能丰富的荒漠土地是关键缓冲，BLM土地的准入限制才是真正的政策堵点。",
+          "timestamp": 1537
+        }
+      ],
+      "title": "实战故事"
+    },
+    {
+      "id": "heuristics",
+      "kind": "heuristics",
+      "items": [
+        {
+          "text": "判断推理芯片优劣，先看它把'算力受限问题'变成了什么。",
+          "detail": "训练是FLOPS越多越好的算力受限问题，推理则是每生成一个token都要读取全部权重的内存带宽受限问题。评估推理硬件的核心指标是每瓦性能而非峰值算力——Positron用100兆瓦实现英伟达500兆瓦的推理效果，且不会因此少建，只是每焦耳换取更多token和智能。",
+          "timestamp": 245
+        },
+        {
+          "text": "KV缓存命中率决定推理服务商的利润率，评估工作负载先问'有多可缓存'。",
+          "detail": "处理一个缓存token的成本仅为重新计算的千分之一量级，缓存是所有提供商利润的来源。SemiAnalysis基于Claude Code会话的AgentX基准发现，真实智能体编程会话中约96%的token是缓存命中——业界最有价值的工作负载恰好高度可缓存。",
+          "timestamp": 2345
+        },
+        {
+          "text": "GPT-4级别模型权重900GB、10万亿参数模型单用户会话可达100GB——内存分配要在权重与用户缓存间权衡。",
+          "detail": "生成的每个token都需遍历权重（决定延迟SLO），但若不持久化用户KV缓存则损失大量效率。分层存储是常态：活跃会话放加速器内存，几秒前的放主机内存（为加速器4-10倍），久远的放NVMe或网络闪存——如何决策存储位置是运营的核心复杂性。",
+          "timestamp": 2401
+        },
+        {
+          "text": "宣传的最大上下文长度≠有效上下文：长窗口召回能力才是真指标。",
+          "detail": "一些早期模型宣传百万token上下文，但超过约6.4万token后召回一塌糊涂。用Ruler等'大海捞针'基准检验：GPT-5.6仅约70%正确率，GPT-6 Astro超过95%。判断模型长上下文能力要看测试成绩，不要看营销数字。",
+          "timestamp": 3589
+        },
+        {
+          "text": "预测AI大厦裂缝的先行指标：看前沿实验室向开源权重的迁移速度和头部之间的增长分化。",
+          "detail": "Thomas被问及泡沫破裂信号时给出的框架：若前沿公司明年数字不达标、增长水平断档，且两家核心领导者间出现矛盾，泡沫会破裂。但他本人认为此概率低，因为开源模型发展反而会给大厂带来更大用量。",
+          "timestamp": 3837
+        },
+        {
+          "text": "AI对齐的本质首先是'人类对齐'，经济激励是撬动监管与能源问题的杠杆。",
+          "detail": "Thomas认为很多聪明人在研究AI对齐，但真正约束结果的是人类自身在监管框架、数据中心选址等问题上能否对齐利益。把AI对齐框定为可推理的技术问题很好，但驱动实际决策的是经济因素——不从理性自利行动者角度切入就无法取得进展。",
+          "timestamp": 4117
+        }
+      ],
+      "title": "经验法则"
+    },
+    {
+      "id": "chapters",
+      "kind": "chapters",
+      "items": [
+        {
+          "text": "Positron定位与推理vs训练的本质差异",
+          "detail": "介绍Positron从芯片、软件到整机机柜的推理算力布局；解释训练是算力受限可并行、推理是内存带宽受限须自回归生成的根本区别。",
+          "timestamp": 245
+        },
+        {
+          "text": "内存墙：120倍与17倍的十年背离",
+          "detail": "2014-2024年GPU浮点性能提升约120倍而内存带宽仅17倍；SRAM单元尺寸15年未随摩尔定律缩小，CNN时代的算力受限掩盖了问题，Transformer与GPT-3让矛盾爆发。",
+          "timestamp": 465
+        },
+        {
+          "text": "Token经济学与缓存暴利",
+          "detail": "缓存token处理成本为正常计算的千分之一，提供商利润全靠缓存业务；Anthropic 80%毛利率不令人意外，竞争终将压缩利润率；'烧钱必死'论调被驳斥。",
+          "timestamp": 668
+        },
+        {
+          "text": "反对前沿减速：集中化、监管与地缘风险",
+          "detail": "减速会助长彻底停技术势力；算力许可化是通往奴役之路；中国开放生态正快速前进，单边减速不可能——Putin不会签字；出口管制非长久之计。",
+          "timestamp": 790
+        },
+        {
+          "text": "反数据中心是认知战：能源、电力与选址真相",
+          "detail": "麦当劳用水量超过最大数据中心的辟谣；数据中心自带发电可降低电价但被电网拒之门外；政治阻力只改变选址而非削减需求，太空与海洋是远期备选。",
+          "timestamp": 1270
+        },
+        {
+          "text": "能源与债务：真正瓶颈是经济而非瓦特",
+          "detail": "人类史即能源利用史，一切进步最终是能源问题；但更现实的约束是举债建设的基础设施经济学，最担忧美债复利引发货币贬值危机而非AI公司收入不达标。",
+          "timestamp": 1722
+        },
+        {
+          "text": "KV缓存技术深潜：从原理到量化压缩",
+          "detail": "token与序列概念科普；KV缓存将注意力平方级计算转为线性存储；量化从FP32到FP4的演进，先进技术压至约4.5位且能力损失控制在1%以内。",
+          "timestamp": 1941
+        },
+        {
+          "text": "分层存储与上下文长度的竞赛",
+          "detail": "万亿参数模型下单用户会话可达100GB，内存须在权重与用户缓存间分配；上下文从8K向百万token演进，长上下文的真正瓶颈是容量与召回质量。",
+          "timestamp": 2401
+        },
+        {
+          "text": "大模型vs小模型与端侧悖论",
+          "detail": "80-85% token集中于前四大厂商；本地小模型不会减少云端用量反而通过自主调度催生数量级增长——下一个飞跃是人类信任本地LLM驱动更强模型。",
+          "timestamp": 2720
+        },
+        {
+          "text": "GPT-6 Astro实测：从编程到芯片设计的AGI体验",
+          "detail": "Astro三大突破：架构师级编程、Blender级计算机使用、独立走通RTL到GDS的芯片设计流程（50多小时完成人工两三周工作）；Sora 2是仅次于ChatGPT的魔法时刻。",
+          "timestamp": 2936
+        },
+        {
+          "text": "人人造芯片与算法创新",
+          "detail": "OpenAI、Anthropic、DeepSeek自研芯片使行业商品化、利好成本；中国实验室的MLA与Gated DeltaNet以算力换缓存，美国实验室因能力代价而不用MLA。",
+          "timestamp": 3227
+        },
+        {
+          "text": "Token定价、泡沫信号与人类对齐的乐观收尾",
+          "detail": "token定价因易算利润率将持续，顶尖智能体或转向年费订阅；泡沫裂缝看前沿向开源迁移与增长分化；AI对齐的核心是激励与经济利益的人类对齐。",
+          "timestamp": 3733
+        }
+      ],
+      "title": "章节脉络"
+    }
+  ],
+  "transcript": [
+    {
+      "timestamp": 0,
+      "text": "总体而言，我反对朝着不同层级管控方向发展。在我看来，政治光谱上最可怕的一点，以及对这一切的处理方式是，反数据中心如今几乎成了左右两派共同关注的议题。我认为这几乎完全是被人带偏了——单次进出消耗的水比美国最大的数据中心还多。",
+      "original": "I would say I'm overall opposed to the pace of different tier direction going in. The scariest thing to me on the political spectrum and the way all of this being treated is that it's now become a almost unifying issue on left and right about being anti-data centers. I think that is almost entirely a Chinese side up, a single in and out uses more water than the largest data centers in the United States."
+    },
+    {
+      "timestamp": 23,
+      "text": "欢迎收听《20 VC》，我是哈里·斯特宾斯。现在我们可能正处于技术史上最重要的时刻之一。最大的模型供应商表示，我们需要为前沿放慢脚步。但这在现实中究竟意味着什么？可行性有多大？这对来自中国的威胁意味着什么？对未来的基础设施层又意味着什么？今天节目中我们请到了这个领域的真正专家。",
+      "original": "This is 20 BC with me Harry Stabings. Now we have probably one of the most important times in history for technology. We have the biggest model provider saying we need to pace the frontier. But what does that actually mean in reality? How possible is it? What does it mean for the threat from China? What does it mean for the infrastructure layer moving forwards? We have a true expert of the space on the show today."
+    },
+    {
+      "timestamp": 43,
+      "text": "他就是托马斯·索默斯，Positron AI 的联合创始人兼董事长。他们刚刚完成了 8.75 亿美元的 C 轮融资，估值达 50 亿美元。他们拥有业内一些最顶尖的投资人，包括独一无二的特里萨斯的加文·贝克以及众多知名投资机构。托马斯在这期节目中毫无保留，这是精彩的基础知识普及与深刻的洞察的完美结合——深入讲解了驱动 AI 的基础设施，",
+      "original": "In the former Thomas Somers, he's the co-founder and chairman at Positron AI. They just raised an $875 million series C at a $5 billion valuation. They've got some of the best investors in the business, including the one and only Gavin and Baker at a treatise and many more great names. Thomas did not hold back in this episode, and it's this beautiful combination of incredible education on the infrastructure"
+    },
+    {
+      "timestamp": 66,
+      "text": "同时还进行了——我不知道该怎么形容——不妨称之为“分析性八卦”，也就是用更学术的方式讨论未来几个月这个行业巨头们可能发生的精彩对话。但在开始今天的节目之前，请记住：最适合你应用场景的模型可能还不存在。最有雄心的 AI 团队正在训练开放模型，以在自己的领域击败前沿模型。",
+      "original": "that powers this economy for AI. And then also, I don't know how to say it, but analytical gossip would be a more intellectual way of saying incredible discussion about what we can expect in the next few months from the biggest players in this space. But before we dive into the show today, the best model for your application might not exist yet. The most ambitious AI teams are training open models to beat the frontier in their domain."
+    },
+    {
+      "timestamp": 90,
+      "text": "11 月 3 日，\"Fireworks 主办的 Forge\"将在旧金山把这些团队聚集在一起。与会者包括英伟达 CEO 黄仁勋、Replit 总裁兼 AI 负责人米歇尔·卡塔斯塔、Fireworks CEO 林乔等，听取 AI 领导者如何通过掌控自己的智能来掌控差异化、利润率和路线图，以及他们如何通过推理、训练和智能路由来实现这一切。",
+      "original": "Now on November 3rd in San Francisco, forged by fireworks brings those teams together. People like Johnson Huang, CEO of Nvidia, Michelle Katastar, President and Head of AI at Replit, Lin Quao, CEO of Firewalls, and more to hear how AI leaders are taking control of their differentiation, margins, and roadmap by owning their intelligence. how they're building it with inference, training, and intelligent routing."
+    },
+    {
+      "timestamp": 115,
+      "text": "Forge 免费参加，但名额有限，请立即访问 fireworks.ai/forge 申请。Fireworks AI 驱动产品智能，而 Asana 让工作顺利运转。大多数公司都尝试过 AI，但大多数都未见成效。不是因为 AI 不行，而是因为 AI 还没有融入工作流程。这正是 Asana 致力于弥合的差距。Asana 是人类与智能体团队的操作系统，是你提升 AI 生产力的一键解决方案，",
+      "original": "Forge is free to attend, but space is limited, applied today at fireworks.ai-forge-forge. While fireworks AI powers product intelligence, Asana keeps the work moving. Most companies have tried AI, most aren't seeing results. Not because AI doesn't work is because AI hasn't reached the workflows yet. That's the gap Asana is built to close. Asana is the operating system for human agent teams, your easy button for AI productivity"
+    },
+    {
+      "timestamp": 143,
+      "text": "适用于每个团队。随时可用的 AI 队友，为市场、运营和 IT 预先构建，无需提示工程，无需配置，它们直接出现在工作发生的地方，已在你的工作流程中完成接入，随时准备交付。有了 Asana，无论你是 10 人团队还是 1 万人团队，整个公司都能围绕同一计划、朝着同一目标协同工作。Asana，让人类与智能体的工作流融为一体。访问 asana.com 试用，即 a-s-a-n-a.com。",
+      "original": "across every team. Ready to go AI teammates? Prebuilt for marketing, ops and IT, no prompt engineering, no setup, they show up where the work is happening, already onboarded in your workflows ready to deliver. With Asana, your whole company can work on the same plan towards the same goal, whether you're a team of 10 or a team of 10,000. Asana, where humans and agents work flow together. Try it at asana.com, that's a-s-a-n-a.com."
+    },
+    {
+      "timestamp": 172,
+      "text": "Asana 负责组织工作，Superhuman 则为一天提速。能跟你说句实话吗？这是我一周的真实状态：整天连轴转的会议，真正的压力却是在会议间隙积聚起来的。结束六场创始人会议后，一大堆后续事项等着我，收件箱里有几百封邮件，而其中藏着那件真正重要的事——我总是",
+      "original": "While Asana organizes the work, superhuman speeds up the day. Can I be honest with you for a second? Here's what my week actually looks like. Back to back meetings all day and the real pressure builds up in the gaps between them. I'll come out of six founder meetings with a whole stack of follow-ups waiting and my inbox is hundreds of messages, and somewhere in there is the one thing that really matters, which I always"
+    },
+    {
+      "timestamp": 193,
+      "text": "告诉我妈妈那是她。我试过各种 AI 工具，但它们总是藏在另一个标签页里。我得停下来、找到它、粘贴上下文、写好完美的提示词。这种摩擦感刚好大到让我无法坚持使用。Grammarly 出品的 Superhuman Go 完全不同，它就在你需要的地方、你需要的时候出现——当我阅读时，当我写邮件时，当对话变得冗长密集时，我会高亮内容并询问 Go，",
+      "original": "tell my mother is her. I've tried AI tools for this, but they always lived in another tab. I'd have to stop, go find it, paste in the context, write the perfect prompt. It was just enough friction that it never really stuck. Superhuman go from the makers of Grammily totally different, is right there where you need it when you need it, in the dock when I'm reading, the email I'm writing, when a threat gets dense, I highlight it and ask go to pull"
+    },
+    {
+      "timestamp": 218,
+      "text": "让它提取要点而不打断我的阅读节奏；一连串会议结束后，我会问它实际决定了什么，Go 会将其转化为清晰的任务清单，或起草我需要发送的回复。它始终紧跟进展，而我始终掌控一切。试用 Grammarly 出品的 Superhuman Go，访问 superhuman.com 了解更多。托马斯，我真的太兴奋了。节目开始前我就对你说，我觉得有些重大的问题世人并不了解，或者说存在一些误解，今天我们要纠正这些认知。非常感谢你来参加节目。是的，很高兴来到这里。谢谢你，哈里。能简单介绍一下 Positron 是什么，它在技术栈中处于什么位置吗？好的，Positron 是一家出色的半导体初创公司，正在开发硬件——从芯片、直接运行在芯片之上的软件，",
+      "original": "out what matters without losing my place and after a run of bat and a back, I asked what was actually decided and go turns it into clear action items or drafts the reply I need to send. It's already up to speed and I'm always the one in control. Try superhuman go from the makers of Grammily and find out more at superhuman.com. Thomas, I am so excited for this dude. I said to you just before this that I think there"
+    },
+    {
+      "timestamp": 245,
+      "text": "There are some big questions that the world doesn't know, or things that they know, that I think we're going to correct today. So thank you so much for joining me. Yeah, great to be here. Thanks, Harry. Can we just have a brief description of what positron is and where does it sit in the stack? Yeah, so positrons, a fabulous semiconductor startup that's building hardware. So really everything from the chips, the software directly running on top of that, all the way",
+      "original": "There are some big questions that the world doesn't know, or things that they know, that I think we're going to correct today. So thank you so much for joining me. Yeah, great to be here. Thanks, Harry. Can we just have a brief description of what positron is and where does it sit in the stack? Yeah, so positrons, a fabulous semiconductor startup that's building hardware. So really everything from the chips, the software directly running on top of that, all the way"
+    },
+    {
+      "timestamp": 270,
+      "text": "一直到完整的系统和机柜级部署，为生成式 AI 推理提供算力。实际上，涵盖了硬件以及与硬件直接通信的底层软件栈的方方面面，为如今全世界为之兴奋的应用提供支撑，比如 ChatGPT、Claude 等等。推理所需的基础设施栈与你正在做的事情相比，与训练相比有什么不同？",
+      "original": "up to the full systems and rack-scaled deployments to power generative AI inference. So effectively, everything in the hardware and sort of the low level direct talking to hardware software stack that powers off the applications, you know, everyone in the world's excited about right now. So everything from the likes of chat, GPT, cloud, etc. How does the infrastructure stack required for inference what you're working on change"
+    },
+    {
+      "timestamp": 296,
+      "text": "训练，我认为从底层算力层面来看，从根本上说是一个受算力限制的问题。也就是说，FLOPS 越多越好，你看无论是监管层面还是一些出口管制框架，都高度聚焦于所需的纯算力，即每秒能执行多少次浮点运算。",
+      "original": "compared to training? So training, I would say from the underlying compute level, fundamentally, you know, is a compute bound problem. So it's a workload that's the more flops that you have and if you look at, you know, be it from the regulatory and some of the, you know, export control frameworks are heavily focused on the just flops required. So how many flowing point operations per second can be done?"
+    },
+    {
+      "timestamp": 319,
+      "text": "过去十年缩放定律所揭示的惊人之处在于：你往网络中添加的参数越多、训练时投入的算力越多，模型就越好。而推理，也就是模型的部署，则有着巨大差异。从实际数学运算和执行步骤来看，",
+      "original": "And more or less, you know, the amazing thing that the scaling laws of the past decade of shown is that the more parameters you add to a network and the more flops you dedicate to that during training, the better to have that model is going to become. Big difference with inference. And so the the deployment of those models is the fact that for the actual math and the steps that"
+    },
+    {
+      "timestamp": 339,
+      "text": "大约只是训练时的一半——这里的步骤不应被理解为实际涉及的算力。但事实证明，推理部分的前向传播严重、严重受内存限制。因为基本上，每生成一个 token，每一小段输出，都需要遍历权重和参数——你可以从生物学角度",
+      "original": "you're doing is about half of what you're doing during training in terms of that the steps not should be thought of as like the actual compute involved. But what it turns out to be is that that forward pass that inference portion of it is heavily, heavily memory bound. Do the fact that basically for every single token that's generated every little bit of output that requires going through the weights, the parameters you could kind of, you know, from a biological sense,"
+    },
+    {
+      "timestamp": 365,
+      "text": "把它想象成神经元——你必须为每一个单独的 token 读取这些值。关于这一点，我觉得非常有趣的是——我不确定这是否说明推理的价值，或者是否意味着推理在某种程度上——我不想说更重要，因为训练当然是必不可少的——但从根本上说，当你进行训练时，",
+      "original": "to think of the neurons, you have to read the values of that for every single individual token. And so the way that that's I think very interesting about this, and I don't know if it says anything about the value or kind of actually the saying that the inferences is somehow, I don't want to say more important because of course you have to train, but fundamentally when you're training,"
+    },
+    {
+      "timestamp": 387,
+      "text": "语料你已经有了，训练数据也全都有了。有了这些数据，你就可以大规模并行处理token输入，也就是所有进入模型的词序列、句子、段落等等。这是可以用一大堆算力直接硬碾过去的活儿。但推理的时候就不一样了，因为推理本质上是生成式的，你并不知道五个词之后的token是什么，所以你必须",
+      "original": "You already have the corpus, you already have all the training data. And so with all that data, you can massively paralyze the token inputs, all the sequences of words, and sentences, paragraphs, et cetera, that are going into that. So that's something you can just crush through with a bunch of compute. But when you're inferring, because that's actually generative, you don't know what the token is five words down the line. And so you have to generate each and"
+    },
+    {
+      "timestamp": 412,
+      "text": "逐个自回归地生成，按顺序来，无法预知后面。这就变成了一个严重受内存带宽限制的问题，没法像训练那样大规模并行。所以从计算受限转向内存受限的转变，我完全理解了。那人们说的“内存墙”，指的就是你做的这些事吗？一部分是吧。不过“内存墙”这个词其实早就有",
+      "original": "every one auto-aggressively or in order without, you know, foresight. And so that becomes a hugely memory bound problem that can't just be massively paralyzed like training. So it totally got that in terms of the shift from compute bound to memory bound. Is that what people mean when they say about the memory wall with regards to what you're doing? Partially, I mean, the memory wall as a phrase has been around for a long time before, you know,"
+    },
+    {
+      "timestamp": 437,
+      "text": "了，比AI的热潮要早得多。真正关键的是，回顾过去五六十年计算的发展，我们靠着摩尔定律一直在持续提升每平方毫米的晶体管数量。虽然这带来了更高的原始算力、更高的浮点运算性能等等，但内存技术的进步却没有跟上同样的速度。大致来说，从2014",
+      "original": "of the hype around AI and really what's come down to is if you look at the past 50, 60 years of computing, we've been able to have more as well, giving us more transistors per square millilipilicin consistently. And while that has been able to result in greater raw compute, flops, etc, the improvement of the memory technology is not kept at the same rate. So roughly speaking between 2014,"
+    },
+    {
+      "timestamp": 465,
+      "text": "年——也就是新AI时代非常早期的阶段——到2024年，GPU的浮点运算性能提升了大约120倍。也就是说，单块英伟达GPU的FLOPS提升了约120倍，这正是这十年间许多进步的基础。而内存带宽的提升只有17倍。所以我认为这个问题最真实的体现就是：算力在",
+      "original": "just very early innings of the new AI era till 2024, you had about 120X improvements in the flops of GPUs. So a single Nvidia GPU had about 120 fold improvements in flops. You know, that's what enabled a whole lot of the improvements over that decade. The improvement in memory band with this only 17X. So I would say like the real embodiment of this is we had massive improvements"
+    },
+    {
+      "timestamp": 490,
+      "text": "单设备层面有了巨大提升，再加上周边一系列改进连接性等方面的努力，但算力与内存带宽的比值出现了这种背离。于是就出现了这样的情况：如果一个问题本身是内存受限的，算力又无法随之线性扩展，那么随着十年过去，问题会变得越来越受内存限制。",
+      "original": "on a per-device basis of the flops and then a whole bunch of elements on the periphery of improving the connectivity, etc., etc. But just like the ratio of the compute to memory bandwidth had this divergence. And so you had cases where if a problem was memory bound and you couldn't just scale the compute linearly with that, you were getting more and more memory bound as the decade progressed."
+    },
+    {
+      "timestamp": 514,
+      "text": "为什么两者的进步速度会出现这么大的错位呢？一个是120倍，一个是17倍，为什么会这样？嗯，这涉及很多技术实现细节。比如，如果看最底层的部分，芯片本身使用的内存叫SRAM，也就是静态随机存取存储器。SRAM由六个晶体管组成，配有位线和字线，",
+      "original": "Why was there such a misalignment in the progression between the two? who wands 100x, 117x. Why is that the case? Yeah, well, it comes down to a lot of technical implementation details, like the fact that, if you look at the lowest level, the type of memory that is used on the silicon itself is called SRAM, static RAM, and SRAM is made out of six transistors with a bit line and word line,"
+    },
+    {
+      "timestamp": 538,
+      "text": "外加一些其他的控制逻辑。但SRAM单元的尺寸在过去大约15年里并没有随摩尔定律而缩小。它们确实变小了——应该说缩小了——但远比不上其他用途的晶体管组的缩小速度。而且我认为，计算这一侧有更多架构层面的进步空间可以利用，",
+      "original": "some other control logic around it. But that SRAM cell has not scaled in terms of the sizing of that with Moore's law over the past about 15 years. So they have grown or shrunk, I should say, but much slower than just a group of transistors that you'll use for other purposes. And I would say that there's just been a lot more architectural advancements that could happen on the compute side"
+    },
+    {
+      "timestamp": 563,
+      "text": "而SRAM单元这种东西，从架构原语的角度来看，在过去三四十年里基本没变过。所以在原材料、制造工艺等原始技术能力这一侧，是没法提升的。但我也想说，在那十年的大部分时间里，行业也缺乏足够的动机去提升它。因为卷积神经网络——比如推动AlexNet的东西，AlexNet在2012年真正开启了深度学习革命——",
+      "original": "while an S6 TSM, more or less has not changed in 30 or 40 years from an architectural, primitive perspective. And so that's on the input side of raw technical capabilities on fabrication, et cetera, have not been able to improve. But I would also say that there wasn't the right motivations for most of that decade. So with convolutional neural networks, so things that powered like Alex Net, which really launched the deep learning revolution in 2012,"
+    },
+    {
+      "timestamp": 590,
+      "text": "还有ResNet等等，我认为2010年代的进步都发生在这类本质上计算受限的机器学习模型领域。你只需要往CNN里不断堆更多浮点算力，就能得到更好的结果，而不需要那么大的内存容量或内存带宽。但真正的转折点是Transformer。虽然“Attention is all you need”",
+      "original": "and then ResNet, and all of that, I would say the advancements during the 2010s was in the realm of machine learning models that were fundamentally compute bound. You could just throw more and more flops at CNNs and get better results. And you didn't really need all that much memory capacity or memory bandwidth. But it was really with the transformer. And even though the attention is"
+    },
+    {
+      "timestamp": 613,
+      "text": "这篇论文2017年就发表了，但我觉得它直到2020年才真正获得它应得的“关注”——这是双关语。GPT-1和GPT-2在那之前的2018、2019年就问世了。但真正的是GPT-3表明：你从大约10亿参数跃升到1750亿参数，就能获得这种巨大且持续的能力提升。我认为那才是Transformer革命的真正起点。",
+      "original": "all you need, paper came out in 2017. I would say it did not really get the attention, you know, pun intended, it deserved until 2020. Well, GPT1 and GPT2 came out prior to that 2018-2019. But it But it was really GPT-3 showing that, okay, you go from a billion-ish parameter up to 175 billion parameters. And you actually get this massive, impermanent capability. And that's really where, I would say, the transformer revolution started."
+    },
+    {
+      "timestamp": 643,
+      "text": "而大多数人直到2022年底ChatGPT发布才真正意识到这一点。现在看token经济学和token效率，有什么是你认为大家不了解或者没谈论到、但其实应该被摆在更重要位置的东西吗？和一两年前相比，我确实发现现在缓存token和非缓存token有不同的定价了。但我觉得大家没有意识到，那些对缓存也收同样价钱的提供商，利润率有多高。",
+      "original": "And most people didn't really catch on to that until the end of 2022 when the chat GPT came out. When you look at token economics and token efficiency today, what does like no one know or talk about that you think should be much more front and center? I do find it compared to a year or two ago, there are now different prices listed for cash versus uncash tokens. But I don't think people realize how any providers that charge"
+    },
+    {
+      "timestamp": 668,
+      "text": "简直是疯狂。你所有的钱都是从卖缓存和现在的缓存token上赚的。等等，为什么？我需要理解一下。哦，因为就像我们之前讨论的，处理一个缓存token基本上是零成本的，成本只有原来的千分之一。和真正重新计算并生成一个token相比，差了好几个数量级。所以缓存token这块有巨大的利润空间可以榨取。而基本上所有提供商，",
+      "original": "the same amount, even with a lot of people's cash prices, how high margin that is. It's like insane. You make all of your money on selling cash and put now put tokens. Why is that sorry? Just so I understand that. Oh, because for like when we discussed earlier, both processing a cash token is essentially free. It's one one thousandth of the cost. Yeah, order of magnitude of actually having to recompute and generate that token. So there is so much"
+    },
+    {
+      "timestamp": 699,
+      "text": "你写入缓存的时候，他们收的费率比普通输入token的处理费还高；然后你从缓存读取的时候，他们收一个更低的费率。你按低费率付费当然很划算，但他们在缓存读取上的利润率高得吓人。这也是为什么",
+      "original": "you can juice out of selling those cash tokens. And basically all the providers, they charge you to cash a token. They charge a higher rate than just the normal processing fee for like an input token. And then they charge you a lower rate when you read from that. And it's great when you're paying that lower rate, but they're making a scene margin on that cash read. And there's a reason why,"
+    },
+    {
+      "timestamp": 723,
+      "text": "有报道称Anthropic现在的API业务有80个点的毛利率。80个点，你惊讶吗？并不惊讶。在任何行业能有80个点的毛利率都令人佩服。这种利润率很难达到，而资本主义的好处就是这些利润率会随着竞争而压缩。所以对此我有信心，也很乐见其成，虽然",
+      "original": "you know, Anthropic is being is reported to have, you know, 80 points of gross margin right now on, you know, API business. We you surprised by that 80 points. Not really. I'm impressed by 80 points of margin and basically any industry. It's difficult to get that margin and great thing about capitalism those margins will compress with competition. So I'm confident and happy for that, even though"
+    },
+    {
+      "timestamp": 744,
+      "text": "那些人理论上是我的客户，我的利润某种程度上也建立在他们的利润之上。但我更关心的是整个生态系统的长期健康发展。对我来说更意外的是，今天还有那么多人认为这些是极其不赚钱的生意，认为整个市场会归零。在我看来，“OpenAI和Anthropic等等就是在烧钱，",
+      "original": "those people are, you know, theoretically my customers and my margin is sort of based on their margin. But I care more about, you know, a healthy ecosystem long-term. It's more surprising to me how many people still today think that these are horribly unprofitable businesses and that the whole market's going to zero. It's absurd to me that the meme of open AI and throttbic, etc, are just burning cash and"
+    },
+    {
+      "timestamp": 766,
+      "text": "早晚会把能烧的钱烧光”这种论调实在荒谬。只要他们停止训练，马上就能实现巨额盈利。而且正如Dario在他那篇文章里说的，他们还有很多其他可以使用的杠杆，不必牺牲前沿模型的节奏。我开玩笑地觉得，“放缓前沿”这个讨论，有点像是“这是IPO前降低成本的好办法”。不过我不认为",
+      "original": "eventually they'll run out of cash that they can burn. Like if they stop training, they'd be massively profitable overnight. And there's a ton of other levers that they have without pacing the frontier as Dario just had in his essay. I mean, I jokingly think that, you know, a little bit of the pacing the frontier discussion is, oh, this is a great way to reduce costs ahead of IPO. But I don't think"
+    },
+    {
+      "timestamp": 790,
+      "text": "Anthropic或者其他任何人需要这么做。我认为以它们的增长速度来看，它们是盈利能力惊人的公司。—— slowdown确实会降低成本，我指的是，因为放慢速度的话，训练上的花费会减少。——对，是的。不过我认为那并非其真实意图，但没错，训练确实是他们成本的大头。你是怎么分析……",
+      "original": "in Throbic or anyone needs to do that. I think they're amazingly profitable businesses with their scaling rates and- And it would reduce cost just so I'm saying because they would spend less on training because they would be slowing down the speed. Yeah, right. Yeah, I don't think that's actually the intention or anything, but yes, that's the bulk of their costs. How did you analyse the"
+    },
+    {
+      "timestamp": 809,
+      "text": "给前沿减速？是你提出来的。你是怎么分析这个问题的？在安全这个话题上，我的心情很复杂。你知道，我是个活生生的人，希望能活到晚年，更重要的是，希望人类能延续下去，走向星辰大海。但我更相信这项技术能够以积极的方式彻底改变人类的方方面面。我确实担心的是，在很多方面被谈论的那种减速——",
+      "original": "pacing the frontier? You brought it up. How did you analyse it? I've mixed feelings on the safety topic. I am a human, you know, would like to live old age and more so than that, have humanity continue to the stars and beyond, but I believe much more in the ability for this technology to revolutionize every part of humanity in a positive way. I do worry that pacing in a lot of the ways"
+    },
+    {
+      "timestamp": 838,
+      "text": "未必是它实际会被执行的方式——有两大风险。第一，一次重大的暂停，某种程度上会助长，怎么说呢，现存的\"血洗八家\"那种情绪。通过推动暂停，实际上是在给那些本来就想要彻底停止这项技术的人递刀子、提供更好的借口。我认为这对人类来说是一个重大风险。第二个问题，也是我真正最担心的，是任何AI可能带来的后果中，最让我忧心的是什么？就是这种技术和能力集中到相对少数人的手中。而目前被讨论的很多监管框架和对技术的限制等等，我觉得就像现代版的《通往奴役之路》。这就是技术能力的集中——",
+      "original": "that's being talked about, not necessarily how it will be implemented, has two big risks. One, a major pause and sort of that playing into, for lack of better word, the blood-eight sentiment that exists, and that by pushing for pause, it's actually giving ammunition, giving better basis for those that actually just want to stop the technology over completely. And I see that as a major risk for"
+    },
+    {
+      "timestamp": 863,
+      "text": "把做矩阵乘法变成需要许可的事情，会把我们拖回到不只是工业革命之前，而是启蒙运动之前的能力水平。这是我能想到的对古典自由主义自由理念最大的攻击。因为虽然我认为绝大多数token将由大厂生产，但如果技术本身只限于这些公司，那它们就会成为新的——",
+      "original": "humanity. The second piece is my actual p-dume, the thing that I'm most worried about of any AI outcomes is that technology and capability being concentrated to relatively few people. And having a lot of what's being discussed from a regulatory framework and limitations on technology, etc, I think is like the modern road to Serfdom. It's like the concentration of technological capability"
+    },
+    {
+      "timestamp": 890,
+      "text": "领主和国王，其他所有人都会被打回农奴。 utmost的尊重，这不只是说说而已吗？好吧，我们会把审计员放在角落里，他们可以做到合规，然后我们就能IPO了。Sam也就有理由不IPO了，因为他的数字不如Anthropic好看。这同时满足了我们双方的欲望。Ewan也想有时间追赶，所以这符合每个人的利益。完全同意。",
+      "original": "making legal to do matrix multiplications is like the thing that will set us back to pre non-just industrial revolution. It's like pre-enlightenment capabilities. That is like the biggest attack on classical liberal freedom concepts that I can think of. Because while I do think that the vast majority of tokens are going to be produced by the big players, if the technology itself is restricted to just those, then they're going to be the new"
+    },
+    {
+      "timestamp": 919,
+      "text": "我认为这是除Dario之外所有人的最大内部原因。而我想说，Anthropic的绝大多数人是真正的信徒，既相信技术的所有前景和能力，也相信风险。如果我处在他们的位置，我也会承担起那份巨大的责任感。但我还是要说，确实有很多战略上的考量，比如说，通过设置这些审计员等等，可以从法律角度上免除一些潜在的责任和问责。",
+      "original": "words and kings and everyone else is back to surface. The greatest of respects is it not just lip service. Great will stick meter in the corner. They can can do that compliance. And then we can IPO. Sam can have a reason not to IPO because his numbers aren't as good as anthropics. It plays into both our desires. And Ewan wants time to catch up as well. And so it plays into everyone completely agree."
+    },
+    {
+      "timestamp": 944,
+      "text": "风险在于，我认为这是很多聪明人的通病，尤其是当他们积累了大量财富和权力之后——他们以为自己能一直保住这些。最可怕的事情，我的观点，技术的集中化，如果它集中在公司、政府等手里，那就是有一群人自以为是房间里最聪明的，",
+      "original": "And I think that is the biggest internal reason for everyone other than Dario Dario. And I would say the vast majority of people in Thropic are true believers, both in all of the promise and capabilities of technology and the risks. And if I were in their shoes, I would also be take it the massive amount of responsibility for that. But I will say like, yeah, there's a lot of strategic reasons of saying, okay, by having these auditors, et cetera, that removes some potential"
+    },
+    {
+      "timestamp": 971,
+      "text": "却没有意识到，当他们把这些措施落实到位时，真正掌控局面的不会是他们。Dario基本上，一方面，口头上恳求政府接管Anthropic，引用他的部分言论，是因为他不认为这真的会发生。我很想看看，如果有一天这真的发生了，他会是什么反应。当他意识到：\"完蛋了，",
+      "original": "responsibility, culpability from like legal perspectives, et cetera, the risk that I just don't think that any of, I think this is a problem with a lot of various smart people, especially when they've amassed large wealth and power, etc. is they think that they're going to be able to keep that. And the scariest thing, my point, the centralization of technology, if it gets concentrated with companies, governments, etc, is you've got people that think that the smartest"
+    },
+    {
+      "timestamp": 996,
+      "text": "我以为如果我恳求监管，他们就会让我来当监管者\"，而当这没有发生，它只是变成了一个叫停一切进步的官僚机构，现有的能力基本上被浪费在少数官僚手中。这是我能想象的最糟糕的结果。再考虑到中国正在取得的进步，尤其是他们开放的生态系统——",
+      "original": "people in the room not realize that they are not going to be the ones to actually control it when they put these measures in place. Dario basically, on one hand, verbally begging for government governments to take over in the topic, using parts saying that because he doesn't think it will actually happen. I would love to see his reaction if and when that actually happens and he realizes, oh shit,"
+    },
+    {
+      "timestamp": 1017,
+      "text": "他们现在是一个极其有才华、正在快速前进的生态系统。如果我们减速而他们不减速，那会发生什么？我想我刚才说最坏结果的时候，没有把终结者那种结局算进去，我是没有算进去。当然，我想所有人都会同意，终结者或类似场景是非常糟糕的，但我认为这种情况概率极低。我只是不相信那种末日场景。",
+      "original": "I thought that if I was begging for regulations they would then make me the regulator and when that doesn't happen and it just becomes a bureaucracy that halts all progress and the capabilities that currently exist basically get squandered to select bureaucrats. That's the worst outcome I can imagine. When you consider the advancements that China are making, especially with their open ecosystem,"
+    },
+    {
+      "timestamp": 1041,
+      "text": "对绝大多数人来说，结果会跟我担心的场景一样是农奴制，而在中共控制的超级智能AI场景下，对某些人来说会更糟。你知道",
+      "original": "but they are an incredibly talented ecosystem right now moving forward. If we pace and they don't, what happens then? I guess when I said that the worst possible outcome, I wasn't counting the Terminator outcome and I wasn't counting that. So I think, of course, everyone can agree Terminator or similar is very bad, but I think is extremely low probability. And just I'm not a believer in that doom scenario."
+    },
+    {
+      "timestamp": 1068,
+      "text": "For the vast majority of people would result in the same level of surfdom that I worry about with the scenario that I described, would be significantly worse for some number of people in a Chinese CCP controlled super intelligent AI scenario. You know, on one hand, their strategic angle right now is have technology proliferate through open source, et cetera. I think as soon as they get into",
+      "original": "For the vast majority of people would result in the same level of surfdom that I worry about with the scenario that I described, would be significantly worse for some number of people in a Chinese CCP controlled super intelligent AI scenario. You know, on one hand, their strategic angle right now is have technology proliferate through open source, et cetera. I think as soon as they get into"
+    },
+    {
+      "timestamp": 1094,
+      "text": "pull position, the ladder gets pulled up with them in some way. I don't think they actually want the technology to be easily accessible to everyone. Now, I don't know if they will decide that it's okay if the rest of the world has some access to the technology, but they definitely will not let the billion people that are not CCP party members benefit equally from technology. So just so I understand, do you agree that because to me, I just didn't get it.",
+      "original": "pull position, the ladder gets pulled up with them in some way. I don't think they actually want the technology to be easily accessible to everyone. Now, I don't know if they will decide that it's okay if the rest of the world has some access to the technology, but they definitely will not let the billion people that are not CCP party members benefit equally from technology. So just so I understand, do you agree that because to me, I just didn't get it."
+    },
+    {
+      "timestamp": 1119,
+      "text": "You can't pace the frontier unless the global AI community paces the frontier and I don't see Putin signing up. Agreed. And I think this is a little bit the same naivety that I described by these company leaders and in general, people in the Western world thinking, oh, we're so great. We're so advanced so far ahead that we can't get caught up to. I mean, on papers, the US, the greatest military force in the world.",
+      "original": "You can't pace the frontier unless the global AI community paces the frontier and I don't see Putin signing up. Agreed. And I think this is a little bit the same naivety that I described by these company leaders and in general, people in the Western world thinking, oh, we're so great. We're so advanced so far ahead that we can't get caught up to. I mean, on papers, the US, the greatest military force in the world."
+    },
+    {
+      "timestamp": 1145,
+      "text": "Yes, if we had to all of a sudden have a drone incursion the same level of, you know, what's happening in Ukraine, Russia, you know, coming up from Mexico. And if you take Mexico, I'd just say that they developed, you know, very naive drone technology and et cetera, like on the level of what's happening in Russia, Ukraine and Iran, how would we respond to that as a country if we had that coming up across our border?",
+      "original": "Yes, if we had to all of a sudden have a drone incursion the same level of, you know, what's happening in Ukraine, Russia, you know, coming up from Mexico. And if you take Mexico, I'd just say that they developed, you know, very naive drone technology and et cetera, like on the level of what's happening in Russia, Ukraine and Iran, how would we respond to that as a country if we had that coming up across our border?"
+    },
+    {
+      "timestamp": 1168,
+      "text": "It doesn't matter our amazing military might. we built our military to fight the last war. And I think geopolitically our thinking is where the big dog still and that when it comes to AI technology, there's not the acceptance that export controls and all of the other elements that theoretically would allow us to pace and have people keep paces behind us just aren't good long-term solutions. Do you think we should have",
+      "original": "It doesn't matter our amazing military might. we built our military to fight the last war. And I think geopolitically our thinking is where the big dog still and that when it comes to AI technology, there's not the acceptance that export controls and all of the other elements that theoretically would allow us to pace and have people keep paces behind us just aren't good long-term solutions. Do you think we should have"
+    },
+    {
+      "timestamp": 1191,
+      "text": "iceberg controls? I am very much a strong believer in free trade and free exchange of ideas. the exception to that is a little bit I think China has been a free rider of all the benefits of, you know, a liberal free trade order for the rest of the world. Well, they get to keep everything closed off. I am very, very happy and think that any government societies, people that want to embrace free exchange of ideas and trade and everything else.",
+      "original": "iceberg controls? I am very much a strong believer in free trade and free exchange of ideas. the exception to that is a little bit I think China has been a free rider of all the benefits of, you know, a liberal free trade order for the rest of the world. Well, they get to keep everything closed off. I am very, very happy and think that any government societies, people that want to embrace free exchange of ideas and trade and everything else."
+    },
+    {
+      "timestamp": 1218,
+      "text": "我们应该拥有一个充满活力的经济和生态系统，但极权政权不应该能够参与其中，尤其是当他们享受到所有好处，还能对外输出、让自己更有能力维持那种极权体制的时候。我们可以问一下，我们之前提到过节奏问题，以及那些",
+      "original": "we should have a very vibrant economy and ecosystem, but Tolitarian regimes should not be able to participate with that, especially in the case where they get all of the benefits of that and get to export themselves, you know, things that make them better able to have that Tolitarian system keep up. We can ask, we mentioned, you know, the pacing in front here and, you know, the different people"
+    },
+    {
+      "timestamp": 1241,
+      "text": "支持它的人。你有扎克伯格和黄仁勋保持沉默，哦不对，扎克伯格实际上是公开反对的，说我们应该按原计划继续。我们该怎么看待这两种看似的沉默和反对呢？基于我现在的整体看法，大概从我们到目前为止的对话中也能看出来，总的来说我是反对给前沿发展降速的。所以我很欣赏任何在为",
+      "original": "who supported it. You had Zuck and Jensen saying nothing, well, Zuck actually come out in a opposition to it saying that we should continue as planned, what should we take from those to seemingly silence and opposing it? I would say based on my overall beliefs right now, as probably evidenced by the the conversation so far, I would say I'm overall opposed to the pacing, the frontier direction is going in. And so I appreciate anyone that is adding to the"
+    },
+    {
+      "timestamp": 1270,
+      "text": "这场讨论做出贡献、并且我认为能实事求是地看待利弊的人。但你也必须对任何参与讨论的人的动机保持一分警惕。我要说的是，相比随机的一个政客，我可能更欣赏扎克伯格或达里奥的言论无数倍——不只是随机的政客，还有那些所谓的“领军”政治人物，他们其实根本不懂这项",
+      "original": "discussion that is I think being realistic about the benefits and risks, but you always have to take that with a grain of salt of what are the motives of anyone that's that's discussing in it. And I would say I probably appreciate Zach or Dario's comments infinitely more than a random politician and not just random, the quote-unquote leading politicians that don't actually understand the"
+    },
+    {
+      "timestamp": 1294,
+      "text": "技术。在政治光谱上，最让我害怕的事情，以及这一切被对待的方式，就是反对数据中心现在几乎成了左右两派的统一议题。我觉得这几乎完全是中国的“糖衣炮弹”。我能问一下吗？为什么反对数据中心是“糖衣炮弹”？因为确实会增加——我完全同意数据中心的好处。",
+      "original": "technology. The scariest thing to me on the political spectrum and the way all of this being treated is that it's now become a almost unifying issue on left and right about being anti-data centers. I think that is almost entirely a Chinese side up. Can I ask, what is it a Chinese side up being anti-data centres? Because like it does increase, I'm totally with you in the benefits of them."
+    },
+    {
+      "timestamp": 1315,
+      "text": "加文·贝克说过，数据中心是全国许多地区最大的经济推动力。我想人们看到的是电价上涨、水价上涨，还有自家后院丑陋的数据中心。为什么说这是“糖衣炮弹”？我有什么没看到的？嗯，关于丑陋那一点，我完全支持……我们需要开展美化运动，",
+      "original": "And Gavin Baker said that how they're the greatest economic kind of needle mover for large parts of the country, I guess they see increased electricity prices, increased water prices, and ugly data centres in their backyard. What is it a Chinese side up? What am I not seeing? Well, just on the ugly and all that, I totally am supportive of a... We need to have beautification campaigns"
+    },
+    {
+      "timestamp": 1336,
+      "text": "真正把它们打造成我们社会的核心地标。我觉得几千年后的未来历史学家回头看时，应该看到这些超大规模、真正令人震撼的数据中心，就像大金字塔那样。我们需要把它们装扮成它们在技术上所代表的世界奇迹。至于用水量和耗电量等等，早期流传出的很多信息都是出自不专业作者之手，或者干脆就是彻头彻尾的假话。比如说，一家麦当劳的用水量比美国最大的数据中心还多。",
+      "original": "and really turn them into centerpieces of our society. I think if thousands of years in that from now, a future history looks and they should see these massive data centers, the really, really massive and impressive ones, should have be like the great pyramids or are silent. Like, we need to dress them up to be the world wonders that they are technologically. The thing from water usage and the amount of power"
+    },
+    {
+      "timestamp": 1362,
+      "text": "而高尔夫球场更是高出好几个数量级。这些数据中心大多是闭环液冷系统，很多情况下你根本不想在里面用水。",
+      "original": "they consume, et cetera, so much of the early information that went out by unsophisticated writers or things that are just patently false. Like, a single in and out uses more water than the largest data centers in the United States. And it's golf courses or orders magnitude more. Like these are closed loop liquid coolant systems that you don't even want to use water in a lot of these cases."
+    },
+    {
+      "timestamp": 1387,
+      "text": "所以从“糖衣炮弹”的角度来看，正如你说的，他们并没有给前沿降速。他们正在新增数十吉瓦的发电能力，其中大部分还是污染性的。他们在建造巨型新数据中心，严重 displacing 民众。这让我非常恼火的一点是，我们在西方世界拥有基于虚假信息批评公司、政府、",
+      "original": "So from the Chinese side up perspective, they're not to your point. They're not put pacing the frontier. They're adding, you know, gigawatts of, you know, new electrician generation capacity, most of it being dirty. They're building massive new data centers, horribly displacing people. Like it gets, it works me so much that we have the freedom in the Western world to criticize companies, governments,"
+    },
+    {
+      "timestamp": 1410,
+      "text": "一切的自由。我热爱这种自由的元素。但当中国可以直接说“好吧，我们就把这些人的房子全推平，在任何需要的地方轮流停电，以服务于新增训练容量这个更大的善”时，这就成了一种战略劣势。我怀着最大的敬意说这话，但我不明白怎么会有人认为美国或",
+      "original": "everything based on false information. And I love, I love the freedom elements of that. But it is a strategic disadvantage when China can just say, Yeah, we're going to just bulldoze all these people's homes and do rolling black outs wherever in order to serve the greater good of new training capacity. I mean, this with the greatest of respect, but I don't understand how anyone thinks the US or"
+    },
+    {
+      "timestamp": 1434,
+      "text": "欧洲能在监管和政策上毫无限制的中国面前取胜。我是说，在英国，你连架个纸质天线都得先申请许可。所以像福克斯，你们正在变成一个欧洲式的国家，就监管和政策要求而言。我错了吗？我是否过于悲观了？不过你说的我听到了。我认为美国在这方面最大的优势是仍然有大量的",
+      "original": "Europe can beat China when they have no regulatory or policy restrictions. And I mean, the UK, you can't put up a paper error plan without getting a planet. So like, with, with Fox, but you are getting there and you're getting you becoming a European state in terms of regulation and policy requirements. Am I wrong? Am I being overly negative? But I didn't get it. I hear right. I think the greatest advantage the US has in that regard is that there's still a lot of"
+    },
+    {
+      "timestamp": 1460,
+      "text": "土地，很多地方并没有那么高的限制。我这辈子经历的大多数政府做的很多事情我都不认同，但现任政府因为说他们在破坏环境、破坏国家公园等等而遭到攻击，而绝大部分——90%以上，我不记得确切数字——的联邦土地只是西部开阔的空旷沙漠，并不属于",
+      "original": "land, a lot of places that do not have all the same levels restrictions. I don't agree with a lot of things of most, you know, administrations of my lifetime, but the current administration gets It's attacked for saying like they're destroying our environments and, you know, destroying national parks, et cetera, the vast, vast majority, 90 plus percent out, know the exact numbers of national federal land is just open empty desert in the West that is not part"
+    },
+    {
+      "timestamp": 1488,
+      "text": "国家公园或任何保护区域。而现实是，在利用 BLM 土地建造数据中心方面存在如此多的限制，而这些地方距离任何人口聚居区 literally 有数百英里远。我伟大的内华达州拥有丰富的地热、太阳能等各种绿色能源技术。我们可以在沙漠正中央建核电站和其他设施，而不会",
+      "original": "of a national park or anything. And the fact that there are so many restrictions to utilizing, you know, BLM land for building data centers where it's literally hundreds of miles from any, you know, populated area. my great state of Nevada has plentiful geothermal solar, all these green energy technologies. And we could build nuclear and other things in the middle of the desert where it won't"
+    },
+    {
+      "timestamp": 1511,
+      "text": "影响到任何人。这种限制在我看来完全荒谬。我要说，确实存在一些解决这些问题的政治意愿和推动。但就过去一年，你有共和党州长和其他政客，他们的施政纲领中至少有一部分是支持增长之类的，结果反而因为看到自己",
+      "original": "impact anyone. And that there's restrictions to that is completely absurd to me. And I will say there has been some political will and push to solve these things. But literally just in the past year, you have Republican governors and other politicians that at least had part their platform to be pro growth and all these things back in way because they see from their own, you know, political base,"
+    },
+    {
+      "timestamp": 1537,
+      "text": "的政治基本盘基于完全错误的理由反对数据中心而退缩。另外我想回到你提到的一点，说人们会面临更高的电费。这其实就是最基本的供需关系。如果我们在增加发电能力，而且没有人说要占用为居民家庭预留的能源。我看到的一个监管",
+      "original": "being anti data center based on completely false premises. And then one of the points I want to go back to that you brought up was like that people would have higher electricity costs. Like this is the most basic supply and demand. If we increased generation capacity and no one's saying we want to be taking energy from what's reserved for people's homes. Like one of the regulatory"
+    },
+    {
+      "timestamp": 1556,
+      "text": "问题是，电力公司必须把保障能源可用性的承诺，为所有人预留的容量和成本，都纳入定价。数据中心绝对不可能从任何已经分配出去的电力中取电。所以那根本不可能。而现在所有正在建设的数据中心都自带能覆盖自身用电甚至绰绰有余的发电容量。",
+      "original": "problems I see is power companies have to have this offer of energy availability that is baked in the cost and capabilities for everyone. There is absolutely zero cases where a data center could be potentially pulling power from anything that's already been allocated. So that's just impossibility. And all these data centers that are getting built right now are coming with generation capacity that covers their own use and beyond that."
+    },
+    {
+      "timestamp": 1581,
+      "text": "但我们就是不让他们接入电网，而接入后它们其实可以为所有人降低电价。然后还有电力公司那边的人在游说反对新增发电容量，因为市场规律是容量增加会压低价格，而那对消费者有利。所以这是一个非常扭曲的市场。",
+      "original": "on that. And we're just not allowing them to hook up to the grid, where they could actually be lowering the prices for everyone. And then you've got people on the power company side, like their lobbying against new generation capacity, because that will actually, you know, market forces will more capacity will decrease prices, which would be good for consumers. So it's a very wonky market."
+    },
+    {
+      "timestamp": 1603,
+      "text": "你认为数据中心完工的比例会是多少？我想说，主要供应商计划建设的容量可能会分布在不同地点。有些地方社区曾成功阻止了数据中心落地，但那些数据中心只是搬走了而已。我不认为一年前主要的数据中心建设商和运营商就预料到政治阻力会有这么严重。",
+      "original": "What percentage of data centers that a plant will be completed, do you think? the major providers, I think I would say that the capacity that they have planned, they may be in different locations. I mean, you've had some local communities that have successfully stopped facilities going in there, but then those data centers just move. I don't think a year ago, the major data center builders and operators were thinking that the political problems were as bad as they were."
+    },
+    {
+      "timestamp": 1630,
+      "text": "所以现在他们花了更多精力去教育这些社区，我觉得这会在一定程度上扭转局面。但这也意味着数据中心会搬到那些不存在此类问题的地方。就像我说的，我们有大片可以支撑建设的土地。所以我不太担心这会成为产能扩张的生存性威胁。然后当然——",
+      "original": "And so there is a lot more effort being put into education in those communities now, which I think will you know turn the tide a bit But I mean It's also just going to mean mean that those data centers move to locales that aren't going to have those problems as well And like I said, we've got large tracks of land that can support it So I mean, I'm not too worried that's going to be like an existential threat and capacity build out and then of course"
+    },
+    {
+      "timestamp": 1654,
+      "text": "——如果你不成功，还有太空。你真的相信太空是一个可行的替代方案吗？还是说这只是会议上的空谈，用来证明一个市场缺口的合理性？我觉得某样东西可以从一个样子开始，然后演变成别的东西。我从来不会反对马斯克，我主要是押注马斯克。如果你一年前问我，我完全不会认为在短期内存在一个充分的理由——",
+      "original": "There's space if you're not successful Do you believe that space is a viable alternative truly, or is it conference talking to the service to justify a market gap? I think something can start as well as they could turn into something else. I would never ever have been against Elon. I primarily bet for Elon. If you asked me a year ago, I just would not have thought that there would be a good reason"
+    },
+    {
+      "timestamp": 1678,
+      "text": "——因为在陆地上建设会更便宜、更容易等等。我还知道一家很棒的可替代技术公司，我们是合作伙伴，我和他们的CEO是好朋友，这家公司叫Pathwardsa（海洋数据中心公司），他们基本上在海洋中间建设基于海洋的数据中心，是一种非常有趣的深海高压解决方案。所以确实存在不需要进入太空的替代方案。",
+      "original": "for it in the near term because it's going to be cheaper, easier, et cetera, to build on land. I also think there's great alternative technologies company we're partnered with and I'm good friends with the CEO is a company called Panthwasa that's building ocean base data centers basically a very interesting pumped high-vero solution in the middle of the ocean. So there are alternatives that don't require going into space."
+    },
+    {
+      "timestamp": 1701,
+      "text": "我认为，从长远来看，我之所以长期看好太空数据中心，是因为我认为人类要实现其长期潜力，就必须建立太空经济。太喜欢这个观点了，完全同意，大家都在跟马斯克对着干。如果我们把智能的成本和能源的成本联系起来看，我们应该如何把能源视为未来的瓶颈？",
+      "original": "I think long-term part of the reason I'm long-term big believer in space data centers is I just think we're going to need to have a space economy for humanity to live up to its long-term potential. love that totally agree on everybody against Elon. If we think about like the cost of intelligence being tied to the cost of energy, how should we think about energy as a bottleneck moving forwards?"
+    },
+    {
+      "timestamp": 1722,
+      "text": "在多大程度上——我们提到过政策和监管是核心瓶颈——能源是未来的瓶颈吗，还是说它没人们想象的那么严重？我认为这有两个层面。一个层面是Positron在努力提供更高的每瓦、每兆瓦算力和性能。在我们的基准情况下，原本需要用英伟达设备花500兆瓦才能实现的东西，我们用100兆瓦就能做到。",
+      "original": "To what extent is it we mentioned policy and regulation being a core bottleneck? Is energy a bottleneck moving forwards or less than people consider? I think there's two pieces to it. I mean one positron is trying to deliver more compute, more capabilities per watt per megawatt. And so So, you know, sort of on our base case, we can turn what you would have spent 500 megawatts within video equipment and do that 100 megawatts."
+    },
+    {
+      "timestamp": 1747,
+      "text": "我不认为这意味着你只会建一座100兆瓦的设施。你仍然会建造你所能承受的最大算力规模，只是每焦耳能获得更多的token、更多的智能。所以回到长期思考，我认为假设人类还能延续几百年、几千年，一切最终都会变成能源问题。",
+      "original": "I don't think that's actually going to mean that you're only going to build 100 megawatts facility. You're still going to build the maximum amount of compute that you can. You're just getting more tokens, more intelligence per jewel. And so if I go back to the long term thinking, you know, I think assuming humanity continues for hundreds, thousands of years, everything turns into an energy problem. And you can go back"
+    },
+    {
+      "timestamp": 1770,
+      "text": "你可以回溯几千年，纵观人类的整个发展历程，那基本上就是我们生产和使用能源能力的完美轨迹——从发现火一直到现在核电站。对你这个问题最简单、带点调侃的回答是：所有进步都受制于能源。而且即使能源可用，也可能不经济，那就不会去做。所以实际上，我想说——",
+      "original": "thousands of years and just look at the progression of mankind fundamentally, that is a perfect track of our ability to produce and use energy, discovery of fire up to, you know, nuclear power plants. The simple tongue and cheek answer to your question is all progress is gated by energy. And even if there is energy available, it may not be economical and so it won't be done. So actually, I would say"
+    },
+    {
+      "timestamp": 1793,
+      "text": "——比单纯说能源更大的限制因素——比如我们建设能源、生产能源的能力，我们其实有足够的技术和能力去做——我认为经济层面的限制要多得多。比如未来几年全世界要背负多少债务去建设这一切，这与能源相关，也与基础设施本身等等相关。所以我认为——",
+      "original": "the bigger limiter than just saying that energy, like our ability to build and produce energy, we've got plenty of technologies and capability to do it. I would say we have got way more economic limitations. It's like how much debt is the world going to take on to build out everything over the next couple of years, ties into energy, ties into the infrastructure itself, etc. So I think"
+    },
+    {
+      "timestamp": 1812,
+      "text": "——经济是更容易找到的替罪羊。人们对当前债务周期中的举债规模已经非常担忧了。你认为这些担忧合理吗？你自己也有同样的担忧吗？我认为我们有一个重大的主权债务问题，它掩盖了金融体系中大量二阶和三阶的问题，比如政府——",
+      "original": "economics is a much easier sort of scapegoat to pen. I mean, people are already very concerned by the levels of debt being taken out in the debt cycle. Do you think that concerns are justified and do you share them? I think we've got a major sovereign debt problem that masks a huge amount of second and third order elements in the financial system, just the inflationary consequences of government"
+    },
+    {
+      "timestamp": 1837,
+      "text": "——一个可以无限印刷本国货币的政府带来的通胀后果。而且正如我们在国债和更广泛的债券市场上已经看到的那样，被视为最“无风险”的资产，其感知风险却越来越大。我认为这会渗透到金融体系的方方面面。所以当人们担心甲骨文的债务和信用评级时，我的反应是：相比美国政府，我更相信甲骨文的商业模式和执行力——",
+      "original": "that can print infinite amounts of its own currency. And the fact that we are, as we're already seeing the treasuries and the greater bond markets, that there is greater and greater perceived risk of the most quote-unquote risk-free asset, I think will trickle down to all elements of the financial system. And so when people worry about oracles debt and credit rating, I'm like, I believe in oracles business model and ability to execute and do everything"
+    },
+    {
+      "timestamp": 1867,
+      "text": "——只不过美国政府可以发行自己的货币，还拥有枪炮和核弹来征收税款。所以我最大的经济担忧是，国债的复利累积会引发一场更急剧的、具体的危机，导致货币贬值，进而带来一连串的后果——",
+      "original": "a whole lot more than United States government. It's just the United States government can issue its own currency and also has guns and nukes to take tax revenue. So my biggest economic concern there is that there will be a more acute specific crisis that rises out of the compounding of national debt leading to devaluation of the currency that has all of the consequences down the"
+    },
+    {
+      "timestamp": 1890,
+      "text": "——而不是说我担心AI债务链条上的任何公司无法达成收入目标。如果说过去三四年展示了什么，那就是这些企业在营收、利润方面都在全面加速，并且不断提升下游的生产力和价值。我有点跳跃，但管他呢。我做调研的时候，读到关于KV缓存和压缩的内容——",
+      "original": "stream rather than like I'm really not worried about any of the companies in the AI debt stream not hitting their revenue target side. Like if the past three, four years have shown we're accelerating every aspect of these businesses in terms of revenue profits and how they are improving the productivity and value downstream. I'm jumping around, but fuck it. When I was doing research, I was reading about KV caching and compression as part of this."
+    },
+    {
+      "timestamp": 1918,
+      "text": "——说实话我有点晕，但又很好奇，于是越挖越深，心想：为什么我以前不知道这些？所以我想没多少人了解这个。关于KV缓存我们应该知道些什么？为什么它重要？你能给我解释一下吗？好的。我认为创新总有一种取舍关系。为了让这一切讲清楚，有一个概念我必须先解释——",
+      "original": "And I was honestly getting lost, but I was intrigued and digging deeper and deeper. And I was like, why did I not know this before? And so I didn't think many will know this. What should we know about KVCaching? Why is it important? Can you explain it to me a little bit? Yeah, so there's always a, I would say, give and take relationship with innovation. I guess one element I'll just have to explain"
+    },
+    {
+      "timestamp": 1941,
+      "text": "——就是“序列”的概念。token我大概已经讲过了。token实际上是这样的：在训练过程中，任何大模型公司在开发新模型时，都会定义一个词表。它们会拿一个庞大的语料库，做一些统计工作，找出最佳的编码方式，把所有的文本——",
+      "original": "to make all this clear is the concept of a sequence. I kind of already talked about a token. A token effectively as part of the training process when any of these big model apps are developing a new model, they have a vocabulary that they define. So they take their big, giant corpus, and they do some statistical work to figure out what is the best encoding method to take all of the text"
+    },
+    {
+      "timestamp": 1966,
+      "text": "——拆分成那些会被频繁重复使用的块，从而提高效率。最终的效果就是：如果你拿一本英语词典来看，会发现其中有很多常见的前缀、后缀和词的组合。如果你试着思考如何最优地压缩它，只要给这些前缀、后缀等分配符号，我就能把它压缩成一个东西。",
+      "original": "in this and break it into chunks that get reused frequently to have things be more efficient. And so what you end up doing is if you took a English dictionary, you'll find that there are common prefixes and suffixes and, you know, groupings of words. And if you just try to think of how would I best compress this, if I just had symbols for these prefixes, suffixes, et cetera, I can press this into a thing."
+    },
+    {
+      "timestamp": 1989,
+      "text": "基本上，最终发生的情况是这样的：一个 token——如果你在使用 ChatGPT 时看到文字流式输出，如果输出特别慢，或者你眼神够敏锐的话，你会发现每次出来的是单词的一部分。有时是完整的单词，有时只是单词的一小部分。你看到的每一次闪烁就是一个 token。粗略地说，一个 token 大约相当于",
+      "original": "And basically, what ends up happening is a token, if you're using Chatchy PT and you see text streaming out, if that's going particularly slow, or you're quite keen eye, you'll see that it's portions of words that come out at time. Sometimes a full word, sometimes a small fraction of word. And each of those little flashes that you see is a token. And roughly speaking, a token is equivalent to a half"
+    },
+    {
+      "timestamp": 2012,
+      "text": "英文大规模语料库中平均单词的 50% 到 75%。这就是 token——一个序列，或者说构成上下文的基本单元，而上下文就是所有这些 token 按顺序组合起来的整体。当你运行推理时，你输入了一个提示词，比如“法国的首都是什么”作为输入提示。它会被分词化，变成四五个、六个 token",
+      "original": "to like 75% of a word on average and large English corpices. So that's token. A sequence or the thing that builds up to be in context and a model is the grouping of all those tokens in N order. And what happens when you're running in inference, you've given a prompt, you have, what is the capital of France as your input prompt? That is tokenized, that is four or five, six tokens"
+    },
+    {
+      "timestamp": 2038,
+      "text": "然后输入到模型中。当你做推理时，模型会输出“法国的首都是巴黎，它是光之城”之类的后续内容。当你有了整个序列之后——最初 Transformer 刚出来的时候，每生成一个 token，你都要对生成所有这些 token 重新做一遍计算，包括那些已经处理过的 token。",
+      "original": "and that go into the model. And when you do inference, it's going to say the capital France is Paris and the city of lights, you know, some thing after that. And so when you have that entire sequence, when transformers originally came out, for every token that was generated, you were doing the computation for generating all of those tokens, including the ones that you've already processed."
+    },
+    {
+      "timestamp": 2061,
+      "text": "后来人们意识到——我想说，从计算机历史上以往的所有发展来看，这其实是个挺显而易见的想法，但最初却没有被做出来——那就是：你其实不需要重新计算那些已经作为输入的内容，以及这一轮中已经生成过的内容。于是 KV 缓存诞生了：在模型内部，有两个矩阵，分别叫 K 和 V，也就是键和值。",
+      "original": "And, you know, clever, I would say kind of obvious based on, you know, all the developments in the past of computer history, but wasn't done initially was that well, you don't actually have to redo the compute of the things that you've already, you know, had as inputs and what you've already generated in this turn. And so the KV cache was born where within the model, there's these two matrices called K and V keys and values."
+    },
+    {
+      "timestamp": 2085,
+      "text": "这些矩阵完全基于提示词以及这一轮中生成的所有内容。通过实际存储这两个矩阵，你就可以避免重复计算，代价是必须把这些东西存储在内存中。举一个简单的例子，规模非常非常小，只有几百 KB 的数据。但问题在于，这些东西会随着序列长度的增加而增长。",
+      "original": "And those matrices are fully based on the prompt and whatever is generated during a turn. And so by actually storing those two matrices, you can avoid having to redo computation at the cost of now having to store this thing in memory. And that's the simple example, very, very small, hundreds of kilobytes of data. But the thing is that these things grow with the sequence length."
+    },
+    {
+      "timestamp": 2109,
+      "text": "有趣的是，对于注意力机制来说，每个 token 的计算量会随序列长度呈平方级增长。所以随着序列变长，你需要花费越来越多的计算量，是平方级的增长。但如果你只是把它存成 K 和 V，那就只是线性增长。KV 缓存的意义就在于你不用做那些计算，",
+      "original": "But the interesting thing is that for the attention mechanism, the compute her token grows quadratically with the sequence length. So you're having to spend more and more compute quadratically. So that's an exponential curve as sequence length grows. But when you store that as just your K and V, that's just a linear growth. What KVCaching does is means that you don't have to do that compute,"
+    },
+    {
+      "timestamp": 2132,
+      "text": "因为那些计算的成本会非常快地变得极其昂贵，而代价是需要存储这些东西。存储本身就是一门学问，因为每个你服务的用户都需要一个独一无二的 KV 缓存。这就带来了问题：你要保留这些缓存多久？在一个大型系统中如何管理这一切？那么，当我们听到 KV 缓存的压缩与解压缩、",
+      "original": "which gets very expensive very quickly, at the expense of needing to store these things. Storing that is a complexity in itself, because that's a unique KV cache for every single user that you're serving. And it comes questions of how long do you want to keep that for? And how do you manage all of that in a large system? What does it mean then when we hear about compression and uncompression of KV caching"
+    },
+    {
+      "timestamp": 2154,
+      "text": "以及系统中的潜在熵时，这意味着什么？这里有几种不同形式的压缩方式，不止两种，但主要有两种。第一种是量化。如果你的每个值——权重、KV 缓存、激活值——都以某种特定的数据类型存储。在机器学习革命之前，世界上大部分计算都是用 FP32 进行的，也就是用 32 个比特来表示一个浮点数。",
+      "original": "and potential entropy within the system? So there's two different forms of pressure, a couple more than that, but two main ones. So one is quantization. So if you've got each of your values, your weights, your KVCaches, activations, stored in a particular data type. So before the machine learning at revolution, most of the world's computation was done in FP32. So you have 32 bits to represent a floating point number."
+    },
+    {
+      "timestamp": 2180,
+      "text": "它被分成尾数和指数。人们很快意识到，用 32 位精度来表示你想表示的东西实在是过于大材小用了。而且无论从存储还是计算的角度，它都比低精度更加昂贵。于是我们转向了 FP16，谷歌开发了 BF16，对那些比特做了一点重新排列，接着是 FP8，现在主流系统已经用上了 FP4。",
+      "original": "That's broken into Mantissa and exponent. Well, it's pretty quickly realized that having 32 bits precision was super overkill for the things that you're wanting to represent. And it's both cost more from a storage and computational perspective than lower precision. So we went to FP 16, Google developed BF 16, a little rejiggering of those bits, went to FP8, now we're at FP4 in popular systems."
+    },
+    {
+      "timestamp": 2206,
+      "text": "所以我们一直在快速降低精度，但这确实会导致——找不到更好的词——模型在运行时出现一些“脑力损失”，因为你现在要用更少的比特来编码同样的信息。因此出现了很多有趣的方案，比如说：我要取这一组 FP16 或 BF16 的值，",
+      "original": "And so we've been reducing the precision quite quickly, but that does lead to, for lack of a better word, some brain loss when these models run, just because you are now trying to encode the same information into fewer bits. And so there's been a lot of interesting schemes to say, okay, I'm going to take this group of FP 16 values, BF 16 values. And I'm going to quantize those."
+    },
+    {
+      "timestamp": 2232,
+      "text": "然后通过截断和舍入把它们量化，假设量化成四个值。这样你在这一组值的总大小上实际节省了 75%，把它们从 16 位压缩到了 4 位。但如果只是简单粗暴地这么做，你会发现很多基准测试的成绩会下降 20% 到 30%。所以你在空间上节省了 75%，但也等于给模型做了“脑叶切除术”。而先进的量化技术",
+      "original": "So I'm going to use a truncate and rounding that down to, let's say, into four values. So now you actually saved 75% of your total size of that group of values. You shrunk that down from 16 bits to four bits. But just doing that naively will mean on a lot of benchmark scores, you'll have them get 20, 30% worse. So you get that 75% savings in space, but you kind of lobotomize the model. But you know, advanced quantization techniques"
+    },
+    {
+      "timestamp": 2263,
+      "text": "则会说：好的，这 16 个值，我可以为它们设置一个共享的偏置量和乘数。假设对这 16 个 FP4 的值，你在存储时额外保存一个新的 FP16 值，在计算时应用到所有这些值上。这样你对所有这些值获得了 75% 的压缩，代价只是额外增加一个新的 FP16。基本上，目前最先进的技术可以把数值",
+      "original": "actually say, okay, these 16 values, I'm able to have a, you know, shared bias and a multiplier for it. Let's say for those 16 now and for Fp4 values, you store one new Fp16 value that gets applied to all of those at compute time. So you get a 75% compression on all those values at the cost of now adding to add one new FP16. And basically the state of the arc here is you're able to get things compressed"
+    },
+    {
+      "timestamp": 2291,
+      "text": "从每个值 16 位的 FP16 压缩到每个值大约 4.5 位。这可以应用于权重，也就是模型中的实际参数，也可以应用于 KV 缓存。但天下没有免费的午餐，仍然会有一些“脑力损失”，不过幸好它可以控制在未量化模型的 1% 以内。那么，KV 缓存是构建推理基础设施中最难的部分吗？还是说——你可以自己说——是延迟 SLO，",
+      "original": "from FP16 bits per value down to like four and a half bits per value. And that can be applied to weights, the actual parameters and model that can be applied to the KVCaches. But there's no such thing as free lunch. You'd still have some lobotomy, but thankfully it's kept within like 1% of an quantized model. Is KVCaching the hardest element of building that inference infrastructure, or is it you name it latency SLOs,"
+    },
+    {
+      "timestamp": 2321,
+      "text": "还是负载峰值，或者其他任何我们能想到的问题才是最难的？我们有什么应该看到却没有看到的东西？你完全可以不使用 KV 缓存就运行一个服务、做一些事情，只是经济性和性能等各方面都会差得多。而其中的“黑魔法”在于：迄今为止业界发现最有价值的工作负载，恰好都是非常、非常高度可缓存的。",
+      "original": "or load spikes, or anything else that we could come up with? Is that the hardest? What do we not see that we should see? You can run a service and do something without having KVCaching at all. You're going to economics and performance and everything else is going to be much worse. The dark arts and magic with it is the workloads that the industry so far has found the most valuable happen to be very, very highly cacheable."
+    },
+    {
+      "timestamp": 2345,
+      "text": "比如 SemiAnalysis 有他们的 AgentX 基准测试，以及一套基于大量 Claude Code 会话构建的测试数据，这些会话有几十到几百轮，还带有子代理等各种东西。他们发现，在这些真实追踪的代码生成智能体编程会话的大量交互中，贯穿整个会话的所有 token 里大约有 96% 都是缓存命中的。",
+      "original": "So semi analysis has their agent X benchmark and you know suite of test data based on taking a whole lot of a quad code sessions and having dozens to hundreds of turns and those quad sessions with sub agents and everything else. And what they found is over these massive number of interactions of these like real traced code generation agent to coding sessions about 96% of all the tokens that go through these entire sessions are cashed."
+    },
+    {
+      "timestamp": 2374,
+      "text": "所以，如果你知道你的工作负载将拥有极高的缓存命中率，会反复重用相同的 token，那就会极大地改变缓存检索方式的重要性，因为这些缓存会变得非常非常庞大——我们已经进入到了数万亿参数的规模。假如我们拿 GPT-4 来说，它是一个 1.8 万亿参数的模型，现在假设它是",
+      "original": "So if you know your workload is going to have this extremely high caching rate where you're going to be reusing the same tokens again and again that drastically shifts the importance of how you can retrieve those caches because these things get to be very, very large like we, you know, have gone into trillions of parameters. So if we just take the GPT-4 got weak as 1.8 trillion parameter model, now assuming that that is"
+    },
+    {
+      "timestamp": 2401,
+      "text": "FP4 量化并稍微向下取整，那模型权重的数据大小就是 900 GB。如果我们对 Claude 做比较高的预期，那是一个 10 万亿参数的模型，也就是大约 5 TB 的模型权重。但疯狂的是，在这种规模的模型和这么长的上下文长度下，单个用户会话的大小大概会达到 100 GB 的量级。",
+      "original": "in four quantized and rounding down a little bit, that's 900 gigabytes of data size for the model weights. If we take the high expectations of quad-fable, that's a 10 trillion parameter model, so around five terabytes of model weights. But the crazy thing is at these long context links for for these size models, you have the individual user sessions being in the, let's say in the 100 gigabyte range."
+    },
+    {
+      "timestamp": 2426,
+      "text": "所以，当你的服务只有50个用户时，用户上下文——也就是那些单独的会话——最终会比你要存储的模型权重还要大。而你知道的，Anthropic和OpenAI的用户远不止50个。所以这就变成了一个非常有趣的权衡：你要把加速器内存的多少分配给权重？因为生成的每一个token都需要用到权重来处理。",
+      "original": "So with just 50 users on your service, the user context, just those individual sessions end up being greater than the model weights that you're trying to store. So that's, you know, quad and open AI have a whole lot more than 50 users. And so it becomes a really interesting tradeoff of, okay, how much of the accelerator memory do you want to dedicate to weights, which you need to process every single token generated"
+    },
+    {
+      "timestamp": 2453,
+      "text": "而且你希望这个过程越快越好，因为这决定了你的SLO，决定了token的延迟。但如果你不让用户的KV缓存持久化，你实际上是在损失大量的效率，因为那本来是不需要重复的工作。所以，对运营者来说，这首先能帮你省钱。某种程度上，让用户的KV缓存持久化确实会带来用户能感知到的速度提升，但这",
+      "original": "and you want that to be as fast as possible because that sets your SLO. That sets the token latency. But if you don't have their KVCache's persistence, you're actually losing a huge amount of efficiency because that was work that you didn't have to actually repeat. So it saves you as an operator money more than anything. At some level, you know, having users KVCache's be persistent will give some level of speed improvement that the user perceives, but it's"
+    },
+    {
+      "timestamp": 2479,
+      "text": "主要是服务提供商的经济账：如果你能返回并反复使用那些token，作为运营者，这能帮你省下大笔资金。完全同意，是的，这能帮我们省钱，因为我们不用消耗那么多算力。但从内存的角度来看，难度就更大了。那么，你认为合理的下一步是什么？既然你认同节省算力的重要性，也了解KV缓存带来的内存挑战，",
+      "original": "mostly an economics thing for the service provider, where if you can return to them and use those tokens again and again, that saves you money as an operator massively. Totally, yeah, that saves us money because we don't have to use as much compute, but then it's harder from a memory challenge perspective. How do you think about the right logical next step then? If you appreciate the importance of saving on compute, but the challenge of memory with KB"
+    },
+    {
+      "timestamp": 2503,
+      "text": "那答案是什么？难道就是在芯片上堆越来越大、越来越大的内存堆栈吗？那会是什么样子？目前最普遍部署的方案是——市面上绝大多数的推理都发生在GPU上，其次是TPU和少数其他设备。但今天最常见的范式是：你的GPU加速器内存主要负责存放",
+      "original": "be caching. What's the answer then that we just have bigger and bigger memory stacks on chip? What does that look like? The most common deployed solution and the vast majority of inferences out there are taking place on GPUs, followed up by TPUs and couple of devices. But the most common paradigm today is you've got your GPU accelerator memory that is primarily responsible for holding"
+    },
+    {
+      "timestamp": 2526,
+      "text": "权重，同时你会在上面保留一定数量的用户会话——也就是你正在活跃处理的那些。但更大范围的用户则采用分层存储结构。比如，那些几秒钟前还在但还没有返回请求的用户，他们的数据存放在主机内存中。假设主机的内存大约是加速器内存的4到10倍，所以你可以在那里存放更多这类数据。",
+      "original": "the weights and you will keep some number of user sessions on there, the ones that you're actively processing. But the larger group of users has a tiered hierarchy. So you'll have users that were around say in the past couple of seconds but haven't returned, don't have an active request. That's residing in host memory and let's say that's on the order of anywhere four to 10X more memory on the host than in the accelerators. So you'll be able to store more of those there."
+    },
+    {
+      "timestamp": 2552,
+      "text": "而如果某人已经几分钟甚至几小时没出现了，那就会被存放到更远的内存中。可能是NVMe，也就是闪存存储，速度慢得多，但主机上的容量大得多。也可能是挂载在网络上的闪存驱动器。最终，比如我六个月前在ChatGPT上的那些对话，很可能就存放在某个磁盘上，某个慢速SSD上，或者数据中心的某个角落。",
+      "original": "And then if someone hasn't been around in a couple minutes, maybe a couple hours, that's going to be stored in even further away memory. So that could be in NVMe. So Flash storage, So a lot slower but a lot larger capacity on that host. It could be in flash storage on a network attached, you know drive and eventually like I bet the chat GPT sessions that I had, you know, six months ago, somewhere residing on it, you know, disk, you know, slow SSD or, you know, somewhere in a data center."
+    },
+    {
+      "timestamp": 2578,
+      "text": "但用昂贵的内存来存储这些数据就很愚蠢了。所以这种分层存储是常态，但这带来了巨大的复杂性：面对海量用户，你要如何决定在何时、何地存储哪些数据？我来谈谈我们的解决方案，也就是我们的思路——基于我们对模型规模将急剧增长、所有这些服务的用户数量",
+      "original": "but it would be dumb for them to use expensive memory to store that. So that tearing is the norm, but that introduces a huge amount of complexity of, how do you decide when and where you're going to store something for your massive number of users? I would say our solution kind of how we're trying to go about it, both from our expectation that model sizes are going drastically increase, the number of users for all these things"
+    },
+    {
+      "timestamp": 2601,
+      "text": "也将急剧增长的预期，以及上下文本身的趋势。两三年前，典型的上下文长度大约在8000到64000个token之间。后来提升到了12.8万，现在256K的上下文长度已经是模型支持的标准了。但一百万token的上下文长度，也只能容纳我们一些内部公司最大代码库的一部分。",
+      "original": "are going drastically increase, and the context themselves. Like two, three years ago, the typical context links were on the order of 8,000 to like 64,000 tokens. Then it got up to 128 256 million token context links are the norm now in terms of what the model supports. But a million token context links can only hold a portion of some of like our internal companies like largest code repost tours."
+    },
+    {
+      "timestamp": 2626,
+      "text": "只是其中的一小部分。所以，如果你真的想要一个能取代整个程序员团队能力的智能体，我认为主要的瓶颈不是模型本身的能力，也不是模型规模的扩展，而是这个模型能拥有多少上下文——它能获取多少数据来做出聪明的决策。我想把你说的一些内容拆开来聊聊。你提到你认为",
+      "original": "Like it will be a fraction of that. And so if you really want a agent that can take over the capabilities of a whole team of programmers, I think the main limit are to isn't like the model capabilities itself and scaling the model size. It's on how much context can that model have of all of the data it needs to make smart decisions. I just want to break some of the things you said up there. You said that you think"
+    },
+    {
+      "timestamp": 2648,
+      "text": "模型规模会继续增长。我以为我们都在走向“拥有自己的智能”——每家企业都有自己的、带有专有数据的小模型。这和你的观点矛盾吗？能帮我理解一下吗？好的，我认为可以再次把它分成两个层次。一方面会有前沿模型，也就是由",
+      "original": "model sizes will increase. I thought we were all moving to owning our own intelligence, every enterprise having their own smaller model with proprietary data. Does that go against what you think in terms of model sizes increasing? Can you help me understand? Yeah, I think you can kind of break it into two tiers again. So there's going to be the frontier models and capabilities that are being really the forefront of the development by"
+    },
+    {
+      "timestamp": 2673,
+      "text": "OpenAI、Anthropic，可能还有谷歌、xAI等公司引领的能力最前沿的模型。我仍然认为，在推进模型能力前沿方面，还有很长的路要走，这些模型会持续变得更好。而且有很多工作负载——就拿Positron自己使用大语言模型来说——今天我并不太在意成本。",
+      "original": "OpenAI and Thropic, maybe Google, you know, SpaceX AI, etc. I still think there is a long road to go in terms of getting to pushing the frontier of model capabilities. And those will continue to croak, continue to get better. And there are a lot of workloads where let's say internal just just speaking for how positron uses LLMs, where I don't today care that much about the cost."
+    },
+    {
+      "timestamp": 2696,
+      "text": "如果今天的模型能给我带来10倍的输出价值，我非常乐意每个token多付10倍的钱。我真的希望前沿持续推进。至于企业自建模型，一部分是为了节省成本，一部分是真正为了掌控自己的专有数据。企业确实在推动本地推理，而要为更大的模型提供本地推理要困难得多。而且大多数公司，无论是",
+      "original": "If I can get 10 times the output value out of model today, I very gladly pay 10 times more per token. And I really want the frontier to push that. Some of it is cost saving, some of it is just truly owning your proprietary data. There is a push from enterprises to have inference on site. And it's a lot more difficult to provide that for larger models. and most companies, you know, if they're adapting"
+    },
+    {
+      "timestamp": 2720,
+      "text": "基于开源改造还是自研模型，都没有资源去推进前沿能力。所以这就是为什么出现了较小的模型。你不认同这个现实吗？我想说，目前大约80%到85%的token消耗，仅仅来自于排名前四的模型公司。而接下来的5%到10%，则来自紧随其后的三四家公司。",
+      "original": "from open source or developing their own model, don't have the resources to pushing the frontier. And so that is kind of what's gone smaller models. And do you not buy that reality? I would say like right now, somewhere around 80, 85% of all tokens consumed in pretty or start done by just the top four model companies. And I would say the next five or 10% is done by the three or four after them."
+    },
+    {
+      "timestamp": 2742,
+      "text": "所以我可以完全相信，5%的token消耗会由本地部署的方案完成，被锁定在大厂之外。但无论是从Positron的业务角度，还是从我对世界演变的看法来看，我会更关注那些高流量的部分。话虽如此，我其实认为小模型这件事，对你手机上发生的一切来说要有趣得多。而且",
+      "original": "So I can totally buy, believe that five percent all tokens consumed will be done by things on prem, you know, locked into the big guys, but both from positrons business perspective and just how I see the world evolving, I'm going to care more about the high volume set of things. That being said, I actually think the small model stuff is actually much more interesting for everything happening on your phone. And"
+    },
+    {
+      "timestamp": 2766,
+      "text": "有趣的地方在于，我认为存在这样一个误解：如果问题能由你的手机回答，或者任何提示词都能在本地完成，那就意味着发给云端大厂的token会变少。我认为恰恰相反。现实是，如果我的笔记本、手机上跑着一个大语言模型，或者在我的企业安全的本地云里运行，无论如何，",
+      "original": "the amazing thing about that is I think there's this misconception that, oh, if questions could be be answered by your phone or any prompts can be done locally. That actually is meaning that there's less tokens going to be used with the big guys in the cloud. I think it's the opposite. The reality is that if I have an LLM running on my laptop or phone or in my enterprise is secure on-prem cloud, whatever,"
+    },
+    {
+      "timestamp": 2792,
+      "text": "它会以极快的速度消费涌入的所有数据，并基于这些数据生成分析。然后它会决定：哪些内容我要在本地返回给用户？哪些实际上需要更强的智能、需要一个更好的、并非自托管的模型？我认为，对于那些所谓的“",
+      "original": "that is going to be consuming data at such a fast rate of everything coming into it. And it's going to be generating analysis based on that. And it will decide, OK, what is that I'm going to actually return to the user locally. And what is it actually requires more intelligence from a better model that isn't self-hosted? I think for any of the tokens that are being quote unquote"
+    },
+    {
+      "timestamp": 2812,
+      "text": "通过在本地运行来节省成本，实际上反而会生成更多的东西。因为从某种角度看，对于LLM的个人普通用户来说，他们只是偶尔才会向ChatGPT或Claude提问。他们受限于自己想到什么时候该问LLM。但如果他们有一个本地LLM，不断检查他们的邮件、日历、消息等等，",
+      "original": "saved by running a locally, that's actually going to generate more things. Because in some ways, for a simple naive use case of a personal user of LLOMs, they're only going to prompt chat GBT or quad ever so often. They're limited by their thoughts of when to actually ask an LLM something. But if they have a local LLM that is constantly checking their email, their calendar messages, et cetera,"
+    },
+    {
+      "timestamp": 2837,
+      "text": "频繁地决定调用云端托管模型进行查询，那么现在按人均计算，云端模型消耗和生成的token数量会大幅增加，尽管人们天真的想法是：“哦，已经转向了设备端LLM。”所以我能问一下吗？关于大约5%的模型会属于这种小模型、价格较低的模型领域，这一点我完全同意你的看法。",
+      "original": "deciding to do these lookups to cloud hosted models frequently, that's now on a per person basis, a massive increase in the number of tokens being consumed and generated by the cloud models, even though there was the naive view is that, oh, there was this shift to this on device LLM. So can I just understand? So I completely hear you in terms of maybe 5% of them will be in this smaller model and price-owned model landscape."
+    },
+    {
+      "timestamp": 2864,
+      "text": "那为什么你对更大的模型和规模不断扩大如此看好？哦，直觉加观察。关于模型规模的扩大，我认为AI领域很多人共同的看法是，这更像是一种直觉判断，基于我们已经见证的这些scaling laws（缩放定律）的事实，也就是从一亿参数到十亿，",
+      "original": "Why are you so bullish then on much larger models and the size is increasing? Oh, brick-and-dipression. So there's the increase of the model sizes, which I think of the thing that would be shared by a lot of people in AI space is, it's kind of a gut feel where based on the fact that we have seen these scaling was, we call them scaling was, the fact that going from a 100 million to a billion"
+    },
+    {
+      "timestamp": 2887,
+      "text": "再到一千亿、一万亿参数的演进。我们看到了能力的惊人提升。我们看到这种趋势至今仍在持续，从一万亿到五万亿、十万亿，这是目前最大的规模。我们称之为“定律”，因为我们观察到了它，但并没有实际的数学证明它会一直持续。所以从某种意义上说是凭感觉。不过没关系，这种规模的扩展一直在继续。",
+      "original": "to 100 billion, one trillion per annum roles. We've seen this amazing increase in capabilities with that. We see that still to the state going from a trillion to five to 10 trillion, that's the largest end right now. Like we call it a law because we've observed it, but there's no actual mathematical proof that this will continue. So it's sort of on vibes. That's okay. This has continued scale."
+    },
+    {
+      "timestamp": 2909,
+      "text": "没有任何放缓的迹象。那么它会持续到50万亿、100万亿甚至更高吗？我看不出有任何迹象表明它会停止。所以我认为可以。那现在规模的3倍会是什么样子？如果黄仁勋已经宣布AGI到来了——请原谅我这么说——那这3倍意味着什么？这是个好问题。我的意思是，GPT-6 Astro，我使用它的头24个小时",
+      "original": "There's no sign of it slowing down. So is that going to continue to 50 trillion, 100 trillion and beyond? And I don't see any indication that that's going to stop. So I'll be able to. What did scaling laws look like at three times what it is now? If AGI has been declared now by Jensen, forgive me, but what is three times this? I had a good question. I mean, GPT-6 ASCRA, my first 24 hours with it"
+    },
+    {
+      "timestamp": 2936,
+      "text": "基本上和我2022年11月第一次体验GPT-3.5时一样神奇。2022年在NVIDIA的GTC大会上，我亲历了ChatGPT的发布。当时非常有意思，Sam和Ilya都在场，那是GTC会议期间在NVIDIA园区的一场派对。基本上在最后，他们只是顺口说了一句：“嘿，我们发布了一个叫ChatGPT的有趣小实验，去看看吧。”零宣传，真的只是随口一提。",
+      "original": "were basically as magical as my first experience with GPT-3.5 in November of 22. I was at the Chatchee PT launch at NURPS in 2022. And it was so funny because Sam and Ilya were there, and it was a party in Norylans for the NURPS conference. And basically at the end, they just said, hey, we launched this little fun experiment called Chatchee PT. Go check it out. And like zero fanfare, it was really just a side mention."
+    },
+    {
+      "timestamp": 2969,
+      "text": "我觉得当时没有任何人在活动上真正把它当回事。我回到酒店——大概晚上10点、11点——把它打开之后，我连续熬了四五个小时，不停地输入各种随机提示词，那是我有史以来用电脑最神奇的体验。我要说，当Sora 2发布时，我也有过非常接近的体验，",
+      "original": "And I don't think anyone really gave it a thought at the event. When I went back to the hotel, I loaded it up and I got back at 10, 11 p.m. or whatever. And I was up for four or five hours straight, just giving random prompts and that this was the most magical experience that I've ever had with computer. I would say I got very close when Sora 2 came out, that I had similar experience,"
+    },
+    {
+      "timestamp": 2991,
+      "text": "虽然时间不长，但视频的质量让我彻底震撼，尤其是Sora 2发布那个周末，生成内容还没有任何限制的时候。不过是的，GPT-6 Astro，我确实认为它是AGI。至于你问的未来意味着什么，我想我的猜测基本上和任何人的猜测一样靠谱。那为什么Astro对你来说这么惊艳？",
+      "original": "short amount of time, but just mind blown by the quality of the videos and especially the weekend that Sora 2 launched when there being no restrictions on what you could generate. But yeah, GPT 6 astra I do think is is a GI and to your question of like what does that mean going forward I think my guess is this is good is basically anyone's but why was GBC astra so good for you?"
+    },
+    {
+      "timestamp": 3014,
+      "text": "为什么它是可以相提并论的突破？因为我也在用，它很棒。但说实话，就我过去发现LLM最容易失败的那些方面而言——哦，是这样。我会举一个进步比较线性的例子。就一般的编程能力、分析问题的性能等等而言，它是一个阶跃式提升，但还没到令人瞠目结舌的程度。",
+      "original": "Why was it comparably such a breakthrough because I have it and it's great But honestly kind of the same as before oh In terms of the things that I've found LMS to fail the most out in the past So I'll give a case where it is more linear improvement So just in terms of general coding capabilities, performance and analyzing problems, etc. It is a step function, but not mind bogglingly."
+    },
+    {
+      "timestamp": 3036,
+      "text": "有很多事情是其他模型一直无法解决、或者绕圈子只能找到勉强凑合的方案的。而Astro就像一个能想出更好方案的人类软件架构师。比如，我最初给了它几个我一直无法用其他LLM解决的高难度问题，它一次就搞定了。",
+      "original": "So there are a bunch of things that other models have not been able to fix or kind of went in circles and found in elegant solutions. And it's still like a human software architect that was able to come up with a better solution with Astra. They're just initially giving in a couple of really hard problems that I've not been able to solve with other LLums was able to do it one shot."
+    },
+    {
+      "timestamp": 3059,
+      "text": "它还能通读代码库，找出性能改进点、bug等等，基本上是在我们代码库的很多部分发现了连我都不知道存在的新领域。所以这是一个方面的阶跃提升，但还不算震撼。第二个让我从“哇”的角度觉得震撼的，是它配合一套通用工具的计算机使用能力，比如能够做Blender动画。你知道，网上已经出现了很多",
+      "original": "I have yet go through code base and find both performance improvements bugs, etc. Basically discovering new spaces that I didn't know existed in our bunch portions of our code base. So that's one element step function but not mind boggling. The second case that was mind boggling just from a like wow is the computer use abilities with set of generic tools so like being able to do blender animations like you know it's become there there's a bunch of."
+    },
+    {
+      "timestamp": 3081,
+      "text": "重制各种视频的梗图之类的，但那种精细度——这在GPT-5.6之类的模型上基本是不可能实现的——是能力的巨大提升。我还让它根据几张照片给我家做室内设计，感觉就是：哇，我没想到一个本质上是文本模型的东西能做到这种程度。",
+      "original": "become there's a bunch of memes online of recreating different videos, et cetera, but just the fidelity of that and where that was basically impossible with GPT 5.6 soul was massive increase capability. And like I had it design, you know, do interior design of my house just based on a couple pictures and just like, wow, like I did not think that at what's fundamentally a text model could could do that."
+    },
+    {
+      "timestamp": 3103,
+      "text": "最后，对我做芯片设计来说最重要的一件事是，每次新模型发布，我都在尝试让这些模型能够真正接受一个相对简单的逻辑设计问题——比如实现一个加密模块——并能够将它完整地走完整个RTL或GDS流程。也就是说，从“实现这个加密功能”的规格说明开始，先实现Verilog——也就是硬件描述语言——写出那些代码，",
+      "original": "And then finally, like the biggest thing for positron was I've been trying with every single new model release to have these models be able to like actually take a relatively simple logic design problem, you know, implementing a encryption block in this case and be able to take that through the full RTL or GDS flow. So from basically the specification of do this encryption function, implement the verilog. So the hardware description language for that. So write that code"
+    },
+    {
+      "timestamp": 3132,
+      "text": "然后拿着那些代码一路走下去，直到得到一个理论上可以流片的芯片设计。LLM可以完成其中不同的部分，可以写脚本，但会在很多中间环节失败。而电子设计自动化工具——也就是做芯片设计的EDA工具——的一个大问题是，它们是",
+      "original": "and then be able to take that code and go through all the way until you have got it chip design that theoretically you could go tape out. Elums could do different portions of that and could like write the scripts and you know fail a lot of different midpoints on the way. But a big problem with the electronic design automation tools, the ADA tools for doing chip design, is that they were designed"
+    },
+    {
+      "timestamp": 3153,
+      "text": "上世纪90年代、2000年代初设计的。它们非常不直观，公开网络上几乎没有相关文档，所以这些模型对它们没有真正良好的内在理解。但GPT-6凭借计算机使用能力和惊人无比的脚本编写能力的结合，已经能够把这个Keccak算法用台积电的三个PDK（工艺设计套件）来实现，",
+      "original": "in the 90s, early 2000s. They're really unintuitive. None of the documentation exists out like in the public web and so that these models don't have like a real good innate view of them, but GPT-6 with both combination of computer use and just an ungodly amazing scripting ability has been able to take this this Kekakbach and implement it with the TSMC and the three PDKs and take that all the way to"
+    },
+    {
+      "timestamp": 3178,
+      "text": "一路走到GDS，整个过程只用了大约50多个小时，而且满足时序要求，频率超过1GHz等等。这个任务如果交给一个同样对此陌生的人，我要说，光是让流程基本跑通大概就需要一周时间，而把它优化到Astro在那个设计上达到的水平，可能还需要额外一两周，",
+      "original": "GDS and do that in like a little over like 50 something hours and meet timing and you know over over a gigahertz, et cetera. And that as a task, if I was giving to someone, similarly new to a thing, like getting the flow mostly working, I would say would take on the order of a week and getting it optimized to the points that Astro is at with that design would maybe be more or two additional weeks"
+    },
+    {
+      "timestamp": 3205,
+      "text": "取决于具体的人。把两三周的时间压缩到两天多一点，这仍然令人瞠目结舌。按我们对它训练集的天真理解，它不应该在这方面做得这么好。但显然，随着OpenAI自己内部的芯片开发，他们——我很高兴这些能力正在被加入到他们向公众发布的模型中，而不只是……",
+      "original": "depending on the person. So compressing that two to three weeks down to two days and change, it's still mind-boggling. like it shouldn't be this good at this, as I would naive we think about its training set. But obviously with OpenAI's own ship development, you know, in-house, they've, I'm glad that those capabilities are getting added to the models they're releasing to the public and not just"
+    },
+    {
+      "timestamp": 3227,
+      "text": "被保留在内部。我们看到Alapino——我个人觉得这名字挺糟糕的，但你懂的，他们在开发自己的芯片，Anthropic在开发自己的芯片，据说DeepSea也在开发自己的芯片。我们看到芯片玩家日益商品化，人人都在造自己的芯片。我们应该如何看待这一点？作为这些东西的使用者，如果我摘掉Positron员工这顶帽子，我会说这对行业来说是件大好事，",
+      "original": "being kept inside. We see Alapino terrible name, I think, personally, but you know, their own ship development, anthropocop developing their own ships, deep sea cas supposedly developing their own ships. We see the commoditization of the ship player with everyone building their own ships, how should we think about that? As a consumer of all these things, if I take my positron hat shirt off, I would say that that's a great thing for the industry having,"
+    },
+    {
+      "timestamp": 3251,
+      "text": "从根本上说，这会降低成本、提升性能，并让更多人受益。我觉得这个领域的变迁非常有意思。13年前我刚进入半导体行业的时候，在硅谷“硅”是个贬义词。而现在，世界上所有最大的公司都在某种程度上与半导体行业相关联，",
+      "original": "fundamentally, that's going to bring costs down and capabilities up and bring it to more people. I think it's such an interesting world where when I got started in the semiconductor space, you know, 13 years ago, you know, Silicon was a dirty word and Silicon Valley. And now you have all the biggest companies in the world being somehow connected to the semiconductor industry and"
+    },
+    {
+      "timestamp": 3272,
+      "text": "那些最有趣、最令人兴奋的应用，以及开发这些应用的公司，都在向硅这一层做垂直整合。你提到的那些公司以及更广泛的同类公司，有趣之处在于它们有着相同的宏观目标，但具体实现细节却各不相同。作为一名工程师和技术从业者，这让我很兴奋——通往目标的道路有很多条，每个人都可以有自己的",
+      "original": "the most interesting, exciting applications and the companies building them, you know, vertically integrating down to the Silicon layer. The interesting thing with all the ones that you mentioned and the broader set is companies have the same macro goals. The implementation details are all unique though and that's just as an engineer and technologist is exciting to me that there are a lot of different ways to scan a cat and people can have their own"
+    },
+    {
+      "timestamp": 3297,
+      "text": "架构理念，按自己的方式去实现，并得到不同的结果。Hot Chips是这个设计领域最大的会议，上个月OpenAI就是在那里发布了Hallipinho。我很高兴这个行业仍然相当开放、愿意分享——虽然不像五六年前那样公开那么多细节，但公开讨论的内容还是相当可观的。",
+      "original": "architectural view and go about implementing it and get different results and you know hotchips, the biggest conference for this design space and was where opening high unveiled Hallipinho last month. I'm happy that the industry is still pretty open and willing to share not as much details as people would have shared you know five, six years ago but still a good amount of in the"
+    },
+    {
+      "timestamp": 3320,
+      "text": "所以我认为这对Positron的启示是：我们有自己的架构理念和做事方式，未来它也会像其他所有人的一样不断演进。但仍然有足够的空间去下注、走不同的路线。市场的好处在于，由市场来决定什么",
+      "original": "open discussion of things. And so I think how that applies to positron is you know we have our particular architectural views and way that we've decided to do things and that will evolve in the future as well everyone else's. But there's still plenty of space to make bets and go in different directions. And the great thing about the market is that the market gets to decide what"
+    },
+    {
+      "timestamp": 3344,
+      "text": "有价值，而创造价值的人会得到回报。我们之前谈过上下文窗口长度及其扩展的问题。这个扩展有多大？上下文窗口长度是否具备无限扩展的能力？这意味着我们能做哪些今天做不到的事？我很好奇。我认为，传统的线性和二次方注意力机制，在规模上终会遇到极限，",
+      "original": "is valuable and those that create value will receive a reward for that. We spoke about context window length earlier in the expansion of it. How much does that expand? Is that infinite expansion capability of context window length? And what does that mean we can do that we can't do today? I'm just fascinated. I think with traditional linear quadratic attention, there is going to be limits of scale"
+    },
+    {
+      "timestamp": 3370,
+      "text": "……这就到了硬瓶颈。Positron正在努力做的一件大事是大幅提升每台设备的内存容量。在即将推出的新一代产品中，我们的内存容量将比英伟达内存配置最高的产品多出八倍，而受市场内存行情影响，英伟达实际上正在减少每台设备的内存量。",
+      "original": "what it came to, what the hard work of provide. Now one of the big things for pause trunners were trying to massively increase the memory capacity per device. You know, with our upcoming generation we're going have eight times more memory capacity than the highest memory skew from Nvidia, and Nvidia is actually decreasing the amount of memory per device based on the market memory conditions."
+    },
+    {
+      "timestamp": 3390,
+      "text": "但坦率地说，我认为上下文长度从如今的大约一百万token增长到一千万甚至更多，在二次方内存成本增长的情况下真的非常难。过去一年发生的算法进步非常非常有趣，通过线性注意力和稀疏注意力机制，能进一步减少存储该上下文所需的内存和计算量。这些进步",
+      "original": "But I frankly think that context length going from like a million tokens that it is today, going to 10, or even great much more than that, is really, really hard with that quadratic expansion memory cost. The algorithmic advancements that have happened over the past year have been very, very interesting in terms of being able to further reduce the amount of storage and compute necessary for that context with linear and Spark's attention mechanisms. And those have really,"
+    },
+    {
+      "timestamp": 3418,
+      "text": "主要是由中国的模型实验室推动的。这是一个很好的例子：当存在限制时——当时对内存容量和算力最高的芯片实行出口管制——他们就在“不需要那些”的方向上创新。2025年初，DeepSeek凭借DCV3引起了很大轰动，因为他们实现了KV缓存大小的大幅缩减，",
+      "original": "really been innovated by the Chinese model labs. And this is a great example of when you have constraints of, you know, we had export controls on the chips with the highest memory capacity and flops. And so they innovated on not needing that. And so, you know, deep seek beginning of 2025 with a DCV3 had made a lot of waves because they were able to get massive decrease in KVCash size"
+    },
+    {
+      "timestamp": 3443,
+      "text": "用的是多头潜在注意力（MLA）。实际上是用更多的算力来换取更小的KV缓存。这项技术在过去一年半里进步很大。目前最有趣的、或者我个人最喜欢的是Gated DeltaNet及其衍生版本，通过这种机制，注意力部分所耗费的总时间",
+      "original": "with multi-head latent tension. So you were actually spending more flops to be able to have a smaller KVCash. And that's advanced a lot over the past year and a half. And by the most interesting, or my personal favorite right now is Gated Delta Netton and its derivative versions where you can have like a 75% decrease in the total time, you know, you're spending on the attention portion,"
+    },
+    {
+      "timestamp": 3468,
+      "text": "可以减少大约75%。那么问题来了：如果DeepSeek不靠新硬件、仅凭架构创新就能把成本降低80%，那新硬件到底有多重要？我会说天下没有免费的午餐。他们采用MLA压缩，确实是以某种形式牺牲了模型能力为代价的。中国实验室之所以大力拥抱MLA是有原因的，而美国实验室都没有这么做——",
+      "original": "you know, with with this mechanism. So how important then is new hardware if deep seek without it just on architecture innovation alone can cut costs by 80%. Yeah, I would say that like there's no such thing as free launch. So when they have that MLA compression, it does come at cost of model capabilities in some form. And like, there's a reason why the Chinese labs have really heavily embraced, you know, MLA, well, none of the US labs have."
+    },
+    {
+      "timestamp": 3498,
+      "text": "应该说这是基于传闻，但我也有非常充分的理由相信，美国各大公司确实都没有在用MLA，也没有用它的那些“近亲”。我认为未来这种情况会演变和改变。简单概括就是：那一边并非纯粹的节省，而现实是——",
+      "original": "I should say based on rumors, but I also have a very good information and belief that, you know, none of the major US companies are, they definitely are not using MLA and not using some of its, you know, brethren. I think that that will evolve and change in the future. But yeah, that basically the sort version of that is it's not just a pure savings on that side but the reality is to"
+    },
+    {
+      "timestamp": 3521,
+      "text": "回到你之前的问题，每个人都想要更长的上下文。如果我有一千万token的上下文长度，我觉得那足以装下我们多个最大的代码库，并让它们之间真正实现交叉融合，这对智能体编程模型来说意义重大。有一点我需要解释一下：不仅仅是拥有完整的上下文——",
+      "original": "and to go back to your previous question of like everyone does want greater context length like if I had 10 million token context length I think that would be enough for holding multiple of our largest code bases and really have that cross-pollination happen between them for an agentic coding model and I guess one one thing I should explain it's not just having the full context like"
+    },
+    {
+      "timestamp": 3544,
+      "text": "曾有一些早期模型宣传拥有一百万token的上下文长度。但只要超过大约六万四千token——那是两年前的事了——它的召回能力就一塌糊涂。所以宣称某模型有这么大的最大上下文长度是一回事，能否有效利用这个上下文长度则完全是另一回事。这又回到了Astra令人惊叹的地方。",
+      "original": "There were some early models that advertised a million token context length. But as soon as you went above like 64,000 tokens, you know, it's two years ago, it's recall ability just went garbage. So just saying that something has this maximum context length is one thing. It's can it actually use that context length effectively is entirely different thing. And that's actually going back to the astra thing amazing thing about it."
+    },
+    {
+      "timestamp": 3567,
+      "text": "目前有几个不同的基准用来衡量长上下文性能，其中一个叫Ruler，里面有类似“大海捞针”的测试。你用一堆垃圾内容把上下文窗口填满——比如各种书籍的段落——然后在其中间的某个随机位置放入一个哈希值或某个",
+      "original": "There's a couple of different benchmarks measuring like the long context performance. one of them is called ruler and there's like these find a needle and haystack. So you just flood the the context window with a bunch of junk basically like just passages from books and all this and you just put somewhere randomly in the middle of all that you know a hash or you know some value that"
+    },
+    {
+      "timestamp": 3589,
+      "text": "看起来格格不入的值，然后提示模型说出这个秘密值。很多模型在这方面的表现都很差。GPT 5.6，发布才六七周，这种测试的正确率只有70%左右；而GPT 6.0 Astra的正确率能超过95%。所以在这些方面还有很大的改进空间。说到改进空间，请允许我问一下，我在为节目做调研时看到，Silicon Data的token价格……",
+      "original": "looks out of place and you prompt the models say what's the secret value and a lot of models have done really poorly on this, GBT 5.6, which is only like six or seven weeks old, only could do this about 70% of the time, GBT 6.0 astro does it like over 95% of the time, correct? So that's, there's a lot of room for improvement in these things. Speaking of room for improvement, can I ask you when I was doing the research for the show, I saw that the Silicon data token price"
+    },
+    {
+      "timestamp": 3617,
+      "text": "这个月每百万 token 的价格降到了 1 美元以下，而五年前是 60 美元一百万 token。60 比 1。那到 2028 年，一百万 token 会花多少钱？比如两年后，你怎么看？我觉得比起那个 60 比 1，我更在意的是：五年前那个 60 美元的 token，今天没人会花一分钱买。也就是说，相对而言，五年前的 token 完全是垃圾。而你现在花一美元每百万 token 买到的",
+      "original": "index dropped below $1 per million tokens this month, and five years ago it was $60 per million. $60 to one. What does a million tokens cost in 2028? Say two years from now, do you think? I think the thing I care a lot more about than just that 60 to one is the fact that a $60 token five years ago, no one would pay a cent for today. Like that was a complete garbage token relatively speaking five years ago. And the level of quality of a token that you pay a dollar"
+    },
+    {
+      "timestamp": 3651,
+      "text": "那种质量水平，从经济角度来说，价值高太多了。这是 token 效率的提升，还是因为能做到的事更多了？不，我说的是模型能力的提升。这么说吧，现在是 2026 年。2021 年世界上最好的模型是 GPT-3。想想挺疯狂的，GPT-3 基本上从 2020 年起就是世界最强的模型，当时模型发布的节奏是那样的。我记得是 2021 年 8 月发布的。然后一直到",
+      "original": "per million tokens for now is so much as strong, nomically, more valuable. And so that's because of token efficiency and what can be done? No, I'm saying just in model capabilities. If you say, okay, so it's 2026. So the best model in the world in 2021 was GPT-3. It's kind of crazy that the rate models get released today that GPT-3 was the best in the world, basically from 2020. I think it was August 2021, it released. All the way up to"
+    },
+    {
+      "timestamp": 3680,
+      "text": "2022 年 11 月 ChatGPT 出来之前，他们都没有新的发布。所以模型发布之间隔了两年半。而且 GPT-3.5 本质上只是在同一个基础模型上做了基于人类反馈的强化学习。如果你还记得 GPT-3.5 有多糟糕，想想它在经济生产力上的价值，和今天的 GPT-6 比，或者随便你选什么对比点，",
+      "original": "they didn't have a new release until chat GPT in November of 2022. So it was, you know, two and a half years between model releases. And really GPT 3.5 was just doing reinforcement learning with human feedback on the same base model. So if you remember how bad a GPT 3.5 was and like what was the value of that in terms of economic productivity value of GPT 3.5 versus GPT 6 today or you know,"
+    },
+    {
+      "timestamp": 3709,
+      "text": "每个 token 在改善个人生活、公司、商业实践等方面的价值，我觉得高出了好几个数量级，100 倍甚至 1000 倍。关于从 60 美元降到 1 美元这个说法，其实有两点。是的，成本确实下降了。但今天的 token，保守地说，价值也提升了 100 倍。",
+      "original": "pick whatever comparison points you want. The value per token in terms of what it can improve a person's life, companies, business practices, etc. is orders are magnitude, I would say 100 or a thousandfold. I think there's actually two points to your access of going from $60 to $1. Yes, that's a decrease in cost. But that token today is, let's just say I think conservatively, 100 times"
+    },
+    {
+      "timestamp": 3733,
+      "text": "所以我认为这里还需要乘上一个系数——单位智能的价值可能接近千倍，而不只是你说的 60 倍。那如果把这一点外推到 2028 年，意味着什么？是不是说 token 的成本其实不重要了？它是我们应该关注的主要指标吗？因为大家都在谈 token 成本。是不是应该换一个别的指标？有意思的是，GPT-6 发布时，Greg Brockman 说过他认为他们不会再用 token 来定价太久，",
+      "original": "more valuable. So I would actually be saying that there needs to be some multiplier there as well, where like the value per unit of intelligence is probably closer to a thousand fold, not just the 60 fold you're talking about. What does that mean then if we extrapolate that out to 2028? What does that mean that like does the cost of a token then actually matter? Is that the primary"
+    },
+    {
+      "timestamp": 3755,
+      "text": "他们想转向按有效结果收费。不过我不认为最终会走到那一步，因为按质量和等等来定价实在太难了。但我认为按 token 定价非常好，因为你可以轻松算出生成一个 token 的成本。这样算利润率、按批量卖给普通客户都很容易。所以我认为这种方式会大规模地保留下去，因为它实在太方便了。我们再看看那些",
+      "original": "unit that we should measure? Because everyone talks about cost of token. Is there actually a different metric that we should measure? It is interesting that with the GPT-6 launch Greg Brockman had said that he doesn't think that they're going to be pricing things in token much longer and that they want to be moving into cost per useful result to that. And I don't think that's where I'll end up"
+    },
+    {
+      "timestamp": 3776,
+      "text": "最大的 token 供应商会如何演化他们的商业模式。假设你有一个 GPT-7 或 8，能力超人，能像一个出色的员工那样完全独立工作。OpenAI 用某种方式计算出，它全天候运转，持续生成 token 只需要花他们几十万美元，他们可能会觉得，直接按每年一百万美元（随便举个数）收费、提供这个虚拟代理工作者的完整或有限使用权，反而更简单，也更容易推广。",
+      "original": "because that's really difficult to price and, you know, quality, etc. But I think that the price per token is really great because you can easily calculate the cost to generate a token. So determining a margin on that and pricing it in bulk volume to generic customers is really easy. And I think think that's going to stick around in large form because that is so easy. We'll see for the"
+    },
+    {
+      "timestamp": 3800,
+      "text": "所以未来可能就是朝这个方向演化。我一直很小心，不想显得像那个年轻天真的家伙。我已经不那么年轻了，但我不想做那个没经历过周期、天真的人。不过 Gavin Baker 说得好：我只谈那些数字呈幂律式持续上扬的公司。而现在一切都很糟，一直都是这样。那么，这栋大厦出现裂缝的最初迹象会是什么？",
+      "original": "largest providers of tokens, how they potentially evolve their business models in terms of if you have a GPT seven or eight that is superhuman and can fully function as an employee and an amazing capacity. And OpenAI calculates through whatever method that's running at full tilt, et cetera. It's only going to cost them, you know, however many hundreds of thousand to produce tokens continuously with that, they may decide that it's actually easier and they'll be able to get more adoption if they just charged a million dollars a year just, you know, using a random number to have full and limited usage of that virtual agent worker."
+    },
+    {
+      "timestamp": 3837,
+      "text": "是从前沿模型向开源权重模型的转移，以及 OpenAI 不再保持同样的水平——不是保持同样的增长率，因为在这个阶段不可能——而是不再保持同样的增长水平，明年数字不达标。然后泡沫稍微破裂，再加上两家核心领导者之间出现某种矛盾。我同意这是一种可能性。但我觉得不太可能，原因是我认为开源模型的发展，",
+      "original": "So that may be how things evolve. I'm always very careful of being like the young naive one. I'm not that young anymore, but like being the naive one, who's not seen cycles. But Gavin Baker says it well when he says I can't speak to a company that don't have numbers that are power-ballically up and to the right. And just everything is bad, and it's ever been. What would be the first signs of a crack in the castle?"
+    },
+    {
+      "timestamp": 3860,
+      "text": "以及本地运行等等，实际上会给大公司带来更大的 token 用量。抱歉，这是怎么运作的？我以为它们是竞争关系。对，但我认为手机上的模型越聪明、越强大，它就会帮我完成一大堆后台任务，从而免得我亲自去发起请求，让数据交给更聪明的模型处理。",
+      "original": "By a shift from frontier models to open-weight models and through an open AI and not continuing in the same level, not quite growth rate because it's impossible at the stage. But level of growth, missing numbers next year. And then the bubble getting burst a little bit, whether the two core leaders are having some form of strife. I agree that that's a possibility. The reason I don't think it's likely is I think that the development of open source models and things happening"
+    },
+    {
+      "timestamp": 3888,
+      "text": "我真心觉得，现在很多 AI 应用的瓶颈其实是需要人类来做某个决定。不同任务有不同的自主程度，这会决定任务是否被发送给 OpenAI 或 Anthropic 的模型去处理。但我认为 token 用量下一个真正巨大的、几个数量级的增长，将出现在我们人类信任一个随时能访问全部数据的本地 LLM，",
+      "original": "locally, etc, will actually drive greater token volumes for for the big guys. I'm sorry, how does that work? I thought they were competitive. Yeah, no, I think that the smarter and more capable of that series on my phone is going to result on in it doing a whole bunch of background tasks and things that remove me from having to be the one that instigates having requests and and data be processed by even smarter models."
+    },
+    {
+      "timestamp": 3913,
+      "text": "让它自主决定去处理那些它自己不够聪明、无法独立完成的事情。现在，在很多不同的事情上，我信任 Astra 已经远超信任我自己。但仍然是我在提示它去修复什么，也许它会自主运行 12 个小时或 3 天。我认为下一个大飞跃，是当我信任一个跑在我笔记本或手机上的模型，",
+      "original": "I really do think that in a lot of AI applications right now, the bottleneck is actually a human making some sort of decision and different tasks have different levels of autonomy that that will result in things getting sent to be processed by a model by open AI or Anthropic. But I think the next really big order of magnitude, couple orders of magnitude increase in token volumes is going to come when us"
+    },
+    {
+      "timestamp": 3938,
+      "text": "去驱动更聪明的模型完成更广泛得多的任务。谈到驱动大型模型的数据经济，我们看到 Mercor，看到 Surge 营收达到 30 亿美元。这些公司能做多大？如果 Anthropic 和 OpenAI 是四五万亿美元级别的企业，那 Mercor 和 Surge 成为两千亿美元的公司完全可行吧？",
+      "original": "humans trust a local LLM that has access to wallboard data all the time to have it decide to do things on its own that it is not smart enough to do. Right now, I trust Astra a lot more than myself on it. A whole lot of different things. But I still prompt it to do fix and maybe it'll go run autonomously for 12 hours or three days. I think the next big leap is when I trust a model running on my laptop or on my phone"
+    },
+    {
+      "timestamp": 3965,
+      "text": "它们同时服务于前沿实验室和一些自己构建模型的世界顶级企业。我唯一的怀疑在于前沿实验室是否会进行垂直整合。我认为之所以还没有发生，是因为 Anthropic 和 OpenAI 的资金和精力有更好的用途，不值得去做所有那些 Scale AI、Mercor 之类的工作。但我觉得这种可能性始终存在。",
+      "original": "to prompt the smarter models to do even more wider set of tasks. When we look at the data economy that powers the larger models which you believe in, we see Mercore, we see Surge hitting three billion in revenue. How big do these companies become because anthropic and open AI are four to five trillion dollar businesses, say feasible. It's wholly feasible, isn't it, that Macau and Surge are 200 billion dollar businesses,"
+    },
+    {
+      "timestamp": 3993,
+      "text": "假设 GPT-7 或 8 能有效地替代 Sam Altman，去管理一家大型企业，那他们为什么不让智能体接管这些任务呢？在结束之前，我想以一点乐观收尾。你对什么最感到兴奋，而你认为这个世界花的时间还不够多、我们应该更多关注的？",
+      "original": "which serve both frontier labs and some of the world's biggest enterprises building their own models? I think my only skepticism there is on their being vertical integration by the frontier labs. I think the reason that hasn't happened is because Anthropic and OpenAI have better uses of their capital and mental power, etc. than doing all of the, you know, Scali-I, Mccore, etc., work. But I think that one always"
+    },
+    {
+      "timestamp": 4020,
+      "text": "（本段内容已并入上一段。）",
+      "original": "exists. And let's say that GPT-7 or 8 could be an effective replacement for Sam Altman in terms of being able to manage, you know, a large business, why they wouldn't just have agents be taking over those tasks. Before we leave, I'd like to finish on a turn of optimism. What are you most excited about that you think the world does not spend enough time on, that we should spend time on."
+    },
+    {
+      "timestamp": 4041,
+      "text": "我非常同情AI对齐和AI安全社区中比较聪明的那批人所思考的问题，也就是如何对齐激励。很多人只是把AI对齐当作一个问题来谈论，但我认为其中的关键部分是人类的对齐。也就是说，我们这个社会、我们人类，该如何对齐自己以获得一个好的结果，而我认为这个结果将由人工智能赋能。",
+      "original": "I'm very sympathetic to the problems that I think the smarter set of the AI alignment, AI safety community, are when it comes to thinking about how do you align incentives? Like a lot of people just talked about AI alignment being a problem. I think there's a key part of that is human alignment. It's like how do we, society, human race, align ourselves to have a good outcome that I think will be empowered by artificial intelligence."
+    },
+    {
+      "timestamp": 4069,
+      "text": "所以我们讨论了我们在地缘政治和社会层面面临的许多不同问题，以及这些问题是如何被处理的。我认为很多聪明人正在AI对齐问题上做很好的工作，思考我们该如何解决它，但如果我们在监管框架和能源问题上——",
+      "original": "And so we discussed a bunch of the different problems that we're facing geopolitically and socially and how these different things are handled. And I think a lot of smart people are doing good work on the AI alignment problem and thinking through how we solve that, but they may be gated in what can be done there if we don't get better human alignment on the regulatory frameworks and energy"
+    },
+    {
+      "timestamp": 4095,
+      "text": "也就是数据中心要建在哪里等等问题上——无法实现更好的人类对齐，他们在这一领域可能就会受到限制。我认为把它框定为一个聪明人可以参与研究和推理的类似技术问题，有望让更多人以这种方式来思考它。而我认为在这个领域里被很多人所低估的一个核心要素是：经济因素。我认为",
+      "original": "production where we're going to put the data centers, et cetera, et cetera. And I think framing it as this being a similar sort of technical problem that smart people can work in reason through will hopefully get more people thinking about it that way. And I think a core element that gets discounted by I think a lot of people in that sphere, there are a lot of economic factors. And I think"
+    },
+    {
+      "timestamp": 4117,
+      "text": "真正驱动实际决策和行动的正是经济因素。如果我们不从理性的、自利的行动者等各种角度去看待问题，你就无法取得进展。Thomas，这是我们讨论内容最丰富的一次，从教育、令人难以置信的基础设施演进，到Dario和Sam——你真是太棒了。非常感谢你今天来参加节目。",
+      "original": "it's the economic factors that actually will drive real decision making and actions. And if we don't look at it from a rational, self-interested actors and all these different things, you're just not going to make progress. Thomas, this has been the most varied discussion ever from education on unbelievable infrastructure evolution to Dario and Sam, you are a star. Thank you so much for joining me"
+    },
+    {
+      "timestamp": 4140,
+      "text": "非常感谢，Terry。不过在结束之前，告诉你一个消息：你的应用所需的最佳模型可能还不存在。最有雄心的AI团队正在训练开源模型，以在自己的领域中超越前沿水平。11月3日在旧金山，Forge by Fireworks 将把这些团队聚集在一起，包括英伟达CEO黄仁勋、Replit总裁兼AI负责人Michelle Kataster，",
+      "original": "today. Thanks so much, Terry. But before we leave you today, the best model for your application might not exist yet. The most ambitious AI teams are training open models to beat the frontier in their domain. Now on November 3rd in San Francisco, Forge by fireworks brings those teams together. People like Jensen Huang, CEO of Nvidia, Michelle Katastar, President and head of AI at Replit,"
+    },
+    {
+      "timestamp": 4165,
+      "text": "以及Fireworks CEO Lin Kwao 等等，听听AI领导者们如何通过掌控自己的智能来把握自己的差异化、利润率和路线图。了解他们如何借助推理、训练和智能路由来构建这一切。Forge可免费参加，但名额有限。请立即在 fireworks.ai-forge-forge 申请。在Fireworks AI为产品智能提供动力之时，Asana让工作持续推进。",
+      "original": "Lin Kwao, CEO of Fireworks, and more to hear how AI leaders are taking control of their differentiation, margins, and roadmap by owning their intelligence. Learn how they're building it with inference, training, and intelligent routing. Forge is free to attend, but space is limited. Apply today at fireworks.ai-forge-forge. While fireworks AI powers product intelligence, Asana keeps the work moving."
+    },
+    {
+      "timestamp": 4190,
+      "text": "大多数公司都尝试过AI，但大多数没有看到成效。不是因为AI不起作用，而是因为AI还没有触及工作流程。这正是Asana旨在弥合的差距。Asana是人机协作团队的操作系统，是AI生产力在各个团队的一键式解决方案。随时可用的AI团队成员，为营销、运营和IT预先构建，无需提示词工程，无需设置。它们出现在工作发生的地方，已在你的工作流程中完成入职，随时准备交付成果。",
+      "original": "Most companies have tried AI, most aren't seeing results. Not because AI doesn't work, is because AI hasn't reached the workflows yet. That's the gap Asana is built to close. Asana is the operating system for human agent teams. Your easy button for AI productivity across every team. ready to go AI teammates, prebuilt for marketing, ops and IT, no prompt engineering, no setup, they show up where the work is happening, already onboarded in your workflows ready to deliver."
+    },
+    {
+      "timestamp": 4219,
+      "text": "借助Asana，无论你是10人的团队还是10000人的团队，整个公司都可以围绕同一个计划朝着同一个目标努力。Asana——人类与智能体在这里协同流动。请到 asana.com 试用，网址是 ASANA.com。在Osana组织工作的同时，Superhuman让一天提速。我能跟你说实话吗？这就是我一周的真实状况：一整天会议连轴转，而真正的压力在会议之间的空隙里不断累积。",
+      "original": "With Asana, your whole company can work on the same plan towards the same goal, whether you're a team of 10 or a team of 10,000, Asana, where humans and agents work flow together. Try it at asana.com, that's ASANAA.com. While Osana organizes the work, Superhuman speeds up the day. Can I be honest with you for a second? Here's what my week actually looks like. Back to back meetings all day and the real pressure builds up in the gaps between them."
+    },
+    {
+      "timestamp": 4247,
+      "text": "我会结束六场创始人会议，留下一大堆待办跟进事项，收件箱里有几百封邮件，而其中某处藏着那件真正重要的事——我总是告诉妈妈，那就是她。我试过为此使用AI工具，但它们总是活在另一个标签页里。我得停下来，去找它，粘贴上下文，写出完美的提示词。摩擦刚好大到让我难以坚持。",
+      "original": "I'll come out of six founder meetings with a whole stack of follow ups waiting and my inbox is hundreds of messages and somewhere in there is the one thing that really matters, which I always tell my mother is her. I've tried AI tools for this but they always lived in another tab. I'd have to stop, go find it, paste in the context, write the perfect prompt. It was just enough friction that it never really stuck."
+    },
+    {
+      "timestamp": 4270,
+      "text": "Grammarly 出品的 Superhuman Go 则完全不同，它就在你需要的地方、你需要的时候——在Dock栏里。当我在阅读、写邮件，或者某个对话变得冗长时，我选中它并让Go提取重点，而不丢失我当前的位置。在连续开完几场会议后，我会问它实际决定了什么，Go就会将其转化为清晰的行动项或草稿——",
+      "original": "Superhuman Go, from the makers of Grammily, totally different, is right there where you need it, when you need it, in the dock, when I'm reading, the email I'm writing, when a threat gets dense, I highlight it and ask go to pull out what matters without losing my place, and after a run of back to back, I ask what was actually decided, and go turns it into clear action items, or drafts."
+    },
+    {
+      "timestamp": 4291,
+      "text": "以及我需要发送的回复。它已经掌握了全部上下文，而掌控权始终在我手中。试用 Grammarly 出品的 Superhuman Go，了解更多信息请访问 superhuman.com。",
+      "original": "reply I need to send. It's already up to speed and I'm always the one in control. Try Superhuman Go from the makers of Grammily and find out more at superhuman.com."
+    }
+  ],
+  "cover": "/covers/pod-2026-09-19-20vc-20vc-anti-data-centres-is-a-chinese-psyop-how-ma.jpg"
+}

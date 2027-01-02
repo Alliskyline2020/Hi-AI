@@ -1,0 +1,1475 @@
+{
+  "slug": "2026-06-30-invest-like-the-etched-building-ai-hardware-to-make-inference-fa",
+  "title": "Etched：两个20岁辍学生如何造出击败英伟达的AI推理芯片",
+  "displayTitle": "Etched：两个20岁辍学生如何造出击败英伟达的AI推理芯片",
+  "englishTitle": "Etched - Building AI Hardware to Make Inference Faster and Cheaper - [Invest Like the Best, EP.480]",
+  "show": "Invest Like the Best",
+  "showId": "invest-like-the-best",
+  "showName": "Invest Like the Best",
+  "showRaw": "Invest Like the Best",
+  "host": "Patrick O'Shaughnessy",
+  "publisher": "Colossus",
+  "shelf": "其他播客",
+  "guest": "Gavin Uberti 与 Rob Lachet（Etched 联合创始人）",
+  "date": "2026-06-30",
+  "category": "AI 前沿",
+  "sourceLang": "en",
+  "summary": "Etched 是 ChatGPT 问世后成立的第一家首次流片即成功的 AI 硬件公司，由两位二十出头的哈佛辍学生创立，已为第一款产品获得超十亿美元客户需求并筹集约 8 亿美元。他们的产品不只是芯片，而是一整套推理机架：芯片、供电、电路板、互连和生产制造全部自己做，主张「生产就是产品」。\n\n技术上他们做出两大押注：一是低电压推理——利用电压与功耗的平方关系，将芯片工作电压降到其他 AI 芯片的一半以下，从根本上缓解散热降频问题，让预填充阶段的算力密度大幅提升；二是集群级内存——自研定制互连协议栈，把芯片间通信延迟从 Blackwell 的约 4000 纳秒降低 5 倍以上，将整个纵向扩展集群的 SRAM 和 HBM 当作统一内存池使用，从而大幅提升解码吞吐量。\n\n他们从两个方向论证推理市场的重要性：一是智能体的挂钟时间——把一年计算量的任务压缩到一个月，就能加快科学创新与技术普及的迭代速度；二是并发性——目前全球只有千分之一人口付费使用 AI 模型，未来巨型模型要服务数十亿用户，推理将成为世界上最大的市场，谁能生产最多的 token 谁就是最有价值的公司。\n\n公司文化强调速度、垂直整合与极致并行：他们在芯片回来前就建好整个软件栈、用 700 多块 FPGA 跑通十余个模型、提前造好冷板和整条生产线，使芯片从到手到跑通推理只用了 40 天，而另一家知名 AI 芯片公司花了 10 个月。他们还曾派十几名顶尖工程师赴班加罗尔驻场六个月救供应商的进度，实行 24 小时日夜班轮转。\n\n创始人提出的核心方法论是「先假设它可能，再推敲为什么别人认为不可能」——他们发现整个半导体产业建立在面向通用性的「缓冲冗余」之上，而针对特定用例设计时这些约束大多不再成立。团队采用「传奇人物+天真第一性原理型人才」的双峰用人结构，从英伟达挖来打造 HGX/DGX 系统的 Brian 等行业传奇，与高中机器人竞赛冠军级的年轻人配对协作。",
+  "sourceUrl": "https://colossus.com/episode/the-future-of-ai-hardware/",
+  "sourceLabel": "colossus.com",
+  "youtubeUrl": "",
+  "sections": [
+    {
+      "id": "summary",
+      "kind": "summary",
+      "paragraphs": [
+        "Etched 是 ChatGPT 问世后成立的第一家首次流片即成功的 AI 硬件公司，由两位二十出头的哈佛辍学生创立，已为第一款产品获得超十亿美元客户需求并筹集约 8 亿美元。他们的产品不只是芯片，而是一整套推理机架：芯片、供电、电路板、互连和生产制造全部自己做，主张「生产就是产品」。",
+        "技术上他们做出两大押注：一是低电压推理——利用电压与功耗的平方关系，将芯片工作电压降到其他 AI 芯片的一半以下，从根本上缓解散热降频问题，让预填充阶段的算力密度大幅提升；二是集群级内存——自研定制互连协议栈，把芯片间通信延迟从 Blackwell 的约 4000 纳秒降低 5 倍以上，将整个纵向扩展集群的 SRAM 和 HBM 当作统一内存池使用，从而大幅提升解码吞吐量。",
+        "他们从两个方向论证推理市场的重要性：一是智能体的挂钟时间——把一年计算量的任务压缩到一个月，就能加快科学创新与技术普及的迭代速度；二是并发性——目前全球只有千分之一人口付费使用 AI 模型，未来巨型模型要服务数十亿用户，推理将成为世界上最大的市场，谁能生产最多的 token 谁就是最有价值的公司。",
+        "公司文化强调速度、垂直整合与极致并行：他们在芯片回来前就建好整个软件栈、用 700 多块 FPGA 跑通十余个模型、提前造好冷板和整条生产线，使芯片从到手到跑通推理只用了 40 天，而另一家知名 AI 芯片公司花了 10 个月。他们还曾派十几名顶尖工程师赴班加罗尔驻场六个月救供应商的进度，实行 24 小时日夜班轮转。",
+        "创始人提出的核心方法论是「先假设它可能，再推敲为什么别人认为不可能」——他们发现整个半导体产业建立在面向通用性的「缓冲冗余」之上，而针对特定用例设计时这些约束大多不再成立。团队采用「传奇人物+天真第一性原理型人才」的双峰用人结构，从英伟达挖来打造 HGX/DGX 系统的 Brian 等行业传奇，与高中机器人竞赛冠军级的年轻人配对协作。"
+      ],
+      "title": "核心摘要"
+    },
+    {
+      "id": "quotes",
+      "kind": "quotes",
+      "items": [
+        {
+          "text": "整个半导体和数据中心产业都是建立在缓冲冗余之上的——每一层都是为通用性设计的，而当你有真正想服务的特定用例时，就可以大幅改变这些约束。",
+          "detail": "Gavin 解释他们敢于挑战行业共识的底层逻辑：EDA 工具默认芯片要在接近零度的低温下运行，但真实数据中心里芯片几乎从不在 80 摄氏度以下工作，仅这一个被忽略的事实就释放了大量优化空间。",
+          "timestamp": 196
+        },
+        {
+          "text": "最好的零件就是没有零件，最好的供应商就是没有供应商。",
+          "detail": "Gavin 用改装的制造业格言说明他们的垂直整合哲学：从芯片、电路板、冷板到互连甚至生产全部自研，既是性能需要也是速度需要，他们是唯一同时自建机架和自研芯片的初创公司。",
+          "timestamp": 1447
+        },
+        {
+          "text": "这里的人真正想要的不是证明不相信的人错了，而是证明相信他们的人是对的。",
+          "detail": "Rob 描述 Etched 的自我筛选式招聘：纸面条件极差——放弃可观的流动性收入、搬进半导体住房项目公寓、对抗世界最大公司——能留下来的人天生就不一样，会把公司当成自己的事。",
+          "timestamp": 1829
+        },
+        {
+          "text": "token 还不是 iPhone——我们仍处于手工打磨 token 的文艺复兴作坊阶段，我想要的是 token 制造拥有与 iPhone 和汽车相同规模经济的世界。",
+          "detail": "Gavin 描绘行业终局：如今无论亿万富翁还是普通人买的都是同一款 iPhone，但 token 供给仍极度稀缺，规模经济将让最高质量的模型惠及大众，这也是资本主义变公平的方式。",
+          "timestamp": 950
+        },
+        {
+          "text": "当那位硅验证传奇看到整片晶圆全变红时，向后一靠说：谜题开始了。",
+          "detail": "凌晨两三点远程与台积电做首次晶圆分选，所有测试图形全部失败。这位传奇人物的态度定义了公司文化——直面深渊、感受恐惧、然后解决它，第二天就看到了第一个绿色方块。",
+          "timestamp": 4075
+        },
+        {
+          "text": "机器的思考方式不同于人类——飞机不像鸟那样飞；对人来说运算贵、读内存便宜，芯片恰恰相反。",
+          "detail": "Gavin 论证未来模型架构方向：芯片上计算便宜而访存昂贵，因此下一代智能模型应该挥霍算力——运行海量副本、激活海量专家、以巨大算力飞速读完十亿 token 的上下文。",
+          "timestamp": 4367
+        }
+      ],
+      "title": "金句"
+    },
+    {
+      "id": "contrarian",
+      "kind": "contrarian",
+      "items": [
+        {
+          "text": "未来所有 AI 芯片都将是低电压芯片",
+          "detail": "常见看法：GPU 架构无法在 1 伏以下运行，几十位半导体从业者都这么说。Etched 发现比特币矿机早已在四分之一的电压下运行，证明物理上可行，问题只在 GPU 架构本身，于是发明了新型供电方式。",
+          "timestamp": 653
+        },
+        {
+          "text": "该问的不是芯片上有多大内存带宽，而是整个纵向扩展集群上有多大带宽",
+          "detail": "常见看法：比较芯片就看单芯片 HBM 带宽规格。Etched 认为这是「懒惰的提问」，数据在 Blackwell 芯片间点对点传输要 4000 纳秒，导致集群内存带宽利用率极差，而光速极限只要两三纳秒，空间巨大。",
+          "timestamp": 673
+        },
+        {
+          "text": "明确不构建任意图编译器、不支持任意 PyTorch/CUDA/ONNX",
+          "detail": "常见看法：AI 芯片必须兼容现有生态才能被采用。Etched 赌真正重要的模型不超过一百个且底层数学高度相似，用内核优先换极致性能，唯一早期认同者竟是讨厌编译器的高频交易行业。",
+          "timestamp": 2906
+        },
+        {
+          "text": "供应不是零和游戏——越多越好",
+          "detail": "常见看法：先进制程晶圆和 HBM 产能有限，AI 芯片公司是在抢同一块蛋糕。Etched 第一代刻意选用与英伟达下一代不同的供应链（4nm vs 3nm、不同 HBM），大规模部署者面对的往往是「两吉瓦都要」的需求。",
+          "timestamp": 4282
+        },
+        {
+          "text": "大厂自研芯片大概率赢不了，因为芯片不是它们的生死之事",
+          "detail": "常见看法：谷歌、Meta、微软、OpenAI 都在做自研芯片，资源碾压初创公司。一位从前沿公司下一代芯片项目被反向挖来的架构师点破：谷歌不会因 TPU 失败而倒下，而世界上最强的芯片历来出自只做芯片的公司。",
+          "timestamp": 3128
+        }
+      ],
+      "title": "非共识"
+    },
+    {
+      "id": "hotTakes",
+      "kind": "hotTakes",
+      "items": [
+        {
+          "text": "推理将成为世界上最大的市场，谁生产最多 token 谁就是最有价值的公司",
+          "detail": "Rob 判断这是一场为期十年的进程：每家软件公司新增用户的边际成本不再是零，而是推理费用的函数；业务天花板也取决于推理。十年后回看，今天数据中心里的一切都还没被设计出来。",
+          "timestamp": 1239
+        },
+        {
+          "text": "2027 年将是有大多数人属于劳动力人口的倒数第二年，知识工作智能体数量将超过人类",
+          "detail": "Rob 的激进预测：国家竞争力将改用「每吉瓦智能体数量」衡量，大部分能源流向推理数据中心，能源效率直接决定一个国家的「智能体劳动力规模」。",
+          "timestamp": 4635
+        },
+        {
+          "text": "会出现价值一万亿美元的单一数据中心",
+          "detail": "Gavin 认为这只是时间问题：规模经济不会止步于晶圆厂四百亿美元这个数字，就像钢铁厂一样，投入越多单位成本越低——token 工厂终将演变为服务少数模型、面向海量用户的千亿美元级超级集群。",
+          "timestamp": 4760
+        },
+        {
+          "text": "我们将处于长达数年甚至数十年的 token 供应短缺之中",
+          "detail": "Gavin 对外星人的机遇描述：生产智能的成本远低于智能本身的价值，因此任何能生产 token 的芯片或系统都可能极具价值，最大的公司将是占据 token 供应链大部分的那一家。",
+          "timestamp": 4838
+        },
+        {
+          "text": "未来最好的内核将全部由 AI 编写，工具也要为模型而非人类设计",
+          "detail": "他们选择内核优先路线时就预判了这一天：曾让 Codex 仅凭文档一夜之间独立跑通 GPT OSS，如今设计性能分析和调试栈时思考的是「模型会如何使用这些工具」，按世界走向而非现状构建。",
+          "timestamp": 2880
+        }
+      ],
+      "title": "暴论"
+    },
+    {
+      "id": "stories",
+      "kind": "stories",
+      "items": [
+        {
+          "text": "高中诊断六个月 vs ChatGPT 一秒钟",
+          "detail": "Rob 高二时确诊第四期骨癌、存活率不到 30%，当年查明背部肿块花了六个月。GPT-4V 发布后他翻出确诊前的照片问 ChatGPT，模型立刻判断可能是肿瘤并建议马上做核磁。他想升级 Pro 套餐时被额度提示打断，那一刻意识到：没有足够的基础设施支撑这种需求，而加速这项技术推向世界的方式屈指可数。\n启示：最深的个人痛点可以转化为最清晰的产品愿景和创业使命感。",
+          "timestamp": 1126
+        },
+        {
+          "text": "两人团队赢得机器人世界纪录",
+          "detail": "Gavin 和搭档 Sanford 在 FTC 机器人竞赛中拒绝 20 人队伍的常规打法（重文档、重外联），两人专注「产品、产品、产品」，每三个月重新设计一次机器人，一度保持最高得分世界纪录，软件 OPR 评分世界第三。\n启示：靠交付产品获胜而非靠传播获胜；专注到极致的小团队可以击败规模化的大团队，这套打法被原样复用到芯片公司。",
+          "timestamp": 1381
+        },
+        {
+          "text": "班加罗尔六个月驻场救供应商",
+          "detail": "临近流片发现供应商进度严重落后，换或留都要拖一年。他们派十几名顶尖工程师飞到班加罗尔驻场，Gavin 待了四个半月，每天第一批到、凌晨一点离开，与美国团队按 12 小时交接形成 24 小时开发周期；而同期用同一家供应商的其他芯片至今都没流片。\n启示：识别关键瓶颈约束后亲自把所有资源倾注上去，团队作战和快速授权决策是这种极限冲刺的两个前提。",
+          "timestamp": 1935
+        },
+        {
+          "text": "预取策略：芯片没到，一切都先就绪",
+          "detail": "芯片回来前，他们把 700 多块 FPGA 组成集群仿真完整芯片设计并跑通十余个模型；造了热学模拟芯片提前验证冷板；把未装芯片的机架发到客户数据中心先跑通全部网络、CPU 和存储软件；整条生产线就绪。结果芯片到手到跑通推理只用了 40 天，另一家知名公司花了 10 个月。\n启示：最大的风险就是不冒险——每天有超十亿美元的行业收入，不发货就是在放弃机会；凡是能并行化的日程就该花钱并行化。",
+          "timestamp": 2144
+        },
+        {
+          "text": "深夜凑出 1.03 亿美元的 A 轮",
+          "detail": "2024 年初发现下一阶段需要远超账上 1500 万美元的资金，硅谷所有大投资人拒绝了他们 30 页的技术备忘录，当时半导体公司 A 轮纪录也只有四五千万美元。他们先算出「最便宜可行方案」3000 万美元撬动债权投资，再进入生存模式给每一个可能认识投资人的人打电话，100 万、500 万、1000 万地滚雪球，最终软承诺凑到 1.03 亿美元。\n启示：融资故事的关键是「再干一件事」的阶梯式承诺，以及完全透明地展示团队、进度和剩余的一百件事。",
+          "timestamp": 3487
+        },
+        {
+          "text": "台积电晚宴上的一张数学草稿纸",
+          "detail": "22 岁的 Gavin 在半导体行业活动中是全场唯一 30 岁以下演讲者，晚宴上与一位台积电资深副总裁发现两人都学数学，随即在纸上逐个张量推演现代 AI 模型的运行原理和低电压技术的必要性。次日台积电主动来信希望合作，此前还以极优惠条件借给他们仿真器，相当于一笔贷款。\n启示：深度技术对话本身就是最强的信任建立机制；合作伙伴的信任往往来自被认真对待，而非资历。",
+          "timestamp": 3740
+        },
+        {
+          "text": "50 皮秒时钟对齐的两周黑暗期",
+          "detail": "芯片回来后发现跨时钟域背压逻辑失效，唯一解法是把芯片上两个时钟信号对齐到 50 皮秒以内、每颗芯片每秒做二十亿次，很多人说不可能，有人辞职。团队先假设可解，想到先用漂移机制测出相位、等待恰当时机对齐再锁定，两周搞定。\n启示：在感到绝望时恰恰最该加倍投入——越早解决最难的问题，就能越早回去建设和扩产量。",
+          "timestamp": 3305
+        }
+      ],
+      "title": "实战故事"
+    },
+    {
+      "id": "heuristics",
+      "kind": "heuristics",
+      "items": [
+        {
+          "text": "先假设问题可解，再问怎么做",
+          "detail": "面对「不可能」的判断时，他们的方法是认真推敲每个人的理由，结果发现回答都局限于已经不再成立的约束条件。做实验时同时跑几十个、全部失败也没关系——只需要一个成功。",
+          "timestamp": 3323
+        },
+        {
+          "text": "项目式招聘：梳理谁真正从零到一做成过",
+          "detail": "把行业内所有高难度技术问题列出来，区分名义负责人和真正动手的人，看谁是从零到一做成者。第一次谈话后答应的人很少，但谈到第二十次后答应的人数出奇地高——被最好的人拒绝后，等新里程碑兑现再回去找他。",
+          "timestamp": 1574
+        },
+        {
+          "text": "传奇人物配天真的第一性原理年轻人",
+          "detail": "世界第一和第一百之间的差距决定问题能否被解决。从英伟达挖来创建 HGX/DGX 团队的 Brian（他随手一句就是「价值十亿美元的经验」），与一周内造出冷板的 Sanford 搭配——只同时拥有两种人还不够，关键是让他们协作。",
+          "timestamp": 1672
+        },
+        {
+          "text": "说服怀疑者的方式：交白皮书、仿真和兑现声明",
+          "detail": "早期支持者马克·罗斯第一反应也是「做不到」，但给了验证路径；还有一类支持者是高端量化交易公司，会审计从微架构到软件栈的一切。人们分两类：坚持自己对的，和追求真相、愿意核实数据的。",
+          "timestamp": 326
+        },
+        {
+          "text": "垂直整合的边界：只整合达到规模所绝对必需的环节",
+          "detail": "他们用规模经济判断边界：芯片和模型层效应巨大要自己做，机架小零件没有效应可以外包，今天自建数据中心属于噪音就不碰。天然的空白地带在芯片层和模型层之间。",
+          "timestamp": 3047
+        },
+        {
+          "text": "深度洞察创造机会：外部世界与你所见差距越大越是机会",
+          "detail": "连续五次加注投资的帕特里克总结：按基础概率投资就不该做这类事，某种程度上必须无视基础概率、保留健康的无知；传统半导体基金错过整个 AI 芯片浪潮，正是因为看了二十年流片失败，忘了 EDA 工具和验证手段已经今非昔比。",
+          "timestamp": 3992
+        },
+        {
+          "text": "最好的能力就是可供应性",
+          "detail": "第一代产品学到的前两点是算力和低延迟，第三点是产量：如果每天有 1000 块芯片肯定有人用。下一代产品的核心是简洁——去掉零部件、反复拆装同一系统、按每月数吉瓦的量产规模倒推设计决策。",
+          "timestamp": 4180
+        }
+      ],
+      "title": "经验法则"
+    },
+    {
+      "id": "chapters",
+      "kind": "chapters",
+      "items": [
+        {
+          "text": "开场：无人相信的年轻人",
+          "detail": "帕特里克回顾三年前咨询专家时「这不是年轻人能做的事」的行业共识，以及 Etched 首次流片成功、超十亿美元需求和 8 亿融资的现状。",
+          "timestamp": 44
+        },
+        {
+          "text": "技术押注：低电压推理与集群级内存",
+          "detail": "预填充/解码分离的框架下，讲解 MFU、平方律电压功耗、散热降频问题，以及自研互连协议栈如何把 4000 纳秒延迟降 5 倍以上。",
+          "timestamp": 440
+        },
+        {
+          "text": "为什么推理是十年最大的市场",
+          "detail": "从挂钟时间压缩（一年变一月）和并发性（全球仅千分之一人口在用）论证推理算力将成为科技世界的瓶颈。",
+          "timestamp": 782
+        },
+        {
+          "text": "创始人的个人故事与动力",
+          "detail": "Rob 讲述第四期骨癌、30% 存活率、GPT-4V 一秒诊断六年前的肿块的经历；Gavin 讲 17 岁做内核开发的第一份工作。",
+          "timestamp": 1050
+        },
+        {
+          "text": "公司方法论：速度、垂直整合、并行化",
+          "detail": "两人机器人冠军故事引出「靠产品获胜」理念，同时做机架和芯片、模拟芯片提前验证冷板、两兆瓦自建数据中心日夜连转。",
+          "timestamp": 1381
+        },
+        {
+          "text": "双峰用人：传奇人物与天真者",
+          "detail": "项目式招聘系统、二十次谈话后的人才转化、从英伟达挖来 Brian 打造机架团队、与 Sanford 的一周冷板故事。",
+          "timestamp": 1536
+        },
+        {
+          "text": "极限执行：班加罗尔与 40 天奇迹",
+          "detail": "驻场救供应商的六个月、预取策略、FPGA 集群仿真、芯片到手 40 天跑通推理对比友商 10 个月。",
+          "timestamp": 1891
+        },
+        {
+          "text": "供应链与台积电",
+          "detail": "台积电真正的价值在于客户服务与合作深度、电力供应的规模瓶颈、为什么非零和的供应链设计是赢的方式。",
+          "timestamp": 2288
+        },
+        {
+          "text": "硬件如何重塑模型未来",
+          "detail": "内核的人机协作与 AI 接管、机器思考方式不同于人类、MoE 动态性与按 token 级别的计算分配。",
+          "timestamp": 4344
+        },
+        {
+          "text": "畅想终局与收尾",
+          "detail": "十亿并发智能体的国家、万亿级单一数据中心、对外星人的机遇描述、Rob 回忆癌症治疗时父母搬到波士顿陪住的暖心故事。",
+          "timestamp": 4635
+        }
+      ],
+      "title": "章节脉络"
+    }
+  ],
+  "transcript": [
+    {
+      "timestamp": 1,
+      "text": "大家好，欢迎收听，我是帕特里克·奥肖内西，这里是《Invest Like The Best》。这个节目是一次开放式的探索，探讨市场、想法、故事和策略，帮助你更好地投资你的时间和金钱。如果你喜欢这些对话并想深入了解，欢迎查看 Colossus，我们的季刊，深入介绍塑造商业与投资领域的人物。",
+      "original": "Hello and welcome everyone, I'm Patrick O'Shaughnessy and this is Invest Like The Best. This show is an open-ended exploration of markets, ideas, stories and strategies that will help you better invest both your time and your money. If you enjoy these conversations and want to go deeper, check out Colossus, our quarterly publication with in-depth profiles of the people shaping business and investing."
+    },
+    {
+      "timestamp": 20,
+      "text": "你可以在 Colossus.com 上找到 Colossus 以及我们所有的播客。帕特里克·奥肖内西是 Positive Sum 的首席执行官。帕特里克及播客嘉宾所表达的所有观点仅代表他们个人，并不反映 Positive Sum 的立场。本播客仅供信息参考之用，不应作为投资决策的依据。Positive Sum 的客户可能持有本播客中讨论证券的仓位。欲了解更多信息，请访问 psum.vc。",
+      "original": "You can find Colossus along with all of our podcasts at Colossus.com. Patrick O'Shaughnessy is the CEO of Positive Sum. All opinions expressed by Patrick and podcast guests are solely their own opinions and do not reflect the opinion of positive sum. This podcast is for informational purposes only and should not be relied upon as a basis for investment decisions. Clients of positive sum may maintain positions"
+    },
+    {
+      "timestamp": 44,
+      "text": "今天的嘉宾是加文·尤伯蒂和罗布·洛基特，Edge 的创始人。几年前，当他们着手打造比世界上最大公司更好的 AI 芯片时，我打电话问过的人几乎都告诉我这不可能做到。而他们已经做到了，首次流片就成功做出了一颗可工作的芯片，成为 ChatGPT 问世后成立的第一家做到这一点的硬件公司。如今，他们已经为第一款产品获得了超过十亿美元的客户需求，并筹集了 8 亿美元来打造它。",
+      "original": "in the securities discussed in this podcast. To learn more, visit psum.vc. My guests today are Gavin Ubirti and Rob Lockett, the founders of Edge. A few years ago, when they set out to build a better AI chip than the largest companies in the world, almost everyone I called told me it could not be done. They have since done it, taping out a working chip on their first attempt and becoming"
+    },
+    {
+      "timestamp": 68,
+      "text": "Edge 打造旨在以更快速度和更低成本运行 AI 模型的芯片和系统。他们于 2023 年创立公司，产品是一套完整的推理机架——芯片，以及电路板、供电系统、互连结构，还有生产这一切的全部制造环节。",
+      "original": "the first hardware company founded after ChatGPT to do so. There you have more than a billion dollars of customer demand for their first product, and have raised $800 million to build it. Edge to build chips and systems designed to run AI models faster and at lower cost. They started the company in 2023, and the product is a complete rack for inference, the chip, along with the boards, the power delivery, the interconnects, and all the manufacturing"
+    },
+    {
+      "timestamp": 91,
+      "text": "我们聊到了他们架构背后的技术押注、他们如何招募行业传奇人物并与顶尖的 22 岁年轻人配对，以及他们为什么相信推理将成为世界上最大的市场之一。我想你会发现他们所打造的故事令人难以忘怀。请欣赏我与加文和罗布的对话。先生们，加文，距离我们上次录节目已经大约三年了，这太疯狂了。",
+      "original": "to produce it all. We talk about the technical bets behind their architecture, how they hired industry legends and paired them with elite 22-year-olds, and why they believe inference will become one of the largest markets in the world. I think you will find a story of what they have built hard to forget. Please enjoy my conversation with Gavin and Rob. Our gentleman, it's been three years or so, Gavin, since you and I lasted this, which"
+    },
+    {
+      "timestamp": 114,
+      "text": "当时，我对你们的故事和你们要打造的东西非常着迷。那时候我对芯片了解不多。我正在考虑投资这家公司，所以我打电话给每一个我能想到的可能给我意见的人。当时的基本共识是：这类公司不是年轻人能做的。",
+      "original": "which is nuts. And at the time, I was just wildly intrigued by your story and what you were gonna build. I didn't know a lot about chips at the time. I was considering investing in the company, and so I was calling everyone I could conceive of that could give me an opinion or something. And at the time, basically the consensus was, these kinds of companies are not built by young people."
+    },
+    {
+      "timestamp": 134,
+      "text": "半导体行业里，最好的公司都是由四五十岁、拥有完整职业生涯经验、了解所有问题、流过多次片的人创立的。二十出头的年轻人不可能做到，这行不通。这反映了一个主题，那就是没人相信我们。当然，现在情况已经发生了很大变化。你只要在走廊里走走，和选择来这里工作的人聊聊就知道了。",
+      "original": "That the semis world, the best companies are founded by 40, 50-year-old people that have had a whole careers worth of experience have learned all the problems, have shipped multiple chips. 211-year-olds are like not going to do this. It's just not going to work. It was indicative of a theme which was nobody believes in us. That's obviously changed a lot now. You know, just walk the halls and talk to the people"
+    },
+    {
+      "timestamp": 154,
+      "text": "但在早期，这感觉像是你必须直面的事情。面对行业内的既有企业和所有人——人们、投资人以及其他各方——都不相信你，那是什么样的感受？这种经历对你们以自己的方式打造公司产生了怎样的影响？它带来了什么样的改变？",
+      "original": "that have chosen to come work here. But in the early days, it felt like this was something that you had to face down. What was that like facing that down where a set of incumbents and an industry were the people and investors and everyone else sort of didn't believe in you? And what did that anneal in you to build the company the way that you are? Like, what was the impact of that?"
+    },
+    {
+      "timestamp": 173,
+      "text": "我认为，要相信自己能打造出比以往所有 AI 芯片都更好的芯片，并以史无前例的速度建立一家公司来实现它，需要某种程度的天真。而我们恰恰有这种天真。但很多时候我们会问：为什么这不可能？并且认真地去推敲。结果发现，每个人的回答都局限于一系列已经不再成立的约束条件。",
+      "original": "I think there's a certain level of naivety required to think that you could build a chip better than every other AI chip ever built, and build a company to do it way faster than ever has been done. And we have the naivety. But there's many times where we would say, why isn't this possible? And you know, really push on it. And it turns out that everybody's answers are extremely siloed to a set of constraints"
+    },
+    {
+      "timestamp": 196,
+      "text": "事实上，整个半导体和数据中心产业都是建立在“缓冲冗余”之上的。我的意思是，技术栈的每一个环节——从 EDA 工具、电源模块、电路板，到芯片设计和标准单元——一切都是为了通用性而设计的，不仅仅是在数据中心，还包括边缘 IoT 等各种场景。",
+      "original": "that aren't true anymore. And the reality is the entire semiconductors and data center industry is built on buffer. And what I mean by that is every part of the stack from the EDA tools, to the Power modules, to the Circuit boards, to the chip design and the standard cells, everything is built to be general purpose for everything, not just in the data center, but IoT on the edge and so forth."
+    },
+    {
+      "timestamp": 218,
+      "text": "当你有一个真正想为之设计的特定用例时，你就可以大幅改变这些约束条件。我举一个非常简单的例子，虽然并非只有我们这样做：你非常关心的一个指标是芯片的时钟频率，它与系统的吞吐量成正比。当你针对不同时序进行微调时，在流片时实际能够运行的时钟频率，有一个叫做“工艺角”的概念，即在此时钟频率下芯片能在什么温度范围内运行。",
+      "original": "And when you have a specific use case you're really trying to design for, you can change the constraints a lot. And I'll give you just a very simple example that we're not the only one who does, which is one of the things you care a lot about is the clock speed of your chip. It's proportional to the throughput of your system. when you are doing fine off for different timing, what clock speed you're actually going to be able to run on when you tape out your chip, there's this concept called corners, which is what temperatures are you going to be able to run at this clock speed."
+    },
+    {
+      "timestamp": 242,
+      "text": "许多这类 EDA 工具的默认配置都假设你会在极低的温度下运行芯片。我不知道你怎么想，但我从来没见过里面有冰块的 AI 数据中心。所以我们完全可以确信，我们的芯片不需要在零摄氏度下全速运行。实际上，它们几乎从不会在 80 摄氏度以下运行。",
+      "original": "The default configurations for a lot of these EVA tools assume that you're going to be running your chips in freezing temperatures. Now I don't know about you but I've never seen an AI data center with ice in it. So you know we can feel pretty confident that our ships don't need to run at full speed at zero degrees Celsius. In fact like they're never really going to be running below 80 degrees Celsius anyway."
+    },
+    {
+      "timestamp": 260,
+      "text": "仅仅因为知道这是一个无关紧要的约束，我们就可以在整个系统中做出大量改动。这只是其中一个很简单的例子，还有很多其他例子，你在这里提升 20%，那里提升 50%，别处翻倍，这些提升叠加起来，就构成了一个在推理方面可以极大超越的系统。我觉得我们遇到了两类人。有些人完全凭经验直觉做判断。",
+      "original": "And just by knowing that that's a constraint that doesn't matter, we can make a ton of changes throughout the entire system. That's like a very simple one, but there's many more that you get 20% here, 50% there, 2x here, and these compound to a system that can be radically better for inference. I think you found two kinds of people. There are some folks who went purely on heuristics."
+    },
+    {
+      "timestamp": 278,
+      "text": "“年轻创始人想打败世界上最大的公司的性能？不可能。你说什么我都不会改变主意。”但另一些人当然也持怀疑态度，但会说：好吧，我愿意花时间、做功课去验证。这实际上是可能的。比如，我们最早期的支持者之一就是马克·罗斯。",
+      "original": "Okay, young founders, they can go beat the biggest company in the world of performance. It cannot happen. And there is no thing you could go say to me that would make me change my mind. But there's also people out there who are of course skeptical. For no more, I'm going to go ahead and say, I'll spend the time. I'll do the work. And it is actually possible. Like for example, one of our earliest, earliest supporters was Mark Ross."
+    },
+    {
+      "timestamp": 302,
+      "text": "马克是一位非常资深的半导体专家。他曾担任赛普拉斯半导体的 CTO，那家公司以 90 亿美元被收购。我们见到他的时候，只是几个待在一间小办公室里的年轻人。我们去找他说：嘿，你想不想一起打造推理硬件？我们认为我们可以比英伟达快得多。马克说：不，你们做不到。这行不通。",
+      "original": "And Mark was a very prestigious civic and doctor expert. He used to be a CTO at Cypress Sembing, vessel for $9 billion. And when we met him, we were just a couple of guys in an indoor room. And we came to him and say, hey, you want to go build hardware for inference? We think we can be much faster than in India. And Mark's like, no, you can't. It will not work. But he won't even convince me if you write a white paper, if you had been billed a functional"
+    },
+    {
+      "timestamp": 326,
+      "text": "不过他说，如果你们写一份白皮书，或者做一个功能仿真，能说服我，我可以考虑。于是经过许多不眠之夜，我们回去找马克说：嘿，这是仿真结果，你觉得怎么样？他说：嗯，这真能跑通。但要做这样的公司，你们需要大量资金，至少 300 万美元才能起步。他帮我们启动了公司，之后我们又筹集了更多的资金。然后他再一次感到惊讶，并且继续加大了投入。",
+      "original": "simulation. And that showed me. And so after a lot of very low nights, when back to Mark and said, hey, here's a simulation, what do you think? And he was like, huh, this works. But to go do a company like this, you'll need a large amount of capital. And at least $3 million even to get up, he started me. up and raised a lot more after that. And then he was, again, surprised, but got more"
+    },
+    {
+      "timestamp": 349,
+      "text": "参与进来。后来他成为了顾问，一名半职顾问，随着他们看到越来越多的开发进展，最终成为了全职首席技术官。总的来说，我认为这个差距经过了非常严格的筛选。有些人无论如何都想坚持自己是对的。有些人则追求真相，会说：当然，我是怀疑的，但我会自己去核实那些数据。如果我能",
+      "original": "involved. And then he became an advisor, a half-time advisor, and eventually a full-time CTO as they saw more and more of the development progress. And I think in general, this gap is only as filtered really heavily. Folks who want to go ahead and be right-regardless. Folks who want to be a very true seeking and say, sure, I'm skeptical. But I will go ahead and work with the numbers myself. And if I can"
+    },
+    {
+      "timestamp": 371,
+      "text": "证明这是可行的，那就让我们把它造出来吧。你们在这个系统构建方式上所做的种种押注，让我非常感兴趣。因为现在有很多人都在尝试做这件事——打造能在大规模推理服务中表现更好的新芯片——全世界都想知道人们在构建新AI芯片时采用的研究方法和不同的架构方案。",
+      "original": "us to get by this is possible. Well, let's go build it. The specifics that you've made bets on, the way that you built this system are immensely interesting to me. And because so many people are trying to do this now, build new chips that will do a better job of serving inference at massive scale, the world is interested in the research approaches, the different architecture approaches that people are taking to building a new AI chip."
+    },
+    {
+      "timestamp": 398,
+      "text": "我希望你先描述一下这个东西是什么，它能做什么。但也许更有趣、更重要的是，你们经历了怎样的过程来决定押注什么、发明什么技术。并把这些与你在市场上看到的其他人的做法进行对比。好的，我想可以从产品说起。我们不仅仅是在造一颗芯片。",
+      "original": "And I'd love you to just start by describing what this thing is, what it does. But maybe more interestingly and more importantly, the process that you went through to decide what bets to take, what technologies to invent. And comparing contrast those with what you've seen the rest of the marketplace try to do. Yeah, I think that you can start with the product. We're not just building a chip."
+    },
+    {
+      "timestamp": 421,
+      "text": "我们是在构建一套完整的推理解决方案。这意味着一个机架，意味着芯片，意味着给芯片供电的电源系统，意味着芯片所在的电路板，意味着芯片之间互相通信的互连，还意味着大规模量产这些机架。实际上，生产本身就是产品。在思考我们如何获得优势时，运行推理有两个关键部分。",
+      "original": "We're building a full infert solution. And that means a rack. That means the chip, that means the power delivery into the chip. That means the board in which it sets, that means the interconnect, I was to talk to each other. That means the production for this massive volume of racks. Really the production is the product. When we think about how we get our advantage, there are two key parts of running inference."
+    },
+    {
+      "timestamp": 440,
+      "text": "一个是预填充，一个是解码。我们有两项关键技术，两者都会提到。预填充是读入海量的文本，解码则是利用这些数据生成下一个token。运行预填充时，你的任务不是去预测token，文本你已经知道了。你的任务是让模型的记忆——也就是我们所说的KV缓存——进入正确的状态。",
+      "original": "There's pre-fill and there's decode. Now, we have two key tech mentioned both of these things. Pre-fill is reading in a huge volume of text, and decode is then using that data and generate alt-potocons. When you go out and run pre-fill, your key job is not to go predict tokens. You already know the text. your job is to go and get the model's memory, what we call it's KV cache into the right state."
+    },
+    {
+      "timestamp": 461,
+      "text": "然后你就可以用同一个KV缓存来运行解码。所以我们经常做的是所谓的PD分离，也就是预填充与解码分离。你会让一个集群来运行这些预填充任务，然后把这些模型记忆，也就是KV缓存，传输到解码集群，再用那个集群来生成下一个token。这有点像先给枪装弹，然后再开火，",
+      "original": "Then you can go ahead and run Dcode with that same KV cache. So what we will often do is we call PD disaggregation, pre-filled Dcode disag. You will have more cluster assurface, running these pre-fills. You'll then transfer those model memories to those KV caches over to the Dcode cluster and then go ahead and use that cluster to go to the next tokens. To sort of like loading the gun and then firing it,"
+    },
+    {
+      "timestamp": 483,
+      "text": "如果用最简单的方式来理解的话。是的，没错。就是让模型记住正确的东西，然后利用这些东西去执行任务。人们对这个市场的思考往往有点懒，他们会问：你是预填充芯片还是解码芯片？你是HBM芯片吗？SRAM芯片？3D DRAM芯片？你用光互连还是铜互连？",
+      "original": "like if I think about it in super simple terms. Yeah, you got it. getting the models to remember the right things, and then using those things to go do tasks. Kind of the people think about this market a bit lazily, or they say, are you pre-full chip, are you deco chip, are you deco chip, are you an HPM chip, are you an SRAM chip, are you 3DDRAM chip, are you using optics, are you using copper."
+    },
+    {
+      "timestamp": 500,
+      "text": "我们在创办这家公司时，只是想搞明白为什么这么多极其聪明的人在这些不同方向上工作。我们认真研究过各种架构，比如配置一大堆DDR内存、构建共享内存池，以及研究先进封装来突破“海岸线问题”。我们也研究过诸如在计算die上面堆叠内存die之类的方案。在这个过程中，我们意识到天下没有免费的午餐。",
+      "original": "When we started this, we just wanted to understand why extremely smart people were working on these different directions. We seriously looked at architectures like having bunch of DDR memory and like a shared memory pool and looking at advanced packaging to basically break out of the shoreline. We looked at things like those are ways to put memory dies on top of compute dies. In doing so, we realized that there's no free lunch."
+    },
+    {
+      "timestamp": 520,
+      "text": "一切都有取舍，对吧？3D DRAM有散热问题，有供应链问题，你得搞定混合键合，得搞定算力，而且最后你就成了一颗解码芯片。所以我们在预填充和解码两端把所有方案都过了一遍。在这个过程中，我们发现有几个设计空间从来没有人认真探索过，因为它们从未在AI芯片中被尝试过。",
+      "original": "Everything has a trade off, right? 3D DRAM, you have a thermal issue, you have a supply chain issue, you have to figure out hybrid bonding, you have to figure out the flops, and now you're a decode chip. So we went through everything, both on the pre-foil and the decode side. In doing so, we realized there's a few design spaces that nobody had seriously tried to explore because they were never done in AI chips."
+    },
+    {
+      "timestamp": 538,
+      "text": "然后我们问自己，真正最重要的指标到底是什么？在预填充这一侧，关键就是算力以及算力密度。人们经常把FLOPS当作一个宣传数字来谈，但实际上，你应该关心的是运行真实工作负载时能获得的算力。有一个概念叫MFU，也就是模型算力利用率，它的意思是，对于每",
+      "original": "And we asked ourselves, what are the actual metrics that are going to matter the most? On the pre-foil side, The thing that matters is flops and flops density. And people talk about flops often as a headline number, but in reality, you should care about the flops you're getting when you're running real workloads. There's this concept called MFU or model flops utilization, which is, you know, for every"
+    },
+    {
+      "timestamp": 557,
+      "text": "一颗宣传的峰值算力，你实际能用上多少？在GPU上，取决于工作负载，你通常只能获得20%到50%。而且可以证明的是，你根本不可能跑到100%，因为存在散热问题——随着算力利用率的提高，有更多晶体管在开关，功耗也会增加，芯片会自我调节，",
+      "original": "peak flop advertised, how many cents on the dollar are you actually getting? And on GPUs, you often get somewhere between 20 and 50 percent depending on the workload. And actually, you can provably not run at 100 percent because you have a thermal issue, where as you increase the flop utilization, you have more transistors going on and off, you draw more power, and the chip will self-regulate"
+    },
+    {
+      "timestamp": 579,
+      "text": "降低自己的时钟频率，以免过热。所以，在研究推理时我们说，如果我们想要多得多的算力，想要跑到高得多的吞吐量，那么在考虑往芯片里加算力之前，我们必须从根本上先解决散热问题。如果今天我只是往GPU或其他AI芯片里塞更多算力，我实际上并不会获得更高的性能，",
+      "original": "and actually lower its clock speed to make sure it doesn't overheat. So, as we looked at inference, we said if we want way more flops because we want to run at way higher throughputs, we fundamentally need to solve the thermal problem before we even think about adding flops to the chip. If I just add more flops to a GPU today or another AI chip, I'm not actually gonna get more performance"
+    },
+    {
+      "timestamp": 596,
+      "text": "因为它只会遭遇散热降频。所以从根本上讲，这个问题的核心就是所谓的平方律缩放概念，也就是电压与功耗成平方关系。如果我把电压翻倍，功耗就会变成4倍；如果我把电压减半，功耗就会降到四分之一。于是我们问自己：我们怎么才能以低于1伏的电压运行？我们和很多人聊过这个问题。",
+      "original": "because it's just gonna thermal throttle. So fundamentally, the essence of that is this concept of the Nard scaling, which is voltage is quadratically proportional to power. So if I 2x my voltage, my power goes up by 4x. If I come my voltage in half, my power goes down my quarter. So we asked ourselves, how could we run voltages lower than GPS? And we talked to a lot of people about this."
+    },
+    {
+      "timestamp": 616,
+      "text": "辍学之后我们飞到硅谷，向几十位这些不同芯片公司的半导体从业者请教他们是怎么做到的。而我们得到的答案是：做不到。你不可能用低于1伏的电压运行。这让我们非常不满意，因为很多其他行业的芯片都运行在低于1伏的电压下。比特币矿机运行的电压",
+      "original": "We flew out to Silicon Valley after dropping out and basically asked the dozens of people and semiconductors at all these different chip companies how they did it. And the answer we got was like, you can't. You can't run a voltage is lower than GPS. And this was very dissatisfying because there was many different industries of chips that run at voltages lower than GPS. Bitcoin miners run that under a quarter"
+    },
+    {
+      "timestamp": 634,
+      "text": "还不到1伏方案的四分之一。所以这在物理上显然是可行的。问题在于，是不是GPU架构本身存在某些问题，使它无法在这些低电压下运行？我们长时间研究这个问题之后，创造出了一种以低得多的电压运行的新机制，一种新型供电方式，我们称之为低电压推理。我们认为未来所有的AI芯片",
+      "original": "of the voltage of GPS. So this is obviously physically possible. The question is, are there issues with GPU architectures that make it unable to run at these voltages? And when we looked at the problem for a long time, we were able to create a new mechanism of running at much lower voltages, a new type of power delivery that we call low voltage inference. And we think all AI chips in the future"
+    },
+    {
+      "timestamp": 653,
+      "text": "都将是低电压芯片。它们将不得不在同样的硅片面积里塞进多得多的算力，并且在不会散热降频的情况下以低得多的电压运行。这是预填充方面的情况。而解码，则完全是一场内存游戏。内存带宽越大，你就能越快地加载模型、越快地加载KV缓存，从而为每个用户提供更高的每秒token数。我们认为人们在这一点上问错了问题。",
+      "original": "are gonna be low voltage chips. They're gonna have to cram way more flops in the same silicon area and without thermal throttling run at way lower voltages. So that's pretty so. For decode, it is all a memory game. More memory bandwidth. You can load the model faster, load the KD cache faster, and serve more tokens per second per user. We think people ask the wrong question here."
+    },
+    {
+      "timestamp": 673,
+      "text": "人们经常问：你的芯片上有多大的内存带宽？真正应该问的是：你的整个纵向扩展集群上有多大的内存带宽？我们能做到的是，大幅增加带宽，并大幅降低芯片间互连的延迟，这使我们能够以高得多的速度服务模型，因为你可以把整个纵向扩展集群的SRAM和HBM当作一个统一的资源池来使用。",
+      "original": "People often ask, how much memory bandwidth is on your chip? Should be asking how much memory bandwidth is on your full scale up cluster. What we're able to do is add way, way more bandwidth and a much lower latency for the chip to chip two are interconnects, it allows us to be able to go serve, models at this much higher speed because you can go use the SRAM and the HBM from the full scale up cluster as a single pooling"
+    },
+    {
+      "timestamp": 698,
+      "text": "这就是我们的第二个关键技术押注。它将被称为集群级内存。如今的 GPU 上，集群内存带宽的利用率往往非常糟糕，因为数据从一个 GPU 跳到另一个 GPU 的时间极其漫长。举例来说，在 Blackwell 芯片上，点对点传输大约需要 4000 纳秒。这意味着如果你采用 AD X TP 配置，每用户每秒生成的 token 数的提升将远远达不到 AD X 的量级。",
+      "original": "and that's our second key technical bet. That will be called cluster scale memory. And on GPUs today, the cluster memory band was often very badly utilized because the time to go hop from one GPU to another is extremely long. For example, on black well chips, it can be about 4,000 nanoseconds to go point to point. And that means that if you go ahead and go to an ADX TP setup, you will get way, way less"
+    },
+    {
+      "timestamp": 722,
+      "text": "而我们做的是构建了完全自研的定制互连协议栈。也就是说，我们把以太网第二层以上的所有东西都进行了全定制开发，从而能够实现远远更好的延迟，并在这方面持续突破。我们可以把这个延迟降低超过 5 倍。这让我们能够更加高效地利用其他芯片的内存。",
+      "original": "than an ADX improvement in your Tokus per second per user. And what we did is built our own totally custom interconnect stack. I mean, you took everything above the second layer of Ethernet, built a full custom, and we can go out and do far-forward better latencies and advance this way too. We can go ahead and cut this by more than a factor of 5x. And that allows us to then use the memory of other chips much more effectively."
+    },
+    {
+      "timestamp": 745,
+      "text": "当你扩大世界规模时，每 token 的耗时就会不幸地上升。是的，考虑到这些架构都是在 ChatGPT 出现之前设计的，这并不令人意外。所以如果我们要为现代工作负载打造一款芯片，它看起来会非常不同。我们组织算力的方式、电压域的设计、供电网络的设计都会截然不同，封装方式",
+      "original": "you scale the world size, you're a time per token, you're a down unfortunately. Yeah, and it's not that surprising given all these architectures were built before Chan TpT. So if we're trying to build a chip for the modern workloads, it's going to look very different. The way we organize our flops, the way we do our voltage domain, the way we do our power plans are going to look super different, the way we do the packaging"
+    },
+    {
+      "timestamp": 764,
+      "text": "也会截然不同，板卡设计也会不同，而在解码端，我们连接一切的方式也将大不相同。所以我们现在正在推出第一代低压推理技术，其工作电压低于任何其他 AI 芯片的一半。如果把视野拉远，为什么这如此重要？",
+      "original": "is going to look super different, the way we do the board design is going to look different, and then the decode side, the way we connect everything is going to look very different. So we're now bringing forward our first generation of this low voltage inference technology, which is running at under half the voltage of any other AI chip. If you zoom all the way out, why is this so important?"
+    },
+    {
+      "timestamp": 782,
+      "text": "为什么实现更高的吞吐量、更低的每 token 成本、更好的每瓦 token 数——这些整个行业将越来越多地讨论的指标——为什么从更长远的十年视角来看，这会成为科技世界的瓶颈？我们都知道供给端目前是个大问题。我认为这归根结底在于生产力。我们正处于文明史上一个非常有趣的时刻：",
+      "original": "Like why is the delivery of much higher throughput, much lower cost per token, better tokens per watt? Like all of these metrics that the universe is going to start talking about more and more. Everyone knows the supply set of the equation is a big problem right now. Why is this in the bigger picture looking at a decade, the bottleneck in the technology world? I think it comes down to productivity where we are at this extremely interesting moment in"
+    },
+    {
+      "timestamp": 807,
+      "text": "真正的人工智能出现了，不是科幻小说里的东西，而是这些模型能够解决大多数人类无法解决的问题。它将催生新的科学发现，带来即时可及的医疗保健和即时可及的教育。而现在的关键就在于，能够有多少人同时使用它，能够有多少产品同时提供这种服务，以及完成不同任务的速度。所以当你",
+      "original": "history of civilization where there is real artificial intelligence, not like sci-fi stuff, but like these models can solve problems that most humans can't, and like it's going to create new scientific discoveries, it's going to create instant access to medical care, instant access to education. And now it's just about how many people can use it at the same time, how many products can serve this at the same time, and also the speed of doing different tasks. So when you"
+    },
+    {
+      "timestamp": 829,
+      "text": "考虑实际耗时（wall clock time）时，如果一个智能体在一定的模型质量下，通过推理时计算需要一年才能完成某项任务，那么如果你的解码速度快得多，就可以把这一年压缩成一个月。这样，科学创新的速度和技术普及的速度都会大大加快。第二点是并发性：今天，让十亿人",
+      "original": "When you think about wall clock time, if we can take an agent that can run at a certain model quality and could take a year to solve a certain task using inference time compute, if you have way faster decode speed, you can compress that into a month. So the amount of scientific innovation and the amount of actual proliferation of technology will happen much faster. And in the second part is concurrency, where today it's just not possible for a billion"
+    },
+    {
+      "timestamp": 852,
+      "text": "同时使用这些模型根本不可能。最终，有些人会被降级，有些人的模型会变慢，有些人则完全无法访问硬件。几年之后，将会有巨型模型服务数十亿用户。我们今天还处于人工智能的早期阶段——在全球范围内，使用 AI 模型付费计划的用户也只有几百万。",
+      "original": "people to use these models concurrently. Ultimately, some people are going to get downgraded, some people's model is going to be slower, some people just won't be able to access the hardware. A few years from now, there's going to be giant models serving billions of users. We're very much in the early innings of AI today where the paid plans, there's only a few million users in the world using paid plans of AI models."
+    },
+    {
+      "timestamp": 869,
+      "text": "也就是说，全球只有千分之一的人口真正在使用这些东西。所以如果你想服务如此巨大的规模，很多东西都会改变。其中之一就是相互通信的芯片数量。人们通常在训练的语境下思考这个问题：你有这些巨型训练集群，",
+      "original": "So we're at 1 1,000th of the global population actually using this stuff. So if you want to serve a giant scale, a lot of things change. And one of them is the number of chips that communicate together where people usually think about this in the context of training. You have these giant training clusters. You have classes with over 100,000 GPUs that are all networked together."
+    },
+    {
+      "timestamp": 886,
+      "text": "有超过 10 万块 GPU 全部联网在一起的集群。而在推理端，今天人们通常把它看作一个 8 芯片集群，或者最多把 NVL72 当作扩展域的规模。但很快，这就会变成数千甚至数万块芯片。而要获得最高的性能，芯片之间传输数据所需的时间——这个基本原语——比目前人们所认识的要重要得多。",
+      "original": "And the inference side, today people usually think about it as an 8-chip cluster, or maybe just, you know, NVL72 as the scale up domain. But very quickly, this is going to become thousands of chips and tens of thousands of chips. And the way to get the most performance there, the time between sending data from one chip to another, that primitive matters way more than is getting credit right now."
+    },
+    {
+      "timestamp": 907,
+      "text": "所以当我们考虑为系统优化内存带宽时，必须考虑这些芯片之间的通信速度有多快。因为如果它们只能跟自己高速通信，而与其他芯片通信非常缓慢，我们就无法真正以每秒 1 万、2 万 token 的速度来服务巨型模型。所以我们需要在整个",
+      "original": "So when we think about optimizing memory bandwidth for the system, you have to think about how fast these chips can communicate together, because if they can only communicate really quickly with themselves and very slowly with other chips, We're not going to actually be able to serve giant models at 10,000, 20,000 tokens per second. So we need multiple orders of magnitude of infrastructure brought out throughout the entire"
+    },
+    {
+      "timestamp": 926,
+      "text": "技术栈中实现多个数量级的基础设施提升，从晶圆到瓦特，从晶体管到 token，才能真正把这一切带给世界。而且我觉得，看看大多数其他商品，比如 iPhone，它们已经进入了规模经济：更多的钱并不能买到更好的 iPhone，无论你是亿万富翁还是普通美国人，买的都是同一款手机。而 token 还不是这样。我们仍处于非常早期的阶段，一个",
+      "original": "stack, from the wafer to the watt, transistor to the token to actually bring this stuff to the world. And I think that you look at most other goods, like the iPhone for example, they've gotten into this economy as a scale, or as a result, more money does not really buy a better iPhone that if you're a billionaire or if you're just the average American, you buy the same phone. And tokens aren't like that yet. We are still in the very early days, where the"
+    },
+    {
+      "timestamp": 950,
+      "text": "相对小规模的内部作坊在某种程度上手工打磨这些 token，就像文艺复兴时期的手工螺丝一样。而我想要生活的，是一个 token 的制造拥有与 iPhone、汽车或其他任何产品的制造相同的规模经济的世界。我认为这是巨大的解锁之一，能让一大群人用上最高质量的模型。",
+      "original": "internal purpose system, relatively small one, is kind of hand crafting these tokens, like they may have screws back in the Renaissance. And I wanted to live in the world where you have the same economies of scale for token making that you do for making say iPhones or cars or anything else. I think that is one of the huge unlocks that allows a huge group of people to go use the best quality models."
+    },
+    {
+      "timestamp": 973,
+      "text": "规模经济让资本主义变得非常……怎么说呢，公平。我认为这能让同一种产品进入许许多多不同人的手中，并且能够服务比单个扩展集群多得多的用户。它也让你在成本和服务方面更接近那个目标点。是的，而且有些产品如果速度慢就根本没法用。",
+      "original": "the scale have all made capitalism very, I don't know, fair. I think that allows you to go ahead and have the same product in many, many different hands. And you're able to go then to serve way more users than a single scale up cluster. It allows you to get closer to that point for Coke and serving too. Yeah, and also just certain products aren't usable if they're slow. So if you want to serve coding models"
+    },
+    {
+      "timestamp": 993,
+      "text": "比如你想提供编程模型，并且想让人们真正去用它们，就需要达到一定的每秒 token 数。所以问题就是：在保持每 token 速度的前提下，我能同时服务多少用户？你基本上只能在“关闭一大部分人使用这些服务”和“所有人体验变差”之间做选择。所以从根本上说，你需要找到办法",
+      "original": "and you want people to actually use them, like there's a certain number of tokens per second you need to hit. So the question is, while maintaining that per token speed, how many users can I serve at the same time? And you can basically decide, I'm gonna shut off a bunch of the world from using this stuff, or everyone's gonna get a worse experience. So fundamentally, you need to find ways"
+    },
+    {
+      "timestamp": 1010,
+      "text": "把这条曲线往外推，这就是为什么新硬件面临如此大的压力。我想花点时间退后一步，听听你们两位是如何想出这个点子并创立这家公司的故事，然后聊聊创业过程中的经历。因为我认为通过这样做，我们能理解你们为公司构建的这套体系，它将能够驱动后续的几代产品。",
+      "original": "to push out the curve, and that's why there's such a pressure for new hardware. I'd like to take some time to step back and hear both of your stories for how you came to this idea in this company, and then kind of walk through what it's been like to build it, because I think in so doing, we'll understand the system that you've built for the company itself, that will then be able to power subsequent generations"
+    },
+    {
+      "timestamp": 1031,
+      "text": "产品，来应对我们即将迎来的疯狂推理需求。Rob，也许从你开始，你想从多早说起都行。我其实很好奇的是你们俩的个人故事——说实话，我最早听到你们其中一位的内容，其实就是多年前你的个人经历，当时真的让我震撼不已。我最感兴趣的是你的动力",
+      "original": "of products like this one for this crazy inference feature that we're staring down. Rob, maybe starting with you, just take it however far back you want. But what I'm curious about and your personal story was, actually the very first thing I ever heard from either one of you was your personal story many years ago now which really kind of blew me away. I'm most interested in your motivation"
+    },
+    {
+      "timestamp": 1050,
+      "text": "——归根结底，是什么让你今天站在这里做这件事。对我来说，这要追溯到高中时期。我这一生中有过不幸，也有过幸运，而那是我人生中最艰难的时刻之一。高二那年结束时，我在一次武术锦标赛上受了伤。第二天，我不知怎么就没办法走路了。我以为是骶髂关节出了什么问题，于是去做了物理治疗，",
+      "original": "ultimately for being here doing this thing. It starts back actually in high school for me. I've been very unlucky and lucky at different points in life. This is one of the tougher times. At the end of my sophomore year of high school, I got injured at a martial arts tournament. The next day, it couldn't walk for some reason. I thought it was something wrong with my SI join or something, I went through physical therapy,"
+    },
+    {
+      "timestamp": 1069,
+      "text": "做了各种扫描检查，但医生们一直查不出原因。后来他们终于在核磁共振成像中发现我背上有一个很大的肿块，并告诉我那是一个肿瘤。第四期骨癌——他们说我存活率不到30%。那是一场持续两年的噩梦：疯狂的化疗、手术、重新学走路。经历过这样的事情，会彻底改变你对人生的视角",
+      "original": "I did different types of scans, they couldn't figure it out. And eventually they found this big bump on my back and in MRI and told me it was a tumor. Stage 4 bone cancer was told I had under 30% chance to survival. It was like a two-year crazy chemotherapy, surgery, learning the walk again, experience. And when you go through something like that, It changes the over-tune window of human experience"
+    },
+    {
+      "timestamp": 1090,
+      "text": "，让你真正懂得什么才是重要的。你也会问自己：如果有机会活下去，你打算做什么？想要熬过那样的经历，你必须心怀希望。我一直都知道，如果我挺过来了，我想做一些影响深远的事。之后我花了几年时间才想清楚那到底是什么。",
+      "original": "and makes you appreciate what actually matters. And you also ask yourself, what are you gonna do if you have the chance to live? If you actually wanna get through something like that, you need to be hoping for something. And I always knew I wanted to do something very impactful if I had the chance to get through it. And it took me a couple of years to figure out what that was going to be."
+    },
+    {
+      "timestamp": 1107,
+      "text": "与此同时，我上了大学，认识了许多做酷炫技术的朋友。AI模型让我极度兴奋，尤其是GPT-3问世之后。我当时就想：哇，这是第一个多少能“说英语”的模型，这些东西会变得越来越聪明。接着GPT-4发布了，还有一个GPT-4V，那是第一个支持上传图片的模型。",
+      "original": "And at the same time, as I got to college and met a bunch of other people, building cool tech, I got extremely excited by AI models, especially once GPT-3 came out. And I was like, wow, this is the first model that can kind of speak English. And these things are gonna get really smart. What happened was when GPT-4 came out, there was GPT-4-V, which was the first model with image uploading."
+    },
+    {
+      "timestamp": 1126,
+      "text": "于是我翻遍了我的手机相册，找到一张确诊前拍的、背上带着那个肿块的照片。我对ChatGPT说：嘿，假设你是一位专家医生，有个病人来找你，说背上长了这个肿块，可能是什么？它立刻回答：这可能是肿瘤，你应该去做核磁共振，并马上就医。我当时就愣在那里，一动不动。",
+      "original": "So I went through my camera roll and I found a picture of my back with this bump on it before I was diagnosed. And I said, hey, chat GPT, pretend you're an expert doctor, a patient comes in and they says they have this bump on their back, what could it be? And it immediately says like, this could be a tumor, you should get an MRI and immediately go to the doctor. And I just kinda sat there still."
+    },
+    {
+      "timestamp": 1146,
+      "text": "要知道，当年查明这个花了我六个月。而昨天这个功能还不存在，今天就有了。我去给父母演示，结果收到了一条通知：“你今天的图片额度已用完，需要升级到Pro套餐。”我心想：天哪，这将改变一切。而我们显然还没有足够的基础设施来支撑这种需求。真正能加速把这项技术大规模推向世界的事情屈指可数，",
+      "original": "It was like, that took me six months. And yesterday, this feature wasn't there. Today it's here. I go to show my parents, and I got this notification being like, you're all out of image credits today. You need to get a pro-flan. And I was like, holy crap, this is gonna change everything. And we clearly don't have the infrastructure to serve it. And there's very few things you can work on"
+    },
+    {
+      "timestamp": 1166,
+      "text": "而这正是其中之一。有很多非常聪明的人在做模型。晶圆厂看起来也许够不着，但所有硬件似乎都是在ChatGPT出现之前设计的。每一块GPU、每一块TPU、每一颗服务这些模型的AI芯片，本质上都是在这之前造出来的，只是经过改装来支撑这些现代模型。",
+      "original": "that can actually bring this technology at scale to the world faster. I mean, there's like plenty of people that are super smart working on models. The fab seemed maybe unreachable to work on, But it seemed like the hardware was all designed before ChatGPT. Every GPU, every TPU, every AI chip that was serving these models were just fundamentally built before this and are retrofit to serve these modern models."
+    },
+    {
+      "timestamp": 1188,
+      "text": "接下来会涌现出一整套全新的架构。还有什么比把这技术带给每一个人更激动人心的事呢？与此同时，还有另一个完全不同的角度。当时我在运营一个叫Prod的创业孵化器，孵化了许多公司，其中包括最早期的Cursor和Anysphere——后来合并了——还有Baseten、Etched等等，一批其他公司。",
+      "original": "There's going to be an entire new wave of architectures that came out. And what a more exciting thing to work on than bringing this to everybody. Very different angle at the same time. I was running a start-up incubator called Prod, which is incubated a bunch of different companies. Some of the earliest ones being cursor in any sphere, which merged and Mccore and etched went through it, a handful of others."
+    },
+    {
+      "timestamp": 1205,
+      "text": "当时是2022年左右，随着这些模型越来越聪明，我发现所有这些公司都把融来的钱全部花在算力上。我在做自己的项目时突然意识到：天哪，我想做的所有产品，光是推理费用每年就要花掉数千万美元。这样下去是撑不住的。",
+      "original": "At the time, as these models were getting smarter, it was, yeah, 2022, I was realizing all of these companies are spending all the money they raise on compute. And I had this realization as I was working on some of my own stuff that like, oh my god, all the products I want to build are going to cost tens of millions of dollars a year in inference. This is not going to be tenable."
+    },
+    {
+      "timestamp": 1222,
+      "text": "每家软件公司的成本结构中，新增用户的边际成本不会再是零了，而是会相当高，并且是推理的函数。而且随着人们越来越多地使用编程智能体，每个业务的天花板也将取决于推理。所以从根本上说，推理将会变得极其重要。",
+      "original": "Like the cost structure of every software company in the COGS is not going to be like zero anymore for an incremental user. It's going to be like quite high and it's going to be a function of inference. And then the apex of every business is going to also be in front as people use more and more coding agents. So fundamentally, it seems like inference is going to be really important."
+    },
+    {
+      "timestamp": 1239,
+      "text": "而且我感觉，我们正处在一个为期十年的进程中——推理将成为世界上最大的市场。所以想想看，十年后，如果会出现那些巨型项目，数据中心里的一切在今天根本还没被设计出来，那我们就该挑一件事，现在就开始干。事情大概就是这样开始的。没错。不过我也很想听你",
+      "original": "And it feels like we are on a decade March for inference to become the biggest market in the world. So when you think about that, 10 years from now, if there's going to be these giant projects where everything in that data center fundamentally hasn't been designed today, we should go pick something and work on it. That's kind of how it got started. Yeah, but I'm really excited for you"
+    },
+    {
+      "timestamp": 1256,
+      "text": "讲讲你自己的故事——大概也得追溯到高中早期，甚至更早，一直讲到时间线上你最爱的那条帖子，它最终促使你立志从哈佛辍学并创办这家公司。我的第一份工作是在一家叫X-NOR的公司做内核开发。当时我17岁，而未成年人没法签署有法律约束力的合同，所以只好走了一遍传统的CIA流程。",
+      "original": "to go back about as far, probably early in high school, maybe even earlier, until your favorite hash on the timeline that ultimately led to your ambition to drop out of Harvard and start this company. My first job ever was at a company called X-NOR, where I did a kernel development. I was 17, and a 17-year-old can't sign a legally binding contracts. So I had to then go ahead and do a traditional CIA."
+    },
+    {
+      "timestamp": 1277,
+      "text": "然后他们让我坐下来，说：Gavin，这些信息不能外传。X-NOR是极少数意识到“也许这是个好赛道”的公司之一——因为我们当时在做内核。后来公司里有几家被收购了：有一家被Together以2亿美元收购，另一家OctoML被英伟达以1亿美元收购。但当你做这行的时候，内核到底是什么？",
+      "original": "Then we had to sat me down and said, Gavin, don't share this information. And X-NOR was one of the only companies that saw, hey, maybe this is a good trade, and after we're building kernels. And number of the company's cents, It's more about Bop by Alpha for $200 million. They're the same thing at Octo. They got bought by Nvidia for $100 million a dollars. But when you do this, what are the kernels work?"
+    },
+    {
+      "timestamp": 1298,
+      "text": "你会发现其中的数学其实相对简单，但要实现高速解码，关键在于数据搬运。你所做的几乎所有工作，都是优化如何在单个芯片内部或跨多个芯片移动数据。这就是我们构建集群级内存技术的原因。我们把互联延迟降低到极低的水平，数据吞吐量就能大幅提升，",
+      "original": "What you realize is that the math is relatively easy. But to get high speed decode, I think that matters in data movement. Almost all the work that you do is optimizing how do you move data around a single chip or across multiple chips? And that's why we went ahead and built this cluster scale memory tech. We bring that interconnect time way, way lower. You can go do way more movement."
+    },
+    {
+      "timestamp": 1319,
+      "text": "从而让每个后续token的生成速度快得多，并且造出Rob所说的那些疯狂的东西——把一年才能完成的工作压缩到一个月甚至更短。你参加并赢得过不少高中竞赛，那种争胜的劲头很明显，能聊聊吗？我们确实参加过几项。比如我在FTC机器人竞赛中就非常活跃。",
+      "original": "And as a result, get a much faster time to generate each subsequent token and build these crazy things Rob's talking about for doing a years with a work in a month or more than that in the future. Can you talk about the competitive drive that's evident in some of the high school competitions that you participated in and won? We did a couple. For example, I was a very active at FTC Robotics."
+    },
+    {
+      "timestamp": 1341,
+      "text": "我很幸运有一位非常有才华的搭档Sanford。很长一段时间里，我们是传统学校队伍的一员，队伍大约有20个人，大家像FIRST科技挑战赛的典型做法那样一起协作。目标是造出一台在比赛中拿到最高分数的机器人，当然还有很多其他方面。而且FIRST非常强调与其他队伍的合作，围绕……",
+      "original": "I was lucky to have a very talented partner, Sanford. For a long time, we had a part of a traditional school team, or it was about 20 guides. all work them together as often typical of first tech challenge. And the goal is to build a robot that scores the most points in a much other things too. And first, they put a lot of emphasis around collaborating with other teams, around trying"
+    },
+    {
+      "timestamp": 1360,
+      "text": "做出真正出色的文档记录，努力去激励其他人也去做同样的事情。所以Knight决定，我们就这么干，我们要赢。而我们除了打造那台能拿最多分数的机器之外，什么都没做。我们是一个两人的团队，两个人而不是二十个人，我们比比赛中几乎每一支其他队伍都要小得多。我们想，如果我们要走专业化路线，",
+      "original": "to do really good documentation, around trying to go ahead and get others inspired to go do the same thing. So for Knight decided, we're going to go ahead and do it this way, we're going to win. And we did nothing else besides the build that were about to score the most points. As a two person team, a two person rather than a 20 person team, that we were much, much small of almost every other team in the competition. We figured that if we were going to go specialized,"
+    },
+    {
+      "timestamp": 1381,
+      "text": "如果我们出去做这件事，就要把比赛做到极致，那我们就不需要靠文档质量或者外联工作来晋级。我们就是要赢。而我们确实赢了。我们当时作为一个两人的团队。造了一台机器人，并决定每三个月重新设计一次，我们也确实这么做了。在比赛期间，我们一度还保持着最高得分的世界纪录。",
+      "original": "if we were going to go out and do this, when the damn games really well, we wouldn't need to go ahead and advance based on the quality of our documentation or of our outreach. We were just going to go win. And so we did. We had a branch stock, both as 2% team. At built a robot and decided we were going to go ahead and redesign it every three months, and we did. We actually had the world record for the highest fort during this competition"
+    },
+    {
+      "timestamp": 1401,
+      "text": "我们的软件开发OPR评分曾排到世界第三。那真是一台了不起的机器。从那段经历中，我可以提炼出哪些类比，应用到你是如何打造Thatch这家公司上的？我们思考如何做出这样一个全机架规模的产品，有几个关键理念。其一是速度、速度、还是速度。你靠交付产品来获胜。",
+      "original": "at one point. We were rated by OPR third in the world for software development. it was a damn good machine. What from that episode can I translate as an analogy onto how you built thatch the company? We think of how you want to go ahead and do a full RackSkill product like this. There's a couple key ideas. One of them is like velocity, velocity velocity. That you win by shipping."
+    },
+    {
+      "timestamp": 1424,
+      "text": "你不可能靠最好的外联或最好的传播来赢，你要靠打造最好的产品来赢。同样地，我们认为可以用少得多的人做到这一点。只要你愿意专注于产品、产品、产品，并且不懈地并行推进，你不需要两万人，不需要像大公司那样。你可以用少得多的人做出世界上最好的产品。",
+      "original": "You're not going to go out and win by having the best outreach or the best communications. You went back building the best product. And similarly, we think you can do it with a lot fewer folks. But if you're willing to go ahead and just focus on product product product and parallelize relentlessly, you don't need 20,000 people. Like the big companies have, you can do the best product in the world with far fewer people."
+    },
+    {
+      "timestamp": 1447,
+      "text": "别人常说，最好的零件就是没有零件。而对我们来说，最好的供应商就是没有供应商。我们希望在尽可能大的范围内垂直整合整个产品，既是因为这样能获得更高的性能，也因为这样我们的推进速度会快得多。所以从芯片到电路板，到冷板，到互连，甚至到生产，我们都想自己做，",
+      "original": "The others are saying, the best part is no part. I think for us, it's also the best vendor is no vendor. As much as possible, we want to vertically integrate the entire product, both because we get more performance, but we can move way faster. So everything from the chips to the boards, to the cold plates, to the interconnects, to that even the production, we want to do all of it"
+    },
+    {
+      "timestamp": 1464,
+      "text": "尽可能都放在公司内部完成。我想我们现在是唯一一家同时在自建机架和自研芯片的初创公司。而且我们是同时推进这一切的。几年前，那还是我们最后一次公开露面的时候。那时我们刚组建机架团队，并且从英伟达挖来了一个人，他打造了英伟达所有的HGX和TGX系统，那占了英伟达收入的约80%。",
+      "original": "as in-house as possible. I think we're the only startup right now that's building its own rack as well, its own chips. And we did it all at the same time. A couple of years ago, it was the last time we were public. At that point, we just started building our rack team and we brought over by and loyaler who built all of NVIDIA's HGX and TGX systems, which was like 80% of the revenue."
+    },
+    {
+      "timestamp": 1482,
+      "text": "我们说，我们要同时把机架也做出来。实际上，在芯片还没回来之前，机架就已经经历了多次迭代。在芯片回来之前，我们做了模拟芯片，让它们拥有和我们预期芯片完全相同的热点，这样我们就能制造冷板，可以对其加压超载然后炸掉它。自从芯片回来并装上冷板以来，我们没有出现过一次泄漏，",
+      "original": "And we said, we're gonna build the rack at the same time. We actually went through multiple iterations of the rack before the chips even came back. Before the chips came back, we made thermal chips to have the exact same hot spots as we expected our chips to have so we could build the cold plates, we could overpressurize them and blow them up. We haven't had a single leak since our chips came back"
+    },
+    {
+      "timestamp": 1498,
+      "text": "因为冷板早已经过验证。我们在台湾有一家工厂，派驻了几十个人。我们在办公室里搭建了多台测试台的复制品。我们在这一层楼里有一个两兆瓦的数据中心，我们实行全天候24-7的开发节奏，有人上白班有人上夜班，就是为了让硬件尽快运转起来。",
+      "original": "with the cold plates because we already validated them. We have a factory in Taiwan, and we have a few dozen people out there. We built a clone of a bunch of the test stations in our office. We have a two megawatt data center on this floor, and we did 24-7 development cycles, people are doing day shifts and night shifts, to actually get the hardware up and running as quickly as possible."
+    },
+    {
+      "timestamp": 1515,
+      "text": "正是这种极致的垂直整合和极致的进度并行化，让你能把产品以快得多的速度推向市场。如果回顾一下你们组建早期团队的过程，以及两个年轻人打造这家公司需要什么——现在有很多非常有才华的年轻创业者，也许是长期以来第一次出现这种规模和量级的群体，他们都能从你学到的经验中受益：",
+      "original": "But it's that extreme vertical integration and extreme parallelization of the schedule that lets you get products to market way faster. If you think about the building of the early team and what it required as two young guys building this company, there's lots of very talented young entrepreneurs out there. Maybe for the first time of this scope or magnitude in a long time, all of whom probably can benefit"
+    },
+    {
+      "timestamp": 1536,
+      "text": "如何在你自己年轻、有经验却缺乏阅历的情况下，吸引非常顶尖的人才，让他们即使曾在其他优秀公司任职过后也愿意加入你。如果要把这当作一门课来教，比如“当你年轻、有经验但天真时，如何招揽顶尖人才”，这门课会是什么样的？我们的用人理念是相当双峰分布的。它始于我们所说的“传奇人物”：",
+      "original": "from the lessons that you've learned, getting very sophisticated talent and people to come join you even after careers at the other great companies. If you were teaching this as a class, like here's how to get lead talent when you're young and experienced a naive, what would be this illness? We were pretty by modal talent philosophy. It starts with what we call the legends, which is when we're trying to solve"
+    },
+    {
+      "timestamp": 1556,
+      "text": "当我们要解决一个极其困难的技术问题，通常是要做一件前所未有的事情时，我们需要找到世界上最好的人。而通常，世界第一和第十之间、和第一百之间，差距大到决定这个问题到底能不能被解决。我们创建了一套叫做“项目式招聘”的系统，我们把所有行业里任何人曾经需要解决的高难度技术问题全部梳理出来。",
+      "original": "an incredibly hard technical problem and generally do something that hasn't been done before, we need to find the very best person in the world. And often, the number one guy in the world, versus the number 10 guy, versus the number 100 guy, huge difference in whether it's actually possible to solve the problem. We created the system we call project-based recruiting, where we map out all of the harder technical problems"
+    },
+    {
+      "timestamp": 1574,
+      "text": "我们看时间维度。谁是从零到一做成的人？谁名义上是“负责人”，谁真正动手做了工作？我们和尽可能多的人交谈，然后就是持续追踪。你会惊讶地发现，第一次谈话后就答应的人相当少，但谈到第二十次后答应的人数却出奇地高。你真的必须坚持不懈。当世界上真正最好的人对你说“不”时，那其实意味着——嘿，等你再拿出几个里程碑来验证后，是不是该回去再找他？",
+      "original": "across all industries that anyone has ever had to solve. We look at temporality. So, who are the people who did the zero to one? Who is in charge, quote unquote, who actually did the work? We talked as many people as possible, and then we just track it. And you'd be surprised by the amount of people who say yes after the first conversation is pretty low, but the amount of people who say yes"
+    },
+    {
+      "timestamp": 1592,
+      "text": "我觉得最有说服力的一点就是：嘿，我们做出了大胆的声明。但当你一次又一次又一次地兑现那些声明时，那才真正激发信念。当我们决定不只做芯片、还要做整机架时，我们环顾四周问：到底有多少产品真正交付过、达到机架级系统的规模，并且拥有我们想要解决的那种功率密度？我们只是说，如果我们挥一挥魔法棒，",
+      "original": "after the 20th conversation is surprisingly high. You really gotta keep at it. When you hear no from somebody who really is the best in the world, then that really means, hey, should you go ahead and come back when you had a few more milestones for proven out? I think it's one of the most convincing things to see is hey, we make bold claims. But when you hit those again and again and again,"
+    },
+    {
+      "timestamp": 1612,
+      "text": "世界上最好的人会是什么样子？然后我们想，如果能找到这样一个人——从英伟达早期就加入，亲手打造了历代的整个机架团队，学到了所有这些不同的东西，但依然精干务实，依然理解初创文化，同时又见过规模——那就是世界上最好的人选。于是我们把英伟达所有与机架级产品相关的团队全部梳理了一遍，",
+      "original": "that is really belief inspiring. When we decided we wanted to build a rack and not just a chip, we were looking at this and we were saying, you know, how many products have actually shipped that scale for a rack scale system that actually have the power density that we're trying to solve? And we just kind of said, if we were gonna wave a magic wand, what would the best possible person in the world look like?"
+    },
+    {
+      "timestamp": 1631,
+      "text": "我们找到了三个我们认为可能符合条件的人。我们和他们所有人都谈了，其中两个已经退休了，还有一个原计划再为英伟达做一代产品然后退休。他叫Brian。经过一段时间，我们说服了他加入。Brian在英伟达创建了HGX和DGX团队，那是英伟达收入的主要来源，每个季度数百亿美元。",
+      "original": "And we were like, well, if we could find somebody who like started that in video and built the entire rack team through all their different generations, learned all this different stuff, but is still scrappy, still understands the start of culture, but a scene scale, like that would be the best possible person. So we mapped all of the different teams that related to all of the different rack scale products"
+    },
+    {
+      "timestamp": 1650,
+      "text": "顺便说一句，另外两个人最后成了我们的投资人。但当你拥有像这样的人时，他们就是知道“好”长什么样，因为他们亲眼见过。有太多次我们和Brian交谈，他直接给我们指点：“这是价值十亿美元的经验，这是价值十亿美元的经验。”是的，这直接省下了大量的开发周期。然后你把像Brian这样的人和像Sanford这样的人搭配起来。",
+      "original": "of video, and we found three people that we thought could fit the bill. And we talked to all of them, and two of them have just retired, and one of them was planning to do one more generation for our video and then retire. His name is Brian, And over time, we convinced them to join. Brian started the HGX and DGX team out of video, which was a majority of Nvidia's revenue, tens of billions of dollars a quarter."
+    },
+    {
+      "timestamp": 1672,
+      "text": "And the other two guys ended up investing by the way. But when you have somebody like that, they just know what good looks like, because they've seen it. And there's so many times where we'd talk to Brian, and he'd just point to us and be like, that's a billion dollar, a billion dollar lesson I learned, a billion dollar lesson I learned. Like, yeah, that just saves the cycles. And you pair someone like Brian with somebody like Sanford.",
+      "original": "And the other two guys ended up investing by the way. But when you have somebody like that, they just know what good looks like, because they've seen it. And there's so many times where we'd talk to Brian, and he'd just point to us and be like, that's a billion dollar, a billion dollar lesson I learned, a billion dollar lesson I learned. Like, yeah, that just saves the cycles. And you pair someone like Brian with somebody like Sanford."
+    },
+    {
+      "timestamp": 1691,
+      "text": "你给他们起了个名字，所以Brian是个传奇人物。那个词是什么来着？对，我们说“肩膀上的芯片”（chips on shoulders），但我们是“数据中心里的芯片”（chips in data centers）。是这样，Sanford和Gavin在高中时是世界机器人竞赛冠军。当时Sanford正要读完大学最后一年的课程。我们几年前给他打了电话，说：嘿，你能不能来看看我们在做什么？我们在平台方面需要一些帮助。",
+      "original": "You have a name for them, so Brian's a legend. What's the word? Yeah, we say chips on shoulders, but chips in data centers. Yeah. So Sanford and Gavin in high school were World Robotics champions. And Sanford was finishing a senior year of college. And we called him up a couple of years ago, and we said, hey, can you come check out what we're doing? We need some help on the platform side."
+    },
+    {
+      "timestamp": 1711,
+      "text": "他来了一周，我们问他：这一周你能把冷板造出来吗？如果你去问任何一个热工程师之类的专家，他们会觉得你简直是天真到家了，对吧？这种东西通常要花好几个月。说实话，确实如此。但只要你下定决心，并且相信这事是可能的，一周之内你就能取得实实在在的进展。而他真的在一周之内就把那个装置造出来了。",
+      "original": "He comes for a week, can we say, can you build the cold plate this week? And if you asked any thermal engineer, anything like that, they would think you're just like totally naive, right? I mean, these things take months to do. And like to be clear, they do. But you can make real progress in a week. If you put your mind to it and you think it's possible. And he built the contraption in a week"
+    },
+    {
+      "timestamp": 1730,
+      "text": "而且这真的解决了一个非常关键的性能问题。你把他们两个人放在一起，他们做出了令人难以置信的成绩。如果缺了其中一个，这还可能实现吗？因为你既需要那种极其有干劲、不断追问“为什么”、完全不知天高地厚、敢于大量冒激进风险的人，也需要那些见过大规模生产、却仍然保持着创业者的拼劲和人本精神的人。",
+      "original": "that like actually derished like a pretty key power question we had and you put those two together and they've done incredible things. What is that possible without the other? Because you need the extremely driven people that just keep asking why and don't know where the bodies are buried to like take tons of aggressive risks. And then you need the people who've seen scale and still have the startup scrap human mentality"
+    },
+    {
+      "timestamp": 1751,
+      "text": "来在一路上帮助他们。这其实就是“传奇人物加上一些天真无邪、纯第一性原理思维型人才”的组合。关键不只是公司里同时拥有这两种人，而是他们要在一起协作。没错。如果我来想想这个招聘漏斗，关于你们在招聘方面进步有多大、以及为什么这些指标不断改善，还有什么更有意思的可以分享吗？其中一件令人震惊的事情是，我原以为——",
+      "original": "to help them along the way. It's really the legends plus some naive a Tay, raw first principles type talent. It's not just that you have both in the company and said they're working together. That's right. If I think about that funnel, anything else more interesting to say about how much better you've gotten at recruiting and like why those metrics keep getting better? One of the shocking things is I was sure"
+    },
+    {
+      "timestamp": 1769,
+      "text": "做一个如此逆流而行的挑战者，会产生某种自我筛选效应，对吧？也就是说，那种机会主义、哪儿热门就去哪儿的人，是不会来我们这儿的。你去调查一下吧，反正他们不会来。这也是我担心的事情之一：随着我们公布越来越多的产品和规格参数，如果我们不小心谨慎，可能会失去这一点。",
+      "original": "of being such a contrarian vet, kind of self-selects, right? That like, you're the kind of person who is some opportunistic, she's gonna go join whatever the hot company is, or I think go ahead and do the diligence, you will not come work here. And it's one of the things I worry about as we announce more and more of the product in the specs, we may lose some of this if we're not very careful."
+    },
+    {
+      "timestamp": 1788,
+      "text": "从某种意义上说，你得脑子有点“不正常”才来加入我们公司。想想纸面上的条件：你，一个可能已经很有成就的工程师，本来可以在别的地方拿到可观的钱——是流动资产，可以预见的。而现在你要说服家人搬到圣何塞，住在这个半导体公司住房项目的公寓里，这家公司由两个——",
+      "original": "You kind of have to be sick in the head to join our company. When you think about it on paper, it's like you, a person who is probably a very accomplished engineer, they can get good amount of money, it's liquid, it's predictable somewhere else, you're going to convince your family to move to San Jose and live in this apartment on this housing program for the semiconductor company run by two"
+    },
+    {
+      "timestamp": 1807,
+      "text": "现在才24岁左右的年轻人经营，还没有产品，却要对抗世界上最大的那些公司，还要在史上供应最紧张的环境下，做一个他们声称不是好10%、而是好10倍的设计。要做这种事，你身上肯定得有点什么“毛病”。这里的人天生就不一样，他们真正想要的不是证明不相信的人错了——",
+      "original": "what 24-year-olds now, that's pre-product, that is going against the biggest companies in the world, and the most supply-constrained environment ever created, with the design that they're saying is not going to be like 10% better, but it's going to be 10x better. Something must be wrong with you to do that. People are just wired differently here that they really want to not prove people wrong"
+    },
+    {
+      "timestamp": 1829,
+      "text": "而是证明相信他们的人是对的。他们真的会把这当成自己的事。找到这些人真的很有意思，而且坦白说，公司本身的性质就很容易把不符合这种特质的人筛掉。你和我很早以前聊过的一件事，Rob，是我开始问起Sohu——这是这里第一款产品的名字。你当时说，我们可以非常详细地谈这个。",
+      "original": "who don't believe, but prove people right who do believe. They just take it personally. And that's really fun to find those people, And frankly, just the nature of the company makes it very easy to whittle out the people who aren't like that. One of the very first things you and I talked about Rob was I started asking about Sohu, which is the name of the first product here. And you said, we can talk about that in great detail."
+    },
+    {
+      "timestamp": 1848,
+      "text": "但你应该知道的是，我们真正专注的是打造一台机器，能够大规模、高效地、以尽可能最高的质量水准生产这些东西以及后续的世代。我们要打造的是这样一家公司——或者说公司这台机器本身就是——能生产出这个产品和后续产品的存在。所以，我想谈谈这家公司的几个原则或者基石。",
+      "original": "But the thing you should know is that what we're really focused on is building a machine that can, at scale, produce these things and generations of them as efficiently at the highest possible quality levels. We want to build like the company or the machine that is the company is the thing that will produce this thing and subsequent things. So, I'd like to talk about a few principles or cornerstones of the company."
+    },
+    {
+      "timestamp": 1869,
+      "text": "我们已经提到了一些。你提到了速度，提到了垂直整合，这些话题最近越来越热门。并行化也许是我们应该聊聊的。但我特别感兴趣的，是你们为了加快速度而甘愿承担巨大风险的意愿。也许你可以讲讲你最喜欢的故事，说明为什么这是你们的理念，以及这让你们做到了哪些其他公司可能没做到的事情。",
+      "original": "We alluded to some of them. You said, velocity, you said vertical integration has become more popular topics. Parallelization is something maybe that we should talk about. But, I'm especially interested in your guys' willingness to take huge risk to go faster. Maybe tell your favorite story about why this is the philosophy, what it's allowed you to do, that maybe other companies haven't done."
+    },
+    {
+      "timestamp": 1891,
+      "text": "这里有很多故事，但我最喜欢的一个是：有一次我们快到芯片流片的时候，突然意识到，等等，我们的一家供应商的进度远远落后了。我们面临两个都很糟糕的选择：一是保留现在的供应商，进度要被拖延大概一年左右；二是换供应商、从头再来，同样也要拖上一年。",
+      "original": "There's a number of stories here. But one of my favorites is there was a time where we were getting close to taping out the chip, we realized, wait a minute, one of our vendors is a way, way behind schedule. And we had two very bad options, one option, just keep the current vendor and push it down wise out by on the order of a year. Another option, a switch vendors start over and also a push time wise out by a year."
+    },
+    {
+      "timestamp": 1915,
+      "text": "这两个选项都不好。所以我们不得不去寻找第三条路。我们查了一下，发现他们的团队都在班加罗尔。于是我们真的直接跑过去干活。我们派了十几名全球顶尖的工程师去班加罗尔待了六个月。我自己就在班加罗尔待了四个半月。",
+      "original": "And either these was a good option. So we had to go look for option number three. And what that was was we figured out they're all in Bangalore. It's actually going in doing the work. We went out into the shift. There are a dozen of our top engineers across the world, two Bangalore for six months. That was there as well. I left in Bangalore for four and a half months personally."
+    },
+    {
+      "timestamp": 1935,
+      "text": "每天早上，我们穿过班加罗尔那些极度拥挤喧闹的街道走进办公室，我们总是第一批到的人。我们会去用各种工具干活，既做像“嘿，这个那个”这样的事——写进去的代码量非常庞大——还打造了一堆工具来让进度更快，确保我们当场就能做出正确的设计决策。",
+      "original": "And every morning, we'd go ahead and walk across the crazy busy Bangalore streets into the office. We'd be the first ones in. We'd go out and put the wide variety of tools. Both things like, hey, odd-a-thing, a huge amount of the code that was going in. Building a bunch of tools involved in making this go even faster. make sure we're making the right design decisions on the spot right there."
+    },
+    {
+      "timestamp": 1953,
+      "text": "把我们来回讨论的问题，当场立刻拍板决定。然后凌晨一点，我们再走回现在已经空无一人的班加罗尔街头，第二天照旧再来一遍。我们还有一部分团队留在美国。我们采用双方各12小时的交接机制，形成24小时不间断的开发周期：每天早上8点和晚上8点，所有人上Zoom，分享所有数据，然后说——",
+      "original": "Note to our back and forth, go ahead and decide immediately. And then at 1am we'd go walk back through the now empty bank of our streets and it would all again the next day. We'd still have a bunch of the team in the US. We ran these 12 hour on each side handoffs where we had 24 hour development cycle where at 8am and 8pm every day we'd all get on the Zoom, we'd share all the data and we'd say,"
+    },
+    {
+      "timestamp": 1975,
+      "text": "“等我醒来的时候，这件事必须做完。我们必须把这颗芯片做出来。”那真是极其高强度。与此同时，我们看到和我们处于相同阶段、用着同一家供应商的其他芯片，最后拖了好几年，到今天都还没发布，甚至连流片都还没完成。要做出上市的产品，就需要这种程度的极度紧迫感。做好这件事的关键是什么？",
+      "original": "When I wake up, this must be done. We must get this chip out. And it was extremely intense. At the same time, we saw other chips at the same stage as us with that same vendor that ended up taking years. That still aren't out today. That still have even taped out today. And it's that level of extreme urgency that's required to bring products market. What is the key to doing this well?"
+    },
+    {
+      "timestamp": 1995,
+      "text": "这主要是因为Elon Musk而成了一个老生常谈的话题——他的特殊本领，以及其他想效仿他的人也在尝试的做法，就是找出关键的瓶颈约束，然后亲自把所有资源都倾注到那件事上，有点像亲自跑去班加罗尔那样。看来这是这门生意、也是任何想做这种垂直整合的生意的核心信条。",
+      "original": "This has become a trope because of Elon, mostly, that his special skill and others that seek to emulate him would try to do this too, is figure out what the binding constraint is and just flood the zone personally on that thing, which is kind of like going to Bangalore or something. It seems like this is a central tenet of the business and of any business that's going to do this kind of vertical integration."
+    },
+    {
+      "timestamp": 2016,
+      "text": "做好这件事的关键是什么？你从这种具体的实践中又学到了什么？对我来说，我认为有两个关键诀窍。第一个是，你不能单打独斗。这必须是团队作战。而你最重要的工作，就是去找来优秀的人才和你一起干，找到那些会被激励、会对做这种疯狂的事情感到兴奋的人。",
+      "original": "What's the key to doing that well? Like, again, what have you learned about that specific act? For me, I think there are two key tricks to this. The first one is that you can't build a chiffle up. It's got to be a team problem. And your most important job is to go get great people to go with you. And write people to go ahead and be inspired and excited to go ahead and do crazy things like this."
+    },
+    {
+      "timestamp": 2037,
+      "text": "这要求实在太高了，你等于是在跟团队成员说：嘿，各位，把你们的人生交出来半年，有一个案例甚至是12个月。我们曾提前派出一个工程师。这确实很苦，但我们很幸运，团队成员都是为了正确的理由而来。不过我认为第二个重要的点是能够非常快速地做决策。最糟糕的情况之一就是，当有一家工厂或者一个供应商在等你",
+      "original": "That is a huge ask to go say hey guys, up to your lives for six months or in one case, 12 months. That we had sent one guy out while ahead. It sucks, but we're lucky to have team members who are in for the right reasons. But I think the second big thing too is being able to make decisions very fast. That one of the worst items is when there's a factory or there's a vendor who is waiting for you"
+    },
+    {
+      "timestamp": 2060,
+      "text": "去拍板做决定，而事情就这么停滞了。这种情况经常发生，哪怕是很小的事情也是如此。所以，把人派出去，赋予他们很大的责任，告诉他们：做出合理的判断就好。好吧，你偶尔会出错，但我宁可这样，也远远好过每次都等一个完美的答复。他们大多数时候都能立刻给出答案，而不是每次都干等。速度就是胜利。",
+      "original": "you to go ahead and make some call and it's just stalled. And this happens all the time, even for very small things. So send folks, dully get a big amount of responsibility to them and say make a reasonable call. Okay, if you're wrong every now and then, but I would much, much rather be right. Most of the time they give an answer immediately and then await every time for the perfect response. Speed wins."
+    },
+    {
+      "timestamp": 2084,
+      "text": "那么花钱来加快速度呢？这种“干中学”的理念变得非常有趣。随着科技世界从软件重新转向硬件，我们把太多“干中学”的机会外包到了海外，实际上在美国我们只当“出点子的人”。很明显，这种情况正在逆转，而你选择了这种边干边学的方式，",
+      "original": "What about spending money to go faster? There's this learn by doing thing which has become So interesting, and as the world has gone away from software and towards more hardware again in the world of technology, that we've outsourced so much of the learn by doing, by shipping stuff overseas and effectively just being the idea guys here in the US. To make that obviously is reversing, and you've adopted this way of learning by doing,"
+    },
+    {
+      "timestamp": 2106,
+      "text": "就是你想要处于那个迭代学习的循环之中。完全正确。其中一部分就是愿意花钱、愿意用资金去冒险。是的，再多讲讲这一点。我觉得有句名言说得很好：最大的风险就是不冒险。这里的情况非常类似——这个品类每天有超过十亿美元的收入，其中很大一部分是推理业务。",
+      "original": "like you want to be in that iteration learning loop. Absolutely. And part of that is willingness to spend and take risk with dollars. Yeah. Keep talking about that a little bit. I think there's a great quote of like the biggest risk is not taking risk. very similar here, which is like every day there's over a billion dollars of revenue in this category, and a lot of it's inference."
+    },
+    {
+      "timestamp": 2124,
+      "text": "所以每一天我们不发货，我们就是在白白放弃大量机会。因此，如果投入能够带来非常清晰的投资回报，你花钱的意愿就应该极其高。所以我们有一个叫做“预取”的概念，就是当你在等待某件事完成的时候，而你又知道一旦完成就要做其他事情，有没有办法把整个日程并行化？",
+      "original": "So every day we don't ship, we're just leaving tons of opportunity on the table. So your willingness to spend money should be extremely high if you can get a very clear ROI out of it. So we have this concept that we call prefetching, which is when you're waiting for one thing to get done, when you know you're going to do other things once you have it, is there ways that you can paralyze the entire schedule?"
+    },
+    {
+      "timestamp": 2144,
+      "text": "举个例子，比如我们知道芯片会在某个日期回来，我们希望所有不需要芯片就能完成的工作，都在芯片到货之前全部做完。这要花很多钱。这意味着我们要提前把整个软件栈都建好。比如我们把机架发到客户数据中心，里面还没装我们的芯片，但所有网络设备、",
+      "original": "So for example, like we know our trip is going to come back on a certain date, We wanted to be that everything possible that could be done without the chip is done before the chip lands. And this costs a lot of money. This means that we want to build our entire software stack beforehand. Like we shipped racks to customer data centers without our chips in them, with all the networking,"
+    },
+    {
+      "timestamp": 2163,
+      "text": "所有CPU、所有存储都配置好了，这样在芯片回来之前就能把所有的数据中心软件跑起来。这意味着我们拿了700多块FPGA，把完整的芯片设计放到FPGA集群上，用我们完整的推理栈跑了十几个不同的模型——都是在芯片回来之前完成的。这意味着我们做了一颗热学模拟芯片，来模拟我们芯片的热特性，",
+      "original": "all the CPUs, all the storage, all set up so we could bring all that data center software up before the chips came back. It meant that we took over 700 FPGAs and put the entire full-redical chip on an FPGA cluster and ran a dozen different models with our full inference stack on them before the chips came back. It means that we built a thermal chip to mock the thermal profile of our chip"
+    },
+    {
+      "timestamp": 2183,
+      "text": "并在芯片回来之前就基于它造好了冷板。这意味着整条生产线都已就绪，我们做了好多个版本的电路板。整款产品在芯片回来之前就已经准备就绪。这就是它带给你的东西。还有另一家非常有名的AI芯片公司，从拿到硅片到实现推理运行，花了10个月。",
+      "original": "and build cold plates based on that before the chip came back. It means we had the entire production line ready. It means we did many revs of the circuit board. It means the entire product was ready to go before the chips came back. And this is what it gives you. There's another very famous AI chip company that took 10 months to go from getting their silicon back to having them running inference in Iraq."
+    },
+    {
+      "timestamp": 2204,
+      "text": "这事是公开向他们的投资者宣布的，当时是一桩大事。而我们只用了40天。因为等到芯片回来的时候，一切都变得无聊了——软件早就写好了，机架早就到位了，生产线早就建好了。我们只需要不断推进，把一切整合起来。当然你不可能把所有问题都提前想到。",
+      "original": "And this was like publicly announced to their investors and it was a really big deal. We were able to do it in 40 days. And it's because by the time the chip came back, everything was boring. The software was already written, the rack was already there, the production line was already set up. We were just go, go, go, go, get everything together. You don't always catch everything."
+    },
+    {
+      "timestamp": 2222,
+      "text": "你在过程中做一些微调，然后就一路冲下去。在那次的具体案例里，这也是很重要的一环。我觉得轮班制起了很大作用。我们真的排了日班和夜班。日班成员上午10点到岗，工作到午夜左右，夜班则午夜来、上午10点走。为了达到40天这个目标，我们全天候连轴转。",
+      "original": "You make some tweaks on the fly and then off you go. In that particular case too, that was a big part of it. It was like the shift I think made a big difference. Still, we went out and literally had a day shift in a night shift. The routine members should have come in at 10 a.m., and leave out around midnight, which will come in at midnight and leave at 10 a.m. You run it around the clock to get to that 40 days."
+    },
+    {
+      "timestamp": 2243,
+      "text": "可以说，公司一半以上的员工就住在办公室旁边，这让这种事情更容易做到。你们为此给他们付钱吧？付额外的报酬。你们现在还这么做吗？看不见的手创造了奇迹。嘿，对我自己也管用，我们俩都在那儿。我很想退后一大步，聊聊更宏观的生态系统。供应端的种种短缺，",
+      "original": "I mean, over half the company lives next to the office. So it makes it easier to do that type of thing. You pay them to do that, right? Pay them extra. Do you still do that? The invisible hand does wonders. I mean, hey, it works for me too. We're both there. I'd love to think one big step back and talk a bit about just the broader ecosystem here. The amount of shortages on the supply side,"
+    },
+    {
+      "timestamp": 2265,
+      "text": "以及全球系统和供应链在这方面的风险暴露，几乎每天都成了《华尔街日报》的头条新闻。人们关注、投资、为之兴奋的那些存储芯片股票，五年前还只是无聊的大宗商品，是无足轻重的角色，而现在成了全球关注的中心。既然你一直在这个领域里做制造，",
+      "original": "And the exposure of risks in the global system and the supply chain around this stuff has become like every day Wall Street Journal from Page News. Like the stocks that people are watching and investing in and excited about with the memory stocks. These were, you know, boring commodity like nothing burgers five years ago and now that the center of global attention, if you just assess because you've been building in it,"
+    },
+    {
+      "timestamp": 2288,
+      "text": "对让这一切成为可能所必需的全球互联供应链，谈谈你的看法吧。什么让你担忧？什么运转良好？什么需要改变？你希望通过你们打造这款产品的方式来推动什么改变？你对目前这个局面怎么看？我认为供应链故事中被最低估的一点是：几乎所有这些东西，都不是你买回来之后就再也不和供应商打交道的。",
+      "original": "the global connected supply chain that's required to make stuff like this possible. riff on it. Like what scares you, what's working well, what needs to change, what do you hope you change by virtue of how you build this thing? What's your assessment of this story right now? I think that one of the most undervalued pieces of the supply chain story is almost none of these things are you buy them and they don't talk to the vendor again. You have"
+    },
+    {
+      "timestamp": 2313,
+      "text": "你必须去协作。这才是最重要的部分，尤其在与台积电或存储厂商打交道时，我觉得这种可及性至关重要。你需要那种伙伴关系。我认为，特别是对台积电来说，人们并不理解它为什么如此有价值。人们看到的是技术，而技术确实是世界顶级的。但对我来说，真正的价值全在于服务。台积电的客户服务比",
+      "original": "to go collaborate. That is the most important part, the accessible I think in ships with TSMC or with memory vendors. You need that partnership. I think that for TSMC in particular, People don't understand why it is so valuable. People look at the tech and the tech is the best in the world. But for me, the real value is all in these service. TSMC customer service is way, way better"
+    },
+    {
+      "timestamp": 2337,
+      "text": "我必须说，比任何其他行业、任何其他公司都要好得多。就是那种情况：如果你说，嘿，做这个改动也许能提升你们的良率，你可以给他们提一个建议，他们就会去做实验。自掏腰包，在我们这个例子里，看看是否真的能提高良率。当我们发现自己是对的、他们原先的做法行不通时，",
+      "original": "and I have to say at any other company in any other industry. If the kind of thing where if you say, hey, you're going to prove you're yielded by making this change, you can go make them a recommendation and they will go run an experiment. On their own dime, in our case, see if they could actually get the higher yield And when we found that we were right and they were not worked,"
+    },
+    {
+      "timestamp": 2356,
+      "text": "他们就会把生产线的其余部分也改过来。这种事在大多数行业里都不会发生。如果我跑到一家钢铁厂说，嘿，我要你们改变钢材的成分，他们会说：滚吧。但台积电不会。这就是为什么它是行业第一，也是为什么它会赢。另一个非常重要的因素是电力供应和获取电力所需的时间。问题是，你想要的电力越多，",
+      "original": "they moved over the rest of the line. And that kind of thing doesn't happen in most industries. If I go to like the steelworks plant and say, hey, I want you to change the composition of the steel, and they'll say, screw you. Not TSMC. It is why they are the number one and why they're going to win. One of the things that matters a ton is power availability and time to power. And the problem is, the more power you want,"
+    },
+    {
+      "timestamp": 2378,
+      "text": "风险就越集中。这其实和芯片集群非常类似——为什么Colossus的GB200每小时收费12美元？因为他们是唯一能让你一次性买到两万块的地方，对吧？为什么50万千瓦的数据中心这么难找？完全是同样的原因。我们需要思考的一个问题是：如何从每一兆瓦中榨取出多得多的算力？",
+      "original": "the more shorter it's the risk. It's actually very similar to chip clusters, which is like, why is colossus charging $12 an hour for black walls? It's because they're the only place you can buy 20,000 of them at once, right? Why is the 500 megawatt data center so hard to find? It's the exact same reason. One of the things we need to think about is how do we get way more juice out of each megawatt?"
+    },
+    {
+      "timestamp": 2398,
+      "text": "人们在审视整个技术栈，无论是在改进PUE（电源使用效率），还是开发全新的硬件，以实现每兆瓦产生最多的token来解决这个问题。但从根本上说，建造新建筑是很困难的。从100兆瓦扩展到1吉瓦、从1吉瓦扩展到10吉瓦、再到100吉瓦要容易得多，而我们正在这些时间表上挑战极限。",
+      "original": "People are looking throughout the entire stack, whether it's just improving the PUE, but also entirely new hardware to get the most tokens per megawatt to solve this problem. But fundamentally building new buildings is hard. That's much easier to go from 100 megawatt to a gigawatt, from a gigawatt to 10 and 10 to 100, and we are pushing the limits of what's possible on these timelines."
+    },
+    {
+      "timestamp": 2417,
+      "text": "所以有很多人在自己的数据中心里尽力纵向扩展，就像尽力横向扩展一样。像这样一个系统有个有趣之处，就是它所替代的东西。是的。如果我想象这样一个机架，对比我不比如说一组Blackwell或者Rubin之类的下一代产品，我该怎么理解这种对比？不仅仅是瓦数，还有物理空间。",
+      "original": "So there's a lot of people trying to scale in their data centers as much as trying to scale them out. One of the interesting things about a system like this is what it replaces. Yeah. If I think about a rack like this versus, I don't know, a set of black wells or something or rubens or whatever's coming next, how should I conceptualize that? It's not just watts, it's just a physical space."
+    },
+    {
+      "timestamp": 2435,
+      "text": "评测者在最近的评测中谈到过这一点，直截了当地说，这就是一个问题：根本没有空间来放置这些系统。就其他计算单元而言，我该如何理解这个产品所代表或替代的东西？客户部署模型的一般思路是这样的：当我在建数据中心或者搭建集群时，不是抽象地想“哦，我喜欢",
+      "original": "The rep is talking about this in their recent reviews called it literally. is a problem that there's literally no space to put the systems. How should I conceptualize what this represents or replaces in terms of other units of compute? Here's how customers think about deploying model generally, which is when I'm building a data center or I'm building a cluster, it's not like in the abstract of like, oh, I like"
+    },
+    {
+      "timestamp": 2455,
+      "text": "这些芯片，好的，功耗和占地空间如何如何”，而是“我有一个真实的生产负载要服务。为了让我的产品有用，我需要以一定的速度来服务它。有些产品需要非常快，有些产品则可以很慢。不管速度是多少，这就是我的速度”。问题就是：在给定的功率下，在保证那个速度的前提下，我能服务多少用户？",
+      "original": "these chips and like, yeah, this is the power of footprint and so forth. It's like, I have a real production workload I'm trying to serve. And for my product to be useful, there's a certain speed I need to serve for that. And for certain products, it's really fast, and certain products is really slow. Whatever the speed is, this is my speed. The question is, in a given amount of power, how many users can I serve will guaranteeing"
+    },
+    {
+      "timestamp": 2475,
+      "text": "换句话说，就是在所谓的“交互性”相同的条件下，我的吞吐量是多少？我们刚刚完成AI基础设施建设热潮的早期阶段，那时候人们真正关心的只是速度。GPU无法达到许多其他类型芯片的速度，比如这些SRAM芯片，每秒数千个token，这使得大量新用例成为可能，",
+      "original": "that speed? So another way to put it is ISO, what's called interactivity, what is my throughput? We are just finishing the early innings of the AI infrastructure boom where people really just cared about speed. GPUs were not able to reach a lot of the speeds of other types of chips like all these SRAM chips, thousands of tokens per second, and that enabled tons of new use cases that"
+    },
+    {
+      "timestamp": 2494,
+      "text": "让人们非常兴奋。现在有一波全新的AI芯片，我们是其中之一，它们都将能够达到这些速度。那么问题就是：如果你达到了这些速度，你能同时服务多少用户？推而广之，如果我有一个100兆瓦的数据中心，我能同时运行多少软件代理？所以当人们做这种评估时，",
+      "original": "got people very excited. There's an entirely new wave of AI chips. Us being one of them, they're all going to be able to hit these speeds. The question then is, if you're hitting these speeds, what is the number of users you can serve at the same time? And by proxy, if I have 100 megawatt data center, how many software agents can I run at the same time? So when people are doing that evaluation,"
+    },
+    {
+      "timestamp": 2513,
+      "text": "我们的硬件通常能够在给定的交互性水平下提供高出一个数量级的并发能力。这直接转化为每瓦token数、每美元token数，也就是人们在真正服务这些大型、确保Vexport模型不扩展时所关心的所有指标。现在有一些著名的交互性曲线，发布的人不多，但你可以看到Blackwell的曲线。",
+      "original": "our hardware is going to generally be able to get you an order of magnitude more concurrency at a given level of interactivity. So that directly translates into tokens per watt, tokens per dollar, all the things people care about when they're actually serving these giant, make sure Vexport models don't scale. There's these now famous interactivity curves. Not many people publish them, but you can see a blackwell curve."
+    },
+    {
+      "timestamp": 2534,
+      "text": "你还可以看到AMD的曲线，比Blackwell稍微差一点，但它依然是一家8000亿美元市值的公司。所以如果你想想把这条曲线不只往外推一点点，而是往外推很多，会产生什么影响——这件事最让你兴奋的是什么呢？我想去解决一些最难的难题，",
+      "original": "You can see an AMD curve, which is a little bit worse than blackwells, and it's still an $800 billion company. So if you think about what then the impacts are of shifting that curve, not just a little bit further out, but much further out. What are the things that most excite you about what this will enable? I want to go out and solve some of the hardest problems, and I want to go solve these"
+    },
+    {
+      "timestamp": 2555,
+      "text": "而且我想用更短的时间去解决。有些东西在我成长的过程中，我不确定自己有生之年能看到。举个例子，我在大学时讨论过的一些东西。我当时不确定有生之年能看到它被证明。而这个证明是由AI模型完成的，而且不是花很长时间。但如果你能把同一个模型跑快十倍，你就可以缩短取得突破",
+      "original": "in much less time. There were things growing up, but I was not sure I'd be able to live to see. For example, the University of New District, that I can gesture. One of the things we talked about in college. And I was not sure I'd see that prove it in my life. And this was done by an AI model. And it was not over a long period of time. But if you're able to run the same model ten times faster, you can go shrink the time"
+    },
+    {
+      "timestamp": 2574,
+      "text": "所需的时间。数学中还有很多类似的问题。如果按传统方式，这类问题可能要花上千年才能完成。你可以拥有一个更聪明的模型，或者一个同等智能但运行速度更快的模型。这样你就能缩短时间，我就能亲眼看到。看到这些突破被实现真是太酷了。我非常、非常期待看到更多这样的成果。",
+      "original": "you have to break through this. And there's a huge number of other problems in math like this as well. a worry it will take, thousand years to go through with things like this. You can either have a much smarter model, or a model of the same intelligence running much faster. You can then shrink that and I can see it. It's so cool seeing these breakthroughs get made. I am so, so excited to see much more of this happen."
+    },
+    {
+      "timestamp": 2595,
+      "text": "我觉得人们思考任务和应用时，时间视野往往太短了。做一次聊天快50%固然不错，但这算不上颠覆性的改变。随着这些代理的时间视野越来越长，模型的能力越来越强，你将会看到需要数月计算量才能完成的宏大工作成果。而我们会用实际时间（挂钟时间）来衡量这一切。",
+      "original": "I think too often people think about tasks and applications and stuff in these very short time horizons. Doing a chat and it's like 50% faster is nice, But it's not like game-changing. As these agents go longer and longer time horizon, and the models get more and more capable, you're going to see gigantic bodies of work that would take months of compute. And we think about this in wall clock time."
+    },
+    {
+      "timestamp": 2619,
+      "text": "比如如果你和某个实验室的预训练研究员聊聊，他们会告诉你，挂钟时间往往是最重要的因素之一。挂钟时间指的是从开始运行到结束、真正拿到数据所需的时间。如果你能把这段时间从六个月缩短到两个月，你就能进行更多轮迭代，而且人们",
+      "original": "Like if you talk to a pre-training researcher at a lab, they'll tell you that wall clock time often is one of the most important things that matters. And what wall clock time means is the time from, you know, starting your run to finishing it to actually get data back. If you can shrink this time from a six month run a two month experiment, you're going to be able to do many more iterations and people"
+    },
+    {
+      "timestamp": 2638,
+      "text": "会修改模型架构来真正改善挂钟时间。在考虑用例时我们的思路非常类似，超低延迟解码最令人兴奋的地方，就是长时程任务的挂钟时间会大幅缩短。一年计算量的任务现在只需一个月，一个月计算量的任务现在只需三天，三天计算量的任务现在只需七小时，等等等等。",
+      "original": "will make changes on the model architecture to actually improve the wall clock time. Very similar here in terms of how we think about the use cases, which is the exciting part about super low latency decode is wall clock time on long horizon tasks becomes much shorter. So a year long compute build would now take a month and a month long compute build will now take three days, not three day compute build will now take seven hours and so forth"
+    },
+    {
+      "timestamp": 2662,
+      "text": "我觉得这一点很难真正内化，因为模型才刚刚变得足够有能力去做这些事情。几个月前，Cursor发布消息说他们的一群编程代理在一周内从零构建了一个完整的浏览器，我觉得这太酷了，简直疯狂。而这很快就会在一小时内实现。这类事情还会发生很多次，借助这些",
+      "original": "and so forth. So that's the thing that I think is really hard to internalize because the models are just getting capable enough to do this stuff. I thought it was really cool months ago when cursor published that they had a bunch of coding agents built an entire browser from scratch in a week, totally nuts. And that will soon happen in an hour. And there's going to be many of those types of things that are going to happen with these"
+    },
+    {
+      "timestamp": 2682,
+      "text": "大规模并行运行的代理共同完成同一个任务。这些系统的终极限制之一，本质上是一个物理问题：我们还能快多少、便宜多少？空间还很巨大。如果你看看Nvidia产品上芯片与芯片插座之间的通信，从一个芯片到另一个芯片需要4000纳秒，我们能做得比这好得多。",
+      "original": "massive parallel agents all working on a given task. One of the ultimate limitations of these systems is just like a physics question, like how How many times faster, cheaper can we get? You're radically. There's a lot of room at the bottom, if they say, if you think about chip and chip plate seats on an Nvidia product, you're looking at 4,000 nanoseconds to go from one tip to another, we'll be able to do much better than that."
+    },
+    {
+      "timestamp": 2706,
+      "text": "数学上的极限是什么？是光速。你只需要寥寥几纳秒，两三纳秒就能做到。而现在是4000。今天就是4000。底层还有巨大的空间。功耗效率也是一样。短期内，通过大幅降低滤波器，我们已经能节省大量能源。但还能更低，可以低得多、得多。这非常具有挑战性，但当我想到20年、30年后的未来，",
+      "original": "What's the mathematical limit? Is speed a light. You can do it in just a handful, like two, three nanoseconds. And there are 4,000. 4,000 today. There is a lot of room at the bottom. The same thing is like power efficiency. short, we're able to go and say huge amount by bringing the filters down by so much. But you can go lower. You can go much, much lower. It's very challenging, but when I think about 20, 30 years in the future,"
+    },
+    {
+      "timestamp": 2731,
+      "text": "那么我认为这是不可避免的。而且从规模经济的角度，从集群扩容的角度来看也是如此。长期以来，8颗芯片就是主流中最大的扩容规模。他们甚至凭借NL72把它做到了72颗。但其实你可以做得大得多。你看看晶圆厂就知道了。一座400亿美元的单体建筑，里面只有寥寥几条产线在运转。对于某种未来派的巨型集群，你也可以采用同样的模式，400亿美元、1000亿美元，",
+      "original": "then I think it's inevitable. And also for economies of scale, for cluster scale-up. For a long time, 8 chips was the biggest scale up in the main. They even had the NL72 bringing it to, well, 72. But you can be way, way bigger. You look at like a fab, for example. You have a $40 billion single model of building with only a handful of lines running through it. You could have the same kind of thing for some futuristic mega cluster, $40 billion, $100 billion"
+    },
+    {
+      "timestamp": 2760,
+      "text": "作为一个巨大的超级代币工厂，服务一个或少数几个模型，面向海量用户，从而获得同样的规模经济效应——同一个模型，服务海量人群。你提到内核工程是你的第一份工作。这曾经是一个没人听说过的东西，如今却成了你经常听到的热门话题，它的重要性在于从硬件中榨取更多性能。",
+      "original": "as a giant mega token factory serving one or a handful of models for a massive number of users to get that same economies of scale thing, same model, massive number of people. You mentioned kernels engineering and that being your first job. That has emerged as a thing that nobody had ever heard of in their lives to now something that you hear about all the time, the importance of it, to eke more performance out of the"
+    },
+    {
+      "timestamp": 2785,
+      "text": "拜尔-罗尔奖章。什么时候AI会完全把这件事也接管过去？人类还会是最优秀的内核工程师吗？还是在AI系统的辅助下完成工作？人类还会在这类设计中参与多深？这种参与什么时候会消失？今天，这一切都是非常混合的状态，最好的内核是由人类与AI协作编写的。此外，任何AI模型都建立在这些基本原语之上，比如矩阵乘法、卷积，",
+      "original": "Bayer-Rolle medal. When will that just be something that AI doesn't entirely as well? Are humans still the best kernel engineers? Are they doing it with the assistance of AI systems? How far down will humans still be in the loop of designing these things? When will that go away? Today, it's all very hybrid, and the best kernels are stored written by human AI collaborations. Also, any AMIs built to both these fundamental primitives, like matmos, like convolutions,"
+    },
+    {
+      "timestamp": 2812,
+      "text": "比如芯片间通信的集合通信操作，让这些操作相互重叠、真正跑得飞快至关重要。这就像是内核设计师的工作：去搞清楚能不能重叠、怎么分配内存、怎么验证某个问题比如重传不会让整条流水线停摆。这些事情非常具有挑战性，但它们能让你的整体性能提升，比如说，3到4个百分点。",
+      "original": "like a tip-to-chip operations collectives, and making these overlap and making these really fast matters enormously. And it's like Rural Designer's job to go ahead and figure out, or can I overlap, how do I allocate memory, how do I verify that if there's some issue like a retransmitation, it doesn't stall the whole pipeline. These things are very challenging, but they can go make your all-performance beat, say, 3-4% better proclamation,"
+    },
+    {
+      "timestamp": 2836,
+      "text": "而且你可以做得更多。我们也思考过我们的软件栈。我们想滑到冰球将要到达的位置，也就是预判世界的走向。三年前，构建软件大致有两种方式：一种是高度依赖图形化编译器，这类方案性能不太好，但开箱即用，不需要人去手工编写底层内核。而我们选择了相反的方向：我们采用内核优先的编程方式，",
+      "original": "and you can do so many. And we thought about our software stack. We wanted to go skate over the puck as going to be. And three years ago, there were kind of two ways you could build software, one of the most advanced heavily in graphical biolars. These things are not very performant, but they work out of the box. They don't require a human to go common in Tuy-Gall occernels, but we went the opposite direction. We are Kernel's first programming,"
+    },
+    {
+      "timestamp": 2859,
+      "text": "这意味着很长一段时间内它都无法开箱即用，但如果你是内核专家，你就能获得极其、极高的性能。而关键在于，随着代码模型的不断进步，它们正在承担越来越多的内核生成任务。当模型持续变得更聪明，它们最终会完成全部工作。它将变得超越人类。所以我们要按照",
+      "original": "and that means that it, for a long time, did not work out of the box, but if you were Kernel's expert, you could get incredibly, incredibly high-performance. And the thing about this is that now, out of the coding models get better and better, they're doing more and more of the kernel generation task. And when the models keep getting smarter, it'll eventually do all of it. It will become superhuman. So we're going to build"
+    },
+    {
+      "timestamp": 2880,
+      "text": "世界的走向去构建。甚至今天，我们在设计性能分析工具和调试栈时，思考的都是模型会如何使用这些工具，而不只是人类会如何使用。我们有时会在内部做实验，我们曾让Codex完全依靠我们的文档，从零开始独立把GPT OSS跑起来。它做到了，我记得是一夜之间完成的。我们非常重视赌注选择，我们的意思是，",
+      "original": "where the world is going. And even today, we think about our profiling tools or a debugging stack. We think about it from how will the model use these tools? More than we think about how will humans use these tools. We sometimes run experiments internally, and we had codecs actually get GPT OSS running from scratch just based off of our docs completely by itself. And it did it, I think overnight. We think about game selection a lot, and what we mean by"
+    },
+    {
+      "timestamp": 2906,
+      "text": "确保我们把精力投入到正确的方向上。因为无论你选择做什么，都需要付出巨大的努力。我们最初做的决定之一，就是明确不去构建任意图编译器，不去支持任意PyTorch，不去支持任意CUDA，也不去支持任意ONNX图。相反，我们设想了这样一个世界：",
+      "original": "that is making sure we're investing our energy in the right bets. Because regardless That's what you choose to work on. It will take tremendous effort. And one of the things that we started with was, you know, the decision explicitly not to build an arbitrary graph compiler, not to support arbitrary PyTorch, not to support arbitrary CUDA, not to support arbitrary onyx graphs, but instead, we envisioned a world"
+    },
+    {
+      "timestamp": 2927,
+      "text": "真正重要的模型不会超过100个，而且从底层数学角度看它们都非常相似。我们要用物理学构建原语，把这些模型的运行速度提升到人类所能达到的极限。同时我们允许最 sophisticated 的客户直接访问硬件，随心所欲地做任何事。",
+      "original": "where there was going to be under 100 models that actually mattered. And they were all going to look very similar from the underlying mathematical perspective and that we were going to build primitives using physics that were going to accelerate these as much as humanly possible. And we were going to allow the most sophisticated customers to have direct access to the hardware and do whatever they want."
+    },
+    {
+      "timestamp": 2946,
+      "text": "这为我们节省了大量时间——否则就得去构建编译器。这也让我们真正获得了高得多的性能。有趣的是，我们刚起步时，很多人都对这种想法不屑一顾。唯一认真对待它的是高频交易行业的人。他们也讨厌编译器，他们会自己写内核。我们已经有几十位来自高频交易行业的",
+      "original": "And that has saved us a tremendous amount of time that having to build a compiler. And that has allowed us to actually get much more performance. And funnily enough, when we started, a lot of people dismissed this idea. And the only people that took a seriously were in high-frequency trading. They'll hate compilers, too. They'll write their own kernels. And we've had dozens of people from high-frequency trading"
+    },
+    {
+      "timestamp": 2963,
+      "text": "人加入了团队，因为他们也认同这套理念。垂直整合的极限在哪里？你怎么知道边界该画在哪？我以这个问题为引子，想先谈谈整个大市场。大市场的格局让我觉得非常有趣：绝大多数AI芯片被极少数客户买走。而其中许多客户自己也在尝试",
+      "original": "joined the team because they saw this philosophy, too. What are the limits to vertical integration? How do you know where to draw the line? And I'm starting with this question to talk a bit about the broader market. The circumstances of the broader market are really interesting to me where the vast majority of chips of AI chips get bought by a very small set of customers. Many of those customers are themselves trying"
+    },
+    {
+      "timestamp": 2986,
+      "text": "设计自己的AI芯片，OpenAI宣布了Jalapeño项目。看起来真是非常奇特的局面：世界上最有价值的东西，全都流经几家芯片制造商、几家芯片买家。他们似乎都在想着抢对方的活儿干。然后还有另一种局面：这些东西进入数据中心之后，还有NeoCloud和推理服务商，",
+      "original": "to design their own AI chips, opening AI announced jalapeno. It seems like there's very funny circumstance for like the most valuable thing in the world, all kind of flows through a couple chip makers, a couple chip buyers. They all seem to be thinking about doing each other's job, and then you've got the circumstance where like, okay, then these things go into data center, and you've got NeoClouds and inference providers"
+    },
+    {
+      "timestamp": 3005,
+      "text": "以及技术栈的另外环节，还有模型构建者和模型提供商。我可以想象这样一个世界：因为你拥有最好的硬件，于是你去设计模型、建数据中心，你的业务就会溢出当前的垂直边界。那么，你如何思考业务边界应该画在哪里？我们有一句话：生产就是产品。归根结底，最重要的是——",
+      "original": "and this other part of the stack, you've got model builders and providers. Like, I can imagine a world where, because you have the best hardware, you design models and you build data centers. You leak outside of your current vertical. So, like, how do you think about where to draw the lines for the business? We have a saying that production is the product. Ultimately, what matters here is,"
+    },
+    {
+      "timestamp": 3025,
+      "text": "我们知道推理将成为世界上最大的市场。谁生产的代币最多，谁就将成为世界上最有价值的公司。所以我们做的所有决策，都是围绕如何让尽可能多的代币产能上线。其中一部分是打造一个非常出色的产品，它拥有高得多的吞吐量、好得多的时延等等，这样我们制造的每一颗芯片都能产出多得多的代币。",
+      "original": "We know inference is going to be the biggest market in the world. Whoever produces the most tokens is going to be the most valuable company in the world. So all the decisions we make is how do we get the most token capacity online as possible? And part of that is building a really good product that has way more throughput that can run of way better latencies and so forth. So we can per chip we make get way more tokens online."
+    },
+    {
+      "timestamp": 3047,
+      "text": "另一部分是，除非为了达到那种巨大规模而绝对必要，否则不去碰技术栈的某些环节。有些部分我们决定自己做，因为这是达到规模所绝对必需的，比如构建整机架而不只是造芯片，比如采用CM模式而不是JDM模式。但有些部分对我们来说目前属于噪音，比如我们今天并不去自建数据中心。",
+      "original": "Another part of it is like not doing parts of the stack unless we absolutely have to to get the giant scale. So there are parts that we decided to do because it was absolutely required to get the scale, like building the rack instead of just building the chips, like doing a CM model instead of doing a JDM model. But there are parts of it that are kind of noise to us right now, like we're not going and building our own data centers today."
+    },
+    {
+      "timestamp": 3068,
+      "text": "那并不能真正帮助我们让更多产能上线。总体而言，实际上是我们的客户在搞定电力、调动他们的集群，来让我们的芯片上线，因为我们的芯片吞吐量实在太高了。但如果在另一种世界里，瓶颈变成了其他因素，我们完全会去整合那些环节。但现实是，我们只专注于一件事：让尽可能多的代币产能上线。",
+      "original": "That doesn't actually help us get more capacity online. In general, our customers are actually making power and moving their clusters around to get our chips online because they're such high-through. But if there was a world where other things are constraint, we would totally go and integrate with them. But the reality is we're just purely focused getting as many token on line as possible."
+    },
+    {
+      "timestamp": 3084,
+      "text": "这又回到了规模经济的问题。我先把整个技术栈拆开来看，有些环节有巨大的规模经济效应，有些则没有。比如设计模型，规模经济效应巨大。芯片制造也一样。但比如说，你要造机架里的某个小金属零件，就没有那种效应。我们认为天然的边界在芯片这一层，在底层，还有模型这一层在顶层，而我们正好要填补中间的整个空白。",
+      "original": "The thing is coming down to economies of scale again. I'll start in part to the stack and there are huge economies to scale, and others there aren't. For example, on designing models, huge economies to scale there. For chip fabrication, same story. But for example, if you think about building some small metal part side of that rack, there's not that same effect. If you think the natural boundaries are on the chip side, on the bottom, and the model"
+    },
+    {
+      "timestamp": 3107,
+      "text": "几周前，有一个人在某家前沿公司负责下一代AI芯片项目。他试图从我们这里挖走一位架构师，结果他不是在招我们的人，反而反过来被我们招了。一周之内我们就把他招进来了。在我们敲定offer的时候，我正好和他出去散步。",
+      "original": "layer at the top, and we'll fill the whole gap between. A few weeks ago, there was a guy who was running a next generation AI chip for one of the frontier companies. And he was trying to recruit one of our architects and actually kind of did an univerous card instead of recruiting the person trying to recruit our guy. And within a week we hired him. And I was going on a walk as we were kind of finalizing the offer."
+    },
+    {
+      "timestamp": 3128,
+      "text": "我问他：你要离开一个超级重要的项目，为什么决定加入我们？他的回答非常有意思，他说：从根本上讲，这个产品能不能赢，对我的公司来说并不是生死攸关的事。对谷歌来说，收入来自搜索，谷歌不会因为TPU而失败，所以我才愿意做。没错。Meta不会因为MTIA失败而倒下，微软不会因为Maya失败而倒下，",
+      "original": "I was like, you're leaving the super important project. Why are you deciding to join? And his answer was super interesting, which was, if fundamentally is not existential for my company for this product to win. For Google with TPUs, the revenue comes from search. Google won't fail at TPUs, so I like it. That's right. Meadow won't fail if MTIA fails, Microsoft won't fail if Maya fails,"
+    },
+    {
+      "timestamp": 3147,
+      "text": "OpenAI也不会因为jalapeño失败而倒下。归根结底，这就是我们的产品。世界上最强的芯片是由一家只做芯片的公司造出来的，这一点完全不令人意外。那就是英伟达，对吧？对我们来说，尽可能多地部署token算力是完全生死攸关的事。这能吸引一批人才，也能赢得供应商",
+      "original": "and OpenAI won't fail if jalapeno fails. Ultimately, this is our product. It is like completely unsurprising that the best chip in the world is built by a company that only builds that chip. It's in video, right? And like for us, like it is completely existential for us to get as much token capacity online as possible. It recruits a set of talent and recruits a support from suppliers"
+    },
+    {
+      "timestamp": 3167,
+      "text": "和客户以我们所拥有的那种强度的支持。看看那些粗略的浮点运算数据。你可以把那些大厂或超大规模云厂商造的芯片拿来比较。比如说，他们的芯片的浮点性能性价比低于我们的Blackwell 300。这很合理，他们不必承担那样的风险，只要造一个差不多够用的产品，不用交英伟达",
+      "original": "and from customers that view it the level of intensity that we do. Look at the rough flop stats. You will compare any of the chips built by the lads or by the hyperscalers. The flopped instinct for say FBA times FBA is lower than the black will be 300. And that makes sense, they don't have to go take their risk. They just have to go build a similar enough product and not pay the video"
+    },
+    {
+      "timestamp": 3188,
+      "text": "税就行了。当我想到你们打造这套方案的过程，其实就是在解决一连串极其艰难的挑战。其中最难以克服的单个难题是什么？在我们设计芯片的时候，我们搭建了一个庞大的FPGA集群来验证整个芯片的完整工作流程。FPGA只能仿真数字电路，不能仿真模拟电路。",
+      "original": "tax. As I think about you guys building the solution, the process of doing so is solving a sequence of really hard challenges. What has been the single episode that was the hardest to overcome. When we were designing the chip, we built this massive, massive FPGA cluster to go out and verify the full chip work dances. And FPGA is our digital entities. You can do test digital logic, but not analog logic."
+    },
+    {
+      "timestamp": 3211,
+      "text": "结果芯片回来之后，我们开始发现一些问题，我们的尝试给出了错误的结果。我们意识到：等等，跨时钟域的背压逻辑出了问题，逻辑失效了。这会导致我们产生错误的原始结果，而且非常非常难解决。我们意识到，只有一个办法能解决它。",
+      "original": "And it turns out that when the chip came back, we began to go see issues in our attempts to adaption of the incorrect results. We realized, wait a minute, there's a problem with the back pressure in logic across a clock domain crossing is failing. And this is going to we do a cost to produce raw results and it is very, very hard to solve. We realized there was one and only one way to solve it."
+    },
+    {
+      "timestamp": 3233,
+      "text": "我们必须把芯片上的两个时钟信号对齐到50皮秒以内。那真的是一万亿分之五十秒，我们必须把信号对齐到如此精细的粒度，而且要在每一颗芯片上每秒做二十亿次。很多人说这是不可能的。我们有人辞职了。有人真的说，这个问题无解。这确实很难。",
+      "original": "As we had to go line up two clock signals on our chip to within 50 pico seconds. That is literally 50 trillion of a second and we had to go get the signals aligned to this super small granularity and do it on every chip two billion times a second. A lot of people said this was impossible. We had people quit. that people literally were like, this problem is unsolvable. And that's a lot, guys."
+    },
+    {
+      "timestamp": 3258,
+      "text": "遇到这样的问题，第一步是：好，我们假设这个问题是可解的，那要怎么解？首先，我们意识到我们必须能做到让时钟相位移动一皮秒、十皮秒。然后我们有了一个想法。我们在哪里见过这两个时钟彼此只差一点点的情况？我们想通了：如果我们先把相位测出来，",
+      "original": "Well, when you have a problem like that, step one is, okay, let's assume the problem is solvable. How would it be solved? Well, first, we realized what we have to be able to do is find a way to go ahead and move our clock phase by a Tigo second, 10 Tigo seconds. And we had an idea. Where have we had these two clocks? I had to just a little bit apart from each other. We figured out that, hey, if we go out and figure out the phase,"
+    },
+    {
+      "timestamp": 3283,
+      "text": "再用一个漂移机制，等待恰好合适的时间让两个时钟对齐，我们就能极其可靠地做到这一点，然后把相位精确锁定在需要的位置。我们就能保证这个问题永远不会发生。大家看到这个方案奏效时都非常震惊。我不确定当时是怎么想的，但它确实成功了。花了多长时间？",
+      "original": "If we then go out and use a drifting mechanism, to go ahead and wait for just the right amount of time to get that always lined up, we can do this extremely reliably and then lock the phases exactly where they have to be. We can guarantee this never happens. People were, I think, blowing away that this worked. I don't know what this was, it actually did, but we made it work. How long did that take?"
+    },
+    {
+      "timestamp": 3305,
+      "text": "实际上大概两周。那是黑暗的两周，非常可怕的两周，但正是这种时刻，才是最应该加倍投入的时候。在你感到绝望的时候，恰恰是最难坚持投入的时候。但你越早解决这个问题，就能越早回去继续",
+      "original": "Those were actually about two weeks. It was dark two weeks. It was a very scary two weeks, but it was the kind of thing where, when that kind of thing happens, That is the most important time to go ahead and be an investing effort. That is the hardest time to go do it when you feel like things are hopeless. But like the sooner you solve that problem, the sooner you can get back to building"
+    },
+    {
+      "timestamp": 3323,
+      "text": "建设和扩大量产规模。我觉得我们的故事很大程度上就像Gavin说的那样：先假设它是可能的。假设做出浮点算力多得多的芯片是可能的。假设做出芯片间延迟低得多的系统是可能的。假设做出能以更高带宽运行的共享内存池是可能的。那该怎么做？",
+      "original": "and scaling up production to mass volumes. I think a lot of our story is like, as Gavin says, assume it is possible. Like assume it is possible to have a chip with way more flops on it. Assume it is possible to have a system with way lower latency between chips. Assume it is possible to create a shared memory pool that can run it way higher bandwidth. Like, how would one do it?"
+    },
+    {
+      "timestamp": 3342,
+      "text": "很多时候我们做实验，会同时做几十个实验，全部失败。但我们只需要一个成功。有很多次——我记得是Gavin在牵头做芯片的bring-up，大概做了30个不同的电路板实验，只有3个成功了。而这3个每一个都价值连城。这就是为什么有人打电话给我时，",
+      "original": "A lot of the time when we do experiments, we will do dozens of experiments, and all of them will fail. But we only need one to work. There's a lot of times I mean Gavin, I think was leading the charge and our chip bring up with I think 30 different board experiments and three of them worked. And all three of them are worth their weight and gold. This is one of the things that people call me,"
+    },
+    {
+      "timestamp": 3359,
+      "text": "我说：Gavin，你的实验几乎都没成功，但我只需要幸运一次。关于你问的这些公司历史上的艰难时刻，其中有一个故事是关于为公司融资的能力。我想你们刚创立的时候，需要资金，但你们并不知道。",
+      "original": "I say Gavin, almost none of your experiments works. I only got to get lucky once. So one idea for one of these stories that I'm asking about, you know, difficult moments in the company's history is around the ability to raise capital to fund the thing. I think when you started it, you need capital, but you did not know. You need the quantum of capital that you've ultimately raised and are spending to build the solution."
+    },
+    {
+      "timestamp": 3380,
+      "text": "你们不知道最终需要筹集并投入的这笔巨额资金。而且你们之前也没有募资的经验。这些都是全新的挑战，对吧？有些时刻真的非常非常艰难，因为我当时在场，我亲眼看到了。你们筹到的那些钱极其难拿，而没有那些钱，公司就不会存在，早就死掉了。和很多伟大的故事一样，有好几次濒死的时刻。而钱，在这个全新的领域里，",
+      "original": "And you hadn't raised money before. These are all new things, right? There was moments where it was really, really difficult, because I was there, I saw it. Moments where it was extremely difficult to raise the money that you did, that without which the company would not exist, it would have died. And like many great stories, there are many near-death moments. But money specifically in this new world,"
+    },
+    {
+      "timestamp": 3399,
+      "text": "这不是软件，不是只需要一点点钱就能搞定的。也许你可以讲讲早期融资最艰难的部分。在你们还没有拿出可以让人们惊艳、让你们引以为豪的产品和性能之前，只是你们几个人在谈论一个想法的时候——谈谈早期融资的艰辛，因为那真是相当艰难。",
+      "original": "this isn't software, you don't just need a little bit of money. Maybe you could tell the story about the true hardest part about raising money early on. Before you had something that you could show people and be so proud of and performance that you could show them other socks off, it was just you guys talking about an idea but talk about the early difficulties raising money because it was pretty hardcore."
+    },
+    {
+      "timestamp": 3419,
+      "text": "我们经历过一些非常紧张的时刻。这让我想起大概2024年初，在我们进行D轮融资之前。当时我们的架构已经做得足够多——设计还不够多——但我们已经知道芯片架构是可靠的。接下来要去把它造出来，还有很多工作要做。我们正准备进入所谓的物理设计阶段，我们需要和一家物理设计供应商签署协议，",
+      "original": "We've had some intense moments. It reminds me of probably early 2024 before we raised our series day. And we were at this point where we had done enough of the architecture, it's not enough of the design, that we knew that the chip architecture was sound. We had to go build it, there was a lot more to do. We were ready to go into what's called the physical design stage. We needed to sign an agreement with a physical design vendor"
+    },
+    {
+      "timestamp": 3441,
+      "text": "这至少要花4000万、5000万美元。然后我们意识到，随着模型越来越大，你看到那些巨大的MLE模型陆续问世，我们需要建造整个集群——不仅仅是芯片，我们还得造电路板，还得造互连设备，得造冷板，还得搞定所有的网络",
+      "original": "which it will cost you at least $40, $50 million. And then we had this realization as the models were getting bigger and bigger and you're seeing these giant MLE models come out that we were going to need to build the entire cluster, not just the chip, but we were going to need to build boards. We were going to need to build interconnections. We need to build cold plates. They're gonna need to figure out all of the networking"
+    },
+    {
+      "timestamp": 3461,
+      "text": "和所有其他东西，而这花费将远超我们银行里的1500万美元。你会觉得，天哪，那太吓人了。就像你坐在那一刻，心里想，完了，我们负担不起这个。我甚至会想，回哈佛去到底有多难？23年底的时候，我们写了这么一份备忘录。我们花了大概100个小时，因为我们完全不知道要怎么才能让人",
+      "original": "and everything and that this was gonna cost a lot more than the $15 million we had in the bank. And you're like, man, that was scary. That like, you're sitting in that moment, they think, holy crap, we can't afford this. And I'd be on look at like, huh, how hard is it to go back to Harvard? At the end of 23, we put together this like memo. And we spent like 100 hours on this because we're like, we have no idea how people"
+    },
+    {
+      "timestamp": 3487,
+      "text": "相信我们即将要的那个金额。那份备忘录有30页，极其技术化、极其深入，涵盖了我们需要的所有东西、我们要达成的所有里程碑、市场将如何演变、所有新的用例、每个token的成本以及各种建模。然后我们去见了投资人",
+      "original": "are gonna believe us when we ask for the amount money we're about to ask for. And it was like 30 pages. It was like extremely technical and in depth of all the different things we needed to build and like all the milestones we needed to hit and how the market was going to evolve in all the new use cases and the cost partoken and all this modeling. And then we went and talked to investors"
+    },
+    {
+      "timestamp": 3503,
+      "text": "结果硅谷所有的大投资人立刻都拒绝了。他们就说，行吧，两个刚从哈佛毕业的小子，芯片都没流过片，没有测试芯片，做推理的。谁知道这会不会是个大市场呢，一切都将是训练，模型还在幻觉，这可能就是个泡沫。当时半导体公司A轮融资最大规模也就4000万、5000万美元左右。",
+      "original": "and every major investor in the valley passed immediately. They were just like, okay, two kids that just finished Harvard, haven't taped out a chip, no test chip, inference. Who knows if this is going to be a big market. Everything's going to be training. The model still hallucinate, this could all be a bubble. At the time, the biggest semiconductor fund raises for a series I was around like $40, $50 million."
+    },
+    {
+      "timestamp": 3526,
+      "text": "我们看着这些，算着账：我们觉得接下来几个月要花掉1亿美元。我们真心想做这件事。如果真想做到规模化、真正达到我们所说的性能，这将极度依赖资本。这到底要怎么搞定？我觉得我们的一个关键切入点",
+      "original": "We were looking at this and we were just like, tallying the bill. We're like, we're think we're gonna spend $100 million in the next top months. We really wanna do this. If we want to actually get to scale and actually get the performance we're talking about, this is going to be extremely capital intensive. How the hell are we going to pull this off? I think that one of our key ways"
+    },
+    {
+      "timestamp": 3543,
+      "text": "是这样开始的，我们问自己，最便宜可行的方案是什么，如果干脆几乎什么都不做，那我们基本上就只花左环流片所需的掩膜费用，就这样。如果那样，3000万美元就能搞定——这是一个低得离谱的数字。然后我们真的去找了一家",
+      "original": "we got started in this process, we thought to ourselves, where does the cheapest, possible way here to do this decided well made almost nothing yes and if I ate nothing were on it then we would go ahead and spend basically just the money for the mass of the left ring meter tape out and that would be that right and if so we could do it on thirty million dollars an obscenely low number and that we actually went out and got a"
+    },
+    {
+      "timestamp": 3567,
+      "text": "债权投资方，他们愿意借钱给我们跨过造芯片这道门槛。我觉得这首先催化了一系列后续——也许我们可以再干一件事，再干一件事，再干一件事。对，所以我们处于这样的时刻：如果我们真想建这家公司——因为我们没有资产，我们不打算做测试芯片花上好几年，眼睁睁看着整个AI市场爆发而",
+      "original": "debt provider they wanted to go and lend us the money we need to go across this chip threshold there, I think it was first to go catalyze a series of other hate, maybe we can go do one more thing, one more thing, one more thing. Yeah, so we're at this moment where we're like, if we really want to build this company because we're not going to have asset, we're not going to go do a test chip and spend years on it and let the entire AI market boom while"
+    },
+    {
+      "timestamp": 3590,
+      "text": "不去打造产品——如果要干，就要干到底，我们就得想办法弄到1亿美元。我记得我和Gavin深夜坐在库比蒂诺的办公室里，面面相觑：这里能不能省50万？这里能不能省10万？我们能说服所有人多久不拿薪水？",
+      "original": "we could be building the product, like if we're going to do it, we're going to go all the way, we're going to need to find a way to get $100 million. I mean, I remember Gavin and I were We were sitting down in the office in Creeper Tino late at night, just looking at each other and we were like, could we cut 500K here? Could we cut 100K here? How long could we convince everyone not to take a salary?"
+    },
+    {
+      "timestamp": 3610,
+      "text": "然后我们说，操，账算不平啊。我们必须解决这个问题。接下来有几周时间，你基本上就是进入生存模式。你给每一个可能认识投资人的人打电话说：我们需要1亿美元来做这件事。如果我们做成了，我们觉得这可能是有史以来最重要的公司之一。你认识想下重注、愿意相信我们的人吗？",
+      "original": "And we were like, holy fuck. The math is not going to close. We really need to solve this. And there was a period of a few weeks where you kind of just go into survival mode. And you call every person that could possibly know an investor and you're like, we need $100 million to do this. If we do this, we think this could be one of the most important companies of all time. Do you know somebody that wants to take an aggressive bet, that wants to believe in us?"
+    },
+    {
+      "timestamp": 3634,
+      "text": "所有信息都在这里，我们是完全透明的。这是团队，都是很棒的人。我们一直在拼命工作，我们以创纪录的速度完成了这些事。但我们还有100件事要做。你想参与吗？然后雪球就开始滚了，这里100万，那里200万，你会想，好吧，这个月不会没钱了。然后你收到一张500万的支票、1000万的支票，你会想，",
+      "original": "Here's all the information. We're an open book. Here's the team. It's great people. We've been working super hard. We've done these things in record time. But we have these 100 things to go. Do you want to do this? And the snowball starts and you get a million here and two million here and you're like, okay, we're not going to run out of money this month. You get a $5 million check, $10 million check, and you're like,"
+    },
+    {
+      "timestamp": 3654,
+      "text": "好，也许我能买那些FPGA了。就这样雪球越滚越大，我们很幸运最终把它拼凑了起来。我们开了董事会，我给你看那张表格，我们看着它，总共是1.03亿，而且这些都是软承诺。然后我们面面相觑，说：我们干了。那就是我们的A轮融资。从那以后",
+      "original": "okay, maybe I can buy those FBGAs. And, you know, this snowball happened where, you know, we were very lucky that we ended up putting it all together. We had a board meeting. I show you the spreadsheet. And we look at it, and it's like 103 million. And it's like, these are all like soft commits. And well, look at each other and we say, we're going to take it. And that was a series A. And it's been"
+    },
+    {
+      "timestamp": 3675,
+      "text": "就轻松多了。此后我们又融了差不多六轮，其中很多轮都是那些投资人加倍、三倍地加注。这让我们能够如此迅速地进入市场。像这个机架，不那样激进是不可能做到的。我觉得供应商也是因素之一，这是几方面结合的结果。台积电愿意和我们合作",
+      "original": "much easier since then. And we've raised almost a half dozen rounds since then. Many of them, from those investors, just doubling and tripling down. That's allowed us to get to market so quickly. like this rack would not be possible. How do we not have been so aggressive? I also think suppliers too. I think they're a little bit of a combination here. Yeah. TSMC was willing to work with us"
+    },
+    {
+      "timestamp": 3694,
+      "text": "是在我们融到那1亿美元之前，当时形势还非常非常吓人的时候。那是Anopsis，实际上当时他们让我们以极其优惠的条件拿到了一些仿真器，我们可以分很多年付款，基本上相当于一大笔贷款。要做到这些，需要合作伙伴极大的信任。我不知道你们带着这么强的团队出来，背后支持你的这些人",
+      "original": "back before we'd raised any of that $100 million. Back when it was still really, really scary. It's anopsis. Actually, when it hadn't let us get some of the emulators on extremely favorable terms, where we pay over many years, basically a big loan. It takes a lot of belief from your partners to go do this. But I didn't know that you come out with this very strong team and all the folks who"
+    },
+    {
+      "timestamp": 3716,
+      "text": "并不是纯粹出于财务动机，他们是真心的。为什么台积电会相信？这是个很好的故事，即使对你来说也值得回味。他们有个会议，一个半导体行业活动。我是为数不多的年轻CEO和董事之一，我觉得这算是个新鲜事。他们请我去演讲。我到了那个活动，发现我是全场唯一40岁以下的演讲者，",
+      "original": "back you are not in it. Just out of pure financial incentives, they believe. Why didn't TSMC believe to think? This is a great story, even for you to enjoy it in. They're the conference. A semi-event. And I was one of the only young CEOs and directors. And I think that's kind of a novelty. Ask me to come in there and speak. I get to the semi-event. And I am the only speaker there under 40."
+    },
+    {
+      "timestamp": 3740,
+      "text": "也是唯一30岁以下的人。我当时22岁。我上台讲了。之后有个演讲者晚宴，机缘巧合，我有幸和一位台积电非常资深的副总裁坐在一起。晚宴非常隆重，前ARM CEO也在场，非常高规格，人人西装革履。我和这位副总裁聊着，发现我们俩大学都学数学。于是我们拿出一张纸，开始深入探讨现代AI模型",
+      "original": "only person there under 30. I was at the time of 22. I go up and I speak. There was a speaker's dinner afterwards. And by peer luck, happy to sniff this very senior TSMC VP. It's a very nice dinner. There's like the former CEO of ARM there. It's very bougie. Everyone's in a suit. And I'm there with this VP, and it turns out we both study math in college. We go out and get a little piece of paper. We begin talking in great detail about how new modern AI models work"
+    },
+    {
+      "timestamp": 3766,
+      "text": "在逐个张量层面的实际运作原理。这位老兄完全听懂了。我们可以聊怎么高效运行这些模型、为什么低电压是让这一切成为可能的关键技术。第二天我就收到台积电的邮件说：Gavin，我想和Etched合作，想办法促成这件事。从那以后一直合作愉快。想想这些际遇，真是奇妙。",
+      "original": "at the actual per tensor by tensor level. And the guy just gets it. And we can talk to you about, hey, how do you run this very effectively? Why is low voltage such a critical technology to make this work? And the following day I get an email from TSMC saying Gavin, I wanna work with etched, find a way to make it happen. It's a great part of ever since. It's amazing to think about some of the tropes."
+    },
+    {
+      "timestamp": 3788,
+      "text": "显然，在这里我应该打破第四面墙。我是Etched的坚定投资者，参与已久。我觉得这就是你们的世界。所以在这场对话中我有着极大的偏见。我尽量提出更宽泛、有趣的问题，也可能是对你们所做事情的质疑，我们会继续这样做。但让我觉得非常有趣的是，当你读到关于投资的内容时，每个人都会引用这个观点",
+      "original": "And obviously, like, you should break the fourth wall here. Like, I'm a big etching investor. I've been involved for a long time. I think that's the world of you guys. So I'm incredibly biased in this conversation. I'm trying to ask questions that are broader and interesting and could be objections to what you're doing and we'll keep doing that. But it's so interesting to me that when you read about investing, everyone sites this idea"
+    },
+    {
+      "timestamp": 3808,
+      "text": "——“逆向且正确”是赚大钱的象限。听起来很美好。但逆向意味着所有人都认为你蠢。所以当你去融资，却从字面意义上的每个人那里都吃到闭门羹时，在成为共识之前处于那个象限，是一种奇妙的体验。你们当时是什么感受？我特别好奇。嗯，有趣的是，那是我写过的最大的一笔首期投资，规模远超其他。",
+      "original": "of like contrarian and right as the quadrant that makes all the money. And it sounds really nice. But contrarian means like everyone else thinks you're stupid. And so when you go and you get immediate knows from literally everybody, it is a fascinating quadrant to exist in before you become consensus. What was it like for you? I'm super curious. Well, it's interesting at the time it was the largest by a lot."
+    },
+    {
+      "timestamp": 3832,
+      "text": "我以前常说，我不是数学专家、半导体专家，当时也算不上真正的AI专家。所以更多是相信这个市场可能巨大的概念，相信你们对未来走向做出了非常非常明确的押注，并且以硬核的方式将公司布局到位去攻克那些目标。",
+      "original": "First check that I had written. If I used to say I'm not a math expert or a semiconductor expert or an AI expert really at the time. And so it was much more of a believed in the concept of this market potentially being huge. You having made very, very clear bets on how the future was going to look, having positioned the company in order to attack those things in a hard core way."
+    },
+    {
+      "timestamp": 3852,
+      "text": "再加上你们两个人，我对你们的感受是我们当时——2023年还是什么时候——做出那笔投资的主要原因。但当时那是最大的一笔。我觉得你说的关于“天真的好处”这一点，既适用于投资，也适用于创办半导体初创公司，就是“我不知道我不知道的东西”。当我打电话咨询专家时，他们基本上都说：这太蠢了。",
+      "original": "And then just the two of you and what I felt about you was the majority of the reason why we made the bet when we did in 2023 or whatever it was. But at the time it was the biggest. And I think the same thing you said about Naivevete applies to investing as does to maybe building a semiconductor startup, which is like I didn't know what I didn't know. And when I called experts, they were basically like this is stupid."
+    },
+    {
+      "timestamp": 3875,
+      "text": "他们用非常合乎逻辑的方式解释为什么这行不通，为什么这是一个概率极低的押注。我觉得我从中学到的一点是，你某种程度上必须无视基础概率。如果按照基础概率投资，你就不该做我和我所做的这类事。还有指数基金呢。对，总还有指数基金，没错。",
+      "original": "They laid out in very logical terms like why this wasn't going to work and why it was such a low probability bet. And I think one of the things I've learned from it is just like you kind of have to dam the base rate. Like if you invested on base rates, you should do something other than what we and I do. There's always the index fund. Yeah, there's always an index fund, exactly."
+    },
+    {
+      "timestamp": 3892,
+      "text": "所以对我来说，这其实从来都不吓人。我想这大概是因为有很多我不知道的东西。如果我对你们所做的事情和其中的难度了解更多，我可能就不会做了。我不知道这对作为投资者的成熟度说明了什么。也许我不想了解那么多，想保留一些健康的无知。我说不好。",
+      "original": "So it's actually never been scary for me. I think probably most of that is because there's a lot I don't know. And if I knew more about what you guys have done and the difficulty, I probably wouldn't have done it. I don't know what that says about like maturing as an investor. Like maybe I don't want to know, you know, a lot more and have some of that healthy naivete. I don't know."
+    },
+    {
+      "timestamp": 3910,
+      "text": "有趣的是，很多传统半导体基金错失了整个AI芯片浪潮，所有AI芯片公司；而很多编码专家也错过了所有编码公司。我觉得要意识到约束条件已经改变是非常难的。当你看了20年的流片，见过那么多次第一次尝试失败、第二次失败、第三次失败，甚至连一个工作负载都跑不起来，你就会完全忘记",
+      "original": "Funny, I mean, a lot of the traditional semiconductor funds missed the entire AI chip, like all the AI chip companies, and like all the coding experts missed, all the coding companies. I think it's very hard to realize the constraints have changed and when you've looked at tapeouts for 20 years, and you've seen so many of them not work on the first trial, the second trial, the third trial, like you couldn't even run a workload, you totally forget"
+    },
+    {
+      "timestamp": 3933,
+      "text": "EDA工具已经好得多，FPGA也以从未有过的方式存在了，而今天可以做的各种验证在我们那时候根本不可能。我们的很多支持者，其实分成两类：一类只是相信市场和团队；另一类是如今正在造芯片的极度技术型的人，比如那些高端量化交易公司，",
+      "original": "the EDA tools are way better, and the FPGA is existed in a way that they didn't exist before, And all the types of validation you can do today just wasn't possible for us. A lot of our believers either, they were kind of on two sides of it. They were just believers in the market and the team. Or they were building chips today in extremely technical, like the high-fifty trading firms,"
+    },
+    {
+      "timestamp": 3953,
+      "text": "他们会真的审计一切，从微架构和RTL到电路板设计、时间表和软件栈。我们会和他们十来个自己造芯片的人坐下来，他们问的问题细致到让我们怀疑：他们是打算自己造这颗芯片吗？基本上就是这两个极端，如果你处于中间地带，你就根本理解不了。",
+      "original": "where they would literally audit everything from the microarchitecture and the RTL to like the board designs and like the schedule and the software stack. And we would sit down with like ten of their people who build their own chips and they're asking us such detailed questions that we're wondering, are they going to build the chip? It was really on either of the sides and if you were anywhere in the middle, you just wouldn't understand it."
+    },
+    {
+      "timestamp": 3971,
+      "text": "在投资界，我经常谈到“深度洞察”（perception），就是你看到或相信而别人没有看到的东西，对吧？这种洞察创造了机会。我想我在Etched投过五次左右。每一次，筹码越来越大，确实越来越让人害怕。而且因为你们在市场上一直很低调，",
+      "original": "In the investing world, I'll often talk about very into perception, something that you see or believe that others don't, right? And that perception creates the opportunity. I think I've invested five or so times in etched. And every time when you do it, thanks are getting bigger and bigger. It does get a little scarier and scarier. And because you guys have been so quiet in the marketplace,"
+    },
+    {
+      "timestamp": 3992,
+      "text": "我觉得很容易被人忽视你们。随着筹码越来越大，那些否定之声就越难听进去。我确实认为，当你从外部世界听到的与你所看到的大相径庭时，押注于你所看到的，这种认知差距就等于机会。完全同意。我最后想说的一点是，你们俩和你们团队解决看似不可能的问题的这种积累下来的证据，",
+      "original": "I think it's very easy to dismiss you. As the stakes get bigger and bigger, those dismissals are harder to hear. I do think betting on something that you see when what you hear from the outside world is very different, that perception gap equals opportunity. Exactly. The last thing I would say is the accumulated evidence of your guys' and your team's ability to solve seemingly impossible problems"
+    },
+    {
+      "timestamp": 4018,
+      "text": "是一家公司所能拥有的最有趣的东西之一。这就像一个二元指标——公司要么能做到，要么做不到。这是对那些在这里待了很久的人的一大优势。你会迎来一些吓得不行的充满喜悦的新人，他们会看到这样的事，而那些老资格的员工也不过来了两年。我可不想过度吹捧那些经历过战壕的人。",
+      "original": "is one of the most interesting things a company can have. It's like a binary, like, companies do this or they don't. That's a thing is a big advantage of people who have been here for a long time. You get some new joy in yours who are scared shitless. You see a thing like this, and there are old timers who've been here for all of two years. I'm not gonna cigar some of the trenches."
+    },
+    {
+      "timestamp": 4037,
+      "text": "再来一个。是的，这里绝对有一种“一定有办法”的心态。如果你在这里，你来是因为你相信这是可能的。所以我们不能说这是不可能的。一切问题都可以解决，我们就是会一直干到搞明白为止。我最喜欢的一个故事是，有一位在硅验证领域堪称传奇的人物加入了我们的团队。当时我们正在做所谓“晶圆分选”的早期阶段。",
+      "original": "Another one. Yeah, there's definitely a findaway mentality. If you're here, you're here because you assume it's possible. So, like, we can't be saying it's impossible. Everything is solvable, and we're just going to work out until we figure it out. A favorite story I have, this guy who's kind of a legend in Silicon validation, who joined our team. And we were doing the early stages of what's called wafer sort."
+    },
+    {
+      "timestamp": 4059,
+      "text": "芯片从晶圆厂出来时是长在晶圆上的，有一个叫探针卡的东西，在切割之前通过探针触点接触晶圆，发送电信号来基本测试哪些芯片是好的、哪些是坏的。这样当我把晶圆切成一堆芯片时，就可以只封装好的那些。我们测第一片晶圆时，",
+      "original": "When your chips are coming out of fab, they go out on these waifers, and you have this thing called a probe card that attaches to the wafer before you dice it with these probe pads, and you send these electrical signals to basically test, which chips are good and bad. So when I slice the wafer into a bunch of chips, I can package it and only package the good ones. We go through our first wafer."
+    },
+    {
+      "timestamp": 4075,
+      "text": "是凌晨两三点，因为我们是隔着电话和台湾的台积电一起做的。屏幕上的晶圆全是灰色，每颗芯片都是灰色，然后随着你开始跑测试图形，这些方块本该变成绿色或红色，结果全部变红了。我们心想，完了，这真的太糟了。大家都说：各位，深呼吸。而那位传奇人物向后一靠，说：谜题开始了。",
+      "original": "It's like 2-3 AM because we're doing it with TSMC over the phone in Taiwan. We have the screen with the way for it's all gray, and each ship is gray, and then as you start running the patterns, the squares are supposed to turn green or red, and the all turn red. We're like, fuck. Like, this is really bad. Like, everybody's like, guys, take a breath. He leads back, he's like, the puzzle begins."
+    },
+    {
+      "timestamp": 4100,
+      "text": "就是说，你必须有这样的态度：是的，你会直面深渊，你会看到可怕的东西。很好，而我们会解决它们。那你们什么时候看到第一个绿色方块的？也就是一天之后。但在那一刻，是极度吓人的。而有一种人就是沉迷于那种感觉——感受恐惧，然后解决它。",
+      "original": "Like, that you have to have the attitude of like, yes, you will go, you will go staring at the abyss, you will go see scary things. Good. And we'll solve them. When did you see the first green square? I was in a day of that. But in the moment, it's extremely scary. And there's a certain type of person who just like, is addicted to that feeling. I'm just feeling the fear and solving it."
+    },
+    {
+      "timestamp": 4121,
+      "text": "我们这里有很多这样的人。如果把这几年来积累的所有经验应用到未来——展望第二代、第三代及以后的产品。好的。基于你们所学到的一切，你们在做法上会有什么最大的不同？从概念层面来说，比如你们将如何着手设计和生产下一代产品，",
+      "original": "And we have a lot of those people here. If you think about applying all of this earned know-how from this last several years and now thinking ahead to Gen 2, Gen 3, and beyond. Sure. What will you be doing most differently as a result of everything that you've learned? Just like from a conceptual standpoint, like the way that you will attack, designing and producing this next one,"
+    },
+    {
+      "timestamp": 4142,
+      "text": "基于你第一次学到的经验。我们花了很长时间才找到真正对扩展推理至关重要的基本要素。早期我们尝试了很多东西，从能把不同模型编译到FPGA上的编译器，到把权重烧进硅片，到分割HBM，到把KV缓存和权重分开存放，等等各种方案。其间经历了大量的学习迭代。",
+      "original": "based on what you learned during it the first time. It took us a while to get to the primitives that we think are really what matters for scaling inference. We tried a bunch of things early on from compilers that would turn different models into FPGA's, to burning weights in silicon, to splitting your HBM, to KVCash and weights, and all of these different things. And there was a lot of cycles of learning"
+    },
+    {
+      "timestamp": 4163,
+      "text": "直到我们意识到，从根本上说，如果你想要运行世界上大多数的token，你需要做三件事。你需要制造一块在给定功耗预算下拥有最多浮点运算能力的芯片。你需要制造一块与其他芯片之间延迟最低的芯片，从而实现尽可能大的扩展域。而且你需要尽可能多地生产它。",
+      "original": "until we got to the point that we realized that, like fundamentally, if you want to run a majority of tokens in the world, You need to do three things. You need to build a chip with the most flops, and a given power budget. You need to build a chip that has the lowest latency between other chips so the biggest scale up domain possible. And you need to produce as much of it as possible."
+    },
+    {
+      "timestamp": 4180,
+      "text": "我认为在我们旅程的前半段，我们学到了前两点，这些深刻影响了我们的设计，也影响着我们未来在低电压推理和集群级存储方面的押注。但在过去一年里，生产这一点变得极其明显——人们是多么希望能部署这些东西，如果你今天就能有货的话。",
+      "original": "And I think probably in the first half of our journey so far, we learned the first two in that inform the design a lot and that informs a lot about the bets we're making in the future, with a low voltage inference in the cluster scale memory. But the production part, I think, in the past year has become extremely obvious. How much people want to deploy this stuff? if you can have it available today."
+    },
+    {
+      "timestamp": 4199,
+      "text": "最好的能力就是可供应性。如果我每天有1000块芯片，肯定有人会用它们。我们需要的芯片不仅仅要比以前造出来的强得多，还要能以数十吉瓦的规模供货。从极限角度考虑，我们需要能够打造一个可以按每月数吉瓦规模生产的产品。围绕这一点，很多设计决策",
+      "original": "The best ability is availability. If I have 1000 chips a day, someone's gonna use them. And, you know, we need to build a chip that's not just like way better than what's been built before, but it needs to be available at many gigawatt scale. We need to be able to be building a product that is producible at gigawatts per month in the limit. As we think about that, a lot of the design decisions"
+    },
+    {
+      "timestamp": 4219,
+      "text": "我们在下一代产品上所做的——你们已经看到了——核心就是简洁。去掉大量零部件，反复组装和拆解同一个东西，学习如何把生产速度和周期压缩到极致，确保它的可靠性、可维护性，以及能够在巨大规模下量产。",
+      "original": "we're making with our next gen, which you've seen already, is just about simplicity. Removing tons of parts, trying to assemble and disassemble a thing again and again and learning how to make it as quick and the cycle times as possible in production, making sure it's gonna be reliable, making sure it's gonna be serviceable, and making sure it's gonna be producible at gigantic scales."
+    },
+    {
+      "timestamp": 4237,
+      "text": "那生态系统里那些超出你控制范围的问题呢？比如台积电最先进纳米节点的产能，或者HBM4内存的供应，或者诸如此类大家都在争夺稀缺产能的事情。当你想尽可能多地产出时，你怎么面对这些现实？如果世界上部署最多算力的人——",
+      "original": "What about other problems in the ecosystem that are outside of your control, such as capacity at the leading nanometer at TSMC or availability of HBM4 memory, or some of these other things were like, everyone is fighting for a scarce unit of capacity or whatever. How do you face up against those realities when you're trying to produce as much as humanly possible. If people deploying the most compute in the world,"
+    },
+    {
+      "timestamp": 4262,
+      "text": "你是否会把供应看作一场零和游戏？毕竟一条特定纳米节点、一座特定晶圆厂能生产的晶圆就那么多，内存的产量也就那么多，对吧？其实正因为如此，我们的第一代产品采用了与Rubens不同的供应链。我们用的是4纳米，Rubens是3纳米；我们用的HBM也和Rubens不同，等等。",
+      "original": "do you think about supply a bit, zero sum, which is, there's only so many wafers being produced on a given nanometer node, on a given fab, right? And there's only so much memory being produced. And that's why, actually, for our first gen product, we built it on a different supply chain than the rubens. But we're on four nanometer, rubens on three nanometer, yeah, we're on a different HBM than rubens and so forth."
+    },
+    {
+      "timestamp": 4282,
+      "text": "所以这其实不是零和的，而是正和的——越多越好。我们经常和大规模部署的人交流，他们面对的不是“一吉瓦的GPU还是一吉瓦的我们”的选择，而是两者加起来两吉瓦。我认为要尽可能在设计的早期就把供应链纳入考量，因为如果你有性能最强的产品却造不出来，那你就只是一档播客节目而已。",
+      "original": "So it actually is not a zero sum thing. It's a positive sum thing, we're more as more. So often when we're talking to people deploying at scale, it's not a decision between a gigawatt of a GPU and a gigawatt of us, it's two gigawatts. And I think as much as possible, thinking about supply chain early in the design decisions, because if you have the most performer product and you can't produce it, then you're just a podcast."
+    },
+    {
+      "timestamp": 4303,
+      "text": "垂直整合的另一个重要方面是，对于芯片、内存这类东西，你必须去合作。至于大部分其他组件，那些也同样是需求极高的部件。你自己造得越多，就能在全世界现有产能之上叠加得越多。找别人代工并不是简单的替代。",
+      "original": "That's another big thing about Word of L integration too, is, or certain things like for the chips of the memory, you have to go ahead and partner. For most of the other stuff, those are also very highly in demand components. And the more that you build yourself, the more stuck you can go to on top of what the world can currently build. It is not all you're taking to build it with somebody else."
+    },
+    {
+      "timestamp": 4322,
+      "text": "你是在成倍地增加总量。我认为这就是赢的方式。还有一个我们完全没聊过的话题，就是模型本身。这有点不可思议——所有这些需求背后的东西。关于你如何看到模型的发展方向，基于我们目前所见，有什么有趣的见解吗？我更好奇的是，作为思考硬件的人，你认为硬件会如何",
+      "original": "You're adding way way more. I think that's how you win. One of the things that we haven't talked at all about is the models themselves. This is kind of crazy. The things behind all of this demand. Anything interesting that you would say about the way that you see models progressing based on what we've seen so far. I guess I'm more interested in how you, as thinkers about hardware, think hardware might"
+    },
+    {
+      "timestamp": 4344,
+      "text": "影响模型未来的走向。我们相信的最重要理念之一是：机器的思考方式不同于人类。看看飞机就知道了——飞机不像鸟那样飞。机械装置的运作方式往往与自然界截然不同。同样地，对人来说，存储数据、加载内存非常便宜，而做运算相对昂贵。芯片则完全相反——",
+      "original": "impact where the models themselves go in the future. One of the most important ideas that we believe in is that machines don't think like people think. You look airplanes, for example. Air planes don't fly like birds fly. That when you think about how mechanical devices have to work, it's often very different. And in much of the same way, for people storing data and loading memory is very cheap for"
+    },
+    {
+      "timestamp": 4367,
+      "text": "一般来说，访问数据非常昂贵，而做运算非常便宜。而且随着时间推移，你会发现运算变便宜的速度比内存变便宜的速度更快，这是任何DRAM器件的根本限制所在。你应该思考：如何让我的模型使用海量、海量的算力？比如，如果我同时运行无数个副本会怎样？如果我激活海量数量的专家会怎样？如果我拥有可以同时在多个服务器上运行的巨型专家会怎样？",
+      "original": "in their ownness and doing math is relatively expensive. And it is the exact opposite for chips. Generally, one data is very expensive, and doing math is very cheap. And as time goes on, then you end up finding that math gets cheaper at a rate that is faster than a memory gets cheaper. Just do this fundamental limit on any kind of DRAM device. You should think about how can I make my model use"
+    },
+    {
+      "timestamp": 4393,
+      "text": "我认为下一代智能模型就会这样构建。还有上下文方面，业界在高效推理上已经做了很多工作——如果我不把全部上下文都加载进内存呢？大多数时候我认为这确实合理。但如果你要构建的是超级智能，为什么它不能去查看十亿token的上下文？为什么它不能投入巨大的算力去飞速读完所有这些内容？",
+      "original": "a huge, huge amount of compute? What if I had, for example, with any copies running at the same time? What if I activated a huge number of experts? What if I had gigantic experts that I could run on multiple server actions at the same time? That is how I think you'll build models that are the next generation of intelligence. And in context to two, there's been a lot of work on hay very efficient inference."
+    },
+    {
+      "timestamp": 4415,
+      "text": "我很希望能和一台能够关注有史以来每一本书、并保持短暂记忆的机器对话。我认为最终这会达到你现在无法想象的程度。当前模型的一个主题是对所谓“动态性”的聚焦，即在进行注意力计算时，能够按token或按用户级别控制计算和内存的消耗量，以及在芯片上实时动态地把数据发送给其他芯片的能力，",
+      "original": "What if I don't load the full context in the memory? And most of the time, I think that makes a lot of sense. You're only going to build a super intelligence. Why can't they go look at a billion tokens of context? Why can't it spend a huge amount of compute to go ahead and read all of this super fast? I would love to be able to talk to a machine that was able to go attend to every book ever"
+    },
+    {
+      "timestamp": 4435,
+      "text": "以支持不同MoE模型的某些特定运算。其根本原因在于，随着我们在扩展上下文长度、模型规模和每用户计算量，我们一直在寻找更高效的方式。所以首先，正如Gavin所说，专家混合架构的意义在于，也许我们不需要每个参数都为每个token服务。",
+      "original": "written and a shorter memory. And I think it's up to you in the end to a point where you can't. A theme in models right now is this focus on something called dynamism, which is this ability to control the level of computation and memory spent at a per token or per user level when doing attention, as well as disability to dynamically in your chip on the fly, send data to other chips"
+    },
+    {
+      "timestamp": 4458,
+      "text": "但也许在某些情况下，即使在token级别，我们也可以说：这个token需要这个上下文，和另一个token可以共享那块内存，从而省去过多使用内存的开销。也许某个token非常重要，我们应该为它投入更多算力、给它更长的上下文。因此，真正能加速这类高度动态计算的硬件，极其重要。",
+      "original": "for different MOE models doing certain types of operations. And the reason is fundamentally, as we are scaling context length, as we're scaling model size, as we're scaling the amount of computation per user, we're looking for ways to be more efficient. So the first thing is like Gavin says, make sure of experts' architecture is where, maybe we don't need every parameter being used for every token."
+    },
+    {
+      "timestamp": 4479,
+      "text": "（完）",
+      "original": "But maybe there are things where even at a token level, we can say, well, this token needs this context on this other token, they can share that memory so we don't have to have overhead of using a memory as much. Maybe this token is really important, so we should spend more compute, we should have longer context on that token. So hardware that really accelerates these types of very dynamic computations, extremely important."
+    },
+    {
+      "timestamp": 4499,
+      "text": "而且通常你可以想象，在这些架构类型出现之前设计的现有硬件，在执行它们时会有很多开销。所以你基本上会陷入这些非常糟糕的境地：要么硬件在处理这种动态性时效率低下，因此无法很好地运行；要么这些非常块状化的架构在用粗暴的方式对待许多不同 token，而这些 token 本来需要的计算量各不相同。",
+      "original": "And usually you can imagine current hardware that was designed before those types of architectures have lots of overheads in doing them. So you basically end up in these really bad worlds where you have inefficient hardware at doing this dynamism. So therefore you can't run it very well, or you have these very blocky architectures that are kind of applying blunt force to many different tokens that all need"
+    },
+    {
+      "timestamp": 4519,
+      "text": "或多或少需要不同的计算量。关于未来我有两个问题。我们已经聊了很多关于你们至今构建了什么以及如何构建的。第一个问题是关于人们可能开始使用这些系统的新方式，比如原始技术、推理运行时之类的东西。当推理变得更便宜、更快、更容易获取，总供给更多而且质量更好时，你们觉得人们会利用这些算力去做什么是最有趣、最令人兴奋的？",
+      "original": "more or less computation. I have two questions about the future. We've talked a lot about what you build so far and how you built it. The first is about the new ways that people might start using these systems. The raw technology, log of runtimes, things of this nature. When inference gets much cheaper, faster, more accessible, There's more total supply and it's better. What are the things that you think people will use"
+    },
+    {
+      "timestamp": 4542,
+      "text": "你们两位都谈谈。好的，Noon Brown 有一条爆火的推文，说的是随着这些模型的时间跨度越来越长，它们可以被交给一个长达六个月的任务。而对这样的模型进行如此长时间的强化学习往往时间不够，因为到那个时候，你已经会有一个新的模型，你会想用新模型来做强化学习。",
+      "original": "that capacity to do that are the most interesting, exciting to both of you? Yeah, there was a viral tweet by Noon Brown. We said that as these models are having longer and longer time horizons, they can be tasked to take, say, six months. And there's often not enough time to go into the IOAQ them for such a long period of time. Because by that point, you'll have a new model that you'll want to go to the IOAQ instead."
+    },
+    {
+      "timestamp": 4565,
+      "text": "而借助我们构建的这类技术——集群规模的记忆，你可以更快地跑完任务的这一段。但这还有第二层含义。我和 Noon 聊过这个，他现在也在 Angel——不仅仅是时间问题，还有参与的人数或智能体数量的问题。如果你试图去评估“一个人能不能造出火箭”，你会发现答案是不能。",
+      "original": "And with tech like Webuilt, our cluster scale memory, you can go ahead and run that segment of the job much faster. But there's a second piece of this too. I've talked to a known about it. He's now in Angel as well, where it's not just the time. There's also the number of people or agents who are working on this. If you're trying to go and evaluate, can a human builder rocket? You will find out the answer is no."
+    },
+    {
+      "timestamp": 4587,
+      "text": "没有人能独自造出火箭，你必须组建一个团队。我相信智能体也是一样的。如果你想派 Kenneth Aventgo 去构建某个疯狂的未来主义软件，你可能需要一个非常庞大的团队。也许是一万人，也许是一百万人。你必须拥有海量的集群规模记忆来实现",
+      "original": "No one first can go build a rocket. Instead you have to go put a team together. And I believe the same thing will be true of agents too. If you want to go ask Kenneth Aventgo out and build some crazy futuristic piece of software, you'll probably need a very large team. But maybe that's 10. Maybe that's a million. You have to go and have this enormous amount of both cluster scale memory to go and have"
+    },
+    {
+      "timestamp": 4609,
+      "text": "极短的每 token 延迟，以及巨量的浮点运算能力来运行整个智能体集群。我来稍微畅想一下未来。我坚信，我们正在走向一个推理成为全球 GDP 主要组成部分的全球进程。这可能需要超过十年，但它一定会发生。而现在我们把社会的生产力衡量为人均 GDP，但到那时，它看起来会更像每兆瓦的智能体数量，或者也许是每吉瓦的智能体数量。",
+      "original": "that very short time per token and a huge amount of flops to be able to go run that whole fleet. I'm going to be a little futuristic. I firmly believe we are on a global march of inference becoming majority of global GDP. You may take more than 10 years, but it's going to happen. And right now we measure productivity as a society as GDP per capita. But really it's going to look much more like agents per megawatt or maybe agents per gigawatt"
+    },
+    {
+      "timestamp": 4635,
+      "text": "既然我们在畅想未来，我认为这可能是有大多数人属于劳动力人口的倒数第二年。我认为在 2027 年，你会看到从事知识工作的智能体数量将超过人类。这将会非常有趣。你可以想象这样一个世界：对许多国家来说，它们的大部分能源最终都流向了",
+      "original": "by then. And while we're being futuristic, I think this is the second to last year or a majority of the workforce is going to be human. I think in 2027 you're going to see there's going to be more agents doing knowledge work in humans. And it's going to be extremely interesting to see what happens. You could imagine a world where, for countries, a majority of their energy ends up going into data centers"
+    },
+    {
+      "timestamp": 4657,
+      "text": "做推理的数据中心，而这些数据中心的能源效率基本上决定了它们能有多少智能体，进而决定了它们的“劳动力”规模有多大。所以正如 Gavin 所说，你会看到一个智能体或五到十个智能体的团队在小组项目上工作几天。你可以做出相当酷的东西，因为它们很聪明，但这还不会是文明级别的规模。当出现能够拥有",
+      "original": "doing inference, and the energy efficiency of those data centers basically governs how many agents and therefore, how big their work force is. So you're going to see, like as Gavin is saying, one agent or a team of five to 10 agents working on group projects for a couple days. So you can do pretty cool stuff because they're smart, but it's not going to be civilization scale. What happens when you have countries that can have"
+    },
+    {
+      "timestamp": 4679,
+      "text": "十亿个并发智能体的国家时，会发生什么？就像十亿人在劳动力队伍中全天候、并发地做同样的事情。未来的走向简直难以想象。这将是人类历史上最大规模的一次技术扩散。我还认为，当你面对如此巨大的需求时，规模经济的概念又会浮现出来。是的，想想人类自己。",
+      "original": "literally a billion concurrent agents, like a billion people in the workforce working 24-7 concurrently on the same stuff. It's just kind of unfathomable what's going to happen. And it's going to be the biggest proliferation of technology humanity's ever seen. I think as well, like when you have these huge huge amounts of demand, you get this idea of economies of scale again. Yep, we're thinking about people."
+    },
+    {
+      "timestamp": 4701,
+      "text": "我有一个大脑，我并不是同时使用整个大脑，同一时刻只有一部分在活跃，健康的大脑就是这样工作的。MoE 模型的原理非常相似。在 MoE 模型中，对于任意给定的 token 和任意时刻，只有一小部分参数在被使用。但是，如果你有大量用户共用一套硬件，你就可以把这个“大脑”",
+      "original": "I have a brain. I'm not using the whole thing all the same time. That's only part of what's gonna be active and this is the way healthy brains work. M-O-E models it works much the same way. On M-O-E model, only a small fraction of parameters is being used for any given token and any given moment. But, if you have a large number of users on a piece of hardware, you can go kind of take that brain,"
+    },
+    {
+      "timestamp": 4721,
+      "text": "切分成许多不同的专家、分布到许多不同的服务器上，然后在其上运行巨大的流量。你会有很多不同类型的流量，在任意时刻，大脑的每个部分都有许多流量在使用，同时每个 token 的成本也会大幅、大幅降低。最终你会得到这些超大规模的分布式大脑。",
+      "original": "cut it up into many different experts and many different servers, and run a huge amount of volume through it. So you'll have a bunch of different pieces of traffic. You'll have many of them using each part of the brain at a given point in time, and you'll also make the cost per thump, cost per token way, way lower. that you're going to end up with these giant scale distributed brainless."
+    },
+    {
+      "timestamp": 4740,
+      "text": "它的形态就是一个装满芯片的大型数据中心，拥有海量的浮点算力和巨大的纵向扩展互联网络。你觉得我们会看到价值一万亿美元的单一数据中心吗？绝对会。这只是时间问题。这就像问“你会看到十亿美元的晶圆厂、还是一百亿或一千亿美元的晶圆厂？”规模经济",
+      "original": "The form factor of this is a big data center with a bunch of chips, the huge amount of flops and a huge amount of scale up interconnect. You think we'll see a trillion dollar individual data center? Absolutely. It is a matter of time. It's like asking, will you see a billion dollar fab or a ten billion dollar fab or a hundred billion dollar fab? It is inevitable that the economies"
+    },
+    {
+      "timestamp": 4760,
+      "text": "不会止步于晶圆厂四百亿美元这个神奇的数字。不，随着你持续投入更多资金，单位成本会不断下降。制造钢铁的工厂是这样，生产 token 的工厂也会是这样。一个非常聪明的外星人降临地球，想问问你们每一个人，你们会如何描述你们正在把握的这个机遇。",
+      "original": "of scale don't stop at oh forty billion dollars of the magic number for fabs. No, the cost That way for keeps going down as you keep spending more money. And the same thing will be true of plants to go out and make steel, or plants to go out and make tokens. A very smart alien lands on earth and wants to know from each of you how you would frame up this opportunity that you guys are tackling."
+    },
+    {
+      "timestamp": 4782,
+      "text": "你会对它说什么？我会这样描述：思考是真正有价值的东西。世界上每一家公司都依赖思考运转。而我们正进入一个非常独特的时刻：出现了一种机器，它的思考能力几乎与最优秀的人类一样好，很快就会一样好，甚至很快就会更好。建造这些机器将是一个巨大的机遇，但比这更重要的是，运行这种“思考”的方式将会非常非常",
+      "original": "What do you say to them? Frame it as, thinking is really valid. That every company in the world runs on thinking. And we are entering this really unique moment in time where you have a machine that can go think almost as good and as soon as good and as soon better than the best humans can. Building these machines is going to be a huge opportunity, but more important than that, the way in which you go ahead and run is kind of thinking it's going to be very, very"
+    },
+    {
+      "timestamp": 4807,
+      "text": "不同，因为需求会越来越高、越来越高。现在有一个独特的时机去构建一套全新的解决方案、一条全新的路线图——如何在巨大的纵向扩展集群上，同时为十亿人运行未来的千万亿参数模型？我们正处于智能的新纪元，生产智能的成本远低于智能本身的价值，以至于我们将处于长达数年、甚至可能数十年的",
+      "original": "different as demand goes higher and higher and higher. There's a unique moment right now to go build a new set of solutions, a new roadmap for how do you run the future quadrillion parameter models for a billion people all at the same time on a gigantic scale-up cluster? We are in a new era of intelligence where the cost of producing intelligence is dramatically so much cheaper than the value of the intelligence that we are in a many-year, probably many-decade"
+    },
+    {
+      "timestamp": 4838,
+      "text": "token 供应短缺之中。基本上，任何能够生产 token 的芯片或系统都可能极具价值，你应该在 token 供应链中找到一个环节——从模型训练到我们在硅片和其他方面所做的工作——投入时间并推动前沿。而最终最大的公司，坦率地说，将是那些生产",
+      "original": "supply shortage of these tokens. And basically, any chip or any system that can produce tokens is likely to be extremely valuable, and you should find some part of the supply chain of the token. I can be everything from model training down to what we're doing in the Silicon and otherwise, to spend time on and push the frontier. And that the companies out of the largest are frankly going to be the companies that produce"
+    },
+    {
+      "timestamp": 4861,
+      "text": "占据全球大部分代币供应量，并拥有该代币供应链的大部分。重要的是，这些人构建的系统，随着集成越来越多的芯片，成本会越来越低。你所期望的扩展方式，不是我每想多服务10倍的代币量，就得购买10倍的服务器。必须有某种解决方案，让我只增加10倍的代币量时，",
+      "original": "most of the global supply of tokens and own the majority of the supply chain of that token. And importantly, it's people who build systems that as they get more and more chips put together, get cheaper. The way you want this to scale is not that if I want to go serve 10 times more tokens, I buy 10 times more servers. It must be some solution where if I only got 10 times more tokens,"
+    },
+    {
+      "timestamp": 4883,
+      "text": "就能凭借集群规模的存储技术等获得规模经济效应，从而让我不必为这些代币收取10倍的费用。你们正在构建的未来真是令人无比兴奋！上次我和加特林做节目时，我按惯例向他提了几个收尾问题，这次我想问你：别人为你做过的最暖心的事是什么？",
+      "original": "then I get some economies of scale benefit with my say Cluster Scale memory tech. That allows me to then not charge as much as 10 times more for those tech tokens. What are ridiculously exciting future that you guys are building to enable? When I did this with Gatlin last time, I asked him my traditional closing questions at this time I'll ask you, what is the kindest thing that anyone's ever done for you?"
+    },
+    {
+      "timestamp": 4904,
+      "text": "在我接受癌症治疗期间，我面临一个重大的决定。医生找到我说，是时候做决定了。你想做手术还是接受放疗？权衡如下：如果你做手术，你活下来的几率更大，但你必须做好永远无法再走路的准备；如果你接受放疗，你能恢复行走能力，但你活下来的几率就没那么高了。",
+      "original": "During my cancer treatment, there was a big decision I had to make. The doctors came to me and said, it's time for you to decide. Do you want to get surgery or do you want to get radiation? Here's the trade-off. If you get surgery, you're more likely to live, but you have to assume you'll never be able to walk again. If you get radiation, you'll be able to walk again, but it's not the same probability that you'll live."
+    },
+    {
+      "timestamp": 4924,
+      "text": "你可能会死。你想怎么做？当时我只有16岁，我的父母说，你必须自己做出这个决定。我认真思考了很久，最终决定：我要做手术。于是我做了手术。切除肿瘤后的一项常规流程，是所谓的坏死分析，他们会检查所有不同的细胞，判断哪些是死细胞、哪些是活细胞，",
+      "original": "You may die. What do you want to do? And I was 16, and my parents said, you have to make this decision for yourself. I thought a lot about it for a long time and decided, I'm gonna do the surgery. I get the surgery. One of the things you do when you get a tumor resection is they do something called a necrosis analysis, where they look at all the different cells and say it's a cell dead or alive,"
+    },
+    {
+      "timestamp": 4945,
+      "text": "因为如果还有大量活的癌细胞，那就麻烦了。他们检查后告诉我，通常坏死率达到98%、99%，我们才能说你已经脱离危险了。你的指标低于这个水平，你应该去做放疗。而当时全世界只有少数几台机器能实施我所需要的那种放疗，其中一台在波士顿。那时我坐在轮椅上，",
+      "original": "because if you have a bunch of cancer cells that alive, you have a problem. And they looked at it and they said, you know, you usually want 98, 99% necrosis for us to say you're in the clear. You're below that. You should go get radiation. And there was only a few machines in the world that actually could do the type of radiation I needed. One of them was in Boston. I was in a wheelchair,"
+    },
+    {
+      "timestamp": 4965,
+      "text": "需要在波士顿住上好几个月。我的父母决定放下他们手头的一切，搬过来和我一起生活。对此我永远心怀感激。多么美好的故事！谢谢大家。如果你喜欢本期节目，请访问Colossus.com。你可以找到本播客的每一期节目，还配有精心整理的文字稿。你还可以订阅Colossus——我们的季刊，涵盖印刷版、数字版和私人音频版，",
+      "original": "and I needed to move to Boston for multiple months. And both my parents had decided to move out and draw everything they were doing and live with me. And I'm eternally grateful. Who's beautiful? Thanks guys. If you enjoyed this episode, visit Colossus.com. You'll find every episode of this podcast complete with hand out of the transcripts. You can also subscribe to Colossus our quarterly print, digital, and private audio publication"
+    },
+    {
+      "timestamp": 4988,
+      "text": "深入介绍我们最钦佩的创始人、投资者和公司。欲了解更多信息，请访问Colossus.com/subscribe。",
+      "original": "featuring in-depth profiles of the founders, investors, and companies that we admire most. Learn more at Colossus.com slash subscribe."
+    }
+  ],
+  "cover": "/covers/pod-2026-06-30-invest-like-the-etched-building-ai-hardware-to-make-inference-fa.jpg"
+}

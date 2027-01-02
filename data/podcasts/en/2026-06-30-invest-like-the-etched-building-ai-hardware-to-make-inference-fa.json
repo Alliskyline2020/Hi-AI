@@ -1,0 +1,259 @@
+{
+  "displayTitle": "Etched: How Two 20-Year-Old Dropouts Built an AI Inference Chip to Beat NVIDIA",
+  "guest": "Gavin Uberti and Rob Lachet (Co-founders, Etched)",
+  "category": "AI Frontier",
+  "sections": [
+    {
+      "id": "summary",
+      "kind": "summary",
+      "paragraphs": [
+        "Etched is the first AI hardware company founded after ChatGPT to succeed on its first tape-out, started by two Harvard dropouts in their early twenties. It has secured over one billion dollars in customer demand for its first product and raised roughly 800 million dollars. Their product isn't just a chip—it's a complete inference rack: they design the chip, power delivery, boards, interconnect, and manufacturing themselves, under the mantra that \"manufacturing is the product.\"",
+        "Technically, they made two big bets. First, low-voltage inference: exploiting the quadratic relationship between voltage and power, they run their chip at less than half the voltage of other AI chips, fundamentally mitigating thermal throttling and dramatically increasing prefill-stage compute density. Second, cluster-level memory: they built a custom interconnect protocol stack that cuts chip-to-chip communication latency from Blackwell's roughly 4,000 nanoseconds by more than 5x, treating the SRAM and HBM of an entire scale-up cluster as one unified memory pool—massively boosting decode throughput.",
+        "They argue for the importance of the inference market from two angles. One is agent wall-clock time: compressing a year of compute into a month would accelerate the pace of scientific innovation and technology diffusion. The other is concurrency: only about one in a thousand people worldwide currently pays for AI models, and future giant models must serve billions of users. Inference will become the world's largest market, and whoever produces the most tokens will be the most valuable company.",
+        "The company culture prizes speed, vertical integration, and extreme parallelism. They built the entire software stack before the chip arrived, ran over a dozen models on a cluster of 700+ FPGAs, and pre-built cold plates and the whole production line—so it took only 40 days from receiving the chip to running inference, versus 10 months for another well-known AI chip company. They once flew a dozen top engineers to Bangalore for six months to rescue a supplier's schedule, running 24-hour day-and-night shifts.",
+        "The founders' core methodology is: \"first assume it's possible, then interrogate why others think it's impossible.\" They found the entire semiconductor industry is built on buffering slack designed for generality—and when designing for a specific use case, most of those constraints no longer hold. Their hiring follows a bimodal structure, pairing \"legends\" like Brian, who built NVIDIA's HGX/DGX systems, with young first-principles talents of high-school robotics-champion caliber."
+      ],
+      "title": "Overview"
+    },
+    {
+      "id": "quotes",
+      "kind": "quotes",
+      "items": [
+        {
+          "text": "The entire semiconductor and data center industry is built on buffered slack—every layer is designed for generality, and when you have a specific use case you truly want to serve, you can change those constraints dramatically.",
+          "detail": "Gavin explains the underlying logic that lets them challenge industry consensus: EDA tools assume chips run at near-zero-degree temperatures, yet real-world data center chips almost never operate below 80 degrees Celsius. That single overlooked fact unlocks enormous optimization headroom.",
+          "timestamp": 196
+        },
+        {
+          "text": "The best part is no part; the best supplier is no supplier.",
+          "detail": "Gavin adapts a manufacturing maxim to explain their vertical integration philosophy: from the chip and boards to cold plates, interconnect, and even manufacturing, they build it all—both for performance and for speed. They are the only startup building its own racks and its own chips simultaneously.",
+          "timestamp": 1447
+        },
+        {
+          "text": "The people here don't want to prove the skeptics wrong—they want to prove the people who believed in them right.",
+          "detail": "Rob describes Etched's self-selecting hiring process: the terms look terrible on paper—forgoing substantial liquid compensation, moving into semiconductor-housing project apartments, taking on the world's biggest company. Those who stay are wired differently and treat the company as their own.",
+          "timestamp": 1829
+        },
+        {
+          "text": "Tokens aren't the iPhone yet—we're still in the Renaissance-workshop stage of hand-crafting tokens. I want a world where token manufacturing has the same economies of scale as the iPhone and the automobile.",
+          "detail": "Gavin paints the end state of the industry: today both billionaires and ordinary people buy the same iPhone, but token supply remains extremely scarce. Economies of scale will bring the highest-quality models to the masses—that is how capitalism becomes fair.",
+          "timestamp": 950
+        },
+        {
+          "text": "When the silicon validation legend saw the entire wafer go red, he leaned back and said: now the puzzle begins.",
+          "detail": "At 2–3 a.m., remotely running the first wafer sort with TSMC, every test pattern failed. The legend's attitude defined the company culture—stare into the abyss, feel the fear, then solve it. The very next day they saw their first green square.",
+          "timestamp": 4075
+        },
+        {
+          "text": "Machines think differently from humans—planes don't fly like birds. For people, compute is expensive and reading memory is cheap; for chips it's exactly the opposite.",
+          "detail": "Gavin argues where future model architectures should go: on-chip compute is cheap and memory access is expensive, so the next generation of intelligent models should spend compute extravagantly—running massive numbers of copies, activating vast expert pools, and blazing through a billion tokens of context.",
+          "timestamp": 4367
+        }
+      ]
+    },
+    {
+      "id": "contrarian",
+      "kind": "contrarian",
+      "items": [
+        {
+          "text": "All future AI chips will be low-voltage chips",
+          "detail": "Consensus: GPU architectures cannot run below one volt—dozens of semiconductor practitioners say so. Etched found that Bitcoin miners already run at a quarter of that voltage, proving it is physically possible; the problem lies solely in GPU architecture. So they invented a new power delivery approach.",
+          "timestamp": 653
+        },
+        {
+          "text": "The right question isn't how much memory bandwidth a chip has, but how much bandwidth the entire scale-up cluster has",
+          "detail": "Consensus: comparing chips means comparing single-chip HBM bandwidth specs. Etched calls this a lazy question. On Blackwell, point-to-point data transfer between chips takes about 4,000 nanoseconds, leaving cluster memory bandwidth utilization terrible—while the speed-of-light limit demands only two or three nanoseconds. The headroom is enormous.",
+          "timestamp": 673
+        },
+        {
+          "text": "Deliberately not building a universal graph compiler, and not supporting arbitrary PyTorch/CUDA/ONNX",
+          "detail": "Consensus: an AI chip must be compatible with existing ecosystems to get adopted. Etched bets that no more than a hundred models truly matter and their underlying math is highly similar, trading compatibility for extreme performance via a kernel-first approach. Their only early believers turned out to be high-frequency trading firms, who hate compilers.",
+          "timestamp": 2906
+        },
+        {
+          "text": "Supply is not a zero-sum game—more is better",
+          "detail": "Consensus: advanced-node wafer and HBM capacity is finite, so AI chip companies are fighting over the same pie. Etched deliberately chose a supply chain different from NVIDIA's next generation for its first product (4nm vs 3nm, different HBM); large-scale deployers often face demand for \"both gigawatts.\"",
+          "timestamp": 4282
+        },
+        {
+          "text": "Big tech's in-house chips will most likely lose, because chips are not a matter of survival for them",
+          "detail": "Consensus: Google, Meta, Microsoft, and OpenAI are all building their own chips and will crush startups with resources. An architect reverse-poached from a frontier company's next-gen chip program put it bluntly: Google will not collapse if TPU fails—and the world's strongest chips have always come from companies that do only chips.",
+          "timestamp": 3128
+        }
+      ]
+    },
+    {
+      "id": "hotTakes",
+      "kind": "hotTakes",
+      "items": [
+        {
+          "text": "Inference will become the world's largest market, and whoever produces the most tokens will be the most valuable company",
+          "detail": "Rob frames this as a ten-year process: the marginal cost of acquiring a new user is no longer zero for any software company—it's a function of inference spend—and business ceilings now depend on inference. Looking back a decade from now, nothing in today's data centers will have been designed yet.",
+          "timestamp": 1239
+        },
+        {
+          "text": "2027 will be the second-to-last year in which most humans belong to the labor force, and knowledge-work agents will outnumber people",
+          "detail": "Rob's aggressive prediction: national competitiveness will be measured in \"agents per gigawatt,\" with most energy flowing to inference data centers—energy efficiency will directly determine a country's \"agent workforce size.\"",
+          "timestamp": 4635
+        },
+        {
+          "text": "A single trillion-dollar data center will exist",
+          "detail": "Gavin says it's only a matter of time: economies of scale won't stop at a fab's forty-billion-dollar price tag. Like steel mills, more investment means lower unit costs—token factories will evolve into hundred-billion-dollar-plus superclusters serving a few models for a massive user base.",
+          "timestamp": 4760
+        },
+        {
+          "text": "We will be in a token supply shortage lasting years or even decades",
+          "detail": "Gavin describes the opportunity as if explaining it to aliens: the cost of producing intelligence is far below the value of the intelligence itself, so any chip or system that can produce tokens may be extremely valuable, and the biggest company will be the one that captures most of the token supply chain.",
+          "timestamp": 4838
+        },
+        {
+          "text": "The best future kernels will all be written by AI, and tools must be designed for models, not humans",
+          "detail": "They predicted this the moment they chose the kernel-first path: they once got Codex to independently run GPT OSS overnight using nothing but documentation, and they now design their profiling and debugging stack by asking \"how would a model use these tools\"—building for where the world is going, not where it is.",
+          "timestamp": 2880
+        }
+      ]
+    },
+    {
+      "id": "stories",
+      "kind": "stories",
+      "items": [
+        {
+          "text": "A six-month high school diagnosis vs. ChatGPT in one second",
+          "detail": "In his sophomore year of high school, Rob was diagnosed with stage-four bone cancer and given under a 30% survival rate; tracking down the mass in his back took six months. After GPT-4V launched, he fed it a pre-diagnosis photo and ChatGPT immediately flagged a possible tumor and urged an immediate MRI. When he tried to upgrade to Pro, he hit a usage-cap prompt—and realized in that moment: there isn't enough infrastructure to support this demand, and there are very few ways to accelerate getting this technology into the world.\nLesson: The deepest personal pain can be transformed into the clearest product vision and entrepreneurial mission.",
+          "timestamp": 1126
+        },
+        {
+          "text": "A two-person team wins robotics world records",
+          "detail": "In FTC robotics, Gavin and his partner Sanford rejected the standard 20-person playbook (heavy documentation, heavy outreach) and focused on \"product, product, product,\" redesigning the robot every three months. They held the world record for highest score at one point and ranked third worldwide in software OPR scoring.\nLesson: Win by shipping product, not by broadcasting; a relentlessly focused small team can beat a scaled-up big one—and they applied this playbook verbatim to the chip company.",
+          "timestamp": 1381
+        },
+        {
+          "text": "Six months on-site in Bangalore to rescue a supplier",
+          "detail": "Near tape-out, they discovered a supplier was badly behind—switching or staying would each cost a year. They flew a dozen top engineers to Bangalore; Gavin stayed four and a half months, arriving first every morning and leaving at 1 a.m., handing off to the US team every 12 hours for a 24-hour development cycle. Meanwhile, other chips using the same supplier have yet to tape out.\nLesson: Once you identify the critical bottleneck constraint, pour every resource onto it personally—team-based operations and rapid delegation of decisions are the two prerequisites for this kind of sprint.",
+          "timestamp": 1935
+        },
+        {
+          "text": "The prefetch strategy: everything ready before the chip arrives",
+          "detail": "Before the chip came back, they emulated the full design and ran over a dozen models on 700+ FPGAs, built a thermal simulation chip to validate cold plates early, shipped chipless racks to customer data centers to bring up all the networking, CPU, and storage software, and had the entire production line standing by. Result: 40 days from chip in hand to running inference—versus 10 months at another well-known company.\nLesson: The biggest risk is taking no risk—with over a billion dollars of industry revenue per day, not shipping means forfeiting opportunity; anything that can be parallelized should be parallelized, and you should pay to make that happen.",
+          "timestamp": 2144
+        },
+        {
+          "text": "Piecing together a $103 million Series A late at night",
+          "detail": "In early 2024 they realized the next phase needed far more than the $15 million in the bank. Every major Silicon Valley investor rejected their 30-page technical memo, and the semiconductor Series A record was only $40–50 million. They first computed the \"cheapest viable plan\"—$30 million leveraged with debt—then went into survival mode, calling everyone who might know an investor, snowballing commitments at $1M, $5M, $10M at a time, until soft commitments reached $103 million.\nLesson: The key to a fundraise narrative is a ladder of \"one more thing\" commitments, plus full transparency about the team, progress, and the remaining hundred tasks.",
+          "timestamp": 3487
+        },
+        {
+          "text": "A sheet of math scratch paper at a TSMC dinner",
+          "detail": "At 22, Gavin was the only speaker under 30 at a semiconductor industry event. At dinner, he and a senior TSMC vice president discovered they had both studied math—and immediately worked through, tensor by tensor on paper, how modern AI models run and why low-voltage technology is necessary. The next day TSMC proactively wrote asking to collaborate; it had already lent them simulators on highly favorable terms—effectively a loan.\nLesson: Deep technical conversation is itself the strongest trust-building mechanism; partners' trust usually comes from being taken seriously, not from credentials.",
+          "timestamp": 3740
+        },
+        {
+          "text": "Two weeks in the dark aligning clocks to 50 picoseconds",
+          "detail": "After the chip returned, they found the cross-clock-domain backpressure logic was broken. The only fix: align two clock signals on the chip to within 50 picoseconds, two billion times per second, on every chip. Many said it was impossible; someone quit. The team assumed it was solvable, devised a way to measure phase drift first, wait for the right moment to align, then lock—and cracked it in two weeks.\nLesson: When you feel despair is exactly when to double down—the earlier you solve the hardest problem, the sooner you can return to building and ramping production.",
+          "timestamp": 3305
+        }
+      ],
+      "title": "Stories"
+    },
+    {
+      "id": "heuristics",
+      "kind": "heuristics",
+      "items": [
+        {
+          "text": "Assume the problem is solvable first; ask how second",
+          "detail": "When told something is \"impossible,\" they carefully interrogate each person's reasoning—and find the answers are all bounded by constraints that no longer hold. In experiments, run dozens at once; it's fine if they all fail—you only need one to succeed.",
+          "timestamp": 3323
+        },
+        {
+          "text": "Project-based recruiting: map out who has actually shipped zero-to-one",
+          "detail": "List every hard technical problem in the industry, distinguish the nominal owners from the people who actually did the work, and identify the true zero-to-one builders. Few say yes after a first conversation, but the number who say yes after the twentieth is strikingly high—and when the best people turn you down, come back once a new milestone lands.",
+          "timestamp": 1574
+        },
+        {
+          "text": "Pair legends with naive first-principles young people",
+          "detail": "The gap between the world's best and the hundredth-best determines whether a problem gets solved. They poached Brian from NVIDIA, who created the HGX/DGX team (any offhand remark from him is \"a billion dollars of experience\"), and paired him with Sanford, who built a cold plate in a week. Having both types isn't enough—the key is making them collaborate.",
+          "timestamp": 1672
+        },
+        {
+          "text": "Convincing skeptics: white papers, simulations, and delivered promises",
+          "detail": "Early backer Mark Ross's first reaction was also \"can't be done,\" but he offered a validation path. Another supporter type: elite quant trading firms, which audit everything from microarchitecture to software stack. People fall into two camps—those who insist they're right, and those who pursue truth and are willing to verify the data.",
+          "timestamp": 326
+        },
+        {
+          "text": "The boundary of vertical integration: integrate only what scale absolutely requires",
+          "detail": "They use economies of scale to draw the line: chip and model layers have huge effects, so build in-house; small rack components have no effects, so outsource; building your own data center today is noise, so don't touch it. The natural no-man's-land lies between the chip layer and the model layer.",
+          "timestamp": 3047
+        },
+        {
+          "text": "Deep insight creates opportunity: the bigger the gap between what the outside world sees and what you see, the bigger the opportunity",
+          "detail": "Patrick, who doubled down five consecutive times, summarizes: investing on base rates means you shouldn't do this at all—you must, in some sense, ignore base rates and keep a healthy ignorance. Traditional semiconductor funds missed the entire AI chip wave precisely because they watched twenty years of tape-out failures and forgot that EDA tools and validation methods are unrecognizably better now.",
+          "timestamp": 3992
+        },
+        {
+          "text": "The best capability is manufacturability",
+          "detail": "The first two lessons of the first product were compute and low latency; the third was volume: if you can make 1,000 chips a day, someone will use them. The core of the next-generation product is simplicity—removing parts, repeatedly disassembling and reassembling the same system, and back-designing decisions from a production scale of multiple gigawatts per month.",
+          "timestamp": 4180
+        }
+      ]
+    },
+    {
+      "id": "chapters",
+      "kind": "chapters",
+      "items": [
+        {
+          "text": "Opening: the young people nobody believed",
+          "detail": "Patrick recalls the industry consensus three years ago when he consulted experts—\"this is not something young people can do\"—and Etched's current reality: a first-tape-out success, over a billion dollars of demand, and $800 million raised.",
+          "timestamp": 44
+        },
+        {
+          "text": "The technical bets: low-voltage inference and cluster-level memory",
+          "detail": "Within the prefill/decode framework, they unpack MFU, the quadratic voltage-power law, thermal throttling, and how their custom interconnect protocol stack cuts 4,000-nanosecond latency by more than 5x.",
+          "timestamp": 440
+        },
+        {
+          "text": "Why inference is the decade's biggest market",
+          "detail": "They argue that inference compute will become the bottleneck of the tech world via wall-clock-time compression (a year becomes a month) and concurrency (only one in a thousand people on Earth is a user).",
+          "timestamp": 782
+        },
+        {
+          "text": "The founders' personal stories and motivations",
+          "detail": "Rob recounts stage-four bone cancer, a 30% survival rate, and GPT-4V diagnosing in one second what took six years to find; Gavin describes his first job doing kernel development at 17.",
+          "timestamp": 1050
+        },
+        {
+          "text": "Company methodology: speed, vertical integration, parallelism",
+          "detail": "The two robotics-championship stories introduce the \"win by product\" philosophy, alongside building racks and chips simultaneously, validating cold plates with a thermal simulation chip early, and running their own two-megawatt data center around the clock.",
+          "timestamp": 1381
+        },
+        {
+          "text": "Bimodal hiring: legends and naive first-principles talents",
+          "detail": "The project-based recruiting system, talent conversion after twenty conversations, poaching Brian from NVIDIA to build the rack team, and Sanford's one-week cold plate story.",
+          "timestamp": 1536
+        },
+        {
+          "text": "Extreme execution: Bangalore and the 40-day miracle",
+          "detail": "Six months on-site rescuing a supplier, the prefetch strategy, FPGA cluster emulation, and the 40 days from chip-in-hand to inference versus a peer's 10 months.",
+          "timestamp": 1891
+        },
+        {
+          "text": "Supply chain and TSMC",
+          "detail": "TSMC's real value lies in customer service and depth of collaboration; power supply as the scale bottleneck; and why non-zero-sum supply chain design is the way to win.",
+          "timestamp": 2288
+        },
+        {
+          "text": "How hardware reshapes the future of models",
+          "detail": "Human-AI collaboration on kernels and AI taking over, machines thinking differently from humans, MoE dynamism, and per-token compute allocation.",
+          "timestamp": 4344
+        },
+        {
+          "text": "Imagining the endgame and closing",
+          "detail": "Nations of a billion concurrent agents, a trillion-dollar single data center, the opportunity described to aliens, and Rob's heartwarming memory of his parents moving to Boston to be with him during cancer treatment.",
+          "timestamp": 4635
+        }
+      ],
+      "title": "Chapters"
+    }
+  ],
+  "summary": "Etched is the first AI hardware company founded after ChatGPT to succeed on its first tape-out, started by two Harvard dropouts in their early twenties. It has secured over one billion dollars in customer demand for its first product and raised roughly 800 million dollars. Their product isn't just a chip—it's a complete inference rack: they design the chip, power delivery, boards, interconnect, and manufacturing themselves, under the mantra that \"manufacturing is the product.\"\n\nTechnically, they made two big bets. First, low-voltage inference: exploiting the quadratic relationship between voltage and power, they run their chip at less than half the voltage of other AI chips, fundamentally mitigating thermal throttling and dramatically increasing prefill-stage compute density. Second, cluster-level memory: they built a custom interconnect protocol stack that cuts chip-to-chip communication latency from Blackwell's roughly 4,000 nanoseconds by more than 5x, treating the SRAM and HBM of an entire scale-up cluster as one unified memory pool—massively boosting decode throughput.\n\nThey argue for the importance of the inference market from two angles. One is agent wall-clock time: compressing a year of compute into a month would accelerate the pace of scientific innovation and technology diffusion. The other is concurrency: only about one in a thousand people worldwide currently pays for AI models, and future giant models must serve billions of users. Inference will become the world's largest market, and whoever produces the most tokens will be the most valuable company.\n\nThe company culture prizes speed, vertical integration, and extreme parallelism. They built the entire software stack before the chip arrived, ran over a dozen models on a cluster of 700+ FPGAs, and pre-built cold plates and the whole production line—so it took only 40 days from receiving the chip to running inference, versus 10 months for another well-known AI chip company. They once flew a dozen top engineers to Bangalore for six months to rescue a supplier's schedule, running 24-hour day-and-night shifts.\n\nThe founders' core methodology is: \"first assume it's possible, then interrogate why others think it's impossible.\" They found the entire semiconductor industry is built on buffering slack designed for generality—and when designing for a specific use case, most of those constraints no longer hold. Their hiring follows a bimodal structure, pairing \"legends\" like Brian, who built NVIDIA's HGX/DGX systems, with young first-principles talents of high-school robotics-champion caliber.",
+  "title": "Etched - Building AI Hardware to Make Inference Faster and Cheaper - [Invest Like the Best, EP.480]"
+}

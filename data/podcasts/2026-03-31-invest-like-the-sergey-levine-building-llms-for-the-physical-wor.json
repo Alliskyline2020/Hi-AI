@@ -1,0 +1,1120 @@
+{
+  "slug": "2026-03-31-invest-like-the-sergey-levine-building-llms-for-the-physical-wor",
+  "title": "物理智能：用通用机器人基础模型攻克物理世界的最后难题",
+  "displayTitle": "物理智能：用通用机器人基础模型攻克物理世界的最后难题",
+  "englishTitle": "Sergey Levine - Building LLMs for the Physical World - [Invest Like the Best, EP.465]",
+  "show": "Invest Like the Best",
+  "showId": "invest-like-the-best",
+  "showName": "Invest Like the Best",
+  "showRaw": "Invest Like the Best",
+  "host": "Patrick O'Shaughnessy",
+  "publisher": "Colossus",
+  "shelf": "其他播客",
+  "guest": "Sergey Levine（Physical Intelligence 联合创始人、UC伯克利教授）",
+  "date": "2026-03-31",
+  "category": "AI 前沿",
+  "sourceLang": "en",
+  "summary": "本期对话嘉宾是 Physical Intelligence 联合创始人 Sergey Levine，主持人 Patrick O'Shaughnessy 也是其投资人。公司的核心目标是开发机器人基础模型——能控制几乎任何物理本体完成任何任务的通用系统。Levine 论证了从最通用层面切入看似更难、实则更易的路径：正如语言模型取代了机器翻译等专门系统，物理交互的通用理解能让新应用的开发成本大幅下降。\n\nLevine 梳理了机器人学习的历史脉络：从80年代的端到端驾驶系统 ALVINN，到深度强化学习提供超越人类水平的路径，再到多模态大语言模型带来了常识知识的来源。他认为 AI 领域两大成果——生成式 AI（复现人类能力）与深度强化学习（超越人类能力）——的结合正是 Physical Intelligence 要解决的问题。\n\n技术路线上，公司采用视觉-语言-动作（VLA）模型，通过思维链推理调用网络级先验知识应对长尾场景，再用强化学习从自身经验持续改进。一个重要发现是：模型的瓶颈已从底层物理执行转移到中间层的场景语义理解，仅靠语言标注（教练式指导）就能提升泛化能力，人们可以直接通过对话让机器人变好。\n\n在数据与硬件问题上，Levine 认为不必纠结'终极数据集'的成本，关键是让系统足够有用从而进入世界自主收集数据（类似特斯拉飞轮）。他们也展示了简单硬件（三个摄像头、无触觉）配合好的学习方法就能实现惊人灵巧性，且模型无需改动即可跨本体泛化。\n\n谈及风险与时间线，最大的技术挑战是开放环境（尤其家庭）中的广泛适应性——系统必须总能做出明智且人们可接受的行为。Levine 自认在资深研究者中偏乐观、相对创业者偏悲观，并强调商业落地将类似编程工具：不是替代人，而是人机协作的'共舞'，逐步提升生产力。",
+  "sourceUrl": "https://colossus.com/episode/building-general-physical-intelligence",
+  "sourceLabel": "colossus.com",
+  "youtubeUrl": "",
+  "sections": [
+    {
+      "id": "summary",
+      "kind": "summary",
+      "paragraphs": [
+        "本期对话嘉宾是 Physical Intelligence 联合创始人 Sergey Levine，主持人 Patrick O'Shaughnessy 也是其投资人。公司的核心目标是开发机器人基础模型——能控制几乎任何物理本体完成任何任务的通用系统。Levine 论证了从最通用层面切入看似更难、实则更易的路径：正如语言模型取代了机器翻译等专门系统，物理交互的通用理解能让新应用的开发成本大幅下降。",
+        "Levine 梳理了机器人学习的历史脉络：从80年代的端到端驾驶系统 ALVINN，到深度强化学习提供超越人类水平的路径，再到多模态大语言模型带来了常识知识的来源。他认为 AI 领域两大成果——生成式 AI（复现人类能力）与深度强化学习（超越人类能力）——的结合正是 Physical Intelligence 要解决的问题。",
+        "技术路线上，公司采用视觉-语言-动作（VLA）模型，通过思维链推理调用网络级先验知识应对长尾场景，再用强化学习从自身经验持续改进。一个重要发现是：模型的瓶颈已从底层物理执行转移到中间层的场景语义理解，仅靠语言标注（教练式指导）就能提升泛化能力，人们可以直接通过对话让机器人变好。",
+        "在数据与硬件问题上，Levine 认为不必纠结'终极数据集'的成本，关键是让系统足够有用从而进入世界自主收集数据（类似特斯拉飞轮）。他们也展示了简单硬件（三个摄像头、无触觉）配合好的学习方法就能实现惊人灵巧性，且模型无需改动即可跨本体泛化。",
+        "谈及风险与时间线，最大的技术挑战是开放环境（尤其家庭）中的广泛适应性——系统必须总能做出明智且人们可接受的行为。Levine 自认在资深研究者中偏乐观、相对创业者偏悲观，并强调商业落地将类似编程工具：不是替代人，而是人机协作的'共舞'，逐步提升生产力。"
+      ],
+      "title": "核心摘要"
+    },
+    {
+      "id": "quotes",
+      "kind": "quotes",
+      "items": [
+        {
+          "text": "我们非常擅长在丛林中发现老虎，因为那些不擅长这件事的人被老虎吃掉了。",
+          "detail": "解释莫拉维克悖论的演化根源：对人类容易的事恰恰是工程上最难的，因为演化迫使这些能力成为本能。",
+          "timestamp": 1273
+        },
+        {
+          "text": "只有当你登上一座山之后，才能看清后面是否还有另一座山。",
+          "detail": "引用联合创始人 Karol 的话，说明机器人领域谨慎乐观的合理性：许多'不可能'已被翻越，但前路仍未知。",
+          "timestamp": 3483
+        },
+        {
+          "text": "ChatGPT 在相当长一段时间里基本上就是 John Schulman 的个人实验项目。",
+          "detail": "用 OpenAI 的案例说明伟大的成果往往源于给研究者自由实验空间的组织文化，而非周密的企业战略。",
+          "timestamp": 3558
+        },
+        {
+          "text": "工具是身体的延伸，这是真实的生理现象，你的大脑确实就是这么运作的。",
+          "detail": "猴子实验显示使用工具时大脑神经元按工具尖端而非手的位置激活，这支持了身体智能与具体形态无关的技术判断。",
+          "timestamp": 2157
+        }
+      ],
+      "title": "金句"
+    },
+    {
+      "id": "contrarian",
+      "kind": "contrarian",
+      "items": [
+        {
+          "text": "通用路线可能比狭窄定制更容易，而非更难",
+          "detail": "常见看法：做一个只洗碗的机器人更务实。Levine 认为像语言模型一样，以完全通用方式解决问题反而能利用更广的数据源和对世界的理解，长期看更高效。",
+          "timestamp": 141
+        },
+        {
+          "text": "不需要预先知道需要多少机器人数据",
+          "detail": "常见看法：必须先算清构建终极数据集的成本。Levine 主张关键是让系统足够有用以进入世界自采数据，正如特斯拉从不担心数据太多。",
+          "timestamp": 1092
+        },
+        {
+          "text": "'苦涩的教训'在机器人界尚未被接受，但终将胜出",
+          "detail": "常见看法：应把物理教科书知识直接编入系统以获得可靠性。Levine 承认这是最强反驳，但坚持要获得自我改进的通用性必须主要依赖从数据中学习。",
+          "timestamp": 2318
+        },
+        {
+          "text": "与老人和幼儿互动的照护任务可能比想象中难得多",
+          "detail": "常见看法：照护是机器人自然的落地方向。Levine 认为人类因演化在物理互动与人际交互上极其娴熟，这类任务是不假思索的'巅峰'，恰是最难自动化的。",
+          "timestamp": 2448
+        }
+      ],
+      "title": "非共识"
+    },
+    {
+      "id": "hotTakes",
+      "kind": "hotTakes",
+      "items": [
+        {
+          "text": "手腕摄像头本质上是伪装起来的触觉传感器",
+          "detail": "Levine 认为可以用更少的传感器做更多事：推物体时的局部形变可以从腕部摄像头画面中读出，好的学习方法能弥补硬件感知的不足。",
+          "timestamp": 1053
+        },
+        {
+          "text": "机器人瓶颈已从物理执行转移到语义理解，语言标注就能提升模型",
+          "detail": "团队意外发现：不增加遥操作数据，只把已有经验用语义指令标注，就能提升泛化——说明中间层的场景解读能力现在可通过纯语言监督来训练。",
+          "timestamp": 1445
+        },
+        {
+          "text": "未来的机器人不会是'金属人'，而是像 PC 一样的创意工具箱",
+          "detail": "人们可以组装五条手臂、天花板悬挂等任意形态，加载基础模型即可工作——形态创新将因 AI 门槛下降而迎来寒武纪爆发。",
+          "timestamp": 416
+        },
+        {
+          "text": "用一千架四旋翼飞行器盖房子",
+          "detail": "Levine 大胆设想未来机器人形态完全不必像人：可以为工作打造合适的工具，同一个基础模型适配推土机、机械臂到飞行器集群。",
+          "timestamp": 490
+        }
+      ],
+      "title": "暴论"
+    },
+    {
+      "id": "stories",
+      "kind": "stories",
+      "items": [
+        {
+          "text": "机器人奥运会：十几个'人人会做'的日常任务挑战",
+          "detail": "受 Benjie Holson 博客启发，团队用现成的任务接入流程测试开门、清洗油污平底锅、用塑料袋捡狗屎等日常任务，几乎全部完成，只失败了翻衬衫（夹爪伸不进袖子）和用手指削橙子。\n启示：通用系统的威力在于接入全新任务时不需要任何特别精巧的开发，测试的是流程与平台而非专项攻关。",
+          "timestamp": 1890
+        },
+        {
+          "text": "'机械臂农场'：谷歌仓库里闲置机器人的一次大胆调用",
+          "detail": "2015 年 Levine 还只是四级研究科学家，得知谷歌有个装满机器人却无人使用的仓库，直接向 Jeff Dean 和 Vincent Vanhoucke 提议把这些机器人放进实验室收集数据，没想到对方一口答应。\n启示：伟大的组织给年轻研究者惊人的自主权，而这种信任也成为了他日后创办 Physical Intelligence 追求的组织文化范本。",
+          "timestamp": 3605
+        },
+        {
+          "text": "插电源线任务：机器人比遥操作的人更快",
+          "detail": "人类做精细对齐任务时需要频繁停下来确认，遥操作时更慢。系统识别并去除这些停顿、再提速后，机器人以远高于人类演示的效率完成了同样的任务。\n启示：人慢是因为处理瓶颈，而加快处理速度正是计算机最擅长的事——机器可以在'演示过一次'的任务上大幅超越人类。",
+          "timestamp": 1994
+        }
+      ],
+      "title": "实战故事"
+    },
+    {
+      "id": "heuristics",
+      "kind": "heuristics",
+      "items": [
+        {
+          "text": "研究中最重要的决策：何时坚持、何时转向",
+          "detail": "Levine 认为研究中微妙的核心判断是：死磕可能错失其他机会，放弃可能功亏一篑。有些人有把这一判断做对的本能，这是优秀研究者的关键特质。",
+          "timestamp": 2708
+        },
+        {
+          "text": "科学的进步不只靠本垒打，失败的实验同样极具启发",
+          "detail": "回顾 AlexNet 等里程碑时容易忽略：这些突破背后是无数人尝试无数事情，甚至围绕端到端学习的争议本身也推动了机器人学习的进步。",
+          "timestamp": 2649
+        },
+        {
+          "text": "在'必须实用'的约束下尽可能做炫酷的事",
+          "detail": "面对波士顿动力式的炫酷与实用之争，Levine 的策略是决策首先基于对通用基础模型进展的评估，再用最难（往往最酷）的任务做压力测试。",
+          "timestamp": 1791
+        },
+        {
+          "text": "理解一个演示的真相，要看论文而非视频",
+          "detail": "社交媒体上的机器人演示是为展示能力上限而设计的，不能反映底层真实状态；判断信号必须深挖研究论文，甚至要与内部人士交谈。",
+          "timestamp": 3230
+        },
+        {
+          "text": "先弄清最难的部分，再在其他环节大量实验",
+          "detail": "谈及规模化制造时，Levine 主张类似马斯克'工厂即产品'的思路：先攻克核心技术难题，通用基础模型能消除其他环节的不确定性，使规模化更有把握。",
+          "timestamp": 2829
+        }
+      ],
+      "title": "经验法则"
+    },
+    {
+      "id": "chapters",
+      "kind": "chapters",
+      "items": [
+        {
+          "text": "物理智能的定义与通用性赌注",
+          "detail": "什么是物理智能、为何从最通用层面切入、 PC 类比与机器人形态多样性、人形路线的优劣。",
+          "timestamp": 118
+        },
+        {
+          "text": "机器人学习的历史与技术里程碑",
+          "detail": "从80年代 ALVINN 到深度强化学习，机器人系统成功的四要素，多模态大模型作为常识来源。",
+          "timestamp": 570
+        },
+        {
+          "text": "个人经历与两大 AI 成果的结合",
+          "detail": "Levine 从图形学到机器人的路径、集体学习实验、生成式 AI 与强化学习的融合难题。",
+          "timestamp": 796
+        },
+        {
+          "text": "VLA 模型、思维链与强化学习",
+          "detail": "视觉-语言-动作模型架构、思维链解锁常识、浓缩咖啡练习案例、传感器极简主义。",
+          "timestamp": 950
+        },
+        {
+          "text": "数据飞轮、莫拉维克悖论与能力光谱",
+          "detail": "特斯拉式自采数据飞轮、跨本体泛化的意外发现、哪些任务因数据易得而变得容易。",
+          "timestamp": 1092
+        },
+        {
+          "text": "长程任务、教练式语言监督与 2050 年之问",
+          "detail": "思维链支持长程任务、语义标注提升泛化的关键发现、家庭场景部署的信任与不完美接受度问题。",
+          "timestamp": 1384
+        },
+        {
+          "text": "路线之争：仿真派vs真实数据派、酷vs实用",
+          "detail": "人形杂技依赖仿真而操作依赖真实数据的分裂、机器人奥运会日常任务测试、演示的价值与诚实的挑战设定。",
+          "timestamp": 1646
+        },
+        {
+          "text": "超越人类、形态创新与商业落地方向",
+          "detail": "插电源线提速案例、车库组装机器人的愿景、编程工具作为人机共舞模板、企业如何准备机器人时代。",
+          "timestamp": 1994
+        },
+        {
+          "text": "科学进步的本质与研究者特质",
+          "detail": "争议推动进步、组合泛化（音标食谱）、换尿布为何最难、物理类比思维、坚持与转向的研究判断。",
+          "timestamp": 2406
+        },
+        {
+          "text": "硬件成本、时间线不确定性与收尾",
+          "detail": "机械臂从40万到几千美元的价格崩塌、自举激活点的时间不确定性、最想解决的中间层推理问题、启发来源与善良时刻。",
+          "timestamp": 3141
+        }
+      ],
+      "title": "章节脉络"
+    }
+  ],
+  "transcript": [
+    {
+      "timestamp": 1,
+      "text": "大家好，欢迎收听，我是帕特里克·奥肖内西，这是《像最优秀的人一样投资》节目。本节目是对市场、想法、故事和策略的开放式探索，帮助你更好地投资你的时间和金钱。如果你喜欢这些对话并想深入了解，请关注Colossus，我们的季度出版物，深入介绍塑造商业和投资领域的人物。",
+      "original": "Hello and welcome everyone, I'm Patrick O'Shaughnessy and this is Invest Like The Best. This show is an open-ended exploration of markets, ideas, stories and strategies that will help you better invest both your time and your money. If you enjoy these conversations and want to go deeper, check out Colossus, our quarterly publication with in-depth profiles of the people shaping business and investing."
+    },
+    {
+      "timestamp": 20,
+      "text": "你可以在Colossus.com找到Colossus以及我们所有的播客。帕特里克·奥肖内西是Positive Sum的首席执行官。帕特里克和播客嘉宾表达的所有观点仅代表他们个人，不代表Positive Sum的立场。本播客仅供参考，不应作为投资决策的依据。Positive Sum的客户可能持有",
+      "original": "You can find Colossus along with all of our podcasts at Colossus.com. Patrick O'Shaughnessy is the CEO of Positive Sum. All opinions expressed by Patrick and podcast guests are solely their own opinions and do not reflect the opinion of Positive Sum. This podcast is for informational purposes only and should not be relied upon as a basis for investment decisions. Clients of Positive Sum may maintain positions"
+    },
+    {
+      "timestamp": 44,
+      "text": "本播客中讨论证券的头寸。欲了解更多信息，请访问psum.vc。今天的嘉宾是谢尔盖·莱文，他是Physical Intelligence的联合创始人之一兼研究员。声明一下，我是Physical Intelligence的投资者，因为我相信它是解决机器人问题最重要的公司之一。正如你将在今天的讨论中听到的，机器人技术存在我称之为“稻草人问题”的困境。",
+      "original": "in the securities discussed in this podcast. To learn more, visit psum.vc. My guest today is Sergey Levine, one of the co-founders and researchers at physical intelligence. As a disclaimer, I'm an investor in physical intelligence because I believe it's one of the most important companies tackling the problem of robotics. As you hear us discuss today, robotics has what I would call a scare-crow problem."
+    },
+    {
+      "timestamp": 69,
+      "text": "各种各样令人惊叹的物理设备正以各种酷炫的形式变得日益可行，但它们真正需要的都是一个智能的大脑。而这正是Physical Intelligence正在开发的东西。他们试图开发基础模型，让任何物理机器人能在任何环境中完成任何任务。我们今天对话的内容是机器人技术面临的所有问题，",
+      "original": "All of these amazing physical devices are becoming ever more possible in all sorts of cool permutations, but what they all really need is an intelligence of brain. And that is what they're developing at physical intelligence. They're trying to develop foundation models that can make any physical robot do any task in any environment. The nature of our conversation today is all of the problems facing robotics"
+    },
+    {
+      "timestamp": 90,
+      "text": "以及解决这些问题将为全世界带来的所有前景。希望你喜欢这次与谢尔盖·莱文的精彩对话。谢尔盖，这将是一次真正的享受，能了解可能是目前最令人兴奋、最有影响力的技术领域。在我们回顾过去之前，也许你可以先定义一下你所理解的“物理智能”。物理智能的根本目标是开发机器人基础模型，",
+      "original": "and all of the promise of solving these problems across the world. I hope you enjoy this great conversation with Sergei Levine. Sergei, this is gonna be a real treat and a blast to learn about possibly the most exciting impactful area of technology being developed. Just to set the stage before we go back in time, maybe you could just define physical intelligence as you see it. Fundamental of the goal of physical intelligence is to develop robotic foundation models that"
+    },
+    {
+      "timestamp": 118,
+      "text": "能够控制几乎任何身体系统去完成任何任务。宽泛地说，你可以想象，正如语言模型正在快速演变为一个能完成任何可以用语言表达的任务的系统一样，我们想要构建的是一类新模型，它能完成任何可以由真实的物理设备完成的任务。这家公司的部分理念是，我们认为从最全面的通用性层面",
+      "original": "can control basically any body system to do any task. Broadly speaking, you could imagine that in the same way that a language model is kind of rapidly evolving towards a system that can do any task that can be expressed in language, what we would like is to build a new class of models that can do any task that can be done by a physical, actual device. Part of the thesis of this company is that we believe that doing it at the full level"
+    },
+    {
+      "timestamp": 141,
+      "text": "去做这件事，从长远来看可能实际上比针对非常具体、狭窄的应用领域做特殊定制更容易。同样，就像语言模型一样，事实证明，以完全通用的方式解决自然语言任务，在某些方面反而比狭隘地针对机器翻译或情感分析之类的任务更容易。你可能不明白为什么选择这条路，而不是做一个只帮你洗碗的机器人",
+      "original": "of generality might actually in the long run be easier than trying to special case a very specific narrow application domains. Again, in much the same way that for language models, it turned out to be easier in some ways to solve natural language tasks in their full generality than to narrowly target like machine translation or sentiment analysis or whatever. That may not be obvious why you would make that versus a robot that just does your dishes"
+    },
+    {
+      "timestamp": 165,
+      "text": "之类的。需要理解的关键权衡是什么，你为什么做出了这样的决定？在自然语言领域，我们看到有很多努力是开发针对特定领域的解决方案，去解决特定的问题。有人会花大量时间研究英语和法语的区别，然后构建一个机器翻译系统。语言模型之所以能取代所有这些不同的应用领域，",
+      "original": "or something. What are the key trade-offs to understand and why make the decision that you made in the the world of natural language, we saw that there were a lot of efforts to develop domain-specific solutions that tackle specific problems. Somebody would spend a lot of time thinking about how like English differs from French and then build a machine translation system. The reason that language models took over for all of those different application domains"
+    },
+    {
+      "timestamp": 188,
+      "text": "是因为它们可以利用更广泛的数据来源。甚至不能简单地说“我们有这个应用的数据、那个应用的数据”，事情远不止如此——当你能够利用弱标注数据时，比如语言模型从网络上挖掘的数据，你实际上能学到更多关于世界的知识。这样你就建立起了对世界理解的基础，然后在这个基础之上，",
+      "original": "is because they can leverage much broader sources of data. It's not even as simple as saying like, oh, we have this data for this application, this data for this application, would like everything is actually more than that is when you can leverage weekly label data. In the case of language models that you just mine from the web, you actually learn more about the world. So you establish like foundation of world understanding and then on top of that foundation"
+    },
+    {
+      "timestamp": 208,
+      "text": "构建不同的应用就会高效得多。把这个思路带到机器人领域，其中的考量不完全一样，因为在机器人领域，我们没有像互联网规模那样的数据集可以直接使用，但“理解世界”这个概念，如果说有什么区别的话，在机器人领域实际上更重要，因为如果你要处理许多不同的任务，甚至许多不同的物理系统，",
+      "original": "you're going to have to be much more effective to build out different applications. To bring this into robotics, the calculus doesn't look quite the same because in robotics, we don't have like an internet size data set that we can just draw on, but this notion of understanding the world, if anything is actually more important in robotics, because if you You have many different tasks, maybe even many different physical systems."
+    },
+    {
+      "timestamp": 229,
+      "text": "那么你就可以不再训练单个的洗碗专家或叠衣服专家，而是训练一个真正理解物理交互的模型。人类能够非常非常迅速地掌握新技能，正是因为我们理解物理交互。我们能直观地把握在这种新但熟悉的情境中会发生什么，这让我们能够极快地举一反三。",
+      "original": "Then you can go from training individual, dish washing specialists or laundry folding specialists, and instead train a model that actually understands physical interaction. People can master new skills very, very rapidly because we understand physical interaction. We can intuitively grasp what's going to happen in this new familiar situation, let us bootstrap things really, really quickly."
+    },
+    {
+      "timestamp": 248,
+      "text": "如果我们能够利用来自许多来源、许多应用、许多机器人的数据，我们就能拥有一个具备物理理解的模型，而在这个平台之上开发新应用就会容易得多、容易得多。对你来说，用这种方式构建最难的部分是什么？当你看到其他对普通人来说更容易理解的方法时——哦，有个机器人四处移动，做着某件具体的事情，看起来是某种样子——你所采取的",
+      "original": "If we can draw on data from many sources, many applications, many robots, then we can have model that has a physical understanding and it'll be much, much easier to put new applications on top of that platform. What is the hardest part about building in this way for you? When you see other approaches that are more maybe legible to the average person, oh there's a robot moving around doing this one specific thing, it looks a certain way. What's the hardest part about this"
+    },
+    {
+      "timestamp": 274,
+      "text": "这种方式，最难的部分是什么？我觉得这其实是我整个职业生涯中一直存在的问题，因为当你研究机器人学习时，越是通用的东西就越重要，而有效的机器人学习、有效的泛化，其实并不是做出一个激动人心的演示的最佳方式。做出激动人心的演示的方法是选择一个非常酷的任务，控制环境中",
+      "original": "approach as you're doing it? I think this has actually been kind of an issue in my whole career because when you work on robotic learning, the more general the more this becomes important is the effective robotic learning, effective generalization, isn't actually the optimal way to have like a really exciting demo. The way to have a really exciting demo is to pick a really cool task, control everything"
+    },
+    {
+      "timestamp": 296,
+      "text": "的其他一切因素，把它设置得完美干净、完美无瑕，然后让它在那一个场景中正常工作。这就是你做机器人演示的方式。而泛化能力，你没法只在一个地方展示。泛化的意义在于它能做一些相对平凡、任何人都能做的事情，但它能在任何情境下做到。所以我们去年四月发布了一些演示，展示了我们的机器人打扫厨房。",
+      "original": "else in the environment like set it up so that it's perfectly clean, perfectly pristine, and just make it work in that one setting. That's the way you make a robot demo. And generalization, you can't just show it in one spot. The point of generalization is that it does something relatively mundane that any human could do, but it doesn't in any situation. So we had some demos that we released last April where we showed our robot cleaning kitchens."
+    },
+    {
+      "timestamp": 319,
+      "text": "这很酷，但如果你脱离背景单看某一段视频，感觉就像是——好吧，它在拿盘子，谁都会拿盘子。不同的是，我们只是为了那个演示才把机器人放进那个家，它从来没有过那个环境的训练数据。所以显然你需要理解背后的原理，才能领会为什么这实际上是在推动前沿。",
+      "original": "It's cool, but if you watch an individual video out of context, it's just like, okay, it's like picking up plates, like anybody can pick up plates. Except that we just put it into that home just for that demo and it never had training data from that setting. So obviously you kind of have to like understand what's going on to appreciate why this is actually pushing the frontier."
+    },
+    {
+      "timestamp": 334,
+      "text": "你如何看待你所做工作的重大意义？如果你成功了——我很好奇，除了跨越通用物理智能这道鸿沟之外，成功对你来说意味着什么——但如果你跨过了那条线，然后呢？我认为通用具身基础模型能够实现的、真正非常令人兴奋的事情之一，就是能够释放人们的想象力，让他们如何",
+      "original": "What is your model for the stakes of what you're doing? If you are successful, I'm curious to define what that would mean successful other than we cross this chasm of general physical intelligence. But if you cross that line, then what? One of the things that I think would be really, really exciting that would be enabled by a general purpose and body foundation model is the ability to unlock people's imagination in how they"
+    },
+    {
+      "timestamp": 357,
+      "text": "制造机器人和其他具身系统。在我心目中，个人电脑是一件非常了不起的大事，因为它让许多人能够动手搞出自己的东西，做出真正很酷的作品。于是掀起了一场类似寒武纪大爆发的浪潮，各种精彩的应用从九十年代开始涌现，随后又因互联网的出现而进一步加速。我认为类似的事情也可能发生在机器人领域，但它无法",
+      "original": "build robots and other embodied systems. Personal computers were a really big deal in my mind because it made it possible for lots of people to hack together also to like really cool stuff. And there was this Cambrian explosion of like amazing applications that started at the 90s and so on and then was further accelerated by the internet. And I think something like that might happen in the world of robotics, but it can't happen"
+    },
+    {
+      "timestamp": 379,
+      "text": "在今天实现，因为如果你想做出某个很酷的机器人新应用、某个很酷的机器人新点子，你基本上就得搭建一套庞大无比的技术栈，几乎等于要独自解决智能问题。但如果有一个可以在此基础上构建的现成方案——一个可以提示的基础模型，能提供基本功能，然后你再做一点微调，",
+      "original": "today because if you want to put together some cool new robotics applications, some cool new robotics idea, you kind of have to build a monstrous stack and you need to basically solve the intelligence problem. But if there is a solution that someone can build on top of, there's a foundation model that you can prompt, that'll provide basic functionality, and then you can fine tune it a little bit"
+    },
+    {
+      "timestamp": 398,
+      "text": "或以某种方式为你的应用加以调整——那么对许多人、许多公司、许多个人来说，尝试各种不同的东西就会变得容易得多。有时我们会认为机器人就是某一种东西：世界上有人，那我们就造出“金属人”，那就是机器人。但我不认为事情会是那样，因为没有任何技术是那样的。",
+      "original": "or adjust it as some way to your application. Now, it actually makes it a lot more trackable for lots of people, lots of companies, lots of individuals to try all sorts of different things. Sometimes we think that robots are gonna be one thing. There's people and now we're gonna make like metal people and that'll be robots. But I don't think that's how it's gonna be because no technology's been like that."
+    },
+    {
+      "timestamp": 416,
+      "text": "它更像是一套工具箱，你可以用它组装出各种真正很酷的应用，尽情发挥创造力。你知道吗，也许我要造一个有五条手臂的机器人，这一个长这样、会这样动，那一个挂在天花板上，为你的领域找出合适的解决方案，也许还要在软件上做实验，",
+      "original": "It's gonna be more like kind of a tool kit where you can put together all sorts of like really cool applications, get really creative with it. You know, maybe I'm gonna make a robot with like five arms and this one is gonna look like that, it's gonna move, this one's gonna hang from the ceiling and figure out kind of the right thing to tackle your domain, maybe also experiment with software,"
+    },
+    {
+      "timestamp": 431,
+      "text": "但你需要一个合适的平台作为支撑。我认为基础模型就能成为那个平台。在你看来，人形机器人路线的优缺点是什么？这条路线很有价值。它能激发人们的想象力很有价值，能让人们以一种可以理解的方式去思考未来是什么样子，这同样很有价值。",
+      "original": "but you need the right platform on top of which should be that. And I think the foundation all can be that thing. What are the, in your mind, the pros and cons of the humanoid approach to robotics? There's a lot of value to that. There's a lot of value to capturing the imagination and there's a lot of value getting people to think about what the future might look like in a way that's understandable."
+    },
+    {
+      "timestamp": 449,
+      "text": "在我心中，它只是我们未来可能拥有的众多机器人类型中的一种。智能的难题对所有这些不同的机器人来说都非常相似。我认为我们不应该针对某一种特定的身体形态去解决智能问题，而应该以通用的方式来处理它，否则，当你需要大量数据时，就很难把这个问题驾驭住。",
+      "original": "In my mind, it's one of many possible kinds of robots that we're likely to have. The challenge of intelligence looks very similar for all of these different robots. I don't think we should be tackling intelligence in the context of one specific body. I think we should handle it in a general way, because otherwise it's just really hard to get a handle on this when you need lots of data."
+    },
+    {
+      "timestamp": 468,
+      "text": "能够制造机器人的妙处在于，它们最终完全不必被限制成人类的样子。你可以为工作打造合适的工具。你可以想象用一群一千架四旋翼飞行器组成的机器人来盖房子。我认为在未来，我们会有一个机器人基础模型，然后它可以被适配到各种各样的应用上。",
+      "original": "The cool thing about being able to build robots is that ultimately, they don't have to be constrained to look like humans at all. You can build a right tool for the job. You could imagine that you're building a house with a robot that is a swarm of 1,000 quadcopters. And I think that in the future, we'll have a robotic foundation model, which can then be adapted to all sorts of applications."
+    },
+    {
+      "timestamp": 490,
+      "text": "其范围可能涵盖从推土机之类的东西，到人形机器人，再到机械臂。也许你需要对它进行适配，也许需要对它进行微调，也许需要一些上下文信息来理解那个身体是如何运作的。但与物体交互的基本原理、物体在世界上如何运动、因果关系如何运作——这些在所有这些不同的系统中都是相通的。",
+      "original": "And I might really run the gamut from bulldozers or something to humanoids, to robotic arms. Maybe you'd need to be adapted to shuan, maybe you'd need to be fine-tune, maybe you'd need something in context to understand how that body works. But the fundamentals of how you interact with objects, how things move in the world, causality works, like that's all conserved for all of these different systems."
+    },
+    {
+      "timestamp": 509,
+      "text": "你有没有什么最喜欢的例子，能说明真正的通用智能可以做到、而只有人形智能却做不到的事情？有几点我认为值得思考。其一，我们可以制造非常庞大的机器，也可以制造非常微小的机器。这绝不是短期能实现的事，但从长远来看，我认为在医学",
+      "original": "Do you have a favorite example of what might be possible with true general intelligence that might not be possible with a humanoid only intelligence or sound? There are a few things that I think are worth thinking about. One is that we can make machines that are very big and machines that are very small. This is not by any means a short term thing, but in the long run, I think there's lots of really exciting applications in medicine"
+    },
+    {
+      "timestamp": 528,
+      "text": "和外科手术领域会有很多真正令人兴奋的应用——长远来看，我们不仅可能不再局限于长得像人的机器人，甚至可能不再局限于能由人类操控的机器人。比如目前在机器人手术中，手术完全由人来指挥，因此需要具备实时感知能力和恰当灵巧度的设备。当然，这个限制",
+      "original": "and surgery, where we not only might in the long run not be limited to robots that look like humans, We might not be limited to robots that can even be controlled by humans. Currently, for example, in robotic surgery, it's done entirely to tell the operations, so you need something that are perceptual in real time with the right level of dexterity. And of course, that limitation holds"
+    },
+    {
+      "timestamp": 547,
+      "text": "同样适用于当前的学习型具身系统，但从长远来看，我们可以设想……。谈谈机器人研究时间线上最重要的里程碑吧，正是它们让我们走到了今天。我觉得在讨论今天的现状和未来的方向之前，先铺垫历史背景非常有帮助。你能带我们梳理一下吗？从某种层面上说，对机器人系统做端到端控制是一个非常非常古老的想法。",
+      "original": "for current learning and able systems too, but in the long run, we could imagine a dressing note. Think about the most important hash marks on the timeline of robotics research that have gotten us to hear. I was thinking super helpful to set the historical context before we talk about what state is today and where we're going. Could you walk us through that? At some level doing end-to-end control for robotic systems is a very, very old idea."
+    },
+    {
+      "timestamp": 570,
+      "text": "比如，最早使用端到端学习的自动驾驶系统在二十世纪八十年代就存在了。ALVIN 是 1986 或 1987 年的事，那是一个展示过的驾驶系统，由神经网络根据摄像头的输入来控制汽车在高速公路上行驶。那个神经网络非常小。有一些非常经典的概念，但从历史上看，机器人学习中真正困难的地方在于：你需要一个能应对你想解决的应用的系统，",
+      "original": "The first, for example, autonomous driving systems that used end-to-end learning, they existed in the 1980s. Alvin was 1986 or 87, and that was a driving system that was demonstrated to drive on highways controlled by a neural network and then from a camera. The neural network was tiny. There are some very venerable concepts, But historically, what has been really difficult and robotic learning is that you need a system that handles the application you want to address,"
+    },
+    {
+      "timestamp": 598,
+      "text": "针对那个应用进行训练在成本上是划算的，也就是说，对你想解决的每一个应用，都不需要海量数据；能以常识处理长尾场景，也就是说，如果世界上发生了什么奇怪的事情，它需要有理由去做出应对；而且对于它真正该做的事情，它需要稳健、快速且可靠。",
+      "original": "that is cost effective to train for that application, meaning that you don't need a huge amount of data for every single application you want to tackle. Handles long tail scenarios with common sense, so if something weird takes place in the world, it needs to have a reason to respond to it. And then also for the thing that it's actually supposed to do, it needs to be robust, fast and reliable."
+    },
+    {
+      "timestamp": 616,
+      "text": "而把这些全都整合在一起是非常非常难的，因为机器学习只有在数据充足时效果才最好。所以如果你比较天真地看待问题，比如说，我想做洗碗这件事，显而易见的做法就是收集海量关于洗碗的数据。但这样做在成本上并不划算，因为接下来你要做下一个应用时，又得把整个流程重来一遍。",
+      "original": "and getting all those things together is very, very hard because with machine learning, it works best when there's a lot of data. So if you sort of naively approach or about a problem and say like, I want to do washing dishes, the obvious thing could do is to collect like an enormous amount of data of washing dishes. But that's not cost-effective because then you go on to the next application and you go through that process all over again."
+    },
+    {
+      "timestamp": 635,
+      "text": "能够训练出可以处理多种任务的通用模型是至关重要的，因为这样一来，每个新任务所需的数据就少得多了。但更进一步——这可能是过去几年里变化最大的地方——你还需要应对那些不寻常的场景。对于不寻常的场景，你很可能没有相关经验。你所能依靠的，是从其他来源获得的知识，",
+      "original": "Being able to train general-purpose models that can handle many tasks is essential because now you need a lot less data for each new task. But then even further, and this is the thing that has probably changed the most in the last few years, you also then need to handle the unusual scenarios. For the unusual scenarios, you are probably not going to have experience. What you need to rely on is knowledge that you've acquired from other sources"
+    },
+    {
+      "timestamp": 660,
+      "text": "并将其落地运用到新情境中。人类在这方面极其擅长。如果你在开车，路中间发生了什么状况，比如有人竖了块牌子写着“别走这边”，说煤气泄漏了什么的。你以前很可能从未经历过这种情况，但你能把这些信息拼凑起来，弄清楚在这种不寻常的情况下该怎么做，因为你拥有常识。",
+      "original": "that you can ground in a new situation. And people are extremely good at this. If you're driving a car and there is something going on in the middle of the road, as one put up a sign saying, don't go here. There's the gas leak or something. You've probably never experienced that before, but you can put these things together and figure out what you're supposed to do in that unusual situation because you have common sense."
+    },
+    {
+      "timestamp": 677,
+      "text": "这一直是机器人学习领域的一个巨大谜题：常识从哪里来？而过去几年这种情况发生了改变，因为事实证明，多模态语言模型非常擅长吸收知识并阐述这些知识。它们在把知识落实到具体物理情境方面并不擅长，但它们确实懂得很多东西。因此存在一条获取常识的路径，那就是 essentially 利用",
+      "original": "This has been like a huge mystery in robotic learning world, where do you get that common sense? And this was changed in the last few years because it turns out that multimodal language models are really good at pulling in knowledge and trying to articulate that knowledge. They're not very good at grounding that knowledge in physical situations, but they know stuff. There is a path to get that common sense by essentially leveraging the knowledge that"
+    },
+    {
+      "timestamp": 702,
+      "text": "多模态大语言模型中蕴含的知识。但这也有挑战，因为你必须以正确的方式接入这些知识。你不能只是给它看一张图片然后问“这里你会怎么做”，因为它没有上下文。它不知道你是一个机器人，不知道你的样子，也不知道正在发生什么。这是一个技术挑战，而我们在这个技术",
+      "original": "is contained in multimodal LMS. But well there's also a challenge because you have to somehow plug into that knowledge in the right way. You can't just like show it a picture and say what would you do here because it doesn't have the context. It doesn't know that you are a robot. This is what you look like. This is what's going on. That's a technological challenge and we made some headway on addressing that technological"
+    },
+    {
+      "timestamp": 719,
+      "text": "挑战上取得了一些进展，整个研究界都是如此。但最重要的是，这就像是隧道尽头的光亮。现在我们有了一种引入大量知识的方法，可以帮助我们应对那些长尾场景。在AlexNet或Transformer的时间线上，有没有重大的标志性事件？有没有什么大的关键事件，是你认为所有人都会指出来并写进",
+      "original": "challenge, the research community in general house. But most importantly it's kind of that light at the end of the tunnel. Now we have this way of pulling in lots of knowledge which can help us handle those long tail scenarios. Are there hash marker coolants on the timeline of Alex Net or the transformer? Are there big major events that you think everyone will point to and write in the history"
+    },
+    {
+      "timestamp": 736,
+      "text": "历史书的？我觉得现在要给出确定答案还为时过早。大概最早的端到端学习系统出现在80年代，那绝对是一个里程碑。最早的深度强化学习系统出现在2010年代初期，那可能也算一个里程碑，因为深度强化学习为我们提供了一条超越人类水平表现的路径，",
+      "original": "books about this? I think it's a very early on right now to like answer that definitively, probably the first end to learning systems which were in the 80s, that's definitely a milestone. The first deep reinforcement learning systems which were in the early 2010s, those are probably a milestone because deep reinforcement learning gives us a way to go will be on human-level performance,"
+    },
+    {
+      "timestamp": 755,
+      "text": "我认为这对机器人系统至关重要。然后还有更近期的一些进展，但我不知道这些最终会如何发展，是否会成为人们指出的标志性事件。不过我确实认为，多模态大语言模型的出现——它们可以被改造用于机器人控制、引入常识——是一项非常重要的进步。我想我们未来几年可能还会看到",
+      "original": "which I think will be essential for robotic systems. And then there's the more recent stuff, but I don't know how that's gonna shake out as far as whether that's something that people will point to, but I do think that the advent of multi-modal LLMs, that can be adapted to robotic control to bring in that common sense. I do think that's a really important advance. I think we're probably gonna see"
+    },
+    {
+      "timestamp": 772,
+      "text": "相当多的重要进展，也许那些会成为值得标记的事件。能否讲讲你个人探索这个问题的经历？比如你最初为什么对AI产生兴趣，以及从那以后你是如何决定把个人的时间和精力投入到哪里的？我是在2014年开始从事机器人研究的，当时我刚完成研究生学业，在加州大学伯克利分校开始",
+      "original": "quite a few important advance in the next few years, and maybe those will be things to point to. Can you tell us your own personal history of approaching the problem? Maybe the origin of when you first became interested in why And then how you've decided what to spend your personal time and attention on ever since them. So I started working in robotics in 2014 after I finished my graduate degree and started"
+    },
+    {
+      "timestamp": 796,
+      "text": "与Peter Abiel教授一起做博士后。之前我曾尝试做过机器人方面的工作，但我想在完成学位后再多受一些教育，而他的实验室正是做机器人的。于是我把之前学到的东西应用到机器人领域——在此之前我是研究计算机图形学的。我一直真正想弄明白的是，如何让AI系统在做得越多时就变得",
+      "original": "a postdoc with Professor Peter Abiel at UC Berkeley. I had to try and work on robots before, but I figured I should get a little bit more education after finishing my degree and his lab worked on robots. So I tried to apply what I had learned previously to robotics before that I worked on computer graphics. I've always wanted to really figure out is how to get AI systems that get better and"
+    },
+    {
+      "timestamp": 819,
+      "text": "越好，因为这将带来无比强大的力量。如果一个系统做得越多就变得越好，不断进步、没有上限，那它就能掌握所有你不想亲自去做的技能。最初，我尝试用一种非常“白板”的方式来解决这个问题：从零开始，练习某项特定技能，然后越来越熟练。",
+      "original": "better than more they do things because then it's tremendously powerful. If you can have a system that gets better and better the more it does something and you just keep getting better and there's no limit that it can master all the skills you don't want it to do. Initially, I tried to approach it in a very blank slate way. You start with nothing, you practice a particular skill and you get better at that skill."
+    },
+    {
+      "timestamp": 838,
+      "text": "你可以在受限的环境中做到这一点，也能得到可行的结果，但很难把它变成一个能在开放世界环境中运作的通用系统。因为如果我在这里练习了某个技能，然后到了另一个地方，情况变了，它就得从头再练习一遍。后来在谷歌工作时，我尝试看能不能把这个方法并行应用到许多机器人上，也就是集体学习：把20台机器人放在一个房间里，",
+      "original": "You can do that in a limited setting and you get something that works but it's very hard to turn that into a general system that can work in open world settings. Because if I practice something over here and then it goes over there, now something is different, it needs to practice all over again. When I work at Google, afterwards, I try to see if we can do that, but now paralyze it across many robots. So collective learning, can you put 20 robots in a room and"
+    },
+    {
+      "timestamp": 863,
+      "text": "让它们一起学习。这确实有效而且能泛化，但很难应对那些尾部情况、边缘情况。于是它就变成了某个特定任务的专属系统，而它所知的世界也仅限于此。我之前提到的下一步，就是把练习技能的能力与大量先验知识结合起来，而这实际上是一个非常非常困难的问题。这个问题不仅在机器人领域困难，",
+      "original": "have them all learn together? And that works and it generalizes, but it's very hard for that to handle these tail cases, these edge cases. Now it becomes the sub-on to this particular task, and that's all it knows in the world. Next episode I mentioned before is combining the stability to practice skills with lots of prior knowledge, and that's actually a really, really hard problem. It's not just in robotics where it's a hard problem. I think it's a hard problem"
+    },
+    {
+      "timestamp": 885,
+      "text": "我认为在整个AI领域都是难题。因为可以说，过去几十年AI领域两大令人瞩目的成果就是生成式AI和深度强化学习。如果要用单一例子来概括生成式AI，那就是大语言模型；深度强化学习的代表则是AlphaGo。两者都非常非常令人印象深刻，而且印象深刻的原因截然不同。生成式AI的惊人之处在于它能复现人类能做的某些事情，",
+      "original": "in all of AI, because arguably the two big impressive results in AI over the last few decades have been Geron of AI and Deep Reinforcement learning. Like if you want a single example to minimize this China AI, that's like LLMs, deep brain force blowing, AlphaGo. They're both very, very impressive and they're very impressive for very different reasons. The journey of the AI is impressive because it can reproduce some of the things that humans can do,"
+    },
+    {
+      "timestamp": 907,
+      "text": "比如画出像人类作品一样的图画、撰写文字。而深度强化学习的惊人之处恰恰相反：它能做到人类从未想到的事情。最大的挑战——这也是我一直引向的方向，也是我希望在Physical Intelligence弄清楚的问题——就是如何把这两条线索结合起来：如何引入生成式AI带来的所有知识，",
+      "original": "like it can draw pictures that look like human pictures, right text. Deep RL is impressive for the opposite reason. It does things that humans hadn't thought of. The big challenge, and this is what I'm leaning up to and what I hope to figure out here at Physical Intelligence, which is as to combine those threats, how to bring in all of that knowledge that you get with journey of AI,"
+    },
+    {
+      "timestamp": 927,
+      "text": "同时通过强化学习超越仅仅是人类水平的表现。你具体做了什么、正在做什么来实现这一目标？在过去几年里，我们首先从构建基础开始。这个基础就是所谓的视觉-语言-动作模型。你可以把视觉-语言-动作模型理解为一个经过改造、",
+      "original": "but also go beyond just two-man-level performance with reinforcement learning. What literally have you done and are you doing to make that happen? In the past few years, we started off first by developing the basic foundations. The basic foundation is what's called the Vision Language Action Model. The Vision Language Action Model, you can think of as an LLM that has been adapted"
+    },
+    {
+      "timestamp": 950,
+      "text": "适用于机器人控制的大语言模型。这类模型的训练方式是：先在文本数据上训练，然后用网络上大量的图像数据进行调整以理解图像，再用大量非常多样化的机器人数据进行调整以适配机器人。这是一个起点。这是一种把所有网络知识引入模型、让它控制机器人并产生一些有趣行为的方法。",
+      "original": "for about a control. So the way these things are trained is the first train on text data, then they're adapted with lots of image data from the web to understand images, and then they're adapted to robots with lots of very diverse robot data. That's a starting point. That's a way to take all of that web knowledge, get it into a model like control robots, and get some interesting behaviors out of it."
+    },
+    {
+      "timestamp": 970,
+      "text": "在此基础上，我们研究了两个方向：如何让它凭常识应对不寻常的情况，以及如何通过强化学习不断改进。获得常识的方法 essentially 是使用思维链。机器人进入一个场景后，不会直接开始行动，而是先思考自己被要求做什么。比如它被告知“清理厨房”，它会观察场景然后说：根据当前情况，",
+      "original": "And then from there, we studied two threads, how to get this thing to handle unusual situations with common sense, and how to get it to improve with reinforcement learning. The way you get common sense is by essentially using chain of thought. The robot enters a scene and instead of directly starting to move, it thinks about what it was asked to do. So if it was told clean up the kitchen, it looks at the scene and says, based on this,"
+    },
+    {
+      "timestamp": 992,
+      "text": "我应该把盘子捡起来。然后它就去做。这样就解锁了所有这些先验知识，因为这些中间推理受益于网络规模的预训练，从而能够应对边缘情况。而强化学习的部分则在你练习过几次之后介入，通过自身的经验让你在这项任务上不断越来越好。举个例子，我们有一个制作意式浓缩咖啡的演示，",
+      "original": "I should pick up the plate. And then it goes and does it. So that unlocks all this prior knowledge because those intermediate inferences benefit from the web scale portraying that handles edge cases. And then the reinforcement running part comes in after you've practiced it a few times, and you keep getting better and better at the task, directly through your experience. For example, we have this demo on making a espresso,"
+    },
+    {
+      "timestamp": 1016,
+      "text": "那套系统反复练习制作浓缩咖啡很多很多次，并利用这些练习来提高鲁棒性、提高速度、提高吞吐量。而且我们在这方面还没有做完。我觉得还有很多工作要做，但我们已经有了起点。至于机器人数据本身，这才是正确的思考方式。我看着这些第一代产品，看到这里有一个摄像头，也许其他地方还有一些传感器。",
+      "original": "that system practiced making those espresso's many, many times and used that to improve robustness, improve speed, improve throughput. And we're not done with that. Like I think there's a lot more to do there, but we have the starting point. The robot data itself is the right way to think about it. I'm looking at the Gen 1 of these things. I see a camera here. Maybe there's some sensors somewhere else."
+    },
+    {
+      "timestamp": 1034,
+      "text": "实际上，数据是由 strategically 布置在机器人不同部位的各种传感器采集的。是的。关于传感器，我想说的是，我认为实际上可以少用一些这类东西，但仍然能做很多事情。这个平台有三个摄像头，每个手腕上各一个，还有一个基础摄像头。它没有触觉感知，没有力觉感知，",
+      "original": "Is effectively the data being gathered by various sensors strategically placed on the robot at different parts. Yeah. Something I'll say about sensors is that I think it can actually get away with less than one like thing and still do quite a lot. This platform here has three cameras, one on each wrist and a base camera. It doesn't have touch sensing, it doesn't have four sensing,"
+    },
+    {
+      "timestamp": 1053,
+      "text": "它非常简单，成本非常低。我确信更多的传感器会让它更好，但一个好的学习方法实际上可以很好地弥补传感器的不足。手腕摄像头本质上是伪装起来的触觉传感器，因为当我推某个东西时，你可以看到局部的形变。如果我把它与八九十年代基础人工智能中的专家系统做个类比，",
+      "original": "it's very bare bones and very low cost. I'm sure that more sensors could make it better, but a good learning method can actually compensate for a deficient sensing fairly well. The wrist cameras are essentially touch sensor in disguise because you can see local deformations when I'm gonna push something. If I think about the analogy to the expert systems of the 80s and 90s in basic AI,"
+    },
+    {
+      "timestamp": 1072,
+      "text": "以及“规模就是你所需要的一切”的教训，以及其反直觉的本质——你并不是在教任何具体的东西，只是用数据轰炸它，而且互联网数据就像一个巨大的水库——谈谈如何为这个目标创建所需的数据水库。所以我不认为任何人真正知道需要多少机器人数据才能实现真正可泛化且强大的具身智能。",
+      "original": "to the lesson that scales all you need, and the sort of counterintuitive nature of that, that you're not teaching at any specific thing, just blasting it with data, and there's this reservoir of internet data, talk about how to create the reservoir of data needed for this. So I don't think anybody really knows how much robot data is needed to have truly generalizable and powerful embodied AI."
+    },
+    {
+      "timestamp": 1092,
+      "text": "我的感觉是，我们实际上不需要知道这一点。我们需要做的是让这些系统变得足够有用，以至于它们可以进入世界并自己收集更多数据。特斯拉并不担心他们的汽车能收集多少数据。如果非要说有什么问题，反而是数据太多了。关键不在于量化“获得终极机器人数据集”的确切价格标签。",
+      "original": "My sense is that we actually don't need to know What we need to do is get to the point where these systems are useful enough that they can go into the world and gather more data themselves. Tesla doesn't worry about how much data their cars can collect. If anything, it's the other way around. That's a little too much data. The key is not so much to quantify. Here is exactly the price tag of getting the ultimate robot data set."
+    },
+    {
+      "timestamp": 1114,
+      "text": "关键是打造一个能够进入世界、足够有用、可以做各种各样不同事情、并且能够持续获取更多数据的系统。我们举过特斯拉的例子，这是一个漂亮的系统范例——一开始没有AI也很有用，因为由人类驾驶，同时收集数据。那么为什么不从你对单个有用机器人的最佳猜测开始，",
+      "original": "The key is to get a system that can go into the world that's useful enough that does a wide variety of different things and that can keep pulling in more data. We brought out the example of Tesla, the beautiful system of a thing that's useful without the AI to begin with because the human drives it and it gathers data. Why then not start with your best guess at something that's useful as a single robot"
+    },
+    {
+      "timestamp": 1134,
+      "text": "让同样的飞轮效应发生呢？我认为这是个好主意。你会采取这种路线吗？我不认为有一个唯一正确的答案。我认为在某些领域，在人类控制下部署系统是非常合理的。在某些领域，部署一个部分自主的系统是非常合理的。这在一定程度上取决于具体领域，因为机器人不只是一个东西。",
+      "original": "to have the same sort of flywheel thing happen? I think it's a good idea. And do you think that's an approach that you'll pursue? I don't think that there's like one right answer, right? So I think there are some domains where deploying a system under human control makes a lot of sense. There are some domains where deploying a partially autonomous system is very reasonable. It's kind of domain dependent because robots aren't just one thing."
+    },
+    {
+      "timestamp": 1154,
+      "text": "有些人可能不希望家里有一个不断被异地人员控制的机器人，但对某些应用来说这也许无关紧要。如果把物理智能的起点标在今天，你发现的最令人惊讶的事情是什么，或者研究进展的性质有什么令你意外的？令我惊讶的事情之一是，我觉得我们在灵巧性方面取得的进展",
+      "original": "Some people might not want a robot in their home that is constantly being controlled by a person off-site, but maybe for some applications that doesn't matter. If you mark the start of physical intelligence through today, what has been the most surprising thing to you that you've discovered or the nature of how the research has gone? One of the things that's been surprising to me is that I think we've made a lot more"
+    },
+    {
+      "timestamp": 1175,
+      "text": "比我预想的要多得多。我们有充分的理由相信，只要收集越来越多的数据，性能就会稳步提升。令人惊讶的是，我们还能让这些系统执行非常灵巧的行为，而不需要为此做任何特别的事情。顺便说一句，同样的事情也适用于让系统在不同的机器人本体上工作，",
+      "original": "progress on dexterity than I thought we would. We had good reason to believe that if we just collect more and more data, that just steadily gets better. What was surprising is that we could also get these systems to perform very dexterous behaviors without really doing anything particularly special for that. The same, by the way, also applied to getting a system to work on different embodiments,"
+    },
+    {
+      "timestamp": 1194,
+      "text": "我们可以让我们的模型在各种其他机器人上工作，包括带多指手的机器人、不同机械臂的机器人，也就是不同的自由度。当然我们需要获取数据，需要对模型进行微调，但模型本身不需要改变。它甚至不需要通过任何提示被告知这个本体是什么样的。这也让我感到惊讶，因为我原以为我们需要一些",
+      "original": "where we could get our models to work on all sorts of other robots, including robots with multi-finger hands, robots with different arms, so degrees of freedom, and obviously we needed to get data and we needed to fine tune the model, but the model itself didn't need to change. It didn't even need to be told through any kind of prompt what their about was. And that was also surprising to me because I would have thought that we would need some"
+    },
+    {
+      "timestamp": 1216,
+      "text": "复杂的技术来让系统适应更快、更灵巧、更复杂的任务，以及不同类型的场景。但实际上它的泛化能力似乎相当好。我一直对能力的光谱很感兴趣，尤其是今天的系统在哪些方面比人们预期的更先进，在哪些方面又比人们预期的落后。",
+      "original": "fancy techniques to adapt the system to faster, more dexterous, more complex tasks and also the different kinds of assignments. But it actually seems to generalize pretty well. I'm always interested in the spectrum of capabilities and especially where the systems today are more advanced than you think people would probably expect and where they're less advanced than people might expect."
+    },
+    {
+      "timestamp": 1235,
+      "text": "在机器人学中，这一直是一个很难理解的问题。机器人学中有一个常被提及的概念，叫做“莫拉维克悖论”。它实际上在人工智能的所有领域都成立，但在机器人学中尤其重要。我们有一种认知偏差，认为对我们来说容易的事情对机器也会很容易。解微积分问题对大多数人来说很难，",
+      "original": "This is something that's always been very tricky to understand in robotics. There's this idea that robotics is always talked about called more of X-Paradox. It's actually true in all areas of AI, but especially in robotics, this is a big deal. We kind of have a cognitive bias to think that things that are easy for us will be easy for the machine. Solving calculus problems is difficult for most people."
+    },
+    {
+      "timestamp": 1256,
+      "text": "而拿起一个杯子对大多数人来说很容易，所以我们认为，哦，机器应该能做到这一点。但事实恰恰相反——有些事情对我们来说很容易，正因为它们必须容易，否则我们就无法生存。我们非常擅长在丛林中发现老虎，因为那些不擅长这件事的人被老虎吃掉了，不再存在。正因为如此，我们有了这种认知偏差，认为",
+      "original": "Baking up a cup is easy for most people, so we think, oh, machines should be able to do this, but it's actually the other way around that there are things that are easy for us because they have to be otherwise wouldn't survive. We're very good at spotting the tiger in the jungle because the people that weren't so good at it got eaten by the tiger and they're not around anymore. Because of that we have this cognitive bias and we think"
+    },
+    {
+      "timestamp": 1273,
+      "text": "有些事情应该非常容易，但实际上却是非常困难的工程挑战。不过，情况正在改变的是，机器学习稍微改变了这个等式。用手写程序让机器在任何地方拿起任何杯子，这很难；但如果一个机器学习系统有数据可用，让它做到这一点，实际上并不那么困难。我认为我们会越来越多地看到一种转变：那些收集",
+      "original": "that there are things that should be very easy, but they're actually very difficult engineering challenges. However, something that is changing is that machine learning slightly changes that equation, programming something by hand to pick up any cup anywhere that's difficult, getting a machine learning system to do it if you have data for it, it's actually not that difficult. And I think increasingly what we'll see is a shift where domains were collecting"
+    },
+    {
+      "timestamp": 1296,
+      "text": "数据很直接的领域，随着时间的推移，实际上会落入“容易”那一类，即使在物理上很复杂。但也会有一些领域，收集数据很困难，需要运用更多常识，需要在多个抽象层次上进行推理，把你在其他领域学到的物理技能与从网络上获得的知识联系起来。那些领域将会",
+      "original": "data straightforward, they actually end up falling into the easy bucket over time, even if they are physically intricate. But there will be domains where collecting data is difficult where you need to use more common sense, where you need to reason at multiple levels of abstraction, connect physical skills that you've learned in other areas to knowledge that you've got from the web. And those will"
+    },
+    {
+      "timestamp": 1315,
+      "text": "很艰难，那正是我们需要更多技术进步的地方。所谓常识的科学是什么？当我们这样说时，是什么意思？就机器人学习而言，我们可以把它理解为：运用从其他领域学到的知识，对当前手头的物理任务进行语义推断。你可以把常识看作肌肉记忆的反面。肌肉记忆，就像你从事一项运动时，大量练习某个动作，",
+      "original": "be tough and that's where we'll need more technology advances. What is the science of common consent. When we say that, what does that mean? For the purpose of robotic learning, we can think of it as applying semantic inferences using knowledge learned from other domains to the current physical task at hand. You can think of common sense as the opposite of muscle memory. So muscle memory, like if you play a sport, you practice something a lot,"
+    },
+    {
+      "timestamp": 1342,
+      "text": "你几乎不会去想它，就是凭直觉自动完成。在我看来，常识——我不知道这是不是常规定义，但我觉得是个合理的定义——就是当你因为亲眼所见、读到或听说到某件事而知道它是真的。而当你处在一个这个事实与你要做的事情高度相关的情境中时，你能够建立这种联系，把它应用到你当前所处的环境中",
+      "original": "you hardly think about it. You just kind of do it on autopilot. Common sense, in my mind, I don't know if this is a conventional definition, but I think it's a reasonable definition, is when you know something to be true because you saw it or you read about it or you heard it. Now you are in a situation where that fact is highly pertinent to what you need to do. You are able to make that connection apply it to your situation grounded in the environment"
+    },
+    {
+      "timestamp": 1364,
+      "text": "并做出正确的决定。另一个让我觉得有意思的区别是，大家都用过聊天机器人，你现在查询它，就会得到一个答案。我们现在看到了云端编程工具和其他系统的情况：你给它一个复杂的任务，它能够长时间运行而不出错。在机器人领域，类似的“长程任务”能力是怎样的？",
+      "original": "that you're in and make the right decision. One of the other differences that's interesting to me is people that have used to everyone's use chatbot. Now you query it, you get an answer, you get an answer. We're now seeing what happens with the cloud code and other things where you give it something complicated and it's able to do a very long without failing. What's the similar thing, long range in robotics?"
+    },
+    {
+      "timestamp": 1384,
+      "text": "这正是我们现在努力研究的方向，而且在某种程度上，方法论并没有太大不同。正如我提到的，我们的模型现在采用这种思维链式的推理过程来处理任务。有了这个能力，你就可以完成非常长程的任务。你可以让一个机器人把洗碗机里的餐具全部拿出来，把它们放",
+      "original": "It's something that we're working on quite a bit right now and the methodology is not that different at some level. The way that our models work now, as I mentioned, is they use this kind of chain of thought process to reason about the task. When you have that, you can actually do very long horizon tasks. You can have a robot that goes and takes out all the dishes from the dishwasher, puts them"
+    },
+    {
+      "timestamp": 1401,
+      "text": "进正确的橱柜，擦干净台面，诸如此类的事情。有意思的是，大约六个月前我们发现，我们的模型已经进步到可以通过高层指令的监督来获得提升。你把机器人放进一个新厨房，让它打扫厨房。它开始干活，然后在某个地方失败了。",
+      "original": "in the correct cabinets, wipes down the calendar, all that kind of stuff. The interesting thing here is that we found maybe about six months ago that our models had gotten to the point where they could be improved just from supervising them with high level instructions. You take a robot, you put it in a new kitchen, you ask it to clean the kitchen. It gets to work, and then it fails somewhere."
+    },
+    {
+      "timestamp": 1426,
+      "text": "那么接下来怎么办呢？通常的做法是增加更多数据。传统上，在这种情况下我们会添加更多的遥操作数据，覆盖更多种类的厨房。但我们一时兴起尝试了另一种做法：如果我们没有更多的遥操作数据呢？如果只是添加更多带有语义指令标注的数据呢？也就是说，只把机器人已有的经验",
+      "original": "So now, okay, what do you do? Well, you add more data. Traditionally, what we do in that situation is add more teleoperation data to cover a wide range of kitchens. But what we try at kind of on a whim is to see, okay, well, what if we don't have more teleoperation data? What if we just add more data labeled with the semantic command? So basically just take whatever the robot experience"
+    },
+    {
+      "timestamp": 1445,
+      "text": "用一些语义指令来标注，而不增加任何底层动作数据。结果真的有效。它确实提升了泛化能力。这意味着瓶颈实际上已经从最低层级——也就是机器人 physically 完成任务的能力——转移到了中间层级，现在系统更多的瓶颈在于它",
+      "original": "and just label it with some semantic commands, but don't add any more bowl of actions. And it actually helps. It actually improves the ability to generalize. So what that means is that the bottleneck had actually shifted from the lowest level, meaning the robot's ability to physically do the task, to this to this like middle level, where now the system is more bottleneck by its ability"
+    },
+    {
+      "timestamp": 1462,
+      "text": "解读场景并选择正确下一步的能力，而这种能力可以通过语言来监督。这非常重要，因为这意味着人们可以直接和机器人对话——基本上就是教练式指导。没错，就是这样。仅仅通过对话就能让它变得更好。现在是2050年，我厨房里还没有机器人帮我洗碗。你认为最可能的解释是什么？",
+      "original": "to interpret the scene and select the correct next step, which can be supervised with language. That's a big deal because now that means that someone can literally talk to the robot it's coaching basically. Yeah, exactly. And make it better just by talking to it. We're in 2050 and there's no robot in my kitchen doing my dishes for me. What do you think the most likely explanation is"
+    },
+    {
+      "timestamp": 1481,
+      "text": "为什么到那时还没实现？我能想到几个原因。我的猜测是，存在一条关于技术与人类互动的“长尾”挑战。自动驾驶汽车在这方面并没有太大不同——让自动驾驶汽车上路部署到一个让人放心的程度，是一大挑战，与技术本身的成熟度并行发展。",
+      "original": "for it not having gotten there by that point? I can think of a few reasons. My suspicion is that there is a long tail of challenges that has to do with the interaction of technology and people. Autonomous cars aren't that different in this regard, where getting to a level of comfort with deploying autonomous vehicles on the road was a significant challenge that ran in peril with getting the technology to a level."
+    },
+    {
+      "timestamp": 1508,
+      "text": "早期的特斯拉自动驾驶就曾引发一些争议，因为它并不完美。这里有一个问题：人们对这种不完美的程度能接受吗？也许有一些机器人任务是人们可以接受不完美、需要从错误中学习的。但也有些领域人们不会接受。你能接受它偶尔打碎你的餐具吗？",
+      "original": "Early Tesla self-driving was a bit controversial because it wasn't perfect. There's a question, like are people comfortable with this level of imperfection? Probably there are some tasks for robots where people will be comfortable with something that's not perfect, something that needs to learn from its mistakes. There are some areas where people will not be comfortable. Are you comfortable with occasionally breaking your additions?"
+    },
+    {
+      "timestamp": 1528,
+      "text": "也许几年后它就不再打碎了，但在此期间它可能还不够完善。你能接受这样一个机器人待在有小孩的家里吗？也许不能。而这也没什么。我认为，弄清这些因素如何相互作用，以及这对时间线和系统如何随着经验改进意味着什么，是个棘手的问题。",
+      "original": "Maybe in a few years it will stop breaking those dishes, but maybe in the meantime it's not quite there. Are you comfortable with a robot like that in a home where there's like small children? Maybe not. And that's okay. I think that figuring out how those factors interact and what that means for the timeline and for how these systems get better with experience, they has a tricky question."
+    },
+    {
+      "timestamp": 1545,
+      "text": "我认为需要以非常谨慎、非常敏锐的方式来对待它。也许在某些领域，这些系统更适合被部署并快速迭代、收集更多数据；而另一些领域则需要更多的谨慎。你能想象某种纯技术层面的解释，来说明为什么事情可能行不通吗？我认为最大的技术风险在于应对",
+      "original": "And I think it needs to be approached very carefully with a lot of sensitivity. There may be some domains where it makes a lot more sense for these systems to be deployed and strapped and collect more data. And maybe other domains require more care. Could you imagine a purely technical explanation for why something might not work? I think the place where I would see the biggest technical risk is dealing with"
+    },
+    {
+      "timestamp": 1566,
+      "text": "各种不同情境的广泛性。如果我们谈论的是一个定义明确但稍微有些混乱的环境，比如打扫酒店房间，或者在餐厅里协助人类厨师，我对如何把控这种情况有很清晰的认识。但如果你设想一个机器人进入家庭，我可以预见到的一个挑战是，会有很多意想不到的事情",
+      "original": "the breadth of different situations. If we were talking about a well-defined but slightly chaotic environment like cleaning hotel rooms or assisting human cooks in a restaurant. I have like a very good sense where I get them under control. If you're imagining a robot going into a home, one place where I can anticipate a challenge is that there are a lot of other unexpected things"
+    },
+    {
+      "timestamp": 1588,
+      "text": "发生，你需要一个系统非常擅长推断正在发生什么，并做出适应或智能反应。我认为我们有很多想法来解决这个问题，但这是问题中最难的部分。因为当你处于一个几乎任何事情都可能发生的情境中，而你又在控制一个会影响周围世界的物理设备时，",
+      "original": "that can happen and you have a system that's very good at inferring what's going on and adapting to it or reacting intelligently. And I think we have a lot of ideas for how we can approach it, But that is the hardest part of the problem, because when you're in a situation where just about anything could happen, and you're controlling a physical device that affects the world around it,"
+    },
+    {
+      "timestamp": 1610,
+      "text": "那么你真的需要把事情做对，至少在某种程度上，几乎在每一种情况下都是如此。这并不意味着你必须总是成功，而是意味着你必须总是做出明智的、人们能接受的行为。我认为这方面有很多非常好的想法，但这可能是整个方程式中最具挑战性的部分。如果我回到思考物理智能方法",
+      "original": "then you really need to get things right, at least at some level, pretty much in every case. Like it doesn't mean that you always have to succeed, but it doesn't mean that you always have to do something sensible that people are okay with. And I think there are a lot of really good ideas for how to do that, but that is probably the most challenging part of the equation. If I go back to thinking about the right model"
+    },
+    {
+      "timestamp": 1628,
+      "text": "的正确模型上——帮我用最简单的方式来理解。一种可能是：我们要构建各种不同形态的机器人去做各种不同的事情，把所有这些数据汇聚在一起，开始实验如何在评测中不断改进。这是不是最简单的做法？",
+      "original": "to think about the physical intelligence approach to doing this whole exercise. Help me make it as simple as possible. So one might be we're gonna build a whole variety of different kinds of form factors to do a whole variety of different kinds of things and mash all this data together and start to experiment with how we can on e-vals make it better. Is that just the simplest way of doing it?"
+    },
+    {
+      "timestamp": 1646,
+      "text": "有没有更简单的方式？我问这个是因为我想把它和你感兴趣但没在做、而其他人正在做的其他方法进行对比。在我看来，最关键的是让系统具备通用性，特别是让它能够不断改进。举例来说，手工设计的机器人控制器",
+      "original": "Is there an even simpler way? And I'm asking because I'd love to then contrast it with some other approaches that you're interested in that you're not doing that others are doing. In my mind, the most important thing to get right is to get the system to be general, in particular, to get it to be general with respect to how can be improved. For example, hand design robotic controllers"
+    },
+    {
+      "timestamp": 1667,
+      "text": "在改进方面通用性不强，因为它需要人类工程师介入去改进它。基于学习的感知系统更通用一些，因为它只需要人工标注员去标注更多数据。而一个从自身经验采集的数据中自主学习、自进化迭代的系统则更加通用，因为你完全不需要人工标注员。",
+      "original": "are not very general with respect to how they can be improved because it requires like a human engineer to go in and improve it. A learning based perception system is more general because all it requires is human lablers to go in and label more data. A system that learns autonomously from data that it gathers through its own experience is even more general because you don't need the human lablers."
+    },
+    {
+      "timestamp": 1684,
+      "text": "关键就在于这种通用性，尤其是在改进方面。我们做出的决策在很大程度上都是围绕这一点。我不知道机器人用三个摄像头是不是正确的设计，也不知道它是否需要触觉传感器。我们对这些持非常开放的态度，会尝试很多不同的方案。我甚至不确定从长远来看它是否会包含一个语言模型。",
+      "original": "The key is this generality, particularly with respect to improvement. And the decisions we make are to a very large extent center around that. I don't know if the correct design for robot stuff, three cameras. I don't know if it needs a touch sensor. I think we're very agnostic to that. I think we'll try a lot of those different choices. I'm not even sure if in the long run it's going to have a language model."
+    },
+    {
+      "timestamp": 1705,
+      "text": "也许我们会用某种其他类型的模型，用非常多样化的数据来训练。关键就在这种通用性水平。还有哪些方法是你觉得最有意思的？这个领域有一个非常重要的问题，我认为研究界和科技界还没有完全回答清楚，那就是不同数据来源之间的取舍，特别是真实数据和仿真之间的关系。",
+      "original": "Maybe we'll have some other kind of model that's trained on very diverse data. The key is this level of generality. What other approaches are the most interesting to you? One thing that's like a very important question in this area and something that I think the research community and the tech community has not fully answered is the dichotomy between different data sources, particular with respect to real data and simulation."
+    },
+    {
+      "timestamp": 1730,
+      "text": "这是一个很有争议的话题。我对它有非常明确的看法，但我觉得值得承认的是，比如说看人形机器人，我们已经见过人形机器人做各种杂技动作的视频。有一套特定的技术流程能让这些实现，它非常依赖仿真，而几乎不用真实世界的数据，很多时候甚至是零真实数据。",
+      "original": "It's a very controversial topic. I have a very strong opinion about it, but I think that it's worth acknowledging that if we look, for example, at humanoids, we've seen videos of humanoids doing all these acrobatics. There's a particular pipeline that makes that work, which is very heavily reliant on simulation and very light on real world data, often actually zero real world data."
+    },
+    {
+      "timestamp": 1751,
+      "text": "而对机器人操作有效的方案往往恰恰相反。它们通常很少使用仿真数据，往往使用大量真实世界的数据和非常大规模的基础模型。令人惊讶的是，在这两个机器人领域，主流方法看起来如此不同。也许其中一种会胜出，也许最终",
+      "original": "And then there are the approaches that work well for robotic manipulation that often are the opposite. They often use very little simulated data, often use large amounts of real world data and very large foundation models. And it is surprising that in these two robotic domains, the dominant approaches look so different. maybe that one will win out, and there is a particular approach"
+    },
+    {
+      "timestamp": 1774,
+      "text": "会存在一种能应对所有情况的方法，或者也许会有某种这些理念的融合。这一点很重要，但我不知道答案。我有自己的主观看法，我觉得我们采用的方法非常好，但我觉得值得研究的是，为什么这些东西会如此不同。你能谈谈“炫酷”和“实用”之间的对比吗？",
+      "original": "that can handle everything in the long run, or maybe there's some sort of synthesis of these ideas. That's important, but I don't know the answer. I have subjective opinions. I think the approach we're taking is a very good one, but I think that it's interesting to look at that and see why is it that these things are so different. Can you talk about the contrast between cool and useful?"
+    },
+    {
+      "timestamp": 1791,
+      "text": "波士顿动力的机器人非常酷。后空翻超级酷。翻转身体，看起来都特别炫。但我不知道有什么需求需要机器人做后空翻。所以很好奇你是怎么看待在“炫酷”和“实用”之间做优化的。我采取的策略是在“必须实用”这个约束下，尽可能做得炫酷。我们做决策时，首先基于的是我们对什么能推动技术",
+      "original": "The Boston Dynamics robot is very cool. The back foot is super cool. Inverting the body, it all looks really good. I don't know what I need that requires a robot to do a backflip. So I'm curious how you think about optimizing around cool versus useful. The strategy I've taken is subject to the constraint that is useful, make it as cool as possible. We make decisions first and foremost based on our assessment of what will drive the tech"
+    },
+    {
+      "timestamp": 1818,
+      "text": "朝着真正通用、广泛适用的机器人基础模型前进的评估。但在这么做的同时，我们会用能抛给它的最难的挑战去做压力测试，而最难的挑战往往是那些看起来很酷的东西。比如说，我们一开始并不是想做一个会做浓缩咖啡或会叠衣服的机器人，但在构建这些通用系统的过程中，我们觉得这些会是特别有挑战性、",
+      "original": "forward towards the truly general broadly applicable robotic foundation model. But in doing that, we try to stress test it against the toughest challenges we can throw added, the toughest challenges are from ones that look cool. We didn't set out, for example, to build a robot that can make espresso or can fold the laundry, but in the process of building these journal systems, we figured like these would be particularly challenging,"
+    },
+    {
+      "timestamp": 1842,
+      "text": "特别令人兴奋的尝试，可以看看我们能把系统推到多远。Kitago办了个机器人奥运会，有位叫本吉·霍尔森的先生，他曾在Alphabet旗下的Everyday Robots工作。他花很多时间思考机器人能做什么任务。他前段时间写了一篇非常有趣的博客文章。之前中国举办了一个机器人奥运会，机器人在跑道上奔跑",
+      "original": "particularly exciting, things to try with them to see how far we can push them. Kitago with the Robattle Olympics, there is a gentleman named Benji Holsen who used to work at everyday robots part of Alphabet for it to solve. He spends a lot of time thinking about tasks that robots could do. So he wrote a really interesting blog post a while back. There was this robot Olympics that was held in China where robots would like run around on a track"
+    },
+    {
+      "timestamp": 1865,
+      "text": "、跳跃等等。但这些也许并不是真正值得担忧的挑战。不如办一个围绕人们日常任务为中心的机器人奥运会怎么样？这更像是\"Xperia docs\"那种风格，考的是人们觉得非常容易、但机器人却很挣扎的事情。比如开门、清洗沾满油污的平底锅、用塑料袋捡狗屎，这些事情人们觉得并不难，但目前",
+      "original": "and jump and so on. But maybe these aren't the real challenges that should worry about. How about a robot Olympics centered around essentially everyday tasks that people do. It's kind of more of Xperia docs than where it asks if people find really easy but that robots struggle with. And yet things like opening a door, washing a frying pan with grease on it, using a plastic bag to pick up dog poop, things that people don't find particularly challenging, but that no"
+    },
+    {
+      "timestamp": 1890,
+      "text": "没有任何机器人系统能做到。他列了大概十几个这样的任务。这并不是某个专门研究项目的一部分。我们已经建立了一套流程和系统，用于吸纳各种想要尝试的新任务。我们想，好吧，我觉得检验这一切的好方法就是：这里有一大堆任务，我们就走一遍这套已经开发好的流程，看看它是否基本可行。",
+      "original": "current robotic system can do. And he listed maybe a dozen of these things. This wasn't part of a concerted research project. We had developed processes and systems for just ingesting new tasks that we wanted to use for all sorts of tasks. And we figured, okay, I'm like a good way to test this, is to say, here's like a big list of tasks. Let's just go through this process that we've developed and see if it works basically."
+    },
+    {
+      "timestamp": 1910,
+      "text": "所以这几乎像是对我们内部运营和模型训练系统的一次测试。我们尝试了这些任务，结果发现几乎全部都能搞定。有一个我们做不到，就是把衬衫翻过来，因为机器人的夹爪伸不进袖子里。所以我们可能需要换个夹爪。严格来说，削橙子这个任务我们也没算成功，因为他要求",
+      "original": "So it's almost like a test of our internal operations and model training system. And we tried these things and actually turned out that we could solve almost all of them. Well, there's one we couldn't do which was turning a dress shirt inside out because the grippers on this thing wouldn't fit inside the sleeve. So we probably need to change the gripper. I think on a technicality, we didn't succeed at peeling an orange because he said, do"
+    },
+    {
+      "timestamp": 1930,
+      "text": "用手指削，而我们的手指不够有力，所以最后用了类似小刀的工具。其他所有任务我们都完成了。如果有人看那些视频，有一点很重要需要记住：我们并没有为此开发任何特别的东西。这纯粹就是对我们任务接入流程的一次测试。这里面有些很有意思的东西，因为它体现了",
+      "original": "it with the fingers and our fingers weren't strong enough so we had to use like a little tool, like a little knife basically. Everything else we could do. If anybody watches those videos, one thing that I think is important to keep in mind is we didn't like develop anything special for this. literally uses us as a test of our task onboarding process. There's something interesting there because it suggests the power of"
+    },
+    {
+      "timestamp": 1950,
+      "text": "通用性的威力：当你拥有这样一个通用系统时，你真的可以直接接入这些五花八门的任务，而不需要做什么特别精巧的事。我之前很好奇，你提到超人能力、灵巧性之类的，我们受限于自己能做到的事，或者哪怕东西变小，也受限于我们能控制的东西。在身体能力方面，还有哪些维度是我们可能超越",
+      "original": "generality that when you have this general system, you can really just like onboard all these crazy tasks without really doing particularly sophisticated. I was curious before when you said superhuman ability, bextarity or something like that, where we're limited by what we can do, or maybe by what we can control even if it gets smaller. What are some of the other dimensions that we might surpass"
+    },
+    {
+      "timestamp": 1971,
+      "text": "人类能力的？还有哪些趋势线？这里有个有意思的例子。我们当时在做一项任务，机器人需要插电源线之类的东西。人做这件事时，显然练习多了会非常熟练，但没有大量练习的人做这件事时会频繁停下来，对吧？因为这本质上不是纯粹的体力活，",
+      "original": "human ability on in terms of physical ability. What are the other trend lines? So here's a fun one. We were working on a task where our robot had to plug in things like power cables or each thing of cables or something like that. When a person does this, obviously if you practice it a lot you'll get really good at it but when a person does this without having practiced a lot, you pause frequently, right? Because it's not a physical thing"
+    },
+    {
+      "timestamp": 1994,
+      "text": "你必须暂停手上的动作，确认一切都对齐好了。所以你会做得很慢。而如果你在遥操作机器人，你会做得更慢，因为还多了一层交互。结果发现，把这些停顿找出来并去掉是相当简单直接的事。你还可以进一步提速，这样就能达到这样的效果：人演示了怎样才算成功完成任务，",
+      "original": "you just have to pause what's going on. You have to make sure that it's like all aligned and all that stuff. So you do it very slowly. And if you're telling operating a robot you do even more slowly because there's a level of interaction. It turns out to be pretty straightforward to go in and find all those pauses and remove them. You can speed things up further so you can get to a task where a person demonstrates what it means to succeed"
+    },
+    {
+      "timestamp": 2013,
+      "text": "然后让机器人练习这个任务，以同样的方式完成任务，但速度快得多、效率高得多。最通用的做法是强化学习，但也有一些简单的技巧可以直接提速。这就是一个例子，说明机器在某些事情上可以做得比人好很多。你知道，这有点像是一种处理瓶颈，人做得慢就是因此。",
+      "original": "and then you can have the robot practice the task and succeed in the same way but a lot more quickly, a lot more efficiently. The most general way to do this is the reinforcement learning, but there are also some simple tricks you can do that you just want to speed. So that's like one example of something where you can have a machine that doesn't a lot better. You know, it's some way of like a processing bottleneck, like that's why the person does"
+    },
+    {
+      "timestamp": 2031,
+      "text": "慢一点，因为他们需要处理正在发生的事情，但加快处理速度是计算机科学领域人们非常理解的事情。有一本很棒的迈克尔·克莱顿的小说叫《猎物》，书中的观点似乎是，对于给定的任务，可能存在一种最优或一组最优的机器人形态来完成任务，而你应该做的是分析问题，然后造出一个几乎能够变形",
+      "original": "it slowly because they have to process what's going on, but speeding up processing is something that people understand quite well in computer science. There's this amazing Michael Krait novel called Prey, where it seems like for a given problem there may be an optimal or set of optimal shapes of the robot to perform the task and that where you should do is analyze the problem, then have something that can almost like morph"
+    },
+    {
+      "timestamp": 2053,
+      "text": "或转换成合适形态的东西。你如何看待这方面的创新，也就是形态方面的创新，而不是数据和模型方面？我认为总体而言，在机器人领域，形态创新的能力一直受到很大的限制，原因就是人工智能的挑战。如果你采用传统的人工智能流水线，比如你在做运动规划之类的工作，那么很难随手拼凑出一个新机器人，因为当你这样做时，",
+      "original": "or transform into the right form factor. How do you think about that, the innovation on the form factor side rather than the data and model side? I think that in general, in robotics, the ability to innovate on form factors has been very constrained because of the AI challenge. If you have a traditional AI pipeline, like you're doing some motion planning and stuff like that, it's hard to just go and cobble together some new robot because when you do that,"
+    },
+    {
+      "timestamp": 2081,
+      "text": "你必须对系统的动力学特性进行表征。你必须做各种校准，还得构建一大堆东西。但如果你能在自己的车库里组装一个机器人，加载一个机器人基础模型，然后让它去做一堆事情——也许它不会做得完美，也许它需要更多数据才能做到完美，但至少你能让这个东西动起来。我认为这可以成为一个非常强大的引擎，让所有人都去尝试这些",
+      "original": "you have to characterize the dynamics of the system. You have to do society. You have to build up all this stuff. If you could just put together a robot in your garage, load up a robotic foundation model and tell it to do a bunch of stuff, like maybe it won't be perfect, that it maybe needs more data really perfect, but you can at least get the thing moving. I think that can be a really powerful engine just to get everybody to experiment with this"
+    },
+    {
+      "timestamp": 2101,
+      "text": "东西。我并不认为自己是设计完美机器人的合适人选。这里当然有很多人在这方面比我强得多，但总体上，我认为这就像个人电脑的发展一样，关键在于让人们去实验、去摆弄，把门槛大幅降低，朝那个方向努力。到那时我们会看到大量的创造力。我们刚开始使用电脑的时候，电脑的形态是有限的，",
+      "original": "stuff. I don't think that I'm like the right person to design the perfect robot. There are people here of course who are a lot better at that, but in general, I think that it's just like with personal computers, so I think the key is to let people experiment and play around with it and just radically lower the barrier down and shoot for that. will see a lot of creativity. When we first started using computers, there was a limited"
+    },
+    {
+      "timestamp": 2120,
+      "text": "而现在，你的手机里有电脑，你的汽车里有电脑，你的冰箱里甚至有更好的电脑。它们无处不在，而且形态各异。通用性，好的软件或者说好的基础模型，是可以发布出来的。你可以在此基础上构建各种应用。你的联合创始人洛克·休文斯向我描述过身体智能对",
+      "original": "number of form factors now, you're going to have computer and your phone, a computer and your car and better computer and your refrigerator. They're everywhere and they're very different. Generality, good soft or good foundation to publish. You can build applications those are Q2 enabling out. Your co-founder, Lockhewins, described to me the feeling of physical intelligence for a"
+    },
+    {
+      "timestamp": 2136,
+      "text": "一个人的感觉，就像学会骑自行车一样。就是那种你原本不会，然后突然会了的感觉，那种感觉就是身体智能，就是那种恍然大悟的瞬间。这其实有一个生理学上的解释。有人在猴子身上做过使用工具的研究。你真的可以在大脑中找到，哪些神经元在猴子判断自己手的位置时被激活。",
+      "original": "human is like learning how to write a bike. Like there's that moment when you didn't know how to do it and then you do know how to do it and that feeling is physical intelligence that snap of understanding. There's actually a physiological explanation for this. There were studies that were done in monkeys using tools. And you can actually find where in the brain, which neurons activate for the monkey to figure out where it's hand is."
+    },
+    {
+      "timestamp": 2157,
+      "text": "结果发现，当猴子使用工具时，这些神经元会根据工具尖端的位置激活，而不是根据手的位置。工具是身体的延伸，这是真实的生理现象。你的大脑确实就是这么运作的。了解到这一点，对你的研究方法有什么影响？它说明身体智能在某种程度上应该与具体的身体形态无关。",
+      "original": "It turns out that if it's using a tool, they activate based on location of the tool tip, not based on location of the hand. The tool being extension of your body is a real physiological thing. Like your brain literally does that. Knowing that, what does that do to impact the approach to your research? It says that physical intelligence should be at some level agnostic to embodiment."
+    },
+    {
+      "timestamp": 2178,
+      "text": "好的基础模型应该能弄清楚如何操控它所控制的任何身体、手头有的任何工具。从根本上说，这是一个问题，而不是很多不同的问题。并不存在什么人形机器人问题、汽车问题、推土机问题和固定在桌子上的机械臂问题。只有一个问题，而如果你能以完全通用的方式解决它，那将是非常非常",
+      "original": "The good foundation model should figure out how to manipulate whatever body it's controlling, whatever tools it has at hand, there's basically one problem, not many different problems. There isn't like a humanoid problem and a car problem and a bulldozer problem and a robot bolted to the table problem. There's one problem and if you solve it as full level of generality, that's really, really"
+    },
+    {
+      "timestamp": 2198,
+      "text": "强大的。我们现在还处于早期阶段，正在见证大语言模型在工作和其他商业、经济等领域所带来的变革。我们在工程领域当然已经看到了这种变革。你如何看待，当机器人领域发展到类似阶段时——不管那是什么时候——也就是突然之间我们有了这种通用的、有用的东西，可能发生什么，或者你希望发生什么？这个世界非常善于部署",
+      "original": "powerful. We're in the early stages of seeing some of the job and other sorts of transformation in businesses and the economy, et cetera, that LLMs make possible. Certainly we've seen it in engineering. How do you think about what might happen or what you hope will happen when we're at a similar stage whenever that happens to be for robotics, where all the sudden we have this thing that's general, that's useful. The world's very efficient at deploying"
+    },
+    {
+      "timestamp": 2222,
+      "text": "这些东西，人们富有创造力。你预计在早期阶段，世界会在哪些方面开始发生最大的变化？我真的不知道。我想没有人能够预测大语言模型会怎样发展，人们或许会猜测，但正因如此，我才不断回到这个想法：也许关键就是让人们去尝试各种各样的事情。大语言模型应用最令人惊叹的一点是，它们非常容易上手，有人可以在底层只是调用ChatGPT或类似工具的情况下，组装出一个非常酷的新原型，但他们可以拿它做实验、试一试、看看效果。让很多聪明人快速迭代和原型化大量的东西，这有着惊人的力量。这也是物理智能公司非常重视开放合作的一大原因，",
+      "original": "these things, people are creative. Where do you expect to see the world start to change most in the early days. I really don't know. I don't think anybody would have been able to predict how the LLM stuff evolves and people would have guessed, but this is why I keep coming back to this idea that maybe the key is to let people try lots of things. One of the really amazing things about"
+    },
+    {
+      "timestamp": 2240,
+      "text": "比如我们开源了我们的模型。我们希望与许多其他制造机器人的公司展开合作，因为我们都看到了这种让很多人尝试各种事物所产生的巨大效应。机器人学界有哪些主要的争议？对我来说，所谓争议就是有人在会议上跟我吵架，但我可以告诉你，我自己卷入过的那些争论。有一段挺有意思的演变轨迹，",
+      "original": "applications of LLM is that they are really accessible and somebody could put together a really cool new prototype that under the hood is just prompting chatchipity or something, but they can experiment with it, they can try it out, see what it does, and there's an amazing power to having lots of smart people rapidly iterating and prototyping lots of things. That's a lot of why physical intelligence has really put a premium on engagement,"
+    },
+    {
+      "timestamp": 2263,
+      "text": "早期，我和人们争论的主要问题是：学习在机器人人工智能中到底有没有一席之地。我认为这个话题之所以常常引发争议，部分原因在于，在传统的工程流水线中，机器人看起来确实和软件产品很不一样。它们是实体的，会影响周围的东西，涉及安全考量，还可能陷入各种奇怪的境地。机器人研究界花了很长时间",
+      "original": "like we've open sourced our models. We would like to engage with lots of other companies that are building robots because we all see a lot of power in this effect of having many people trying out lots of things. What are the major controversies in the robotics community? To me, a controversy, someone gets an argument with me at a conference, but I can tell you that the kind of arguments that I found myself in, and it's kind of an interesting trajectory"
+    },
+    {
+      "timestamp": 2288,
+      "text": "才真正接受这样一个观念：你不一定需要把物理知识之类的东西编入程序。机器人在规划时，不一定需要内置一个物理模拟器。你完全可以让一个学习系统自己把这一切都弄明白。在很长一段时间里，这都是一个非常有争议的话题。我认为到了现在，人们已经普遍接受学习是机器人技术中非常重要的一部分，",
+      "original": "that in the early days, the main argument I would have with people is does learning have a place in robotic AI. I think part of why that was often a controversial point is that in a traditional engineering pipeline robots do look very different than software artifacts. They're physical. They can affect stuff around them. They're safety considerations. There are a lot of weird situations they can get into and it took a really long time"
+    },
+    {
+      "timestamp": 2318,
+      "text": "但我认为对于端到端学习是否是正确的路线，业界还没有达成普遍共识。基本上，我认为“苦涩的教训”还没有被普遍接受。苦涩的教训说的是，你不应该把机器编程成你认为它应该思考的方式，而应该让它从数据中学习。这还不是一个被普遍接受的理念。我认为有一些不错的反对理由，但我认为从长远来看，如果你",
+      "original": "for the robotics research community to really internalize that you don't necessarily need to program in things like knowledge of physics. You don't necessarily need a physics simulator inside your robot when it's planning. You can actually have a learning system figure all that stuff out. That was a very controversial thing for a very long time. I think at this point there's a lot of acceptance that learning is a really important part of robotics"
+    },
+    {
+      "timestamp": 2338,
+      "text": "想要那种通用性，尤其是机器自我改进能力的通用性，那么我们就需要让它主要从数据中学习。反对的理由是什么？就我所能给出的最好的反驳来说：如果你想要在一个非常复杂的开放世界环境中获得可靠的表现，那么你就不能不用我们已经掌握的关于物理世界的知识。我们关于这方面的教科书数不胜数，那为什么不直接把我们已知的东西接入进去呢？",
+      "original": "but I don't think there's still universal acceptance that end-to-end learning is the right way to go. Basically, I don't think there's universal acceptance of the bitter lesson. The bitter lesson says that you should not program the machine to think the way you think it should think, but you should let it learn from data. And that is not a universal accepted idea. I think there's good arguments against it, but I think that in the long run, if you"
+    },
+    {
+      "timestamp": 2359,
+      "text": "want that generality, especially generality, the machine's ability to improve, then we need it to primarily be learning from data. What is the good argument against? My best attempt that's still manning this is that if you want something reliable in a really complicated open world setting, then you can't afford not to use what you already know about the physical world. And we've got textbooks full of this stuff, so why don't we just plug in what we know",
+      "original": "want that generality, especially generality, the machine's ability to improve, then we need it to primarily be learning from data. What is the good argument against? My best attempt that's still manning this is that if you want something reliable in a really complicated open world setting, then you can't afford not to use what you already know about the physical world. And we've got textbooks full of this stuff, so why don't we just plug in what we know"
+    },
+    {
+      "timestamp": 2382,
+      "text": "除了教科书之外的内容。什么是组合性学习？你能描述一下吗？我有一个学生，他想到这样一个主意：让语言模型用国际音标提供一份制作三明治的食谱。国际音标就是词典里用来解释单词发音的那些符号。这非常特别，因为它通常只出现在词典中，用于标注单个单词。",
+      "original": "from the textbooks. What is compositional learning? Can you describe that? One of my students, he had this idea where he asked a language model to provide a recipe for how to make a sandwich in international phonetic alphabet. phonetic alphabet is these symbols that they use in a dictionary to explain how to pronounce a word. And it's very peculiar because it only ever appears for individual words in a dictionary."
+    },
+    {
+      "timestamp": 2406,
+      "text": "你从来没见过用音标自由书写的文本。但如果你问一个好的语言模型，它会用国际音标为你写出整段文字。这就是组合泛化。这意味着你从未见过这种特定的语言、这种特定的字母表被用来写段落，但你理解这些段落——你理解它是组合性的，可以用不同的字母表来表达，所以你能解决这个问题。",
+      "original": "You never see free form text written in a phonetic alphabet. But if you ask a good language model, it will write paragraphs in IPA for you. And that is compositional generalization. That means that you have never seen this particular language, this particular alphabet used to write paragraphs, but you understand paragraphs, you understand that it's compositional with different for an alphabet so you can solve the problem."
+    },
+    {
+      "timestamp": 2426,
+      "text": "你可以想象在机器人领域也会出现同样的事情：你已经学会了一整套技能，现在可以组合和混合这些技能，用它们来解决新的问题。这让我好奇，你认为什么样的任务会是机器人系统最后才能实现的？我觉得给婴儿换尿布会非常非常难。这其实就是专家系统问题的又一次重演。",
+      "original": "You can imagine the same thing coming up in robotics that you've learned a repertoire of skills and now you can combine and mix those skills and apply them to solve new problems. It makes me wonder what the last type of tasks you think will be possible for a robotic system to achieve. I think changing a child's diaper will be really, really hard. This really is just more of Xperia Docs all over again."
+    },
+    {
+      "timestamp": 2448,
+      "text": "人在某些事情上极其擅长。我们非常擅长物理性的操作，也非常擅长与他人互动。这是有道理的，我们必须如此，这是我们生存的很大一部分。所以那些涉及与他人互动的行为，比如需要帮助某人的事情，我认为比人们想象的要难得多。养老护理、照顾幼儿，我认为这些都会很难。",
+      "original": "That people are extremely good at certain things. We're very good at physical things. also very good at interacting with other people. And it makes sense. We have to be. That's a lot of our existence. So things that involve behaviors that interact with other people, where you have to like help somebody. I think that's a lot harder than people appreciate. Elderly care, taking care of small children. I think those things are going to be hard,"
+    },
+    {
+      "timestamp": 2472,
+      "text": "而且它们可能比人们以为的还要难。风险也非常高。不只是这个原因——很多领域的风险都很高——而是这类任务很可能是某种巅峰，让我们误以为它比实际更容易。我们为了与人互动和进行物理操作而高度演化。如果你在帮助某人上楼梯或下床，你根本不需要仔细思考",
+      "original": "and they're probably going to be harder than people think. And the stakes are very high. It's not just that. The stakes are high in many places. It's just that it's probably the pinnacle of something that fools us into thinking that it's easier than it really is. We are so evolved for interacting with people and doing things physically. If you're helping somebody get up the stairs or get out of bed, you don't have to think"
+    },
+    {
+      "timestamp": 2495,
+      "text": "该怎么去做。所以我认为这确实又是一次专家系统的巅峰。如果我把大语言模型想象成一个大脑，它实际上已经研究过一切——我不知道还能怎么表达——然后我再想象一个机器人模型的大脑，那它大脑中的黑暗区域是什么？它没能研究过什么？哪些重要却一直难以触及的领域？其中之一就是，",
+      "original": "very carefully about how you're going to do that. So I think it's really the pinnacle of more of experiments. If I think about an LLM as a brain and now it's effectively studied everything, I don't know how else to put it, and then I think about a robotics model's brain instead, what the dark parts of the brain. What has it not been able to study? What are the areas that have just been really difficult that matter, but have been hard for us to get into? One of the things"
+    },
+    {
+      "timestamp": 2520,
+      "text": "人们非常擅长用物理类比来理解其他情境。我不知道大语言模型能不能做到这一点，但这是人们经常使用的东西。人们在日常生活中使用它，也用它来解决非常复杂的问题。比如说，你可以说某家公司有很大“动量”。这是一个物理类比。",
+      "original": "that people are remarkably good at is using physical analogies to understand other situations. I don't know whether this is something that L-Lums can or can't do, but it is something that people use a lot. They use it in everyday life, and they also use it for very sophisticated problems. So, For example, you could say that company has a lot of momentum. That's a physical analogy."
+    },
+    {
+      "timestamp": 2539,
+      "text": "你完全明白它的意思，我不需要向你解释这句话。但如果你真的仔细想想，这其实是相当复杂的东西，“动量”这个词承载了很多含义。有一个理查德·费曼的访谈，他谈到教学，谈到他针对亚原子粒子所作的类比。他说，我们使用“自旋”这样的词。那个东西并不是真的在旋转，不像旋转的陀螺。但所有这类类比",
+      "original": "No exactly what it means. I don't have to explain that statement to you. But if you actually think about that, it is quite a complex thing. There's like a lot riding on that word momentum. There is an interview with Richard Feynman when he talks about teaching, but he talks about analogies that he makes in regard to subatomic particles. And he says, we use like the word spin. The thing is not really spinning. It's not like a spinning top. But all those kind of analogies"
+    },
+    {
+      "timestamp": 2562,
+      "text": "帮助我们理解它，而且不只是用于解释概念，它实际上能引出结论、引出推论，而这些推论确实是合理的。我们为与物理世界互动做好了如此充分的准备，拥有如此强大的物理智能，以至于你可以在日常对话中说“那家公司有很大动量”，也可以",
+      "original": "help us make sense of it, and not just in a way that allows explaining concepts, but it actually leads to conclusion that actually leads to inferences and those differences actually make sense. We're so primed to interact with the physical world, so primate have physical intelligence that you can use it in everyday speech by saying that company is a lot of momentum, and you can"
+    },
+    {
+      "timestamp": 2578,
+      "text": "在推进基础理论物理时运用它。这相当了不起。我不知道大语言模型能否做到这一点，也许可以，但我认为真正理解物理互动、因果结构等等，在学校里有某种特殊之处，人们从中受益匪浅。我谈过研究者的角色，以及真正做研究的那些人。",
+      "original": "use it when advancing fundamental theoretical physics. That's kind of remarkable. I don't know if LLMs can do that, maybe they can, but I think that really understanding physical interactions, causal structures, all that kind of stuff. There is something special about that in schools and that people get a lot of mileage out of. I've talked about the role of researchers and the actual people doing the research."
+    },
+    {
+      "timestamp": 2599,
+      "text": "在大语言模型领域，令人相当震惊的是，在全球范围内，对基本上所有大语言模型进展负责的人竟然那么少。那么在机器人领域是什么情况？世界上到底有多少人在真正影响着这个轨迹？然后我还想问，什么才是好的研究。我认为这些问题对于科学来说往往很难回答，因为",
+      "original": "In LLM world, it's fairly shocking how few people are at the global scale responsible for basically all the progress in LLM, some of the LLAS in example. What is that like in robotics? How many people in the world are truly impacting this trajectory? And then I want to ask what good research means. I think those questions are often very hard to answer about science because I think that"
+    },
+    {
+      "timestamp": 2622,
+      "text": "我们有时有一种倾向，尤其是在回顾历史时，会突出某些特定的里程碑，机器学习领域肯定如此。AlexNet是一个巨大的进步，这是事实。但同样重要的是要记住，这些进步之所以发生，是因为许许多多的人在尝试许许多多的事情，甚至一些失败也极具启发意义。我之前曾低声抱怨过围绕端到端",
+      "original": "we sometimes have a tendency, especially when we look at history to underline particular milestones and certainly machine learning is the case. AlexNet was a big step forward. That's true. But I think it's also important to remember that these advances, they happen because lots of people are trying lots of things and even some of the failures are actually very instructive. I complained before a little bit in a low key way about the controversy around end-to-end"
+    },
+    {
+      "timestamp": 2649,
+      "text": "机器人学习的争议，但我不确定如果没有这些争议，机器人学习是否还会以同样的方式进步。确实，你可以浏览成功案例的清单，标注出“哦，这些人有屡屡打出本垒打的历史”，但我认为在现实中的科学界，进步并不仅仅是靠本垒打实现的。",
+      "original": "robotic learning, but I don't know if robotic learning would have advanced the same way, but were not for the controversy, so to speak. It is true that you can look through the list of successes and mark down that, like, oh, like these folks have a history of repeatedly hitting home runs, but I think in reality in the scientific community, it's not just the home runs that are responsible for progress."
+    },
+    {
+      "timestamp": 2668,
+      "text": "甚至一些失败，甚至一些糟糕的想法，都极具启发性，并推动了好想法的产生。这非常值得思考。你之前举的例子太有意思了——那个研究洞见是“只要给它一些辅导训练，它就会变得更好”。这种洞见似乎可以非常强大、杠杆效应很高，这让我好奇，关于",
+      "original": "And even some of the failures and even some of the bad ideas are very instructive and pushing towards the good ideas. fascinating to think about. The example you gave before is so interesting where the research insight was like, just give it some coaching and it gets better. It seems like that sort of insight can be very powerful and high leverage, which makes me wonder like what have you learned"
+    },
+    {
+      "timestamp": 2686,
+      "text": "什么造就一位出色的研究者，你学到了什么？研究确实与工程不同，因为在研究中，重要的是找到某个问题的答案，而这往往需要走一些捷径。研究中最微妙的决定之一是：什么时候该尝试新事物，什么时候该坚持自己正在尝试的东西。这是非常非常微妙的。",
+      "original": "about what makes for a great researcher? Research is definitely a different from engineering because in research, the important thing is to get to an answer to a question, which often requires cutting some corners. One of the most delicate decisions in research is when do you try new things, or when do you stick with what you're already trying. That's very, very delicate. It's very, very"
+    },
+    {
+      "timestamp": 2708,
+      "text": "要弄清楚这一点非常非常难。如果判断错误，你可能会错过真正了不起的东西。如果你判断错误，没有在某件事上坚持足够久，你可能已经近在咫尺，马上就要得到答案了，却在最后一步放弃。那太糟糕了。或者你可能会陷入僵局，年复一年地锤击永远不会让步的东西。",
+      "original": "hard to figure that out. And if you get it wrong, then you can miss something really remarkable. If you get it wrong and you don't stick with something for long enough, you might be like right there. You might be about to get to the answer. And then you stop just short of it. That's terrible. Or you could get stuck hammering against something that's never going to give way for years,"
+    },
+    {
+      "timestamp": 2725,
+      "text": "决定什么时候稍微转个方向、看看别的路子，让自己接触到更多机会，还是什么时候应该继续死磕眼前的难题，因为解决方案就要出来了。这往往是最重要的决策，有些人有一种把这个判断做对的本能，这非常关键。你显然一直在顶尖研究者的圈子里进进出出。",
+      "original": "Deciding when to turn a little bit and look this way in that to open yourself up to more opportunities versus when do you should you keep hammering on the thing because you're about to get the solution. That's often the most important decision and some people have an instinct for getting that right that counts for a lot. You've obviously been in and around in R, great researchers."
+    },
+    {
+      "timestamp": 2743,
+      "text": "这些人作为人是什么样的？他们和普通人相比有什么独特之处？我觉得他们其实都一样。我很难想出一套共同的性格特质。基本上没有什么恒定不变的东西。也许有一个共同点：要做出高效的科学研究，你必须对它充满热情。但即便这种热情，也来自各种不同的源头。",
+      "original": "What are these people like as people? How do they tend to be distinctive from the average person? I think they're just the same. I have a very hard time thinking of a single set of personality traits. There is no constant, basically. There might be a commonality in that to do effective science, you have to be very passionate about that. But even that passion comes from many different places."
+    },
+    {
+      "timestamp": 2765,
+      "text": "我和一些极其高效的人合作过，他们纯粹是被对新奇事物的渴望所驱动。他们根本不在乎自己的技术有什么用途，不在乎它是否有用，他们只想要酷的新想法。我也和另外一些人合作过，他们真心想解决某个特定的问题，不管是搭建东西、做实验，还是死磕",
+      "original": "I've worked with people that were remarkably effective that are just driven purely by the desire for novelty. They don't give a damn about what their technology does. They don't give a damn about whether it's useful. They just want like cool new ideas. I've also worked with other people that really want to solve a particular thing, and they're just as happy building stuff as they are testing out experiments as they are hammering"
+    },
+    {
+      "timestamp": 2784,
+      "text": "某些事情，只要能解决问题，什么都行。你提到科研和工程的结合，这也让我想到了制造业。马斯克喜欢说“工厂就是产品”，说整个等式中最难的部分其实是量产——把这种东西做成一亿个。你是怎么看待等式的这一部分的？",
+      "original": "in a way that things, whatever it takes. You mentioned that there's soon research and engineering, which also makes me think of manufacturing. Elon would be fond of saying that the factory is the product, the hardest part of this whole equation is actually the scale up of whatever this thing ends up looking like, making 100 million of those. How do you think about that part of the equation"
+    },
+    {
+      "timestamp": 2802,
+      "text": "还是说现阶段谈这个太遥远了？我认为这是等式中的重要一环。我不确定它是不是我们现在最需要解决的那部分，但它肯定是其中一部分。我更倾向于这样思考：先弄清楚最难的部分，然后在其他部分上进行大量实验。大规模制造机器人很难。如果你不知道之后要运行什么样的软件，",
+      "original": "or is it too remote at this stage? I think it's an important part of the equation. I'm not sure it's like the part of the equation that we most need to figure out right now, but it's certainly part of it. A lot of how I prefer to think about this is to figure out the hard part and then enable a lot of experimentation on the other parts, making a robot at scale is difficult. Making a robot at scale is even more difficult"
+    },
+    {
+      "timestamp": 2829,
+      "text": "甚至不确定这是不是正确的机器人类型，大规模制造就更难了。像机器人基础模型这样的通用AI工具，一个非常宝贵的地方在于，它能帮我们把其他很多事情理顺，从而消除一些不确定性。这样当你进行规模化的时候，",
+      "original": "if you don't know what kind of software's gonna run on it afterwards and you're not even sure whether it's the right kind of robot. One of the really valuable things we can get of general purpose AI tools like robotic foundation models is the ability to like get a lot of the other stuff figured out so that at least something uncertain it goes away so that when you scale things up,"
+    },
+    {
+      "timestamp": 2845,
+      "text": "就能对它真的会成功有一定的信心。很多听众是创业者、企业管理者。一个非常流行的问答是：传统企业应该如何开始思考使用大语言模型，或者为这些模型的持续进步做准备？如果换成机器人，你会如何回答同样的问题？你会如何建议企业思考这个问题？",
+      "original": "you have some confidence that this is like really gonna work. A lot of people that listen to this are entrepreneurs, people that run companies. A very popular question has become, how should a traditional company begin to think about using LLMs or preparing itself for the ongoing improvement of these models? How would you answer the same question for robotics? How would you encourage companies to think about this?"
+    },
+    {
+      "timestamp": 2867,
+      "text": "技术变化太快了。我想用一个例子来说明为什么这个问题很难。技术中存在一个特定的不确定性：机器人会更依赖示范数据，还是依赖基于自主数据的强化学习？这两方面我们都在做，而且显然都很重要。但如果人们预期",
+      "original": "The technology is changing so rapidly. I want to illustrate why this question is difficult with an example. Here is a particular uncertainty about the tech. Will the robots rely more on demonstrations or on reinforcement learning from autonomous data? We're working on both of those things, and they're clearly both important. But how somebody should prepare for the technology will be pretty different if they're expecting"
+    },
+    {
+      "timestamp": 2890,
+      "text": "需要大量的遥操作来产出大量示范、少量自主经验，或者反过来，只需极少量示范、海量自主经验——比如九比一或一比九——那他们的准备方式会截然不同。这件事我们希望在未来几年内弄清楚，但它确实会极大地改变正确的做法。这算是技术变化如何彻底改变应对策略的一个案例研究。",
+      "original": "that they need lots of tele-operation to produce lots of demonstrations, a little bit autonomous experience versus the opposite, like a tiny number of demonstrations that huge amounts of autonomous experience, like it's a 90-ten or 1090. That's something we're hopefully going to learn about over the next few years, but it does change the correct approach pretty dramatically. That's kind of a case study of how changes in technology will dramatically alter this."
+    },
+    {
+      "timestamp": 2913,
+      "text": "从商业角度来说，正确的思考方式是不是要把你业务中的人力成本经济学彻底搞清楚？我很好奇你怎么看这个问题，以及它会如何改变劳动本身。编程工具是一个很好的范例，可以用来观察这一切可能如何运作。编程工具出现后，并不是我们突然就不需要软件工程师了。",
+      "original": "From a business standpoint, is the right way to think about it get really clear on the economics of the labor in your business? I'm curious how you think about that, the way that this will change the nature of labor their own. Coding tools are like a really nice example to look at for a template of how this might work. It's not like coding tools came on the scene and suddenly we don't need software engineers"
+    },
+    {
+      "timestamp": 2935,
+      "text": "而是编程工具提升了单个软件工程师的生产力。人们需要做一些工作来学会使用这些工具，也需要开发一些配套技术，让它们在相应的使用场景中发挥作用，这些都在共同演化，而且还在不断变化。智能体和代码补全工具等等都不一样。但我认为这是一个很好的模板，",
+      "original": "anymore. It's that the coding tools increase the productivity individual software engineers. There's some amount of work that needs to be done to make sure that people are able to use them. There's some out of technology developed and that needs to be done to make them useful for the appropriate use case and these things are co-evolving and they're also still changing. agents are different than code completion tools and so on. But I think it's like a nice template"
+    },
+    {
+      "timestamp": 2955,
+      "text": "让我们看到AI工具如何与做工作的人结合、提升他们的生产力，同时也带来新的挑战。我认为机器人领域也会出现类似的情况。更现实的模板不是人形机器人一进来、人就直接走人。工作中有些部分可以由机器人完成，有些可以由机器人与人协作完成，",
+      "original": "for us to look at to see how AI tools combine with people doing a job, increase their productivity, and also raise new challenges. And I think we'll actually see something like that with robotics to it. A more realistic template is not like the humanoid goes in and the people just leave. There are some aspects of the job that can be done by robots, some that can be done with a robot"
+    },
+    {
+      "timestamp": 2976,
+      "text": "有些需要人做些特别的事情来让机器人更高效，还有些则相反——机器人做某些事来让人更高效。这会是一种“共舞”，就像我们在编程工具上看到的那样。有没有你特别喜欢的、不属于Physical Intelligence的机器人？",
+      "original": "working together with a person, some that can be where the person needs to do something special to make the robot more productive. Somewhere it's the other way around where the robot does something that makes the human more productive and it'll be this kind of dance that we've seen with coding tools. Do you have a favorite robot that's not part of what physical intelligence is doing?"
+    },
+    {
+      "timestamp": 2993,
+      "text": "如果有，为什么？可以是任何东西，可以是工厂机器人，可以是Optimus、波士顿动力的？我确实很喜欢波士顿动力的机器人，尤其是新版Atlas，因为它在某些方面非常像人，在某些方面又完全不像人。他们在关节的活动范围上做了一些有趣的设计决策，所以它能做出一些相当酷的",
+      "original": "And if so, why? Could be anything could be a factory robot, could be a optimist, a Boston Dynamics? I do really like the Boston Dynamics robot, especially the new version of the Atlas because it is, in some ways, very human-like and in some ways very not human-like. They made some interesting decisions about how they want more range of motion on the joints so it can do some pretty cool"
+    },
+    {
+      "timestamp": 3012,
+      "text": "动作。它还是一个非常电动化的机器人，这真的很酷，演示也非常精彩。所以我是它的忠实粉丝。总体来说，波士顿动力做的一切我都很喜欢。波士顿动力做了很久非常炫酷的演示，却一直没有为客户做出真正有用的东西——这能说明什么问题吗？我认为这对",
+      "original": "things. It's also a very actual robot which is really cool and it's awesome demos. So I'm a big fan of that. I'm generally a big fan of like everything that Boston Dynamics is done. Should or could anything be read into the fact that Boston Dynamics has been doing very cool demos for a very long time and don't actually do anything useful for customers? I think it's also fair question for"
+    },
+    {
+      "timestamp": 3031,
+      "text": "很多机器人公司来说也是个公平的问题。演示是有价值的，它们可以展示通往实用和高效产品之路上的挑战。当然，你也可以做一个与实用之路毫无关系的演示。演示是有价值的。我认为，如果正确地将演示服务于使命，它可以让人们直观地了解",
+      "original": "lots of robotics companies to be fair. There is a lot of value in demos that serve to illustrate challenges on the road to something useful and productive. Obviously, you can also do a demo without being on the road to something useful and productive. There is value in demos. I think that demos that are used correctly in service to a mission can provide people with an illustration"
+    },
+    {
+      "timestamp": 3053,
+      "text": "可以期待什么，同时也提出一个挑战。关键是要诚实地设定这个挑战。到目前为止，你花多少精力思考商业落地点？扫地机器人是消费类产品史上销量最高的机器人，这挺令人意外的。当然，你们可能正处在某种寒武纪大爆发的边缘。你有多少精力花在思考这个问题上？",
+      "original": "of what to expect, and they also provide a challenge. You just have to be honest to setting up the challenge. How much do you think about the business endpoints to this point? Rumba is the best-selling robot of all time in the consumer category which is surprising. And of course, you might be on on the edge of some sort of Cambrian explosion. But how much of your cycles do you spend thinking about?"
+    },
+    {
+      "timestamp": 3073,
+      "text": "这就是这类成果可能呈现出的产品形态，也许这就是我们积累所有这些数据的起步方式。只是现在很难把它归结为一个非常具体的答案。不过，思考一个可能性的空间倒也不是太难。我们开发模型、尝试不同任务、做像机器人奥运会这样的演示时所做的很多事情，",
+      "original": "This is the shape of a product that might result from this, that maybe is the way we bootstrap our way to all this data. It's just something that's very hard to reduce to a very concrete answer right now. It's not too bad to think about a space of possibilities. A lot of what we're doing when we develop our models, when we experiment with different tasks, when we do demos like the robot Olympics,"
+    },
+    {
+      "timestamp": 3094,
+      "text": "本质上都是在进行原型验证——看看当我们尝试用这些技术做“真正的事情”（在不同程度的真实场景下）时会发生什么、会出什么问题。这是我们经常思考的问题。我对此还没有接近具体的答案，但确实存在一个可能性的空间，而我们2026年的很多计划也正是要在那个空间里尝试不同的东西。",
+      "original": "underneath we're kind of prototyping, what does it look like when we try to do something real with this to different degrees of real and what goes wrong? It is something we think about a lot. It's not something that I have even close to like a concrete answer to, but there's a space of possibilities and a lot of what we actually are planning to do in 2026 also experiment with different things in that space."
+    },
+    {
+      "timestamp": 3114,
+      "text": "当你研究通用技术的历史时——如果这项技术真正实现，肯定会是一个重大的通用技术——你常常会发现围绕它发生的、使它成为可能的一系列配套事物。大语言模型是你所做工作的直接互补。还有没有其他出人意料的、能帮助你开展工作但属于不同领域的技术领域或趋势？机器人硬件在过去几年里变得便宜得多。",
+      "original": "When you study the history of general purpose technologies, which certainly this would be a major one if it comes to fruition, you often find this constellation of things happening around that thing that enable it. LLMs are a direct complement to what you're doing. Are there any other surprising technology areas or trends that help you do what you do but are different? Robotics hardware has become dramatically more affordable over the last few years."
+    },
+    {
+      "timestamp": 3141,
+      "text": "大约十年前我开始做机器人研究时，我用过一款叫PR2的机器人，我记得它的成本大约是40万美元。当我在加州大学伯克利分校创建实验室时，我用的机器人价格在3万美元左右。现在这台机器上的每条机械臂可能只是那个价格的十分之一。我们认为还可以更便宜。这并不是因为某一项单一技术，而是涉及硬件和软件两个方面。",
+      "original": "When I started working in robotics about a decade ago, I worked with a robot called a PR2 which I believe had a cost to about $400,000. When I started my lab at UC Berkeley, I used a robot that was in the bulk of $30,000. Now each arm on this thing is maybe a tenth of that. We think that can be even less. That's not due to like any one single technology. Involves both hardware and software."
+    },
+    {
+      "timestamp": 3164,
+      "text": "像我们这里的这种低成本机械臂，在工业环境中是用不了的，因为传统的依赖高度精密的控制方法无法使用它们。而我认为这确实让“今天为自己的目的使用机器人”这个想法变得更加切实可行。如果你想比较专业地关注这个领域正在发生的重大里程碑，",
+      "original": "So the kind of low cost arms that we have here, they wouldn't be useful in an industrial setting because traditional control methods that rely on a very deal of precision wouldn't be able to use them. And I think that does make it a lot more practical to think about your own purpose for robotics today. that would want to be fairly technical about following major milestones that are happening"
+    },
+    {
+      "timestamp": 3183,
+      "text": "那这些信息会出现在哪里？你阅读什么、观看什么来了解最新的进展？很大程度上是研究论文。遗憾的是，研究论文并不是一种很容易获取的信息来源，因为你需要花一些心思去梳理所有内容，弄清楚哪些是真正的信号、某个结果到底意味着什么。论文结果的目标读者往往是那些已经理解了所有既往研究成果的起点的人。",
+      "original": "in this field, where does that information show up? What do you read to stay informed about what's going on or watch? So a lot of it shows up in research papers. Research papers, unfortunately, are not a very accessible source of information because it takes a bit of care to like sort through everything and figure out what is the signal and what does something really mean. results are sort of intended for an audience that already understands the starting point"
+    },
+    {
+      "timestamp": 3209,
+      "text": "机器人学——我认为整个科技领域都是如此——有一个特点：面向公众的产物，比如有人在社交媒体上发布的演示和视频，往往并不能很好地反映事物的真实底层状态，因为它们更多是被用来展示能力的水准，而要真正理解",
+      "original": "from all the past research results. Robotics, and I think technology in general, is one of those things where the public facing artifacts, the demos and the videos that somebody might post on social media are often actually not very good for providing a sense for the true underlying state of things because they're sort of meant more as a demonstration of the age of capability and grounding that"
+    },
+    {
+      "timestamp": 3230,
+      "text": "一个演示到底意味着什么，需要深入挖掘。研究论文才是正确的途径。有时甚至比这更糟，你必须亲自去和相关的人交谈，才能了解内部的真相。也许这并不是一个理想的局面，但科学大概就是这样运作的。展望未来和你的使命，你觉得最不确定的是什么？我确实认为时间线是不确定的。如果说有什么变化，",
+      "original": "what does the demo really mean requires digging deeper. research papers are the way to go. Sometimes even worse than that, you have to actually go talk to the individual people and find out what the inside story really is. And maybe that's not a great situation to be in, but that's kind of how science works. As we look forward to the future in your mission, what feels the most uncertain? I do think the timeline is uncertain. If anything,"
+    },
+    {
+      "timestamp": 3251,
+      "text": "那就是自从我们起步以来，我对时间线的感觉变得更加乐观了，但它仍然不确定，这是由这项技术的性质决定的。这里存在一个“自举”难题：要达到某个特定的实用水平，让机器人可以被部署、能够完成有用的任务、能够开始大规模地从开放世界环境中收集数据。因为跨越这个激活点是一个相当突然的事件，我认为在这方面",
+      "original": "my sense of the timeline has gotten more optimistic since we started, but it's uncertain because of the nature of the technology. This is something where there's a bootstrap challenge, getting to a to a particular level of usefulness so that robots can be deployed so they can do useful tasks so they can start collecting data from open world settings at scale. Because that's such a sudden event getting past the activation, I think there is a lot"
+    },
+    {
+      "timestamp": 3274,
+      "text": "存在很大的时间不确定性。而不同类型的技术被部署时，时间线看起来会不一样，这更加剧了这种不确定性。我之前举的例子：是让数据收集来指导操作，还是用自主系统收集数据，或者介于两者之间——也许是共享自主，也许是这种教练式的方式。这些都会改变部署方式",
+      "original": "of uncertainty about the timing of that. That's exacerbated by the fact that the timeline looks different depending on what kind of technology is deployed. The example I gave before about whether it should be data collection to tell the operation or data collection with autonomous systems or something in between, maybe shared autonomous, maybe this coaching kind of thing. Those all sort of change the picture in terms"
+    },
+    {
+      "timestamp": 3294,
+      "text": "和真实环境数据收集方式的图景。所以正因如此，我确实认为存在相当大的不确定性。你处在一个非常有趣的位置，因为你身处研究的中心，各种各样的人都在和你交谈、向你提问。有哪些问题让你惊讶的是人们居然不问你？嗯，其实你之前问的那个问题——",
+      "original": "of how deployments work and how in the wild data collection works. So because of that, I do think there's quite a bit of uncertainty. You're in such an interesting position because you're at the center of research. Lots of different kinds of people are talking to you asking you questions. What are questions that you're surprised people don't ask you? Well, I think the question you asked earlier actually"
+    },
+    {
+      "timestamp": 3313,
+      "text": "关于人们应该如何做准备——它的一个变体应该是这样的：如果我想开始在某个业务中使用自主机器人，我应该开始搭建什么？我应该建立运营体系吗？我应该以某种方式改造我的任务，让它更容易被机器人处理吗？我应该设计新的硬件吗？也许我应该设计新的硬件，这样就能把你们的软件接入进去。",
+      "original": "about how somebody should prepare, there's The variant of that question, which would be something like, if I want to start using autonomous robots for a thing, what should I start setting up? Should I set up operations? Should I modify my task in some ways so it's more accessible? Should I design new hardware? Maybe I should design new hardware so I can plug your software into it."
+    },
+    {
+      "timestamp": 3333,
+      "text": "我认为人们对此有很多假设。比如，一个假设是机器学习需要数据，所以我就随便想个办法去收集数据吧。但这往往不是最好的假设，因为你需要的是正确类型的数据。有些数据很容易获得，比如人们做某件事的视频，但这并不意味着那就是正确类型的数据，而且这可能是随领域而变的，也可能取决于",
+      "original": "And I think people make a lot of assumptions about that. For example, one assumption is machine learning requires data, so let me just figure out something that will collect data. Well, that's not often the best assumption because you need the right kind of data. some data is easy. It's easy to get like videos of people doing something, but it doesn't mean that's the right kind of data and it might be domain dependent. It might be dependent on the thesis"
+    },
+    {
+      "timestamp": 3352,
+      "text": "对哪项技术将会成功的判断。所以我认为人们对此确实有很多假设。即使他们来问我，我也未必有更好的答案，但这确实是一个存在巨大可能性空间的问题。我们谈过这些宏大的、不确定的长期时间线。那么你眼下最想解决的具体是什么？我们现在的重中之重，其实是",
+      "original": "about the technology that will succeed. So I think that people do make a lot of assumptions about that. Not that I necessarily have a better answer for them even if they ask me, but it's something where there's a big space of possibilities. We talked about these like big uncertain long-term timelines. What is the very next thing you are trying to solve? A big focus for us right now is"
+    },
+    {
+      "timestamp": 3370,
+      "text": "更好地理解这个问题中中间层次的推理部分。因为我们觉得对于如何获取底层物理行为，我们已经有相当清晰的思路，但要让这些物理行为实现泛化，就需要运用大量的常识知识。这种知识的表示方式可能非常重要，而大语言模型让某些类型的表示变得非常方便，比如把文本转换为其他文本就非常容易。",
+      "original": "actually better understanding this middle-level reasoning part of the problem. Because we think that we have a pretty good sense for how to acquire the low physical behaviors, but getting those all physical behaviors to generalize requires bringing to bear a lot of this common sense knowledge. The representation of that might be really important, so LLMs make certain kinds of representations very convenient. They make it very convenient to basically turn text into other text."
+    },
+    {
+      "timestamp": 3396,
+      "text": "但问题在于，这是不是具身系统所需的最佳表示？有时它需要更空间化地思考，有时是语义化的，有时则需要其他形式的表示。如何构建这个内部思考过程，可能是一个非常重要的问题。而这个问题在具身智能的世界里，答案可能有所不同。",
+      "original": "But the sum is Sarah the best representation for what an embodied system needs to do. Sometimes it needs to think about things more spatially, sometimes semantically, sometimes other representations, and trying to figure out exactly how to structure that internal thinking process might be a very important question. The answer to that question might be different in the world of embodied foundations, and"
+    },
+    {
+      "timestamp": 3416,
+      "text": "目前是在LMS这个领域。所以这是我们目前正在推进的一个具体项目。如果我 somehow 能把全球最有见地、最活跃的100位机器人学研究者请到同一个房间里，问他们对AI拥有无限能力的确定程度有多高，以及这可能需要多长时间，你会处于这个分布中的哪个位置？就资深的机器人学研究者而言，我大概属于乐观的一端",
+      "original": "it is in the world of LMS. So that's like a concrete thing that we're working on now. If I could somehow get the 100 most informed and active robotics researchers in the room at once and pull them on how certain they are that things will have unlimited capabilities and how soon that might happen. Where do you fall in that distribution? Probably I'm on the optimistic end when it comes to established robotics researchers"
+    },
+    {
+      "timestamp": 3441,
+      "text": "而相对于机器人创业者来说，我则偏于悲观的一端。创业者的那部分我完全理解，你们天性乐观。为什么你在研究群体中偏于乐观？这段历史非常漫长，而成功案例却少之又少，尤其是在机器人AI领域。所以我认为，如果坦诚地说，目前市面上做实际",
+      "original": "and on the pessimistic and relative to robotics entrepreneurs. I understand the entrepreneur part for sure, you're optimistic by nature. Why are you on the optimistic end of the research community? This is a very long history, which has precious few successes, especially when it comes to robotic AI. So I think if we're being honest about it, most robots that are out there doing useful"
+    },
+    {
+      "timestamp": 3462,
+      "text": "工作的机器人，大多数仍在使用上世纪80年代的技术，因为机器人问题太难了。这不是我们的错，只是这个问题本身就很难。正因如此，我认为保持谨慎是有道理的——也许我们在这个部分的问题上取得了很大进展，但仍有许多其他问题尚未解决。而我之所以乐观，是因为我对什么曾被证明",
+      "original": "work are still running, say, the art technology from the 1980s because the robot's problem is hard. Not our fault. It's just a difficult problem. Because of that, I do think that there is good reason for caution to say that, well, maybe we've made a lot of headway on this part of the problem, but there's like many other problems that still remain. why I'm optimistic about this is that I kind of have like a sense of what has proven"
+    },
+    {
+      "timestamp": 3483,
+      "text": "困难有切身的体会，我也能看到许多想象中的拼图碎片可以被嵌入进来，去解决其中的许多问题。正如我的联合创始人Carol喜欢说的那样：只有当你登上一座山之后，才能看清后面是否还有另一座山。在机器人领域，人们已经翻越了很多座山，所以一定的谨慎是合理的。既然需要坚持不懈，那么谁或者什么最能激励你？",
+      "original": "tough for me before, and I can see a lot of the puzzle pieces that I'm imagining could be slotted in to address many of those things. As my co-founder, Carol likes to say, when you've climbed the mountain, only then do you see if there's another mountain after it. In robotics, there's been a lot of experience of lots of mountains. Some caution is justified. Given that endurance is required, who or what most inspires you?"
+    },
+    {
+      "timestamp": 3505,
+      "text": "波士顿动力。我认为在技术层面有很多可以争论的地方，但反复展示一些人们原以为不可能做到的事情，这是非常有价值的，即便伴随着各种前提条件和假设。而且在机器人领域，无论我们如何评价各种演示，人们确实因为看到那些东西而修正了自己对可能性的认知，这一点是毋庸置疑的。",
+      "original": "Boston Dynamics. I think there's like a lot of things that we can debate on the technology side, but there's a lot of value in repeatedly showing something that people wouldn't have thought possible, even if there's all sorts of caveats and assumptions and so on. And certainly in robotics, whatever we might say about demos and whatnot, like I think it's very fair to say that people have revised their thoughts about what's possible from seeing"
+    },
+    {
+      "timestamp": 3533,
+      "text": "另外，那些营造实验氛围的组织也令我深受启发。有一些研究实验室在这方面做得非常出色。OpenAI在历史上就做得很棒——营造一种让每个研究者都能自由实验、并有权将想法贯彻到底的氛围。ChatGPT在相当长的一段时间里基本上就是John Schulman的个人实验项目。",
+      "original": "some of that stuff. I think I'm also inspired by organizations that create an atmosphere for experimentation. There are some research labs that have done a very good job of this. Open AI is historically on a great job of this of creating an atmosphere where individual researchers can experiment with things and be empowered to see those things through. ChatGPT was basically John Schulman's pet experiment for a while."
+    },
+    {
+      "timestamp": 3558,
+      "text": "它并不是一个有着大量表格和饼图的周密企业战略，而是一个兴趣项目。我认为，那种能让人们的兴趣项目成长为改变世界的成就的组织，确实非常鼓舞人心。当然，我和我的联合创始人创立Physical Intelligence的愿景之一，就是尽我们所能提供这样的环境。",
+      "original": "It wasn't a concerted corporate strategy with lots of spreadsheets and pie charts. it was a pet project. I think there's something pretty inspiring about organizations that empower people to have pet projects turn into world-changing successes. Certainly, one of the aspirations that I and my co-founder Southhaired Physical Intelligence is to provide some of that to the best of our ability."
+    },
+    {
+      "timestamp": 3580,
+      "text": "这很难做到。感觉Google以前也有那种“20%时间可以做任何事”的文化。是那种精神吗？我刚到Google工作时，对自己所能拥有的自主权感到无比震惊。2015年，我和那里的许多同事一起做的一个项目，俗称“机械臂农场”。我们把几十台机器人放进一个实验室，让它们收集数据。",
+      "original": "It's hard to do. Feel like Google used to have that one day you can do it every one thing. Is that the spirit of it? I was absolutely shocked when I started working at Google at the level of leverage that I felt I could have. One of the projects that I did with many of my colleagues there in 2015 was colloquial effort as the armed farm. So we took a couple dozen robots, put them in a lab and had them collect data."
+    },
+    {
+      "timestamp": 3605,
+      "text": "我从某个人那里得知，他们有一个装满机器人却无人使用的仓库。我问Jeff Dean和Vincent Vanhoucke，能不能把这些机器人放进实验室。我当时想，他们大概不会把我当回事，我只是一个四级研究科学家。结果Jeff说：好啊，做吧，你需要什么？我只记得当时的感觉：哇，我这辈子从没想过自己会有这样的自主权。",
+      "original": "I found out from somebody that they had a warehouse full of robots that nobody was using. I asked Jeff Dean and Vincent Monhoek if we could stick them in a lab and I was just thinking like, okay, they're not gonna take me seriously. I was a level four research scientist. Jeff was like, yeah, let's do it. What do you need? I just remember feeling like, wow, I had never in my life thought that I'd have that leverage."
+    },
+    {
+      "timestamp": 3625,
+      "text": "我那时候还很年轻。这非常难得。我认为，让每个人都能释放创造力、拥有那种能动性，能成就一个非凡的组织。我的朋友Jesse有一个很好的问题：对于你并未参与的公司，你最希望哪一家成功，为什么？很多人都说Boom，因为他们想让出行更快。",
+      "original": "I mean, I was very young at the time. That's very special. I think getting to a place where people can unlock their creativity and have that kind of agency can make for a very remarkable place. My friend, Jesse, has this great question, which is, for companies that you're not involved with, which one do you most hope succeeds in why? People say boom a lot because they want to fly places faster."
+    },
+    {
+      "timestamp": 3646,
+      "text": "我问过这个问题，有人说比亚迪，因为一旦成功，其影响在全球范围内将是巨大的。听你讲述思考这个问题的方方面面以及如何攻克它，真的非常有趣。我做这些访谈时，对每位嘉宾都有同样的传统收尾问题：别人为你做过的最善良的事情是什么？",
+      "original": "I've asked this question people have said, buy because the sheer impact that it might have if you're successful is massive on such a global scale. And it's been really fun just to hear about all the ins and outs of how you're thinking about the problem and then attacking it. When I do these interviews, I have the same traditional last question for everyone. What is the kindest thing that anyone's ever done for you?"
+    },
+    {
+      "timestamp": 3666,
+      "text": "这个问题很难回答，因为在我的职业生涯中确实有很多时刻，我得到了别人的提携。我的性格是，有时在当下并没有意识到，只有在事后回望时才有所感触。我职业生涯中最突出的三个时刻——其实其中一个我已经跟你提过，就是“机械臂农场”那件事。我尤其",
+      "original": "It's a tough question to answer because I do think there are many moments in my career where I got a leg up on something. I think I have the kind of personality where I sometimes don't appreciate in the moment moment and only reflect on it afterwards. The three moments in my career that stand out, actually one of them I had already mentioned to you, which was the arm-farm thing. I'm especially"
+    },
+    {
+      "timestamp": 3683,
+      "text": "感激Jeff和Vincent愿意在那件事上信任我和我的同事们。还有几个其他时刻。当我开始在伯克利跟随Peter Abiel做博士后时，我没有任何机器人方面的经验，我做的是虚拟角色动画和计算机图形学。我感觉那更像是对我潜力的押注，而非对我实际成就的认可。还有更早的一个时刻，",
+      "original": "grateful to Jeff and to Vincent for willing to take that on me and my colleagues. And there are a couple other moments when I started my post-doc with Peter Biel at Berkeley. I had zero robotics experience. I had done virtual character animation and computer graphics. I felt like that was a bet on my potential more so than my actual accomplishments. And there was another moment even earlier on,"
+    },
+    {
+      "timestamp": 3704,
+      "text": "我在Nvidia获得了一份实习机会，让我在还只是大二学生的时候就体验了一些很酷的东西。那位上级主管同样在我身上下了一次赌注。我认为这类事情对一个人的职业生涯真的非常重要。当时我应该更加心怀感激，但回望过去，它们确实产生了巨大的影响。希望",
+      "original": "I got an internship at Nvidia that got me to experience some cool stuff when I was just like a sophomore and I think the higher manager for that also took a bet on me and I think that these kinds of things, they really matter in a person's career and I think that at the moment I should have been more grateful but certainly hindsight it's something that made a big difference and hopefully"
+    },
+    {
+      "timestamp": 3722,
+      "text": "我也能在别人的职业生涯中带来同样的影响。我从你和你的联合创始人身上、从今天的对话中学到了很多。非常感谢你抽出时间。谢谢。如果你喜欢这一期节目，请访问Colossus.com，你可以找到本播客的每一期节目，并配有精心整理的文字稿。你还可以订阅Colossus，我们的季度印刷版、数字版",
+      "original": "I can make that difference in other people's careers as well. Well, I've learned so much from you and your co-founders and so much today. Thank you so much for your time. Thank you. If you enjoyed this episode, visit Colossus.com. You'll find every episode of this podcast complete with hand out of the transcripts. You can also subscribe to Colossus, our quarterly print, digital"
+    },
+    {
+      "timestamp": 3740,
+      "text": "以及私密音频出版物，其中深度介绍我们最敬佩的创始人、投资者和公司。欲了解更多，请访问Colossus.com/subscribe。",
+      "original": "and private audio publication featuring in-depth profiles of the founders, investors, and companies that we admire most. Learn more at Colossus.com slash subscribe."
+    }
+  ],
+  "cover": "/covers/pod-2026-03-31-invest-like-the-sergey-levine-building-llms-for-the-physical-wor.jpg"
+}

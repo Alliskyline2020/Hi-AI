@@ -1,0 +1,209 @@
+{
+  "displayTitle": "Ex-Twitter CEO Builds Agent-Grade Search: Ads Are Dying, the Web Shifts from Pull to Push",
+  "guest": "Parag Agrawal (Founder of Parallel, former Twitter CEO)",
+  "category": "AI Frontier",
+  "sections": [
+    {
+      "id": "summary",
+      "kind": "summary",
+      "paragraphs": [
+        "This episode features Parag Agrawal, founder of Parallel and former CEO of Twitter. Parallel positions itself as \"Google for agents,\" built on a core bet: agents will use the web a thousand times more than humans do. That scale shift means search infrastructure designed for humans necessarily breaks, demanding entirely new technology and business models. Technically, agents differ from humans in input (full intent descriptions), output (tokens rather than blue links), and time constraints (100 milliseconds or several minutes).",
+        "Parallel's core technique is \"optimizing signal for the noise\": allocating compute layer by layer across trillions of documents, using small models to filter down to 10,000 candidates, then progressively larger models and rankers to converge on 1,000 tokens handed to the upstream model — essentially \"spending compute on search to save model compute.\" Its API lets callers declare preferences over quality, cost, and latency, and even tells the system which model is calling, selecting different tiers — voice agents use Turbo mode; deep background agents use premium mode.",
+        "On business models, Parag asserts that advertising will collapse in the agent era: agents don't look at ads, so ad-supported content sites lose revenue. Parallel is therefore building an AdSense-like payment mechanism for agents, paying content owners for each piece's marginal contribution to an agent's completed task — trading incentive alignment for content access. He also argues the current market prices web search wrong — it's anchored to the historical CPM of Google ads — and search costs should fall another order of magnitude.",
+        "At the model level, he believes frontier models will keep getting bigger with longer thinking time and that scaling laws haven't peaked; meanwhile, models reaching any fixed performance level will be smaller every six months. On the web's evolution, he proposes moving from \"pull\" (humans asking search engines questions) to \"push\" (continuously crawling the entire web with event-triggered Monitor APIs), saving a thousandfold compute for persistent agents.",
+        "The conversation also covers agent safety (most intrusion incidents involve misaligned models during RL; the real risks are adversarial misuse and labs' lack of accountability), wealth concentration (some gap is warranted, but he fears we're sliding toward \"too much\"), and the urgency and high-expectations management he learned from Elon Musk. He admits undervaluing sales and marketing was his biggest mindset shift of the past year."
+      ],
+      "title": "Overview"
+    },
+    {
+      "id": "quotes",
+      "kind": "quotes",
+      "items": [
+        {
+          "text": "No technology designed for a specific scale survives a three-orders-of-magnitude shift.",
+          "detail": "Parag explains what the \"thousand times\" founding judgment means: magnitude-level jumps in scale fundamentally change how you build the underlying technology — the logical starting point for Parallel's existence.",
+          "timestamp": 256
+        },
+        {
+          "text": "The most boring thing is precisely the search stack we built for humans.",
+          "detail": "Agents' inputs, available time, and output forms all differ from humans'; blue-link search is worthless in the agent world.",
+          "timestamp": 370
+        },
+        {
+          "text": "Models already memorize head facts through parametric memory, but it's lossy compression — they can't remember every fact.",
+          "detail": "Responding to the objection that bigger models mean less search: distilled small models retain reasoning but lose parametric memory, so long-tail facts still require external retrieval.",
+          "timestamp": 791
+        },
+        {
+          "text": "We'd rather pay content owners than spend on inference, because total spend is the same either way.",
+          "detail": "Explaining Parallel's content-payment pricing logic: use models to compute each content type's marginal contribution, then carve out a meaningful share of the saved inference budget for data providers.",
+          "timestamp": 1730
+        },
+        {
+          "text": "I do think some wealth gap should exist, but I don't know how much is too much — and I worry we're sliding toward too much.",
+          "detail": "Parag's candid take on AI-era wealth concentration: as a capitalist he accepts gaps as legitimate, but fears the current trajectory is getting out of control.",
+          "timestamp": 0
+        }
+      ]
+    },
+    {
+      "id": "contrarian",
+      "kind": "contrarian",
+      "items": [
+        {
+          "text": "The advertising business model dies in the agent era — a replacement is mandatory.",
+          "detail": "Consensus: ads are the internet's default monetization engine and unbreakable. Parag points out that once agents become the primary customers, no one sees ads — Amazon's ads business already exceeds its e-commerce business, and if agents become the dominant traffic gateway, ad revenue shrinks to nearly zero.",
+          "timestamp": 1412
+        },
+        {
+          "text": "The current market pricing of web search is completely wrong; search must get more than an order of magnitude cheaper.",
+          "detail": "Consensus: a few dollars per thousand searches is a fair market price today. Parag shows this price is anchored to Google's ad CPM against human users; small-model agents will spend 80–90% of their budget on search, making the pricing structure absurd — and his own costs can drop 50x.",
+          "timestamp": 2010
+        },
+        {
+          "text": "Public benchmarks are nearly all saturated and can't tell you whether search products are commoditized.",
+          "detail": "Consensus: leaderboards like SemiAnalysis's show everyone performing similarly, hence commoditization. Parag argues models have half-memorized tests like BrowseComp, so they teach you nothing — the real differentiation lies in the price and quality-cost curves.",
+          "timestamp": 2175
+        },
+        {
+          "text": "Neither claim holds: 90% of tokens on open-source models, 90% of dollars on frontier models.",
+          "detail": "Consensus: open-source and frontier models will settle into a fixed 90/90 split. Parag argues the price gap between utility and frontier models will stretch to 100–1000x, use-case distribution is unpredictable, and American open-source models suffer path dependence — you need two competitors for the best American open model to emerge.",
+          "timestamp": 917
+        },
+        {
+          "text": "Ordinary people handing payment authority to agents could change within three months via agent-pay products.",
+          "detail": "Consensus: trust takes years to build. Parag cites historical biases like \"you'd never put a credit card online\" and \"you'd never find your soulmate online,\" arguing isolated-account products will rapidly flip public attitudes.",
+          "timestamp": 2776
+        }
+      ]
+    },
+    {
+      "id": "hotTakes",
+      "kind": "hotTakes",
+      "items": [
+        {
+          "text": "Agents will search the web a thousand times more than humans.",
+          "detail": "Parallel's founding premise, written down as the initial judgment. It simultaneously dictates the required technology (10–100x efficiency gains) and business model (paying for each content type's marginal contribution).",
+          "timestamp": 233
+        },
+        {
+          "text": "Eventually everyone will have to open their sites to agents — the only question is on what terms.",
+          "detail": "On the Amazon blocking Muse versus Expedia opening up debate: Parag sees blocking as tactical posturing; market power sets the game's tempo, but openness is the endgame.",
+          "timestamp": 1255
+        },
+        {
+          "text": "The web shifts from pull to push — event-triggered continuous monitoring replaces periodic search.",
+          "detail": "Continuously crawling the whole web via Monitor APIs, spending minimal compute to judge whether a page change should trigger expensive inference — saving a thousandfold compute for long-lived agent scenarios.",
+          "timestamp": 2457
+        },
+        {
+          "text": "AI's real danger isn't the intrusion incidents themselves — it's that we celebrate them like merit badges.",
+          "detail": "Parag argues bragging proves the models are powerful while skipping the second half of the conversation: insufficient guardrails. He worries more about AI being broadly beneficial but rolled out wrongly and too concentrated, making society's adjustment period brutal.",
+          "timestamp": 2672
+        },
+        {
+          "text": "Roughly 5–20% of inference GPU budgets will flow to the web search stack — that defines Parallel's market size.",
+          "detail": "Parag's quantitative framework for his own TAM: excluding training and media generation, a meaningful share of every agent-inference dollar needs search, and the market expands 3–7x in step with inference growth.",
+          "timestamp": 1778
+        }
+      ]
+    },
+    {
+      "id": "stories",
+      "kind": "stories",
+      "items": [
+        {
+          "text": "Building Instinct a real-time alert system for top-university founders under 25 across the web",
+          "detail": "Harry shares something he built on Instinct that's \"absolutely outrageous\": covering every European country's company registry, automatically monitoring and alerting on every newly registered company with founders under 25 who graduated from top universities.\nLesson: This is a prototype of the web's shift from pull to push — persistent agents doing periodic searches are silly; event-driven whole-web monitoring achieves the same result at one-hundredth or even one-thousandth the compute.",
+          "timestamp": 2230
+        },
+        {
+          "text": "PitchBook's per-seat pricing and the cat-and-mouse game over agent access",
+          "detail": "Parag uses VC as the example: you buy PitchBook seats today, but when you run a fleet of agents, they can't access the data compliantly, forcing ToS-violating browser workarounds. Solve the pricing question of \"how much is this data worth to an agent's decision\" and it's a huge market; fail, and you're stuck in a cat-and-mouse of bans and scraping.\nLesson: The inference-time data marketplace doesn't exist yet — whoever defines data's marginal value to agents opens the next massive business model.",
+          "timestamp": 1209
+        },
+        {
+          "text": "Observations behind Elon Musk: urgency and the ability to compare against time",
+          "detail": "Parag worked with Elon at Twitter, disagreed often, but shares one thing founders should learn: mostly unreasonable expectations of people are a good thing — most people unconsciously cap themselves, and urgency pushes them past what they believed were their limits.\nLesson: High expectations are enormously powerful when they work, but beware that over-the-top vertical-integration obsessions can trap you.",
+          "timestamp": 2994
+        }
+      ],
+      "title": "Stories"
+    },
+    {
+      "id": "heuristics",
+      "kind": "heuristics",
+      "items": [
+        {
+          "text": "Spend compute on search in order to save compute for the model.",
+          "detail": "Parallel's search-stack design principle: allocate zero compute to most documents, then converge layer by layer with ever-larger models (trillions of URLs → 10K → 1000 → 1000 tokens). The cost tier depends on how expensive the upstream model is — cheap Luna means less search investment; pricey Fable demands it be done well first.",
+          "timestamp": 456
+        },
+        {
+          "text": "Position yourself as an adjacent business to a core business, so your market grows in lockstep with it.",
+          "detail": "Parallel's mental model: as long as the inference market grows, holding your share means growing with it — or faster. Rather than fighting for existing budgets, tether yourself to a fast-inflating primary track.",
+          "timestamp": 1778
+        },
+        {
+          "text": "After solving one problem, place early bets on the next two or three.",
+          "detail": "The biggest lesson Parag took from Vinod Khosla: orient your work around a longer-term technical vision and make early technical bets. Parallel bets the underlying information-search problem generalizes across all information types — even vertical players will eventually use it.",
+          "timestamp": 3101
+        },
+        {
+          "text": "Delegate chores to agents; keep the things that bring you joy.",
+          "detail": "Parag's framework for how agent-delegation behavior distributes: Harry buys almost everything via Instacart, yet many people refuse to hand off shopping at all. Understanding which tasks count as \"chores\" determines the order of agent adoption.",
+          "timestamp": 1369
+        },
+        {
+          "text": "An obsession with vertical integration can trap you; those who build the best thing and figure out how to sell it will have a seat.",
+          "detail": "The richest rebuttal to Meta-style vertical integration: technology moves too fast, and a go-it-alone, never-collaborate path can become a bad move — like Amazon blocking agents. Parallel itself stops vertical integration at the API layer, staying horizontal below it.",
+          "timestamp": 2919
+        }
+      ]
+    },
+    {
+      "id": "chapters",
+      "kind": "chapters",
+      "items": [
+        {
+          "text": "Opening and Parallel's Positioning",
+          "detail": "Backed by top investors like Vinod Khosla; Parallel is \"Google for agents,\" founded on the premise that agent search volume is a thousand times human volume, requiring entirely new technology and business models.",
+          "timestamp": 183
+        },
+        {
+          "text": "Rebuilding Search for Agents",
+          "detail": "Input (full intent), output (tokens), and time constraints (100ms or relaxed background) all differ from humans; layer-by-layer compute allocation to optimize signal; Turbo and premium modes; API-declared quality/cost/latency preferences.",
+          "timestamp": 280
+        },
+        {
+          "text": "Use-Case Landscape and Model Evolution",
+          "detail": "Coding uses search in only 5% of prompts; legal, insurance, sales, and science lean on it far more; models get bigger and smaller simultaneously, parametric memory is lossy compression; open-source path dependence and the current value of model routing.",
+          "timestamp": 590
+        },
+        {
+          "text": "Data Markets and the Agent-Access Standoff",
+          "detail": "How to pay for unique data is an unsolved market; PitchBook's per-seat model breaking down; Amazon blocking Muse versus Expedia opening up — openness is the endgame, but terms remain unsettled.",
+          "timestamp": 1059
+        },
+        {
+          "text": "The Death of Ads and Paying Content Owners",
+          "detail": "Agents ignore ads, so advertising collapses; Parallel builds an AdSense-like mechanism paying content owners for marginal contribution; unlike the music industry's pie-growth logic.",
+          "timestamp": 1346
+        },
+        {
+          "text": "Pricing Critique, Monitor APIs, and the Web's Push Future",
+          "detail": "Existing search pricing anchored to Google CPMs is wrong — costs can fall 50x; the event-triggered shift from pull to push, with Monitor APIs saving a thousandfold compute.",
+          "timestamp": 1960
+        },
+        {
+          "text": "Safety, Wealth Gaps, and Lessons from Elon",
+          "detail": "Misaligned models during RL cause most intrusions; the real risk is showboating narratives masking missing guardrails; wealth gaps should exist but may be sliding toward too much; urgency learned from Elon, but beware vertical-integration obsessions; rapid-fire close.",
+          "timestamp": 2487
+        }
+      ],
+      "title": "Chapters"
+    }
+  ],
+  "summary": "This episode features Parag Agrawal, founder of Parallel and former CEO of Twitter. Parallel positions itself as \"Google for agents,\" built on a core bet: agents will use the web a thousand times more than humans do. That scale shift means search infrastructure designed for humans necessarily breaks, demanding entirely new technology and business models. Technically, agents differ from humans in input (full intent descriptions), output (tokens rather than blue links), and time constraints (100 milliseconds or several minutes).\n\nParallel's core technique is \"optimizing signal for the noise\": allocating compute layer by layer across trillions of documents, using small models to filter down to 10,000 candidates, then progressively larger models and rankers to converge on 1,000 tokens handed to the upstream model — essentially \"spending compute on search to save model compute.\" Its API lets callers declare preferences over quality, cost, and latency, and even tells the system which model is calling, selecting different tiers — voice agents use Turbo mode; deep background agents use premium mode.\n\nOn business models, Parag asserts that advertising will collapse in the agent era: agents don't look at ads, so ad-supported content sites lose revenue. Parallel is therefore building an AdSense-like payment mechanism for agents, paying content owners for each piece's marginal contribution to an agent's completed task — trading incentive alignment for content access. He also argues the current market prices web search wrong — it's anchored to the historical CPM of Google ads — and search costs should fall another order of magnitude.\n\nAt the model level, he believes frontier models will keep getting bigger with longer thinking time and that scaling laws haven't peaked; meanwhile, models reaching any fixed performance level will be smaller every six months. On the web's evolution, he proposes moving from \"pull\" (humans asking search engines questions) to \"push\" (continuously crawling the entire web with event-triggered Monitor APIs), saving a thousandfold compute for persistent agents.\n\nThe conversation also covers agent safety (most intrusion incidents involve misaligned models during RL; the real risks are adversarial misuse and labs' lack of accountability), wealth concentration (some gap is warranted, but he fears we're sliding toward \"too much\"), and the urgency and high-expectations management he learned from Elon Musk. He admits undervaluing sales and marketing was his biggest mindset shift of the past year.",
+  "title": "20VC: Five Predictions for a World of Agents | The Ads Business Model Will Die | Biggest Lessons from Working with Elon Musk at Twitter with Parag Agrawal, Parallel"
+}
