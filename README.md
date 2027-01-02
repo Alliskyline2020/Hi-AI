@@ -47,7 +47,7 @@ npm run backfill:podcasts:dry                  # 只打印本轮将补的队列
 npm run backfill:podcasts -- --show-id odd-lots --max-episodes 2 --max-minutes 35
 ```
 
-GitHub Actions 工作流 `Podcast Gap Backfill` 每小时自动跑一轮：先补比本地最新日期更新的缺集，再补栏目时间窗内的空洞，最后按从新到旧回填历史目录。每轮把栏目拆成最多 5 个并行分片，每个分片 `LLM_CONCURRENCY=1`，以匹配 Coding Plan 账号级大约 5 路并发上限。单分片默认最多 16 集、约 90 分钟；失败单集会写入 `data/podcasts/backfill-state.json` 并延后重试。分片只上传产物，由最后的合并任务一次性提交数据和 `backfill-state.json`，避免互相覆盖。若 5 小时或每周 `TOKENS_LIMIT` 用量达到 95%，本轮停止领取新集并成功退出，等额度窗口恢复后再跑。真正入库需要仓库密钥 `GLM_API_KEY`。默认走智谱 GLM Coding Plan 端点 `https://open.bigmodel.cn/api/coding/paas/v4` 与模型 `glm-5.3-flash`，可用 `LLM_BASE_URL` / `LLM_MODEL` 覆盖。若走音频转写，运行环境还要安装 `faster-whisper` 与 `ffmpeg`。
+GitHub Actions 工作流 `Podcast Gap Backfill` 每小时自动跑一轮，并在一轮成功入库后立刻衔接下一轮，避免空等 GitHub 的延迟 cron。每轮先补比本地最新日期更新的缺集，再补栏目时间窗内的空洞，最后按从新到旧回填历史目录。栏目拆成最多 5 个并行分片，每个分片 `LLM_CONCURRENCY=1`，以匹配 Coding Plan 账号级大约 5 路并发上限。单分片默认不设集数上限，墙钟大约 310 分钟；任务超时 345 分钟，给收尾和产物上传留余量。每个分片在 GLM 处理当前集时，后台下载/转写下一集，接口一返回就进入下一步；只有 429 或瞬时失败才指数退避。失败单集会写入 `data/podcasts/backfill-state.json` 并延后重试。每完成一集就把产物检查点写到分片目录，任务失败或超时也会 `always()` 上传已完成文件，由合并任务一次性提交数据和 `backfill-state.json`。若 5 小时或每周 `TOKENS_LIMIT` 用量达到 95%，本轮停止领取新集并成功退出，等额度窗口恢复后再跑。真正入库需要仓库密钥 `GLM_API_KEY`。默认走智谱 GLM Coding Plan 端点 `https://open.bigmodel.cn/api/coding/paas/v4` 与模型 `glm-5.3-flash`，可用 `LLM_BASE_URL` / `LLM_MODEL` 覆盖。若走音频转写，运行环境还要安装 `faster-whisper` 与 `ffmpeg`。
 
 ## 联系与交流 / Contact
 

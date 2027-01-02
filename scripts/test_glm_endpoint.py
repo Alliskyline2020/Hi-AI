@@ -14,6 +14,7 @@ from glm_endpoint import (  # noqa: E402
     DEFAULT_GLM_MODEL,
     resolve_glm_chat_url,
     resolve_glm_model,
+    retry_sleep_seconds,
 )
 
 
@@ -42,6 +43,11 @@ class GlmEndpointTests(unittest.TestCase):
     def test_model_override(self):
         with patch.dict(os.environ, {"LLM_MODEL": "glm-5.3"}, clear=False):
             self.assertEqual(resolve_glm_model(), "glm-5.3")
+
+    def test_retry_sleep_is_positive_only_as_backoff(self):
+        self.assertGreater(retry_sleep_seconds(0, rate_limited=False), 0)
+        self.assertGreater(retry_sleep_seconds(1, rate_limited=True), retry_sleep_seconds(0, rate_limited=False))
+
 
 
 if __name__ == "__main__":

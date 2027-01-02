@@ -567,7 +567,6 @@ def audit_all(show_ids: list[str] | None = None, library: dict | None = None) ->
                     "incompleteLocal": [inspect_local_episode(ep) for ep in local if not inspect_local_episode(ep)["complete"]],
                 }
             )
-        time.sleep(0.08)
     return reports
 
 
