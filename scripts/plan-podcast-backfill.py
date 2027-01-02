@@ -47,7 +47,9 @@ def main() -> None:
     weighted: list[tuple[int, str]] = []
     for show_id in feed_show_ids(library, args.show_id):
         source = library["sources"].get(show_id) or {}
-        if source.get("kind") == "skip":
+        if not source or source.get("kind") == "skip":
+            if not source:
+                print(f"[{show_id}] skip: no source configured", flush=True)
             continue
         missing = 1
         try:

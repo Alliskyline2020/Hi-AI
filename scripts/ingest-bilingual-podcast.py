@@ -171,9 +171,14 @@ def extract_json(raw: str) -> dict:
     if i >= 0 and j > i:
         s = s[i : j + 1]
     try:
-        return json.loads(s)
+        parsed = json.loads(s)
     except Exception:
-        return json.loads(repair_json(s))
+        parsed = json.loads(repair_json(s))
+    if isinstance(parsed, list):
+        parsed = next((row for row in parsed if isinstance(row, dict)), None)
+    if not isinstance(parsed, dict):
+        raise ValueError("digest JSON was not an object")
+    return parsed
 
 
 def detect_source_lang(segments: list[dict]) -> str:
@@ -362,7 +367,11 @@ def generate_bilingual_digests(slug: str, meta: dict, bilingual_segs: list[dict]
             '{"id":"chapters","kind":"chapters","title":"章节脉络","items":[{"text":"...","detail":"...","timestamp":0}]}'
             "]}\n要求：金句、非共识、暴论、经验法则各板块内部及跨板块之间严禁重复或改写同一原话/观点，每条必须独立且有增量信息。\n\n逐字稿：\n" + tx_body
         )
-        zh_dig = extract_json(_digest_call(zh_prompt, 32768, api_key, tx_body))
+        try:
+            zh_dig = extract_json(_digest_call(zh_prompt, 32768, api_key, tx_body))
+        except Exception as exc:  # noqa: BLE001
+            print(f"    digest JSON parse failed ({exc}); retrying", flush=True)
+            zh_dig = {}
         # long transcripts can still truncate the JSON; retry once, then again with a shorter body
         _need = {"summary", "quotes", "contrarian", "hotTakes", "stories", "heuristics", "chapters"}
         for _attempt in range(2):
@@ -371,7 +380,11 @@ def generate_bilingual_digests(slug: str, meta: dict, bilingual_segs: list[dict]
                 break
             print(f"    digest incomplete ({sorted(_need - _kinds)}), retry {_attempt + 1}", flush=True)
             _retry_prompt = zh_prompt.replace(tx_body, tx_body[: max(20000, len(tx_body) // 2)])
-            zh_dig = extract_json(_digest_call(_retry_prompt, 32768, api_key))
+            try:
+                zh_dig = extract_json(_digest_call(_retry_prompt, 32768, api_key))
+            except Exception as exc:  # noqa: BLE001
+                print(f"    digest JSON parse failed on retry ({exc})", flush=True)
+                zh_dig = {}
         if zh_dig.get("sections"):
             zh_dig["sections"], _ = deduplicate_sections(zh_dig["sections"], is_en=False)
         zh_cache.write_text(json.dumps(zh_dig, ensure_ascii=False, indent=2))
@@ -385,7 +398,11 @@ def generate_bilingual_digests(slug: str, meta: dict, bilingual_segs: list[dict]
             "contrarian `detail` MUST start with `Consensus: `; stories `detail` MUST use `\\nLesson: `; keep quotes, contrarian, hotTakes, and heuristics completely distinct with zero duplicate or near-duplicate items within or across sections). Zero Chinese characters.\n\n"
             + json.dumps(zh_dig, ensure_ascii=False)
         )
-        en_dig = extract_json(_digest_call(en_prompt, 16384, api_key))
+        try:
+            en_dig = extract_json(_digest_call(en_prompt, 16384, api_key))
+        except Exception as exc:  # noqa: BLE001
+            print(f"    EN digest JSON parse failed ({exc}); retrying", flush=True)
+            en_dig = extract_json(_digest_call(en_prompt, 16384, api_key))
         # the model occasionally returns sections as plain strings; keep only structured ones
         clean = []
         for sec in en_dig.get("sections") or []:
